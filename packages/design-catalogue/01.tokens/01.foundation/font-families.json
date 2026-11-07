@@ -1,0 +1,2863 @@
+{
+  "schema": "kanbien.font-families/v1",
+  "profiles": [
+    {
+      "id": "system-sans",
+      "stack": [
+        {
+          "generic": "system-ui"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "system-serif",
+      "stack": [
+        {
+          "generic": "ui-serif"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "system-mono",
+      "stack": [
+        {
+          "generic": "ui-monospace"
+        },
+        {
+          "family": "SFMono-Regular"
+        },
+        {
+          "family": "Consolas"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "generic-serif",
+      "stack": [
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "generic-sans",
+      "stack": [
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "generic-system-ui",
+      "stack": [
+        {
+          "generic": "system-ui"
+        }
+      ]
+    },
+    {
+      "id": "generic-cursive",
+      "stack": [
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "generic-fantasy",
+      "stack": [
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "generic-math",
+      "stack": [
+        {
+          "generic": "math"
+        }
+      ]
+    },
+    {
+      "id": "generic-mono",
+      "stack": [
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "lora",
+      "stack": [
+        {
+          "family": "Lora Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "playfair-display",
+      "stack": [
+        {
+          "family": "Playfair Display Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "stack": [
+        {
+          "family": "Inter Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "source-sans-3",
+      "stack": [
+        {
+          "family": "Source Sans 3 Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "space-grotesk",
+      "stack": [
+        {
+          "family": "Space Grotesk Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-mono",
+      "stack": [
+        {
+          "family": "JetBrains Mono Variable"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "cinzel",
+      "stack": [
+        {
+          "family": "Cinzel Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "bodoni-moda",
+      "stack": [
+        {
+          "family": "Bodoni Moda Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "eb-garamond",
+      "stack": [
+        {
+          "family": "EB Garamond Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "cormorant-garamond",
+      "stack": [
+        {
+          "family": "Cormorant Garamond Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "literata",
+      "stack": [
+        {
+          "family": "Literata Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "newsreader",
+      "stack": [
+        {
+          "family": "Newsreader Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "unbounded",
+      "stack": [
+        {
+          "family": "Unbounded Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "syne",
+      "stack": [
+        {
+          "family": "Syne Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bricolage-grotesque",
+      "stack": [
+        {
+          "family": "Bricolage Grotesque Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "anybody",
+      "stack": [
+        {
+          "family": "Anybody Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "orbitron",
+      "stack": [
+        {
+          "family": "Orbitron Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "recursive",
+      "stack": [
+        {
+          "family": "Recursive Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "nunito",
+      "stack": [
+        {
+          "family": "Nunito Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "atkinson-hyperlegible-next",
+      "stack": [
+        {
+          "family": "Atkinson Hyperlegible Next Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "archivo",
+      "stack": [
+        {
+          "family": "Archivo Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "caveat",
+      "stack": [
+        {
+          "family": "Caveat Variable"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "dancing-script",
+      "stack": [
+        {
+          "family": "Dancing Script Variable"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "abril-fatface",
+      "stack": [
+        {
+          "family": "Abril Fatface"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "alfa-slab-one",
+      "stack": [
+        {
+          "family": "Alfa Slab One"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "fraunces",
+      "stack": [
+        {
+          "family": "Fraunces Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "dm-serif-display",
+      "stack": [
+        {
+          "family": "DM Serif Display"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "italiana",
+      "stack": [
+        {
+          "family": "Italiana"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "marcellus",
+      "stack": [
+        {
+          "family": "Marcellus"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "gloock",
+      "stack": [
+        {
+          "family": "Gloock"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "gravitas-one",
+      "stack": [
+        {
+          "family": "Gravitas One"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "bevan",
+      "stack": [
+        {
+          "family": "Bevan"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "yeseva-one",
+      "stack": [
+        {
+          "family": "Yeseva One"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "rye",
+      "stack": [
+        {
+          "family": "Rye"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "sancreek",
+      "stack": [
+        {
+          "family": "Sancreek"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "anton",
+      "stack": [
+        {
+          "family": "Anton"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "archivo-black",
+      "stack": [
+        {
+          "family": "Archivo Black"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bebas-neue",
+      "stack": [
+        {
+          "family": "Bebas Neue"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bungee",
+      "stack": [
+        {
+          "family": "Bungee"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bungee-inline",
+      "stack": [
+        {
+          "family": "Bungee Inline"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "bungee-shade",
+      "stack": [
+        {
+          "family": "Bungee Shade"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "limelight",
+      "stack": [
+        {
+          "family": "Limelight"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "monoton",
+      "stack": [
+        {
+          "family": "Monoton"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "graduate",
+      "stack": [
+        {
+          "family": "Graduate"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "russo-one",
+      "stack": [
+        {
+          "family": "Russo One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "righteous",
+      "stack": [
+        {
+          "family": "Righteous"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "vast-shadow",
+      "stack": [
+        {
+          "family": "Vast Shadow"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "monsieur-la-doulaise",
+      "stack": [
+        {
+          "family": "Monsieur La Doulaise"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "italianno",
+      "stack": [
+        {
+          "family": "Italianno"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "lobster",
+      "stack": [
+        {
+          "family": "Lobster"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "oleo-script",
+      "stack": [
+        {
+          "family": "Oleo Script"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "sedgwick-ave-display",
+      "stack": [
+        {
+          "family": "Sedgwick Ave Display"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "covered-by-your-grace",
+      "stack": [
+        {
+          "family": "Covered By Your Grace"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "kalam",
+      "stack": [
+        {
+          "family": "Kalam"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "amatic-sc",
+      "stack": [
+        {
+          "family": "Amatic SC"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "unifrakturcook",
+      "stack": [
+        {
+          "family": "UnifrakturCook"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "pirata-one",
+      "stack": [
+        {
+          "family": "Pirata One"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "modak",
+      "stack": [
+        {
+          "family": "Modak"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "shrikhand",
+      "stack": [
+        {
+          "family": "Shrikhand"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "lilita-one",
+      "stack": [
+        {
+          "family": "Lilita One"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "changa-one",
+      "stack": [
+        {
+          "family": "Changa One"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "fascinate",
+      "stack": [
+        {
+          "family": "Fascinate"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "fascinate-inline",
+      "stack": [
+        {
+          "family": "Fascinate Inline"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "henny-penny",
+      "stack": [
+        {
+          "family": "Henny Penny"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-glitch",
+      "stack": [
+        {
+          "family": "Rubik Glitch"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-dirt",
+      "stack": [
+        {
+          "family": "Rubik Dirt"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-wet-paint",
+      "stack": [
+        {
+          "family": "Rubik Wet Paint"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-puddles",
+      "stack": [
+        {
+          "family": "Rubik Puddles"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-moonrocks",
+      "stack": [
+        {
+          "family": "Rubik Moonrocks"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-vinyl",
+      "stack": [
+        {
+          "family": "Rubik Vinyl"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "rubik-mono-one",
+      "stack": [
+        {
+          "family": "Rubik Mono One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "press-start-2p",
+      "stack": [
+        {
+          "family": "Press Start 2P"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "wallpoet",
+      "stack": [
+        {
+          "family": "Wallpoet"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "stalinist-one",
+      "stack": [
+        {
+          "family": "Stalinist One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "black-ops-one",
+      "stack": [
+        {
+          "family": "Black Ops One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "fredericka-the-great",
+      "stack": [
+        {
+          "family": "Fredericka the Great"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "frijole",
+      "stack": [
+        {
+          "family": "Frijole"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "jolly-lodger",
+      "stack": [
+        {
+          "family": "Jolly Lodger"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "nosifer",
+      "stack": [
+        {
+          "family": "Nosifer"
+        },
+        {
+          "generic": "fantasy"
+        }
+      ]
+    },
+    {
+      "id": "courier-prime",
+      "stack": [
+        {
+          "family": "Courier Prime"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "kablammo",
+      "stack": [
+        {
+          "family": "Kablammo"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "oi",
+      "stack": [
+        {
+          "family": "Oi"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "almendra-display",
+      "stack": [
+        {
+          "family": "Almendra Display"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "almendra-sc",
+      "stack": [
+        {
+          "family": "Almendra SC"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "uncial-antiqua",
+      "stack": [
+        {
+          "family": "Uncial Antiqua"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "medievalsharp",
+      "stack": [
+        {
+          "family": "MedievalSharp"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "im-fell-english-sc",
+      "stack": [
+        {
+          "family": "IM Fell English SC"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "astloch",
+      "stack": [
+        {
+          "family": "Astloch"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "metal-mania",
+      "stack": [
+        {
+          "family": "Metal Mania"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "new-rocker",
+      "stack": [
+        {
+          "family": "New Rocker"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "zen-dots",
+      "stack": [
+        {
+          "family": "Zen Dots"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "oxanium",
+      "stack": [
+        {
+          "family": "Oxanium Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "audiowide",
+      "stack": [
+        {
+          "family": "Audiowide"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "iceland",
+      "stack": [
+        {
+          "family": "Iceland"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "quantico",
+      "stack": [
+        {
+          "family": "Quantico"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "stardos-stencil",
+      "stack": [
+        {
+          "family": "Stardos Stencil"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "silkscreen",
+      "stack": [
+        {
+          "family": "Silkscreen"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "sixtyfour",
+      "stack": [
+        {
+          "family": "Sixtyfour"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "jersey-10",
+      "stack": [
+        {
+          "family": "Jersey 10"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "jacquard-12",
+      "stack": [
+        {
+          "family": "Jacquard 12"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "barrio",
+      "stack": [
+        {
+          "family": "Barrio"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bagel-fat-one",
+      "stack": [
+        {
+          "family": "Bagel Fat One"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bangers",
+      "stack": [
+        {
+          "family": "Bangers"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "dynapuff",
+      "stack": [
+        {
+          "family": "DynaPuff"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "rammetto-one",
+      "stack": [
+        {
+          "family": "Rammetto One"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "spicy-rice",
+      "stack": [
+        {
+          "family": "Spicy Rice"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "emilys-candy",
+      "stack": [
+        {
+          "family": "Emilys Candy"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "ribeye-marrow",
+      "stack": [
+        {
+          "family": "Ribeye Marrow"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "londrina-sketch",
+      "stack": [
+        {
+          "family": "Londrina Sketch"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "monofett",
+      "stack": [
+        {
+          "family": "Monofett"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "megrim",
+      "stack": [
+        {
+          "family": "Megrim"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "poiret-one",
+      "stack": [
+        {
+          "family": "Poiret One"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "manrope",
+      "stack": [
+        {
+          "family": "Manrope Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "dm-sans",
+      "stack": [
+        {
+          "family": "DM Sans Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "work-sans",
+      "stack": [
+        {
+          "family": "Work Sans Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "public-sans",
+      "stack": [
+        {
+          "family": "Public Sans Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "spectral",
+      "stack": [
+        {
+          "family": "Spectral"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "crimson-pro",
+      "stack": [
+        {
+          "family": "Crimson Pro Variable"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "alegreya",
+      "stack": [
+        {
+          "family": "Alegreya Variable"
+        },
+        {
+          "family": "Georgia"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "ibm-plex-sans",
+      "stack": [
+        {
+          "family": "IBM Plex Sans Variable"
+        },
+        {
+          "family": "Arial"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "cinzel-decorative",
+      "stack": [
+        {
+          "family": "Cinzel Decorative"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "cormorant-infant",
+      "stack": [
+        {
+          "family": "Cormorant Infant Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "cormorant-unicase",
+      "stack": [
+        {
+          "family": "Cormorant Unicase"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "im-fell-dw-pica",
+      "stack": [
+        {
+          "family": "IM Fell DW Pica"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "im-fell-double-pica",
+      "stack": [
+        {
+          "family": "IM Fell Double Pica"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "im-fell-great-primer",
+      "stack": [
+        {
+          "family": "IM Fell Great Primer"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "im-fell-french-canon",
+      "stack": [
+        {
+          "family": "IM Fell French Canon"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "unifrakturmaguntia",
+      "stack": [
+        {
+          "family": "UnifrakturMaguntia"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "stack": [
+        {
+          "family": "Metal"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "caudex",
+      "stack": [
+        {
+          "family": "Caudex"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "forum",
+      "stack": [
+        {
+          "family": "Forum"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bellefair",
+      "stack": [
+        {
+          "family": "Bellefair"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "prata",
+      "stack": [
+        {
+          "family": "Prata"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "vidaloka",
+      "stack": [
+        {
+          "family": "Vidaloka"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "rozha-one",
+      "stack": [
+        {
+          "family": "Rozha One"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "dm-serif-text",
+      "stack": [
+        {
+          "family": "DM Serif Text"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "cormorant-sc",
+      "stack": [
+        {
+          "family": "Cormorant SC"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "libre-bodoni",
+      "stack": [
+        {
+          "family": "Libre Bodoni Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "old-standard-tt",
+      "stack": [
+        {
+          "family": "Old Standard TT"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "cardo",
+      "stack": [
+        {
+          "family": "Cardo"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "michroma",
+      "stack": [
+        {
+          "family": "Michroma"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "anta",
+      "stack": [
+        {
+          "family": "Anta"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "electrolize",
+      "stack": [
+        {
+          "family": "Electrolize"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "exo-2",
+      "stack": [
+        {
+          "family": "Exo 2 Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "rajdhani",
+      "stack": [
+        {
+          "family": "Rajdhani"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "chakra-petch",
+      "stack": [
+        {
+          "family": "Chakra Petch"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "turret-road",
+      "stack": [
+        {
+          "family": "Turret Road"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "genos",
+      "stack": [
+        {
+          "family": "Genos Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bruno-ace",
+      "stack": [
+        {
+          "family": "Bruno Ace"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bruno-ace-sc",
+      "stack": [
+        {
+          "family": "Bruno Ace SC"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "goldman",
+      "stack": [
+        {
+          "family": "Goldman"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "geostar",
+      "stack": [
+        {
+          "family": "Geostar"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "geostar-fill",
+      "stack": [
+        {
+          "family": "Geostar Fill"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "geo",
+      "stack": [
+        {
+          "family": "Geo"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "nova-square",
+      "stack": [
+        {
+          "family": "Nova Square"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "nova-flat",
+      "stack": [
+        {
+          "family": "Nova Flat"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "nova-mono",
+      "stack": [
+        {
+          "family": "Nova Mono"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "train-one",
+      "stack": [
+        {
+          "family": "Train One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "zen-tokyo-zoo",
+      "stack": [
+        {
+          "family": "Zen Tokyo Zoo"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "stick",
+      "stack": [
+        {
+          "family": "Stick"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "londrina-solid",
+      "stack": [
+        {
+          "family": "Londrina Solid"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "sour-gummy",
+      "stack": [
+        {
+          "family": "Sour Gummy Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "fredoka",
+      "stack": [
+        {
+          "family": "Fredoka Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bubblegum-sans",
+      "stack": [
+        {
+          "family": "Bubblegum Sans"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "baloo-2",
+      "stack": [
+        {
+          "family": "Baloo 2 Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "bowlby-one",
+      "stack": [
+        {
+          "family": "Bowlby One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "cherry-bomb-one",
+      "stack": [
+        {
+          "family": "Cherry Bomb One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "dela-gothic-one",
+      "stack": [
+        {
+          "family": "Dela Gothic One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "mochiy-pop-one",
+      "stack": [
+        {
+          "family": "Mochiy Pop One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "potta-one",
+      "stack": [
+        {
+          "family": "Potta One"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "knewave",
+      "stack": [
+        {
+          "family": "Knewave"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "rubik-marker-hatch",
+      "stack": [
+        {
+          "family": "Rubik Marker Hatch"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "rubik-beastly",
+      "stack": [
+        {
+          "family": "Rubik Beastly"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "rubik-bubbles",
+      "stack": [
+        {
+          "family": "Rubik Bubbles"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "creepster",
+      "stack": [
+        {
+          "family": "Creepster"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "eater",
+      "stack": [
+        {
+          "family": "Eater"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "butcherman",
+      "stack": [
+        {
+          "family": "Butcherman"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "flavors",
+      "stack": [
+        {
+          "family": "Flavors"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "mystery-quest",
+      "stack": [
+        {
+          "family": "Mystery Quest"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "griffy",
+      "stack": [
+        {
+          "family": "Griffy"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "great-vibes",
+      "stack": [
+        {
+          "family": "Great Vibes"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "allura",
+      "stack": [
+        {
+          "family": "Allura"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "alex-brush",
+      "stack": [
+        {
+          "family": "Alex Brush"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "pinyon-script",
+      "stack": [
+        {
+          "family": "Pinyon Script"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "tangerine",
+      "stack": [
+        {
+          "family": "Tangerine"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "parisienne",
+      "stack": [
+        {
+          "family": "Parisienne"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "sacramento",
+      "stack": [
+        {
+          "family": "Sacramento"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "lobster-two",
+      "stack": [
+        {
+          "family": "Lobster Two"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "pacifico",
+      "stack": [
+        {
+          "family": "Pacifico"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "courgette",
+      "stack": [
+        {
+          "family": "Courgette"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "leckerli-one",
+      "stack": [
+        {
+          "family": "Leckerli One"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "norican",
+      "stack": [
+        {
+          "family": "Norican"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "berkshire-swash",
+      "stack": [
+        {
+          "family": "Berkshire Swash"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "kaushan-script",
+      "stack": [
+        {
+          "family": "Kaushan Script"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "marck-script",
+      "stack": [
+        {
+          "family": "Marck Script"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "nothing-you-could-do",
+      "stack": [
+        {
+          "family": "Nothing You Could Do"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "reenie-beanie",
+      "stack": [
+        {
+          "family": "Reenie Beanie"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "gloria-hallelujah",
+      "stack": [
+        {
+          "family": "Gloria Hallelujah"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "architects-daughter",
+      "stack": [
+        {
+          "family": "Architects Daughter"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "patrick-hand",
+      "stack": [
+        {
+          "family": "Patrick Hand"
+        },
+        {
+          "generic": "cursive"
+        }
+      ]
+    },
+    {
+      "id": "roboto",
+      "stack": [
+        {
+          "family": "Roboto Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "open-sans",
+      "stack": [
+        {
+          "family": "Open Sans Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "lato",
+      "stack": [
+        {
+          "family": "Lato"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "montserrat",
+      "stack": [
+        {
+          "family": "Montserrat Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "raleway",
+      "stack": [
+        {
+          "family": "Raleway Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "poppins",
+      "stack": [
+        {
+          "family": "Poppins"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "plus-jakarta-sans",
+      "stack": [
+        {
+          "family": "Plus Jakarta Sans Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "outfit",
+      "stack": [
+        {
+          "family": "Outfit Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "urbanist",
+      "stack": [
+        {
+          "family": "Urbanist Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "onest",
+      "stack": [
+        {
+          "family": "Onest Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "figtree",
+      "stack": [
+        {
+          "family": "Figtree Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "stack": [
+        {
+          "family": "Assistant Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "barlow",
+      "stack": [
+        {
+          "family": "Barlow"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "barlow-condensed",
+      "stack": [
+        {
+          "family": "Barlow Condensed"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "oswald",
+      "stack": [
+        {
+          "family": "Oswald Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "teko",
+      "stack": [
+        {
+          "family": "Teko Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "sora",
+      "stack": [
+        {
+          "family": "Sora Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "red-hat-display",
+      "stack": [
+        {
+          "family": "Red Hat Display Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "red-hat-text",
+      "stack": [
+        {
+          "family": "Red Hat Text Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "chivo",
+      "stack": [
+        {
+          "family": "Chivo Variable"
+        },
+        {
+          "generic": "sans-serif"
+        }
+      ]
+    },
+    {
+      "id": "merriweather",
+      "stack": [
+        {
+          "family": "Merriweather Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "libre-baskerville",
+      "stack": [
+        {
+          "family": "Libre Baskerville Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "libre-caslon-text",
+      "stack": [
+        {
+          "family": "Libre Caslon Text"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "libre-caslon-display",
+      "stack": [
+        {
+          "family": "Libre Caslon Display"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "bitter",
+      "stack": [
+        {
+          "family": "Bitter Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "arvo",
+      "stack": [
+        {
+          "family": "Arvo"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "rokkitt",
+      "stack": [
+        {
+          "family": "Rokkitt Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "slabo-27px",
+      "stack": [
+        {
+          "family": "Slabo 27px"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "zilla-slab",
+      "stack": [
+        {
+          "family": "Zilla Slab"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "petrona",
+      "stack": [
+        {
+          "family": "Petrona Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "vollkorn",
+      "stack": [
+        {
+          "family": "Vollkorn Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "noto-serif",
+      "stack": [
+        {
+          "family": "Noto Serif Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "source-serif-4",
+      "stack": [
+        {
+          "family": "Source Serif 4 Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "domine",
+      "stack": [
+        {
+          "family": "Domine Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "gelasio",
+      "stack": [
+        {
+          "family": "Gelasio Variable"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    },
+    {
+      "id": "ibm-plex-mono",
+      "stack": [
+        {
+          "family": "IBM Plex Mono"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "space-mono",
+      "stack": [
+        {
+          "family": "Space Mono"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "fira-code",
+      "stack": [
+        {
+          "family": "Fira Code Variable"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "inconsolata",
+      "stack": [
+        {
+          "family": "Inconsolata Variable"
+        },
+        {
+          "generic": "monospace"
+        }
+      ]
+    },
+    {
+      "id": "ibm-plex-serif",
+      "stack": [
+        {
+          "family": "IBM Plex Serif"
+        },
+        {
+          "generic": "serif"
+        }
+      ]
+    }
+  ]
+}

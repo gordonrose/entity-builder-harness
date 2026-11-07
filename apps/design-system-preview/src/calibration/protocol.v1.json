@@ -1,0 +1,176 @@
+{
+  "id": "kanbien.font-comparison/v1",
+  "revision": 1,
+  "createdOn": "2026-11-06",
+  "purpose": "Feasibility collection; not a validated benchmark or a personality score conversion.",
+  "context": {
+    "language": "en",
+    "script": "Latin",
+    "audience": "English-reading general-SaaS users; provisional context, not a recruited population.",
+    "categoryBaseline": "Assume routine general-SaaS headlines use familiar proportional sans lettering. This is a provisional comparison baseline, not a market survey."
+  },
+  "instance": {
+    "weight": 400,
+    "style": "normal",
+    "kerning": "normal",
+    "tracking": "0px",
+    "opticalSizing": "auto",
+    "variationSettings": "normal"
+  },
+  "channels": {
+    "banner": {
+      "label": "Banner / marketing display",
+      "sizeRem": 4,
+      "lineHeight": 1.25,
+      "copy": [
+        "Make room for what matters.",
+        "Consider a different point of view."
+      ]
+    },
+    "reading": {
+      "label": "Product / reading passage",
+      "sizeRem": 1,
+      "lineHeight": 1.65,
+      "copy": [
+        "Clear words help people compare the options. Look at familiar words, punctuation and the shape of each line. The message stays the same while the letterforms change.",
+        "A project brings people and ideas together. Review the available information, consider a different approach and decide what comes next. Each option deserves a careful look."
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "conventional",
+      "label": "Conventional",
+      "prompt": "Which specimen contributes more to a familiar, category-conventional general-SaaS voice?"
+    },
+    {
+      "id": "disruptive",
+      "label": "Disruptive",
+      "prompt": "Which specimen contributes more to challenging that familiar general-SaaS category convention?"
+    },
+    {
+      "id": "rational",
+      "label": "Rational",
+      "prompt": "Which specimen contributes more to an evidence-led, precise and utility-focused voice?"
+    },
+    {
+      "id": "emotional",
+      "label": "Emotional",
+      "prompt": "Which specimen contributes more to feeling, personal identification or expressive purpose?"
+    },
+    {
+      "id": "minimalist",
+      "label": "Minimalist",
+      "prompt": "Which specimen contributes more to restrained forms and visual quietness?"
+    },
+    {
+      "id": "maximalist",
+      "label": "Maximalist",
+      "prompt": "Which specimen contributes more to expressive formal variety, ornament or visual spectacle?"
+    },
+    {
+      "id": "authoritative",
+      "label": "Authoritative",
+      "prompt": "Which specimen contributes more to formal expert status, composure or ceremonial distance?"
+    },
+    {
+      "id": "approachable",
+      "label": "Approachable",
+      "prompt": "Which specimen contributes more to an informal, welcoming peer-level voice?"
+    },
+    {
+      "id": "historical",
+      "label": "Historical",
+      "prompt": "Which specimen contributes more to a recognisable historical or period-inspired voice?"
+    },
+    {
+      "id": "futuristic",
+      "label": "Futuristic",
+      "prompt": "Which specimen contributes more to an imagined, constructed future-world voice?"
+    },
+    {
+      "id": "serious",
+      "label": "Serious",
+      "prompt": "Which specimen contributes more to solemn purpose and composed seriousness?"
+    },
+    {
+      "id": "playful",
+      "label": "Playful",
+      "prompt": "Which specimen contributes more to visual play, graphical wordplay or humour?"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "bodoni-moda",
+      "family": "Bodoni Moda Variable",
+      "version": "5.3.0",
+      "sha256": "192ae876c21d9258d096a526dad5bddf37f0daa69cfe943cae5f6be5a52adda2",
+      "set": "calibration"
+    },
+    {
+      "id": "caveat",
+      "family": "Caveat Variable",
+      "version": "5.3.0",
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f",
+      "set": "calibration"
+    },
+    {
+      "id": "kablammo",
+      "family": "Kablammo",
+      "version": "5.3.0",
+      "sha256": "63672a05390a721d70c6fe7923467c06ce3b83e1897babe343e6d8d4b5f62674",
+      "set": "calibration"
+    },
+    {
+      "id": "uncial-antiqua",
+      "family": "Uncial Antiqua",
+      "version": "5.3.0",
+      "sha256": "4aad6ac5e6726069edbaafc10323af511baca1f1c9cc2b29c3f4ec601ba06284",
+      "set": "calibration"
+    },
+    {
+      "id": "quantico",
+      "family": "Quantico",
+      "version": "5.3.0",
+      "sha256": "93e051a858871edb3ae5f429957710e1fd61737f138600b5f7bef481b06f8cf6",
+      "set": "calibration"
+    },
+    {
+      "id": "dm-sans",
+      "family": "DM Sans Variable",
+      "version": "5.3.0",
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "set": "calibration"
+    },
+    {
+      "id": "megrim",
+      "family": "Megrim",
+      "version": "5.3.0",
+      "sha256": "c161cb25627927f4d686d2b2fff1686101c2719edcfb9d77830fe15c59620bfe",
+      "set": "reserved"
+    },
+    {
+      "id": "oi",
+      "family": "Oi",
+      "version": "5.3.0",
+      "sha256": "6417013e90278f69ecbb7d1ac2c9a08ba780d31dae388b22d276ea8495ae4d70",
+      "set": "reserved"
+    },
+    {
+      "id": "zen-dots",
+      "family": "Zen Dots",
+      "version": "5.3.0",
+      "sha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb",
+      "set": "reserved"
+    }
+  ],
+  "trialRule": "shuffle-complete-pairs-v1; balance-A-B; seed selects copy; two mirrored repeats after originals",
+  "responseChoices": [
+    "a",
+    "b",
+    "similar",
+    "uncertain"
+  ],
+  "repeatPolicy": "Mirrored repeats are descriptive consistency checks, not extra independent pair observations. Flag disagreement; uncertain repeats are not comparable. Do not automatically exclude responses.",
+  "analysisPolicy": "No fitted model, confidence promotion or aggregate predictive accuracy. Preserve reserved responses separately; future analysis needs a predeclared metric, baseline, adequacy criteria and independent response provenance."
+}

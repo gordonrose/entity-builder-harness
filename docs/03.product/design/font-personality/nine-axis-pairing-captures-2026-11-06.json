@@ -1,0 +1,1132 @@
+{
+  "renderer": "156.0.8078.4",
+  "viewport": {
+    "width": 1440,
+    "height": 1200
+  },
+  "pageErrors": [],
+  "captures": [
+    {
+      "direction": "fantasy",
+      "choice": "fantasy",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-fantasy.png",
+      "sha256": "b47c0287cd572d0e71031c29468bb2e00f819d063893c204263d94818201c631",
+      "bytes": 106735,
+      "metrics": {
+        "brand": {
+          "family": "Uncial Antiqua",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Uncial Antiqua",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Alegreya Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Alegreya Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "fantasy",
+      "choice": "fantasy--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-fantasy--alternate.png",
+      "sha256": "fd3fc2c610d8bb284432c922c26632bcf352db0c1f8e92fb5b5d751c73933f12",
+      "bytes": 111007,
+      "metrics": {
+        "brand": {
+          "family": "MedievalSharp",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "MedievalSharp",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Literata Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Literata Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "fantasy",
+      "choice": "fantasy--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-fantasy--contrast.png",
+      "sha256": "d2de0872f3b38e25a931d326db51ec710f4a7a34703a1600db839c641f2a470a",
+      "bytes": 109803,
+      "metrics": {
+        "brand": {
+          "family": "Almendra Display",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Almendra SC",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "EB Garamond Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "EB Garamond Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Source Sans 3 Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "sci-fi",
+      "choice": "sci-fi",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-sci-fi.png",
+      "sha256": "e3ff769fdfe0a49fab0c11fd0bf77f56a1ad2703a609290fc4acd437af9df19e",
+      "bytes": 98958,
+      "metrics": {
+        "brand": {
+          "family": "Orbitron Variable",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Orbitron Variable",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Space Grotesk Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "IBM Plex Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "IBM Plex Sans Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "sci-fi",
+      "choice": "sci-fi--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-sci-fi--alternate.png",
+      "sha256": "32615d1e253a26cd63524a50c05fe81f0a3ccb787b6a4389ffc942b93f45793b",
+      "bytes": 92513,
+      "metrics": {
+        "brand": {
+          "family": "Bruno Ace",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Bruno Ace",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "DM Sans Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "DM Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "sci-fi",
+      "choice": "sci-fi--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-sci-fi--contrast.png",
+      "sha256": "80bc74d0f74b402795ce802fa3d3ff5fc65e01d576c58620f27e2840d973573d",
+      "bytes": 93284,
+      "metrics": {
+        "brand": {
+          "family": "Zen Dots",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Zen Dots",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Space Grotesk Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Work Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Work Sans Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "horror",
+      "choice": "horror",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-horror.png",
+      "sha256": "d5c4f525eab3a55a225116aeebdc2b974e02465064f10834af453a4889483fa3",
+      "bytes": 119347,
+      "metrics": {
+        "brand": {
+          "family": "Nosifer",
+          "size": "56px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "84px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Nosifer",
+          "size": "96px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "144px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Archivo Variable",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Source Sans 3 Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "horror",
+      "choice": "horror--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-horror--alternate.png",
+      "sha256": "d6b16f63d5253e1f8222a90988b26963de623782cb02a2f60b2c4d558c384274",
+      "bytes": 105104,
+      "metrics": {
+        "brand": {
+          "family": "Creepster",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "72px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Creepster",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "120px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Archivo Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "IBM Plex Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "IBM Plex Sans Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "horror",
+      "choice": "horror--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-horror--contrast.png",
+      "sha256": "437294d7684f6d946e6ff6eb57718969d164dc4f4abc98e2e580418bbc2c5170",
+      "bytes": 127501,
+      "metrics": {
+        "brand": {
+          "family": "Eater",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "72px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Eater",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "120px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Work Sans Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Work Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "romantic",
+      "choice": "romantic",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-romantic.png",
+      "sha256": "a4d36d283f7556a857a477c47f1ce3a5adfd0fd23560a8d17709073cb07dfb22",
+      "bytes": 110619,
+      "metrics": {
+        "brand": {
+          "family": "Pinyon Script",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "69.6px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Pinyon Script",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "116px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Lora Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Lora Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Source Sans 3 Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "romantic",
+      "choice": "romantic--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-romantic--alternate.png",
+      "sha256": "5e50d941b58a8f1bdc2e20d3b445c006bc5d44bc213f686aef03279e600ef06e",
+      "bytes": 103274,
+      "metrics": {
+        "brand": {
+          "family": "Parisienne",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "69.6px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Parisienne",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "116px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Spectral",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Spectral",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "romantic",
+      "choice": "romantic--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-romantic--contrast.png",
+      "sha256": "381df1d53b1fd10be11dfc73ab4ca4f61a0a73d7eb944114031b7674ec696291",
+      "bytes": 112764,
+      "metrics": {
+        "brand": {
+          "family": "Great Vibes",
+          "size": "56px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "81.2px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Great Vibes",
+          "size": "96px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "139.2px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Crimson Pro Variable",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Crimson Pro Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Work Sans Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "rural",
+      "choice": "rural",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-rural.png",
+      "sha256": "d443a2bbd1fbd56037d5f6fb4c0823e689c6001c33abe2393e5e2006ee9b74be",
+      "bytes": 120503,
+      "metrics": {
+        "brand": {
+          "family": "Rye",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Rye",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Lora Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Lora Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Source Sans 3 Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "rural",
+      "choice": "rural--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-rural--alternate.png",
+      "sha256": "e0e6df9a74986c785360e65315c641e6158cdb27602c7696f387da84c51deb66",
+      "bytes": 119760,
+      "metrics": {
+        "brand": {
+          "family": "Sancreek",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Rye",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Literata Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Literata Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "rural",
+      "choice": "rural--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-rural--contrast.png",
+      "sha256": "3816c03a5e36519d35e9fc1d5f101226998645649b2306f5ab20a61cd3c4344b",
+      "bytes": 122851,
+      "metrics": {
+        "brand": {
+          "family": "Fredericka the Great",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Rye",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "EB Garamond Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "EB Garamond Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Source Sans 3 Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "urban",
+      "choice": "urban",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-urban.png",
+      "sha256": "d3e146fcb743799b036f3aba584a2be5be6fa5ed1d352759978665658b183765",
+      "bytes": 91744,
+      "metrics": {
+        "brand": {
+          "family": "Bungee",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Bungee",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Archivo Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Source Sans 3 Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "urban",
+      "choice": "urban--alternate",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-urban--alternate.png",
+      "sha256": "5c5f5a666771312e1dcd1f9a42c7d2df6eba5aeb7f91bece9556704627713304",
+      "bytes": 104251,
+      "metrics": {
+        "brand": {
+          "family": "Londrina Solid",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Londrina Solid",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "Work Sans Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "Work Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Work Sans Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    },
+    {
+      "direction": "urban",
+      "choice": "urban--contrast",
+      "path": "docs/03.product/design/font-personality/evidence/nine-axis-urban--contrast.png",
+      "sha256": "6d5386d1e77c04f7bdb65e8ce280a29c3dfd5b843d1d1a71e515453bd1034817",
+      "bytes": 114008,
+      "metrics": {
+        "brand": {
+          "family": "Sedgwick Ave Display",
+          "size": "48px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "62.4px",
+          "tracking": "normal"
+        },
+        "banner": {
+          "family": "Sedgwick Ave Display",
+          "size": "80px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "104px",
+          "tracking": "normal"
+        },
+        "heading-2": {
+          "family": "DM Sans Variable",
+          "size": "40px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "52px",
+          "tracking": "normal"
+        },
+        "paragraph": {
+          "family": "DM Sans Variable",
+          "size": "16px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "26.4px",
+          "tracking": "normal"
+        },
+        "helper": {
+          "family": "Inter Variable",
+          "size": "14px",
+          "weight": "400",
+          "style": "normal",
+          "leading": "21px",
+          "tracking": "normal"
+        }
+      },
+      "narrowRtl200Overflow": 0
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "5fbc14d56cea35e60596c72ca969b349443c6a536f74e11748eed8b3a396e61d"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/uncial-antiqua/files/uncial-antiqua-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "4aad6ac5e6726069edbaafc10323af511baca1f1c9cc2b29c3f4ec601ba06284"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "1846c307495f922d3fc00ce3c32aaaba8eefc7c348425a8244a7ffc63ddc0993"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "2431eca3ed8ed66e713cf7093d170d77a083a793a5f19a615506d63770abd973"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/medievalsharp/files/medievalsharp-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "5cc53d21f70901c28f8e749b9180d6f25c8395cabac398d5a030ecef3c35393c"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "9adbeac5b167fe5ad6c49d9e29aa0c76e2f1bb3b46bf4ebf12a9eca7d3525384"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/literata/files/literata-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "ab198d6616c7cc966f26a4a5b28a3977dc47439640f09d9b3361226bd465c404"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/almendra-display/files/almendra-display-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "bbe10a584491c34a96c4703d89c9ceb097a68487ad9f995e4647cdd2886f83b6"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/almendra-sc/files/almendra-sc-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "ce49fe4bec19d86476ab61ffc357a0678f40bd0c07ae3f983ba23c4db134f8ef"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "88603384163d301aebd5bd769832a8bfe3c9004ec24178417b9817f0ad32c63b"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "c664773f7e1d42d36326aa457becf7674236168c74cf7d74e87e5778ef7640f9"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "c25a9f9da5d9f3db1bf2a01474722dc9b377675b7bbab6d0dfda6902794fd1ed"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "4363757d2695c7633f98472855849f7c30528eba869d7968ee35b58c87cf14c1"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bruno-ace/files/bruno-ace-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "4cd2b59c64ad4b6630dd4f145e47b17a8febc2b83e90bd40925094efa7d5c21f"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "f1a235db5bcb8730707844188d35201ecdf63e56c5dcce97bab24a9c7066091d"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/zen-dots/files/zen-dots-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "1dd49afc07fb2231b2ff686cbf007725fb2742271bb1f28ebd98f22a0d817343"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/work-sans/files/work-sans-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "73468c2b5cc7c31456ee0c297ac87b2bfb7eb626bc79688dc3a320151fddcd2f"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/nosifer/files/nosifer-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "096a29714e250d9e4ebe693882a519fbad3f6a219b47e47442b29fc1c69a440a"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/creepster/files/creepster-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "899f0b2dd69f34439731f2726804a9593ba8161294e9b4a1ed4fd9f84e094470"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/eater/files/eater-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "5abca7691eeab50a51b39f318f8048f89e7100302c3389d7425c5a2c0c141556"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "3e1f69a201572cad4aabea7ccf720f093a7dbc005380b2a1b89e0b94476d3e42"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/lora/files/lora-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "ddb8c66035104e233fc024669183aad3738b6daa16deee2ebb1241bd0f98ace1"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/lora/files/lora-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/spectral/files/spectral-latin-400-italic.woff2",
+      "status": 200,
+      "sha256": "db397149a9f73fd6a41dd2fdf3314cf8a9daf0485134465cc268cac578766b71"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/parisienne/files/parisienne-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "cf3c285d1ec1ee935746c475ca71e20d9f1fc3b5d62166e2523acdd0737e239c"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/spectral/files/spectral-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "cf8daee3b83c1e662196c6e34e444bc41344d54bfeb4fb5351e197de6ce94539"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/spectral/files/spectral-latin-700-normal.woff2",
+      "status": 200,
+      "sha256": "5276f202cce67e8caa9f697800e11cfc9d708da67d47f6f5507dcadcf1e11c11"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-normal.woff2",
+      "status": 200,
+      "sha256": "20ce4189b9e41b3439a2a36dd63deff44b6d91182532202cb96b65521b4a3c23"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-italic.woff2",
+      "status": 200,
+      "sha256": "b3faa8f9ce36db53253e11fb107d77b983150c5c21dc8fcf3906234530ab69f2"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rye/files/rye-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "00de26ff9e435fb8f9e3ad15877f9deb4b70f3945ae0abcf7f0ed278d593014b"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/sancreek/files/sancreek-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "e653a9e25ddf39934c3f22be285e8f53ed056abe3d27396922db289c718ade3a"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/fredericka-the-great/files/fredericka-the-great-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "1375ac69dc481d77cd150b7c72029c4e6383c5bd9751ca5b55993b0cccae2eb4"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bungee/files/bungee-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "126eec706b7931682dbcf6c6efc274132c603f181fbf912678e6cfeb341e721b"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "7ad0db37df9a924eb0fb15f3814f8e9fdf0273fac6cd78292b00582bafa0c634"
+    },
+    {
+      "url": "http://127.0.0.1:5185/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/sedgwick-ave-display/files/sedgwick-ave-display-latin-400-normal.woff2",
+      "status": 200,
+      "sha256": "33a12de3b608a011d3caad5bfd4e529f0f8d177cc5ba184c68ed6ba998fe02dc"
+    }
+  ]
+}

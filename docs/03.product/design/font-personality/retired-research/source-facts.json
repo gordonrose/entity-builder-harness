@@ -1,0 +1,179 @@
+{
+  "schema": "kanbien.font-evidence/v1",
+  "fonts": [
+    {
+      "id": "bodoni-moda",
+      "assetSha256": "192ae876c21d9258d096a526dad5bddf37f0daa69cfe943cae5f6be5a52adda2",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/DESCRIPTION.en_us.html",
+        "sha256": "87ca8a210b55573b23b69c8483997ca009109ebc44bb3db6fb10843a001efe41",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "bodoni-lineage",
+          "summary": "The project identifies this family as an interpretation of Bodoni; this is lineage evidence, not a measured era response.",
+          "quote": "a no-compromises Bodoni family"
+        }
+      ]
+    },
+    {
+      "id": "caveat",
+      "assetSha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/DESCRIPTION.en_us.html",
+        "sha256": "126e3d28a4271a3b15c600e45ebcfe425999718b47f9819c61950366d690a7ac",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "handwritten",
+          "summary": "The author describes handwritten construction and contextual letter alternation for natural annotation and body text.",
+          "quote": "handwriting type family"
+        }
+      ]
+    },
+    {
+      "id": "kablammo",
+      "assetSha256": "63672a05390a721d70c6fe7923467c06ce3b83e1897babe343e6d8d4b5f62674",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kablammo/DESCRIPTION.en_us.html",
+        "sha256": "887dcc56694d4eb26d68184f68a3bbc9a4a153a12727ecd218f89afda9d9f669",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "maximalist-intent",
+          "summary": "The description explicitly names maximalist ornament as an inspiration.",
+          "quote": "maximalist curly doodad designs"
+        },
+        {
+          "kind": "cartoon-reference",
+          "summary": "The stated references include cartoons and toys from the 1990s.",
+          "quote": "cartoons and toys"
+        },
+        {
+          "kind": "experimental",
+          "summary": "The project explicitly describes an experimental design.",
+          "quote": "experimental variable font"
+        }
+      ]
+    },
+    {
+      "id": "oi",
+      "assetSha256": "6417013e90278f69ecbb7d1ac2c9a08ba780d31dae388b22d276ea8495ae4d70",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/oi/DESCRIPTION.en_us.html",
+        "sha256": "35e553f7fbbfb2d10a5d620bac124d9d154b686867a5d7ae3b08fe427bb049d3",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "nineteenth-century-reference",
+          "summary": "The stated slab-serif references include Caslon Ionic (1844) and Clarendon (1845).",
+          "quote": "Caslon’s Ionic in 1844 and Clarendon by Fann Street Foundry in 1845"
+        },
+        {
+          "kind": "whimsical-intent",
+          "summary": "The project presents an intentionally whimsical, attention-seeking display voice.",
+          "quote": "whimsical loudmouth attention seeker"
+        },
+        {
+          "kind": "loud-display",
+          "summary": "The stated purpose is conspicuous, very heavy display lettering.",
+          "quote": "ultra-fat display typeface"
+        }
+      ]
+    },
+    {
+      "id": "uncial-antiqua",
+      "assetSha256": "4aad6ac5e6726069edbaafc10323af511baca1f1c9cc2b29c3f4ec601ba06284",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/uncialantiqua/DESCRIPTION.en_us.html",
+        "sha256": "268c647b1e821361ed66829f2fc6aa05fcaea5da4ce1cc8be29dcc65d4543b30",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "uncial-reference",
+          "summary": "The author identifies Uncial and Half Uncial construction as retained source vocabularies.",
+          "quote": "Uncial and Half Uncial letterforms"
+        }
+      ]
+    },
+    {
+      "id": "zen-dots",
+      "assetSha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zendots/DESCRIPTION.en_us.html",
+        "sha256": "3f5f815ff3cf7467d464ca621436a5180ca6c5f01b602aa8d6801ee51c60a781",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "science-fiction-intent",
+          "summary": "The description explicitly states futuristic intent informed by science-fiction cinema.",
+          "quote": "designed with a futuristic vision"
+        }
+      ]
+    },
+    {
+      "id": "quantico",
+      "assetSha256": "93e051a858871edb3ae5f429957710e1fd61737f138600b5f7bef481b06f8cf6",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/quantico/DESCRIPTION.en_us.html",
+        "sha256": "a7556fa0b6d9786c0a0efd94095814d6f69d88cbf988b7814cb887e3abd0f917",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "military-reference",
+          "summary": "The author identifies old beer packaging and military lettering as references, not science-fiction intent.",
+          "quote": "inspired by old beer packaging and military lettering"
+        },
+        {
+          "kind": "straight-line-claim",
+          "summary": "The description states angular construction using straight lines.",
+          "quote": "completely straight lines"
+        }
+      ]
+    },
+    {
+      "id": "megrim",
+      "assetSha256": "c161cb25627927f4d686d2b2fff1686101c2719edcfb9d77830fe15c59620bfe",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/megrim/DESCRIPTION.en_us.html",
+        "sha256": "ee9d51aedc19987f4f801a0a037a388a9e9b1f5a064b20d5cac8050870ef2cb4",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "experimental",
+          "summary": "The author describes experimental lettering with stylistic alternates, without identifying a historical period or a futuristic intention.",
+          "quote": "experimental font"
+        }
+      ]
+    },
+    {
+      "id": "dm-sans",
+      "assetSha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DESCRIPTION.en_us.html",
+        "sha256": "f262e10129f274ada6f05a77ecb83539297e3fa9087a56aec5d11cb3335e81c6",
+        "reviewedOn": "2026-11-06"
+      },
+      "facts": [
+        {
+          "kind": "small-text-intent",
+          "summary": "The project describes a geometric sans intended for smaller text sizes.",
+          "quote": "intended for use at smaller text sizes"
+        },
+        {
+          "kind": "low-contrast-claim",
+          "summary": "The description characterises the design as low contrast; this extractor does not yet measure stroke contrast.",
+          "quote": "low-contrast geometric sans serif design"
+        }
+      ]
+    }
+  ]
+}

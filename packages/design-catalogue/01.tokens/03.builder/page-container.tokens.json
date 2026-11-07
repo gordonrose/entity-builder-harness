@@ -1,0 +1,15 @@
+{
+  "container.padding.inline": {
+    "$type": "dimension",
+    "$value": "{layout.page.gutter}"
+  },
+  "container.maximum.reading": {
+    "$type": "dimension",
+    "$value": "{layout.container.reading-max}"
+  },
+  "container.maximum.wide": {
+    "$type": "dimension",
+    "$value": "{layout.container.wide-max}"
+  }
+}
+

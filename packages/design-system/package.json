@@ -1,0 +1,22 @@
+{
+  "name": "@kanbien/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {"types": "./dist/index.d.ts", "default": "./dist/index.js"},
+    "./compiler": {"types": "./dist/compiler/index.d.ts", "default": "./dist/compiler/index.js"},
+    "./styles.css": "./styles.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "tsx --tsconfig tsconfig.check.json --test tests/runtime.test.tsx",
+    "test:boundaries": "node --test tests/package-boundaries.test.mjs",
+    "check": "npm run build && npm run typecheck && npm test && npm run test:boundaries",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "peerDependencies": {"react": "^19.3.1"},
+  "devDependencies": {"react": "19.3.1", "react-dom": "19.3.1"}
+}

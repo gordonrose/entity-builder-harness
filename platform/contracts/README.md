@@ -28,7 +28,8 @@ registered contributions, not app-internal files.
 
 ## Source map
 
-The package's only public import is `@kanbien/platform-contracts`. Its
+The server contract import is `@kanbien/platform-contracts`. A separate pure
+`@kanbien/platform-contracts/frontend` entry owns [browser registrations](src/frontend-app.guide.md). Its
 `src/index.ts` barrel deliberately re-exports the approved contracts below; it
 does not create public topic subpath imports. The topic files make the internal
 responsibilities easier to scan while preserving that one package boundary.

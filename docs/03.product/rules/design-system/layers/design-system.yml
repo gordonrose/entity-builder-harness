@@ -4,7 +4,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-07"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -33,6 +33,8 @@ description: >
 applies_to:
   paths:
     - "packages/design-system/**"
+    - "packages/design-catalogue/**"
+    - "products/*/design/**"
 
 related_rulesets:
   - docs/06.shared/rules/concerns/ci-quality.yml
@@ -169,7 +171,7 @@ rules:
       values, semantic tokens name roles, and builder tokens define
       component/pattern construction decisions.
     must:
-      - "Store foundation, semantic, builder, schema, and generated token artifacts under packages/design-system/tokens/**."
+      - "Keep shared semantic contracts/generic compilation in packages/design-system; catalogue assets/assessments/starting recipes in packages/design-catalogue; selected configurations and outputs in products/<id>/design, as governed by product-owned-designs.v1.md."
       - "Use semantic tokens for application-facing intent such as color.action.primary.bg instead of raw foundation token values."
       - "Keep builder tokens private to the design system package unless an explicit customization surface exposes them."
       - "Generate CSS variables, TypeScript types, token names, and token documentation from token source data."
@@ -181,6 +183,18 @@ rules:
       When a product wants a visual value, map the product intent to semantic
       tokens. Application extension tokens may exist, but they should map back
       to semantic tokens wherever possible.
+
+  - id: design-system.product-owned-registry
+    title: Products supply compiled designs; shared rendering is catalogue-neutral
+    severity: error
+    must:
+      - "Inject a product-owned validated runtime registry; shared components must not enumerate customer design IDs."
+      - "Keep catalogue assessments and all-family font payloads out of production brochure runtime dependencies."
+      - "Use product-owned browser bootstraps and public app modules; keep backend mounts and browser registrations distinct."
+      - "Use changed-surface verification: inspection chrome does not trigger full catalogue/profile matrices."
+    must_not:
+      - "Do not import catalogue, product or app modules from shared design-system runtime."
+      - "Do not import the composing product root from a browser app module."
 
   - id: design-system.resolvers-generate-safe-artifacts
     title: Resolvers generate safe runtime artifacts
@@ -229,7 +243,7 @@ rules:
       - "Let patterns depend on primitives, generated token contracts, CSS variables, small class-name utilities, and accessibility helpers."
       - "Keep design-system designers, front-end architects, and accessibility specialists involved in pattern ownership."
     must_not:
-      - "Do not put application routes, API clients, domain-specific copy, business state machines, product-specific data models, or workflow-specific patterns in packages/design-system/patterns/**."
+      - "Do not put application routes, API clients, domain-specific copy, business state machines, product-specific data models, or workflow-specific patterns in packages/design-system/06.patterns/**."
       - "Do not put highly domain-specific UX such as InvoiceDisputeResolutionEmptyState in the design system."
     agent_guidance: >
       If a pattern names a business domain or workflow, move it to the owning

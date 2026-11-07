@@ -1,0 +1,3 @@
+.ds-design, .ds-design *, .ds-design *::before, .ds-design *::after { box-sizing: border-box; }
+.ds-design { min-inline-size: 0; }
+

@@ -4,7 +4,7 @@ id: deploy.standards.declaration-coverage
 version: 2
 status: active
 created_on: "2026-10-06"
-updated_on: "2026-10-26"
+updated_on: "2026-11-07"
 layer: 04.deploy
 domain: deployment.declaration-coverage
 disciplines:
@@ -124,6 +124,22 @@ expensive work. New scopes inherit the same checks through their declarations.
 
 
 ## Discovery and automatic enforcement
+
+The source census may classify literal `vite build` as local frontend tooling,
+binding an unambiguous package-local `vite.config.*` source when present. This
+supports the discovered js/ts/mjs/mts/cjs/cts config extensions and fingerprints
+those physical sources, including their declared effects. It
+does not establish publication, runtime deployment or provider authority.
+The additional supported form is exactly `vite build --config <literal-path>`.
+Resolve the config relative to the command's package directory, require an
+existing physical vite.config.js/ts/mjs/mts/cjs/cts beneath the repository, and
+fingerprint it. Reject missing files, escapes, dynamic arguments and other
+options. This permits product-owned frontend roots without granting delivery.
+Other Vite commands/arguments remain unsupported until separately governed.
+Explicit single-workspace npm aliases resolve a unique discovered package name
+or confined package path; missing, ambiguous, dynamic or cyclic targets fail.
+Consequential effects in a bound config still require the normal delivery chain.
+Regression tests must cover those rejections alongside ordinary local builds.
 
 Declared consequential effects override filename-based fixture heuristics.
 Public package wrappers and aliases inherit the delivery requirement of each

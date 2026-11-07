@@ -1,0 +1,6 @@
+@layer ds-base, ds-layout, ds-typography;
+@import "./03.foundations/base.css" layer(ds-base);
+@import "./07.components/PageContainer/PageContainer.css" layer(ds-layout);
+@import "./05.primitives/Grid/Grid.css" layer(ds-layout);
+@import "./06.patterns/layout/compositions.css" layer(ds-layout);
+@import "./06.patterns/typography/typography.css" layer(ds-typography);

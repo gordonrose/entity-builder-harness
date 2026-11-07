@@ -1,0 +1,1789 @@
+{
+  "schema": "kanbien.font-personality/v1",
+  "rubricRevision": 1,
+  "briefRevision": 2,
+  "context": {
+    "id": "english-latin-saas-v1",
+    "audience": "English-reading SaaS users; provisional review context, not user research.",
+    "category": "General SaaS marketing and product text.",
+    "conventionBaseline": "Routine SaaS headlines and labels use familiar proportional sans construction; compare Inter and DM Sans, not every industry or culture.",
+    "comparisons": [
+      "inter",
+      "dm-sans"
+    ]
+  },
+  "specimen": {
+    "id": "font-personality-v1",
+    "brand": "Common Ground",
+    "banner": "Make room for what matters.",
+    "heading": "A considered next step",
+    "reading": "Good ideas deserve a place to grow. Clear words help people understand what comes next. Compare familiar words, open spaces, punctuation, and the rhythm of each line. Personality can make an invitation distinctive; sustained reading must remain comfortable.",
+    "interface": "Project name / INV-017 / 1,024.50 / I l 1 O 0",
+    "sizes": {
+      "brand": 48,
+      "banner": 64,
+      "heading": 32,
+      "reading": 16,
+      "interface": 14
+    }
+  },
+  "fonts": [
+    {
+      "id": "lora",
+      "assessment": null
+    },
+    {
+      "id": "playfair-display",
+      "assessment": null
+    },
+    {
+      "id": "inter",
+      "assessment": null
+    },
+    {
+      "id": "source-sans-3",
+      "assessment": null
+    },
+    {
+      "id": "space-grotesk",
+      "assessment": null
+    },
+    {
+      "id": "jetbrains-mono",
+      "assessment": null
+    },
+    {
+      "id": "cinzel",
+      "assessment": null
+    },
+    {
+      "id": "bodoni-moda",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "192ae876c21d9258d096a526dad5bddf37f0daa69cfe943cae5f6be5a52adda2"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Editorial serif branding is familiar in some categories but not the plain general SaaS baseline.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "disruptive": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "High contrast and formal serif rhythm depart from the selected SaaS convention, without experimental glyph construction.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "rational": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Controlled vertical rhythm offers a little discipline, but visual refinement dominates explanatory utility.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "emotional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Stroke contrast offers a modest expressive accent, not an intimate or gestural emotional extreme.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "minimalist": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "A small repertoire and unornamented arrangement can support restraint, while sharp contrast keeps a strong display voice.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "maximalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Theatrical contrast supplies a limited accent, but no ornamental or layered abundance is visible.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "authoritative": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Upright high-contrast forms and deliberate serif rhythm project formal status and composure.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "approachable": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Fine curves offer some softness, but the polished formal register maintains distance.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "historical": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "The pronounced historical-print vocabulary is a strong classical/editorial reference, less overtly period-specific than Uncial.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "futuristic": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "No speculative modular or synthetic future-world construction is present.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "serious": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Controlled posture and restrained gestures strongly support a solemn, formal display register.",
+            "caveat": "Formal editorial is not automatically authoritative or historically extreme; fine hairlines need actual small-size and rendering checks."
+          },
+          "playful": {
+            "score": 0,
+            "confidence": "high",
+            "reason": "Across both copy sets at 48/64/32px, controlled upright serifs, stable rhythm and restrained curves contribute no useful graphical joke or bounce; contrast with Caveat, Oi and Kablammo makes the absence consistent.",
+            "caveat": "High is scoped to this 400-normal display specimen, not every Bodoni treatment. Contrast or elegance alone is not play; expressive composition could change the result."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Formal editorial identity at 48px; inspect hairlines in the intended rendering environment."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Refined short display at 64px; the high contrast is the intended visual cue."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "The inspected 32px heading works as editorial display; smaller levels remain unassessed."
+          },
+          "reading": {
+            "status": "restricted",
+            "reason": "Normal 16px editorial copy is readable but delicate; long-task reading and other optical instances need more evidence."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "Fine strokes and delicate numbers make this 14px default a poor general control-text choice."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Strong thick/thin stroke contrast, fine hairlines and upright serif rhythm create a formal editorial display.",
+            "At 16px and especially 14px the thin strokes are much less robust than in DM Sans; the plain paragraph is readable but delicate.",
+            "The author identifies a digital Bodoni interpretation with weights and optical sizes; only the bundled normal 400 default is examined here.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/bodoni-moda-pass-1.png",
+              "sha256": "d8db4e0a0c69a3c53c443f12a1cfc338387de1a50c0923f3a824e9ba798808e1"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/bodoni-moda-pass-2.png",
+              "sha256": "d8db4e0a0c69a3c53c443f12a1cfc338387de1a50c0923f3a824e9ba798808e1"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/bodoni-moda.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: playful 0/100, high: Repeated absence is visible against mild and defining play comparators, rather than inferred from the Serious score. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "eb-garamond",
+      "assessment": null
+    },
+    {
+      "id": "cormorant-garamond",
+      "assessment": null
+    },
+    {
+      "id": "literata",
+      "assessment": null
+    },
+    {
+      "id": "newsreader",
+      "assessment": null
+    },
+    {
+      "id": "unbounded",
+      "assessment": null
+    },
+    {
+      "id": "syne",
+      "assessment": null
+    },
+    {
+      "id": "bricolage-grotesque",
+      "assessment": null
+    },
+    {
+      "id": "anybody",
+      "assessment": null
+    },
+    {
+      "id": "orbitron",
+      "assessment": null
+    },
+    {
+      "id": "recursive",
+      "assessment": null
+    },
+    {
+      "id": "nunito",
+      "assessment": null
+    },
+    {
+      "id": "atkinson-hyperlegible-next",
+      "assessment": null
+    },
+    {
+      "id": "archivo",
+      "assessment": null
+    },
+    {
+      "id": "caveat",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Handwritten accents are familiar, but they are not the general SaaS baseline's main identity construction.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "disruptive": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "A personally written main banner visibly departs from routine corporate SaaS display without radical glyph puzzles.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "rational": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Loose pen rhythm does not contribute a strong analytical or evidence-led presentation.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "emotional": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Personal pen gestures and irregular handwriting strongly support human feeling and an intimate invitation.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "minimalist": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "A single spare pen line supports some visual economy, while gesture keeps it from becoming austere.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "maximalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Varied strokes provide a light accent rather than abundant ornament or theatrical formal layering.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "authoritative": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Casual handwriting directly weakens ceremonial expert distance.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "approachable": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "The personally written note-like voice strongly supports a peer-level invitation.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "historical": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Pen writing provides a weak traditional accent, without a recognisable classical-period vocabulary.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "futuristic": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Organic handwriting offers no useful speculative engineered construction here.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "serious": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Natural note-like rhythm can carry sincere copy, but does not make solemnity dominant.",
+            "caveat": "Emotional and approachable are stronger than playful; handwriting should not be treated as automatically historical or suitable for task text."
+          },
+          "playful": {
+            "score": 25,
+            "confidence": "high",
+            "reason": "Across both copy sets at 48/64/32px, pen variation and a slightly wandering baseline add a weak lively accent; unlike Oi and Kablammo, graphical mischief does not become a supporting display theme.",
+            "caveat": "Natural handwriting primarily supports personal tone here, not automatic playfulness. Other alternates, weights, copy or layout could be more playful."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Short personal/note-like identity at 48px; actual-name recognition still matters."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short intimate invitations at 64px; not every emotional message needs handwriting."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Expressive short 32px headings or annotations, not a general product hierarchy."
+          },
+          "reading": {
+            "status": "restricted",
+            "reason": "Short personal notes at 16px; the light irregular sample is not validated for sustained SaaS task reading."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "Handwritten rhythm and light 14px details reduce routine label/number scanning dependability."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Loose slant, connected-looking pen gestures and varied handwritten rhythm make display words feel personally written.",
+            "At 16px the normal paragraph becomes light and note-like; the 14px task label is noticeably less robust than DM Sans.",
+            "The author describes natural handwriting and contextual variations. This is a normal-style handwritten face, not a requested italic font.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/caveat-pass-1.png",
+              "sha256": "04390a6902a19d8d754e32ff33fddbdbdb761f7a7e1af8c069ad19e87ea23b7f"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/caveat-pass-2.png",
+              "sha256": "04390a6902a19d8d754e32ff33fddbdbdb761f7a7e1af8c069ad19e87ea23b7f"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/caveat.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: playful 25/100, high: The weak-contribution anchor fits both samples against quiet DM Sans and overt Oi/Kablammo; the earlier 50 over-weighted informality. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "dancing-script",
+      "assessment": null
+    },
+    {
+      "id": "abril-fatface",
+      "assessment": null
+    },
+    {
+      "id": "alfa-slab-one",
+      "assessment": null
+    },
+    {
+      "id": "fraunces",
+      "assessment": null
+    },
+    {
+      "id": "dm-serif-display",
+      "assessment": null
+    },
+    {
+      "id": "italiana",
+      "assessment": null
+    },
+    {
+      "id": "marcellus",
+      "assessment": null
+    },
+    {
+      "id": "gloock",
+      "assessment": null
+    },
+    {
+      "id": "gravitas-one",
+      "assessment": null
+    },
+    {
+      "id": "bevan",
+      "assessment": null
+    },
+    {
+      "id": "yeseva-one",
+      "assessment": null
+    },
+    {
+      "id": "rye",
+      "assessment": null
+    },
+    {
+      "id": "sancreek",
+      "assessment": null
+    },
+    {
+      "id": "anton",
+      "assessment": null
+    },
+    {
+      "id": "archivo-black",
+      "assessment": null
+    },
+    {
+      "id": "bebas-neue",
+      "assessment": null
+    },
+    {
+      "id": "bungee",
+      "assessment": null
+    },
+    {
+      "id": "bungee-inline",
+      "assessment": null
+    },
+    {
+      "id": "bungee-shade",
+      "assessment": null
+    },
+    {
+      "id": "limelight",
+      "assessment": null
+    },
+    {
+      "id": "monoton",
+      "assessment": null
+    },
+    {
+      "id": "graduate",
+      "assessment": null
+    },
+    {
+      "id": "russo-one",
+      "assessment": null
+    },
+    {
+      "id": "righteous",
+      "assessment": null
+    },
+    {
+      "id": "vast-shadow",
+      "assessment": null
+    },
+    {
+      "id": "monsieur-la-doulaise",
+      "assessment": null
+    },
+    {
+      "id": "italianno",
+      "assessment": null
+    },
+    {
+      "id": "lobster",
+      "assessment": null
+    },
+    {
+      "id": "oleo-script",
+      "assessment": null
+    },
+    {
+      "id": "sedgwick-ave-display",
+      "assessment": null
+    },
+    {
+      "id": "covered-by-your-grace",
+      "assessment": null
+    },
+    {
+      "id": "kalam",
+      "assessment": null
+    },
+    {
+      "id": "amatic-sc",
+      "assessment": null
+    },
+    {
+      "id": "unifrakturcook",
+      "assessment": null
+    },
+    {
+      "id": "pirata-one",
+      "assessment": null
+    },
+    {
+      "id": "modak",
+      "assessment": null
+    },
+    {
+      "id": "shrikhand",
+      "assessment": null
+    },
+    {
+      "id": "lilita-one",
+      "assessment": null
+    },
+    {
+      "id": "changa-one",
+      "assessment": null
+    },
+    {
+      "id": "fascinate",
+      "assessment": null
+    },
+    {
+      "id": "fascinate-inline",
+      "assessment": null
+    },
+    {
+      "id": "henny-penny",
+      "assessment": null
+    },
+    {
+      "id": "rubik-glitch",
+      "assessment": null
+    },
+    {
+      "id": "rubik-dirt",
+      "assessment": null
+    },
+    {
+      "id": "rubik-wet-paint",
+      "assessment": null
+    },
+    {
+      "id": "rubik-puddles",
+      "assessment": null
+    },
+    {
+      "id": "rubik-moonrocks",
+      "assessment": null
+    },
+    {
+      "id": "rubik-vinyl",
+      "assessment": null
+    },
+    {
+      "id": "rubik-mono-one",
+      "assessment": null
+    },
+    {
+      "id": "press-start-2p",
+      "assessment": null
+    },
+    {
+      "id": "wallpoet",
+      "assessment": null
+    },
+    {
+      "id": "stalinist-one",
+      "assessment": null
+    },
+    {
+      "id": "black-ops-one",
+      "assessment": null
+    },
+    {
+      "id": "fredericka-the-great",
+      "assessment": null
+    },
+    {
+      "id": "frijole",
+      "assessment": null
+    },
+    {
+      "id": "jolly-lodger",
+      "assessment": null
+    },
+    {
+      "id": "nosifer",
+      "assessment": null
+    },
+    {
+      "id": "courier-prime",
+      "assessment": null
+    },
+    {
+      "id": "kablammo",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "63672a05390a721d70c6fe7923467c06ce3b83e1897babe343e6d8d4b5f62674"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Illustrated irregular capitals depart from the stated plain proportional-sans SaaS baseline.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "disruptive": {
+            "score": 100,
+            "confidence": "medium",
+            "reason": "Curling interior marks and nonuniform letter construction dominate the same banner copy, unlike DM Sans.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "rational": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Ornament competes with systematic scanning rather than making an analytical signal.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "emotional": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Buoyant drawn gestures strongly support a celebratory invitation, though copy must supply feeling and purpose.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "minimalist": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Every prominent word contains competing internal decoration, so it is not a restrained display contribution.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "maximalist": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Multiple curls, dots and irregular silhouettes create conspicuous richness beyond a merely heavy weight.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "authoritative": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Toy-like gestures undermine the formal expert distance sought by this endpoint.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "approachable": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Buoyant forms can invite social openness, but the toy register may feel childish rather than peer-level.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "historical": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Decorative retro-play references are a weak period accent, not an unmistakable classical or manuscript vocabulary.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "futuristic": {
+            "score": 0,
+            "confidence": "high",
+            "reason": "Both display copy sets retain organic curls, interior dots and toy-like silhouettes without a coherent engineered or speculative-world vocabulary; contrast with Zen Dots, Quantico and Megrim confirms novelty alone is insufficient.",
+            "caveat": "This is the bundled static 400-normal instance, not Morph animation or every synthetic treatment. A cartoon can depict the future without its lettering supplying this endpoint."
+          },
+          "serious": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "The deliberately comic silhouettes contradict solemn composure in this sample.",
+            "caveat": "Strong maximalist and playful spillover; do not mistake humorous lettering for general approachability or use it for task text."
+          },
+          "playful": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Illustrated curls, dots and irregular toy-like shapes dominate brand, banner and heading in both copy sets; visual play remains defining without relying on the words' meaning.",
+            "caveat": "Only the static default is inspected. Defining display play does not make decorated small reading or interface text suitable."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Short playful identity at 48px; ornamental recognition and the actual name require review."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short campaigns at 64px; decoration becomes crowded in longer headlines."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Expressive short heading at 32px only; not a general six-level product hierarchy."
+          },
+          "reading": {
+            "status": "unsuitable",
+            "reason": "Interior dots and curls crowd the 16px paragraph and disrupt steady word recognition."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "The 14px label and number sample is too ornamented for routine control scanning."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kablammo/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "The static 400 sample has chunky irregular silhouettes, interior dots and curling ornaments; prominent words read as illustrated lettering.",
+            "At 16px and 14px the ornament competes with counters and punctuation; the normal compact label is visibly busy.",
+            "The author describes cartoon/toy and decorative late-twentieth-century references; this review uses only the bundled static default, not Morph animation.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/kablammo-pass-1.png",
+              "sha256": "259e2d64a31a9f67516dd7575c5f14417f6a25d1dff9ba2dab25aba25a3d7f2d"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/kablammo-pass-2.png",
+              "sha256": "259e2d64a31a9f67516dd7575c5f14417f6a25d1dff9ba2dab25aba25a3d7f2d"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/kablammo.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: futuristic 0/100, high: Consistent lack of the defined future-world cues across samples and distinct future comparators supports high assessor confidence for zero, not a universal absence claim. playful 100/100, high: The existing high judgment survives changed copy and direct comparison with weak, supporting and defining play examples. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "oi",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "6417013e90278f69ecbb7d1ac2c9a08ba780d31dae388b22d276ea8495ae4d70"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Swollen irregular slab construction is far from the chosen restrained SaaS baseline.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "disruptive": {
+            "score": 100,
+            "confidence": "medium",
+            "reason": "Unusually broad, bulging silhouettes make a strong category-breaking impression on unchanged headline copy.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "rational": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Dense counters and uneven mass do not usefully signal analytical utility.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "emotional": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Exaggerated exuberance can support celebration and attention, though that is not necessarily emotional identification.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "minimalist": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Crowded black shapes and exaggerated proportions directly resist visual quietness.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "maximalist": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Tiny counters, swelling slabs and uneven silhouettes create theatrical abundance, not merely a heavier conventional heading.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "authoritative": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Heavy mass can add some command, but irregular exuberance undermines formal expert distance.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "approachable": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Buoyant forms can feel welcoming, though their loudness may also feel overwhelming.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "historical": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Recognisable slab-derived construction supplies historical resonance, softened by conspicuous contemporary exaggeration.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "futuristic": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "The swollen organic forms do not contribute an engineered speculative-world reference.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "serious": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Exaggeration and exuberant mass oppose the composed solemnity of this endpoint.",
+            "caveat": "Abundance and humour are clearer than authority or warmth; historical influence is not the same as a dominant historical extreme."
+          },
+          "playful": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Bulging slab forms, compressed counters and cartoon-like swelling dominate both 48/64/32px copy sets; their visual humour is defining beside DM Sans and Caveat even without Kablammo's interior illustration.",
+            "caveat": "Mass alone is not humour: the judgment rests on distorted contours and swelling. Short display only; no new small-text suitability or general friendliness claim."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Very short exuberant identity at 48px; dense counters and word length need inspection."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short theatrical banners at 64px with deliberately generous space."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Short emphatic 32px headings only, not repeated dense product hierarchies."
+          },
+          "reading": {
+            "status": "unsuitable",
+            "reason": "The 16px paragraph forms a dense irregular band that impedes steady reading."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "Bulky counters and packed 14px numbers are not suitable for general SaaS controls."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oi/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Bulging slab-derived shapes, tiny counters and irregular heavy silhouettes crowd the line with conspicuous visual mass.",
+            "At 16px the paragraph becomes a dense uneven band; the 14px identifier/number sample loses easy separation.",
+            "The author names slab-serif historical influences and deliberate exaggeration; this is a contemporary interpretation, not a literal period font.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/oi-pass-1.png",
+              "sha256": "e1673e06b214520788490c1bf390bace712426d2b5b3204361f6691c1cf32961"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/oi-pass-2.png",
+              "sha256": "e1673e06b214520788490c1bf390bace712426d2b5b3204361f6691c1cf32961"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/oi.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: playful 100/100, high: Both samples show defining graphical exaggeration. The earlier 75 incorrectly treated Kablammo-like internal decoration as necessary for the 100 anchor. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "almendra-display",
+      "assessment": null
+    },
+    {
+      "id": "almendra-sc",
+      "assessment": null
+    },
+    {
+      "id": "uncial-antiqua",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "4aad6ac5e6726069edbaafc10323af511baca1f1c9cc2b29c3f4ec601ba06284"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "A manuscript-derived identity is outside the named contemporary SaaS sans baseline.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "disruptive": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Signature Uncial construction creates a conspicuous category departure, although it would be conventional in a historical category.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "rational": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Repeated pen-derived rhythm supplies some order but is not an immediately analytical voice.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "emotional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Curving pen strokes provide a modest human gesture, without a strongly intimate or dramatic display.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "minimalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Distinctive terminals and case shapes resist pure reduction even in a one-weight treatment.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "maximalist": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "There is considerable formal detail, but no profusion of competing ornaments like Kablammo.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "authoritative": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Composed, ceremonial word shapes can support formal status; history alone does not establish expertise.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "approachable": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Bowed forms soften the voice slightly, but manuscript ceremony keeps social distance.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "historical": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Uncial shapes and the manuscript-like word silhouette provide a clear historical reference rather than a mildly bookish serif.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "futuristic": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "The inspected shapes evoke manuscript traditions rather than a speculative engineered future.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "serious": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "The display rhythm remains ceremonial and composed without comic distortion.",
+            "caveat": "Historical is the clearest signal; authority, seriousness and category disruption depend on context and must not be inferred from age alone."
+          },
+          "playful": {
+            "score": 25,
+            "confidence": "high",
+            "reason": "Across both display copy sets, curved calligraphic shapes supply a weak lively accent, but an orderly formal rhythm persists; unlike Oi or Kablammo, graphical play is not a supporting theme.",
+            "caveat": "Unfamiliar or historical shapes are not automatically playful or serious. This weak contribution is independently assessed, not subtracted from Historical."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Historical identities at 48px; confirm unfamiliar letter shapes in the actual name."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short period-oriented display at 64px; avoid imposing it on every marketing sentence."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Historical section headings at 32px; smaller hierarchy levels were not assessed."
+          },
+          "reading": {
+            "status": "restricted",
+            "reason": "Short historical excerpts only; period letter shapes alter steady SaaS paragraph recognition at 16px."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "Unfamiliar manuscript shapes add unnecessary recognition work to the 14px functional label."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/uncialantiqua/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Uncial-derived rounded and bowed shapes, distinctive capitals and manuscript-like terminals are dominant at 48/64px.",
+            "The 16px paragraph is recognisable but unfamiliar letter shapes impose a period texture on every word; 14px labels lose ordinary scanning rhythm.",
+            "The author identifies a hybrid of Uncial and Half-Uncial construction; this supports the historical-form observation, not a universal personality claim.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/uncial-antiqua-pass-1.png",
+              "sha256": "4f0c288f0d04748341ecf84964938b21d1f9d48cc00fde30c7f2128aece13ddd"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/uncial-antiqua-pass-2.png",
+              "sha256": "4f0c288f0d04748341ecf84964938b21d1f9d48cc00fde30c7f2128aece13ddd"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/uncial-antiqua.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: playful 25/100, high: The weak-contribution anchor is consistent across neutral copy and contrasts with quiet DM Sans, mild Caveat and defining Oi/Kablammo. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "medievalsharp",
+      "assessment": null
+    },
+    {
+      "id": "im-fell-english-sc",
+      "assessment": null
+    },
+    {
+      "id": "astloch",
+      "assessment": null
+    },
+    {
+      "id": "metal-mania",
+      "assessment": null
+    },
+    {
+      "id": "new-rocker",
+      "assessment": null
+    },
+    {
+      "id": "zen-dots",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "It is recognisable in technology branding, but atypical of the plain SaaS baseline used here.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "disruptive": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Wide constructed joins and squared curves noticeably overturn ordinary proportional-sans display rhythm.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "rational": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Orderly engineered forms support a technical argument, but science-fiction styling alone is not evidence-led persuasion.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "emotional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "The stylisation offers atmosphere, with little intimate or organic gesture in these words.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "minimalist": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "A consistent construction keeps some restraint, though extended forms are conspicuous rather than visually quiet.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "maximalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "There is a strong silhouette but little internal ornament or layered variety.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "authoritative": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Decisive engineered shapes can support a technical expert voice, without establishing institutional authority.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "approachable": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Open counters help recognition, but engineered distance offers little immediate peer-level invitation.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "historical": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "No manuscript, inscriptional or historical-print construction dominates this specimen.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "futuristic": {
+            "score": 100,
+            "confidence": "high",
+            "reason": "Broad extended proportions and repeated engineered, segmented forms make a constructed speculative voice defining in both display copy sets, more emphatically than Quantico's industrial rhythm or Megrim's skeletal experiment.",
+            "caveat": "Science-fiction author intent supports provenance, not measured audience agreement. This is one 400-normal instance and does not establish small-text suitability."
+          },
+          "serious": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Controlled construction offers composure, without enough solemnity to define the serious extreme.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          },
+          "playful": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Unusual joints add a small graphical accent but do not read as comic lettering.",
+            "caveat": "Futuristic is stronger than rational or disruptive; geometry is not proof of analytical content or universal usability."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Short future-world identity at 48px; wide silhouettes need enough room."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short speculative headlines at 64px; line breaks and width require inspection."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Technical display headings at 32px; not validated across every product heading size."
+          },
+          "reading": {
+            "status": "restricted",
+            "reason": "Brief technical/marketing passages only; expanded geometry dominates the sustained 16px paragraph."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "Atypical widths and numeral forms are a poor default for compact general SaaS controls at 14px."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zendots/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Extended horizontal forms, squared curves and constructed joins dominate the same-copy display specimen.",
+            "The 16px reading line is markedly wide and technological; compact labels retain that atypical width and geometry.",
+            "The author explicitly names science-fiction references; actual geometric joins and word silhouettes, not that label alone, ground the future-world reading.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/zen-dots-pass-1.png",
+              "sha256": "014b7947ee51ce03b4a7f088ece459b5462d186c6b7ba97f8df40a9883eb6ee3"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/zen-dots-pass-2.png",
+              "sha256": "014b7947ee51ce03b4a7f088ece459b5462d186c6b7ba97f8df40a9883eb6ee3"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/zen-dots.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "retain",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: futuristic 100/100, high: The previously high decision remains consistent across alternative wording and explicit historical-industrial, period and experimental contrasts. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "oxanium",
+      "assessment": null
+    },
+    {
+      "id": "audiowide",
+      "assessment": null
+    },
+    {
+      "id": "iceland",
+      "assessment": null
+    },
+    {
+      "id": "quantico",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "93e051a858871edb3ae5f429957710e1fd61737f138600b5f7bef481b06f8cf6"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Technical branding can use this vocabulary, but it departs from the selected general SaaS baseline.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "disruptive": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Repeated squared and clipped shapes visibly change ordinary SaaS word construction, without the radical puzzle forms of Megrim.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "rational": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Consistent angular modules and disciplined rhythm strongly support precision and technical explanation.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "emotional": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Mechanical construction provides no useful intimate, lyrical or celebratory gesture in this specimen.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "minimalist": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "One repeated industrial construction gives some reduction, though clipped details remain conspicuous.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "maximalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Distinctive corners add a small accent, not typographic abundance.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "authoritative": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Stamped-looking capitals and decisive repeated modules support a formal command-like voice.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "approachable": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "The rigid construction offers little immediate informality or welcoming social gesture.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "historical": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Stamped-looking angular forms and military/packaging references make a supporting historical-industrial contribution at 48/64px in both copy sets; historical need not mean manuscript or classical serif.",
+            "caveat": "The primary description supports influences, not an exact period reading or audience score. Mechanical forms also support Futuristic; no complementary split is required."
+          },
+          "futuristic": {
+            "score": 75,
+            "confidence": "high",
+            "reason": "Clipped corners, squared bowls and repeated angular modules persist at 48/64px with both copy sets, strongly supporting constructed technical/speculative lettering; the effect is less defining than Zen Dots' extended manufactured silhouette.",
+            "caveat": "Industrial and military historical references coexist; they do not cancel this independently assessed contribution. Not every engineered font or technical product is futuristic."
+          },
+          "serious": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Stable angular rhythm and command-like display support purposeful composure without whimsy.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          },
+          "playful": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "No useful comic, bouncy or irregular gesture is visible in the inspected words.",
+            "caveat": "Rational/authoritative/serious signals overlap here; engineered geometry is not exclusively futuristic, and military associations are not universal."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Short precision/industrial identity at 48px; verify it suits the intended category."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Controlled technical headlines at 64px, not an automatic match for every rational brand."
+          },
+          "heading": {
+            "status": "supported",
+            "reason": "The 32px normal technical heading is recognisable with a stable angular rhythm."
+          },
+          "reading": {
+            "status": "restricted",
+            "reason": "Short technical passages at 16px; the industrial pattern is conspicuous over sustained copy."
+          },
+          "interface": {
+            "status": "restricted",
+            "reason": "Short 14px technical labels may work; ambiguous IDs and dense numeric tasks need further review."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/quantico/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Squared bowls, chamfered corners and a consistently angular rhythm produce an engineered, stamped display voice.",
+            "Paragraph and label remain decipherable but visibly industrial; this is not a neutral compact-text assessment.",
+            "The author identifies military lettering and packaging influences. Those references temper a simplistic futuristic classification.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/quantico-pass-1.png",
+              "sha256": "9f5a5f411cab7b42e690f40f26f0be63d7c970489fa3e3a0b8b5ba59a60fc618"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/quantico-pass-2.png",
+              "sha256": "9f5a5f411cab7b42e690f40f26f0be63d7c970489fa3e3a0b8b5ba59a60fc618"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/quantico.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: historical 50/100, medium: The earlier 25 used an overly narrow classical comparison. The wider historical anchor fits 50, but period specificity remains interpretive, so confidence stays medium. futuristic 75/100, high: Strong recurring construction remains visible against period Limelight/Uncial, neutral DM Sans and defining Zen Dots; historical provenance is a countercue, not a forced score ceiling. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "stardos-stencil",
+      "assessment": null
+    },
+    {
+      "id": "silkscreen",
+      "assessment": null
+    },
+    {
+      "id": "sixtyfour",
+      "assessment": null
+    },
+    {
+      "id": "jersey-10",
+      "assessment": null
+    },
+    {
+      "id": "jacquard-12",
+      "assessment": null
+    },
+    {
+      "id": "barrio",
+      "assessment": null
+    },
+    {
+      "id": "bagel-fat-one",
+      "assessment": null
+    },
+    {
+      "id": "bangers",
+      "assessment": null
+    },
+    {
+      "id": "dynapuff",
+      "assessment": null
+    },
+    {
+      "id": "rammetto-one",
+      "assessment": null
+    },
+    {
+      "id": "spicy-rice",
+      "assessment": null
+    },
+    {
+      "id": "emilys-candy",
+      "assessment": null
+    },
+    {
+      "id": "ribeye-marrow",
+      "assessment": null
+    },
+    {
+      "id": "londrina-sketch",
+      "assessment": null
+    },
+    {
+      "id": "monofett",
+      "assessment": null
+    },
+    {
+      "id": "megrim",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "c161cb25627927f4d686d2b2fff1686101c2719edcfb9d77830fe15c59620bfe"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Experimental substitutions do not resemble the selected familiar mixed-case SaaS baseline.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "disruptive": {
+            "score": 100,
+            "confidence": "medium",
+            "reason": "Triangular and interrupted glyph construction makes the departure itself the main display impression.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "rational": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Geometric repetition offers limited order, but ambiguous glyphs do not strongly support explanatory precision.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "emotional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Unusual graphic forms add atmosphere, without a strong intimate or expressive pen gesture.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "minimalist": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Sparse hairline construction and a tightly limited formal vocabulary support reduction, despite high novelty.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "maximalist": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Construction is unusual but offers little ornamental mass or accumulated formal abundance.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "authoritative": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Fine capital-like forms give a weak formal accent, without decisive expert stature.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "approachable": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "Puzzle-like shapes and fragile strokes provide little immediate peer-level ease.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "historical": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Fine capital-like geometry and triangular substitutions offer a weak retro-decorative association at 48/64px, but both copy sets lack Limelight's coherent period vocabulary; manuscript construction is not the only historical comparator.",
+            "caveat": "This is a visual association, not a claim of Art Deco origin. The primary author describes experimentation, not historical influence; residual period ambiguity keeps confidence medium."
+          },
+          "futuristic": {
+            "score": 75,
+            "confidence": "high",
+            "reason": "Triangular substitutions, interrupted arcs and skeletal capital-like construction persist at 48/64px across both copy sets, strongly supporting experimental speculative lettering; Zen Dots remains the more defining manufactured extreme.",
+            "caveat": "Experimental geometry is not exclusively futuristic; a weak retro association survives independently. Reading and interface remain unsuitable at 16/14px."
+          },
+          "serious": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Repeated fine geometric forms provide some composure, tempered by the glyph experiment.",
+            "caveat": "Display personality does not confer reading or interface suitability; the inspected 16px/14px samples remain unsuitable."
+          },
+          "playful": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Triangular substitutions and interrupted letter shapes make both display copy sets into graphical word puzzles, supporting play even without comic mass, bounce or illustrated ornament.",
+            "caveat": "The same formal experiment can read as serious design exploration. Play need not be cartoonish, but its prominence remains ambiguous in this instance."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "restricted",
+            "reason": "Short experimental identity at 48px; inspect actual-name recognition and rendering."
+          },
+          "banner": {
+            "status": "restricted",
+            "reason": "Short graphic headlines at 64px, with clear fallback information elsewhere."
+          },
+          "heading": {
+            "status": "restricted",
+            "reason": "Only expressive short 32px display; not a routine product hierarchy."
+          },
+          "reading": {
+            "status": "unsuitable",
+            "reason": "Hairlines, case-like uniformity and unconventional forms hinder steady 16px reading."
+          },
+          "interface": {
+            "status": "unsuitable",
+            "reason": "The fragile 14px ambiguous-glyph/numeric sample is not a dependable functional label."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/megrim/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Hairline, largely capital-like construction, triangular substitutions and interrupted strokes turn words into geometric puzzles.",
+            "At 16/14px the sparse strokes and unusual shapes weaken ordinary word and number recognition.",
+            "In the retained display specimens, fine capital-like geometry and decorative substitutions support a retro association; interrupted strokes and triangle-based construction also support a speculative association. Neither is as defining as the corresponding Uncial Antiqua or Zen Dots specimen.",
+            "Targeted reassessment on 2026-11-05–06 inspected baseline and alternative neutral copy against tone/era contrasts at 48/64/32px. Supplementary capture identities and endpoint-specific decisions are recorded in targeted-reassessment-2026-11-06.md and this font's report; original two captures are retained."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/megrim-pass-1.png",
+              "sha256": "0a425e952edbb2e0fd3efa79d595a337d6fb162a3ad540153e069e65b06134c0"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/megrim-pass-2.png",
+              "sha256": "0a425e952edbb2e0fd3efa79d595a337d6fb162a3ad540153e069e65b06134c0"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/megrim.md",
+          "repeatNotes": "Original two-pass review left both era endpoints unscored because no dominant era emerged. After user feedback, the same assistant reinspected retained Megrim evidence against Uncial Antiqua and Zen Dots: each direction independently supports 50% with low confidence. No new capture, independent reviewer or human approval is claimed. A subsequent same-assistant targeted review used changed copy and side-by-side contrasts, including period Limelight for era. See the linked report's targeted follow-up for current judgments; earlier observations above are historical, not an independent validation."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-06",
+          "kind": "agent",
+          "decision": "revise",
+          "notes": "Targeted specimen reassessment, 2026-11-05–06: historical 25/100, medium: Adding an actual Art Deco comparator exposes the earlier 50 as too generous for unspecified retro resemblance; remaining ambiguity prevents promotion to high. futuristic 75/100, high: Consistent specific construction across changed copy and period/neutral/defining-future contrasts supports 75 with high assessor confidence, without relying on author intent or complementary arithmetic. playful 50/100, medium: Retain 50/medium: the added samples confirm wordplay but do not resolve serious experimentation versus play strongly enough for high. Other endpoint judgments, roles and approval state unchanged; detailed prior decisions remain in the report."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "poiret-one",
+      "assessment": null
+    },
+    {
+      "id": "manrope",
+      "assessment": null
+    },
+    {
+      "id": "dm-sans",
+      "assessment": {
+        "state": "reviewed",
+        "instance": {
+          "version": "5.3.0",
+          "weight": 400,
+          "style": "normal",
+          "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+        },
+        "evaluatedRoles": [
+          "brand",
+          "banner",
+          "heading",
+          "reading",
+          "interface"
+        ],
+        "matches": {
+          "conventional": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Familiar mixed-case sans construction closely matches the explicit mainstream SaaS comparison baseline.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "disruptive": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "No conspicuous departure in structure, proportion or ornament challenges that baseline.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "rational": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Controlled rhythm and clear hierarchy can support explanation, without strongly signalling the analytical extreme.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "emotional": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Soft curves supply a modest human accent rather than a dominant emotional gesture.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "minimalist": {
+            "score": 75,
+            "confidence": "medium",
+            "reason": "Low contrast, repeated proportions and little decorative variation support a restrained repertoire.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "maximalist": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "The specimen supplies no useful ornamental abundance or theatrical formal variety.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "authoritative": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Plain competence offers a weak authoritative contribution, without ceremony or expert distance.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "approachable": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Open familiar forms support an easy invitation, without being strongly informal or peer-signalling.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "historical": {
+            "score": 0,
+            "confidence": "medium",
+            "reason": "No dominant period construction is apparent in the actual display words.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "futuristic": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Contemporary geometry provides only a weak forward-looking accent, not a speculative future-world.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "serious": {
+            "score": 50,
+            "confidence": "medium",
+            "reason": "Steady rhythm is composed and matter-of-fact rather than unmistakably solemn.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          },
+          "playful": {
+            "score": 25,
+            "confidence": "medium",
+            "reason": "Softness offers limited liveliness but no explicit graphical joke or cartoon exaggeration.",
+            "caveat": "A dependable quiet companion is not a strong endpoint exemplar; this 400-normal assessment does not validate other weights, emphasis or all compact tasks."
+          }
+        },
+        "roles": {
+          "brand": {
+            "status": "supported",
+            "reason": "Clean contemporary identity is recognisable at the inspected 48px normal weight, without extreme display expression."
+          },
+          "banner": {
+            "status": "supported",
+            "reason": "The same-copy 64px banner remains clear and restrained."
+          },
+          "heading": {
+            "status": "supported",
+            "reason": "The 32px normal heading is clear; this does not assess every heading size or heavier weight."
+          },
+          "reading": {
+            "status": "supported",
+            "reason": "Steady normal 16px paragraph rhythm supports this plain-copy specimen; bold/italic emphasis remains uninspected."
+          },
+          "interface": {
+            "status": "restricted",
+            "reason": "The 14px sample is clear, but ambiguous IDs, denser tables and emphasis need task-specific checks."
+          }
+        },
+        "evidence": {
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DESCRIPTION.en_us.html",
+          "sourceReviewedOn": "2026-11-05",
+          "observations": [
+            "Low-contrast strokes, familiar mixed-case construction and a steady rhythm remain recognisable at all five recorded sizes.",
+            "Paragraph and label samples are much quieter than the ornamental pilot faces; the compact ambiguous-glyph sequence still warrants task-specific review.",
+            "The author describes a geometric sans intended for smaller sizes. This pilot inspects only 400 normal, not bold, italic or other optical instances."
+          ],
+          "captures": [
+            {
+              "path": "docs/03.product/design/font-personality/evidence/dm-sans-pass-1.png",
+              "sha256": "73a359d3f9ba1d9d1d2122df4815471ed3aa1929952b419a2088e9ecc172e5c2"
+            },
+            {
+              "path": "docs/03.product/design/font-personality/evidence/dm-sans-pass-2.png",
+              "sha256": "73a359d3f9ba1d9d1d2122df4815471ed3aa1929952b419a2088e9ecc172e5c2"
+            }
+          ],
+          "report": "docs/03.product/design/font-personality/dm-sans.md",
+          "repeatNotes": "Same assistant inspected actual loaded 400-normal specimens twice, first in pilot order and then Megrim, Caveat, DM Sans, Oi, Bodoni Moda, Zen Dots, Kablammo, Quantico, Uncial Antiqua. Strongest visible cues and role restrictions were retained; Megrim era was unresolved in that original pass; the subsequent Megrim report revision supplies independent low-confidence judgments. This was not a blind or independent human review."
+        },
+        "review": {
+          "by": "Codex / same-assistant visual calibration",
+          "date": "2026-11-05",
+          "kind": "agent",
+          "decision": "retain",
+          "notes": "Retain as an explained pilot proposal, not human-approved ground truth. Both 1280px-viewport captures were inspected; all five role faces loaded, with zero measured document overflow and no page errors."
+        },
+        "humanApproval": null,
+        "basisSha256": "32b5ade094e0dc5213327073dffb3fdf33df14466d7b585c2dee027bfd3bfe82"
+      }
+    },
+    {
+      "id": "work-sans",
+      "assessment": null
+    },
+    {
+      "id": "public-sans",
+      "assessment": null
+    },
+    {
+      "id": "spectral",
+      "assessment": null
+    },
+    {
+      "id": "crimson-pro",
+      "assessment": null
+    },
+    {
+      "id": "alegreya",
+      "assessment": null
+    },
+    {
+      "id": "ibm-plex-sans",
+      "assessment": null
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-10-26"
+#   updated_on: "2026-11-07"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -95,7 +95,7 @@ def node_installation_identity(root: Path, packages: list[str]) -> dict:
         identity = (name, package.relative_to(root).as_posix())
         if identity in visited: continue
         visited.add(identity)
-        if len(visited) > 256: raise ValueError('node-installation-package-bound-exceeded')
+        if len(visited) > 512: raise ValueError('node-installation-package-bound-exceeded')
         if not real.is_dir(): raise ValueError('node-installation-package-invalid:' + name)
         try:
             manifest_path = contained(real / 'package.json')

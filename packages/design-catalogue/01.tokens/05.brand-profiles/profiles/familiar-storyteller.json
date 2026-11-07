@@ -1,0 +1,53 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "familiar-storyteller",
+  "label": "Familiar Storyteller",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "emotional",
+    "expression": "maximalist",
+    "relationship": "accessible"
+  },
+  "description": "Familiar Storyteller: established typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "playfair-display-with-source-sans-3",
+      "label": "Playfair Display / Source Sans 3",
+      "heading": "playfair-display",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "inter-with-lora",
+      "label": "Inter / Lora",
+      "heading": "inter",
+      "body": "lora"
+    }
+  ],
+  "defaultPreset": "expressive",
+  "allowedPresets": [
+    "balanced",
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 700,
+  "allowedHeadingWeights": [
+    600,
+    700,
+    800
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.7
+}

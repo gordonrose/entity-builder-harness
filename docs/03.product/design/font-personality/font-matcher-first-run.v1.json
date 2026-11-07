@@ -1,0 +1,948 @@
+{
+  "schema": "kanbien.font-matcher-result/v1",
+  "recordedOn": "2026-11-06",
+  "experiment": "era-tone-feasibility-2026-11-06",
+  "decision": "no-go for live integration",
+  "decisionReasons": [
+    "Historical and futuristic reference comparisons are below the frozen threshold and worse than the outline baseline.",
+    "Playful passes the frozen pairwise feasibility gate but retrieves none of the three labelled playful fonts in its top three; the screening gate is insufficient.",
+    "Serious has zero admitted reference families.",
+    "Three reference families per labelled endpoint is insufficient for the frozen generalisation gate.",
+    "End-to-end equivalence with upstream inference is not established by adapter algebra tests."
+  ],
+  "claimBoundary": "Results from this exact prototype, not an audience-perception accuracy estimate or a general verdict on FontCLIP.",
+  "runtime": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.3.5",
+    "python": "3.11.14"
+  },
+  "provenance": {
+    "protocolSha256": "293f9dae9b3ad9ba9f231c2f8276af93c0bed4b3deada829f8a703aa8748c2bc",
+    "referencesSha256": "72629ce9698769c4698062c2d213804cfa2c02299ed2b71e191dfa1079e5497b",
+    "samplesSha256": "9fec23ed6c553cac01d0f3d98beb594bcb64d9627cfea1f572d44b9662e33cb3",
+    "checkpointSha256": "c441277fbed4366d32d8fb65725189b97d3fe88bae5fe0648b969feea01bbb00",
+    "adapterSha256": "c8088682537fcbc642f146802d20ac7cc70389a8ff3d0be27fe57f2acc155652",
+    "upstreamFiles": {
+      "clip/model.py": {
+        "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/model.py",
+        "file": "upstream/clip/model.py",
+        "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+        "bytes": 17374
+      },
+      "clip/simple_tokenizer.py": {
+        "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/simple_tokenizer.py",
+        "file": "upstream/clip/simple_tokenizer.py",
+        "sha256": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad",
+        "bytes": 4632
+      },
+      "clip/bpe_simple_vocab_16e6.txt.gz": {
+        "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/bpe_simple_vocab_16e6.txt.gz",
+        "file": "upstream/clip/bpe_simple_vocab_16e6.txt.gz",
+        "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "bytes": 1356917
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/LICENSE",
+        "file": "upstream/LICENSE",
+        "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+        "bytes": 1064
+      },
+      "fontclip/README.md": {
+        "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/README.md",
+        "file": "source-review/README.md",
+        "sha256": "85af0afa71c7a15efed0ac920d4dfc3da2cc9784124b1522506f449a2d6160cb",
+        "bytes": 5718
+      },
+      "fontclip/LICENSE_MIT.md": {
+        "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/LICENSE_MIT.md",
+        "file": "source-review/LICENSE_MIT.md",
+        "sha256": "a596b89ef35caea883819c98a69b27b0271292cfa868c2a757750fb447efbe23",
+        "bytes": 1229
+      },
+      "fontclip/models/lora.py": {
+        "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/lora.py",
+        "file": "source-review/models/lora.py",
+        "sha256": "6c468621792543191af470e4337911ae6898ca91f3a6a7319807a7d01ce939d1",
+        "bytes": 2255
+      },
+      "fontclip/models/ex_clip_multiheadattention.py": {
+        "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/ex_clip_multiheadattention.py",
+        "file": "source-review/models/ex_clip_multiheadattention.py",
+        "sha256": "f1685a4ee0ab06983d197beaf7d6689cb8c2b5a5b20c11c2304b7d84d0d5ed5a",
+        "bytes": 49169
+      },
+      "fontclip/font_retrieval.py": {
+        "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/font_retrieval.py",
+        "file": "source-review/font_retrieval.py",
+        "sha256": "b92cae4526e781e8fe69cf778ba80dc8c0e64c40fccd89f5f5565165ad491fea",
+        "bytes": 15292
+      },
+      "checkpoint-license": {
+        "url": "https://github.com/yukistavailable/FontCLIP/issues/13",
+        "file": "source-review/checkpoint-license.html",
+        "sha256": "8da254492ae4ded612ce0e1796620a99cba61a2bddcf502dde54dfbcf947ac82",
+        "bytes": 205958
+      },
+      "source/cinzel": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/cinzel/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/cinzel.html",
+        "sha256": "4d33bb82ceb6f220c605df142f20807e2f4ce2d9b6580dc93da30aef585fe0bf",
+        "bytes": 363
+      },
+      "source/uncial-antiqua": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/uncialantiqua/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/uncial-antiqua.html",
+        "sha256": "268c647b1e821361ed66829f2fc6aa05fcaea5da4ce1cc8be29dcc65d4543b30",
+        "bytes": 326
+      },
+      "source/im-fell-english-sc": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/imfellenglishsc/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/im-fell-english-sc.html",
+        "sha256": "549300d05544222c44d9c7c868c8728a7d06842c226b80d6512d0fc52fc4f6e0",
+        "bytes": 3007
+      },
+      "source/orbitron": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/orbitron/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/orbitron.html",
+        "sha256": "cc54854cf017858f9124fa63fbfa606323ea3350c2d3b92f1cd7d012c9648f4c",
+        "bytes": 1114
+      },
+      "source/zen-dots": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/zendots/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/zen-dots.html",
+        "sha256": "3f5f815ff3cf7467d464ca621436a5180ca6c5f01b602aa8d6801ee51c60a781",
+        "bytes": 368
+      },
+      "source/audiowide": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/audiowide/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/audiowide.html",
+        "sha256": "9998c388542a4892d594e418196370f4e0b09aca1de3f19e5432572ef31b1c0d",
+        "bytes": 626
+      },
+      "source/kablammo": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/kablammo/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/kablammo.html",
+        "sha256": "887dcc56694d4eb26d68184f68a3bbc9a4a153a12727ecd218f89afda9d9f669",
+        "bytes": 1075
+      },
+      "source/dynapuff": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/dynapuff/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/dynapuff.html",
+        "sha256": "c2e71e610f8b48ecffdfa3acd21004952dd7b68a132b52839bba574cb5691474",
+        "bytes": 1152
+      },
+      "source/henny-penny": {
+        "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/hennypenny/DESCRIPTION.en_us.html",
+        "file": "source-review/fonts/henny-penny.html",
+        "sha256": "29bd1a1573ac0a5273c5b496f95f822a4efc73d181483dffe9ee0e34da41a246",
+        "bytes": 726
+      },
+      "checkpoint": {
+        "url": "https://drive.google.com/uc?id=1Tym7rAIuaGr6Gv-gZRSJmPstQjOWPgl1",
+        "file": "model.pt",
+        "sha256": "c441277fbed4366d32d8fb65725189b97d3fe88bae5fe0648b969feea01bbb00",
+        "bytes": 652779783
+      }
+    }
+  },
+  "renderer": {
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "fontkit": "2.0.4",
+    "fontOpticalSizing": "none",
+    "style": "normal",
+    "weight": 400
+  },
+  "repeatability": {
+    "completed": true,
+    "copiesIdentical": true,
+    "aggregateIdentical": true,
+    "maximumAbsoluteDifference": 0,
+    "interpretation": "Reproducibility only, not independent validation."
+  },
+  "samples": [
+    {
+      "id": "cinzel",
+      "sourcePackage": "@fontsource-variable/cinzel",
+      "version": "5.3.0",
+      "assetSha256": "09941fb1c169c38fd414536b37690057fc01b3117a5c63dd6571186540c8f370",
+      "asset": "node_modules/@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2",
+      "features": {
+        "curveFraction": 0.520242914979757,
+        "advanceCV": 0.2286834,
+        "meanSegments": 47.5
+      },
+      "renders": [
+        {
+          "file": "renders/cinzel-0.png",
+          "sha256": "e3199b2ef4b946e4339da131f51c8cec7f588389368dd33d4b16ef100a3624e0",
+          "copy": 0,
+          "fontSize": 34.93449781659389
+        },
+        {
+          "file": "renders/cinzel-1.png",
+          "sha256": "5f6bbe63b725d3027ce51d342dfb9f9e9780a091400dd4720a356694905e4a3f",
+          "copy": 1,
+          "fontSize": 30.65134099616858
+        }
+      ]
+    },
+    {
+      "id": "uncial-antiqua",
+      "sourcePackage": "@fontsource/uncial-antiqua",
+      "version": "5.3.0",
+      "assetSha256": "4aad6ac5e6726069edbaafc10323af511baca1f1c9cc2b29c3f4ec601ba06284",
+      "asset": "node_modules/@fontsource/uncial-antiqua/files/uncial-antiqua-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.837890625,
+        "advanceCV": 0.24923919,
+        "meanSegments": 49.23076923
+      },
+      "renders": [
+        {
+          "file": "renders/uncial-antiqua-0.png",
+          "sha256": "d0dc1a40917a4b2496d2e34d40675ad968829bee1e5d00b18d6752f297f27bd4",
+          "copy": 0,
+          "fontSize": 32.78688524590164
+        },
+        {
+          "file": "renders/uncial-antiqua-1.png",
+          "sha256": "cbdfa816f44c11563b3ecbfcfddfd53353d6e122c6523421a1f9da6023b707fd",
+          "copy": 1,
+          "fontSize": 30.303030303030305
+        }
+      ]
+    },
+    {
+      "id": "im-fell-english-sc",
+      "sourcePackage": "@fontsource/im-fell-english-sc",
+      "version": "5.3.0",
+      "assetSha256": "f0f85c4edd2c3dc659db649e9fd0258951445d2fa0735eb43b44a1052ed3d2f5",
+      "asset": "node_modules/@fontsource/im-fell-english-sc/files/im-fell-english-sc-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.8783240027991602,
+        "advanceCV": 0.27538749,
+        "meanSegments": 219.84615385
+      },
+      "renders": [
+        {
+          "file": "renders/im-fell-english-sc-0.png",
+          "sha256": "e35639593432364cc51ceb9d61f1c0aafc8e814aeb4c68c6222143c67a4df4f2",
+          "copy": 0,
+          "fontSize": 40
+        },
+        {
+          "file": "renders/im-fell-english-sc-1.png",
+          "sha256": "bb374b9eb818e3f8e81807d2530c07fd5e009c911ea9358c530ec67e331a1925",
+          "copy": 1,
+          "fontSize": 40
+        }
+      ]
+    },
+    {
+      "id": "orbitron",
+      "sourcePackage": "@fontsource-variable/orbitron",
+      "version": "5.3.0",
+      "assetSha256": "c25a9f9da5d9f3db1bf2a01474722dc9b377675b7bbab6d0dfda6902794fd1ed",
+      "asset": "node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2",
+      "features": {
+        "curveFraction": 0.43084577114427863,
+        "advanceCV": 0.26577556,
+        "meanSegments": 19.32692308
+      },
+      "renders": [
+        {
+          "file": "renders/orbitron-0.png",
+          "sha256": "eb490d84e7a28a1cd091d27c3ed2af85cfbd206a5a6d4bb0a6159bb3e67dc789",
+          "copy": 0,
+          "fontSize": 32.388663967611336
+        },
+        {
+          "file": "renders/orbitron-1.png",
+          "sha256": "7c5713eb5fa2384e307d7341ab0d7a0b29411a8120c19bd8d8c56caf4fefe365",
+          "copy": 1,
+          "fontSize": 31.1284046692607
+        }
+      ]
+    },
+    {
+      "id": "zen-dots",
+      "sourcePackage": "@fontsource/zen-dots",
+      "version": "5.3.0",
+      "assetSha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb",
+      "asset": "node_modules/@fontsource/zen-dots/files/zen-dots-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.34210526315789475,
+        "advanceCV": 0.24655005,
+        "meanSegments": 14.61538462
+      },
+      "renders": [
+        {
+          "file": "renders/zen-dots-0.png",
+          "sha256": "77186495d212028088190035d5ba63536d044c943a2f4ed21aff8838b1bfc031",
+          "copy": 0,
+          "fontSize": 29.739776951672862
+        },
+        {
+          "file": "renders/zen-dots-1.png",
+          "sha256": "173d391010f5cb8f32def400c6c9fbee05e3d70da792ecdd236ac9e428050e9e",
+          "copy": 1,
+          "fontSize": 27.586206896551722
+        }
+      ]
+    },
+    {
+      "id": "audiowide",
+      "sourcePackage": "@fontsource/audiowide",
+      "version": "5.3.0",
+      "assetSha256": "e21fd195dd9dcdafc5a0f162a8fc252703f3683179861afb057cd58f9d27dbe5",
+      "asset": "node_modules/@fontsource/audiowide/files/audiowide-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.6049879324215608,
+        "advanceCV": 0.22388033,
+        "meanSegments": 23.90384615
+      },
+      "renders": [
+        {
+          "file": "renders/audiowide-0.png",
+          "sha256": "02c7ad42e327d38cf335e06916b5435b49a1696d51bfd87bf798cf039161fc36",
+          "copy": 0,
+          "fontSize": 33.333333333333336
+        },
+        {
+          "file": "renders/audiowide-1.png",
+          "sha256": "36391205e549f39feacbcd6e786f2c1c9c09f66b5ee19ed4518dd3c600ec48c4",
+          "copy": 1,
+          "fontSize": 30.53435114503817
+        }
+      ]
+    },
+    {
+      "id": "kablammo",
+      "sourcePackage": "@fontsource/kablammo",
+      "version": "5.3.0",
+      "assetSha256": "63672a05390a721d70c6fe7923467c06ce3b83e1897babe343e6d8d4b5f62674",
+      "asset": "node_modules/@fontsource/kablammo/files/kablammo-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.9886885825379993,
+        "advanceCV": 0.15822562,
+        "meanSegments": 108.80769231
+      },
+      "renders": [
+        {
+          "file": "renders/kablammo-0.png",
+          "sha256": "17ba8279bd1cd699b9c0f69e9653d7d12a941b13495df9d6d089ac5e4f16f61d",
+          "copy": 0,
+          "fontSize": 36.36363636363637
+        },
+        {
+          "file": "renders/kablammo-1.png",
+          "sha256": "16e171d38d418b24ddab2f58a6ec3575f90f6b059c4ed6b9e2771aa95d837694",
+          "copy": 1,
+          "fontSize": 32.78688524590164
+        }
+      ]
+    },
+    {
+      "id": "dynapuff",
+      "sourcePackage": "@fontsource/dynapuff",
+      "version": "5.3.0",
+      "assetSha256": "ba9361061ef09e970a6e38c1a00518081deb4892d2ea5caa064ceaefb97d5569",
+      "asset": "node_modules/@fontsource/dynapuff/files/dynapuff-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.9454022988505747,
+        "advanceCV": 0.19098415,
+        "meanSegments": 33.46153846
+      },
+      "renders": [
+        {
+          "file": "renders/dynapuff-0.png",
+          "sha256": "5dcd33b24cbb12a92ca771c5569e0d62479ca6938b221a1c70e71ebd4c6f8751",
+          "copy": 0,
+          "fontSize": 36.529680365296805
+        },
+        {
+          "file": "renders/dynapuff-1.png",
+          "sha256": "b8b7c246653b3e56931a182bb03be43f75dd2482ad6aaf234958cea0021d7f10",
+          "copy": 1,
+          "fontSize": 33.333333333333336
+        }
+      ]
+    },
+    {
+      "id": "henny-penny",
+      "sourcePackage": "@fontsource/henny-penny",
+      "version": "5.3.0",
+      "assetSha256": "2a18c0a4554fd35b393b609bb3fd60be72e773d57600baeb2be1252e30919e26",
+      "asset": "node_modules/@fontsource/henny-penny/files/henny-penny-latin-400-normal.woff2",
+      "features": {
+        "curveFraction": 0.9968944099378882,
+        "advanceCV": 0.2794186,
+        "meanSegments": 99.07692308
+      },
+      "renders": [
+        {
+          "file": "renders/henny-penny-0.png",
+          "sha256": "84fc1b3bf1d79db66c1bfcc99566bf7ef0b336db4b6c97f4076b9708b97438ea",
+          "copy": 0,
+          "fontSize": 40
+        },
+        {
+          "file": "renders/henny-penny-1.png",
+          "sha256": "53af33d6e0dd01551c179fd79a6a9b2cb58dffde47976c10ee694859db3d6325",
+          "copy": 1,
+          "fontSize": 38.64734299516908
+        }
+      ]
+    },
+    {
+      "id": "dm-sans",
+      "sourcePackage": "@fontsource-variable/dm-sans",
+      "version": "5.3.0",
+      "assetSha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "asset": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+      "features": {
+        "curveFraction": 0.5682730923694779,
+        "advanceCV": 0.26354664,
+        "meanSegments": 19.15384615
+      },
+      "renders": [
+        {
+          "file": "renders/dm-sans-0.png",
+          "sha256": "a58aef5ac1d10400f753d9f603e85e6958a9d2c33b1c10bed9f0646ba7f699a9",
+          "copy": 0,
+          "fontSize": 38.83495145631068
+        },
+        {
+          "file": "renders/dm-sans-1.png",
+          "sha256": "84c15ecbfa65155a149a374c2e04a07f224c9a53b26330ecc54ee4a551d18a37",
+          "copy": 1,
+          "fontSize": 36.36363636363637
+        }
+      ]
+    },
+    {
+      "id": "public-sans",
+      "sourcePackage": "@fontsource-variable/public-sans",
+      "version": "5.3.0",
+      "assetSha256": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68",
+      "asset": "node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
+      "features": {
+        "curveFraction": 0.5915065722952477,
+        "advanceCV": 0.25504112,
+        "meanSegments": 19.01923077
+      },
+      "renders": [
+        {
+          "file": "renders/public-sans-0.png",
+          "sha256": "fb56997f90ae96753f138b9d168e5d277110e1d2f72a2dd4b0a2429434812739",
+          "copy": 0,
+          "fontSize": 39.02439024390244
+        },
+        {
+          "file": "renders/public-sans-1.png",
+          "sha256": "1cc5e80d06aedeae872f3bcf8114899bb12d7846d9f2ac7281dfb8a1c271abc3",
+          "copy": 1,
+          "fontSize": 36.866359447004605
+        }
+      ]
+    },
+    {
+      "id": "source-sans-3",
+      "sourcePackage": "@fontsource-variable/source-sans-3",
+      "version": "5.3.1",
+      "assetSha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5",
+      "asset": "node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
+      "features": {
+        "curveFraction": 0.5984990619136961,
+        "advanceCV": 0.26027626,
+        "meanSegments": 20.5
+      },
+      "renders": [
+        {
+          "file": "renders/source-sans-3-0.png",
+          "sha256": "2c26162d02d28ff763391a8085dd39dcf1061dc08bc04d940c49e847bea5a348",
+          "copy": 0,
+          "fontSize": 40
+        },
+        {
+          "file": "renders/source-sans-3-1.png",
+          "sha256": "1c7a2f312ba055732adb54dd5affe8a980fd73249cb7ffef228b772a2f1649a8",
+          "copy": 1,
+          "fontSize": 40
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "copies": [
+      {
+        "historical": {
+          "cinzel": -0.011135052889585495,
+          "uncial-antiqua": 0.00024668872356414795,
+          "im-fell-english-sc": -0.018017668277025223,
+          "orbitron": -0.017983905971050262,
+          "zen-dots": -0.008835777640342712,
+          "audiowide": -0.02008328214287758,
+          "kablammo": -0.03501320630311966,
+          "dynapuff": -0.01362929493188858,
+          "henny-penny": -0.02695605531334877,
+          "dm-sans": -0.0031050890684127808,
+          "public-sans": -0.00010047107934951782,
+          "source-sans-3": -0.0077001601457595825
+        },
+        "futuristic": {
+          "cinzel": -0.02449585683643818,
+          "uncial-antiqua": -0.015742935240268707,
+          "im-fell-english-sc": -0.025230273604393005,
+          "orbitron": -0.02647850662469864,
+          "zen-dots": -0.016158074140548706,
+          "audiowide": -0.022902924567461014,
+          "kablammo": -0.025050561875104904,
+          "dynapuff": -0.018327176570892334,
+          "henny-penny": -0.018398776650428772,
+          "dm-sans": -0.023534739390015602,
+          "public-sans": -0.023521151393651962,
+          "source-sans-3": -0.032027799636125565
+        },
+        "serious": {
+          "cinzel": -0.011946368962526321,
+          "uncial-antiqua": -0.003047078847885132,
+          "im-fell-english-sc": -0.019442491233348846,
+          "orbitron": -0.016169829294085503,
+          "zen-dots": -0.009531065821647644,
+          "audiowide": -0.020375462248921394,
+          "kablammo": -0.030496086925268173,
+          "dynapuff": -0.014319807291030884,
+          "henny-penny": -0.027025863528251648,
+          "dm-sans": -0.00683772936463356,
+          "public-sans": -0.003921858966350555,
+          "source-sans-3": -0.012911394238471985
+        },
+        "playful": {
+          "cinzel": -0.035245995968580246,
+          "uncial-antiqua": -0.028328213840723038,
+          "im-fell-english-sc": -0.0314360111951828,
+          "orbitron": -0.031910281628370285,
+          "zen-dots": -0.02659333124756813,
+          "audiowide": -0.028050556778907776,
+          "kablammo": -0.029339294880628586,
+          "dynapuff": -0.03522584214806557,
+          "henny-penny": -0.027275657281279564,
+          "dm-sans": -0.03659003973007202,
+          "public-sans": -0.03939799964427948,
+          "source-sans-3": -0.03932402282953262
+        }
+      },
+      {
+        "historical": {
+          "cinzel": -0.013271857053041458,
+          "uncial-antiqua": 0.0022915564477443695,
+          "im-fell-english-sc": -0.021270647644996643,
+          "orbitron": -0.015702661126852036,
+          "zen-dots": -0.005279920995235443,
+          "audiowide": -0.015491761267185211,
+          "kablammo": -0.030701011419296265,
+          "dynapuff": -0.0053024813532829285,
+          "henny-penny": -0.024363938719034195,
+          "dm-sans": 0.0012132078409194946,
+          "public-sans": 0.005094192922115326,
+          "source-sans-3": -0.00441524013876915
+        },
+        "futuristic": {
+          "cinzel": -0.03094526007771492,
+          "uncial-antiqua": -0.015081020072102547,
+          "im-fell-english-sc": -0.025535542517900467,
+          "orbitron": -0.027117645367980003,
+          "zen-dots": -0.015357501804828644,
+          "audiowide": -0.020417463034391403,
+          "kablammo": -0.022666456177830696,
+          "dynapuff": -0.01725449040532112,
+          "henny-penny": -0.019566964358091354,
+          "dm-sans": -0.022367235273122787,
+          "public-sans": -0.02210935205221176,
+          "source-sans-3": -0.03045080229640007
+        },
+        "serious": {
+          "cinzel": -0.015389647334814072,
+          "uncial-antiqua": -0.0029702968895435333,
+          "im-fell-english-sc": -0.02244236320257187,
+          "orbitron": -0.015183422714471817,
+          "zen-dots": -0.006466880440711975,
+          "audiowide": -0.01643412746489048,
+          "kablammo": -0.02645997144281864,
+          "dynapuff": -0.006577923893928528,
+          "henny-penny": -0.025796879082918167,
+          "dm-sans": -0.0018488280475139618,
+          "public-sans": 0.0006797574460506439,
+          "source-sans-3": -0.009515292942523956
+        },
+        "playful": {
+          "cinzel": -0.03440442681312561,
+          "uncial-antiqua": -0.02639974094927311,
+          "im-fell-english-sc": -0.032714180648326874,
+          "orbitron": -0.03167525306344032,
+          "zen-dots": -0.025797713547945023,
+          "audiowide": -0.02714545838534832,
+          "kablammo": -0.028591884300112724,
+          "dynapuff": -0.03867584839463234,
+          "henny-penny": -0.03162616491317749,
+          "dm-sans": -0.04024133086204529,
+          "public-sans": -0.041108228266239166,
+          "source-sans-3": -0.04281841963529587
+        }
+      }
+    ],
+    "aggregate": {
+      "historical": {
+        "cinzel": -0.012203454971313477,
+        "uncial-antiqua": 0.0012691225856542587,
+        "im-fell-english-sc": -0.019644157961010933,
+        "orbitron": -0.01684328354895115,
+        "zen-dots": -0.007057849317789078,
+        "audiowide": -0.017787521705031395,
+        "kablammo": -0.03285710886120796,
+        "dynapuff": -0.009465888142585754,
+        "henny-penny": -0.025659997016191483,
+        "dm-sans": -0.0009459406137466431,
+        "public-sans": 0.002496860921382904,
+        "source-sans-3": -0.006057700142264366
+      },
+      "futuristic": {
+        "cinzel": -0.02772055845707655,
+        "uncial-antiqua": -0.015411977656185627,
+        "im-fell-english-sc": -0.025382908061146736,
+        "orbitron": -0.02679807599633932,
+        "zen-dots": -0.015757787972688675,
+        "audiowide": -0.02166019380092621,
+        "kablammo": -0.0238585090264678,
+        "dynapuff": -0.017790833488106728,
+        "henny-penny": -0.018982870504260063,
+        "dm-sans": -0.022950987331569195,
+        "public-sans": -0.022815251722931862,
+        "source-sans-3": -0.031239300966262817
+      },
+      "serious": {
+        "cinzel": -0.013668008148670197,
+        "uncial-antiqua": -0.0030086878687143326,
+        "im-fell-english-sc": -0.020942427217960358,
+        "orbitron": -0.01567662600427866,
+        "zen-dots": -0.00799897313117981,
+        "audiowide": -0.018404794856905937,
+        "kablammo": -0.028478029184043407,
+        "dynapuff": -0.010448865592479706,
+        "henny-penny": -0.026411371305584908,
+        "dm-sans": -0.004343278706073761,
+        "public-sans": -0.0016210507601499557,
+        "source-sans-3": -0.01121334359049797
+      },
+      "playful": {
+        "cinzel": -0.03482521139085293,
+        "uncial-antiqua": -0.027363977394998074,
+        "im-fell-english-sc": -0.03207509592175484,
+        "orbitron": -0.031792767345905304,
+        "zen-dots": -0.026195522397756577,
+        "audiowide": -0.027598007582128048,
+        "kablammo": -0.028965589590370655,
+        "dynapuff": -0.03695084527134895,
+        "henny-penny": -0.029450911097228527,
+        "dm-sans": -0.038415685296058655,
+        "public-sans": -0.04025311395525932,
+        "source-sans-3": -0.041071221232414246
+      }
+    }
+  },
+  "evaluation": {
+    "experiment": "era-tone-feasibility-2026-11-06",
+    "scope": "source-intent feasibility, not perception accuracy",
+    "liveIntegrationAllowed": false,
+    "endpoints": {
+      "historical": {
+        "ranking": [
+          "public-sans",
+          "uncial-antiqua",
+          "dm-sans",
+          "source-sans-3",
+          "zen-dots",
+          "dynapuff",
+          "cinzel",
+          "orbitron",
+          "audiowide",
+          "im-fell-english-sc",
+          "henny-penny",
+          "kablammo"
+        ],
+        "baselineRanking": [
+          "henny-penny",
+          "kablammo",
+          "dynapuff",
+          "im-fell-english-sc",
+          "uncial-antiqua",
+          "audiowide",
+          "source-sans-3",
+          "public-sans",
+          "dm-sans",
+          "cinzel",
+          "orbitron",
+          "zen-dots"
+        ],
+        "referenceCount": 3,
+        "copyTop3Jaccard": 1,
+        "precisionAt3": 0.3333333333333333,
+        "role": "display research only; no role eligibility conferred",
+        "pairwiseAgreement": 0.5555555555555556,
+        "baselineAgreement": 0.8888888888888888,
+        "improvement": -0.33333333333333326,
+        "feasibilityPassed": false,
+        "generalisationPassed": false
+      },
+      "futuristic": {
+        "ranking": [
+          "uncial-antiqua",
+          "zen-dots",
+          "dynapuff",
+          "henny-penny",
+          "audiowide",
+          "public-sans",
+          "dm-sans",
+          "kablammo",
+          "im-fell-english-sc",
+          "orbitron",
+          "cinzel",
+          "source-sans-3"
+        ],
+        "baselineRanking": [
+          "zen-dots",
+          "orbitron",
+          "cinzel",
+          "dm-sans",
+          "public-sans",
+          "source-sans-3",
+          "audiowide",
+          "uncial-antiqua",
+          "im-fell-english-sc",
+          "dynapuff",
+          "kablammo",
+          "henny-penny"
+        ],
+        "referenceCount": 3,
+        "copyTop3Jaccard": 1,
+        "precisionAt3": 0.3333333333333333,
+        "role": "display research only; no role eligibility conferred",
+        "pairwiseAgreement": 0.5555555555555556,
+        "baselineAgreement": 0.8888888888888888,
+        "improvement": -0.33333333333333326,
+        "feasibilityPassed": false,
+        "generalisationPassed": false
+      },
+      "serious": {
+        "ranking": [
+          "public-sans",
+          "uncial-antiqua",
+          "dm-sans",
+          "zen-dots",
+          "dynapuff",
+          "source-sans-3",
+          "cinzel",
+          "orbitron",
+          "audiowide",
+          "im-fell-english-sc",
+          "henny-penny",
+          "kablammo"
+        ],
+        "baselineRanking": [
+          "kablammo",
+          "dynapuff",
+          "audiowide",
+          "cinzel",
+          "zen-dots",
+          "uncial-antiqua",
+          "public-sans",
+          "source-sans-3",
+          "dm-sans",
+          "orbitron",
+          "im-fell-english-sc",
+          "henny-penny"
+        ],
+        "referenceCount": 0,
+        "copyTop3Jaccard": 1,
+        "precisionAt3": null,
+        "role": "display research only; no role eligibility conferred",
+        "pairwiseAgreement": null,
+        "baselineAgreement": null,
+        "improvement": null,
+        "feasibilityPassed": false,
+        "reason": "No applicable independent serious reference admitted in this existing-font batch; never infer it from lack of playfulness.",
+        "generalisationPassed": false
+      },
+      "playful": {
+        "ranking": [
+          "zen-dots",
+          "uncial-antiqua",
+          "audiowide",
+          "kablammo",
+          "henny-penny",
+          "orbitron",
+          "im-fell-english-sc",
+          "cinzel",
+          "dynapuff",
+          "dm-sans",
+          "public-sans",
+          "source-sans-3"
+        ],
+        "baselineRanking": [
+          "henny-penny",
+          "im-fell-english-sc",
+          "orbitron",
+          "dm-sans",
+          "source-sans-3",
+          "public-sans",
+          "uncial-antiqua",
+          "zen-dots",
+          "cinzel",
+          "audiowide",
+          "dynapuff",
+          "kablammo"
+        ],
+        "referenceCount": 3,
+        "copyTop3Jaccard": 0.5,
+        "precisionAt3": 0,
+        "role": "display research only; no role eligibility conferred",
+        "pairwiseAgreement": 1,
+        "baselineAgreement": 0.3333333333333333,
+        "improvement": 0.6666666666666667,
+        "feasibilityPassed": true,
+        "generalisationPassed": false
+      }
+    },
+    "provenance": {
+      "protocolSha256": "293f9dae9b3ad9ba9f231c2f8276af93c0bed4b3deada829f8a703aa8748c2bc",
+      "referencesSha256": "72629ce9698769c4698062c2d213804cfa2c02299ed2b71e191dfa1079e5497b",
+      "samplesSha256": "9fec23ed6c553cac01d0f3d98beb594bcb64d9627cfea1f572d44b9662e33cb3",
+      "checkpointSha256": "c441277fbed4366d32d8fb65725189b97d3fe88bae5fe0648b969feea01bbb00",
+      "adapterSha256": "c8088682537fcbc642f146802d20ac7cc70389a8ff3d0be27fe57f2acc155652",
+      "upstreamFiles": {
+        "clip/model.py": {
+          "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/model.py",
+          "file": "upstream/clip/model.py",
+          "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+          "bytes": 17374
+        },
+        "clip/simple_tokenizer.py": {
+          "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/simple_tokenizer.py",
+          "file": "upstream/clip/simple_tokenizer.py",
+          "sha256": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad",
+          "bytes": 4632
+        },
+        "clip/bpe_simple_vocab_16e6.txt.gz": {
+          "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/bpe_simple_vocab_16e6.txt.gz",
+          "file": "upstream/clip/bpe_simple_vocab_16e6.txt.gz",
+          "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+          "bytes": 1356917
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/LICENSE",
+          "file": "upstream/LICENSE",
+          "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+          "bytes": 1064
+        },
+        "fontclip/README.md": {
+          "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/README.md",
+          "file": "source-review/README.md",
+          "sha256": "85af0afa71c7a15efed0ac920d4dfc3da2cc9784124b1522506f449a2d6160cb",
+          "bytes": 5718
+        },
+        "fontclip/LICENSE_MIT.md": {
+          "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/LICENSE_MIT.md",
+          "file": "source-review/LICENSE_MIT.md",
+          "sha256": "a596b89ef35caea883819c98a69b27b0271292cfa868c2a757750fb447efbe23",
+          "bytes": 1229
+        },
+        "fontclip/models/lora.py": {
+          "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/lora.py",
+          "file": "source-review/models/lora.py",
+          "sha256": "6c468621792543191af470e4337911ae6898ca91f3a6a7319807a7d01ce939d1",
+          "bytes": 2255
+        },
+        "fontclip/models/ex_clip_multiheadattention.py": {
+          "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/ex_clip_multiheadattention.py",
+          "file": "source-review/models/ex_clip_multiheadattention.py",
+          "sha256": "f1685a4ee0ab06983d197beaf7d6689cb8c2b5a5b20c11c2304b7d84d0d5ed5a",
+          "bytes": 49169
+        },
+        "fontclip/font_retrieval.py": {
+          "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/font_retrieval.py",
+          "file": "source-review/font_retrieval.py",
+          "sha256": "b92cae4526e781e8fe69cf778ba80dc8c0e64c40fccd89f5f5565165ad491fea",
+          "bytes": 15292
+        },
+        "checkpoint-license": {
+          "url": "https://github.com/yukistavailable/FontCLIP/issues/13",
+          "file": "source-review/checkpoint-license.html",
+          "sha256": "8da254492ae4ded612ce0e1796620a99cba61a2bddcf502dde54dfbcf947ac82",
+          "bytes": 205958
+        },
+        "source/cinzel": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/cinzel/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/cinzel.html",
+          "sha256": "4d33bb82ceb6f220c605df142f20807e2f4ce2d9b6580dc93da30aef585fe0bf",
+          "bytes": 363
+        },
+        "source/uncial-antiqua": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/uncialantiqua/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/uncial-antiqua.html",
+          "sha256": "268c647b1e821361ed66829f2fc6aa05fcaea5da4ce1cc8be29dcc65d4543b30",
+          "bytes": 326
+        },
+        "source/im-fell-english-sc": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/imfellenglishsc/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/im-fell-english-sc.html",
+          "sha256": "549300d05544222c44d9c7c868c8728a7d06842c226b80d6512d0fc52fc4f6e0",
+          "bytes": 3007
+        },
+        "source/orbitron": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/orbitron/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/orbitron.html",
+          "sha256": "cc54854cf017858f9124fa63fbfa606323ea3350c2d3b92f1cd7d012c9648f4c",
+          "bytes": 1114
+        },
+        "source/zen-dots": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/zendots/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/zen-dots.html",
+          "sha256": "3f5f815ff3cf7467d464ca621436a5180ca6c5f01b602aa8d6801ee51c60a781",
+          "bytes": 368
+        },
+        "source/audiowide": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/audiowide/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/audiowide.html",
+          "sha256": "9998c388542a4892d594e418196370f4e0b09aca1de3f19e5432572ef31b1c0d",
+          "bytes": 626
+        },
+        "source/kablammo": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/kablammo/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/kablammo.html",
+          "sha256": "887dcc56694d4eb26d68184f68a3bbc9a4a153a12727ecd218f89afda9d9f669",
+          "bytes": 1075
+        },
+        "source/dynapuff": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/dynapuff/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/dynapuff.html",
+          "sha256": "c2e71e610f8b48ecffdfa3acd21004952dd7b68a132b52839bba574cb5691474",
+          "bytes": 1152
+        },
+        "source/henny-penny": {
+          "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/hennypenny/DESCRIPTION.en_us.html",
+          "file": "source-review/fonts/henny-penny.html",
+          "sha256": "29bd1a1573ac0a5273c5b496f95f822a4efc73d181483dffe9ee0e34da41a246",
+          "bytes": 726
+        },
+        "checkpoint": {
+          "url": "https://drive.google.com/uc?id=1Tym7rAIuaGr6Gv-gZRSJmPstQjOWPgl1",
+          "file": "model.pt",
+          "sha256": "c441277fbed4366d32d8fb65725189b97d3fe88bae5fe0648b969feea01bbb00",
+          "bytes": 652779783
+        }
+      }
+    }
+  }
+}

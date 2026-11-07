@@ -4,7 +4,7 @@ id: repo.check-selection.readme
 version: 5
 status: active
 created_on: '2026-10-24'
-updated_on: "2026-10-26"
+updated_on: "2026-11-07"
 layer: 06.shared
 domain: validation
 disciplines:
@@ -138,6 +138,10 @@ catalog declares the supported tool/config/environment boundary; this is not
 universal inference of arbitrary external tools, imports or machine settings.
 Node checks explicitly declare `runtime.node_packages` (an empty list is valid
 for checks using only built-in modules). The installation fingerprint resolves
+at most 512 distinct package resolutions, including transitive dependencies. This
+bounded limit accommodates the 240-family catalogue plus its actual build tools;
+the 513th resolution remains a failure. It does not omit asset packages or relax
+required-package, path-confinement, cycle or byte/mode checks. It resolves
 each package's required, optional and peer dependency closure using bounded
 Node resolution, and hashes actual installed paths, bytes and permissions.
 Optional absence is recorded. In-repository workspace links include link and

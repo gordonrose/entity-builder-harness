@@ -1,0 +1,116 @@
+{
+  "schema": "kanbien.font-matcher-references/v1",
+  "reviewedOn": "2026-11-06",
+  "kind": "primary documented intent, not independent participant ratings",
+  "sourceRoot": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/",
+  "positive": {
+    "historical": [
+      {
+        "font": "cinzel",
+        "folder": "cinzel",
+        "anchor": "first century roman inscriptions",
+        "reason": "Roman inscription vocabulary with contemporary counterevidence."
+      },
+      {
+        "font": "uncial-antiqua",
+        "folder": "uncialantiqua",
+        "anchor": "Uncial and Half Uncial letterforms",
+        "reason": "Identified period letterform vocabulary, not audience strength."
+      },
+      {
+        "font": "im-fell-english-sc",
+        "folder": "imfellenglishsc",
+        "anchor": "John Fell, D.D. who died on 10 July 1686",
+        "reason": "Historical printing lineage, not audience perception."
+      }
+    ],
+    "futuristic": [
+      {
+        "font": "orbitron",
+        "folder": "orbitron",
+        "anchor": "futuristic sci-fi movie",
+        "reason": "Explicit speculative-world display purpose."
+      },
+      {
+        "font": "zen-dots",
+        "folder": "zendots",
+        "anchor": "designed with a futuristic vision",
+        "reason": "Explicit futuristic science-fiction intent."
+      },
+      {
+        "font": "audiowide",
+        "folder": "audiowide",
+        "anchor": "techno-futuristic",
+        "reason": "Futuristic direction; retro references are counterevidence."
+      }
+    ],
+    "playful": [
+      {
+        "font": "kablammo",
+        "folder": "kablammo",
+        "anchor": "cartoons and toys",
+        "reason": "Explicit cartoon/toy inspiration; maximalism alone is insufficient."
+      },
+      {
+        "font": "dynapuff",
+        "folder": "dynapuff",
+        "anchor": "playful and flexible typographic energy",
+        "reason": "Explicit playful intent and bouncing text."
+      },
+      {
+        "font": "henny-penny",
+        "folder": "hennypenny",
+        "anchor": "friendly and playful decorative typeface",
+        "reason": "Explicit playful intent and variable baseline/size/slope."
+      }
+    ],
+    "serious": []
+  },
+  "comparisons": [
+    {
+      "endpoint": "historical",
+      "positives": [
+        "cinzel",
+        "uncial-antiqua",
+        "im-fell-english-sc"
+      ],
+      "comparators": [
+        "orbitron",
+        "zen-dots",
+        "audiowide"
+      ],
+      "claim": "relative era intent, not complementary probabilities"
+    },
+    {
+      "endpoint": "futuristic",
+      "positives": [
+        "orbitron",
+        "zen-dots",
+        "audiowide"
+      ],
+      "comparators": [
+        "cinzel",
+        "uncial-antiqua",
+        "im-fell-english-sc"
+      ],
+      "claim": "relative era intent"
+    },
+    {
+      "endpoint": "playful",
+      "positives": [
+        "kablammo",
+        "dynapuff",
+        "henny-penny"
+      ],
+      "comparators": [
+        "dm-sans",
+        "public-sans",
+        "source-sans-3"
+      ],
+      "claim": "exploratory playful-over-quiet-interface, NOT serious classification"
+    }
+  ],
+  "unknownEndpoints": {
+    "serious": "No applicable independent serious reference admitted in this existing-font batch; never infer it from lack of playfulness."
+  }
+}

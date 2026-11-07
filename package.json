@@ -9,6 +9,24 @@
     "platform/adapters/*/*/*"
   ],
   "scripts": {
+    "design:tokens": "npm run tokens --workspace @kanbien/design-catalogue",
+    "design:tokens:check": "npm run tokens:check --workspace @kanbien/design-catalogue",
+    "design:check": "npm run check --workspace @kanbien/design-system",
+    "design:preview:build": "npm run build --workspace @kanbien/product-design-system-catalogue",
+    "design:browser": "npm run design:catalogue:browser",
+    "design:browser:full": "npm test --workspace @kanbien/design-system-preview",
+    "design:capture": "npm run test:capture --workspace @kanbien/design-system-preview",
+    "design:dev": "npm run dev --workspace @kanbien/design-system-preview --",
+    "design:catalogue:build": "npm run build --workspace @kanbien/design-catalogue",
+    "design:product:tokens": "tsx packages/design-catalogue/02.resolvers/productDesigns.ts products/kanbien-platform/design --write",
+    "design:product:tokens:check": "tsx packages/design-catalogue/02.resolvers/productDesigns.ts products/kanbien-platform/design --check",
+    "design:brochure:dev": "vite --config products/kanbien-platform/frontend/brochure/vite.config.ts",
+    "design:brochure:build": "tsc -p products/kanbien-platform/tsconfig.frontend.json && vite build --config products/kanbien-platform/frontend/brochure/vite.config.ts",
+    "design:brochure:preview": "vite preview --config products/kanbien-platform/frontend/brochure/vite.config.ts --host 127.0.0.1",
+    "design:ownership": "node scripts/03.product/design/ownership/check.mjs",
+    "design:contracts:test": "tsx --tsconfig tsconfig.design.json --test packages/design-system/tests/runtime.test.tsx packages/design-catalogue/tests/product-designs.test.ts",
+    "design:catalogue:browser": "npm test --workspace @kanbien/design-system-preview -- tests/product-composition.spec.ts tests/typography-font-menus.spec.ts",
+    "design:brochure:browser": "playwright test --config apps/design-system-brochure/playwright.config.ts",
     "chat": "bash scripts/00.chat/command/dispatcher/script.sh",
     "chat:list": "bash scripts/00.chat/command/dispatcher/script.sh list",
     "chat:new": "bash scripts/00.chat/command/dispatcher/script.sh new",
@@ -180,9 +198,16 @@
     "product:kanbien-platform:build": "tsc -p products/kanbien-platform/tsconfig.json",
     "product:kanbien-platform:check": "npm run product:kanbien-platform:typecheck && npm run product:kanbien-platform:build && npm run product:kanbien-platform:test && npm run product:kanbien-platform:boundary",
     "product:kanbien-platform:test": "tsc -p products/kanbien-platform/tsconfig.runtime-test.json && node products/kanbien-platform/tests/run-runtime-tests.mjs",
-    "product:kanbien-platform:typecheck": "tsc -p products/kanbien-platform/tsconfig.check.json"
+    "product:kanbien-platform:typecheck": "tsc -p products/kanbien-platform/tsconfig.check.json",
+    "design:comparison:check": "npm run test:comparison --workspace @kanbien/design-system-preview"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@vitejs/plugin-react": "5.2.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "vite": "8.3.5",
     "@types/node": "^22.0.0",
     "typescript": "5.9.3"
   }

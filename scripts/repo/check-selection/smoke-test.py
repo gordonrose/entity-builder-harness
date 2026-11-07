@@ -5,7 +5,7 @@
 #   version: 5
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-10-26"
+#   updated_on: "2026-11-07"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -1154,6 +1154,15 @@ used_by:
     def node_check(self, packages):
         self.catalog['checks']['local']['runtime'].update(tools=['bash', 'python3', 'node'], node_packages=packages)
         self.save()
+
+    def test_node_installation_bound_supports_font_catalogue_and_still_rejects_overflow(self):
+        spec = importlib.util.spec_from_file_location('bounded_node_identity', ROOT / 'scripts/repo/check-selection/local_cache.py')
+        local_cache = importlib.util.module_from_spec(spec); spec.loader.exec_module(local_cache)
+        names = ['font-fixture-' + str(index) for index in range(513)]
+        for name in names: self.node_package(name)
+        self.assertIsInstance(local_cache.node_installation_identity(self.root, names[:512]), dict)
+        with self.assertRaisesRegex(ValueError, 'node-installation-package-bound-exceeded'):
+            local_cache.node_installation_identity(self.root, names)
 
     def test_node_installation_bytes_modes_rename_and_removal_invalidate(self):
         package = self.node_package('pg'); self.node_check(['pg'])

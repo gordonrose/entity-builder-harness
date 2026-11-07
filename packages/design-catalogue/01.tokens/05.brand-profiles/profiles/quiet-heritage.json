@@ -1,0 +1,52 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "quiet-heritage",
+  "label": "Quiet Heritage",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "emotional",
+    "expression": "minimalist",
+    "relationship": "authoritative"
+  },
+  "description": "Quiet Heritage: established typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / serif",
+      "heading": "system-serif",
+      "body": "system-serif"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / serif",
+      "heading": "system-sans",
+      "body": "system-serif"
+    },
+    {
+      "id": "lora-with-lora",
+      "label": "Lora / Lora",
+      "heading": "lora",
+      "body": "lora"
+    },
+    {
+      "id": "playfair-display-with-lora",
+      "label": "Playfair Display / Lora",
+      "heading": "playfair-display",
+      "body": "lora"
+    }
+  ],
+  "defaultPreset": "balanced",
+  "allowedPresets": [
+    "quiet",
+    "balanced",
+    "expressive"
+  ],
+  "headingWeight": 400,
+  "allowedHeadingWeights": [
+    400,
+    500
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.7
+}

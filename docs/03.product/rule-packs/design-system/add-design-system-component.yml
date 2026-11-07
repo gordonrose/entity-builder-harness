@@ -4,7 +4,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-07"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -33,7 +33,7 @@ description: >
 task_type: add_design_system_component
 
 applies_when:
-  - "A task creates a new component under packages/design-system/components/**."
+  - "A task creates a new component under packages/design-system/07.components/**."
   - "A task changes a component public API, variant, size, state, accessibility behavior, token usage, visual behavior, docs, stories, or tests."
   - "A task adds supporting primitives, patterns, builder tokens, generated token artifacts, or application usage examples for a design-system component."
 
@@ -44,6 +44,9 @@ required_rulesets:
   - docs/06.shared/rules/concerns/ci-quality.yml
 
 required_checks:
+  - "Keep catalogue authoring in packages/design-catalogue, shared rendering in packages/design-system, and selected configuration under products/<id>/design; follow .agentic/03.product/design/workflows/implement-product-designs.md for composition changes."
+  - "Inject product configuration through product-owned public browser bootstraps; apps never import their product root or authoring tools."
+  - "Select checks by affected responsibility. App chrome changes do not require unchanged font/profile matrices; ownership and changed interactions still require focused proof."
   - "Confirm the component follows the chain: design label -> foundation tokens -> semantic tokens -> builder tokens -> primitive -> pattern -> component -> application usage."
   - "Confirm design labels change visual values only, not component behavior or public API."
   - "Confirm foundation tokens are raw visual inputs and are not consumed directly by product components."

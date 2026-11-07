@@ -4,7 +4,7 @@ id: product.readme
 version: 3
 status: active
 created_on: "2026-08-30"
-updated_on: "2026-10-20"
+updated_on: "2026-11-02"
 layer: 03.product
 domain: governance
 disciplines:
@@ -35,6 +35,9 @@ planning and AWS mutation remain governed by `04.deploy`.
 - Product workflows: `.agentic/03.product/workflows/`
 - Product migration plans: `.agentic/03.product/plans/migration/`
 - Product implementation plans: `.agentic/03.product/plans/implementation/`
+- Design governance: [workflow, layout and configuration contracts](design/README.md)
+- Design layout foundations plan (implementation not yet started):
+  [24-track layout and selectable designs](design/plans/implementation/layout-foundations-v1.md)
 - Product standards: `.agentic/03.product/standards/`
 - Product harness foundation plan:
   `.agentic/03.product/plans/implementation/product-harness-foundation.md`

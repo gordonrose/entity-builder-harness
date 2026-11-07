@@ -1,0 +1,746 @@
+{
+  "schema": "kanbien.font-curation/v2",
+  "fonts": [
+    {
+      "id": "kablammo",
+      "description": "Cartoon-like silhouettes and protruding ornaments make short words feel illustrated.",
+      "features": [
+        "cartoon",
+        "ornamental",
+        "irregular"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short display only. Static default instance; Morph-axis animation and alternate instances are not implemented.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kablammo/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "oi",
+      "description": "Extremely heavy slab-derived forms and tiny counters create a broad, deliberately excessive word shape.",
+      "features": [
+        "slab",
+        "ultra-heavy",
+        "expressive"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oi/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "almendra-display",
+      "description": "Calligraphic gothic-influenced strokes and decorative terminals give large words a pen-drawn historical texture.",
+      "features": [
+        "calligraphic",
+        "historical",
+        "ornamental"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almendradisplay/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "almendra-sc",
+      "description": "Small-cap calligraphic forms offer an inscription-like rhythm without a blackletter skeleton.",
+      "features": [
+        "calligraphic",
+        "small-caps",
+        "historical"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almendrasc/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "uncial-antiqua",
+      "description": "Uncial and half-uncial forms create a manuscript-derived identity distinct from modern book serifs.",
+      "features": [
+        "uncial",
+        "calligraphic",
+        "historical"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/uncialantiqua/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "medievalsharp",
+      "description": "Angular gothic inscription forms create rough-cut historical texture rather than polished editorial type.",
+      "features": [
+        "angular",
+        "historical",
+        "handwritten"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/medievalsharp/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "im-fell-english-sc",
+      "description": "Small capitals and irregular old-style details recall early printed books.",
+      "features": [
+        "old-style",
+        "small-caps",
+        "textured"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short small-cap display only; preserve the upstream author notice alongside the complete distributor notice.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/imfellenglishsc/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "astloch",
+      "description": "Sharp angles and curling fraktur-derived monoline forms offer a distinctive blackletter interpretation.",
+      "features": [
+        "blackletter",
+        "angular",
+        "ornamental"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/astloch/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "metal-mania",
+      "description": "Jagged cut-out metal-poster shapes create an abrasive illustrated signature.",
+      "features": [
+        "angular",
+        "illustrated",
+        "expressive"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/metalmania/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "new-rocker",
+      "description": "Blackletter, tattoo and heavy-metal influences make a loud pointed silhouette.",
+      "features": [
+        "blackletter",
+        "angular",
+        "expressive"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/newrocker/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "zen-dots",
+      "description": "Extended science-fiction-inspired forms make constructed geometry conspicuous.",
+      "features": [
+        "geometric",
+        "futuristic",
+        "wide"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zendots/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "oxanium",
+      "description": "Squared proportions and angled cuts create a compact engineered rhythm.",
+      "features": [
+        "squared",
+        "technical",
+        "futuristic"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oxanium/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "audiowide",
+      "description": "Wide tubular forms and soft corners offer a rounded technological interpretation.",
+      "features": [
+        "wide",
+        "geometric",
+        "futuristic"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/audiowide/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "iceland",
+      "description": "Modular square shapes and diagonal cuts give display text a crisp machine-built appearance.",
+      "features": [
+        "angular",
+        "technical",
+        "compact"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/iceland/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "quantico",
+      "description": "Straight strokes and angular cuts produce structured military-lettering-inspired forms.",
+      "features": [
+        "squared",
+        "technical",
+        "structured"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/quantico/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "stardos-stencil",
+      "description": "Visible stencil interruptions in serif forms give words a utilitarian stamped appearance.",
+      "features": [
+        "stencil",
+        "slab",
+        "structured"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/stardosstencil/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "silkscreen",
+      "description": "Chunky pixel construction and regular grid rhythm reference bitmap lettering.",
+      "features": [
+        "pixel",
+        "technical",
+        "retro"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/silkscreen/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "sixtyfour",
+      "description": "Raster-derived pixel shapes evoke CRT-era home computers rather than generic futuristic styling.",
+      "features": [
+        "pixel",
+        "crt",
+        "retro"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short display only. Limited glyph coverage needs review beyond these Latin specimens. Retro CRT is not automatically futuristic.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sixtyfour/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "jersey-10",
+      "description": "Compact knitted-grid forms give words a sporty bitmap silhouette and stepped edges.",
+      "features": [
+        "pixel",
+        "compact",
+        "geometric"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "ibm-plex-sans",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jersey10/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "jacquard-12",
+      "description": "Needlepoint-derived historical alphabet forms combine ornament with coarse pixel-like construction.",
+      "features": [
+        "needlepoint",
+        "historical",
+        "pixel"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Large short words only. Needlepoint detail can confuse recognition at small sizes and mixes historical with pixel associations.",
+      "companions": [
+        "crimson-pro",
+        "public-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jacquard12/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "barrio",
+      "description": "Irregular amateur-sign-like forms and rhythmic contrast feel hand-assembled and lively.",
+      "features": [
+        "irregular",
+        "illustrated",
+        "playful"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barrio/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "bagel-fat-one",
+      "description": "Very heavy rounded forms and pinched counters give short text a plump confection-like silhouette.",
+      "features": [
+        "rounded",
+        "ultra-heavy",
+        "playful"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bagelfatone/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "bangers",
+      "description": "Slanted comic-cover lettering gives headlines concentrated illustrated energy.",
+      "features": [
+        "comic",
+        "slanted",
+        "condensed"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bangers/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "dynapuff",
+      "description": "Puffy hand-drawn rounded shapes are visibly informal, not merely a rounded neutral sans.",
+      "features": [
+        "rounded",
+        "irregular",
+        "playful"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dynapuff/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "rammetto-one",
+      "description": "Broad heavy forms and unusual curves give large words a dense distinctive rhythm.",
+      "features": [
+        "heavy",
+        "rounded",
+        "expressive"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rammettoone/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "spicy-rice",
+      "description": "Heavy rounded lettering and festive flourishes create a buoyant retro gesture.",
+      "features": [
+        "rounded",
+        "retro",
+        "swash"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/spicyrice/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "emilys-candy",
+      "description": "Curved ornamental details create an overtly confectionery display voice.",
+      "features": [
+        "ornamental",
+        "curved",
+        "playful"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/emilyscandy/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "ribeye-marrow",
+      "description": "Outlined cartoon-tattoo-like forms give playful contrast without a solid black word mass.",
+      "features": [
+        "outline",
+        "ornamental",
+        "playful"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ribeyemarrow/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "londrina-sketch",
+      "description": "Sketch-like outlined forms recall informal street-poster lettering.",
+      "features": [
+        "outline",
+        "condensed",
+        "handwritten"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/londrinasketch/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "monofett",
+      "description": "Bold enclosed decal-like letters make an emphatically constructed technical identity.",
+      "features": [
+        "stencil",
+        "enclosed",
+        "geometric"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Short identity/campaign display only in this slice. Do not use genre-specific ornamental forms for paragraphs, navigation or numeric controls.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/monofett/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "megrim",
+      "description": "Experimental linear geometry leaves conspicuous gaps and unusual letter skeletons.",
+      "features": [
+        "geometric",
+        "experimental",
+        "linear"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Large short words only. Open unconventional structures need recognition checks; not eligible for reading/interface roles.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/megrim/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "poiret-one",
+      "description": "Light circular forms and slender lines create an economical Art-Deco-inflected rhythm.",
+      "features": [
+        "art-deco",
+        "geometric",
+        "light"
+      ],
+      "roles": [
+        "banner"
+      ],
+      "limitations": "Thin strokes need size and contrast. Art Deco associations may read historical rather than neutral/minimal.",
+      "companions": [
+        "dm-sans",
+        "work-sans"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/poiretone/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "manrope",
+      "description": "Contemporary proportional sans forms provide a restrained reading and interface companion.",
+      "features": [
+        "geometric",
+        "reading",
+        "contemporary"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading",
+        "interface"
+      ],
+      "limitations": "This pinned family supplies normal style only; do not request italic or synthetic slant.",
+      "companions": [
+        "crimson-pro",
+        "lora"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "dm-sans",
+      "description": "Low-contrast proportional geometric forms provide a quiet small-text companion.",
+      "features": [
+        "proportional",
+        "reading",
+        "contemporary"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading",
+        "interface"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "crimson-pro",
+        "lora"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "work-sans",
+      "description": "Simplified grotesque forms and practical middle weights give text a workmanlike rhythm.",
+      "features": [
+        "grotesque",
+        "reading",
+        "practical"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading",
+        "interface"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "crimson-pro",
+        "lora"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "public-sans",
+      "description": "Neutral sans forms provide an unobtrusive interface, heading and reading companion.",
+      "features": [
+        "neutral",
+        "reading",
+        "interface"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading",
+        "interface"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "crimson-pro",
+        "lora"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/publicsans/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "spectral",
+      "description": "Editorial serif forms offer screen-reading text a more literary texture than a neutral sans.",
+      "features": [
+        "editorial",
+        "reading",
+        "serif"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading"
+      ],
+      "limitations": "Use declared real static weights/styles; retain the complete package notice plus reviewed concise upstream attribution.",
+      "companions": [
+        "inter",
+        "manrope"
+      ],
+      "source": "https://design.google/library/spectral-new-screen-first-typeface"
+    },
+    {
+      "id": "crimson-pro",
+      "description": "Garamond-related serif forms and open rounded details provide a bookish reading companion.",
+      "features": [
+        "old-style",
+        "reading",
+        "serif"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "inter",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsonpro/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "alegreya",
+      "description": "Calligraphic rhythm gives reading text literary character without display ornament.",
+      "features": [
+        "calligraphic",
+        "reading",
+        "literary"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "inter",
+        "manrope"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/DESCRIPTION.en_us.html"
+    },
+    {
+      "id": "ibm-plex-sans",
+      "description": "Proportional grotesque forms provide technical character without monospaced reading text.",
+      "features": [
+        "grotesque",
+        "reading",
+        "technical"
+      ],
+      "roles": [
+        "banner",
+        "heading",
+        "reading",
+        "interface"
+      ],
+      "limitations": "Judge actual size, contrast and content length. A reading companion is not an accessibility certification.",
+      "companions": [
+        "crimson-pro",
+        "lora"
+      ],
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/DESCRIPTION.en_us.html"
+    }
+  ]
+}

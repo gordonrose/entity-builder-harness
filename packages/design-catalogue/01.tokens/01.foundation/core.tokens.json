@@ -1,0 +1,35 @@
+{
+  "space.medium": {
+    "$type": "dimension",
+    "$value": "16px"
+  },
+  "space.large": {
+    "$type": "dimension",
+    "$value": "24px"
+  },
+  "space.roomy": {
+    "$type": "dimension",
+    "$value": "40px"
+  },
+  "space.small": {
+    "$type": "dimension",
+    "$value": "8px"
+  },
+  "size.reading": {
+    "$type": "dimension",
+    "$value": "48rem"
+  },
+  "size.wide": {
+    "$type": "dimension",
+    "$value": "80rem"
+  },
+  "size.reading-roomy": {
+    "$type": "dimension",
+    "$value": "52rem"
+  },
+  "size.wide-roomy": {
+    "$type": "dimension",
+    "$value": "95rem"
+  }
+}
+

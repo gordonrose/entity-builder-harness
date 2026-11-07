@@ -1,0 +1,51 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "open-engineer",
+  "label": "Open Engineer",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "rational",
+    "expression": "minimalist",
+    "relationship": "accessible"
+  },
+  "description": "Open Engineer: challenger typography with a clear, evidence-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — mono / sans",
+      "heading": "system-mono",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "jetbrains-mono-with-inter",
+      "label": "JetBrains Mono / Inter",
+      "heading": "jetbrains-mono",
+      "body": "inter"
+    },
+    {
+      "id": "space-grotesk-with-source-sans-3",
+      "label": "Space Grotesk / Source Sans 3",
+      "heading": "space-grotesk",
+      "body": "source-sans-3"
+    }
+  ],
+  "defaultPreset": "quiet",
+  "allowedPresets": [
+    "quiet",
+    "balanced"
+  ],
+  "headingWeight": 400,
+  "allowedHeadingWeights": [
+    400,
+    500
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.65
+}

@@ -1,0 +1,5 @@
+{
+ "schema":"kanbien.product-design/v1","recipe":"emotional",
+ "layout":{"layout.page.gutter":{"$type":"dimension","$value":"40px"},"layout.container.wide-max":{"$type":"dimension","$value":"72rem"}},
+ "typography":{}
+}

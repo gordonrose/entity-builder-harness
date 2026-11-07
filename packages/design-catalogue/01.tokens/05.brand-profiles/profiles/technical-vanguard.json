@@ -1,0 +1,53 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "technical-vanguard",
+  "label": "Technical Vanguard",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "rational",
+    "expression": "maximalist",
+    "relationship": "authoritative"
+  },
+  "description": "Technical Vanguard: challenger typography with a clear, evidence-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — mono / sans",
+      "heading": "system-mono",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "jetbrains-mono-with-source-sans-3",
+      "label": "JetBrains Mono / Source Sans 3",
+      "heading": "jetbrains-mono",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "inter-with-source-sans-3",
+      "label": "Inter / Source Sans 3",
+      "heading": "inter",
+      "body": "source-sans-3"
+    }
+  ],
+  "defaultPreset": "expressive",
+  "allowedPresets": [
+    "balanced",
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 700,
+  "allowedHeadingWeights": [
+    600,
+    700,
+    800
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.6
+}

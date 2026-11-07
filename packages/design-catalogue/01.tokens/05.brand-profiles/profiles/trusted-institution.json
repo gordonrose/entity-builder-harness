@@ -1,0 +1,52 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "trusted-institution",
+  "label": "Trusted Institution",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "rational",
+    "expression": "minimalist",
+    "relationship": "authoritative"
+  },
+  "description": "Trusted Institution: established typography with a clear, evidence-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "playfair-display-with-source-sans-3",
+      "label": "Playfair Display / Source Sans 3",
+      "heading": "playfair-display",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "inter-with-source-sans-3",
+      "label": "Inter / Source Sans 3",
+      "heading": "inter",
+      "body": "source-sans-3"
+    }
+  ],
+  "defaultPreset": "quiet",
+  "allowedPresets": [
+    "quiet",
+    "balanced"
+  ],
+  "headingWeight": 700,
+  "allowedHeadingWeights": [
+    600,
+    700,
+    800
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.6
+}

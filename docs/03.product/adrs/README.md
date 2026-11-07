@@ -4,7 +4,7 @@ id: product.adrs.readme
 version: 1
 status: active
 created_on: "2026-08-31"
-updated_on: "2026-10-20"
+updated_on: "2026-11-07"
 layer: 03.product
 domain: architecture
 disciplines:
@@ -36,3 +36,9 @@ matching `docs/03.product/` corpus subdirectories.
 
 The old prototype ADR pointers have been retired. Use this owner-aligned ADR
 root directly for product-owned decision history.
+
+The design-system scaling decision is recorded in
+[ADR 0033: factor brand typography at build time](0033-factor-brand-typography-at-build-time.md).
+
+Product ownership and browser composition are recorded in
+[ADR0034](0034-separate-design-catalogue-and-product-designs.md).

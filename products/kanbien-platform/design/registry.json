@@ -1,0 +1,9 @@
+{
+ "schema":"kanbien.product-design-registry/v1",
+ "productId":"kanbien-platform",
+ "defaultDesign":"kanbien-default",
+ "designs":[
+  {"id":"kanbien-default","label":"Kanbien — clear product","source":"designs/kanbien-default.json"},
+  {"id":"kanbien-editorial","label":"Kanbien — expressive editorial","source":"designs/kanbien-editorial.json"}
+ ]
+}

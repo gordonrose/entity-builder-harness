@@ -1,0 +1,6 @@
+{
+ "name":"@kanbien/app-design-system-brochure","version":"0.0.0","private":true,"type":"module",
+ "exports":{".":"./src/app.manifest.ts","./browser":"./src/DesignSystemBrochure.tsx","./styles.css":"./src/brochure.css"},
+ "scripts":{"typecheck":"tsc -p tsconfig.json"},
+ "dependencies":{"@kanbien/design-system":"0.0.0","@kanbien/platform-contracts":"0.0.0","react":"19.3.1"}
+}

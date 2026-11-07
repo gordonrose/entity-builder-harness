@@ -1,0 +1,21 @@
+/* Temporary app chrome only. No specimen selectors, design tokens or typography overrides. */
+.brochure-shell {min-block-size:100vh;display:grid;grid-template-columns:17rem minmax(0,1fr);grid-template-rows:auto 1fr;color:#26323c;background:white;}
+.brochure-shell--closed {grid-template-columns:minmax(0,1fr);}
+.brochure-header {grid-column:1/-1;position:sticky;inset-block-start:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-block-end:1px solid #d7dfe5;background:white;font:14px/1.5 system-ui,sans-serif;}
+.brochure-header div {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;}
+.brochure-header span {color:#5c6b77;}
+.brochure-header button,.brochure-settings select {font:inherit;color:inherit;background:white;border:1px solid #aebcc7;border-radius:.35rem;padding:.5rem .7rem;}
+.brochure-header button {cursor:pointer;}
+.brochure-header button:focus-visible,.brochure-settings select:focus-visible {outline:2px solid #276cbd;outline-offset:3px;}
+.brochure-settings {min-inline-size:0;padding:1.25rem;border-inline-end:1px solid #d7dfe5;background:#f7f9fb;font:14px/1.5 system-ui,sans-serif;}
+.brochure-settings[hidden] {display:none;}
+.brochure-settings h1 {font-size:1.1rem;margin:0 0 1.25rem;}
+.brochure-settings label {display:block;margin-block:.9rem .3rem;font-weight:600;}
+.brochure-settings select {inline-size:100%;min-inline-size:0;}
+.brochure-settings fieldset {margin:1.5rem 0;padding:.75rem;border:1px solid #d7dfe5;min-inline-size:0;}
+.brochure-settings legend {padding-inline:.25rem;}
+.brochure-settings fieldset select {color:#65717a;background:#eef1f4;}
+.brochure-note {font-size:.8rem;color:#5c6b77;overflow-wrap:anywhere;}
+.brochure-content {min-inline-size:0;padding-block:2.5rem;}
+.brochure-legal {padding:1.5rem;font:12px/1.5 system-ui,sans-serif;}
+@media(max-width:48rem){.brochure-shell{grid-template-columns:minmax(0,1fr);}.brochure-settings{border-inline-end:0;border-block-end:1px solid #d7dfe5;}.brochure-header{flex-wrap:wrap;}.brochure-content{padding-block:1.5rem;}}

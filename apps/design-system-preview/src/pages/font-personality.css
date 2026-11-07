@@ -1,0 +1,19 @@
+.font-personality { max-inline-size: 76rem; margin-inline: auto; min-inline-size: 0; overflow-wrap: anywhere; }
+.font-personality > header h2 { margin-block: .25rem; }
+.font-personality > select { max-inline-size: 34rem; }
+.font-personality-specimen { margin-block: 1.5rem; padding: 1.25rem; border: 1px solid #d8dfe5; border-radius: .4rem; font-synthesis: none; }
+.font-personality-specimen > section + section { border-block-start: 1px solid #e0e4e7; padding-block-start: .8rem; }
+.font-personality-specimen p { margin-block: .5rem 1rem; line-height: 1.5; }
+.font-personality-specimen [data-personality-role="reading"] { max-inline-size: 65ch; }
+.font-personality-label { font: 600 .75rem/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #596773; margin: 0; }
+.font-personality-table { overflow: auto; max-inline-size: 100%; }
+.font-personality table { inline-size: 100%; min-inline-size: 42rem; border-collapse: collapse; font-size: .8rem; }
+.font-personality caption { text-align: start; color: #596773; margin-block-end: .75rem; }
+.font-personality th, .font-personality td { text-align: start; vertical-align: top; padding: .7rem; border-block-end: 1px solid #dce2e6; }
+.font-personality th { text-transform: capitalize; }
+.font-personality td small { display: block; margin-block-start: .35rem; color: #596773; }
+.font-personality meter { display: block; inline-size: 5rem; max-inline-size: 100%; }
+.font-personality-roles { font-size: .85rem; }
+.font-personality-roles > div { margin-block: 1rem; }
+.font-personality-roles dt { font-weight: 650; text-transform: capitalize; }
+.font-personality-roles dd { margin-inline: 0; margin-block-start: .25rem; }

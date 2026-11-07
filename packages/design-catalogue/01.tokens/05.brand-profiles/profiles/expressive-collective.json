@@ -1,0 +1,53 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "expressive-collective",
+  "label": "Expressive Collective",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "emotional",
+    "expression": "maximalist",
+    "relationship": "accessible"
+  },
+  "description": "Expressive Collective: challenger typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "inter-with-source-sans-3",
+      "label": "Inter / Source Sans 3",
+      "heading": "inter",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "source-sans-3-with-inter",
+      "label": "Source Sans 3 / Inter",
+      "heading": "source-sans-3",
+      "body": "inter"
+    }
+  ],
+  "defaultPreset": "expressive",
+  "allowedPresets": [
+    "balanced",
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 800,
+  "allowedHeadingWeights": [
+    700,
+    800,
+    900
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.7
+}
