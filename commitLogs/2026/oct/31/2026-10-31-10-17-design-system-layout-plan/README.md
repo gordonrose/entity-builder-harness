@@ -8,19 +8,19 @@ worktree: /home/owner/projects/.chat-worktrees/entity-builder-harness-restart-38
 chat_lifecycle_workflow: .agentic/00.chat/workflows/chat-start.md
 status: ready
 raised_at_utc: 2026-10-31T10:17:39Z
-transcript_provider:
-transcript_path:
-transcript_bytes:
-transcript_source:
+transcript_provider: 
+transcript_path: 
+transcript_bytes: 
+transcript_source: 
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc:
-latest_commit_sha:
-chat_duration:
-estimated_chat_tokens:
-estimated_chat_cost:
-estimated_chat_cost_basis:
+latest_commit_at_utc: 2026-11-07T13:11:36Z
+latest_commit_sha: 1f77d2397f4bac06b3089aff35bb513e9d82d8b3
+chat_duration: 615237s (07:02:53:57)
+estimated_chat_tokens: unavailable; transcript source not supplied by chat
+estimated_chat_cost: unavailable; estimated chat tokens are unavailable
+estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
 -->
 
 ## Initial Intent
@@ -395,6 +395,17 @@ Summary: Commit preparation also identified the new design-output ignore rules a
 
 Durable evidence: scripts/03.product/design/ownership/check.mjs; scripts/repo/check-selection/checks.yml; .cache/design-products-2026-11-07/commit-preparation-complete.log
 
+
+### 2026-11-07T13:11:36Z - Commit recorded
+
+Commit: `1f77d2397f4bac06b3089aff35bb513e9d82d8b3`
+
+Message: feat(design): separate catalogue and product-owned design consumption
+
+Summary: Checkpoint the design chat: shared rendering, 240-family catalogue and assessments, catalogue product, Kanbien product-owned design compilation, brochure frontend, governance and scoped verification. Commit gate passed: 30 local check instances, zero findings, 36 later-boundary obligations deferred. Design ownership including generated-output exclusions and five negative fixtures passed. Earlier focused package, compiler and 14 browser checks passed; font/profile matrices were not rerun for this checkpoint. No push, merge or next-slice work.
+
+ADR impact: ADRs 0033 and 0034 cover build-time typography factoring and catalogue/product design ownership.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -406,6 +417,13 @@ Durable evidence: scripts/03.product/design/ownership/check.mjs; scripts/repo/ch
 - Commit: feat(design): separate catalogue and product-owned design consumption
   Summary: Checkpoint shared 24-track layout/typography,240-font authoring catalogue/evidence,product registries/compiler,standalone catalogue and Kanbien brochure apps,frontend contracts and scoped harness/CI enforcement.
   ADR impact: Covered by ADR0033 and ADR0034.
+
+
+- Commit: `1f77d2397f4bac06b3089aff35bb513e9d82d8b3`
+  Time UTC: 2026-11-07T13:11:36Z
+  Message: feat(design): separate catalogue and product-owned design consumption
+  Summary: Checkpoint the design chat: shared rendering, 240-family catalogue and assessments, catalogue product, Kanbien product-owned design compilation, brochure frontend, governance and scoped verification. Commit gate passed: 30 local check instances, zero findings, 36 later-boundary obligations deferred. Design ownership including generated-output exclusions and five negative fixtures passed. Earlier focused package, compiler and 14 browser checks passed; font/profile matrices were not rerun for this checkpoint. No push, merge or next-slice work.
+  ADR impact: ADRs 0033 and 0034 cover build-time typography factoring and catalogue/product design ownership.
 
 ## Main Refresh Conflicts
 
@@ -420,12 +438,12 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC:
-Latest commit SHA:
-Chat duration:
-Estimated chat tokens:
-Estimated chat cost:
-Estimated chat cost basis:
+Latest commit at UTC: 2026-11-07T13:11:36Z
+Latest commit SHA: 1f77d2397f4bac06b3089aff35bb513e9d82d8b3
+Chat duration: 615237s (07:02:53:57)
+Estimated chat tokens: unavailable; transcript source not supplied by chat
+Estimated chat cost: unavailable; estimated chat tokens are unavailable
+Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
