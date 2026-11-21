@@ -13,3 +13,13 @@ apps/design-system-brochure/test-results/
 apps/design-system-brochure/playwright-report/
 products/design-system-catalogue/frontend/dist/
 products/kanbien-platform/frontend/brochure/dist/
+
+packages/colour-catalogue/dist/
+
+apps/colour-preview/dist/
+
+apps/colour-preview/test-results/
+
+apps/colour-preview/playwright-report/
+
+products/design-system-catalogue/frontend/colour/dist/

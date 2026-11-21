@@ -1,0 +1,1944 @@
+{
+  "version": "0.3.0",
+  "calibrationStatus": "unvalidated",
+  "categories": [
+    "red",
+    "blue",
+    "green",
+    "pink",
+    "purple",
+    "orange",
+    "yellow",
+    "brown",
+    "grey",
+    "black",
+    "white"
+  ],
+  "feelings": [
+    {
+      "id": "business",
+      "label": "Business",
+      "googleTagPath": "/Expressive/Business"
+    },
+    {
+      "id": "calm",
+      "label": "Calm",
+      "googleTagPath": "/Expressive/Calm"
+    },
+    {
+      "id": "cute",
+      "label": "Cute",
+      "googleTagPath": "/Expressive/Cute"
+    },
+    {
+      "id": "vintage",
+      "label": "Vintage",
+      "googleTagPath": "/Expressive/Vintage"
+    },
+    {
+      "id": "sophisticated",
+      "label": "Sophisticated",
+      "googleTagPath": "/Expressive/Sophisticated"
+    },
+    {
+      "id": "fancy",
+      "label": "Fancy",
+      "googleTagPath": "/Expressive/Fancy"
+    },
+    {
+      "id": "playful",
+      "label": "Playful",
+      "googleTagPath": "/Expressive/Playful"
+    },
+    {
+      "id": "artistic",
+      "label": "Artistic",
+      "googleTagPath": "/Expressive/Artistic"
+    },
+    {
+      "id": "loud",
+      "label": "Loud",
+      "googleTagPath": "/Expressive/Loud"
+    },
+    {
+      "id": "futuristic",
+      "label": "Futuristic",
+      "googleTagPath": "/Expressive/Futuristic"
+    }
+  ],
+  "seasonal": [
+    {
+      "id": "christmas",
+      "label": "Christmas",
+      "googleTagPath": "/Seasonal/Christmas"
+    },
+    {
+      "id": "diwali",
+      "label": "Diwali",
+      "googleTagPath": "/Seasonal/Diwali"
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "googleTagPath": "/Seasonal/Halloween"
+    },
+    {
+      "id": "hanukkah",
+      "label": "Hanukkah",
+      "googleTagPath": "/Seasonal/Hanukkah"
+    },
+    {
+      "id": "holi",
+      "label": "Holi",
+      "googleTagPath": "/Seasonal/Holi"
+    },
+    {
+      "id": "kwanzaa",
+      "label": "Kwanzaa",
+      "googleTagPath": "/Seasonal/Kwanzaa"
+    },
+    {
+      "id": "lunarNewYear",
+      "label": "Lunar New Year",
+      "googleTagPath": "/Seasonal/Lunar New Year"
+    },
+    {
+      "id": "valentinesDay",
+      "label": "Valentine's Day",
+      "googleTagPath": "/Seasonal/Valentine's Day"
+    }
+  ],
+  "sections": [
+    "historical",
+    "decade",
+    "imagined"
+  ],
+  "groups": [
+    {
+      "id": "ancientMesopotamia",
+      "label": "Ancient Mesopotamia",
+      "section": "historical",
+      "directions": [
+        "sumerianSeals",
+        "babylonianGlazedBrick",
+        "assyrianReliefs"
+      ]
+    },
+    {
+      "id": "ancientEgypt",
+      "label": "Ancient Egypt",
+      "section": "historical",
+      "directions": [
+        "newKingdomTombPainting",
+        "paintedPapyrus",
+        "royalJewelleryFaience"
+      ]
+    },
+    {
+      "id": "ancientGreeceRome",
+      "label": "Ancient Greece & Rome",
+      "section": "historical",
+      "directions": [
+        "greekRedFigure",
+        "greekTempleOrnament",
+        "pompeianFresco",
+        "romanFloorMosaic",
+        "romanImperialInscriptions"
+      ]
+    },
+    {
+      "id": "vikingEarlyMedieval",
+      "label": "Viking & early medieval",
+      "section": "historical",
+      "directions": [
+        "vikingCarvingMetalwork",
+        "insularManuscripts",
+        "byzantineMosaics"
+      ]
+    },
+    {
+      "id": "medievalCourtsCities",
+      "label": "Medieval courts & cities",
+      "section": "historical",
+      "directions": [
+        "gothicStainedGlass",
+        "heraldryTournaments",
+        "nasridTilework",
+        "persianIllumination"
+      ]
+    },
+    {
+      "id": "textileCeramicPrint",
+      "label": "Historic textile, ceramic & print traditions",
+      "section": "historical",
+      "directions": [
+        "edoWoodblock",
+        "mingPorcelain",
+        "mughalAlbum",
+        "asanteKente",
+        "incaTextiles"
+      ]
+    },
+    {
+      "id": "renaissanceCourts",
+      "label": "Renaissance & European courts",
+      "section": "historical",
+      "directions": [
+        "florentineRenaissance",
+        "tudorPortraiture",
+        "dutchStillLife",
+        "frenchBaroque",
+        "rococoSalons"
+      ]
+    },
+    {
+      "id": "georgianRegency",
+      "label": "Georgian & Regency",
+      "section": "historical",
+      "directions": [
+        "georgianEngland",
+        "georgianDublin",
+        "regencyFashion"
+      ]
+    },
+    {
+      "id": "sailPirates",
+      "label": "Age of Sail & pirates",
+      "section": "historical",
+      "directions": [
+        "atlanticCharts",
+        "navalFlags",
+        "pirateAdventure"
+      ]
+    },
+    {
+      "id": "oldWest",
+      "label": "Old West",
+      "section": "historical",
+      "directions": [
+        "frontierLetterpress",
+        "cattleBrands",
+        "wildWestPosters"
+      ]
+    },
+    {
+      "id": "industrialVictorian",
+      "label": "Industrial & Victorian",
+      "section": "historical",
+      "directions": [
+        "victorianEngraving",
+        "railwayTimetables",
+        "artsCrafts",
+        "victorianGothic"
+      ]
+    },
+    {
+      "id": "belleEpoque",
+      "label": "Belle Époque",
+      "section": "historical",
+      "directions": [
+        "parisCabaret",
+        "artNouveauBotanical",
+        "viennaSecession"
+      ]
+    },
+    {
+      "id": "d1900s",
+      "label": "1900s",
+      "section": "decade",
+      "directions": [
+        "artNouveau",
+        "edwardianPrint",
+        "viennaSecession"
+      ]
+    },
+    {
+      "id": "d1910s",
+      "label": "1910s",
+      "section": "decade",
+      "directions": [
+        "futuristTypography",
+        "expressionistWoodcuts",
+        "firstWorldWarPosters"
+      ]
+    },
+    {
+      "id": "d1920s",
+      "label": "1920s",
+      "section": "decade",
+      "directions": [
+        "artDeco",
+        "bauhaus",
+        "constructivistPosters"
+      ]
+    },
+    {
+      "id": "d1930s",
+      "label": "1930s",
+      "section": "decade",
+      "directions": [
+        "streamlineModerne",
+        "nationalParkPosters",
+        "oceanLinerPosters",
+        "artDeco"
+      ]
+    },
+    {
+      "id": "d1940s",
+      "label": "1940s",
+      "section": "decade",
+      "directions": [
+        "filmNoir",
+        "wartimeInformation",
+        "hollywoodGlamour"
+      ]
+    },
+    {
+      "id": "d1950s",
+      "label": "1950s",
+      "section": "decade",
+      "directions": [
+        "midCenturyModern",
+        "americanDiner",
+        "swissInternational"
+      ]
+    },
+    {
+      "id": "d1960s",
+      "label": "1960s",
+      "section": "decade",
+      "directions": [
+        "mod",
+        "spaceAge",
+        "popArt",
+        "psychedelicGigPosters"
+      ]
+    },
+    {
+      "id": "d1970s",
+      "label": "1970s",
+      "section": "decade",
+      "directions": [
+        "earthToneInteriors",
+        "disco",
+        "punkZines"
+      ]
+    },
+    {
+      "id": "d1980s",
+      "label": "1980s",
+      "section": "decade",
+      "directions": [
+        "memphis",
+        "videoArcade",
+        "newWaveAlbums"
+      ]
+    },
+    {
+      "id": "d1990s",
+      "label": "1990s",
+      "section": "decade",
+      "directions": [
+        "grunge",
+        "raveFlyers",
+        "earlyWeb"
+      ]
+    },
+    {
+      "id": "d2000s",
+      "label": "2000s",
+      "section": "decade",
+      "directions": [
+        "y2kChrome",
+        "web2",
+        "indieSleaze"
+      ]
+    },
+    {
+      "id": "future",
+      "label": "Future",
+      "section": "imagined",
+      "directions": [
+        "optimisticRetrofuture",
+        "orbitalIndustrial",
+        "solarpunk",
+        "corporateDystopia",
+        "cyberpunk",
+        "postApocalyptic",
+        "cassetteFuturism"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "id": "sumerianSeals",
+      "label": "Sumerian seals and clay tablets",
+      "referenceHexes": [
+        "#BC8A5F",
+        "#60534C",
+        "#38322D"
+      ],
+      "visualCue": "Impressed marks and repeating seal impressions",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Sumerian seals and clay tablets",
+        "Ancient Mesopotamia Sumerian seals and clay tablets"
+      ],
+      "tags": []
+    },
+    {
+      "id": "babylonianGlazedBrick",
+      "label": "Babylonian glazed brick",
+      "referenceHexes": [
+        "#24578D",
+        "#C39743",
+        "#F4E1BB"
+      ],
+      "visualCue": "Horizontal brick courses and repeated animal reliefs",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Babylonian glazed brick",
+        "Ancient Mesopotamia Babylonian glazed brick"
+      ],
+      "tags": []
+    },
+    {
+      "id": "assyrianReliefs",
+      "label": "Assyrian palace reliefs",
+      "referenceHexes": [
+        "#CBB99B",
+        "#87785C",
+        "#423F35"
+      ],
+      "visualCue": "Shallow outlined relief and narrative registers",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Assyrian palace reliefs",
+        "Ancient Mesopotamia Assyrian palace reliefs"
+      ],
+      "tags": []
+    },
+    {
+      "id": "newKingdomTombPainting",
+      "label": "New Kingdom tomb painting",
+      "referenceHexes": [
+        "#C3824D",
+        "#386D81",
+        "#F2D7A6"
+      ],
+      "visualCue": "Flat outlined figures arranged in registers",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "New Kingdom tomb painting",
+        "Ancient Egypt New Kingdom tomb painting"
+      ],
+      "tags": []
+    },
+    {
+      "id": "paintedPapyrus",
+      "label": "Painted papyrus",
+      "referenceHexes": [
+        "#DBC38B",
+        "#403731",
+        "#A45039"
+      ],
+      "visualCue": "Fine ink contours on a fibre-coloured ground",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Painted papyrus",
+        "Ancient Egypt Painted papyrus"
+      ],
+      "tags": []
+    },
+    {
+      "id": "royalJewelleryFaience",
+      "label": "Royal jewellery and faience",
+      "referenceHexes": [
+        "#287F8E",
+        "#C79A40",
+        "#294E79"
+      ],
+      "visualCue": "Glazed insets with narrow gold-coloured frames",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Royal jewellery and faience",
+        "Ancient Egypt Royal jewellery and faience"
+      ],
+      "tags": []
+    },
+    {
+      "id": "greekRedFigure",
+      "label": "Greek red-figure pottery",
+      "referenceHexes": [
+        "#AF593B",
+        "#24211F",
+        "#D0885C"
+      ],
+      "visualCue": "Clay-coloured silhouettes against a dark field",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Greek red-figure pottery",
+        "Ancient Greece & Rome Greek red-figure pottery",
+        "Greek"
+      ],
+      "tags": []
+    },
+    {
+      "id": "greekTempleOrnament",
+      "label": "Greek temple ornament",
+      "referenceHexes": [
+        "#D3C5AD",
+        "#455B76",
+        "#9E4A3A"
+      ],
+      "visualCue": "Repeating border motifs along architectural edges",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Greek temple ornament",
+        "Ancient Greece & Rome Greek temple ornament"
+      ],
+      "tags": []
+    },
+    {
+      "id": "pompeianFresco",
+      "label": "Pompeian fresco",
+      "referenceHexes": [
+        "#A64232",
+        "#36302A",
+        "#D5AA59"
+      ],
+      "visualCue": "Painted fields framed by fine architectural divisions",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Pompeian fresco",
+        "Ancient Greece & Rome Pompeian fresco"
+      ],
+      "tags": []
+    },
+    {
+      "id": "romanFloorMosaic",
+      "label": "Roman floor mosaic",
+      "referenceHexes": [
+        "#D5C3A8",
+        "#46413C",
+        "#9D6747"
+      ],
+      "visualCue": "Outlines and fills built from small tiled units",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Roman floor mosaic",
+        "Ancient Greece & Rome Roman floor mosaic",
+        "Roman"
+      ],
+      "tags": []
+    },
+    {
+      "id": "romanImperialInscriptions",
+      "label": "Roman imperial inscriptions",
+      "referenceHexes": [
+        "#BFB4A1",
+        "#413D36",
+        "#887156"
+      ],
+      "visualCue": "Spaced Roman capitals and incised rules",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Roman imperial inscriptions",
+        "Ancient Greece & Rome Roman imperial inscriptions"
+      ],
+      "tags": []
+    },
+    {
+      "id": "vikingCarvingMetalwork",
+      "label": "Viking Age carving and metalwork",
+      "referenceHexes": [
+        "#684B37",
+        "#B5A082",
+        "#504D47"
+      ],
+      "visualCue": "Carved interlace and small metal details",
+      "starter": true,
+      "localReference": true,
+      "aliases": [
+        "Viking Age carving and metalwork",
+        "Viking & early medieval Viking Age carving and metalwork",
+        "Viking"
+      ],
+      "tags": []
+    },
+    {
+      "id": "insularManuscripts",
+      "label": "Insular illuminated manuscripts",
+      "referenceHexes": [
+        "#425577",
+        "#D4AD49",
+        "#A3443A"
+      ],
+      "visualCue": "Decorated initials, interlace and bounded panels",
+      "starter": true,
+      "localReference": true,
+      "aliases": [
+        "Insular illuminated manuscripts",
+        "Viking & early medieval Insular illuminated manuscripts"
+      ],
+      "tags": []
+    },
+    {
+      "id": "byzantineMosaics",
+      "label": "Byzantine mosaics",
+      "referenceHexes": [
+        "#B89643",
+        "#355663",
+        "#88463F"
+      ],
+      "visualCue": "Gold-toned tiled grounds with outlined figures",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Byzantine mosaics",
+        "Viking & early medieval Byzantine mosaics"
+      ],
+      "tags": []
+    },
+    {
+      "id": "gothicStainedGlass",
+      "label": "Gothic stained glass",
+      "referenceHexes": [
+        "#314E8B",
+        "#8B364B",
+        "#DAB357"
+      ],
+      "visualCue": "Luminous fields separated by dark tracery",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Gothic stained glass",
+        "Medieval courts & cities Gothic stained glass"
+      ],
+      "tags": []
+    },
+    {
+      "id": "heraldryTournaments",
+      "label": "Heraldry and tournaments",
+      "referenceHexes": [
+        "#A13A37",
+        "#E9CF8C",
+        "#294782"
+      ],
+      "visualCue": "Shields divided into large, legible colour fields",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Heraldry and tournaments",
+        "Medieval courts & cities Heraldry and tournaments"
+      ],
+      "tags": []
+    },
+    {
+      "id": "nasridTilework",
+      "label": "Nasrid Granada tilework",
+      "referenceHexes": [
+        "#306F70",
+        "#EBE1CA",
+        "#5B4538"
+      ],
+      "visualCue": "Interlocking geometric tile bands",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Nasrid Granada tilework",
+        "Medieval courts & cities Nasrid Granada tilework"
+      ],
+      "tags": []
+    },
+    {
+      "id": "persianIllumination",
+      "label": "Persian manuscript illumination",
+      "referenceHexes": [
+        "#35549B",
+        "#CEAB50",
+        "#508C86"
+      ],
+      "visualCue": "Fine gilded divisions and ornamental borders",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Persian manuscript illumination",
+        "Medieval courts & cities Persian manuscript illumination"
+      ],
+      "tags": []
+    },
+    {
+      "id": "edoWoodblock",
+      "label": "Edo Japanese woodblock prints",
+      "referenceHexes": [
+        "#385876",
+        "#E4CBAA",
+        "#B65D4C"
+      ],
+      "visualCue": "Flat ink blocks and a dark key line",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Edo Japanese woodblock prints",
+        "Historic textile, ceramic & print traditions Edo Japanese woodblock prints"
+      ],
+      "tags": []
+    },
+    {
+      "id": "mingPorcelain",
+      "label": "Ming blue-and-white porcelain",
+      "referenceHexes": [
+        "#254C86",
+        "#EBECE8",
+        "#7698B6"
+      ],
+      "visualCue": "Cobalt linework and washes on a pale glazed ground",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Ming blue-and-white porcelain",
+        "Historic textile, ceramic & print traditions Ming blue-and-white porcelain"
+      ],
+      "tags": []
+    },
+    {
+      "id": "mughalAlbum",
+      "label": "Mughal album painting",
+      "referenceHexes": [
+        "#CBB38D",
+        "#536E55",
+        "#9F5E51"
+      ],
+      "visualCue": "A detailed central subject within a broad margin",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Mughal album painting",
+        "Historic textile, ceramic & print traditions Mughal album painting"
+      ],
+      "tags": []
+    },
+    {
+      "id": "asanteKente",
+      "label": "Asante kente weaving",
+      "referenceHexes": [
+        "#DAA43A",
+        "#295A40",
+        "#923D38"
+      ],
+      "visualCue": "Alternating directional bands of woven pattern",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Asante kente weaving",
+        "Historic textile, ceramic & print traditions Asante kente weaving"
+      ],
+      "tags": []
+    },
+    {
+      "id": "incaTextiles",
+      "label": "Inca woven textiles",
+      "referenceHexes": [
+        "#A8543F",
+        "#C8A45C",
+        "#453933"
+      ],
+      "visualCue": "Stepped geometry and repeating woven units",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Inca woven textiles",
+        "Historic textile, ceramic & print traditions Inca woven textiles"
+      ],
+      "tags": []
+    },
+    {
+      "id": "florentineRenaissance",
+      "label": "Florentine Renaissance",
+      "referenceHexes": [
+        "#AE6A4C",
+        "#506A71",
+        "#C7A15E"
+      ],
+      "visualCue": "Measured proportions and a framed focal point",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Florentine Renaissance",
+        "Renaissance & European courts Florentine Renaissance"
+      ],
+      "tags": []
+    },
+    {
+      "id": "tudorPortraiture",
+      "label": "Tudor portraiture",
+      "referenceHexes": [
+        "#49342D",
+        "#943D3B",
+        "#D7BE82"
+      ],
+      "visualCue": "Dark textile fields and small jewelled accents",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Tudor portraiture",
+        "Renaissance & European courts Tudor portraiture"
+      ],
+      "tags": []
+    },
+    {
+      "id": "dutchStillLife",
+      "label": "Dutch Golden Age still life",
+      "referenceHexes": [
+        "#373A30",
+        "#927554",
+        "#C0844C"
+      ],
+      "visualCue": "Lit details concentrated against a deep ground",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Dutch Golden Age still life",
+        "Renaissance & European courts Dutch Golden Age still life"
+      ],
+      "tags": []
+    },
+    {
+      "id": "frenchBaroque",
+      "label": "French Baroque",
+      "referenceHexes": [
+        "#354A6A",
+        "#B39450",
+        "#E0CEAB"
+      ],
+      "visualCue": "Axial symmetry with gilded ornamental emphasis",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "French Baroque",
+        "Renaissance & European courts French Baroque"
+      ],
+      "tags": []
+    },
+    {
+      "id": "rococoSalons",
+      "label": "Rococo salons",
+      "referenceHexes": [
+        "#D7C2BC",
+        "#ECE3CF",
+        "#A6915F"
+      ],
+      "visualCue": "Fine gilt curves and asymmetrical flourishes",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Rococo salons",
+        "Renaissance & European courts Rococo salons"
+      ],
+      "tags": []
+    },
+    {
+      "id": "georgianEngland",
+      "label": "Georgian England",
+      "referenceHexes": [
+        "#ACB2A2",
+        "#F1E8D4",
+        "#625649"
+      ],
+      "visualCue": "Symmetrical bays and slender mouldings",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Georgian England",
+        "Georgian & Regency Georgian England"
+      ],
+      "tags": []
+    },
+    {
+      "id": "georgianDublin",
+      "label": "Georgian Dublin townhouses",
+      "referenceHexes": [
+        "#9D5547",
+        "#A8A49A",
+        "#B39048"
+      ],
+      "visualCue": "A framed doorway as focal point in a regular brick façade",
+      "starter": false,
+      "localReference": true,
+      "aliases": [
+        "Georgian Dublin townhouses",
+        "Georgian & Regency Georgian Dublin townhouses",
+        "Georgian"
+      ],
+      "tags": []
+    },
+    {
+      "id": "regencyFashion",
+      "label": "Regency fashion and interiors",
+      "referenceHexes": [
+        "#D8D3BD",
+        "#586D77",
+        "#AD9465"
+      ],
+      "visualCue": "Fine vertical lines and restrained borders",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Regency fashion and interiors",
+        "Georgian & Regency Regency fashion and interiors"
+      ],
+      "tags": []
+    },
+    {
+      "id": "atlanticCharts",
+      "label": "Atlantic nautical charts",
+      "referenceHexes": [
+        "#D3BD8B",
+        "#4F5D55",
+        "#9E5844"
+      ],
+      "visualCue": "Compass lines and compact coastline labels",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Atlantic nautical charts",
+        "Age of Sail & pirates Atlantic nautical charts"
+      ],
+      "tags": []
+    },
+    {
+      "id": "navalFlags",
+      "label": "Naval signal flags",
+      "referenceHexes": [
+        "#335781",
+        "#F0E5CD",
+        "#BD433D"
+      ],
+      "visualCue": "Bold geometric divisions within individual signal flags",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Naval signal flags",
+        "Age of Sail & pirates Naval signal flags"
+      ],
+      "tags": []
+    },
+    {
+      "id": "pirateAdventure",
+      "label": "Illustrated pirate adventure",
+      "referenceHexes": [
+        "#866044",
+        "#343735",
+        "#AA4D36"
+      ],
+      "visualCue": "Storybook cartography and illustrated silhouettes",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Illustrated pirate adventure",
+        "Age of Sail & pirates Illustrated pirate adventure",
+        "Pirate"
+      ],
+      "tags": []
+    },
+    {
+      "id": "frontierLetterpress",
+      "label": "Frontier newspaper and letterpress",
+      "referenceHexes": [
+        "#CBAD7C",
+        "#342D27",
+        "#945139"
+      ],
+      "visualCue": "Stacked display lettering and ruled columns",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Frontier newspaper and letterpress",
+        "Old West Frontier newspaper and letterpress"
+      ],
+      "tags": []
+    },
+    {
+      "id": "cattleBrands",
+      "label": "Cattle brands and tooled leather",
+      "referenceHexes": [
+        "#845538",
+        "#C29A69",
+        "#483728"
+      ],
+      "visualCue": "Sparse brand marks within tooled borders",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Cattle brands and tooled leather",
+        "Old West Cattle brands and tooled leather"
+      ],
+      "tags": []
+    },
+    {
+      "id": "wildWestPosters",
+      "label": "Wild West show posters",
+      "referenceHexes": [
+        "#AE503A",
+        "#D3B271",
+        "#3C5A6C"
+      ],
+      "visualCue": "Large show title and pictorial centre",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Wild West show posters",
+        "Old West Wild West show posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "victorianEngraving",
+      "label": "Victorian engraving",
+      "referenceHexes": [
+        "#D9CEBA",
+        "#403A35",
+        "#8D8174"
+      ],
+      "visualCue": "Fine hatching builds shadows",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Victorian engraving",
+        "Industrial & Victorian Victorian engraving"
+      ],
+      "tags": []
+    },
+    {
+      "id": "railwayTimetables",
+      "label": "Railway posters and timetables",
+      "referenceHexes": [
+        "#35535F",
+        "#E0D4B8",
+        "#A6503E"
+      ],
+      "visualCue": "Destination headline with a ruled schedule",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Railway posters and timetables",
+        "Industrial & Victorian Railway posters and timetables"
+      ],
+      "tags": []
+    },
+    {
+      "id": "artsCrafts",
+      "label": "Arts and Crafts",
+      "referenceHexes": [
+        "#64734E",
+        "#CEBA93",
+        "#995641"
+      ],
+      "visualCue": "Stylised plants fitted into a repeating pattern",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Arts and Crafts",
+        "Industrial & Victorian Arts and Crafts"
+      ],
+      "tags": []
+    },
+    {
+      "id": "victorianGothic",
+      "label": "Victorian Gothic",
+      "referenceHexes": [
+        "#594551",
+        "#A89267",
+        "#404E45"
+      ],
+      "visualCue": "Pointed frames and densely patterned details",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Victorian Gothic",
+        "Industrial & Victorian Victorian Gothic"
+      ],
+      "tags": []
+    },
+    {
+      "id": "parisCabaret",
+      "label": "Parisian cabaret posters",
+      "referenceHexes": [
+        "#C7A44C",
+        "#28282A",
+        "#AD4939"
+      ],
+      "visualCue": "Flat silhouettes and oversized names",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Parisian cabaret posters",
+        "Belle Époque Parisian cabaret posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "artNouveauBotanical",
+      "label": "Art Nouveau botanical ornament",
+      "referenceHexes": [
+        "#82916C",
+        "#E3D2A5",
+        "#AC725B"
+      ],
+      "visualCue": "A plant stem carried into a flowing border",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Art Nouveau botanical ornament",
+        "Belle Époque Art Nouveau botanical ornament"
+      ],
+      "tags": [],
+      "parent": "artNouveau"
+    },
+    {
+      "id": "viennaSecession",
+      "label": "Vienna Secession graphics",
+      "referenceHexes": [
+        "#D8CBA4",
+        "#393631",
+        "#A99352"
+      ],
+      "visualCue": "Geometric frames and compact ornamental fields",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Vienna Secession graphics",
+        "Belle Époque Vienna Secession graphics"
+      ],
+      "tags": []
+    },
+    {
+      "id": "artNouveau",
+      "label": "Art Nouveau",
+      "referenceHexes": [
+        "#9EAE85",
+        "#E8D7B2",
+        "#9E6958"
+      ],
+      "visualCue": "Asymmetrical composition organised around a flowing line",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Art Nouveau",
+        "1900s Art Nouveau",
+        "00s Art Nouveau"
+      ],
+      "tags": []
+    },
+    {
+      "id": "edwardianPrint",
+      "label": "Edwardian print",
+      "referenceHexes": [
+        "#DCD1B9",
+        "#453D35",
+        "#9B6A44"
+      ],
+      "visualCue": "Decorative headings and fine serif text",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Edwardian print",
+        "1900s Edwardian print",
+        "00s Edwardian print"
+      ],
+      "tags": []
+    },
+    {
+      "id": "futuristTypography",
+      "label": "Futurist typography",
+      "referenceHexes": [
+        "#DCCDB2",
+        "#2D2D30",
+        "#B44837"
+      ],
+      "visualCue": "Words at several scales and angles",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Futurist typography",
+        "1910s Futurist typography",
+        "10s Futurist typography"
+      ],
+      "tags": []
+    },
+    {
+      "id": "expressionistWoodcuts",
+      "label": "Expressionist woodcuts",
+      "referenceHexes": [
+        "#302D2B",
+        "#E2D6C1",
+        "#9D4A39"
+      ],
+      "visualCue": "Jagged carved silhouettes and sharp reversals",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Expressionist woodcuts",
+        "1910s Expressionist woodcuts",
+        "10s Expressionist woodcuts"
+      ],
+      "tags": []
+    },
+    {
+      "id": "firstWorldWarPosters",
+      "label": "First World War posters",
+      "referenceHexes": [
+        "#4B5966",
+        "#E3D4B5",
+        "#A2483E"
+      ],
+      "visualCue": "Short public message and a single focal figure",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "First World War posters",
+        "1910s First World War posters",
+        "10s First World War posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "artDeco",
+      "label": "Art Deco",
+      "referenceHexes": [
+        "#263F5A",
+        "#ECE2CB",
+        "#B64E3D"
+      ],
+      "visualCue": "Stepped geometry and ordered display type",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Art Deco",
+        "1920s Art Deco",
+        "20s Art Deco"
+      ],
+      "tags": []
+    },
+    {
+      "id": "bauhaus",
+      "label": "Bauhaus graphics",
+      "referenceHexes": [
+        "#D44A39",
+        "#E8DBBD",
+        "#294E72"
+      ],
+      "visualCue": "Geometric primitives and asymmetrical type",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Bauhaus graphics",
+        "1920s Bauhaus graphics",
+        "20s Bauhaus graphics"
+      ],
+      "tags": []
+    },
+    {
+      "id": "constructivistPosters",
+      "label": "Constructivist posters",
+      "referenceHexes": [
+        "#AD3D34",
+        "#272A28",
+        "#D8CDB2"
+      ],
+      "visualCue": "Diagonals, large type and photomontage",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Constructivist posters",
+        "1920s Constructivist posters",
+        "20s Constructivist posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "streamlineModerne",
+      "label": "Streamline Moderne",
+      "referenceHexes": [
+        "#35556E",
+        "#E3DECF",
+        "#A84F3D"
+      ],
+      "visualCue": "Long rules, curved corners and streamlined silhouettes",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Streamline Moderne",
+        "1930s Streamline Moderne",
+        "30s Streamline Moderne"
+      ],
+      "tags": []
+    },
+    {
+      "id": "nationalParkPosters",
+      "label": "American national-park posters",
+      "referenceHexes": [
+        "#526B51",
+        "#D0B073",
+        "#995F42"
+      ],
+      "visualCue": "Landscapes simplified into receding shapes",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "American national-park posters",
+        "1930s American national-park posters",
+        "30s American national-park posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "oceanLinerPosters",
+      "label": "Ocean-liner travel posters",
+      "referenceHexes": [
+        "#183755",
+        "#EFE4C9",
+        "#CB4939"
+      ],
+      "visualCue": "Long horizontal rules and oversized display type",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Ocean-liner travel posters",
+        "1930s Ocean-liner travel posters",
+        "30s Ocean-liner travel posters",
+        "Art Deco ocean liner"
+      ],
+      "tags": []
+    },
+    {
+      "id": "filmNoir",
+      "label": "Film noir",
+      "referenceHexes": [
+        "#393C40",
+        "#B7B5AE",
+        "#E6E1D5"
+      ],
+      "visualCue": "A sharply lit subject within angular shadows",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Film noir",
+        "1940s Film noir",
+        "40s Film noir"
+      ],
+      "tags": []
+    },
+    {
+      "id": "wartimeInformation",
+      "label": "Wartime public-information posters",
+      "referenceHexes": [
+        "#56646A",
+        "#D8C9A9",
+        "#A14C3F"
+      ],
+      "visualCue": "Short directive beside a simple illustration",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Wartime public-information posters",
+        "1940s Wartime public-information posters",
+        "40s Wartime public-information posters"
+      ],
+      "tags": []
+    },
+    {
+      "id": "hollywoodGlamour",
+      "label": "Hollywood glamour",
+      "referenceHexes": [
+        "#504348",
+        "#DDCDB9",
+        "#AC8652"
+      ],
+      "visualCue": "Bright highlights concentrated on the main subject",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Hollywood glamour",
+        "1940s Hollywood glamour",
+        "40s Hollywood glamour"
+      ],
+      "tags": []
+    },
+    {
+      "id": "midCenturyModern",
+      "label": "Mid-century modern",
+      "referenceHexes": [
+        "#BA7449",
+        "#507B78",
+        "#E2CE9B"
+      ],
+      "visualCue": "Clean geometry balanced against organic shapes",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Mid-century modern",
+        "1950s Mid-century modern",
+        "50s Mid-century modern"
+      ],
+      "tags": []
+    },
+    {
+      "id": "americanDiner",
+      "label": "American diner",
+      "referenceHexes": [
+        "#6AB2AA",
+        "#F2E6CE",
+        "#C44643"
+      ],
+      "visualCue": "Enamel-like fields and thin chrome-coloured rules",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "American diner",
+        "1950s American diner",
+        "50s American diner"
+      ],
+      "tags": []
+    },
+    {
+      "id": "swissInternational",
+      "label": "Swiss International Style",
+      "referenceHexes": [
+        "#DC4939",
+        "#EAE8DF",
+        "#252728"
+      ],
+      "visualCue": "Asymmetrical type aligned to a disciplined grid",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Swiss International Style",
+        "1950s Swiss International Style",
+        "50s Swiss International Style"
+      ],
+      "tags": []
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "referenceHexes": [
+        "#E96925",
+        "#F5EFE3",
+        "#23252A"
+      ],
+      "visualCue": "Crisp colour blocks with a light and a dark neutral",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Mod",
+        "1960s Mod",
+        "60s Mod",
+        "1960s Mod"
+      ],
+      "tags": []
+    },
+    {
+      "id": "spaceAge",
+      "label": "Space Age",
+      "referenceHexes": [
+        "#CF5B39",
+        "#E7E8E5",
+        "#818E9D"
+      ],
+      "visualCue": "Rounded modules and clean, bright surfaces",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Space Age",
+        "1960s Space Age",
+        "60s Space Age"
+      ],
+      "tags": []
+    },
+    {
+      "id": "popArt",
+      "label": "Pop Art",
+      "referenceHexes": [
+        "#DE5A3D",
+        "#F0C64F",
+        "#356E98"
+      ],
+      "visualCue": "Outlined flat fills, dots and repetition",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Pop Art",
+        "1960s Pop Art",
+        "60s Pop Art"
+      ],
+      "tags": []
+    },
+    {
+      "id": "psychedelicGigPosters",
+      "label": "Psychedelic gig posters",
+      "referenceHexes": [
+        "#E96925",
+        "#D32F80",
+        "#2955BD"
+      ],
+      "visualCue": "Interlocking saturated fields and curved display lettering",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Psychedelic gig posters",
+        "1960s Psychedelic gig posters",
+        "60s Psychedelic gig posters",
+        "1960s Psychedelic"
+      ],
+      "tags": []
+    },
+    {
+      "id": "earthToneInteriors",
+      "label": "Earth-tone interiors",
+      "referenceHexes": [
+        "#AD7045",
+        "#7B8050",
+        "#C6A359"
+      ],
+      "visualCue": "Warm surfaces and soft-edged patterns",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Earth-tone interiors",
+        "1970s Earth-tone interiors",
+        "70s Earth-tone interiors"
+      ],
+      "tags": []
+    },
+    {
+      "id": "disco",
+      "label": "Disco",
+      "referenceHexes": [
+        "#51335B",
+        "#B3ADB6",
+        "#CE5D85"
+      ],
+      "visualCue": "Reflected points of light against a dark base",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Disco",
+        "1970s Disco",
+        "70s Disco"
+      ],
+      "tags": []
+    },
+    {
+      "id": "punkZines",
+      "label": "Punk zines",
+      "referenceHexes": [
+        "#33302D",
+        "#E2DACA",
+        "#B34247"
+      ],
+      "visualCue": "Cut-out lettering and photocopied textures",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Punk zines",
+        "1970s Punk zines",
+        "70s Punk zines"
+      ],
+      "tags": []
+    },
+    {
+      "id": "memphis",
+      "label": "Memphis design",
+      "referenceHexes": [
+        "#D65345",
+        "#458DB0",
+        "#F3CB4F"
+      ],
+      "visualCue": "Geometric blocks interrupted by small contrasting patterns",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Memphis design",
+        "1980s Memphis design",
+        "80s Memphis design"
+      ],
+      "tags": []
+    },
+    {
+      "id": "videoArcade",
+      "label": "Video arcade",
+      "referenceHexes": [
+        "#26264D",
+        "#45ACD4",
+        "#ED578E"
+      ],
+      "visualCue": "Pixel edges and luminous details on dark fields",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Video arcade",
+        "1980s Video arcade",
+        "80s Video arcade"
+      ],
+      "tags": []
+    },
+    {
+      "id": "newWaveAlbums",
+      "label": "New-wave album artwork",
+      "referenceHexes": [
+        "#CF547D",
+        "#293045",
+        "#5BBDBC"
+      ],
+      "visualCue": "Offset angular display type and isolated graphics",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "New-wave album artwork",
+        "1980s New-wave album artwork",
+        "80s New-wave album artwork"
+      ],
+      "tags": []
+    },
+    {
+      "id": "grunge",
+      "label": "Grunge",
+      "referenceHexes": [
+        "#6A6458",
+        "#BDB29A",
+        "#7A433F"
+      ],
+      "visualCue": "Distressed texture and imperfect lettering",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Grunge",
+        "1990s Grunge",
+        "90s Grunge"
+      ],
+      "tags": []
+    },
+    {
+      "id": "raveFlyers",
+      "label": "Rave flyers",
+      "referenceHexes": [
+        "#683E95",
+        "#DFD738",
+        "#349FAC"
+      ],
+      "visualCue": "Dense focal graphic surrounded by event type",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Rave flyers",
+        "1990s Rave flyers",
+        "90s Rave flyers"
+      ],
+      "tags": []
+    },
+    {
+      "id": "earlyWeb",
+      "label": "Early web",
+      "referenceHexes": [
+        "#B8B8B8",
+        "#2439B7",
+        "#762D89"
+      ],
+      "visualCue": "Pixel graphics, ruled boxes and underlined navigation",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Early web",
+        "1990s Early web",
+        "90s Early web"
+      ],
+      "tags": []
+    },
+    {
+      "id": "y2kChrome",
+      "label": "Y2K chrome",
+      "referenceHexes": [
+        "#96A7C6",
+        "#DFE5E9",
+        "#6779BD"
+      ],
+      "visualCue": "Reflective highlights on inflated display lettering",
+      "starter": true,
+      "localReference": false,
+      "aliases": [
+        "Y2K chrome",
+        "2000s Y2K chrome",
+        "00s Y2K chrome"
+      ],
+      "tags": []
+    },
+    {
+      "id": "web2",
+      "label": "Glossy Web 2.0",
+      "referenceHexes": [
+        "#478BB0",
+        "#E7ECEF",
+        "#80A34B"
+      ],
+      "visualCue": "Glossy bands and rounded panels",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Glossy Web 2.0",
+        "2000s Glossy Web 2.0",
+        "00s Glossy Web 2.0"
+      ],
+      "tags": []
+    },
+    {
+      "id": "indieSleaze",
+      "label": "Indie-sleaze photography",
+      "referenceHexes": [
+        "#484340",
+        "#D8CFB8",
+        "#A34F61"
+      ],
+      "visualCue": "Hard-flash highlights and cropped subjects",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Indie-sleaze photography",
+        "2000s Indie-sleaze photography",
+        "00s Indie-sleaze photography"
+      ],
+      "tags": []
+    },
+    {
+      "id": "optimisticRetrofuture",
+      "label": "Optimistic retrofuture",
+      "referenceHexes": [
+        "#3A83A0",
+        "#E5D1AA",
+        "#CF6F4D"
+      ],
+      "visualCue": "World’s Fair curves, bright enamel and expansive compositions",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Optimistic retrofuture",
+        "Future Optimistic retrofuture"
+      ],
+      "tags": []
+    },
+    {
+      "id": "orbitalIndustrial",
+      "label": "Orbital / industrial sci-fi",
+      "referenceHexes": [
+        "#376382",
+        "#E1E2D9",
+        "#F37831"
+      ],
+      "visualCue": "Modular equipment bays, compact labels and signal marks",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Orbital / industrial sci-fi",
+        "Future Orbital / industrial sci-fi",
+        "Orbital industrial"
+      ],
+      "tags": []
+    },
+    {
+      "id": "solarpunk",
+      "label": "Solarpunk",
+      "referenceHexes": [
+        "#647F52",
+        "#E5D2A3",
+        "#B67F49"
+      ],
+      "visualCue": "Planted forms, visible craft and warm daylight",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Solarpunk",
+        "Future Solarpunk"
+      ],
+      "tags": []
+    },
+    {
+      "id": "corporateDystopia",
+      "label": "Corporate dystopia",
+      "referenceHexes": [
+        "#394B66",
+        "#E7E8E5",
+        "#8F9DAA"
+      ],
+      "visualCue": "Immaculate surfaces, rigid alignment and a corporate colour",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Corporate dystopia",
+        "Future Corporate dystopia"
+      ],
+      "tags": [
+        "Dystopian"
+      ]
+    },
+    {
+      "id": "cyberpunk",
+      "label": "Cyberpunk",
+      "referenceHexes": [
+        "#172945",
+        "#2057CD",
+        "#ED3B91"
+      ],
+      "visualCue": "Luminous sign edges and competing saturated accents",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Cyberpunk",
+        "Future Cyberpunk"
+      ],
+      "tags": [
+        "Dystopian"
+      ]
+    },
+    {
+      "id": "postApocalyptic",
+      "label": "Post-apocalyptic",
+      "referenceHexes": [
+        "#827865",
+        "#B9A487",
+        "#9D603F"
+      ],
+      "visualCue": "Faded paint, patchwork surfaces and improvised stencils",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Post-apocalyptic",
+        "Future Post-apocalyptic"
+      ],
+      "tags": [
+        "Dystopian"
+      ]
+    },
+    {
+      "id": "cassetteFuturism",
+      "label": "Cassette futurism",
+      "referenceHexes": [
+        "#676453",
+        "#D3C6A3",
+        "#D99838"
+      ],
+      "visualCue": "Chunky controls, CRT indicators and equipment housings",
+      "starter": false,
+      "localReference": false,
+      "aliases": [
+        "Cassette futurism",
+        "Future Cassette futurism"
+      ],
+      "tags": []
+    }
+  ],
+  "briefAdjectives": [
+    "dramatic",
+    "elegant",
+    "ominous"
+  ],
+  "sources": [
+    {
+      "id": "source-0",
+      "label": "Google Fonts vocabulary",
+      "url": "https://googlefonts.github.io/gf-guide/tags.html"
+    },
+    {
+      "id": "source-1",
+      "label": "Google Fonts vocabulary",
+      "url": "https://github.com/google/fonts/blob/c30b221beb0c1da59d563feb91ec8656a1fa972a/tags/all/families.csv"
+    },
+    {
+      "id": "source-2",
+      "label": "Babylonian glazed brick",
+      "url": "https://www.metmuseum.org/art/collection/search/322586"
+    },
+    {
+      "id": "source-3",
+      "label": "Art Deco, Streamline Moderne and ocean-liner graphics",
+      "url": "https://www.vam.ac.uk/articles/art-deco-printmakers"
+    },
+    {
+      "id": "source-4",
+      "label": "Viking material",
+      "url": "https://source.museum.ie/en-ie/collections-research/irish-antiquities-division-collections/collections-list-%281%29/viking"
+    },
+    {
+      "id": "source-5",
+      "label": "Insular manuscripts",
+      "url": "https://www.tcd.ie/library/research-collections/book-of-kells.php"
+    },
+    {
+      "id": "source-6",
+      "label": "Georgian Dublin",
+      "url": "https://www.buildingsofireland.ie/buildings-search/building/50100426/62-merrion-square-dublin-2-dublin"
+    },
+    {
+      "id": "source-7",
+      "label": "Mod",
+      "url": "https://www.metmuseum.org/art/collection/search/768838"
+    },
+    {
+      "id": "source-8",
+      "label": "Mary Quant's colours",
+      "url": "https://www.vam.ac.uk/articles/six-revolutionary-designs-by-mary-quant"
+    },
+    {
+      "id": "source-9",
+      "label": "Psychedelic posters",
+      "url": "https://www.cooperhewitt.org/2013/01/29/good-vibrations/"
+    },
+    {
+      "id": "source-10",
+      "label": "Christmas and Hanukkah gift wrap",
+      "url": "https://www.jmberlin.de/en/commercialization-hanukkah"
+    },
+    {
+      "id": "source-11",
+      "label": "Halloween",
+      "url": "https://www.americanhistory.si.edu/explore/stories/halloween-highlights-arise-museum-vaults"
+    },
+    {
+      "id": "source-12",
+      "label": "Kwanzaa",
+      "url": "https://nmaahc.si.edu/explore/stories/seven-principles-kwanzaa"
+    },
+    {
+      "id": "source-13",
+      "label": "Lunar New Year",
+      "url": "https://lammuseum.wfu.edu/education/teachers/chinese-new-year/chinese-new-year-traditions/chinese-new-year-red-envelopes/"
+    },
+    {
+      "id": "source-14",
+      "label": "Valentine's Day",
+      "url": "https://www.metmuseum.org/art/collection/search/767793"
+    },
+    {
+      "id": "source-15",
+      "label": "Diwali",
+      "url": "https://asia.si.edu/whats-on/blog/posts/diwali-the-festival-of-lights/"
+    },
+    {
+      "id": "source-16",
+      "label": "Holi",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/holi"
+    }
+  ],
+  "provenanceNote": "User-supplied authored reference HEXes and visual cues; references are contextual provenance, not sampled colours or validated feeling evidence. Google Fonts tags supply vocabulary only."
+}

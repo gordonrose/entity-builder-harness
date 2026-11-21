@@ -1,0 +1,144 @@
+{
+  "direction": "rural",
+  "intent": "Pigmented surfaces and muted companion accents referencing country print and natural dyes.",
+  "watchFor": "Reference is country-print/material vernacular, not a universal geography or handmade-equals-rural rule.",
+  "recipes": [
+    {
+      "id": "rural--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a restrained single-ink palette alongside primary-tinted neutral surfaces. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "rural--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a neighbouring companion as a chosen material association, not a universal nature rule. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "rural--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a small contrasting harvest-like detail rather than a second dominant field. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "rural--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a weathered, low-chroma accent to keep supporting details materially quiet. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "rural--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a concentrated wayfinding mark within a restrained surrounding palette. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "rural--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a primary-coloured field with clear surface layering rather than a textured readability penalty. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "rural--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "rural",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "rural--quiet",
+      "label": "Country print",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Pigmented surfaces and muted companion accents referencing country print and natural dyes. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.078,
+        "secondaryChroma": 0.065,
+        "neutralChroma": 0.03,
+        "secondaryHueOffset": 75,
+        "referenceHue": 75,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "rural--tinted",
+      "label": "Dyed paper",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Pigmented surfaces and muted companion accents referencing country print and natural dyes. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.102,
+        "secondaryChroma": 0.085,
+        "neutralChroma": 0.03,
+        "secondaryHueOffset": 75,
+        "referenceHue": 75,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "rural--contrast",
+      "label": "Market sign",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Pigmented surfaces and muted companion accents referencing country print and natural dyes. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.12,
+        "secondaryChroma": 0.1,
+        "neutralChroma": 0.03,
+        "secondaryHueOffset": 75,
+        "referenceHue": 75,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

@@ -1,51 +1,100 @@
-import {useMemo,useState} from "react";
-import {defineDesignRegistry,DesignProvider,PageContainer,Grid,GridItem,Heading,Text,List,ListItem,Quote,Code,type DesignRegistry,type HeadingLevel} from "@kanbien/design-system";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {DesignBundleWorkspace,DesignBundleControls} from '@kanbien/design-system/bundles/react';
+import '@kanbien/design-system/bundles/styles.css';
+import {defineDesignRegistry,DesignProvider,Grid,GridItem,useDesignSettings,type DesignRegistry} from "@kanbien/design-system";
+import {defineRuntimeColour,defineRuntimeColourway,hexColour,resolveRuntimeColours,resolveComposerPreview,ColourInputError,isThemedPolicy,type RuntimeColourDefinition,type HexColour,type ColourTheme} from "@kanbien/design-system/colour";
+import {ColourScope} from "@kanbien/design-system/colour/react";
+import {BrochureArticle} from "./BrochureArticle";
+import {BrochureHero} from "./BrochureHero";
+import {BrochureExportSource} from './BrochureExportSource';
 
-export interface DesignSystemBrochureProps {readonly registry:DesignRegistry;readonly productName:string;readonly fontLicensesUrl:string}
-export function DesignSystemBrochure({registry:input,productName,fontLicensesUrl}:DesignSystemBrochureProps) {
+export interface DesignSystemBrochureProps {readonly registry:DesignRegistry;readonly productName:string;readonly fontLicensesUrl:string;readonly colourDefinitions?:readonly RuntimeColourDefinition[]}
+const noColours:readonly RuntimeColourDefinition[]=[];
+export function DesignSystemBrochure(props:DesignSystemBrochureProps){
+ const [choice,setChoice]=useState(props.registry.defaultDesign);
+ const selected=props.registry.designs.some(d=>d.id===choice)?choice:props.registry.defaultDesign;
+ return <DesignBundleWorkspace source={{productId:props.registry.productId,designId:selected}}><BrochureContent {...props} selected={selected} selectDesign={setChoice}/></DesignBundleWorkspace>;
+}
+function BrochureContent({registry:input,productName,fontLicensesUrl,colourDefinitions=noColours,selected,selectDesign}:DesignSystemBrochureProps&{selected:string;selectDesign:(id:string)=>void}) {
+ const imported=useDesignSettings();
  const registry=useMemo(()=>defineDesignRegistry(input),[input]);
- const [choice,setChoice]=useState(registry.defaultDesign),[open,setOpen]=useState(true);
- const selected=registry.designs.some(design=>design.id===choice)?choice:registry.defaultDesign;
- return <div className={"brochure-shell"+(open?"":" brochure-shell--closed")}>
-  <header className="brochure-header"><div><strong>{productName}</strong><span>Design-system brochure</span></div>
+ const colours=useMemo(()=>{
+  if(!Array.isArray(colourDefinitions)||colourDefinitions.length>registry.designs.length)throw new ColourInputError();
+  const definitions=new Map<string,RuntimeColourDefinition>();
+  for(const value of colourDefinitions){const definition=defineRuntimeColour(value);
+   if(definition.productId!==registry.productId||!registry.designs.some(d=>d.id===definition.designId)||definitions.has(definition.designId))throw new ColourInputError();
+   definitions.set(definition.designId,definition);
+  }return definitions;
+ },[colourDefinitions,registry]);
+ const [primaries,setPrimaries]=useState<ReadonlyMap<string,HexColour>>(()=>new Map());
+ const [themes,setThemes]=useState<ReadonlyMap<string,ColourTheme>>(()=>new Map());
+ const [open,setOpen]=useState(true);
+ const shellRef=useRef<HTMLDivElement>(null),headerRef=useRef<HTMLElement>(null);
+ useEffect(()=>{
+  const shell=shellRef.current,header=headerRef.current;
+  if(!shell||!header)return;
+  const measure=()=>shell.style.setProperty("--brochure-header-offset",`${Math.ceil(header.getBoundingClientRect().height)+16}px`);
+  measure();const observer=new ResizeObserver(measure);observer.observe(header);
+  return()=>observer.disconnect();
+ },[]);
+ const colour=imported?.settings.colours??colours.get(selected);
+ const supportedThemes:readonly ColourTheme[]=colour?.schema==='kanbien.runtime-colourway/v1'?["light","dark","desert"]:colour&&isThemedPolicy(colour.policy)?(colour.policy.schema==="kanbien.colour-policy/v6"?["light","dark","desert"]:["light","dark"]):["light"];
+ const supportsThemes=supportedThemes.length>1,theme=supportsThemes?(themes.get(selected)??colour!.selection.theme):"light";
+ const authoring=imported?.settings.authoring.colours;
+ const primary=primaries.get(selected)??(colour?.schema==='kanbien.runtime-colourway/v1'?authoring?.primary??colour.colourway.themes[theme]['action.primary.background']:colour?.selection.primary);
+ const canEditPrimary=!!colour&&(colour.schema!=='kanbien.runtime-colourway/v1'||!!authoring);
+ const definition=useMemo(()=>{
+  if(!colour||colour.schema!=='kanbien.runtime-colourway/v1'||!authoring||!primaries.has(selected))return colour;
+  return defineRuntimeColourway({...colour,selection:{theme},colourway:{...colour.colourway,themes:Object.fromEntries((['light','dark','desert']as const).map(t=>[t,resolveComposerPreview(primary!,authoring.secondary,authoring.accent,t,authoring.treatments[t]).roles]))}});
+ },[colour,authoring,primaries,selected,theme,primary]);
+ const colourResult=useMemo(()=>definition?resolveRuntimeColours(definition,theme,definition.schema==='kanbien.runtime-colourway/v1'?undefined:primaries.get(selected)):null,[definition,primaries,selected,theme]);
+ useEffect(()=>{setPrimaries(new Map());setThemes(new Map());},[imported?.settings.id,imported?.revision]);
+ const content=<main className="brochure-content ds-colour" id="brochure-content" tabIndex={-1}>
+  <Grid>
+   <GridItem><BrochureHero sized={!!registry.designs.find(d=>d.id===selected)?.regions?.hero}/></GridItem>
+   <GridItem><BrochureArticle productName={productName}/></GridItem>
+   <GridItem><footer className="brochure-legal"><a href={fontLicensesUrl}>Font licences and notices</a></footer></GridItem>
+  </Grid>
+ </main>;
+ return <div ref={shellRef} className={"brochure-shell"+(open?"":" brochure-shell--closed")}>
+  <a className="brochure-skip-link" href="#brochure-content">Skip to article</a>
+  <header ref={headerRef} className="brochure-header"><div><strong>{productName}</strong><span>Design-system brochure</span></div>
+   <DesignBundleControls licenceUrl={fontLicensesUrl}/>
    <button type="button" aria-expanded={open} aria-controls="brochure-settings" onClick={()=>setOpen(!open)}>{open?"Hide settings":"Show settings"}</button>
   </header>
   <aside id="brochure-settings" className="brochure-settings" aria-label="Brochure settings" hidden={!open}>
-   <h1>Typography</h1>
+   <h2>Design settings</h2>
    <label htmlFor="brochure-design">Design system</label>
-   <select id="brochure-design" value={selected} onChange={event=>setChoice(event.target.value)}>
+   <select id="brochure-design" value={selected} onChange={event=>selectDesign(event.target.value)}>
     {registry.designs.map(design=><option key={design.id} value={design.id}>{design.label}</option>)}
    </select>
    <p className="brochure-note">Product-owned designs. Shared components.</p>
+   <label htmlFor="brochure-colour">Primary colour</label>
+   <div className="brochure-primary-control"><input id="brochure-colour" type="color" value={primary??"#000000"} disabled={!canEditPrimary}
+    aria-describedby="brochure-colour-value brochure-colour-note" onChange={event=>{const value=hexColour(event.target.value);setPrimaries(current=>new Map(current).set(selected,value));}}/>
+    <span id="brochure-colour-value">{primary??"Not configured"}</span>
+    <button type="button" disabled={!primaries.has(selected)} onClick={()=>setPrimaries(current=>{const next=new Map(current);next.delete(selected);return next;})}>Reset primary colour</button>
+   </div>
+   {colourResult&&<output id="brochure-resolved-colour" className="brochure-colour-resolution" aria-live="polite">
+    <span>Resolved primary <strong>{colourResult.resolved.primary}</strong></span>
+    <span>{colourResult.mapping?.family.label??(colour?.schema==='kanbien.runtime-colourway/v1'?`Imported palette: ${imported?.settings.name??colour.colourway.id}`:"Legacy colour policy")}</span>
+    <span className="brochure-note">{colour?.schema==='kanbien.runtime-colourway/v1'?"Uses the imported palette. Primary edits preserve its saved secondary, accent and surface relationships.":"The picker keeps your requested colour. This design applies its accepted palette."}</span>
+   </output>}
+   <p className="brochure-note" id="brochure-colour-note">{colour?`Changes stay in this page; reset restores ${imported?.settings.colours?'the imported preset':'the product default'}.`:"This design has no runtime colour configuration."}</p>
+   <label htmlFor="brochure-theme">Theme</label>
+   <select id="brochure-theme" disabled={!supportsThemes} value={theme} aria-describedby="brochure-theme-note" onChange={event=>{const value=supportedThemes.find(t=>t===event.target.value);if(value)setThemes(current=>new Map(current).set(selected,value));}}>
+    {supportedThemes.map(t=><option key={t} value={t}>{t==="light"?"Default":t==="dark"?"Dark":"Desert"}</option>)}
+   </select>
+   <p className="brochure-note" id="brochure-theme-note">{supportsThemes?"Supported themes. Your primary request, typography and article stay unchanged.":"This design currently supplies its default appearance only."}{colour?.schema==='kanbien.runtime-colourway/v1'&&!authoring?' This imported palette has resolved colours only; edit its anchors in the composer to create new relationships.':''}</p>
    <fieldset disabled><legend>Not supported yet</legend>
-    <label htmlFor="brochure-colour">Primary colour</label><select id="brochure-colour"><option>Not supported yet</option></select>
     <label htmlFor="brochure-direction">Text direction</label><select id="brochure-direction"><option>LTR / RTL — not supported yet</option></select>
     <label htmlFor="brochure-viewport">Viewport preview</label><select id="brochure-viewport"><option>Desktop / mobile — not supported yet</option></select>
-    <label htmlFor="brochure-theme">Theme</label><select id="brochure-theme" defaultValue="default"><option value="default">Default</option><option value="dark">Dark — not supported yet</option><option value="desert">Desert — not supported yet</option></select>
    </fieldset>
    <p className="brochure-note">This settings panel uses temporary app-local controls. The page beside it uses the shared design system.</p>
   </aside>
-  <main className="brochure-content" id="brochure-content">
-   <DesignProvider registry={registry} design={selected} data-testid="brochure-design-scope">
-    <PageContainer width="wide"><Grid composition="single"><GridItem>
-     <Heading level={2} variant="banner">Make room for what matters.</Heading>
-     <Text variant="eyebrow">The same structure. A different voice.</Text>
-     <Heading level={1} variant="title">Good ideas deserve a place to grow.</Heading>
-     <Text variant="subtitle">A real product configuration, rendered through reusable components.</Text>
-     <Text>Bring your ideas together, understand the options and decide what comes next. Change the design system in the side menu: the words and components stay the same while the product’s selected typography and spacing change.</Text>
-     <Grid composition="two">
-      <GridItem><Heading level={2}>A considered sequence</Heading><List kind="ordered"><ListItem>Choose a product design.</ListItem><ListItem>Compile its supported settings.<List kind="ordered"><ListItem>Keep the shared contracts.</ListItem><ListItem>Check the selected native fonts.</ListItem></List></ListItem><ListItem>Render it in an app.</ListItem></List></GridItem>
-      <GridItem><Heading level={2}>What stays shared</Heading><List><ListItem>Semantic typography roles.</ListItem><ListItem>A 24-track layout.<List><ListItem>Logical spacing.</ListItem><ListItem>Responsive composition.</ListItem></List></ListItem><ListItem>Stable component APIs.</ListItem></List></GridItem>
-     </Grid>
-     <Quote>Personality should invite you into the story. Readability should let you stay.</Quote>
-     <Code block label="Design configuration example">{'<DesignProvider registry={productDesigns} design={selected}>\n  <Heading level={1}>Shared rendering</Heading>\n</DesignProvider>'}</Code>
-     <Text variant="caption">Compiled configuration belongs to the product; rendering belongs to the shared package.</Text>
-     {([1,2,3,4,5,6] as HeadingLevel[]).map(level=><Heading level={level} key={level}>Heading {level} — A considered next step</Heading>)}
-     <Text>Clear writing can use <strong>bold emphasis</strong>, <em>italic emphasis</em>, <s>strikethrough</s>, <u>underlining</u> and <Code>inline code</Code> without changing the reading voice.</Text>
-     <Text variant="helper">Project name · INV-017 · 1,024.50 · I l 1 O 0</Text>
-    </GridItem></Grid></PageContainer>
-   </DesignProvider>
-   <footer className="brochure-legal"><a href={fontLicensesUrl}>Font licences and notices</a></footer>
-  </main>
+  <DesignProvider registry={registry} design={selected} className="brochure-stage ds-colour" data-testid="brochure-design-scope">
+   {definition?<ColourScope definition={definition} {...(definition.schema!=='kanbien.runtime-colourway/v1'&&primaries.has(selected)?{primary:primaries.get(selected)!}:{})} theme={theme} data-ds-composer-source={authoring?JSON.stringify({...authoring,primary:primary??authoring.primary}):undefined} className="brochure-canvas" data-testid="brochure-colour-scope">{content}</ColourScope>:content}
+  </DesignProvider>
+  <BrochureExportSource registry={registry} design={selected} colours={colour??null}/>
  </div>;
 }

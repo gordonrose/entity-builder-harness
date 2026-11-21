@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "romantic",
+  "defaultFamily": "romantic-rose",
+  "families": [
+    {
+      "palette": {
+        "id": "romantic-rose",
+        "label": "Rose and garden",
+        "primaryAnchors": [
+          "#B64F78"
+        ],
+        "secondaryAnchors": [
+          "#BC6570"
+        ],
+        "accentAnchors": [
+          "#6A8D68"
+        ],
+        "neutral": "#F9DFE9",
+        "surfaces": {
+          "page": "#F9DFE9",
+          "section": "#ECC1D4",
+          "raised": "#FFF5F9",
+          "banner": "#B64F78"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "A broad rose reading field supports deeper rose identity and a soft garden-green counterpoint."
+    },
+    {
+      "palette": {
+        "id": "romantic-peach",
+        "label": "Peach and dusk",
+        "primaryAnchors": [
+          "#CF8D72"
+        ],
+        "secondaryAnchors": [
+          "#C4A373"
+        ],
+        "accentAnchors": [
+          "#8475AE"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#CF8D72"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast."
+    },
+    {
+      "palette": {
+        "id": "romantic-mauve",
+        "label": "Mauve and olive",
+        "primaryAnchors": [
+          "#8D618D"
+        ],
+        "secondaryAnchors": [
+          "#AD698A"
+        ],
+        "accentAnchors": [
+          "#9B9A5A"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#8D618D"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Mauve paper and purple identity keep the field soft, with an olive counterpoint rather than electric lime."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "romantic-peach",
+      "request": "#DC2626",
+      "palette": {
+        "id": "romantic-peach-red",
+        "label": "Peach and dusk / Rose ink",
+        "primaryAnchors": [
+          "#865542"
+        ],
+        "secondaryAnchors": [
+          "#674D26"
+        ],
+        "accentAnchors": [
+          "#7058A6"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#865542"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Rose ink uses a deeper ink-weight primary with peach and dusk reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#EA580C",
+      "palette": {
+        "id": "romantic-peach-orange",
+        "label": "Peach and dusk / Velvet ribbon",
+        "primaryAnchors": [
+          "#9A644E"
+        ],
+        "secondaryAnchors": [
+          "#735932"
+        ],
+        "accentAnchors": [
+          "#7A63B1"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#9A644E"
+        },
+        "lightness": [
+          0.99,
+          0.906667,
+          0.823333,
+          0.74,
+          0.656667,
+          0.573333,
+          0.49,
+          0.3975,
+          0.305,
+          0.2125,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.136667,
+        "shadowChroma": 0.391667
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Velvet ribbon uses a deeper ink-weight primary with peach and dusk reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#D97706",
+      "palette": {
+        "id": "romantic-peach-amber",
+        "label": "Peach and dusk / Petal glaze",
+        "primaryAnchors": [
+          "#AE725A"
+        ],
+        "secondaryAnchors": [
+          "#81643A"
+        ],
+        "accentAnchors": [
+          "#856EBD"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#AE725A"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Petal glaze uses a deeper ink-weight primary with peach and dusk reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#EAB308",
+      "palette": {
+        "id": "romantic-peach-yellow",
+        "label": "Peach and dusk / Garden wash",
+        "primaryAnchors": [
+          "#C28167"
+        ],
+        "secondaryAnchors": [
+          "#8F7041"
+        ],
+        "accentAnchors": [
+          "#9079C9"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#C28167"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Garden wash uses a middle-weight pigment primary with peach and dusk reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#65A30D",
+      "palette": {
+        "id": "romantic-peach-lime",
+        "label": "Peach and dusk / Blush paper",
+        "primaryAnchors": [
+          "#D89174"
+        ],
+        "secondaryAnchors": [
+          "#9D7C49"
+        ],
+        "accentAnchors": [
+          "#9B84D5"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#D89174"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Blush paper uses a lighter illuminated primary with peach and dusk reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#16A34A",
+      "palette": {
+        "id": "romantic-peach-green",
+        "label": "Peach and dusk / Satin light",
+        "primaryAnchors": [
+          "#EDA081"
+        ],
+        "secondaryAnchors": [
+          "#AC8851"
+        ],
+        "accentAnchors": [
+          "#A68FE2"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#EDA081"
+        },
+        "lightness": [
+          0.99,
+          0.94,
+          0.89,
+          0.84,
+          0.79,
+          0.74,
+          0.69,
+          0.5475,
+          0.405,
+          0.2625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.203333,
+        "shadowChroma": 0.558333
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Satin light uses a lighter illuminated primary with peach and dusk reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-peach",
+      "request": "#0D9488",
+      "palette": {
+        "id": "romantic-peach-teal",
+        "label": "Peach and dusk / Soft dawn",
+        "primaryAnchors": [
+          "#FFB293"
+        ],
+        "secondaryAnchors": [
+          "#BB9459"
+        ],
+        "accentAnchors": [
+          "#B19BEE"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#FFB293"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces support a gentle warm identity, with dusk-purple as the cooler contrast. Soft dawn uses a lighter illuminated primary with peach and dusk reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-mauve",
+      "request": "#0891B2",
+      "palette": {
+        "id": "romantic-mauve-cyan",
+        "label": "Mauve and olive / Rose ink",
+        "primaryAnchors": [
+          "#785678"
+        ],
+        "secondaryAnchors": [
+          "#724059"
+        ],
+        "accentAnchors": [
+          "#706D00"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#785678"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Mauve paper and purple identity keep the field soft, with an olive counterpoint rather than electric lime. Rose ink uses a deeper ink-weight primary with mauve and olive reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-mauve",
+      "request": "#2563EB",
+      "palette": {
+        "id": "romantic-mauve-blue",
+        "label": "Mauve and olive / Petal glaze",
+        "primaryAnchors": [
+          "#9C729C"
+        ],
+        "secondaryAnchors": [
+          "#905371"
+        ],
+        "accentAnchors": [
+          "#868318"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#9C729C"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Mauve paper and purple identity keep the field soft, with an olive counterpoint rather than electric lime. Petal glaze uses a deeper ink-weight primary with mauve and olive reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-mauve",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "romantic-mauve-indigo",
+        "label": "Mauve and olive / Blush paper",
+        "primaryAnchors": [
+          "#C391C3"
+        ],
+        "secondaryAnchors": [
+          "#B0678B"
+        ],
+        "accentAnchors": [
+          "#9C9936"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#C391C3"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Mauve paper and purple identity keep the field soft, with an olive counterpoint rather than electric lime. Blush paper uses a lighter illuminated primary with mauve and olive reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-mauve",
+      "request": "#9333EA",
+      "palette": {
+        "id": "romantic-mauve-purple",
+        "label": "Mauve and olive / Soft dawn",
+        "primaryAnchors": [
+          "#EBB0EA"
+        ],
+        "secondaryAnchors": [
+          "#D17CA6"
+        ],
+        "accentAnchors": [
+          "#B3B04F"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#EBB0EA"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Mauve paper and purple identity keep the field soft, with an olive counterpoint rather than electric lime. Soft dawn uses a lighter illuminated primary with mauve and olive reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "romantic-rose",
+      "request": "#DB2777",
+      "palette": {
+        "id": "romantic-rose-pink",
+        "label": "Rose and garden / Garden wash",
+        "primaryAnchors": [
+          "#D66C94"
+        ],
+        "secondaryAnchors": [
+          "#AD5863"
+        ],
+        "accentAnchors": [
+          "#5A9C58"
+        ],
+        "neutral": "#F9DFE9",
+        "surfaces": {
+          "page": "#F9DFE9",
+          "section": "#ECC1D4",
+          "raised": "#FFF5F9",
+          "banner": "#D66C94"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "A broad rose reading field supports deeper rose identity and a soft garden-green counterpoint. Garden wash uses a middle-weight pigment primary with rose and garden reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

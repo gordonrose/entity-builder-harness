@@ -14,7 +14,7 @@ test("capture typography review candidates with stable repeated rendering", asyn
   }
 });
 test("capture deterministic review candidates without approving baselines",async({page},testInfo)=>{
-  await page.setViewportSize({width:1440,height:1000});await page.goto("/");
+  await page.setViewportSize({width:1440,height:1000});await page.goto("/__fixtures/layout-legacy");
   for(const design of ["design-one","design-two"]) {
     await page.getByLabel("Design system",{exact:true}).selectOption(design);
     await page.getByLabel("Show 24-track overlay",{exact:true}).check();

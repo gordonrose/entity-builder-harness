@@ -12,8 +12,8 @@ export type ConfigurationCode =
   | "catalogue.source" | "fonts.dependency" | "fonts.asset" | "fonts.integrity" | "fonts.license"
   | "calibration.shape" | "calibration.reference" | "calibration.capability"
   | "personality.shape" | "personality.coverage" | "personality.reference" | "personality.capability" | "personality.stale" | "personality.evidence"
-  | "font-geometry.metric"
-  | "art-direction.shape" | "art-direction.coverage" | "art-direction.reference";
+  | "font-geometry.metric" | "colour.reference"
+  | "art-direction.shape" | "art-direction.coverage" | "art-direction.reference" | "region.invalid" | "shell.invalid" | "layout.profile";
 
 export class DesignConfigurationError extends Error {
   constructor(readonly code: ConfigurationCode, readonly location: string) {

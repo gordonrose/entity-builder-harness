@@ -1,12 +1,18 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
-import {PageContainer,Grid,GridItem,Heading,Text,List,ListItem,Quote,Code,type HeadingLevel,type TypographyRole} from "@kanbien/design-system";
-import {artDirection,typographyCalibrations,fontCurations,bundledFontFamilies,DesignProvider,useCatalogueDefaultDesign,type TypographyCalibrationId,type PersonalityRole} from "@kanbien/design-catalogue";
+import {useHeaderClearance} from '../inspection/useHeaderClearance';
+import {previewSaveScope} from '../saved-design-events';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import {PageContainer,Grid,GridItem,Heading,Text,List,ListItem,Quote,Code,useDesignSettings,type HeadingLevel,type TypographyRole} from "@kanbien/design-system";
+import {artDirection,typographyCalibrations,fontCurations,bundledFontFamilies,DesignProvider,type DesignId,type TypographyCalibrationId} from "@kanbien/design-catalogue";
 
 import { FontLoadingStatus } from "../inspection/FontLoadingStatus";
 import { PreviewNavigation } from "../inspection/PreviewNavigation";
+import {PreviewDocumentScrollbar} from '../inspection/PreviewDocumentScrollbar';
 import fontLicensesUrl from "@kanbien/design-catalogue/font-licenses.txt?url";
 import "./typography-workbench.css";
-import type {RoleFontExperiment} from "../inspection/RoleFontMenu";
+import {eligibilityRole,typographyExperimentStyles,type RoleFontExperiment,type EditableRole,type Experiments} from '../typography/font-choices';
+import {usePreviewDesign} from '../colour/usePreviewDesign';
+import {browserSession} from '../colour-session';
+import {loadSessionTypography,saveSessionTypography,typographyDraft,resolveTypographyFonts} from '../typography-session';
 
 const FontPersonalityInspector = lazy(() => import("./FontPersonalityInspector").then(module => ({default:module.FontPersonalityInspector})));
 
@@ -16,12 +22,6 @@ const RoleFontMenu = lazy(() => import("../inspection/RoleFontMenu").then(module
 type Axis = typeof artDirection.axes[number];
 type Anchor = typeof typographyCalibrations[number];
 type Calibration = Anchor["pairings"][number];
-type EditableRole = Exclude<TypographyRole,"code">;
-type Experiments = Partial<Record<EditableRole,RoleFontExperiment>>;
-function eligibilityRole(role:EditableRole):PersonalityRole {
-  return role==="banner"?role:role==="title"||role.startsWith("heading-")?"heading":
-    ["eyebrow","caption","helper"].includes(role)?"interface":"reading";
-}
 interface ExperimentControls {
   calibration:Calibration;direction:string;experiments:Experiments;conditioned:boolean;
   onExperiment:(role:EditableRole,font:RoleFontExperiment|undefined)=>void;
@@ -66,23 +66,14 @@ function ListBranch({ kind, depth = 1, limit }: { kind: "ordered" | "unordered";
     {depth < limit && <ListBranch kind={kind} depth={depth + 1} limit={limit} />}
   </ListItem><ListItem>Another point of view</ListItem></List>;
 }
-function TypographySheet({ calibration,direction,experiments,conditioned,onExperiment }: ExperimentControls) {
-  const design=useCatalogueDefaultDesign();
+function TypographySheet({ calibration,direction,experiments,conditioned,onExperiment,design }: ExperimentControls & {design:DesignId}) {
   const row = { treatment: calibration.id,calibration,direction,experiments,conditioned,onExperiment };
-  // Private inspector values from eligible registered choices, never provider props or saved design tokens.
-  const styles:Record<string,string|number>={};
-  for(const [role,font]of Object.entries(experiments)) {
-    const prefix="--ds-typography-"+role+"-";
-    styles[prefix+"font-family"]=font.cssFamily;styles[prefix+"font-weight"]=font.weight;
-    styles[prefix+"font-style"]=font.style;styles[prefix+"letter-spacing"]="0em";
-  }
+  const styles=typographyExperimentStyles(experiments);
   return <DesignProvider design={design} calibration={calibration.id} data-testid="typography-sheet">
     <div className="type-workbench-experiment-scope" style={styles as CSSProperties}>
     <PageContainer width="wide"><Grid composition="single"><GridItem>
       <RoleSample {...row} role="banner" label="Banner"><Heading level={2} variant="banner">Make room for what matters.</Heading></RoleSample>
       <RoleSample {...row} role="eyebrow" label="Eyebrow"><Text variant="eyebrow">A fresh perspective / Issue 01</Text></RoleSample>
-      <RoleSample {...row} role="title" label="Title"><Heading level={1} variant="title">Good ideas deserve a place to grow.</Heading></RoleSample>
-      <RoleSample {...row} role="subtitle" label="Subtitle"><Text variant="subtitle">Bring clarity to the everyday, and character to the moments that count.</Text></RoleSample>
       <RoleSample {...row} role="paragraph" label="Paragraph"><Text>Bring your ideas together, understand the options and decide what comes next.
         A considered design gives every word a purpose: a distinctive voice when it needs to stand out,
         and a quieter companion when it needs to be read. The words stay the same as you explore each direction.</Text></RoleSample>
@@ -103,6 +94,8 @@ function TypographySheet({ calibration,direction,experiments,conditioned,onExper
       <RoleSample {...row} role="caption" label="Caption"><Text variant="caption">Figure 01. One shared system, {typographyCalibrations.length} proposed directions.</Text></RoleSample>
       <RoleSample {...row} role="helper" label="Helper text"><Text variant="helper">Project name · INV-017 · 1,024.50 · I l 1 O 0</Text></RoleSample>
       <section aria-label="Heading hierarchy" className="type-workbench-headings">
+        <RoleSample {...row} role="title" label="Title"><Heading level={1} variant="title">Good ideas deserve a place to grow.</Heading></RoleSample>
+        <RoleSample {...row} role="subtitle" label="Subtitle"><Text variant="subtitle">Bring clarity to the everyday, and character to the moments that count.</Text></RoleSample>
         {([1, 2, 3, 4, 5, 6] as HeadingLevel[]).map(level => <RoleSample {...row} key={level} role={"heading-"+level as EditableRole} label={"Heading " + level}>
           <Heading level={level}>Heading {level} — A considered next step</Heading>
         </RoleSample>)}
@@ -118,19 +111,52 @@ function TypographySheet({ calibration,direction,experiments,conditioned,onExper
   </DesignProvider>;
 }
 export function TypographyWorkbenchPage() {
+  const context=usePreviewDesign();
+  return <TypographyWorkbench key={context.design} context={context}/>;
+}
+function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesign>}) {
+  const imported=useDesignSettings();
+  const {registry,design,selectDesign,notice:designNotice,template}=context;
+  const saveScope=previewSaveScope(imported);
+  const loaded=useMemo(()=>loadSessionTypography(browserSession(),registry.productId,design,saveScope),[registry.productId,design,saveScope]);
+  const [saved,setSaved]=useState(loaded.value),[notice,setNotice]=useState(loaded.notice);
   const [view, setView] = useState<"pairings" | "fonts" | "candidates">(() => {
     const requested = new URLSearchParams(window.location.search).get("view");
     return requested === "fonts" || requested === "candidates" ? requested : "pairings";
   });
   const requested = new URLSearchParams(window.location.search);
-  const initialAnchor = typographyCalibrations.find(anchor => anchor.id === requested.get("direction")) ?? typographyCalibrations[0]!;
+  const explicit=requested.has("direction")||requested.has("pairing");
+  const initialAnchor = typographyCalibrations.find(anchor => anchor.id === (requested.get("direction")??saved?.direction)) ?? typographyCalibrations[0]!;
   const [selected, setSelected] = useState<Anchor["id"]>(initialAnchor.id);
-  const [pairingIndex, setPairingIndex] = useState(() => Math.max(0,initialAnchor.pairings.findIndex(pairing=>pairing.id===requested.get("pairing"))));
+  const [pairingIndex, setPairingIndex] = useState(() => Math.max(0,initialAnchor.pairings.findIndex(pairing=>pairing.id===(requested.get("pairing")??(!explicit?saved?.pairing:undefined)))));
   const [menuOpen, setMenuOpen] = useState(true);
-  const [experiments,setExperiments]=useState<Experiments>({});
-  const [conditioned,setConditioned]=useState(false);
+  const [experiments,setExperiments]=useState<Experiments>(()=>saved&&!explicit?resolveTypographyFonts(saved):{});
+  const [conditioned,setConditioned]=useState(!explicit&&!!saved?.conditioned);
+  useEffect(()=>{
+    setSaved(loaded.value);
+    if(loaded.value&&!explicit){
+      const restored=loaded.value,anchor=typographyCalibrations.find(d=>d.id===restored.direction)!;
+      setSelected(anchor.id);setPairingIndex(anchor.pairings.findIndex(p=>p.id===restored.pairing));setExperiments(resolveTypographyFonts(restored));setConditioned(restored.conditioned);return;
+    }
+    if(!imported||imported.origin==='product'&&explicit)return;
+    const id=imported.settings.authoring.calibration,anchor=typographyCalibrations.find(d=>d.pairings.some(p=>p.id===id));
+    if(anchor){setSelected(anchor.id);setPairingIndex(anchor.pairings.findIndex(p=>p.id===id));}
+    setExperiments({});setConditioned(false);setNotice(loaded.notice||(imported.origin==='product'?'Design template typography applied. Selecting another pairing or role font creates a local override.':'Imported resolved typography applied. Selecting another pairing or role font creates a local override.'));
+  },[imported?.settings.id,imported?.revision,imported?.origin]);
   const calibration = typographyCalibrations.find(item => item.id === selected)!;
   const pairing = calibration.pairings[pairingIndex]!;
+  function saveTypography(){
+    try{
+      const next=saveSessionTypography(browserSession(),typographyDraft(registry.productId,design,selected,pairing.id,conditioned,experiments),registry.productId,design,previewSaveScope(imported));
+      setSaved(next);setNotice('Typography saved for this design in this tab session. Open Showcase to combine it with colours and layout.');
+    }catch{setNotice('Typography could not be saved. Check session storage and eligible font choices; the previous saved version is unchanged.');}
+  }
+  function resetTypography(){
+    if(!saved)return;
+    const anchor=typographyCalibrations.find(d=>d.id===saved.direction)!;
+    setSelected(anchor.id);setPairingIndex(anchor.pairings.findIndex(p=>p.id===saved.pairing));
+    setExperiments(resolveTypographyFonts(saved));setConditioned(saved.conditioned);setNotice('Restored saved typography.');
+  }
   function chooseDirection(id: Anchor["id"]) { setSelected(id); setPairingIndex(0);setExperiments({});setConditioned(false); }
   function changeExperiment(role:EditableRole,font:RoleFontExperiment|undefined) {
     setExperiments(previous=>{
@@ -149,8 +175,11 @@ export function TypographyWorkbenchPage() {
     const next = artDirection.references.find(item => item.spectra[axis.id] === position)!;
     chooseDirection(next.id as Anchor["id"]);
   }
-  return <div className="type-workbench">
-    <header className="type-workbench-header">
+  const chromeRef=useRef<HTMLDivElement>(null),headerRef=useRef<HTMLElement>(null);
+  useHeaderClearance(chromeRef,headerRef,"--type-header-height");
+  return <div ref={chromeRef} className="type-workbench">
+    <PreviewDocumentScrollbar/>
+    <header ref={headerRef} className="type-workbench-header">
       <div className="type-workbench-title"><span className="type-workbench-monogram" aria-hidden="true">K</span>
         <div><h1>Typography</h1><span>{bundledFontFamilies.length} families / {typographyCalibrations.length} directions / {typographyCalibrations.reduce((total, entry) => total + entry.pairings.length, 0)} pairings</span></div>
       </div>
@@ -159,7 +188,7 @@ export function TypographyWorkbenchPage() {
         onClick={() => setMenuOpen(open => !open)}>{menuOpen ? "Hide settings" : "Show settings"}</button>
     </header>
     <div className={"type-workbench-layout" + (menuOpen ? "" : " type-workbench-layout--closed")}>
-      <aside id="typography-sidebar" className="type-workbench-sidebar" aria-label="Typography settings" hidden={!menuOpen}>
+      <aside id="typography-sidebar" className="type-workbench-sidebar ds-scrollbar--minor" aria-label="Typography settings" hidden={!menuOpen}>
         <p className="type-workbench-kicker">Explore the voice</p>
         <label className="type-workbench-select-label" htmlFor="typography-view">Typography view</label>
         <select id="typography-view" value={view} onChange={event => setView(event.target.value === "fonts" || event.target.value === "candidates" ? event.target.value : "pairings")}>
@@ -167,6 +196,12 @@ export function TypographyWorkbenchPage() {
         </select>
         <p hidden={view !== "fonts"} className="type-workbench-note">Inspect one family and its {artDirection.axes.length * 2} independent match ratings. Ratings do not automatically choose pairings.</p>
         <div hidden={view !== "pairings"}>
+        <label className="type-workbench-select-label" htmlFor="typography-design">Design system</label>
+        <select id="typography-design" value={design} onChange={e=>selectDesign(e.target.value)}>{registry.designs.map(d=><option key={d.id} value={d.id}>{d.label}</option>)}</select>
+        <button type="button" className="type-workbench-reset" onClick={saveTypography}>Save typography to this design</button>
+        <button type="button" className="type-workbench-reset" disabled={!saved} onClick={resetTypography}>Reset to saved typography</button>
+        <p className="type-workbench-note"><a href="/showcase">View with colours and layout</a></p>
+        <p role="status" data-testid="typography-save-status" className="type-workbench-note">{notice||designNotice||'Save retains the pairing and role-font choices for this design in this tab session.'}</p>
         <label className="type-workbench-select-label" htmlFor="typography-direction">Reference direction</label>
         <select id="typography-direction" value={selected} onChange={event => chooseDirection(event.target.value as Anchor["id"])}>
           {typographyCalibrations.map(item => <option key={item.id} value={item.id}>
@@ -224,10 +259,10 @@ export function TypographyWorkbenchPage() {
           {artDirection.rolePolicies.map(policy => <section key={policy.id}><h2>{policy.label}</h2><p>{policy.purpose}</p></section>)}
           <p>English / Latin specimens. Reading and interface text remain functional even when display becomes expressive.</p>
         </details>
-        <p className="type-workbench-note">{typographyCalibrations.length} proposed directions—not all mixed or leaning combinations. Choices are not saved or approved.</p>
+        <p className="type-workbench-note">{typographyCalibrations.length} proposed directions—not all mixed or leaning combinations. Saving retains a session baseline, not approval or product source changes.</p>
         </div>
       </aside>
-      <main id="typography-content" className="type-workbench-main">
+      <main id="typography-content" className="type-workbench-main ds-scrollbar--major">
         {view === "candidates" ? <Suspense fallback={<p role="status">Loading font candidates…</p>}><FontCandidatesView /></Suspense> : view === "fonts" ? <Suspense fallback={<p role="status">Loading font assessments…</p>}><FontPersonalityInspector /></Suspense> : <>
         <div className="type-workbench-sheet-heading">
           <div><span className="type-workbench-kicker">Typography specimen</span><h2 data-testid="selected-direction">{reference.label}</h2><p>{pairing.label}</p></div>
@@ -235,10 +270,10 @@ export function TypographyWorkbenchPage() {
         </div>
         <FontLoadingStatus requests={requests} testId="workbench-font-status" />
         {Object.keys(experiments).length>0&&<div className="type-workbench-experiment-notice" data-testid="font-experiment-notice">
-          <p>Unsaved, unreviewed font changes</p>
+          <p>Role-font alternatives applied / not independently approved</p>
           <button type="button" onClick={()=>{setExperiments({});setConditioned(false);}}>Restore starting pairing</button>
         </div>}
-        <TypographySheet calibration={pairing} direction={selected} experiments={experiments} conditioned={conditioned} onExperiment={changeExperiment}/>
+        <TypographySheet design={design} calibration={pairing} direction={selected} experiments={experiments} conditioned={conditioned} onExperiment={changeExperiment}/>
         <footer className="type-workbench-footer">Same content. Shared 24-track structure. Different typographic character.
           {" "}<a href={fontLicensesUrl}>Font licences &amp; notices</a>
         </footer>

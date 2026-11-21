@@ -1,0 +1,5 @@
+{
+  "extends":"../../tsconfig.design.json",
+  "compilerOptions":{"noEmit":true},
+  "include":["colour/**/*.ts","02.resolvers/buildColours.ts","02.resolvers/productDesigns.ts","tests/colour-catalogue.test.ts","tests/colour-themes.test.ts","tests/product-designs.test.ts","../design-system/tests/colour.test.ts","../design-system/tests/direction-colour.test.ts"]
+}

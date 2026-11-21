@@ -1,0 +1,24 @@
+{
+  "schema": "kanbien.colour-registry/v1",
+  "directions": [
+    "neutral",
+    "conventional",
+    "disruptive",
+    "rational",
+    "emotional",
+    "minimalist",
+    "maximalist",
+    "authoritative",
+    "approachable",
+    "historical",
+    "futuristic",
+    "serious",
+    "playful",
+    "fantasy",
+    "sci-fi",
+    "horror",
+    "romantic",
+    "rural",
+    "urban"
+  ]
+}

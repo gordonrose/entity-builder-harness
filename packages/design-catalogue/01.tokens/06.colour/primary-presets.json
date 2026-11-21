@@ -1,0 +1,17 @@
+{
+  "schema":"kanbien.colour-presets/v1",
+  "presets":[
+    {"id":"red","label":"Red","hex":"#DC2626"},
+    {"id":"orange","label":"Orange","hex":"#EA580C"},
+    {"id":"amber","label":"Amber","hex":"#D97706"},
+    {"id":"yellow","label":"Yellow","hex":"#EAB308"},
+    {"id":"lime","label":"Lime","hex":"#65A30D"},
+    {"id":"green","label":"Green","hex":"#16A34A"},
+    {"id":"teal","label":"Teal","hex":"#0D9488"},
+    {"id":"cyan","label":"Cyan","hex":"#0891B2"},
+    {"id":"blue","label":"Blue","hex":"#2563EB"},
+    {"id":"indigo","label":"Indigo","hex":"#4F46E5"},
+    {"id":"purple","label":"Purple","hex":"#9333EA"},
+    {"id":"pink","label":"Pink","hex":"#DB2777"}
+  ]
+}

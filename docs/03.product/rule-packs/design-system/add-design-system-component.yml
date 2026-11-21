@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.architecture.rule-packs.add-design-system-component
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-11-07"
+#   updated_on: "2026-11-21"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -22,7 +22,7 @@
 #     path: .agentic/01.harness/workflows/change-harness.md
 id: pack.add-design-system-component
 title: Add or modify a design-system component
-version: 1
+version: 2
 status: active
 
 description: >
@@ -48,7 +48,8 @@ required_checks:
   - "Inject product configuration through product-owned public browser bootstraps; apps never import their product root or authoring tools."
   - "Select checks by affected responsibility. App chrome changes do not require unchanged font/profile matrices; ownership and changed interactions still require focused proof."
   - "Confirm the component follows the chain: design label -> foundation tokens -> semantic tokens -> builder tokens -> primitive -> pattern -> component -> application usage."
-  - "Confirm design labels change visual values only, not component behavior or public API."
+  - "Confirm design labels retain stable APIs and business semantics; supported shared presentation policies follow .agentic/03.product/design/standards/capability-authoring.v1.md without making required accessibility behavior optional."
+  - "For new configurable building blocks and the migrated panel family, declare a family-grouped capability contract reusing owner validators, explicit variant eligibility and invariants; prove positive/negative boundaries through the existing surface/package checks. Do not imply legacy families are already migrated."
   - "Confirm foundation tokens are raw visual inputs and are not consumed directly by product components."
   - "Confirm semantic tokens express stable UI roles."
   - "Confirm builder tokens define component construction and are consumed through generated CSS variables."

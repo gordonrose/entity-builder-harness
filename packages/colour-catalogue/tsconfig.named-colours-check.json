@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "02.resolvers/buildNamedColours.ts",
+    "colour/named-colours.ts",
+    "tests/named-colours.test.ts",
+    "tests/colour-classification.test.ts",
+    "tests/colour-category.test.ts",
+    "02.resolvers/assessNamedColourCategories.ts",
+    "../design-system/tests/colour-metrics.test.ts"
+  ]
+}

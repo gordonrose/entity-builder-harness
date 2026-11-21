@@ -1,0 +1,20 @@
+{
+  "source": "User-supplied visual references, 2026-11-11. Not scientific preference labels or a blind evaluation.",
+  "correction": "The supplied seven-digit FFFFFFF in reference 11 is interpreted as six-digit #FFFFFF.",
+  "development": [
+    ["#ECEEF0","#3A3D44","#FF6A13"],
+    ["#BFE6D3","#173B4F","#FF5A5F"],
+    ["#241B3A","#B9A7E6","#EBFF3A"],
+    ["#0099FF","#FDFDFE","#E8250E"],
+    ["#F42902","#FDFDFF","#CCFF00"],
+    ["#0042AC","#00D3FB","#83FD80"],
+    ["#222526","#CCDCEF","#FF6574"],
+    ["#E9E5D6","#2589D8","#FF783D"]
+  ],
+  "reserved": [
+    ["#F5E8CC","#F24E3D","#55263D"],
+    ["#F3EEE3","#111111","#D9541E"],
+    ["#0F183D","#FFFFFF","#FF3D8B"],
+    ["#1E1E1C","#D8CBB3","#2F68FF"]
+  ]
+}

@@ -1,5 +1,37 @@
 {
- "schema":"kanbien.product-design/v1","recipe":"emotional",
- "layout":{"layout.page.gutter":{"$type":"dimension","$value":"40px"},"layout.container.wide-max":{"$type":"dimension","$value":"72rem"}},
- "typography":{}
+  "schema": "kanbien.product-design/v5",
+  "typographyRecipe": "emotional",
+  "layout": {
+    "layout.page.gutter": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "layout.container.wide-max": {
+      "$type": "dimension",
+      "$value": "72rem"
+    }
+  },
+  "typography": {},
+  "colour": {
+    "recipe": "emotional--nearby-hue",
+    "version": 4,
+    "primary": "#9333EA",
+    "secondary": "#D97706",
+    "theme": "light"
+  },
+  "themes": {
+    "supported": [
+      "light",
+      "dark",
+      "desert"
+    ],
+    "default": "light"
+  },
+  "regions": {
+    "hero": {
+      "template": "hero-half-screen",
+      "version": 1,
+      "overrides": {}
+    }
+  }
 }

@@ -1,1 +1,1 @@
-{"extends":"../../tsconfig.design.json","compilerOptions":{"noEmit":true},"include":["src/**/*.ts","src/**/*.tsx"]}
+{"extends":"../../tsconfig.design.json","compilerOptions":{"noEmit":true},"include":["src/**/*.ts","src/**/*.tsx","tests/**/*.ts","unit/**/*.ts","unit/**/*.tsx","playwright.config.ts"]}

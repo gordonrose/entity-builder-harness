@@ -4,7 +4,7 @@ id: product.design.plan.brand-typography-profiles-v1
 version: 1
 status: active
 created_on: "2026-11-04"
-updated_on: "2026-11-04"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -17,6 +17,17 @@ used_by:
 -->
 
 # Brand typography profiles v1
+
+## Preview ordering — 2026-11-12
+
+Move Title and its supporting Subtitle into the heading hierarchy, before H1–H6,
+away from the opening Banner. Scope is TypographyWorkbenchPage specimen ordering
+only: no shared token, font eligibility, control, provider or product changes;
+no diagnostic predicate changes. Retain native labelled specimen regions and
+font controls. Proof is one focused DOM-order/browser check, not a font matrix.
+Completed: scoped preparation and the single browser order/control check pass;
+diff whitespace check passes. Evidence /tmp/typography-title-order-*. Preview
+running at http://localhost:5189/typography . No typography values changed.
 
 User authorized implementation and interactive profile/spectrum inspection on
 2026-11-04. Continue in this chat's recorded design worktree; no Git publication,

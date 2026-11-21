@@ -2,6 +2,19 @@ import {test,expect,type Page,type Locator} from "@playwright/test";
 import {fontAssets,fontPersonality,selectFontCandidates,typographyCalibrations,type PersonalityRole,type PersonalityEndpoint} from "@kanbien/design-catalogue";
 
 const row=(page:Page,label:string)=>page.getByRole("region",{name:label+" specimen",exact:true});
+test('title and subtitle sit with the heading hierarchy rather than beside the banner',async({page})=>{
+ await page.goto('/typography');
+ const hierarchy=page.getByRole('region',{name:'Heading hierarchy',exact:true});
+ await expect(hierarchy.getByRole('region',{name:'Title specimen',exact:true})).toHaveCount(1);
+ await expect(hierarchy.getByRole('region',{name:'Subtitle specimen',exact:true})).toHaveCount(1);
+ expect(await hierarchy.locator(':scope > section').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))).toEqual([
+  'Title specimen','Subtitle specimen','Heading 1 specimen','Heading 2 specimen','Heading 3 specimen','Heading 4 specimen','Heading 5 specimen','Heading 6 specimen',
+ ]);
+ const labels=await page.getByTestId('typography-sheet').locator('.type-workbench-row').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')));
+ expect(labels.slice(0,3)).toEqual(['Banner specimen','Eyebrow specimen','Paragraph specimen']);
+ expect(labels.indexOf('Title specimen')).toBeGreaterThan(labels.indexOf('Helper text specimen'));
+ await expect(row(page,'Title').getByRole('button',{name:'Next Title font',exact:true})).toBeEnabled();
+});
 const specimen=(page:Page,role:string)=>page.getByTestId("typography-sheet").locator('[data-typography-role="'+role+'"]').first();
 async function controls(page:Page,label:string) {
  const group=row(page,label).getByRole("group",{name:label+" font alternatives",exact:true});

@@ -6,7 +6,7 @@ set -euo pipefail
 #   version: 1
 #   status: active
 #   created_on: "2026-11-07"
-#   updated_on: "2026-11-07"
+#   updated_on: "2026-11-08"
 #   layer: 03.product
 #   domain: product-design-composition
 #   disciplines: [frontend, agentic]
@@ -19,5 +19,7 @@ set -euo pipefail
 #     path: scripts/repo/check-selection/checks.yml
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
+npm run typecheck --workspace @kanbien/app-design-system-brochure
+./node_modules/.bin/tsx --tsconfig tsconfig.design.json --test apps/design-system-brochure/unit/colours.test.tsx
 npm run design:brochure:build
 npm run design:brochure:browser

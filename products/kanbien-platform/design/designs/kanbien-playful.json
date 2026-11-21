@@ -1,0 +1,41 @@
+{
+  "schema": "kanbien.product-design/v5",
+  "typographyRecipe": "playful--storybook-confection",
+  "layout": {
+    "layout.page.gutter": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "layout.container.reading-max": {
+      "$type": "dimension",
+      "$value": "42rem"
+    },
+    "layout.container.wide-max": {
+      "$type": "dimension",
+      "$value": "80rem"
+    }
+  },
+  "typography": {},
+  "colour": {
+    "recipe": "playful--contrasting-accent",
+    "version": 4,
+    "primary": "#65A30D",
+    "secondary": null,
+    "theme": "light"
+  },
+  "themes": {
+    "supported": [
+      "light",
+      "dark",
+      "desert"
+    ],
+    "default": "light"
+  },
+  "regions": {
+    "hero": {
+      "template": "hero-half-screen",
+      "version": 1,
+      "overrides": {}
+    }
+  }
+}

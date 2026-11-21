@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {fontAssets,fontPersonality,personalityEndpoints,selectFontCandidates,typographyCalibrations,type PersonalityEndpoint,type PersonalityRole} from "@kanbien/design-catalogue";
+import { FontLoadingStatus } from "../inspection/FontLoadingStatus";
 
 
 const roles: readonly PersonalityRole[] = ["banner","heading","reading","interface"];
@@ -43,6 +44,12 @@ export function FontCandidatesView() {
         const strong=candidate.otherMatches.filter(({match})=>match.score!==null&&match.score>=75);
         return <article key={candidate.id} data-testid={"candidate-"+candidate.id}>
           <header><h3>{asset.label}</h3><strong>{candidate.match.score}/100</strong></header>
+          <p className="font-candidate-specimen" data-testid="candidate-specimen" data-candidate-role={role}
+            style={{fontFamily:JSON.stringify(asset.family)+", sans-serif",fontWeight:candidate.instance.weight,
+              fontStyle:candidate.instance.style,fontSize:fontPersonality.specimen.sizes[role]/16+"rem"}}>
+            {fontPersonality.specimen[role]}
+          </p>
+          <FontLoadingStatus requests={[{family:asset.family,label:asset.label,...candidate.instance}]} testId="candidate-font-status" />
           <p className="type-workbench-note">Assessor confidence: {candidate.match.confidence} / {role}: {candidate.roleStatus} / native {candidate.instance.weight} {candidate.instance.style}</p>
           <p>{candidate.match.reason}</p><p><strong>Watch for:</strong> {candidate.match.caveat}</p>
           <p><strong>Role conditions:</strong> {candidate.roleReason}</p>

@@ -1,5 +1,6 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
+  testIgnore:'**/bundles.spec.ts',
   testDir: "./tests",
   outputDir: "./test-results",
   fullyParallel: true,

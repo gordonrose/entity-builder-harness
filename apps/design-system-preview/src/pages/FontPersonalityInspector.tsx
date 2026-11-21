@@ -59,7 +59,7 @@ export function FontPersonalityInspector() {
       </section>)}
     </section>
     <h3>Existing authored endpoint matches</h3>
-    <div className="font-personality-table" role="region" aria-label="Endpoint match ratings" tabIndex={0}>
+    <div className="font-personality-table ds-scrollbar--minor" role="region" aria-label="Endpoint match ratings" tabIndex={0}>
       <table>
         <caption>Scores are scoped to this font instance and the stated English/Latin SaaS context.</caption>
         <thead><tr><th scope="col">Extreme</th><th scope="col">Fit /100</th><th scope="col">Assessor confidence</th><th scope="col">Reason and caveat</th></tr></thead>

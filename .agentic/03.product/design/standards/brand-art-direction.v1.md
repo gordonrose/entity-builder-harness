@@ -4,7 +4,7 @@ id: product.design.standard.brand-art-direction-v1
 version: 7
 status: active
 created_on: "2026-11-04"
-updated_on: "2026-11-07"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -191,8 +191,10 @@ All fifteen generated outputs remain bounded; this migration deliberately change
 five while retaining assets, layout and legacy tables. The
 [tracker](../plans/implementation/brand-art-direction-v1.md) owns task status.
 
-No automatic ranker, trained model, perception study, owner-expert vote, colour/
-shape/motion token installation or universal geographic/personality claim is
-introduced. Future matching needs explicit role/capability, confidence, unknown,
+The original art-direction slice introduced no automatic ranker, trained model,
+perception study, owner-expert vote, colour/shape/motion token installation or
+universal geographic/personality claim. Selected colour recipes now follow the
+separate [colour standard](colour-foundations.v1.md); mixed briefs remain unsupported.
+Future matching needs explicit role/capability, confidence, unknown,
 neutral-target and conflict rules in its own approved implementation.
 

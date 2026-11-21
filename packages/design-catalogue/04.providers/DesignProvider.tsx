@@ -1,5 +1,5 @@
-import type { HTMLAttributes } from "react";
-import {DesignProvider as SharedDesignProvider,useDesignRegistry} from "@kanbien/design-system";
+import {useRef,type HTMLAttributes} from "react";
+import {DesignProvider as SharedDesignProvider,useDesignRegistry,useDesignSettings} from "@kanbien/design-system";
 import {catalogueDesignRegistry} from "../registry.js";
 import { defaultDesign, isDesignId, type DesignId } from "../01.tokens/generated/design-ids.js";
 import { LayoutInputError } from "../validation.js";
@@ -16,6 +16,8 @@ export function useCatalogueDefaultDesign():DesignId {
   return registry.defaultDesign;
 }
 export function DesignProvider({ design:requestedDesign, typography, calibration, className, ...props }: DesignProviderProps) {
+  const imported=useDesignSettings(),version=imported?imported.settings.id+':'+imported.revision:'';
+  const first=useRef({version,calibration:imported?.settings.authoring.calibration??calibration,typography});if(first.current.version!==version)first.current={version,calibration:imported?.settings.authoring.calibration??calibration,typography};
   const registry=useDesignRegistry()??catalogueDesignRegistry;
   const design=requestedDesign??registry.defaultDesign;
   if (!isDesignId(design)) throw new LayoutInputError("design.unsupported");
@@ -31,7 +33,8 @@ export function DesignProvider({ design:requestedDesign, typography, calibration
       option.pairing === typography.pairing && option.preset === typography.preset);
     if (!variant) throw new LayoutInputError("brand.selection");
   }
-  return <SharedDesignProvider {...props} registry={registry} className={className} design={design} data-ds-calibration={calibration} data-ds-typography={variant?.id}
+  const inherited=calibration===first.current.calibration&&JSON.stringify(typography)===JSON.stringify(first.current.typography);
+  return <SharedDesignProvider {...props} registry={registry} className={className} design={design} settingsTypography={inherited} data-ds-calibration={imported&&inherited?imported.settings.authoring.calibration??calibration:calibration} data-ds-typography={variant?.id}
     data-ds-brand-profile={variant?.profile} data-ds-brand-heading={variant?.headingScope}
     data-ds-brand-identity={undefined} data-ds-brand-banner={variant?.bannerScope}
     data-ds-brand-body={variant?.bodyScope} data-ds-brand-preset={variant?.preset} />;

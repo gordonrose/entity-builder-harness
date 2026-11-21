@@ -4,7 +4,7 @@ id: product.design.preview.readme
 version: 8
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-19"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -18,9 +18,482 @@ used_by:
 
 # Layout and typography preview
 
-Open this app to inspect one shared 24-track grid under two design configurations.
-It consumes the package's public React and CSS exports; it has no database,
-platform server or product workflow dependency.
+## Active roadmap and layout primitives
+
+Follow the [phased plan](../../.agentic/03.product/design/plans/implementation/catalogue-foundations-and-controls.md):
+Layout Foundations first, Spacing & Surfaces next, then expanded control families.
+The unfinished fifty-text-field editor is paused, not a delivered template picker.
+
+Open [the primitive lab](http://localhost:5189/?layout=primitives), or choose
+Box, Flex, Grid, Section, Container under Layout specimen. The original Columns
+and height and Application shell choices remain available. Primitive, theme,
+LTR/RTL, columns, padding/gap steps and optional box outlines are inspection
+choices. Shared spacing/scaling previews live; Save to design stores that policy
+for this selected design/tab session. Reset draft restores its saved baseline.
+Saved policies apply to shared layout primitives on other pages; legacy hardcoded
+page spacing is not silently replaced. Its migration belongs to the next phase.
+
+Box (with explicit grid display), Flex and Grid show enough regions for complete
+desktop rows, including8,12 and24 columns; narrow viewports use their documented
+stacking rules. Show24-column grid adds a noninteractive reference guide without
+changing gaps or layout. It is separate from Show layout boxes.
+
+Expand Viewport and surrounding padding for presets from480×720 to3840×1600px,
+or exact width/height fields within those bounds. Use exact viewport renders the
+same shared primitives in a real iframe and scales its display to fit the lab;
+breakpoints use the unscaled iframe width, not the outer browser or scaled image.
+Turn this off for normal browser-scale inspection. Independent left/right
+gutters accept0–200px and stay physical in RTL; primitive start/end padding still
+follows reading direction. Viewport, gutters and guides never save/export.
+The app-owned [viewport helper](src/inspection/LayoutViewport.tsx) retains React
+design contexts and copies CSS only into a constant document, not user markup.
+
+The primitive lab initially inherits the saved colour theme. Its frame, header,
+menu and canvas consume page/section/raised roles, while visible region borders
+and alternating secondary/accent-subtle fills distinguish layout boundaries.
+Applied design colours shows the actual role names and HEX values. No palette
+is regenerated or changed to make a layout specimen more visible.
+
+The public [layout API guide](../../packages/design-system/05.primitives/Box/README.md)
+documents responsive values, named breakpoints and logical props. Export includes
+the saved policy, not this page's unsaved spacing draft or inspection controls.
+Older ZIPs retain defaults. Saving does not rewrite product sources or publish to
+other apps. The plan records actual proof and pending manual accessibility review.
+
+The composing product can supply validated defaults through `App`'s
+`designTemplates` property, keyed by registered design ID. The catalogue product
+currently supplies [Design one's saved template](../../products/design-system-catalogue/design/design-one.settings.json).
+Selection changes the inherited template without replacing page content. Imported
+ZIPs override that layer; explicit session saves/local controls remain overrides.
+The app does not read private product files or auto-save changes into the repo.
+Use a fresh tab/session to review repository defaults without earlier saves.
+
+## Shared controls
+
+[Controls](http://localhost:5189/controls) contains one native text input in a
+raised card with an h2, Text Field, and a left menu. Edit below the input opens a right
+Properties panel; its top-right × closes it and returns focus to Edit. The panel
+starts closed. There is no template picker, property form or save action yet. The previous
+`/fields` and `/__fixtures/controls` URLs open this same starting point; the
+navigation now has one Controls entry.
+
+[ControlsPage](src/pages/ControlsPage.tsx) uses Layout Foundations'
+[ApplicationShell](../../packages/design-system/06.patterns/ApplicationShell/README.md):
+navigation-start is the left menu and primary-panel is the right supporting
+panel. The menu uses sixth-width reflow; the panel uses quarter-width reflow,
+leaving fourteen of the24 parent tracks for main when open, twenty when closed.
+A detached, preview-local shell policy selects this framing without saving
+it into product designs. The shared shell owns heights, scrolling and narrow
+stacking; [controls.css](src/pages/controls.css) arranges the card and panel chrome.
+The input is rendered directly without field/action scopes; only its semantic
+surface, text and border colours are applied. The Properties panel has no property
+form yet.
+This is a deliberate restart of the demo, not a new shared field implementation.
+
+The page's ColourScope reads the selected design's validated colour settings.
+An imported preset takes precedence; otherwise this tab's saved composer palette
+overrides the product template. Designs without either use the composer's existing
+default palette. The saved selection supplies Default, Dark or Desert. Page and
+workspace use surface.page; the menu, header and Properties panel use
+surface.section; the card uses surface.raised. Text, links, input, buttons,
+borders and keyboard focus use their matching semantic roles, not page-specific
+HEX values. Change the selected design or save colours on Colour, then return to
+Controls to see them applied. This page does not save or alter those settings.
+
+Show focus rings on click in the left menu is off by default. Enable it to
+inspect click/programmatic focus rings; turning it off does not remove borders
+or keyboard focus. Keyboard interaction restores visible focus automatically.
+This is a page-local preview preference, not saved or exported design styling.
+
+The earlier action/field components, validators, editor modules, catalogue
+recipes and saved/imported design settings remain in the repository. They are
+not loaded by this page. Showcase still consumes its existing shared components
+and saved settings. See the [action guide](../../packages/design-system/07.components/Actions/README.md),
+[field guide](../../packages/design-system/07.components/Fields/README.md) and
+[tracker](../../.agentic/03.product/design/plans/migration/product-design-catalogue.md)
+for their API boundaries and historical work. The structural-template experiment
+was stopped when this reset was requested; it is not a completed new demo.
+
+Use **Design presets** in the common navigation to name/export or import a ZIP.
+The plain input's entered value is not a design setting and is never saved or
+exported. Existing saved settings are not cleared by this reset. See the
+[bundle guide](../../packages/design-system/bundles/README.md) for the archive
+boundary.
+
+[Spacing & Surfaces](http://localhost:5189/surfaces) replaces the standalone
+Shadows page; /shadows redirects to its lighting section and existing session
+lighting keys remain valid. Its left menu exposes spacing/scaling, borders,
+radius, divider, shadows and one content card. Card and menu are actual shared
+[Surface primitives](../../packages/design-system/05.primitives/Surface/README.md),
+not duplicate preview renderers. The Controls card now consumes that API too.
+
+[Page background](http://localhost:5189/surfaces?section=background) adds Solid,
+Subtle gradient and Repeating pattern to the same left menu/editor. Its
+[authoring/specimen module](src/inspection/PageBackgroundLab.tsx) consumes the
+shared PageBackground renderer: the base stays surface.page, while a palette
+role supplies a bounded decorative mix. Gradient angle, strength, pattern style
+(dots/grid/diagonal) and tile size preview live; Save/Reset use the surfaces
+subset. Patterns/gradients follow the selected theme and work in real viewport
+inspection/RTL. Reading text remains on paired solid cards. Uploaded images,
+asset storage and image ZIPs are not implemented. Saving a recipe does not
+automatically repaint other pages or the brochure; those consumers opt into
+PageBackground explicitly. See the shared Surface guide above for its public
+policy, bounds and illustrative consumer example.
+
+Edits preview locally. Save to design saves the active subset: spacing, surfaces
+or lighting, independently; Reset draft returns to that subset's saved baseline.
+Surface edits include border/divider colours with visible palette swatches,
+container radius and card spacing/tone/elevation. Divider class switches
+surface/container/menu appearances. Before/after
+spacing saves independently per class and replaces that boundary's ordinary
+card/menu gap. Container dividers extend to inner border edges; menu dividers
+have an actual shared-menu example. Only surface dividers offer labels.
+Divider depth strength adjusts the crisp recessed edge or tighter raised
+shadow without changing card lighting. The former thick blurred bevel is gone.
+Divider offers separately
+editable Subtle/Strong lines and Flat/Inset/Raised depth; Include label and its
+text affect the specimen only, not saved global content. Each weight can use a
+palette role or darker surface-relative Soft/Deep/Ink shade, with a visible
+swatch. Derived shades follow the actual surface/theme and are not necessarily
+literal named palette stops. Radius offers an opt-in
+nested rule with a paired-card example: outer radius equals inner radius plus
+outer padding and border. Adjust card padding, border or the shared spacing
+scale to see that relationship follow. The top navigation, sidebar and shared
+menu use surface.raised in the active palette/theme. Text uses the selected tone's
+paired foreground. Lighting retains direction/softness/opacity, palette-role or
+object/receiver blending, and independent darkness. Saves stay per design/tab;
+failed storage keeps the previous save. No product source files are rewritten.
+
+Design and inspection expands design/theme/LTR/RTL, box outlines and receiver
+material controls. Those choices do not save. Selected colour and typography
+settings apply to the page; named ZIPs carry saved surface/spacing/lighting values,
+not local drafts. Imported older ZIPs use default surface values. The consolidated
+[page](src/pages/SpacingSurfacesPage.tsx), [surface session provider](src/inspection/usePreviewSurfaces.tsx)
+and existing [lighting hook](src/inspection/usePreviewShadows.ts) share that flow.
+The Side panel destination uses the [shared panel](../../packages/design-system/06.patterns/SidePanel/README.md)
+as its real properties editor: width/side, squeeze, non-modal overlay or modal
+overlay, spacing and
+tone edit live, then save through the same surfaces subset. The panel is attached:
+square corners, no exterior gap or elevation, one joined frame with the workspace
+and a single dividing edge. The workspace uses the normal surface.page background
+with actual content on the shared Surface card. Older saved panel elevation is
+validated and stripped during restoration;
+new saves and ZIPs omit it, without changing card/shadow settings. Docking
+reuses Layout Foundations' shell tracks and stacking; native overlays handle
+inertness/Tab/Escape, document scroll ownership and focus return. On narrow
+viewports modal overlays become full width; non-modal overlays use parent fractions
+with a bounded readable minimum and leave main/page interactions active.
+The existing saved overlay mode retains its modal meaning. Only this section's editor migrates here;
+other property editors, popup menus and navigation
+families remain later slices. Legacy app-local cards are migrated explicitly as
+later slices land; a global provider alone does not restyle them.
+
+The Modal destination at /surfaces?section=modal uses the
+[shared Dialog](../../packages/design-system/07.components/Dialog/README.md).
+Its native modal contains live appearance controls with explicit Save/Reset;
+reading/wide layout maxima, height/mobile presentation, spacing, paired tone,
+elevation, shared dividers and backdrop follow the selected design. Closed
+settings are also available in the left sidebar. Note values, optional footer,
+long-content/nested examples and open state stay local, including across exact
+viewport remounts. ZIP capture contains saved appearance, never drafts/task data.
+Focus, background blocking and Escape are component behaviour, not theme choices.
+
+Design and inspection → Viewport reuses [LayoutViewport](src/inspection/LayoutViewport.tsx)
+and the extracted [ViewportSettings](src/inspection/ViewportSettings.tsx), also
+consumed by Layout Foundations. Presets and bounded pixel inputs use a real
+iframe viewport scaled to fit, not a CSS-width substitute. Selected colour,
+typography, spacing, surfaces and action scopes are reapplied inside its document;
+modal focus/media/scrolling belong to that document. Outer settings stay usable.
+Typing and draft values survive inspection switches. Viewport dimensions and
+scale are local inspection and never enter saved settings/ZIPs.
+
+Spacing & Surfaces groups shared Foundations above Surfaces. Spacing, border,
+radius, divider, shadows, Cursors, Resize bar, Major scrollbar and Minor scrollbar
+come first; Page background, Content card and Side panel follow. Existing section
+URLs are preserved. The interaction destinations consume the shared
+[ResizeBar](../../packages/design-system/05.primitives/ResizeBar/README.md) and
+[ScrollArea](../../packages/design-system/05.primitives/ScrollArea/README.md),
+not page-specific interaction implementations. The bar has pointer/keyboard
+operation plus size buttons/numeric input. Line/pill/grip/double, handle length,
+corners, track/hover colours and exterior gap spacing step edit live, then save with the design; the local
+specimen size does not save. Scrollbars retain native standard styling and palette
+thumb/track roles, with optional thickness/corners/inset/hover shaping where native
+WebKit selectors are supported. Other browsers retain standard weight/colours;
+browser/OS settings can override appearance. Cursors offers12 semantic tasks,
+task-compatible native choices and hover specimens using the same saved policy.
+Each task can optionally use generated custom art with size, palette fill/border,
+border width and solid/outline/two-tone style; an inline image previews that same
+shared renderer. Native remains the default/fallback and is used for forced
+colours, coarse pointers and the ds-native-cursors preference class. Custom art
+does not preserve OS cursor artwork preferences; there are no uploaded/external
+cursor assets or hidden/pointer-following replacements.
+The [shared API guide](../../packages/design-system/05.primitives/Surface/README.md)
+explains cursor adoption and links to detailed resize/scroll appearance contracts.
+The panel editor
+adds independent height and optional mobile presentation: non-modal top-push,
+modal side sheet or modal full screen. Old omitted values retain legacy rules.
+The full-screen presentation always uses viewport height. See the
+[panel reuse guide](../../packages/design-system/06.patterns/SidePanel/README.md).
+
+
+The focused [Controls test](tests/controls.spec.ts) checks the single labelled
+input, typing, navigation, shared shell geometry, panel opening/closing with focus
+return, input retention, narrow stacking and actual product/saved colour-role
+paint in Default/Dark/Desert, including selected-design isolation. The
+[Fields test](tests/fields.spec.ts) checks the compatibility URL. Earlier demo
+interaction tests were replaced alongside the removed demo; shared-library
+tests remain separate.
+
+## Colour authoring in this preview
+
+Composer and Named colours now sit beside Typography, Layout and Showcase in this
+app. Run `npm run design:dev -- --port 5189 --strictPort` and open
+[Colour](http://localhost:5189/colour). The separate colour-preview experiment
+remains retired; the brochure is a separate product consumer, not the editor.
+See [Colour composer](#colour-composer) for Save/Reset and its session boundary.
+
+## Combined showcase
+
+Open [localhost:5189/showcase](http://localhost:5189/showcase). The collapsible
+sidebar selects one of19 registered reference directions, Editorial/Campaign
+layout, eligible font pairing, colour pairing, primary/optional secondary and
+Default/Dark/Desert theme. With catalogue colours selected, a single direction drives all three catalogues; the
+story and editable note retain their DOM state as settings change. The default
+without a saved palette is Neutral/Campaign/Slate & copper — complete colourway.
+A saved composer palette takes precedence as described below. These edits are not
+saved to product sources.
+Fixed sets hide seed controls and explain that the roles are authored together.
+Generated choices still expose the original inputs. Only Neutral has a complete
+set in this trial; Default/Dark/Desert each has an authored variant. A compact
+accent label and actual primary/secondary story links demonstrate its usage. See
+the [source guide](../../packages/design-catalogue/README.md#complete-colourway-trial).
+The focused design:colourway:browser command checks literal painting, retained
+state and responsive whole-page scans, not historical font/colour matrices.
+
+[ShowcasePage](src/pages/ShowcasePage.tsx) composes existing authoring selectors
+and the public PageLayoutScope/PageSection/PageCard, typography and ColourScope
+APIs. [showcase.css](src/pages/showcase.css) owns only inspection chrome, not
+page-layout policy or palette calculations. Production consumers instead import
+product-compiled selections; this page is an explicit authoring consumer.
+[Layout profiles](../../packages/design-catalogue/layouts/README.md) explain the
+38 proposed treatments and why arbitrary mixed spectra are not synthesized yet.
+
+The focused npm run design:showcase:browser command covers six contrasted
+directions with both variants, visible geometry differences, retained notes,
+settings focus and whole-page narrow/enlarged checks across three themes. Raw
+scanner reports retain incomplete results; passing automation is not visual or
+assistive-technology acceptance. Other labs and the Kanbien brochure remain
+separate consumers.
+
+## Layout workbench
+
+The **Layout specimen** selector retains Columns and height and adds
+**Application shell**, directly available at
+[localhost:5185/?layout=shell](http://localhost:5185/?layout=shell).
+Dashboard (default) and Editorial are product-registered v4 starting points.
+Workspace is no longer a current lab choice; legacy saved recipes are retained.
+The lab uses its injected default scope; there is no design-system dropdown.
+Controls select optional bars, start/end navigation and outer start/end toolbars.
+Toolbars use1/24 or1/32 of the full parent and sit beside navigation, not instead
+of it. All three panels independently select side, eighth/sixth/quarter/third/half/
+two-thirds/three-quarters width and reflow/overlay. Invalid track-budget
+choices are disabled. A panel toggle prefers squeeze, but opens an overlay if
+only that mode fits; it does not relax the allocation budget. Drag the Panel order rows or use their left/right buttons. Secondary and Third
+also offer left/right-of-previous-panel shortcuts, moving into that panel's side
+band. Hidden panels keep their order. Overlays sit beside the outer neighbour or
+over it. Squeeze panels inserted between overlays advance the sequence and reserve
+width from main; overlays may cover main without reducing its allocation. Narrow
+layouts stack squeeze panels and count only overlays in overlay offsets. Removing
+an outer neighbour resets an orphaned overlap.
+The six-track main floor is an allocation guard, not a mobile width. The sidebar shows main's remaining tracks and stacking
+threshold. Simulate shell viewport varies the real viewport; otherwise the shell
+fills the live canvas. Hide settings exposes the full specimen.
+
+[ShellControls](src/inspection/ShellControls.tsx) owns editing;
+[shellEditing](src/inspection/shellEditing.ts) repairs orphaned authoring overlaps
+and constructs relative reorders before shared validation;
+[ShellSpecimen](src/specimens/ShellSpecimen.tsx) owns the iframe and checked
+messages; [ShellFrame](src/pages/ShellFrame.tsx) validates messages, uses the
+public renderer and supplies demo content. Notes are retained during layout edits. Non-modal close buttons return focus to the sidebar toggle, or the
+visible settings button when tools are hidden, and synchronize the
+sidebar. Presets replace layout settings, not article text. Experiments are not
+saved to product sources. Shell demo CSS is inspection styling, not a new theme.
+See the [shared guide](../../packages/design-system/06.patterns/ApplicationShell/README.md)
+for production ownership and [browser cases](tests/shell-layout.spec.ts) for proof.
+Legacy design-switching regression fixtures remain at /__fixtures/layout-legacy,
+outside the public navigation. They do not add controls back to either lab view.
+
+### Columns and height
+
+Open [localhost:5185](http://localhost:5185/) after starting npm run design:dev.
+Columns and height now share one collapsible sidebar and one specimen—there is
+no separate grid/region mode. Older /?layout=regions links open the same lab.
+The canvas fills the available viewport beside the sidebar and below the header,
+without outside margins/padding. On narrow screens the sidebar overlays the
+canvas; Hide settings exposes it. Selected design-container gutters and template
+padding remain visible because they are part of the layout being demonstrated.
+
+Choose reading/wide/full page width, centred/start placement and a
+composition:1,2,3,4,6,8 or12 equal regions, or main/sidebar. The public24-track grid
+keeps its responsive spans. Specimen maximum width240..1920px constrains the grid
+inside the same height region. Comparison, nested scopes, overlay, RTL and long/
+enlarged content remain available; expand Nested scope specimen inside the canvas
+when inspecting nested providers. Changing tools retains the iframe/content.
+
+Height template selects one of seven catalogue recipes covering content-driven,
+fixed, minimum, viewport-minimum, parent-fill and bounded sizing. For example,
+Hero / half screen starts at50% of the specimen viewport. Height (% of viewport)
+changes that proportion10..100. At1000px viewport/16px root,70% gives700px; at240px
+the hero's20rem floor gives320px. Its60rem cap bounds the minimum target, not long
+content. This is a minimum-height policy, not an instruction to clip text at70%.
+Fixed slots and bounded regions scroll; content/minimum regions can grow.
+
+By default the iframe tracks the live canvas dimensions. Simulate viewport size
+exposes width240..1920px and height240..1200px controls. Width still fits the canvas;
+the readout reports actual rather than requested dimensions. This is a real
+same-origin iframe, so svh/dvh are resolved against its viewport, not a div's
+height or the outer browser's full height including inspection chrome. Parent-fill
+uses an allocated grid track between intrinsic header/footer examples, not guessed
+subtractions. Overlay sizing does not implement modal interactions.
+
+[LayoutFoundationsPage](src/pages/LayoutFoundationsPage.tsx) owns shared tool state,
+sidebar and measurement readout. [PreviewControls](src/inspection/PreviewControls.tsx)
+retains its optional content slot for the height controls without altering legacy
+typography consumers. [RegionSizingControls](src/inspection/RegionSizingControls.tsx)
+owns template parameters and optional simulation;
+[RegionSizingSpecimen](src/specimens/RegionSizingSpecimen.tsx) owns frame geometry
+and checked messages. [RegionSizingFrame](src/pages/RegionSizingFrame.tsx) validates
+internal v2 messages and combines shared LayoutRegion with
+[LayoutSpecimen](src/specimens/LayoutSpecimen.tsx), which measures the actual grid
+and positions the overlay. Unknown/malformed layout settings are ignored without
+logging payloads; both message origin and source are checked. Neither the app nor
+its controls save these experiments into product design configuration. See the
+[shared consumption guide](../../packages/design-system/05.primitives/LayoutRegion/README.md)
+for that production boundary.
+
+The focused [layout](tests/layout-behaviour.spec.ts) and
+[region](tests/region-sizing.spec.ts) browser checks cover column geometry, viewport
+proportions, flush bounds, resizing, retention, nested scopes, message rejection,
+keyboard scrolling and enlarged/narrow text. Automated scans supplement this
+proof; they are not complete WCAG conformance or screen-reader evaluation. Shared
+font/colour values and product selections are unchanged by these lab controls.
+
+## Saving typography to a design
+
+On [/typography](http://localhost:5189/typography), choose **Design system**, a
+reference direction and a pairing. The arrows can replace eligible role fonts;
+Heading 1 still controls H1–H6. Select **Save typography to this design** to retain
+that direction, pairing, role alternatives and restricted-Banner opt-in in this
+tab session. Pairing size/leading/tracking defaults remain part of the registered
+pairing; there is no new arbitrary font-size editor or font upload.
+
+For example, cycle Banner and Heading 1, save, then open
+[/showcase](http://localhost:5189/showcase). Its banner and all heading levels use
+those choices alongside any independently saved colour palette. Changing a layout
+or colour direction does not replace the saved typography. Showcase's Font pairing
+control makes a local override and clears the role alternatives for that override;
+**Reset to saved typography** restores both the saved pairing and role fonts.
+Typography source can temporarily return to the direction-led catalogue pairing.
+Colours and editable specimen content are retained throughout.
+
+The typography page offers the same Reset and restores saved choices after
+navigation/refresh. An explicit direction/pairing query link remains a local
+starting override. Other designs have independent records. Unsaved drafts are not
+retained. Like colour saving, this uses product/design-scoped sessionStorage—not
+permanent product files, cross-app brochure settings or a backend. Save is not
+visual approval. Invalid or stale selections fall back visibly; a failed save
+leaves the previous baseline intact.
+
+[typography-session.ts](src/typography-session.ts) stores a closed versioned record
+of registered direction/pairing IDs and native font IDs/weight/style. It rejects
+unknown fields, foreign designs, oversized data and unsupported faces. Its
+`typographyDraft` projects workbench state to the allowed fields;
+`validateSessionTypography` checks them; `saveSessionTypography` writes only a
+valid record; `loadSessionTypography` returns a validated value or a notice.
+`typographySessionKey` isolates designs. `resolveTypographyFonts` reconstructs
+trusted font metadata and expands the single heading choice across all six levels.
+The record never contains arbitrary CSS or assessment payloads.
+
+[font-choices.ts](src/typography/font-choices.ts) supplies the same
+`eligibleRoleFonts` lookup to the arrows and restoration validation. Its
+`eligibilityRole` maps text roles to banner/heading/reading/interface;
+`savedFontRoles` bounds editable stored keys. `typographyExperimentStyles`
+projects reconstructed metadata into the existing preview-only role scope.
+`RoleFontExperiment`, `EditableRole`, `Experiments` and `SavedFontRole` describe
+these local structures, not a new production provider contract.
+No assessment, native capability rule or font asset is changed by saving.
+
+The [session unit cases](unit/typography-session.test.ts) exercise validation,
+eligibility, heading expansion, storage failures and subset isolation. The
+[browser cases](tests/typography-session.spec.ts) exercise saved custom faces with
+colours/layout, reset, refresh, design isolation and corrupted-storage fallback.
+They are included in `design:catalogue:browser`; the existing browser check also
+runs session units. The [ownership standard](../../.agentic/03.product/design/standards/product-owned-designs.v1.md#preview-session-typography-baseline)
+owns this authoring boundary. Full font-matrix and human accessibility review are
+not implied by these focused checks.
+
+## Colour composer
+
+Open [/colour](http://localhost:5189/colour), choose a design and click a Primary,
+Secondary or Accent swatch to edit it. Companions accept an exact six-digit HEX or
+suggestions constrained by relationship and optional hue family. Changing a
+suggestion setting refreshes candidates; choosing a swatch applies it. Accent
+suggestions consider both companions. Applied-colour swatches edit source-relative
+role treatments per theme, including link colour. Named colours at
+[/colour/named-colours](http://localhost:5189/colour/named-colours) provides search,
+filters, 96-card loading batches and HEX copying without changing catalogue data.
+
+For example, set primary to `#224466` and select **Save colours to this design**.
+Open [/showcase](http://localhost:5189/showcase): the selected design's saved palette
+is applied through the shared ColourScope alongside its typography and layout.
+Change Reference direction, Font pairing or Layout variant: those change without
+replacing the saved palette or the specimen content. A saved palette is an explicit
+choice, not a claim that it automatically matches every new direction.
+
+On Showcase, change Primary colour to `#990033` or select another theme. These
+page-local overrides take precedence; **Reset to saved colours** restores the saved
+primary and theme. Colour source can temporarily switch back to catalogue recipes.
+The composer also provides explicit Save/Reset. Without a saved record, Showcase
+keeps its catalogue defaults; the composer starts from its orange/pale-blue/navy
+sample, not an exact reconstruction of an authored design.
+
+Saved anchors, all three themes' role treatments and selected design survive
+navigation and refresh in the same tab session. Unsaved drafts do not. Records
+are keyed by the injected catalogue product ID and selected design ID. This is
+sessionStorage, not a backend, product-source write, cross-tab sync or cross-app
+save to the Kanbien brochure. Old brochure-session records are not imported.
+A browser restoring a session may also restore sessionStorage. Invalid, oversized
+or foreign records are ignored with a notice; unavailable storage reports failure
+without claiming a successful save.
+
+### Where it is implemented
+
+- [App.tsx](src/App.tsx) lazy-loads ComposerRoute and NamedColoursPage; the latter
+  loads the compact named-colour index only on its own route.
+- [ComposerRoute.tsx](src/colour/ComposerRoute.tsx) connects the selected design and
+  saved baseline to [ColourComposerPage](src/colour/ColourComposerPage.tsx), which
+  owns the editable draft. Relationship/specimen/contrast panels live alongside it.
+- [usePreviewDesign.ts](src/colour/usePreviewDesign.ts) shares selected-design
+  identity between composer and Showcase using the injected registry.
+- [colour-session.ts](src/colour-session.ts) validates closed, bounded session
+  records and builds a RuntimeColourwayDefinition. Shared
+  [composer-runtime.ts](../../packages/design-system/colour/composer-runtime.ts)
+  resolves semantic roles and enforces contrast/theme limits without catalogue data.
+- [ShowcasePage.tsx](src/pages/ShowcasePage.tsx) consumes that definition through
+  public runtime scopes while keeping font and layout choices independent.
+- [ColourViewNavigation.tsx](src/colour/ColourViewNavigation.tsx) keeps the preview
+  destinations reachable on both colour pages; the shared header links the labs.
+
+The [ownership standard](../../.agentic/03.product/design/standards/product-owned-designs.v1.md)
+and [guard](../../scripts/03.product/design/ownership/check.mjs) keep editing in the
+preview and catalogue dependencies out of the brochure. Focused
+[session units](unit/colour-session.test.ts) cover validation, isolation and storage
+failure; [browser cases](tests/colour-session.spec.ts) cover Save → Showcase,
+font/layout changes, local override/reset and route loading. Run
+`npm run design:colour:browser` or `npm run design:named-colours:browser` for the
+related page checks. These establish behaviour, not aesthetic quality or complete
+accessibility conformance. The [retirement record](../../docs/03.product/design/retired-colour-tools/README.md)
+preserves the earlier experiments and superseded brochure migration.
 
 ## Product ownership
 
@@ -106,7 +579,7 @@ optional Include restricted short-large display fonts checkbox, applicable only
 to Banner. It admits only direction-matching conditioned display candidates.
 Turning it off restores a selected restricted face. Current experiment reasons
 and conditions are in that same collapsed panel, not alongside the specimen.
-The compact notice above the specimen marks changes as unsaved and unreviewed.
+The compact notice above the specimen marks role alternatives as applied, not independently approved. Saving them is separate from visual approval.
 
 The specimen uses the selected font's assessed native weight and style. Sizes,
 line heights and other layout settings stay at the starting pairing's values;
@@ -118,15 +591,16 @@ Cycle back to the starting font to undo one change. Restoring Heading 1 also
 restores all six heading levels. Restore starting
 pairing clears all experiments. Choosing another Font pairing or Reference
 direction also clears them. Switching Typography view retains
-them for this visit, but reload/navigation clears them: they are not saved in URLs,
-design tokens or the authored recipes. Arrow buttons support normal Tab, Enter
+them for this visit. Reload/navigation clears unsaved drafts and restores an
+explicitly saved session baseline, if present. They are not written to design
+tokens or authored recipes. Arrow buttons support normal Tab, Enter
 and Space behavior, with focus retained as the font changes.
 
 | File | Responsibility |
 | --- | --- |
 | [TypographyWorkbenchPage.tsx](src/pages/TypographyWorkbenchPage.tsx) | TypographyWorkbenchPage owns local selection/sidebar state; its private TypographySheet, RoleSample and ListBranch helpers render public package components, computed labels and native nested lists. |
 | [typography-workbench.css](src/pages/typography-workbench.css) | Preview-only chrome, sidebar/heading/reading constraints and responsive presentation. |
-| [RoleFontMenu.tsx](src/inspection/RoleFontMenu.tsx) | Lazy eligible-font query and bounded previous/next cycle; supplies registered native faces to local specimen state, not the public provider API. |
+| [RoleFontMenu.tsx](src/inspection/RoleFontMenu.tsx) | Bounded previous/next cycle using the shared preview eligibility lookup; supplies registered native faces to local specimen state, not the public provider API. |
 | [App.tsx](src/App.tsx), [PreviewNavigation.tsx](src/inspection/PreviewNavigation.tsx) | One public typography route, old-address alias and separated regression fixture navigation. |
 | [typography-workbench.spec.ts](tests/typography-workbench.spec.ts) | Focused actual-face, nineteen-direction, controls, semantics, geometry, narrow/RTL/enlarged, alias and failed-font recovery proof. |
 | [typography-font-menus.spec.ts](tests/typography-font-menus.spec.ts) | Local role isolation, eligibility, restoration, keyboard, loading and contained menu behavior. |

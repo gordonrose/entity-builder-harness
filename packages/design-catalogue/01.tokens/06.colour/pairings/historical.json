@@ -1,0 +1,144 @@
+{
+  "direction": "historical",
+  "intent": "Muted ink and paper relationships referencing printed editorial and archival materials.",
+  "watchFor": "This is one print-inspired historical vocabulary, not a claim that all history was muted.",
+  "recipes": [
+    {
+      "id": "historical--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Suggest printed ink and paper through restrained single-hue tonal variation. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "historical--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a neighbouring companion as a second printing ink, not a neon gradient. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "historical--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Treat the contrast as a small illuminated or rubricated detail. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "historical--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a faded accent and warm contextual tint rather than simulating artificial age everywhere. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "historical--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a concentrated editorial stamp, keeping the surrounding palette materially restrained. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "historical--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Suggest a coloured book cover with clear contemporary reading and control behaviour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "historical--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "historical",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "historical--quiet",
+      "label": "Archive ink",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Muted ink and paper relationships referencing printed editorial and archival materials. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.065,
+        "secondaryChroma": 0.0585,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": 65,
+        "referenceHue": 50,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "historical--tinted",
+      "label": "Pigmented paper",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Muted ink and paper relationships referencing printed editorial and archival materials. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.085,
+        "secondaryChroma": 0.0765,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": 65,
+        "referenceHue": 50,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "historical--contrast",
+      "label": "Letterpress field",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Muted ink and paper relationships referencing printed editorial and archival materials. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.1,
+        "secondaryChroma": 0.09,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": 65,
+        "referenceHue": 50,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

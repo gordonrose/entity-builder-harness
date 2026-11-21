@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.design.json",
   "compilerOptions": {"declaration": true, "outDir": "dist", "rootDir": ".", "noEmitOnError": true},
-  "include": ["index.ts", "registry.ts", "validation.ts", "compiler/**/*.ts", "01.tokens/**/*.ts", "02.resolvers/**/*.ts", "04.providers/**/*.tsx", "05.primitives/**/*.ts", "05.primitives/**/*.tsx", "06.patterns/**/*.ts", "07.components/**/*.ts", "07.components/**/*.tsx"]
+  "include": ["index.ts", "registry.ts", "validation.ts", "settings.ts", "capabilities/**/*.ts", "bundles/**/*.ts", "bundles/**/*.tsx", "colour/**/*.ts", "compiler/**/*.ts", "01.tokens/**/*.ts", "02.resolvers/**/*.ts", "04.providers/**/*.tsx", "05.primitives/**/*.ts", "05.primitives/**/*.tsx", "06.patterns/**/*.ts", "07.components/**/*.ts", "07.components/**/*.tsx"]
 }

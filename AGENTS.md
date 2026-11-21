@@ -60,3 +60,15 @@ explicitly grants write permission for task files.
 ## Size Rule
 
 Keep `AGENTS.md` under 80 lines unless a harness ADR approves a larger router. If a rule only applies to frontend, auth, migrations, git, deployment, testing, documentation, or chat/session setup, move it into the relevant workflow, skill, gate, or standard.
+
+## Effiency Rule
+
+Each change made to the repo should attempt to reduce tech debt, bloat and quality debt as part of the implementation.
+
+All changes must be made assessed against a risk of duplication, or missed opportunities for reuse.
+
+When updating our repo, every effort should be made such that previous code and/or instructions, rules, or checks that may confuse or contradict newly planned instructions is actively sought out and accounted for when planning and implementing changes.
+
+Equally, code that is no longer necessary should be removed.
+
+Where previous impelmentation is recognized as being incorrect, the implementation should be refactored, corrected or replaced, superceded code and conflicting instructions should be removed, and  compatibility preserved only where there is a concrete need; not simply because the old implementation exists.

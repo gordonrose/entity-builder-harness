@@ -1,5 +1,6 @@
 import {containerWidths,containerPlacements,compositions,isComposition,type Composition,type ContainerWidth,type ContainerPlacement} from "@kanbien/design-system";
 import {designOptions,isDesignId,type DesignId,type BrandTypographySelection} from "@kanbien/design-catalogue";
+import type {ReactNode} from "react";
 
 import type { RolePairings } from "./TypographyRolePreview";
 
@@ -10,13 +11,13 @@ export interface PreviewSettings {
   typography?: BrandTypographySelection | undefined;
   rolePairings?: RolePairings;
 }
-export function PreviewControls({ settings, change }: {
-  settings: PreviewSettings; change: (patch: Partial<PreviewSettings>) => void;
+export function PreviewControls({ settings, change, children, showDesignSelection=true }: {
+  settings: PreviewSettings; change: (patch: Partial<PreviewSettings>) => void; children?:ReactNode;showDesignSelection?:boolean;
 }) {
   return <form className="preview-controls" onSubmit={event => event.preventDefault()} aria-label="Layout controls">
-    <label><span id="design-label">Design system</span><select aria-labelledby="design-label" value={settings.design} onChange={event => {
+    {showDesignSelection&&<label><span id="design-label">Design system</span><select aria-labelledby="design-label" value={settings.design} onChange={event => {
       if (isDesignId(event.target.value)) change({ design: event.target.value });
-    }}>{designOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
+    }}>{designOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>}
     <label><span id="width-label">Page width</span><select aria-labelledby="width-label" value={settings.width} onChange={event => {
       const value = containerWidths.find(width => width === event.target.value);
       if (value) change({ width: value });
@@ -37,6 +38,7 @@ export function PreviewControls({ settings, change }: {
         if (Number.isInteger(value) && value >= 240 && value <= 1920) change({ available: value });
       }} />
     </label>
+    {children}
     <div className="toggle-controls">
       {([
         ["overlay", "Show 24-track overlay"], ["compare", "Compare designs"],

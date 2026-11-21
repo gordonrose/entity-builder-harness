@@ -12,6 +12,9 @@ test("candidate view searches the assessed catalogue and exposes fit, conditions
  await expect(page.getByTestId("candidate-count")).toHaveText(`${expected.candidates.length} matches / ${expected.eligible} role-eligible / 240 considered`);
  const candidate=page.getByTestId("candidate-monoton");await expect(candidate).toContainText(expected.candidates.find(font=>font.id==="monoton")!.match.score+"/100");
  await expect(candidate).toContainText("Assessor confidence: high");await expect(candidate).toContainText("Other strong signals:");
+ await expect(candidate.getByTestId("candidate-specimen")).toHaveText(fontPersonality.specimen.banner);
+ await expect(candidate.getByTestId("candidate-font-status")).toHaveAttribute("data-font-load-state","ready");
+ expect(await candidate.getByTestId("candidate-specimen").evaluate(node=>getComputedStyle(node).fontFamily)).toContain("Monoton");
  await candidate.getByText("All other endpoint judgments",{exact:true}).click();await expect(candidate.locator("dt")).toHaveCount(17);
  const appearance=typographyCalibrations.flatMap(anchor=>anchor.pairings.map(pairing=>({anchor:anchor.id,pairing})))
   .find(({pairing})=>pairing.roles.banner.font==="monoton")!;
@@ -50,6 +53,31 @@ test("candidate controls remain keyboard usable and contained with narrow enlarg
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
  await page.getByRole("button",{name:"Hide settings",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+});
+test("candidate specimens use the assessed native face and existing sample for every usage role",async({page})=>{
+ await page.goto("/typography?view=candidates");
+ await page.getByLabel("Target extreme",{exact:true}).selectOption("rational");
+ for(const role of ["banner","heading","reading","interface"] as const){
+  await page.getByLabel("Usage role",{exact:true}).selectOption(role);
+  const result=selectFontCandidates(fontPersonality,fontAssets,{endpoint:"rational",role});
+  if(!result.ok||!result.candidates.length)throw Error("Expected role-eligible candidates");
+  const candidate=result.candidates[0]!,asset=fontAssets.find(font=>font.id===candidate.id)!;
+  const card=page.getByTestId("candidate-"+candidate.id),sample=card.getByTestId("candidate-specimen");
+  await expect(sample).toHaveText(fontPersonality.specimen[role]);
+  await expect(card.getByTestId("candidate-font-status")).toHaveAttribute("data-font-load-state","ready");
+  expect(await sample.evaluate(node=>{const s=getComputedStyle(node);return {
+   family:s.fontFamily.split(",")[0]!.trim().replace(/^["']|["']$/g,""),weight:s.fontWeight,style:s.fontStyle,size:s.fontSize,synthesis:s.fontSynthesis,
+  };})).toEqual({family:asset.family,weight:String(candidate.instance.weight),style:candidate.instance.style,
+   size:fontPersonality.specimen.sizes[role]+"px",synthesis:"none"});
+ }
+});
+test("candidate specimens disclose a failed bundled font rather than implying fallback is the assessed face",async({page})=>{
+ await page.route(/monoton.*\.woff2/,route=>route.abort());
+ await page.goto("/typography?view=candidates");
+ const card=page.getByTestId("candidate-monoton");
+ await expect(card.getByTestId("candidate-font-status")).toHaveAttribute("data-font-load-state","failed");
+ await expect(card.getByTestId("candidate-font-status")).toContainText("fallback faces");
+ await expect(card.getByTestId("candidate-specimen")).toBeVisible();
 });
 for(const anchor of typographyCalibrations)for(const choice of anchor.pairings.slice(3))test("new paired review: "+choice.id,async({page},info)=>{
  const errors:string[]=[],pending:Promise<{url:string;status:number;sha256:string}>[]=[];

@@ -4,7 +4,7 @@ id: product.design.plan.layout-foundations-v1
 version: 1
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-03"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -17,6 +17,84 @@ used_by:
 -->
 
 # Design System Layout Foundations v1
+
+## Sidebar and available-height laboratory — 2026-11-09
+
+- [x] L1 Align the root layout page with the typography/colour workbenches:
+  one navigation/header, collapsible tools sidebar, primary/comparison/nested
+  specimens retained. Keep width, placement, composition, RTL and stress tools.
+- [x] L2 Add preview-only Auto/Minimum/Fixed height modes (120..1200px), default
+  Auto. Minimum grows with content; Fixed is a named keyboard-scrollable region,
+  not clipped content. Preserve 24 tracks and responsive composition behaviour.
+- [x] L3 Prove affected layout geometry, scroll/overlay, controls and narrow/
+  enlarged accessibility; leave the live preview available and document limits.
+
+Pre-edit inventory: app-owned LayoutFoundationsPage and new scoped layout CSS;
+PreviewControls gains an optional inspection slot without changing its legacy
+defaults/labels; LayoutSpecimen gains optional preview height settings with Auto
+default and scroll-coordinate-correct measured overlay. App delegates root-page
+navigation to its workbench; fixture routes retain their current navigation.
+No shared package/token/schema/component/product/generated/font/colour changes.
+Height values model the available containing region, not a new global fixed page
+height or a claim that Grid stretches/vertically aligns content. Future reusable
+page/panel fill, alignment and overflow policies need their own shared contract.
+This slice does not introduce those policies through inspection CSS.
+
+Controls bound finite integer dimensions and keep last valid state; no new thrown
+runtime diagnostic predicates. Existing approved chat-local design error exception
+is retained, with no Core/backend diagnostic work. A11y scope: labelled native
+controls, visible focus/skip link, unique navigation, retained nodes/state,
+keyboard-scrollable overflow,320px/200% text-spacing reflow and whole-page scans.
+Use the existing layout browser files, preview build and ownership proof only;
+avoid unchanged font/profile/colour matrices. Extend the owning README with the
+write-readme skill; no Git/dependency/deployment work.
+
+Initial preview build and six ownership fixtures pass. Fourteen layout browser
+cases pass, including original geometry/breakpoints/scope/RTL plus height modes,
+scrolled overlay and four desktop/narrow open/closed accessibility scans. The new
+sidebar test incorrectly kept locating the button by its old “Hide settings”
+name after it correctly changed to “Show settings”. Fixed only that locator to
+follow both native names, retaining focus/geometry/node assertions and failed
+trace. Rerun this affected case only after scoped preparation; no runtime repair,
+timeout/assertion relaxation or unchanged matrix rerun is needed.
+
+The initial scans also retained one aria-prohibited-attr needs-review result each:
+the existing visual Grid div had an unsupported aria-label without a semantic
+role. Remove that label at the app call (the containing specimen section/scroll
+region remains named), rather than inventing an interactive ARIA grid role or
+disabling a scanner rule. Rerun the three new affected browser cases. The sidebar
+expansion case explicitly uses Full width so a valid Wide maximum does not mask
+its available-space assertion.
+
+User's live5185 report reproduced a real500 from Vite's cached missing CSS import:
+the CSS was added during a multi-file update but the older running resolver kept
+the earlier absence even after reloading/changing the importer. Isolated fresh
+test/build servers were unaffected. Stopped only this chat's known5185 server
+session32952 and restarted its same command/port; brochure5186 left running.
+Fresh live Chromium now reports no overlay, failed responses or page errors and
+shows the sidebar/Fixed height. Preserve failed/live evidence under the task cache;
+do not claim initial HTTP200 HTML fallback requests proved module validity.
+
+Complete. Final preview build/types, scoped preparation, six ownership fixtures
+and all15 unique layout browser cases pass across the initial14 positives and
+three corrected affected reruns. Existing geometry, breakpoint, scope/RTL and
+content-retention checks remain; fixed-height scrolling/overlay and native sidebar
+controls pass at desktop and320px with200%/spacing overrides. Four final axe4.14.0
+reports have zero violations. Three have zero incomplete results; desktop/open
+retains one color-contrast needs-review result for three partially scroll-clipped
+sidebar labels. This is not a cleared scanner result or full accessibility proof.
+The original unsupported-ARIA-label finding is absent after its app-owned fix.
+Actual zoom/AT/visual acceptance and clipped-state review remain separate.
+
+Initial failure/scan/trace evidence is retained in
+.cache/design-layout-sidebar-2026-11-09/initial-browser/; corrected proof in
+final-browser/ and live/ (plus /tmp/design-layout-sidebar-*.log). README skill
+documents only the changed app controls, optional inspection slot and height
+ownership;36 relative paths and source/reader/whitespace review pass. Shared
+tokens/packages, product output, fonts/colours and dependencies are untouched.
+No unchanged font/profile/colour suites or Git/deployment work. Review
+http://localhost:5185/; both5185 and brochure5186 remain running. Live captured
+page has one navigation, working height tools, no Vite overlay or page errors.
 
 ## Outcome and current position
 

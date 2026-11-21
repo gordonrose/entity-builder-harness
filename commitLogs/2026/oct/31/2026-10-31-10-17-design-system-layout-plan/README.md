@@ -8,8 +8,8 @@ worktree: /home/owner/projects/.chat-worktrees/entity-builder-harness-restart-38
 chat_lifecycle_workflow: .agentic/00.chat/workflows/chat-start.md
 status: ready
 raised_at_utc: 2026-10-31T10:17:39Z
-transcript_provider: 
-transcript_path: 
+transcript_provider: codex
+transcript_path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl
 transcript_bytes: 
 transcript_source: 
 latest_context_packet_id:
@@ -29,6 +29,1882 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- 2026-11-21: User explicitly approved a local checkpoint of this chat's work,
+  followed by rehearsed main refresh and application if safe. Inspected all523
+  changed/untracked paths: design packages/apps/products and their supporting
+  governance, archives, root configuration and current session log. No unrelated
+  backend task files included. Original HEAD e99cfa4b5c645f27d0cbf984709e2237a92f08d7;
+  fetched origin/main and local main both bd8e81db29262a0dbaea2c56301870790c34a639.
+  Classifier repo-work/checkpoint-required; six incoming overlapping paths:
+  .gitignore, AGENTS.md, package-lock.json, package.json,
+  products/kanbien-platform/package.json, scripts/repo/check-selection/checks.yml.
+  Preparing approved source checkpoint through the normal gates, not stash,
+  reset, skipped checks or source discard. The previously reported retired-colour
+  README header is now in checkpoint scope; added metadata only, preserving all
+  archived content. Rehearsal, conflicts, apply and refreshed platform mapping
+  remain pending until checkpoint gates pass. No push authorized.
+
+- 2026-11-21: Delivered the approved first side-panel capability/rulebook slice,
+  grouped under surfaces-and-spaces with explicit empty layout/form-controls
+  discovery groups. Added runtime-safe public capabilities entry, mapped types,
+  immutable serialisable descriptions, defaults, override eligibility, fixed
+  invariants/application inputs and existing surfaces admission. Reused panel
+  enum/width/tone-range owners; legacy shadow still validates/discards. Harness
+  standard/workflow/component-rule/theming clarification and focused selector/
+  ownership integration added. Existing values, presets, renderer, CSS, save
+  behaviour and named-variant application remain unchanged; no authoring engine,
+  service or MCP implementation. Baseline4panel cases passed; build/public types,
+  70surface/settings contracts including8new,8boundaries,14guard fixtures,
+  9guide links and7layer taxonomy pass. Corrected preparation directory argument
+  to explicit files; affected metadata/process checks and preparation pass.
+  Repository-wide metadata scan still fails on the existing headerless retired
+  colour-tools README; preserved without unrelated fix. No new browser/manual
+  accessibility certification or dormant RAG work. Existing frontend diagnostic
+  exception applies; absent diagnostic workflow remains disclosed. Source-backed
+  README skill used; proof/initial failure logs /tmp/panel-capability-*. No Git,
+  dependencies, publication or deployment actions.
+
+- 2026-11-21: Completed MultiSelectSimple/MultiSelectPanel with one checkbox
+  selection engine, inherited form/select appearance, native multiple form data,
+  required/reset/read-only/errors and explicit saved panel ordering/partition
+  settings. Added shared MenuOverlay/useMenuMobile using existing DropdownSurface,
+  Dialog/SidePanel lifecycle; both simple selects and palette also adopt native
+  fullscreen mobile menus at xs. Existing presets untouched. Fixed mobile probe
+  before enhanced trigger mount and confirmed/fixed animated-label tap-target
+  race. No custom focus trap; native chrome/body cycling checked separately from
+  prohibited background-control focus. Long labels retained. Shared build and
+  public/preview types,39contracts,14ownership fixtures,7final Chromium flows pass.
+  Three raw axe scans each0violations/1selected-heading contrast incomplete;
+  manual review remains pending, not conformance certification. Evidence and
+  retained failures /tmp/multi-select-*; desktop/mobile images reviewed and27guide
+  links checked. README skill explains actual APIs/ownership/settings boundaries.
+  No dependencies, publication, Git or deployment. User's future MCP-builder
+  objective discussed using official OpenAI Docs: assessment/recommendation only;
+  no MCP server, authoring API/registry or new harness policy implemented.
+
+- 2026-11-21: Clarified multiline request means row height, not description or
+  title wrapping. Added optional dropdown.rowLines1/2/3 with closed validation,
+  shared selected-field/option minimum geometry and Forms editor for both select
+  variants. No thumbnail required; padding/media/content remain separate bounds.
+  Old omitted settings and all product presets preserved. Shared build, preview
+  types,25field/session contracts,14ownership fixtures and3Chromium flows pass:
+  live sizing, Save/Reset/reload/inheritance, independent320px RTL/keyboard and
+  existing thumbnail/search/border flow. Evidence /tmp/select-row-height-*.log
+  and /tmp/select-row-height-browser-results/. Same frontend diagnostic exception
+  and local browser-library path; no dependencies, Git, publishing or deployment.
+  No new manual accessibility certification; existing reviewer handoff remains.
+
+- 2026-11-21: Added governed SimpleSelectThumbnail using the same select engine,
+  kind and global/dropdown policy. Forms exposes its own menu entry,1/2/3actual
+  text-line thumbnail size, square/circle shape and optional0–4px border with
+  solid/dashed/dotted/double style and palette-role/governed steps. Geometry is
+  saved; option images/selection remain application content. Corrected placeholder
+  sizing, narrow floating-label offset and native listbox keyboard access.
+  Then completed the user-approved surface consolidation: public DropdownSurface
+  owns appearance/slots/native overflow; select variants and palette picker own
+  their independent interactions/explicit positioning refs. Removed duplicate
+  popup skin CSS; palette padding and popup border now consume shared surface
+  policies. Added static dropdown specimen under /surfaces?section=menu and a
+  source-backed API guide. Existing preset values/schemas unchanged.
+  Shared build, shared/public and preview types,65contracts,14ownership fixtures,
+  7boundaries and5connected Chromium flows pass;0skipped/flaky. Raw three-theme
+  scan attachments in /tmp/dropdown-surface-thumbnail-report.json show0violations
+  but explicit popup-ID and decorative-symbol review findings. Manual AT/OS/
+  other-browser acceptance remains pending, not AA certification. Retained all
+  initial failures and corrected proof under /tmp/select-thumbnail-* and
+  /tmp/dropdown-surface-*. Three pinned Ubuntu browser libraries unpacked only in
+  /tmp/select-thumbnail-libs.aSKvEy for process-local LD_LIBRARY_PATH; no system
+  installation. Catalogue images reviewed;25README links/whitespace pass. Preview
+  http://localhost:5189/forms?section=simpleSelectThumbnail remains live. No Git,
+  dependency, preset publication or deployment action. Existing frontend diagnostic
+  exception and same active session/worktree continue.
+
+- 2026-11-21: Completed requested remaining audit repairs1–3 together (tracker
+  repairs3–5). Shared panel h2 consumes heading-3 tokens; shared quote/code CSS
+  consumes semantic colours. Removed catalogue specimen appearance overrides,
+  obsolete card rules and chrome repainting shared buttons. Added bounded CSS
+  ownership guard/negative fixture (not full cascade proof); intentional layout,
+  inspection and two legacy geometry fixture styles remain distinct.
+  spacing.ts owns scale defaults/calculation across scopes/generation/fallbacks.
+  One build-time shadow expression generates surface and action-state elevations;
+  custom component effects retained. Existing surface check owns freshness.
+  Design One fields/layoutPrimitives/surfaces now pin effective repo settings;
+  no access to user-tab saves, explicitly disclosed. Preserved all previous JSON
+  values (SHA256469216702a1fedbdff2b52f689697026ad89439d35974091dc4fea309a3b2bca),
+  fonts, colours and button configuration. Effective variable equivalence checked.
+  Saved-only spacing assertion now compares initial policy, not omitted roles.
+  No dependencies, Git publication, backend or deployment changes.
+  Shared/catalogue/brochure builds, shared public and full preview source/test
+  types pass.94focused checks pass:60surface/etc,10layout,3preset,14guard,7boundary.
+  Final7Chromium cases pass/1.2m: independent shared-only styles and state shadows,
+  native picker, shadow blends, docked/modal lifecycle, responsive saved spacing.
+  Four raw axe scans each0violations/0incomplete; independent320px RTL screenshot
+  reviewed. This is not manual AT/OS high-contrast/zoom/other-browser certification.
+  Initial runs retained in /tmp/audit-final-browser-initial.TlWIc6 (initial,
+  corrected and reviewed results/logs). Fixed fixture public colour import and
+  documented Vite React preamble; replaced wrong generic-lighting expectation with
+  actual saved-policy geometry. Modal scan initially had0violations/2incomplete:
+  contrast summary now a named group; picker aria-controls only when expanded.
+  No scanner weakening. Disposable diagnostic needed explicit browser context;
+  corrected result0errors/violations/incomplete. Mechanical patch generation
+  initially introduced empty context; corrected before application, no work lost.
+  Evidence /tmp/audit-final-{surfaces-contract,layout-contract,preset-contract,
+  boundaries,shared-build,catalogue-build,brochure-build,types}.log plus
+  /tmp/audit-final-preview-corrected.log, /tmp/audit-final-preview-types-complete.log,
+  /tmp/audit-final-preparation{,-corrected,-browser,-complete}.log,
+  /tmp/audit-final-browser-complete.log and /tmp/audit-final-ownership-complete.log.
+  README skill guided source ownership/generator/promotion explanations;46links
+  and scoped whitespace pass. Existing chunk warnings retained, limits unchanged.
+  Live preview5189 preserved; isolated5178 stopped normally. Three requested audit
+  findings complete; existing manual accessibility handoff/feature roadmap remain.
+
+- 2026-11-21: Completed authorized audit fix2: explicit saved-settings export
+  ownership. Shared workspace requires host identity plus one registered saved
+  reader; catalogue and brochure own adapters. Removed shared app-selector/DOM
+  mutation capture and hardcoded product fallback. Isolated compiled-default token
+  scopes remain app-owned; imported maps, role/step requests and provenance survive.
+  Draft/page-local/inspection values are excluded. Old cache untouched but untrusted;
+  new export cache owns identity/name only. Reused existing sessions/IndexedDB for
+  imported-preset colour/typography save scopes and persisted reset generations.
+  No ZIP schema, preset, font admission, dependency, Git or deployment mutation.
+  Updated owning portable-settings standard and bounded AST guard with fixtures;
+  write-readme skill guided public API/migration/source-ownership explanations.
+  Legacy region/shell experiments without Save intentionally remain excluded.
+  Shared/catalogue/brochure builds and public types pass. Final25bundle/session
+  contracts,13ownership fixtures,7boundary tests and3browser scenarios pass with
+  no skips. Browser proof covers saved-vs-draft export across pages, font-bearing
+  two-app transfer/provenance, scoped save/reload/reset, rollback/collisions/quota.
+  Imported brochure axe assertion has0violations; screenshot reviewed, not manual
+  AT/OS high-contrast/zoom/other-browser acceptance or AA certification.
+  Initial browser run retained: import scope-key remount destroyed the dialog;
+  fixed stable page identity and explicit scoped state refresh/origin dependency.
+  Corrected two faulty fixtures (viewport word in valid region maps; unrelated
+  required fonts missing before decode proof); archive admission unchanged.
+  Evidence /tmp/export-source-browser-final.log (3passed/3.2m),
+  /tmp/export-source-{contracts,ownership,boundaries}-final.log,
+  /tmp/export-source-build-frozen.log, /tmp/export-source-preview-final-state.log,
+  /tmp/export-source-brochure-reviewed.log, /tmp/export-source-types.log and
+  /tmp/export-source-preparation-reviewed.log. Initial failure log
+  /tmp/export-source-browser.log and traces/screenshots
+  /tmp/export-source-initial-browser.8JM3pJ/all-results remain retained.
+  First preparation used an unsupported directory argument; exact-file retry
+  passes. Final source preparation precedes final checks. Preview5189 untouched;
+  fixture servers5193/5194 were isolated. Other audit findings remain open.
+
+- 2026-11-21: Completed audit fix1: colour/conversions.ts owns unchanged RGB/OKLCH
+  conversion/gamut maths beside existing values.ts. Tones/composer/public conversion
+  exports use the leaf; old resolver path forwards the same functions for concrete
+  resolver/schema/test callers. No duplicated algorithm or changed public signature.
+  Initial boundary run exposed a second root path through surfaces.ts importing
+  the broad colour authoring barrel; replaced only its three helper imports with
+  tones/values/contrast leaves. Existing root boundary restriction remains strict.
+  Added leaf-closure and public/resolver function-identity checks under existing
+  selector ownership. No new diagnostic predicates; colour.invalid and recorded
+  frontend exception retained. Original source body matches except import paths;
+  sampled8colours x51steps plus three-theme composer fingerprint unchanged:
+  bf841d55909d7144bfdd808d5d91edd0d1b664aac19843db978bade0dafe50e5.
+  Final shared build/types,56focused colour/surface contracts,7package-boundary
+  tests and ownership plus12fixtures pass,0fail/skip. Scoped preparation/whitespace
+  pass. Logs /tmp/colour-ownership-*-final.log; initial failing boundary evidence
+  retained in /tmp/colour-ownership-boundaries.log. First tsx eval fingerprint
+  invocation emitted no result; existing node --import tsx invocation supplied
+  the actual before/after evidence. No broad font/catalogue/browser suites or
+  accessibility certification; no palette, preset, engine, schema, CSS, dependency,
+  Git or deployment change. Prior root colour-boundary failure now resolved.
+  User also requested lesson2: explained explicit saved-settings export versus
+  catalogue-DOM discovery; capture/ZIP code left unchanged. Other audit findings
+  and manual accessibility acceptance remain open.
+
+- 2026-11-20: Implemented authorized textarea ownership repair and harness guard.
+  TextArea retains native editing/auto-grow; FieldFrame owns frame/body refs,
+  FieldBox registers box/allocation refs, and internal FieldSizing coordinates
+  fitting. No control discovers and mutates ancestor presentation. Standalone
+  allocation measurement remains read-only. Additive GridItem/FieldBox div refs;
+  no schema, preset, dependency, Git or deployment mutation. Canonical layout
+  standard and implementation workflow now require explicit presentation owners.
+  Existing selector-owned design-ownership AST guard rejects ancestor style/class
+  writes through direct/local aliases and common mutators, while permitting
+  measurement, focus lookup and explicit owner refs. Bounded guard, not proof
+  against arbitrary indirect JavaScript or every architectural mistake. README
+  skill guided source-backed explanation of the ownership boundary.
+  Shared build/public strict types, ownership scan and12guard fixtures pass;
+  scoped preparation, four harness headers and whitespace checks pass. Independent
+  Chromium consumer with shared CSS only verified standalone/boxed native resize,
+  ten4px intermediate moves each, size retention through typing/off-on toggles,
+  explicit box ref,34px fitted box chrome and unchanged unrelated outer section;
+  0page errors. Catalogue resize enabling retained794x110px. Initial disposable
+  fixture attempts failed on Vite CJS/refresh setup (plus one diagnostic variable
+  typo); corrected setup passed without weakening runtime assertions. Evidence
+  /tmp/field-ownership-{build,types,guard,guard-fixtures,preparation,harness-headers}.log
+  and /tmp/field-ownership-independent.png. No broad suite rerun. Prior colour/
+  root-closure failure, other audit findings and manual accessibility/cross-browser
+  acceptance remain open; this is not a whole-system or WCAG certification.
+
+- 2026-11-20: Smooth textarea drag correction: removed auto-grow from the
+  native width observer; it now only fits the field and FieldBox. Text entry,
+  explicit height/grow settings, actual allocation changes and font loading
+  keep their growth responsibilities. Replaced transformed visual widths with
+  layout widths so hover/inspection transforms do not feed constraints.
+  Shared build passed. Narrow live Chromium with notched/double-edge/boxed
+  styling sampled48intermediate drag frames: both directions, auto-grow off/on,
+  every4px pointer move yielded4px width/height changes. Box padding/border
+  stayed34px beyond the fitted field;0page errors. Evidence screenshot
+  /tmp/forms-smooth-resize.png and build /tmp/forms-smooth-resize-build.log.
+  Initial plain-field trace was already smooth and is not evidence that every
+  user configuration was reproduced; source review exposed the competing
+  auto-grow callback and transformed-measurement risks. Added intermediate-
+  frame browser fixture, not broad suite execution. Existing field diagnostics
+  and frontend exception apply; no schema/preset/dependency/Git/deploy changes.
+  Manual accessibility/cross-browser acceptance remains open.
+
+- 2026-11-20: Corrected textarea resize collapse and boxed-outline sizing after
+  user review. Replaced the wrapper/child percentage observer loop with stable
+  grid-allocation measurement, absolute native resize limits and fitted field /
+  FieldBox widths. Resize-mode changes do not reinstall sizing or auto-grow;
+  max-width changes clamp current width instead of requesting the maximum.
+  Grid allocation changes are observed independently for responsive bounds.
+  Removed the superseded body-width synchronization and size-clearing cleanup.
+  Public schema/preset/diagnostic ownership unchanged; existing frontend
+  diagnostic exception applies. Extended only the existing drag fixture.
+  Shared build passed. Narrow live Chromium inspection with notched label,
+  double edge and boxed field: enabling kept750.09x110px; drag produced658x183,
+  retained through typing and off/on toggles; box702px included its intended
+  padding/border. Raising maximum100→150ch retained590px input /600px field /
+  634px box. Narrow viewport fitted400.09px input /444.09px box;0page errors.
+  Visually reviewed /tmp/forms-resize-preserve-box.png; build log
+  /tmp/forms-resize-preserve-build.log. No broad test suite rerun; manual
+  accessibility acceptance remains open. No dependency, Git or deploy changes.
+
+- 2026-11-20: Replaced SimpleSelect's sticky floating search input with an
+  attached dropdown-header surface and independent minor-scrollbar options
+  viewport. Optional dropdown.searchHeader stores role/governed steps, follows
+  popup paint when omitted, and protects reading/focus contrast after themes.
+  Reused shared divider/menu tokens and approved colour picker; removed old
+  sticky scroll-padding and popup transparent-frame exceptions.
+  User clarified resize means textarea native corner dragging, not global
+  padding. Added optional none/vertical/horizontal/both mode and progressive
+  editor; existing min/max height and allocated width remain bounds. Inset
+  frame follows width. Corrected auto-grow clearing dragged dimensions and
+  object-identity effect cleanup resetting size while typing. Manual dimensions
+  are user interaction, not saved design defaults; resize mode saves explicitly.
+  Live Chromium: plain794x110→707x188, inset792x110→705x188; typing retained
+  both sizes, inset frame707px around705px input. Save/reload retains both mode.
+  Search header stays fixed while options scroll; filter/ArrowDown/Enter commit
+  passes,0page errors. Header text contrast light18.88/dark14.96/desert17.86:1;
+  RTL inherited. Reviewed /tmp/forms-attached-search-header.png and
+  /tmp/forms-textarea-corner-resize.png. Initial locator attempt timed out
+  during reload; first actual drag exposed typing reset before correction.
+  Shared build and3focused contracts passed (0skip/fail):
+  /tmp/forms-header-resize-build.log and -contract.log. Final preparation passed;
+  narrow source whitespace check passed.
+  New browser fixture added, broad suites not run per user preference.
+  README skill kept API notes scoped/source-backed; no new links/examples.
+  Existing frontend diagnostic exception applies; manual AT/OS acceptance
+  remains open. No preset, dependency, Git or deployment mutation.
+
+- 2026-11-20: Added Global form settings → Text box size (/forms?section=geometry).
+  Reuses existing validated minHeight/paddingBlock/paddingInline; no shared
+  schema/runtime/generated output changes or rebuild. Sliders expose minimum
+  height and logical padding, with current density defaults and a scoped reset
+  preserving font settings. Live draft/explicit Save/session portability reused.
+  Narrow Chromium inspection:96px text-input/select minimum,8px block/24px inline
+  padding, saved reload, reset44px without changing17.5px font,0page errors.
+  Reviewed /tmp/forms-text-box-size.png. Existing fixture extended but no broad
+  suites/type/build rerun, following the user's preference. Width/grid and
+  textarea multiline dimensions remain separate. No preset/Git/deployment change.
+
+- 2026-11-20: Renamed the visible Controls page to Forms, added canonical /forms,
+  and moved Spacing & Surfaces immediately before Forms in shared navigation.
+  /controls and /fields remain aliases for existing links; no field policy,
+  persisted identity or shell-ID rename. Shared left-menu grouping now uses
+  real H4/heading-4 typography and paragraph tokens, replacing manual Surfaces
+  heading font-size/casing/tracking. Forms settings use the same ds-menu-link
+  styling, with section deep links and native modified-click behaviour; actual
+  Edit/Save/Close actions still use shared buttons. Removed retired menu CSS.
+  Live inspection of both pages confirmed heading-4, selected DM Sans family
+  and20px resolved size matching the selected design token. Navigation order:
+  Layout foundations, Typography, Colour, Spacing & Surfaces, Forms, Showcase.
+  Reviewed /tmp/forms-menu-h4-shared.png and /tmp/surfaces-menu-h4-shared.png.
+  Early reads preceded lazy-page mount; final reads explicitly waited for H4.
+  Existing fixture names/selectors updated, not executed; no suite/build rerun.
+  Narrow source whitespace check passed. No broader accessibility claim.
+
+- 2026-11-20: Corrected the in-field modes after user review. Floating off now
+  hides the visible replacement label immediately on focus/filled state.
+  Floating on moves it upward into the border; empty blur resets at0ms with no
+  downward animation. Removed the conflicting internal-header padding and
+  excluded mounted overlay captions from generic hover translation, whose
+  higher selector specificity had kept the label inside rather than notched.
+  The notch mask applies to floating captions with either border stroke.
+  Narrow live inspection, not a test-suite run: no-floating focus opacity0/
+  duration0s, floating focus opacity1/duration0.15s, empty reset duration0s.
+  Double-border field height55px in both modes; visually reviewed
+  /tmp/controls-label-corrected-off.png and -on.png. Earlier inspection exposed
+  the translation override; retained /tmp/controls-label-off-live.png and
+  -on-live.png rather than treating that first image as correct. Updated old
+  contradictory fixture expectations without executing the suite. README skill
+  guided a scoped source/reader correction of existing label notes; no new
+  links/examples or wider documentation sweep. No AA/manual-AT claim.
+  This supersedes the prior inline-caption-padding approach below.
+
+- 2026-11-20: Follow-up CSS correction shares the animated text label's sizing
+  copy with the entry's single grid row, rather than adding a hidden header.
+  Visible in-field floating captions fit in the entry padding; notched and
+  disappearing captions do not reserve that inline caption slot. Extended
+  the notched-label surface mask through both outer and inset border strokes.
+  Existing timing, logical positioning and focus-toggle behaviour stay intact.
+  CSS-only live-preview change; no further automated runs, per user request.
+  This is not fresh browser or accessibility acceptance evidence.
+
+- 2026-11-20: Controls review amendments separate global width/boxes, borders,
+  label behaviour, text sizes and state colours from text-only specimen editing.
+  Active means editable focus, independent of focus-ring visibility. Added
+  optional inset edge/gap/width, independent placeholder size and replacement
+  labels. Removed unused FieldElementPanel/legacy picker exception; recovery:
+  /tmp/controls-amendments-retired-FieldElementPanel.tsx. Measured actual24-track
+  grid and included gaps in the existing12rem readable allocation budget.
+  Typing/caret keys no longer enable the click-focus ring; Tab still does.
+  Added shared floating duration/resize and disappearing-label settings with
+  explicit Save/session portability, retained native names and reduced motion.
+  Shared build/types,42 contracts and10 ownership fixtures passed before the
+  final animation revision. Focused typing regression passed separately.
+  Four-case browser receipt /tmp/controls-label-browser-results.json reports
+  2passed/2timeouts,0skip/flaky: label/save/reload/reduced-motion and focus pass;
+  broad exact-viewport case exceeded180s and foundation reached480/320px
+  stacking/ZIP checks but timed out loading Showcase. Do not claim those broad
+  cases passed. Retained earlier failures and screenshots; resource contention
+  was observed, not waived. Evidence /tmp/controls-label-* and
+  /tmp/controls-amendments-*. User then explicitly requested no more automated
+  runs: final label revision keeps a mounted native label with an aria-hidden
+  wrapping spacer, continuous position/size motion and a border-aligned notch
+  instead of grid-row jumping. Only shared-package rebuild requested for this
+  revision; no fresh animation/browser/AA acceptance claim. Manual review and
+  known preserved button contrast issue remain open. No dependency, preset,
+  Git or deployment mutation. Preview http://localhost:5189/controls.
+
+- 2026-11-20: Extended Controls with the existing exact viewport under Design
+  and inspection; shared optional min/max spans, column ceiling and boxing;
+  shared border/label/floating choices and state palette roles/steps. Added
+  logical decorative text-input icons and six-state gallery. App wording and
+  inspection settings never save; explicit Save/Reset/session/ZIP retain the
+  shared field policy. Theme/Surface-resolved foreground/focus protection leaves
+  saved requests and button presets unchanged. Shared picker CSS now travels
+  with the picker. Existing frontend diagnostic exception/closed bounds apply.
+  Builds, both strict types,40 contracts +9 layout +10 ownership cases pass;
+  final browser8/8 in124.0s,0skip/flaky, with stronger actual LTR/RTL equal-width,
+  row ceiling, state/theme, colour-step/save/ZIP and exact viewport proof.
+  New normal/exact scans0violations/0incomplete; old reflow scan0violations/
+  2 incomplete (obscured heading and named close icon). Human/AT/real zoom/OS/
+  other-engine/composited review stays pending, not AA sign-off. Retain fixture
+  TS2352 failure and initial8/8 run whose RTL screenshot revealed a real row-span
+  bug; fixed explicit end span, strengthened geometry, reviewed corrected image.
+  README skill source review/example coverage and19 links pass. Evidence
+  /tmp/controls-global-*. Live5189 had stopped; restarted the catalogue preview
+  separately from isolated browser tests; actual Chromium smoke opens Global
+  settings on5189 with no page errors. No dependency/Git/deployment changes.
+
+- 2026-11-20: Delivered first connected Controls slice: optional validated
+  fields.layout plus shared FieldGrid/FieldBox feed Controls and Showcase.
+  Native TextInput/shared saved actions, typography/colours and explicit live
+  draft/Save/Reset/session/ZIP consume the same settings. Inspection samples,
+  native states/content/outlines do not export. Shared/preview builds and types,
+  112 scoped checks and final prepared connected browser7/7 pass (117.6s,
+  0 skipped/flaky), including the strengthened mobile regression.
+  Corrected nested-main semantics, actual mobile drawer interaction and native
+  scrollport measurement; retained initial failed traces. Narrow screenshot
+  review led natural canvas height/no duplicate outer inset, preserving card
+  padding; strengthened 320px/200% focused-input visibility/usable-width proof.
+  Final raw axe0 violations/2 incomplete groups: named-close-icon accessible
+  name and partially obscured heading background/contrast; retain raw evidence.
+  Actual manual/AT/zoom/OS/
+  other-browser review remains pending, not AA sign-off. README skill source
+  walkthrough, public example and19 links pass. Evidence /tmp/controls-foundation-*;
+  preview http://localhost:5189/controls. No new control families/template editor,
+  preset/dependency/Git/deployment changes. User correctly flagged excessive
+  time: scope and repeated verification grew too large; no additional scope.
+
+- 2026-11-20: Completed authorized spacing adoption follow-ups before Controls.
+  Shared menu/panel/modal/divider/resize recipes accept named roles; new shared
+  card/panel/modal defaults follow roles while existing numeric recipes and old
+  omitted-menu3/2 geometry stay intact. Active catalogue chrome/layouts adopt
+  roles; one measured-header helper prevents sticky-offset overlap. Added actual
+  Menu surface editor/reference. Fixed hit targets, modal gutter, PageLayout and
+  region/shell geometry retain their owners. Existing keyboard focus guard
+  verified, not disabled/replaced. User chose unperformed reviewer handoff:
+  accessibility-baseline-v1.md records real zoom/AT/OS tasks and evidence fields.
+  Shared/actual preview builds, both strict types,9 layout/session +58 surface/
+  contrast/ZIP/session and10 ownership checks pass. Browser initial12/13; one
+  new locator matched a nested modal too. Trace preserved, named-region locator
+  corrected; final prepared2/2 pass,13 unique flows pass across runs,0 skipped/
+  flaky. Two spacing scans0 violations/0 incomplete; RTL desktop/narrow captures
+  reviewed. Actual manual/AT/real zoom/OS/other-browser/native/composited review
+  remains pending, not AA sign-off. README skill source/readability review,
+  27 links/anchors and worked2rem/.5rem example pass; retained exploratory stale
+  dist type failure and disposable omitted-fallback assertion before successful
+  corrected checks. Preparation/whitespace pass; /tmp/spacing-adoption-* retains
+  evidence and initial traces. Preview5189 remains200. No presets, dependency,
+  Git, deployment or new Controls-family work.
+
+- 2026-11-20: After completed surface-contrast handoff, implemented approved
+  semantic spacing roles above the existing scale: surfaceInset/contentGap/
+  sectionGap/captionGap/controlGap. Shared closed validation, one extracted
+  breakpoint map, generated responsive aliases and provider dependencies feed
+  logical layout props and optional card role bindings. Existing numeric
+  recipes/defaults stay unchanged; no implicit migration of panel/modal spacing.
+  Spacing & Surfaces edits scale/roles with progressive responsive controls,
+  role-bound preview and real specimen/caption gaps. Save/Reset/session/ZIP and
+  Controls consume the same policy; drafts never export. Existing frontend
+  diagnostic exception applies to layout.primitives/surfaces.policy.
+  Builds, shared/preview types,9 layout/session +57 surface/contrast/ZIP/session
+  and10 ownership cases pass. Initial browser2+4 cases pass; raw scan identified
+  one unsupported generic-div label. Fixed grouping semantics and strengthened
+  scan proof; final6/6 browser flows pass (0 skip/flaky), actual480/3840 viewports,
+  three themes, RTL/320px/text growth, overrides and saved-only portability.
+  Final scan0 violations/0 incomplete; prior contrast/manual/AT/real zoom/
+  other-browser/composited-surface findings remain open. Reviewed desktop and
+  narrow captures; README skill source walkthrough, worked output and12 links
+  agree. Final preparation/whitespace pass; /tmp/spacing-roles-* retains evidence.
+  Preview5189 returns200. No dependency, product-default, Git or deployment work.
+
+- 2026-11-20: Completed the user-requested background contrast rollout across
+  Spacing & Surfaces. Shared resolveSurfaceColours protects solid surface reading
+  ink/links4.5:1 and contextual focus3:1, including defaults and instance tones;
+  nearest shared paint context feeds resize/scroll focus. resolveResizeColours
+  protects line/hover3:1 against the opaque track/receiver. resolveCursorColours
+  protects filled inner strokes3:1 while retaining native fallbacks and fixed
+  black/white halo. Existing scrollbar rules remain. Runtime/editor reports and
+  safe stepping agree; backgrounds and saved requested roles/steps remain authored.
+  Decorative borders/dividers/shadows/tint/backdrops are explicitly not essential
+  cues or false opaque passes. Pattern/unknown receivers remain needs-review.
+  No spacing/margin work, action/field-policy migration, preset/dependency/schema
+  mutation, Git operation or deployment. Existing frontend diagnostics apply.
+  Shared/actual-preview builds and strict types,56 final prepared contracts and
+  10 ownership cases pass. Browser9/9,0skip/flaky in102.7s at
+  /tmp/surface-contrast-rollout-browser-results.json; all3 themes and unchanged
+  saved requests, resize/cursor safe editing, decorative Save/Reset and narrowRTL
+  overflow are covered. One whole-page scan has0violations but2 ARIA review nodes;
+  retain raw report and prior AT/real zoom/other-browser/native/composited review.
+  Source-backed README skill corrected the focused surface-report guide, with
+  executed example and25 checked links. Logs /tmp/surface-contrast-rollout-*.
+  Next: separately authorized semantic spacing roles, handled sequentially.
+
+- 2026-11-20: Repaired the approved contrast-editor no-op bug: requested offsets
+  could all snap back to the same safe thumb. Shared ContrastTone now provides
+  adjacent distinct safe darker/lighter tones from effective paint, stopping
+  rather than crossing an unsafe interval. The approved picker previews actual
+  effective paint, uses those neighbours and disables unavailable directions;
+  it retains requested labels, Original semantics and explicit Save/Reset.
+  Only an explicit user edit changes a requested step; theme correction never
+  rewrites saved settings. Existing frontend diagnostic exception/owners apply.
+  Shared/preview builds and types,52 contracts/session/ZIP and10 ownership cases
+  pass. Initial browser3 palette flows pass;2 extended tests fail because their
+  hover settings remounted closed after shape reset. Preserved initial traces;
+  corrected exact disclosure setup without weakening proof. Final2/2 extended
+  flows pass at /tmp/scrollbar-step-final-browser-results.json, all3 themes,
+  thumb/hover visible changes and safe boundaries, saved draft isolation/Reset/
+  reload, narrow RTL/forced colours. Six raw scans have0 violations but3 popover
+  review nodes each and59/59/52 clipped-contrast review nodes per major/minor
+  theme; keep manual/AT/real zoom/other-browser/native-artwork review open.
+  Reviewed RTL swatch capture and source-backed README skill walkthrough;
+  worked example,50 links, scoped preparation and whitespace pass. Evidence
+  /tmp/scrollbar-step-*; preview5189 remains200. No defaults, dependencies,
+  saved-policy schema, new diagnostic code, Git action or deployment changed.
+
+- 2026-11-20: Implemented the approved first shared contrast-relationship slice
+  in this same recorded worktree. Added public resolveContrastTone (opaque
+  backgrounds, existing governed steps, deterministic nearest passing tone,
+  requested/effective metadata and explicit failure). Both scrollbar treatments
+  keep track fixed and protect thumb/hover at3:1 after current theme/offsets;
+  nearest colour scopes and standard/WebKit CSS use the same resolver. Native
+  chrome gets track-derived colour-scheme; forced colours remain native. Picker
+  feedback and CSS reference show effective corrections, preserving source roles,
+  requested steps, explicit Save/Reset/session/ZIP and authored product defaults.
+  Existing frontend diagnostic exception covers colour.invalid/surfaces.policy;
+  no Core/backend or new error code. Standards/workflow govern later explicit
+  relationship adoption; other element families are not silently migrated.
+  Shared build/types, final preview types,50 contracts/session/ZIP and10 ownership
+  fixtures pass. Preview production build passes before final presentation-only
+  RTL sentence isolation; final browser/type proof covers that isolation.
+  Seven unique browser flows pass across scoped runs, with final2/2 multi-theme
+  cases at /tmp/scrollbar-contrast-rtl-browser-results.json. Six final scans have0
+  violations but controlsWithinPopup2 review nodes each and partially obscured
+  contrast48/48/42 nodes per major/minor theme. Retain raw reports, earlier shape
+  scans14 review nodes each, and manual AT/real zoom/other-browser/native-artwork
+  review; no AA certificate or full historical-suite claim. Final narrow RTL
+  capture reviewed; scoped preparation,59 README links and whitespace pass.
+  README skill guided source-backed shared API/consumer documentation. Evidence
+  /tmp/scrollbar-contrast-*; preview5189 responds200. No dependencies, product
+  preset mutation, Git operation or deployment. Next: explicit adoption of the
+  shared resolver by remaining essential component colour relationships.
+
+- 2026-11-19: User approved the modal-backdrop colour picker and authorized all
+  Spacing & Surfaces colour selectors plus the convention for future elements.
+  Migrated shared role/offset settings and actual paint for lines, cards, page
+  base/decoration, panels/modals, cursors, resize and major/minor scrollbars,
+  plus lighting. Retained old defaults/policies, explicit surface tones and
+  explicit Save/Reset/session/ZIP semantics; no product defaults changed.
+  Canonical colour/surface standards, workflow pointer and ownership AST guard
+  govern new editors; only existing action/field pickers are named migration
+  exceptions. Updated concrete reference and source-backed Surface guide using
+  write-readme. Initial43 contracts and10 ownership fixtures/types pass; initial
+  browser18/21 with three locator ambiguities retained under
+  /tmp/colour-picker-rollout-browser-results.json. Corrected scoped selectors
+  and added nearest-theme shadow proof before final verification. First
+  preparation rejected directory inputs; corrected explicit-file preparation
+  passed at /tmp/colour-picker-rollout-prepared.log. No Git operation requested.
+  Final:44 contract/session/ZIP tests,10 ownership fixtures, shared/preview types
+  and actual preview build pass. Browser20/21 pass in
+  /tmp/colour-picker-rollout-verified-browser-results.json; all11 colour editors
+  prove actual paint, Save/Reset and reload. The remaining modal fixture now
+  asserts preserved tone plus explicit role/steps; a30s total cold-reload timeout
+  is retained, and the unchanged checks pass with90s total budget in
+  /tmp/colour-picker-rollout-modal-verified-results.json (1/1). No claim of a green
+  full historical suite. Raw scans have0 violations with explicit incomplete
+  popover/contrast review items; AT/real zoom/other browsers and the earlier
+  traced modal-scroll issue remain open. Removed stale pilot-only guidance,
+  reviewed the readable narrow RTL capture and verified37 guide links/targeted
+  whitespace. Preview remains available at http://localhost:5189/surfaces.
+
+- 2026-11-19: Implemented the requested colour-picker pilot for the modal
+  backdrop only, in both its sidebar and live modal editor. Ordered composer
+  groups now display one swatch/name/HEX row per unique paint; all28 semantic
+  aliases remain available without losing theme-following bindings. The native
+  top-layer popup has keyboard exploration/commit/cancel and a native select
+  fallback. Darken/Original/Lighten reuse existing0.04 OKLCH steps, stored as the
+  optional validated modal.backdropToneSteps (integer−25..25), not a saved HEX.
+  Shared Dialog resolves the current role plus steps before backdrop opacity;
+  existing Save/Reset/session/ZIP retain it. Old settings remain unchanged.
+  No other picker migrates and no site-wide harness UX rule is approved yet.
+  Same recorded worktree/frontend surfaces.policy diagnostic exception; no
+  dependency, product-default, Git or deployment mutation. Existing check input
+  metadata includes the reused palette helper/group source, not a new framework.
+  Build,37 contract/session/ZIP tests, shared/public and final preview types,
+ 9 ownership fixtures and2 focused traced browser cases pass. Source/reader and
+  guide-link/whitespace review pass; README skill clarified saved relationship
+  and consumer boundaries. Initial accessible-name and narrow popup failures,
+  plus a numerically bounded but unreadable first screenshot, are retained.
+  Corrected actual geometry/list-only scrolling and container-responsive labels/
+  rows/controls; did not relax bounds. Native fallback simulation passes21 unique
+  options, selection and one-step adjustment. Evidence /tmp/palette-picker-*
+  (final functional/browser owner responsive-results.json/responsive-browser).
+  Light/dark/desert and enlarged320px RTL screenshots reviewed. Four scans have
+ 0 violations, retaining popover-controls relationship and clipped-text contrast
+  review: themes1+6 nodes each, aliases1+2. Manual/AT/other-browser review, the
+  prior tracing-only modal-scroll issue and earlier findings remain open; no AA
+  certificate. Ready at /surfaces?section=modal → Backdrop. Await visual sign-off
+  before enshrining a global rule or widening adoption.
+
+- 2026-11-19: Added the Modal destination to Spacing & Surfaces with a shared
+  public Dialog and optional closed surfaces.modal recipe. Reading/wide layout
+  maxima, content/viewport sizing, inset/fullscreen mobile, spacing, paired tone,
+  shadow, shared border/radius/dividers and palette backdrop use existing owners.
+  Extracted SidePanel native lifecycle/owning-document scroll locks for reuse;
+  retained native blocking, Escape, nested focus return and accessible ScrollArea.
+  Live editor, explicit Save/Reset/session/ZIP and CSS reference share existing
+  paths; content, open state and inspection settings never save. No product
+  default, dependency, Git or deployment changes. Same recorded worktree and
+  approved frontend surfaces.policy diagnostic exception; standard v13.
+  Regressions exposed RTL off-screen iframe anchoring and redundant native
+  gutters/percentage limits narrowing panels; corrected source geometry without
+  hiding scrollbars or relaxing original bounds. Viewport label now paints the
+  actual page/text palette roles. Build,35 units, shared/preview types,9 ownership
+  and6 boundaries pass. Final traced browser run8 pass/1 fail: responsive modal
+  keyboard scrolling fails only with tracing; unchanged runner case passes with
+  --trace off. Retain this open investigation, not a green traced suite or an AA
+  certificate. Native focus/nesting, save/isolation, panels, references and real
+  viewport regressions pass. Evidence /tmp/modal-surface-verified-* and untraced-*;
+  all preceding failures/read-only diagnostics retained. Three modal scans each
+  have0 violations/1 paragraph contrast-review node; iframe-panel scans0/0 and
+  unchanged layout scan0/11 review nodes. Light/dark/desert and narrow RTL/forced
+  screenshots reviewed. Manual/AT/real zoom/other browser and earlier findings
+  stay open. README skill clarified source-backed API/lifecycle/save/CSP/consumer
+  boundaries; guide links and whitespace reviewed. Ready for visual review at
+  /surfaces?section=modal; acceptance remains open in the implementation plan.
+
+- 2026-11-19: Corrected the minimum visible resize gap. The centred handle added
+  half its24px strip, and an unnecessary scrolling wrapper added a stable native
+  scrollbar gutter outside the actual card. Align the shared handle to its
+  controlled logical edge; preserve the full target in reserved space away from
+  the pane. Make the actual shared Surface the controlled scroll owner, remove
+  the superseded wrapper-sizing rule and reserve the full strip after the pane.
+  Step0 is visibly flush; step1 is4px at the default scale. Same gap0–9/save/ZIP
+  shape; no new API, rejection predicate, diagnostic or product-default change.
+  Surfaces standard v12/ref/help/guide agree. Initial passing wrapper-edge
+  measurements were not actual surface-edge proof; screenshot exposed the
+  mismatch and is retained. Corrected test requires the real shared card.
+  Shared build,33 surface/session/ZIP units, ownership and final preview types
+  pass. Two corrected browser cases pass: real0/4/16px gaps, all handle shapes,
+  both axes/RTL, full24px target, pointer/keyboard/Escape/non-drag controls,
+  Save/Reset/reload and480px reflow. Three resize scans0 violations/0 incomplete.
+  Actual zero-gap screenshot reviewed. Evidence /tmp/resize-visible-gap-*;
+  final-results.json/final-browser/final-zero.png are corrected consumer proof.
+  README skill clarified source-backed allocation/scroll ownership; reading,
+  links and whitespace reviewed. Existing manual/AT/other-browser and earlier
+  review groups remain open, not an AA certificate. No Git/deployment actions.
+
+- 2026-11-19: User approved updating the native-only cursor harness boundary and
+  implementing per-role size, palette fill/border, border width and style, plus
+  configurable resize-surface gap. Surfaces standard v11 authorizes code-owned
+  static SVG recipes only, native defaults/fallbacks, forced/coarse/preference
+  escapes and bounded session records8192 characters. No uploaded/arbitrary art,
+  hidden pointer or simulated pointer overlay. Shared nearest-theme rendering,
+  live role previews, reset and existing Save/Reset/session/ZIP remain one path.
+  Resize gap is a spacing step0–9 outside the unchanged24px interaction strip;
+  the caller reserves allocation. All new closure/enum/bounds predicates use
+  surfaces.policy under the existing approved frontend diagnostic exception.
+  No product-default, dependency, Git or deployment changes; same active worktree.
+  Build,33 units, shared/public and preview types and9 ownership fixtures pass.
+  Five focused browser cases pass, covering12 custom roles, themes/native escapes,
+  save/reload, narrow RTL text growth, gap geometry/drag/cancellation, native
+  compatibility and scrollbar adoption. Cursor/resize screenshots reviewed.
+  Three custom-cursor scans each retain0 violations/5 partially obscured header/
+  intro contrast-review nodes; native scans0 violations/0 incomplete. Manual
+  hotspot/OS/real-zoom/other-browser/AT and prior review findings remain open;
+  not an AA certificate. Raw evidence /tmp/custom-cursors-gap-final-*, build log
+  and retained prior ZIP/type-fixture failures with repaired scoped preparations.
+  README skill guided source-backed public API/native/browser/allocation limits;
+  source/reader review and25 guide file links pass. No unrelated matrix rerun.
+
+- 2026-11-19: Corrected scrollbar adoption beyond the inner specimen. Main/lab/
+  viewport allocations consume major; catalogue settings/editor/compact panes
+  minor. Shared ApplicationShell owns corresponding classes on actual shell
+  scroll regions. Existing saved palette fallback and local scope precedence
+  resolve paints; PreviewDocumentScrollbar bridges only resolved major variables
+  to the owning document root with cleanup, including the real surfaces iframe.
+  No schema, validation/diagnostic, new interaction/persistence or product-default
+  changes. Same active worktree and frontend scope; no Git actions.
+  Build, shared/preview types,29 surface units,10 shell units and9 ownership
+  fixtures pass. Three focused visible-native-scrollbar browser cases pass,
+  covering outer/inner live settings, major/minor independence, saved navigation
+  across all six catalogue pages, themes/RTL,480px document scrolling and iframe
+  ownership. Native screenshots reviewed. Temporary Playwright launch removes
+  headless hide-scrollbars for actual paint proof. Initial root pseudo-style
+  cached-hover mismatch retained/diagnosed against variables and visible pixels;
+  corrected measurement checks all transported variables/native dimensions.
+  Evidence /tmp/scrollbar-adoption-*, final visible-results.json. Shape scans:
+  three themes0 violations/14 clipped-text review nodes each, not an AA pass.
+  Existing manual/AT/other-browser/real-zoom and earlier review groups stay open.
+
+- 2026-11-19: Grouped /surfaces navigation into Foundations then Surfaces;
+  added12 governed native cursor roles and line/pill/grip/double resize treatments,
+  palette colours/track/corners/length plus independent native major/minor scroll
+  thickness/corners/inset/hover. Shared optional surfaces contract, rendering,
+  CSS reference and current Save/Reset/session/ZIP path; no app-local interaction
+  engine, cursor images, new assets, product-default changes or Git actions.
+  Same recorded worktree and approved frontend surfaces.policy diagnostic scope.
+  Build, shared/preview types,29 units,9 ownership fixtures and6 focused browser
+  cases pass (five initial cases plus corrected appearance case). Cursor scans:
+  three themes0 violations/0 incomplete. Scrollbar scans: three themes0 violations,
+  14 clipped-paragraph contrast nodes needing review each, not an AA pass.
+  Narrow320px RTL/doubled text, keyboard/native scrolling, save isolation and
+  forced-colour emulation checked. Desktop screenshots reviewed. Initial test
+  selector failure and raw accessibility results retained in
+  /tmp/surface-interactions-*; exact-path preparations passed. README-writing
+  skill documented public API, support/adoption/save limits;30 relative links
+  checked. Native cursor art/other browsers, manual AT/real zoom/forced colours,
+  clipped text and earlier review groups remain open.
+
+- 2026-11-19: Delivered /surfaces?section=background with shared optional
+  PageBackgroundPolicy/PageBackground and existing draft/Save/Reset/session/ZIP.
+  Solid surface.page fallback; palette-driven static gradients and dots/grid/
+  diagonal patterns. Added live controls, shared reading cards, theme/RTL/viewport
+  inspection and CSS reference; no uploaded assets, arbitrary URLs or automatic
+  app repaint. Same active worktree/branch and approved frontend diagnostic
+  exception; new closed-policy predicates stay surfaces.policy. Final build,
+  shared/preview types,27 units,9 ownership fixtures and5 browser cases pass.
+  Three raw axe reports0 violations/0 incomplete. Measured doubled text at320px
+  RTL and actual480px iframe geometry. Initial grid CSS-serialization expectation
+  failure retained/corrected; visual review caught diagonal seams, fixed in the
+  shared renderer and rechecked. Evidence /tmp/page-background-complete-*, earlier
+  runs retained. Normal screenshots reviewed; manual usability/AT/real zoom/forced
+  colours/other browsers and earlier review groups remain open. README skill
+  guided API/export/consumer and save/upload boundary docs; links/source review
+  and scoped preparations pass. No dependency, product-default, Git or deployment
+  mutation. Preview remains on5189.
+
+- 2026-11-19: Added optional mobile side-overlay widthPercent (integer50–100)
+  to shared validated surfaces and the live Mobile behaviour editor/reference.
+  Omission preserves existing fraction/readability sizing; desktop width and
+  height/mode contracts unchanged. Save/Reset/session/ZIP preserve the setting.
+  Same recorded worktree/branch and approved frontend diagnostic exception;
+  bounds/mode rejection stays surfaces.policy. No background feature built:
+  patterns/gradients discussed only. Shared build,public/preview types,25 units,
+  9 ownership fixtures and2 focused mobile browser scenarios pass across retained
+  runs. New final width proof includes exact viewport percentages,RTL,three themes,
+  keyboard/focus,Save/Reset/reload and legacy sizing;3 raw axe reports each0/0.
+  Initial reopen test toggled an already-open disclosure closed; failure retained
+  and test corrected without runtime changes or rule exclusions. Evidence under
+  /tmp/mobile-width-*,including final-results.json; screenshot reviewed. Scoped
+  preparation passes. Prior review/manual limits unchanged; no AA certificate,
+  Git mutation,product-default change,dependency or deployment operation.
+
+- 2026-11-19: Grouped composer roles into Primary, Secondary, Accent, Neutral,
+  Backgrounds, Surfaces, Statuses and Text, covering all28 exactly once. Added
+  optional Neutral HEX source to settings and source-family editors; omission
+  preserves existing palettes. Neutral derives restrained theme-aware page/
+  raised/text/control values; role recipes/offsets remain explicit. Shared
+  default-base tone edits now cover all roles, with deterministic paired-ink/
+  explicit-foreground precedence. Session/ZIP and live Save/Reset/reload/Showcase
+  retain Neutral and offsets. Shared build/preview types,32 connected units,
+  9 ownership fixtures and5 final browser flows pass. Three raw final axe scans
+  report0 violations/0 incomplete, not conformance certification. Native Neutral
+  button naming fixes the initial label/name failure, retained in evidence.
+  README skill guided scoped Neutral/compatibility documentation; reading/source
+  and link review pass. Evidence /tmp/composer-groups-* and final-results.json.
+  No product-default/Spacing & Surfaces implementation changes, dependencies,
+  unrelated matrices, Git action or deployment. Preview5189/colour remains live;
+  prior unrelated accessibility/manual reviews remain open.
+
+- 2026-11-19: Added Applied Colours tone-scale authoring to the composer only.
+  Each of eight roles shows its assigned colour and full-range light/dark strip;
+  explicit tone selections and integer steps preview live, preserve base recipes
+  and remain per-theme. Shared0.04 OKLCH helper clamps/gamut maps; paired ink,
+  theme bounds and26 contrast pairs gate availability. Existing explicit session
+  Save/Reset, reload and Showcase consume the result; ZIP retains relationships.
+  No Surface/divider adoption, product-default rewrite or schema reinterpretation
+  of old string treatments. Shared build/preview types,27 connected units,
+  9 ownership fixtures and4 browser flows pass. Final raw three-theme axe scans
+  have0 violations/0 incomplete groups, not conformance certification. Initial
+  quantisation/test-fixture failures and unicode-icon review reports retained;
+  corrected owner/tests without excluding rules. README skill guided the scoped
+  source-backed public API/saved format documentation; links/example reviewed.
+  Evidence /tmp/composer-tones-*, especially reviewed-results.json. Preview5189
+  /colour remains live. Prior unrelated manual/contrast reviews remain open.
+  No new dependencies, font matrices, Git mutation or deployment.
+
+- 2026-11-19: Added concrete CSS reference Surfaces beneath all ten surface
+  demos, including allowed values, source policy paths, emitted CSS, current
+  drafts, live specimen readings and consumption examples. Spacing exposes the
+  ten-step formula/scale, rem and actual CSS px plus logical spacing/stack rules.
+  Follow-up review simplifies presentation: plain labels/current values/ranges
+  first, technical paths/CSS/measurements disclosed per setting, with examples
+  and save/measurement notes collapsed. Actual iframe readings stay outside the
+  simulated viewport; tested20px iframe root gives30px step5 vs24px editor.
+  Preview types,9 ownership fixtures and5 scoped reference/shared-surface
+  scenarios pass; screenshots reviewed. Six axe reports have0 violations, but
+  three reference-scrolled scans each retain1 contrast review group on5 clipped
+  intro/toolbar nodes; these are not zero issues or AA certification. Other three
+  scans have0 incomplete groups. Prior non-modal/AT/zoom/forced-colour/other-
+  browser reviews remain open. Corrected exact-optional-field typing in the
+  model; no assertion/rule exclusion. Evidence /tmp/surface-reference-* and
+  scoped preparation/diff checks. Preview remains on5189, section=border.
+  No shared runtime API, saved settings, dependencies, preset or Git/deployment
+  mutations; no unrelated matrices run.
+
+- 2026-11-19: Added shared ResizeBar and ScrollArea primitives with closed
+  optional surface appearance settings and live authoring destinations. Resizing
+  supports pointer capture/cancel, keyboard/Home/End/Escape and RTL; specimen
+  buttons/numeric input provide a non-drag alternative. Runtime dimensions remain
+  local; only shared appearance saves. Native major/minor scrollbars use palette
+  roles; panel bodies/settings consume the classes. Optional panel height and
+  mobile policy support content/parent/viewport, top-push and native modal side/
+  full-screen. User approved modal mobile overlays/non-modal top-push. Old omitted
+  settings preserve legacy behaviour; ZIP coverage includes new values. Shared
+  build/types, preview types,22 focused units,9 ownership fixtures and6 browser
+  scenarios pass; the final strengthened height/theme mobile case passes again.
+  Nine selected raw axe reports have0 violations/0 incomplete, not AA approval.
+  The prior non-modal overlap review/failing assertion remains open, along with
+  AT/actual zoom/forced colours/other browsers/touch and prior P1/preset issues.
+  README skill guided source-backed public API/reuse/compatibility documentation;
+  screenshots and reader/source coverage reviewed. Evidence /tmp/surface-primitives-*.
+  Preview remains live on5189 /surfaces?section=panel (also resize, scrollbar-major,
+  scrollbar-minor). No dependencies, unrelated matrices, preset rewrite or Git/
+  deployment actions. ResizeBar is reusable, not an automatic panel drag retrofit.
+
+- 2026-11-19: Added the confirmed three panel modes: squeeze, non-modal overlay
+  and modal overlay, retaining the old saved overlay value's modal meaning.
+  Actual workspace content sits on a shared Surface over surface.page. Reused
+  Layout Foundations' real iframe viewport and extracted shared settings/style;
+  reapplied DOM scopes and fixed shared panel media/focus to its owning document.
+  Drafts and local text survive inspection changes; viewport dimensions never
+  save/export. Build/public and preview types,19 surface/session/bundle cases,
+  9 ownership cases and5/6 focused browser scenarios pass. Modal iframe theme
+  scans each have0 violations/0 incomplete. The non-modal browser case remains
+  failed at its strict zero-incomplete assertion: all three theme reports have
+  0 violations but1 contrast needs-review group with3 covered/clipped text nodes.
+  No assertions/rules/regions weakened. Supplemental Save/reload/Escape/focus/
+  value checks pass. Explicit overlap/focus/manual review remains open; not AA
+  certification or a fully green regression gate. README skill guided source-
+  backed reuse/compatibility/inspection notes;97 relative links resolve and
+  screenshots reviewed. Evidence /tmp/panel-viewport-*; preview stays on5189 at
+  /surfaces?section=panel, server session88931. No dependencies, unrelated suites,
+  preset rewrites, Git or deployment actions.
+
+- 2026-11-19: Replaced floating SidePanel appearance with an attached rectangular
+  region: square corners, no exterior gap/shadow, one shared workspace frame and
+  one logical joining edge. Shared Box replaces the specimen's floating card.
+  Reuse shell tracks/stack marker; definite-parent height fills with body scroll,
+  and narrow layouts join on the block axis. Retired panel elevation from the
+  current policy/editor; known legacy shadow values read/normalize away for
+  existing session/ZIP compatibility, without changing cards/lighting presets.
+  Updated the owning standard/plan and focused source-backed reuse/migration
+  guide with the README skill. Shared build/public and preview types, 19 scoped
+  surface/bundle/session cases, 9 ownership cases and 3 connected panel browser
+  scenarios pass. Geometry includes a 32rem allocation, exact top/bottom and
+  neighbour joins, RTL/start/end and narrow stacking. Saved-only ZIP import,
+  native modal keyboard/scroll restore and all three theme scans pass, each
+  with 0 violations/0 incomplete groups. Screenshots reviewed; 95 file links
+  resolve. Evidence /tmp/attached-panel-*. Preview remains live on5189 at
+  /surfaces?section=panel. Manual/AT/actual zoom/forced-colour/other-browser and
+  earlier P1/preset issues stay open; not AA certification. No installs, unrelated
+  suites, product-default edits, stage/commit/push or deployment.
+
+- 2026-11-19: Implemented shared SidePanel/SidePanelLayout and optional saved
+  panel policy. Reuse existing shell geometry/readable stacking for docking;
+  native modal overlay owns inertness, focus, Escape, close and scroll restore.
+  Logical placement, seven widths, spacing, palette tone and shared elevation
+  are editable in the Side panel section's actual properties editor. Save/Reset
+  and ZIP carry saved appearance/layout only, not open state or content. Other
+  catalogue editors remain unchanged. Shared build/public and preview types,
+  19 surface cases, 9 shell cases, 9 ownership cases and 6 package boundaries
+  pass. Three panel browser scenarios plus existing shared-surface editor pass;
+  final decorative close-icon correction rechecked with two panel contracts and
+  the affected modal case. Each theme's final scan has 0 violations/0 incomplete
+  groups. RTL, narrow stacking, 320px/200% text growth, native keyboard/browser
+  chrome boundaries, nested dialog handling, exact scroll restoration, saved
+  session and ZIP portability are covered. Screenshots reviewed. README skill
+  guided shared API/ownership docs; 107 file links resolve. Initial failures
+  retained and corrected, not rules disabled. Evidence /tmp/side-panel-*;
+  preview http://localhost:5189/surfaces?section=panel, server session 88931.
+  Manual/AT, actual zoom, forced colours, other browsers and earlier P1/preset
+  issues stay open; not AA certification. No installs, product-default rewrite,
+  stage/commit/push or deployment. Wider P2 and expanded Controls remain pending.
+
+- 2026-11-19: Added shared surface-divider/container-divider/menu-divider
+  variants and separately saved before/after spacing steps per class. Shared
+  stacks compensate their ordinary gap once, so chosen distances are exact,
+  including zero. Container separators extend only through direct owning
+  Surface padding to inner border edges; menu has an actual shared-nav example.
+  Labels remain surface-only. Removed the thick inset trench/card blur; bevel
+  now uses crisp dark/light edges and raised uses tighter geometry with existing
+  shadow tint/lighting plus bounded divider depth strength. Old policy shapes
+  still validate and ZIP carries new settings. Shared build/public types,
+  preview types,17 scoped units, ownership plus9 negative fixtures and2 focused
+  browser cases pass. Actual spacing/reach/RTL/narrow/state/persistence covered;
+  three theme axe reports have0 violations/0 incomplete groups, not an AA claim.
+  Screenshots reviewed. README skill guided reuse/examples/limits documentation;
+  96 relative links resolve. Receipts /tmp/divider-classes-*. Manual AT/actual
+  zoom/forced-colour/other-browser acceptance remains open. Catalogue server
+  running on5189, session7851. No dependency, preset rewrite, full suites or Git.
+
+- 2026-11-19: Extended shared surface settings with subtle/strong divider lines,
+  optional instance labels, inset bevel/raised shadow and palette-role or
+  source-relative Soft/Deep/Ink shades. Shade relationships follow the nearest
+  shared Surface paint across themes; they are derived colours, not guaranteed
+  named palette stops. Labels retain normal ink. Added opt-in nestedRadius and
+  explicit outer Surface composition: outer radius = inner + padding + border,
+  using the active spacing variables. Preview demonstrates nested corners and
+  sets its header/sidebar/menu to surface.raised. Save/Reset/session/ZIP retain
+  shared settings; old saved shapes remain valid and label copy is local.
+  Shared build, preview types,16 scoped units, ownership with9 negative fixtures
+  and3 connected browser cases pass. Final affected divider case passes after
+  correcting a swatch-only CSS selector. Final three theme axe reports have
+  0 violations/0 incomplete results; no AA certificate or manual AT claim.
+  Nested/zero-radius geometry, spacing/border changes, Save/reload/ZIP, RTL,
+  narrow label wrapping and actual palette/derived paint checked; screenshots
+  reviewed. README skill guided source-backed API examples and persistence/
+  limits notes;96 relative README links resolve. Initial browser failures
+  (range-fill formatting and case timeout) retained; final assertions remain
+  strict. CSS preparation completed but its chained process ended143 before
+  starting the test; reconciled log and reran that one test separately.
+  Evidence /tmp/surface-details-shade-*, /tmp/surface-details-final-browser*,
+  /tmp/surface-details-ownership.log. Catalogue server remains on5189,
+  session97205. Manual AT/zoom/forced-colour/other-browser acceptance remains
+  open. No new dependencies, unrelated suites, preset rewrite or Git actions.
+
+- 2026-11-16: Added25 named starting templates each for radio, checkbox and
+  select through the browser-safe catalogue /fields entry. Recipes use the
+  existing validated FieldAppearance/FieldsScope, not another renderer/schema.
+  Starting template under the editor preview replaces that kind's prior values;
+  edits remain live/custom until explicit Save, and resolved values use the
+  existing session/Showcase/ZIP flow. Other kinds and form data stay unchanged.
+  Catalogue/actual preview production build and full preview types pass;4
+  scoped recipe/session units and2 browser cases pass. All75 choices exercised,
+  representative actual ring/dot/frame/pill paint, customisation, Save/reload/
+  Showcase/ZIP and native selection/keyboard/reset covered.3 editor axe4.14.0
+  reports:0 violations/0 incomplete groups, not a full template/theme audit.
+  Screenshots reviewed. README skill guided ownership/example/save/limits notes;
+  source/reader review and124 relative file links pass. Scoped preparation and
+  whitespace pass. Initial live run hit a cached Vite export; failure/trace
+  retained, blocked second case interrupted, owned preview restarted and only
+  affected cases rerun successfully. Evidence /tmp/field-templates-*.log and
+  /tmp/field-templates-browser-restart/. Review http://localhost:5189/fields,
+  server session27049. Manual AT/real zoom/forced colours/other-browser and each
+  template's visual/custom-palette review remain separate. No install, product
+  preset rewrite, full suites, commit or push.
+
+- 2026-11-16: Added an optional independent radio inner ring alongside its
+  selected mark. Shared field policy controls flag, bounded size/thickness,
+  state palette roles and motion; the existing progressive editor, explicit
+  Save/Reset/session/ZIP own application and persistence. Defaults remain off,
+  shared true can be overridden with false, and native behaviour is unchanged.
+  Shared build/public types, preview production build,19 scoped units and one
+  connected browser case pass. Actual ring geometry/paint, retained dot,
+  unchecked hover isolation, themes, save/reload/Showcase/ZIP, arrows/focus,
+  reset, reduced motion and emulated forced-colour fallback covered. Editor
+  axe4.14.0 has0 violations/0 incomplete groups; no AA claim. Screenshot reviewed.
+  README skill guided the bounded setting/use/limits note; source/reader review
+  and14 relative file links pass. Scoped preparation/whitespace pass. Evidence
+  /tmp/radio-ring-*.log and /tmp/radio-ring-browser/. Manual AT/real forced-colour/
+  other-browser and custom colour/overlap review remain separate. Review
+  http://localhost:5189/fields; no dependency, preset rewrite, full suite or Git.
+
+- 2026-11-16: Added composable per-part field effects (smooth/lift/grow/rotate),
+  bounded amounts and editable checkbox/radio/select inner symbols. Shapes and
+  stroked SVG masks are shared/closed; palette-role paint, size and motion use
+  the existing policy and inspector. Native select semantics/popup stay intact;
+  decoration has no pointer/focus target and forced colours restores native
+  appearance. Legacy singular effects validate; new edits write effect lists.
+  Independent transition-property lists prevent smoothing from staying enabled
+  when only lift/grow are selected. Existing explicit Save/Reset/session/ZIP,
+  per-kind inheritance and product source presets are unchanged.
+
+  Shared build/types, actual preview production/full types,18 scoped units,
+  6 boundaries and7 connected browser cases pass; actual marker paint/geometry,
+  composite transforms, independent toggles, reduced motion, emulated forced
+  colours, native selection, themes, save/reload/Showcase and two-app ZIP proven.
+  17 Fields/editor axe4.14.0 reports:0 violations/0 incomplete groups, not AA
+  certification. Initial test selector matched editor checkboxes too; corrected
+  to ds-field__choice, failure/trace retained. Reviewed symbol editor capture,
+  polished button/size-label spacing, rebuilt only CSS assets and narrowed that
+  final confirmation to the editor. README skill guided API/defaults/compatibility
+  docs; source/reader review and98 links pass. Receipts /tmp/field-symbols-*.log.
+  Manual AT/real zoom/forced-colour/other-browser and custom colour contrast
+  review remain separate. Review localhost:5189/fields; brochure5186 remains.
+  No install, product-preset edit, full matrices, commit or push.
+
+- 2026-11-16: Expanded Fields styling into shared defaults plus per-type overrides,
+  semantic part/state colours, bounded part sizes and opt-in per-part motion.
+  Shared FieldContext/frame/runtime own resolution; inspector uses the same
+  PaletteRolePicker as actions, showing real swatches, role names and HEX. Clicked
+  specimens edit their type; sidebar settings edit shared defaults. Preserve
+  native behaviour, reduced-motion/forced-colour fallback, explicit Save/draft/
+  Reset/session/ZIP and exact product presets. No second style/storage engine.
+
+  Shared build/types, actual preview production/full types,17 field/session/ZIP
+  units,6 boundary cases and10 distinct focused browser cases pass. New per-kind
+  sizes/motion survive preview/brochure/preview ZIP.16 Fields/editor axe4.14.0
+  reports:0 violations,0 incomplete groups. Initial animation assertion sampled
+  a transition mid-flight; retained failure/trace, assert its exact eventual
+  paint, and rerun only2 affected paths after the sidebar-scope/copy correction.
+  Earlier test-helper substitution syntax failure retained; final types pass.
+  Manual AT/real zoom/forced-colour/other-browser and custom colour contrast
+  review remain separate. README skill informed units/inheritance/compatibility/
+  save docs; source/reader review and97 links pass. Review localhost:5189/fields
+  and /showcase, brochure5186; receipts /tmp/field-parts-*.log. No install,
+  catalogue rebuild, source preset rewrite, full matrices, commit or push.
+
+- 2026-11-16: Added shared native Checkbox, RadioGroup, Select and FieldOption
+  through the existing Fields API/policy, plus optional checked-state colours.
+  Reused native escape/label/message validation and consolidated specimen edit
+  overlays. Fields inspector now previews the selected control and hides invalid
+  read-only/checked/placeholder settings by kind; Save/Reset/session/ZIP stay
+  shared. ProjectForm on Fields/Showcase now has real selection controls, native
+  FormData, label/Space/arrows/disabled behaviour and Clear; values never save.
+  Older field policies/ZIPs remain valid; exact product template is untouched.
+
+  Shared build/types, preview production/full types,15 field/session/archive
+  units,6 boundary cases and9 distinct focused browser cases pass. New checked
+  mappings travel preview/brochure/preview; form selections reset independently.
+  Visual review caught chrome select/focus CSS leaking onto design specimens:
+  excluded shared field/action classes and proved actual palette paint/focus.
+  Reran only4 affected browser cases. Initial inspector test needed to reopen
+  its deliberately collapsed controls; failure/trace retained, not skipped.
+  Final15 Fields/select axe4.14.0 reports:0 violations,9 existing Close-icon
+  naming incomplete groups; action hover/no-ring scan also passes. Manual AT,
+  real zoom/forced-colour and other-browser/native-popup review remain pending.
+
+  README skill guided scoped native API/limits/checked compatibility and Save
+  ownership docs. Source/reader and118 link checks pass; stale nearby prior
+  button-contrast warning corrected. Reviewed Dark form/final select-editor
+  captures. Evidence /tmp/selection-fields-*.log and paint-browser outputs.
+  Review localhost:5189/fields and /showcase; brochure stays5186. No installs,
+  source-template edits, catalogue regeneration, full matrices, commit or push.
+
+- 2026-11-15: Fixed action foreground/theme pairing. Saved role surface.page was
+  resolving to dark ink independently of dark state surfaces. The shared action
+  builder now resolves each effective state surface/text together, retaining
+  readable preferred ink and otherwise selecting a passing theme foreground or
+  black/white fallback at >=4.5:1. ColourScope supplies resolved theme context;
+  ActionsScope and optional pure compiler roles use the same30 state-paint vars.
+  Borders/insets, native feedback, saved policy and exact product ZIP stay intact.
+  Existing leaf HEX/luminance math moved to colour/values.ts with legacy exports
+  forwarding unchanged; root runtime still passes its unchanged closure guard.
+  No palette generation, font/profile matrices, dependencies or Git operations.
+
+  Shared build/types, preview production/full types,20 action/math/colourway
+  units and6 boundary cases pass; corrected test fixture rerun14/14. Six focused
+  browser cases pass across90 actual state/theme pairs plus native pointer/Space,
+  no-ring hover, stored policy/reload and both Fields theme/editor/reflow cases.
+  Design one's previously retained contrast failure is resolved in effective
+  paint, not by editing the preset.14 raw axe reports:0 violations,8 existing
+  Close-icon naming incomplete groups; AT/real zoom/forced colours remain pending.
+  Initial browser failures were new heading-vs-section selectors and an old
+  assertion treating a zero-width composed inset as visible; corrected those
+  owners and reran only3 affected cases. Retained /tmp/action-theme-*.log receipts.
+  README skill guided the narrow API/contrast explanation; source/reader and21
+  relative links pass. Dark capture reviewed. Review localhost:5189/controls;
+  catalogue and brochure localhost:5186 remain running. No preset re-save needed.
+
+- 2026-11-15: Implemented text fields v1: native labelled TextInput/TextArea,
+  helper/error IDs, independent bounded FieldPolicy/FieldsScope, six appearance
+  states and theme-role mappings. /fields has click-to-edit targets, collapsed
+  state/colour settings, live shared draft, explicit Save/Reset and native local
+  project form; Showcase consumes saved fields. Optional settings.fields keeps
+  old ZIPs valid; saved-only capture works across pages/layout iframe and field
+  values/errors never export. Brochure retains policy through ZIP round trips.
+  Existing frontend diagnostic exception applies; no Core/platform changes.
+
+  Shared build/types, production preview/full preview types, brochure types,
+  12 field/session/ZIP units and15 boundary fixtures pass; ownership guard passes.
+  Final browser run:7 pass,1 failure retained by explicit user decision. Design
+  one's exact preset primary-button contrast is4.18/4.44/3.88:1 for light/dark/
+  desert against4.5:1; no template value changed or test baselined away. All new
+  functional flows, two-app transfer, layout capture and action hover regression
+  pass. Fourteen raw axe4.14.0 reports: only those three page contrast violations;
+  eight editor ×/Close icon naming groups need review, not zero issues. Design
+  two page themes have zero violations/incomplete. Narrow/enlarged/spacing and
+  native focus/state tests pass; forced-colour focus emulation stays solid2px.
+
+  Retained initial build/preparation/stale-module/selector/label-name failures;
+  corrected exact-optional props, two invalid pre-existing forced-colour media
+  headers, named save status and separate native edit overlays. Source otherwise
+  stays scoped; no rule exclusions, full matrices or Git operation. README skill
+  guided API/compatibility/data-boundary docs; source/reader/link review passed.
+  Reviewed desktop/editor/Showcase/narrow captures. Receipts /tmp/fields-*.log,
+  /tmp/fields-axe-summary.jsonl and /tmp/fields-browser-final/. Manual/AT and
+  selected-preset accessibility gate remain open. Review http://localhost:5189/fields;
+  fresh catalogue session84467 and brochure session50760 remain running.
+
+- 2026-11-15: Fixed corresponding Controls specimens not updating during edits.
+  Removed per-instance ActionOverride.policy and its lookup/save cleanup path;
+  the inspector, sidebar and nested colour editor now write one shared live
+  ActionPolicy draft. Geometry/states/shadow assignments update all actions;
+  colour mappings retain existing variant/state boundaries. Only specimen
+  variant/size remain local. Reset action style restores the saved policy and
+  selected specimen props; explicit Save still owns persistence/ZIP baseline.
+  No shared schema, generated token, pointer-state or hover-ring changes.
+  Preview types and three focused browser cases pass (20.5s), including live
+  text/icon/link propagation, colour isolation, save/navigation/reload/reset
+  and registered-design isolation. Screenshot reviewed; scoped preparation/
+  whitespace passed. README skill updated the bounded scope/reset instructions.
+  Evidence /tmp/action-shared-draft-*; live http://localhost:5189/controls.
+  No full catalogue run, new dependency, commit or push. The prior interrupted
+  ZIP round-trip proof was not rerun or claimed complete by this correction.
+
+- 2026-11-15: Corrected the missing hover feedback in editable Controls. Inert
+  specimens could not receive native pointer states; retaining only the ring
+  removal was insufficient. Kept safe inert semantics and forwarded wrapper
+  hover/pressed visual state through the same shared CSS declarations as native
+  states, with :where preserving selector specificity. No duplicated effects,
+  native action activation, edit-hover ring, new policy schema or predicates.
+  Edit labels now include expression-array text. Removing inert was rejected
+  after axe identified nested controls; that interim approach was removed.
+  README skill corrected the bounded interaction description against source.
+  Preview types, three focused browser cases and a native interaction smoke
+  pass; screenshot reviewed. JSON report retains zero violations and one
+  incomplete color-contrast group for obscured scrolled-sidebar labels, not a
+  conformance claim. Earlier test assumptions about identical orange state roles
+  and retained keyboard focus were corrected without changing those policies.
+  Receipts /tmp/action-inspection-feedback-* and
+  /tmp/action-inspection-native-smoke.log; failed /tmp/action-native-hover-*
+  receipts retained. Preview remains on5189. No full regression, commit or push;
+  this does not close the separately interrupted action-save proof.
+
+- 2026-11-15: Removed the Controls specimen hover selection outline; retained
+  keyboard-only :focus-visible styling. Live Vite stylesheet confirms the new
+  rule and scoped whitespace passes. Initial HTTP probe used the product-root
+  fallback URL; corrected to the actual /@fs app stylesheet. Existing focused
+  editor test now checks hover has no outline and keyboard focus stays visible.
+  Its one-case preparation/browser run is pending in /tmp/action-hover-ring-*;
+  no broad verification or claim of completing the earlier action-save proof.
+
+- 2026-11-15: Added click editing in Controls via Edit elements toggle, local
+  per-specimen appearance/state/colour/shadow overrides, independent reset,
+  inert selection for unavailable/busy actions and native dialog focus return.
+  App-only wrappers keep shared native behavior when editing is off. Added shared
+  shadows/v1 policy/compiler/ShadowScope plus six reusable classes, and /shadows
+  lab with coordinated lighting, layered geometry and theme-role tint. Reviewed
+  https://www.joshwcomeau.com/css/designing-shadows/ for principles; profile values
+  are original. Lighting drafts share sessionStorage per product/design across
+  Shadows/Controls; invalid or unavailable storage has fixed fallback notices.
+  No permanent design/source save. README skill used for bounded API/editor docs.
+  Existing frontend exception covers shadow policy/preset and session predicates.
+  Build/types, fifteen units, six boundaries, ownership/eight fixtures and five
+  focused browser cases pass (48.8s); theme scans,320px, per-design/session reuse,
+  selected reset, disabled editing, nested focus and native activation covered.
+  Captures reviewed in /tmp/actions-shadows-browser. Strict optional app metadata
+  normalized before types passed. Preparation ended signal143 after metadata/
+  drift checks without a reported check failure; same-command retry passed under
+  /tmp/actions-inspection-shadows-preparation*. No broad regression, dependency,
+  commit, push or conformance claim. Review localhost:5189/controls and /shadows.
+
+- 2026-11-15: Added role-based action surface/text/border selection for each
+  normal/hover/pressed/unavailable/processing state and primary/secondary/quiet
+  variant. Right-hand native dialog provides theme-live swatches/HEX, a public
+  button sample, independent defaults/reset and Escape/Close focus restoration.
+  Mappings store semantic role IDs and compile45 complete isolated variables.
+  Added double ring, orbit, bouncing dots and equalizer bars (seven total styles),
+  preserving size/speed/static/reduced-motion controls and disabled/busy guards.
+  README skill updated API/editor docs; ownership and selector inputs include
+  new files. Existing frontend diagnostic exception covers closed role mappings
+  and expanded indicator enums. Shared build/types, preview types, twelve units,
+  six boundaries, ownership/eight fixtures and four scoped browser cases pass.
+  First panel run found HEX missing from accessible names and premature focus
+  restoration; fixed both, reran just two colour cases successfully (56.7s).
+  Captures under /tmp/actions-colours-{browser,rerun}; final panel capture at
+  /tmp/actions-colours-panel-final.png. Preparation logs /tmp/actions-colours-*;
+  evidence prose false-positive clarified. Preview http://localhost:5189/controls
+  stays live. Local edits only; no new deps, colour-generation changes, full
+  regression, commit, push, persistent policy or conformance claim.
+
+- 2026-11-15: Replaced permanent action-state forms with collapsed Action states
+  and per-state disclosures. Added shared optional combination/detail records,
+  bounded validation and complete CSS variables. Independent colour/underline/
+  outline/shadow/movement, disabled border characteristics and processing size/
+  speed/animation/outline update live; presets and per-state reset remain. Motion
+  direction is separate from distance to avoid losing focus while crossing zero.
+  Native disabled/busy guards unchanged; existing frontend exception covers new
+  closed-record/numeric predicates. README skill used for public API/editor docs.
+  Shared build/types, preview types, ten units, ownership/eight fixtures pass.
+  Nine Controls browser cases passed across initial plus targeted reruns; one
+  shadow serialization assertion corrected and one45s theme scan timeout passed
+  unchanged on retry. Final combination/editor case passed12.7s. Captures reviewed;
+  logs/evidence /tmp/actions-menu-* and /tmp/action-menu-{rerun,final}. Local
+  preview http://localhost:5189/controls remains available. No new dependencies,
+  font/palette regression, persistent save, commit, push or conformance claim.
+
+- 2026-11-15: Implemented configurable unavailable/processing/pressed appearances
+  in shared actions policy, compiler map and CSS; sidebar controls remain local.
+  Old policies default to muted/spinner/inset. Unavailable never activates, busy
+  retains names/focus and ignores repeat actions. Pressed is transient :active,
+  not a toggle. Reduced motion freezes indicators and removes translations.
+  README skill used for scoped API/preview guides. Existing diagnostic exception
+  applies to three closed enum predicates. Shared build/types, preview types,
+  nine units, ownership/eight fixtures, scoped preparation and seven focused
+  browser cases pass (1.5m); theme scans, keyboard/pointer/touch, disabled/busy,
+  scope defaults and reflow covered. Inspected state screenshot. Evidence under
+  /tmp/preview-colour-owner-results and /tmp/actions-states-preparation.log.
+  Restarted preview at http://localhost:5189/controls. No new dependency, full
+  font/palette suite, commit, push, saved-design migration or conformance claim.
+
+- 2026-11-14: Added action start/end decorative icons and icon-only examples for
+  every variant, closed optional hover policy (legacy omission defaults to
+  standard), shared hover CSS variables and live 0–2rem radius slider. Shared
+  API guide updated using README skill. Choices remain preview-local, not saved.
+  Focused proof passed: shared build/types, preview TypeScript build, eight units,
+  six boundary tests, ownership/eight negative fixtures and four Controls browser
+  cases (53s). Covers icon names, radius keyboard steps, hover modes/guards,
+  reduced motion, all theme scans, saved design consumption and narrow reflow.
+  Inspected light capture and shortened hover option text to avoid truncation.
+  Initial npm preview typecheck command found no such script; used the existing
+  tsconfig.build.json successfully. Scoped preparation passed in
+  /tmp/actions-icons-preparation.log. No broad regression, dependency, commit or
+  push. Existing frontend diagnostic exception applies. Preview remains live at
+  http://localhost:5189/controls; no accessibility-conformance claim.
+
+- 2026-11-14: Added the approved first shared action slice: Button, IconButton,
+  Link, ActionsScope, closed actions/v1 policy and pure CSS-variable/declaration
+  compilation. /controls demonstrates three variants, sizes, disabled/loading,
+  keyboard behaviour, themes and local corners/border/density; consumes saved
+  colours and helper typography. Showcase uses public action links and a Clear
+  notes button. Existing product schemas unchanged; no geometry persistence,
+  spectra matching, dependencies or font/colour data changes. README skill used
+  for source-backed API/preview guides; existing frontend diagnostic exception
+  retained. Focused units/types/build/boundaries/ownership and three browser cases
+  passed; final compatibility/build preparation is recorded in /tmp/actions-*.
+  Runtime schema imports initially failed ownership; pure policy relocated and
+  guard passed unchanged. Keyboard-modality correction fixed the forced-colour
+  focus test. Visual review replaced a missing font glyph with SVG. No broad
+  regression matrix, conformance claim, commit or push. Review /controls and
+  /showcase at the existing localhost:5189 preview. Geometry edits are local.
+
+- 2026-11-14: Added product/design-scoped typography session Save/Reset to preview.
+  Stores registered direction/pairing, native role-font IDs/weight/style and
+  restricted-Banner opt-in; shares the existing arrow eligibility lookup and
+  reconstructs trusted CSS only after closed, bounded validation. Heading 1 is
+  stored once and expanded to H1–H6. Showcase applies saved typography alongside
+  independently saved colours, with local pairing/source override and Reset;
+  layout/colour direction changes preserve saved fonts and editable content.
+  Navigation/refresh restore baselines; drafts do not persist. No product files,
+  catalogue assessments/assets or compiled font CSS changed. Existing local
+  frontend diagnostic exception applies to storage/selection validation.
+  Updated owning session standard, guard inputs, browser check/command mapping,
+  migration tracker and bounded preview guide with README skill. Four new unit
+  tests, six focused browser tests, connected preview types/build and ownership
+  guard/eight fixtures pass. First browser run read select options before lazy
+  route readiness; explicit visible-control wait fixed the test race. Retained
+  existing large font-data build warning. No full font matrix, conformance claim,
+  commit or push. Preview remains http://localhost:5189/typography and /showcase.
+
+- 2026-11-14: Corrected colour-authoring destination to design-system-preview
+  at user request. Archived16 retained sources and prior brochure entry before
+  moving; previous experiment archive unchanged. Composer/named routes, session
+  helper and tests now live in preview. Restored brochure to a catalogue-free
+  product consumer. Preview saves are scoped to injected catalogue product/design,
+  applied in Showcase alongside font/layout choices; local primary/theme overrides
+  and catalogue source switching can reset to the saved palette. No cross-app save
+  or old brochure-session import. Updated guards, owning standard/workflow, commands,
+  selector, lock and source-backed READMEs using README skill. Existing frontend
+  diagnostic exception remains; dataset and colour algorithms unchanged.
+  Proof: preview Vite build, preview/brochure types,4 session units,8 ownership
+  fixtures,5 focused browser cases. Initial Theme-label test lookup timed out;
+  role selector rerun passes, no assertion weakened. Screenshot of saved palette
+  in Showcase inspected; no overlay. Existing font-data chunk warning remains.
+  Selector planning initially rejected duplicate brochure inputs in the ownership
+  check; removed the duplicate entries without reducing coverage. Scoped artifact
+  headers and deterministic/governed-command checks pass.
+  No broad matrix or commit/push. Live preview5189: /colour, /colour/named-colours,
+  /showcase; brochure5186 remains a separate consumer. Correction inventory:
+  docs/03.product/design/retired-colour-tools/preview-owner-correction.json.
+
+- 2026-11-14: Completed brochure colour consolidation requested after cross-app
+  Save clarification. Active worktree/branch unchanged. Archived35 exact source
+  files with SHA-256 and dry-run move destinations before retiring colour-preview,
+  its product browser entry and reference-palette pages. Composer/named colours,
+  panels/styles and browser cases now belong to design-system-brochure. Shared
+  pure composer runtime moved to design-system; colour-catalogue retains candidate
+  generation and compatibility re-exports. No catalogue data/font changes.
+  Added validated sessionStorage baselines by product/design, selected design
+  memory, explicit Save/Reset, all-theme source-relative treatments and article
+  local override precedence. Storage failure/corruption is visible; no backend,
+  product-source writes or cross-tab synchronization. Lazy editor routes keep
+  catalogue requests out of article startup. Guards/standard/workflow/commands/
+  selector/lockfile updated; README skill guided bounded source-backed guides.
+  Existing frontend/local validation exception applies, no platform diagnostics.
+  Proof: shared/catalogue builds; brochure Vite build; brochure, preview and
+  catalogue product types;20 colour/session unit cases;8 ownership fixtures;
+  five focused Chromium cases. One migrated test retained a deleted generator
+  link, corrected to brochure dropdown and passed on rerun. The first preview
+  type command used a nonexistent npm script; actual tsconfig checks passed.
+  Six changed artifact headers and git diff --check pass. Full historical/font/
+  profile/accessibility matrices not run. Source archive remains recoverable at
+  docs/03.product/design/retired-colour-tools/preview-migration-snapshot.json.
+  Live brochure server on5186 (exec41460); paths /, /colour, /colour/named-colours.
+  No commit or push. Migration tracker contains the completed task checklist.
+
+- 2026-11-14: Reference palettes gained a sidebar primary HEX input, per-card
+  selection (all13 default), bulk apply and selected reset. Existing relationship
+  resolver reused unchanged; arbitrary HEX explicitly bypasses shuffle eligibility.
+  Invalid input preserves cards; 3/6 digits with optional hash normalise. Focused
+  browser test passes after fixing test extraction of the existing shuffle icon;
+  app types/preparation/diff check pass. Actual5189 applies to13 cards without
+  errors/overlay; screenshot inspected. Evidence /tmp/reference-primary-input-*.
+  No full matrix, data changes or Git commit.
+
+- 2026-11-14: Corrected incomplete colour navigation: shared Colour view dropdown
+  now appears in settings on all four hosted pages; reference palettes gained a
+  collapsible sidebar. Host supplies laboratory route; standalone app retains
+  its three real destinations. Focused browser round trip, selected options,
+  settings toggles and 320px reflow pass (23.5s); both app type checks and scoped
+  preparation pass. Evidence /tmp/colour-navigation-shared-*. No data/calculation
+  changes, full suite, or commit. Live http://localhost:5189/colour.
+
+- 2026-11-14: Moved named-colour/palette header links into a Colour view dropdown
+  in /colour settings, including reference palettes. Kept the Colour header link
+  and existing destination URLs. No calculation, catalogue or diagnostic-predicate
+  changes. Existing frontend exception applies. Scoped preparation, diff check
+  and one navigation browser test pass (17.1s); no full colour suite or commit.
+  Evidence /tmp/colour-navigation-prepare.log and /tmp/colour-navigation-browser.log.
+  Live preview remains http://localhost:5189/colour.
+
+- 2026-11-12: Moved typography Title and Subtitle specimens beside H1–H6, away
+  from Banner. No token/font/control/predicate changes. Scoped preparation and
+  one browser ordering/control test pass; no full font suite. Evidence
+  /tmp/typography-title-order-*. Preview restarted at localhost:5189/typography.
+  No commit; existing unrelated work preserved.
+
+- 2026-11-11: Extracted independent colour data/classifiers/palette machinery into
+  packages/colour-catalogue and three tool pages into apps/colour-preview, composed
+  by the existing catalogue product's new colour browser entry. Live port5190.
+  Direction/theme recipes stay design-catalogue; shared maths/rendering and brochure
+  unchanged. Existing function exports/preview URLs delegate; JSON consumers use
+  the new owner (temporary symlinks rejected by selector and removed, no data loss).
+  Migration tracker/ADR/ownership guards/check inputs/commands/docs updated.49
+  moves byte-checked,12 data/source/fixture hashes unchanged; palette-index data
+  unchanged except source-path fingerprint. Builds/new app types,28 unit tests,
+  ownership/7 negatives and standalone browser smoke pass. Preparation failures
+  retained then corrected; final scoped preparation passes. Evidence
+  /tmp/colour-split-*. README skill used. Existing frontend diagnostic exception
+  retained; no backend, algorithm, rating, font, deployment or Git changes.
+  Standalone Vite build and existing-preview typecheck pass. Live5190 shows96
+  cards; old5189 references show13 shuffle buttons, no page errors. Screenshot
+  /tmp/colour-split-live.png inspected; server remains running.
+
+- 2026-11-11: Extended reference randomisation to all13 cards. Each owns its
+  original triple, matching profile and reset; first warm/vivid pool unchanged.
+  Other profiles retain exact100% traits and use disclosed±5pp bands otherwise.
+  Near-neutral hue/chroma anchors avoid unstable grey rotations; gamut changes
+  remain visible. One cached off-thread catalogue load supplies all pools.
+  Types, all5233 candidate/template mappings, exact13 originals and existing
+  retry/keyboard/narrow/scanner reference cases pass. Live5189 inspected on
+  cards1,4,12: no errors/overlay. All-card browser sweep NOT fully green:
+  fixed source-membership assumption and URL-module fetch count in tests;
+  subsequent30s timeouts occurred during page load/pre-click. No timeout increase
+  or assertion weakening; stopped further retries. Two all-card interaction
+  cases remain pending under stable local timing. Evidence /tmp/all-reference-*.
+  No source-catalogue, classifier, generator, product, dependency or Git changes.
+
+- 2026-11-11: First reference palette primary HEX now randomly chooses another
+  exact warm=1/vivid=1 catalogue colour and recalculates companions from original
+  full-precision OKLCH relationships. User clarified no selector; unshipped picker
+  removed. Worker loads/validates source on first click; retries preserve palette.
+  Other12 cards remain unchanged. Gamut/lightness adaptations explicitly flagged;
+  collapsed details provide metrics,contrast,reset and primary copy. All1074
+  eligible inputs tested:29 unadjusted,1045 adapted,270 lightness-clamped.
+  Types and three focused checks pass; test-only lazy-render capture race fixed
+  and affected browser case rerun successfully. Scoped preparation passed.
+  Browser proof covers retry,keyboard,eligibility,exact computed colours,reset,
+  narrow reflow and scanner0 violations (not conformance). Live5189 works with
+  no errors/overlay; screenshot inspected. Evidence /tmp/reference-shuffle-*.
+  No generator,product,classifier,index,dependency or Git changes.
+
+- 2026-11-11: Exact-reference preview added at
+  http://localhost:5189/colour/palettes/references with all12 user triples plus
+  #EB7E00/#D4EAFF/#002E51. Generator sidebar links to it; no generator/index or
+  product changes. Large base-pair swatches, optional-accent toggle, HEX copy with
+  announced fallback. Example11 seven-digit white explicitly corrected to #FFFFFF.
+  Types and one focused browser case pass (exact painted values/source fidelity,
+  keyboard,copy success/failure,narrow reflow,scanner0 violations,no worker/index).
+  Initial test JSON-import failure corrected via Node fs; evidence retained.
+  Scoped preparation passes; live13 cards/no errors/overlay and screenshot reviewed.
+  Evidence /tmp/palette-references-*; server remains available. No Git commit.
+
+- 2026-11-11: Pair-first experiment implemented separately from current palette
+  generation. Six versioned catalogue recipes gate the first two colours before
+  descriptor ranking; optional accent must differ from both, with individual
+  feeling/era ranking rather than intensity alone. Stratified pools and measured
+  base-pair separation produce up to4 alternatives without relaxing categories,
+  pinning, distinctness or explicit contrast. Same source32,004 colours retained.
+  Preview supports ?mode=pair-first, recipe choice, hide accents without changing
+  pairs, two-colour output and current-engine comparison with identical base
+  settings. Occasions/comparison explicitly require the accent enabled.
+  README skill documents exact rules/API/limits. Eight development and four
+  reserved pair examples accepted (not blind aesthetic evidence); seven-digit
+  white correction recorded in fixture.14 contracts and6 browser cases pass,
+  catalogue build/preview types/freshness pass, final preparation refreshed after
+  accent refinement. Draft pin-fixture failure retained and corrected without
+  weakening gates. Narrow scans:0 violations/0 incomplete, not conformance.
+  Evidence /tmp/pair-first-*; screenshots inspected. Existing frontend diagnostic
+  exception retained; no backend, classifier, product, dependency or Git changes.
+  Live http://localhost:5189/colour/palettes?mode=pair-first verified4 cards,
+  no page errors/overlay and working hide-accent control; server left running.
+
+- 2026-11-11: Added optional secondary/tertiary palette category constraints and
+  native sidebar selectors (Auto by omission). Category-aware nearest-cache keys
+  prevent cross-slot reuse; retries never relax categories or distinct HEXes.
+  Companion changes preserve pinned dominant and clear result/exclusion history.
+  Existing safe request errors/diagnostic exception retained. Catalogue build,
+  index freshness,11 contracts,preview types and4 focused browser cases pass;
+  initial JSX delimiter error corrected with failure evidence retained. Scoped
+  preparation passes. Scanner0 violations/0 incomplete in narrow enlarged state,
+  not accessibility conformance. Live5189 Blue/Orange/White generates correctly,
+  no errors/overlay. Existing source data/classifiers/products unchanged; generated
+  index implementation fingerprint refreshed. README skill used for scoped API
+  semantics. Evidence /tmp/palette-categories-*; preview remains
+  http://localhost:5189/colour/palettes . No commit/install/full historical suite.
+
+- 2026-11-10: L7 composed baseline complete. New opt-in shared story composition
+  uses a common outer frame, inner reading measure, intro/closing rhythm and
+  scoped role caps in a final composition CSS layer. Showcase drops the second
+  page-title treatment; Neutral alone gets centered68/76rem frames,38/40rem
+  reading bounds and30/45svh heroes. Shared fonts/colours remain selected inputs;
+  legacy uncomposed consumers and brochure are not migrated.
+  Builds/preparation,8 contracts,6 boundaries,6 ownership fixtures and10 focused
+  browser cases pass. Inspected live desktop/mobile renders: desktop64/28/24/18px
+  role hierarchy,612px reading in1216px frame, matching hero/article/section starts;
+  mobile44/28/24/18px and326px content. Hero bottom rule and note/focus retention
+  pass. Three whole-page enlarged scans:zero violations;11 contrast-incomplete
+  nodes each in Dark/Desert, none in Light. Not conformance or artistic acceptance.
+  Existing brochure/generated hashes match. Type-option draft failures retained;
+  runtime predicates not weakened. README skill updated guides;16 links resolve.
+  Both absent servers restarted at5185/5186. Review:http://localhost:5185/showcase .
+  Evidence:.cache/design-story-composition-2026-11-10/ . No full historical
+  matrices, font/colour assessment edits, dependencies, Git or deployment.
+
+- 2026-11-10: L6 shared hero alignment complete. PageSection textAlign is closed
+  to start/end/left/right/center; hero defaults to start. Side-aligned content
+  bottom-aligns inside existing padding; explicit center text alone vertically
+  centers, independent of container placement. Non-hero inheritance retained.
+  Updated shared API note via README skill and owning layout standard. Existing
+  diagnostic exception unchanged; no new code/logging or profile/schema change.
+  Shared build, scoped preparation,4 unit/SSR cases and2 focused browser cases
+  pass (10 LTR/RTL alignment states plus320px/200% growing-content proof). Live
+  5185/showcase has64px bottom inset matching padding, no errors/overlay; screenshot
+  inspected. No full matrix, product/brochure migration, dependencies or Git.
+  Evidence:.cache/design-hero-alignment-2026-11-10/ .
+
+- 2026-11-09: Direction-led layout/showcase L1-L5 complete. Shared bounded literal
+  page policies and public scope/section/card patterns; catalogue19 reference
+  directions x Editorial/Campaign (38 distinct policies) with allowed values,
+  deterministic generator and browser-safe entry. Add source-v7 selected layout
+  compilation with type/colour direction alignment, pruning and old-output
+  compatibility. Existing Kanbien/brochure sources/assets unchanged.
+
+  /showcase combines type, colour and layout controls with retained content/notes.
+  Builds, scoped preparation,6 contract/compiler cases,6 boundaries,6 ownership
+  fixtures and11 unique browser cases pass across focused batches. Initial focus
+  test corrected to focus before programmatic selection; assertion retained. Raw
+  initial failure/trace and interrupted build143 retained. Three320px/200% scans:
+  zero violations; Dark/Desert each11 contrast-incomplete nodes, Light none. This
+  does not clear incomplete contrast or constitute conformance/manual AT review.
+
+  Actual live5185/showcase has no import/page/HTTP500/overlay errors; inspected
+  contrasted direction/content screenshots. Minimalist/Maximalist gap3.5/.5rem,
+  section space7/3rem, hero600/900px at1000px viewport. Exact owned Vite63036
+  restarted for cached exports; brochure left running. Existing brochure hashes
+  match. README skill added source-backed guides;230 links resolve. Evidence:
+  .cache/design-showcase-2026-11-09/ ; tracker:
+  .agentic/03.product/design/plans/implementation/direction-layout-showcase-v1.md .
+  Review:http://localhost:5185/showcase . No arbitrary mixed spectra, persisted
+  edits, brochure migration, full historical matrices, new dependencies or Git.
+
+- 2026-11-09: S5 shell feedback complete. Removed design-system selection from
+  both public layout specimens; existing design-switching proof lives only at
+  /__fixtures/layout-legacy. Added optional start/end toolbar rails outside the
+  adjacent navigation, at1/24 or1/16 parent width. V2 uses48 internal half-tracks
+  while shared Grid stays24. Panels add third/half/two-thirds/three-quarters;
+  six main tracks remain reserved and overlay allocations are bounded jointly.
+  Preserve v1 policies/recipes; three explicit v2 recipes coexist and the
+  catalogue product opts into them. Brochure and its generated assets unchanged.
+
+  Builds/types,16 shared/catalogue/compiler/legacy cases,5 boundaries and6
+  ownership fixtures pass. Eight shell cases pass across focused runs plus one
+  private legacy all-compositions case. Fixed v2 absolute grid placement with
+  grid-area:auto; reran only affected overlays. Read native option.disabled for
+  the budget assertion rather than the generalized matcher. Retain failed logs,
+  traces and draft typing corrections; no assertion/budget weakening.
+
+  Initial scans:zero violations, desktop14 contrast incompletes and one toolbar
+  frame-tested incomplete. Direct whole-frame axe on live320px/200%+spacing
+  toolbar specimen:zero violations/incomplete, keyboard order and zero horizontal
+  overflow in both documents. Not a conformance or assistive-technology claim.
+  Actual live shell/columns/brochure have no page/HTTP/overlay errors. Inspected
+  screenshot;1312px parent gives54.65625px and82px rails beside164px nav regions.
+  README skill updated width/version/ownership explanations; guide links and
+  product/brochure hashes pass. Evidence:.cache/design-shell-rails-2026-11-09/ .
+  Review:http://localhost:5185/?layout=shell ; brochure:http://localhost:5186/ .
+  Existing servers remain running. No dependencies, full font/colour matrices,
+  Git or deployment changes. Manual visual/AT review remains separate.
+
+- 2026-11-09: Application-shell S1–S4 implemented under the existing user-approved
+  frontend diagnostic exception. Shared closed shell policy/renderer and registry-v3;
+  catalogue Workspace/Editorial/Dashboard recipes, generator/public entry and
+  product-v6 selected compilation. Layout lab adds shell specimen with optional
+  bars/start/end navigation and two independent quarter/sixth/eighth panels,
+  reflow/overlay, logical sides and viewport controls. Keep original columns/
+  height tools and Kanbien brochure unchanged. Template bars grow with content;
+  short heights retain a reachable middle. Overlays are non-modal geometry only.
+  Public guides and workflow/standard/check registration updated; app-only shell
+  changes select browser/preview/ownership proof, not the compiler matrix.
+
+  Builds/types,15 contract/legacy/selected compiler cases,5 boundaries and6
+  ownership fixtures pass. Six unique shell browser cases pass across focused
+  runs; final region-only correction batch passes5 cases. Initial dropdown-label
+  lookups needed accessible combobox names; split scanner states instead of
+  raising timeouts. Preserve v3 in RegionSizingFrame's region override adapter,
+  rather than accidentally downgrading it with shell fields attached. Initial
+  failures/interruption/preparation143 retained; subsequent preparation/build/
+  affected proof finishes normally. Two shell scans:zero violations, desktop14
+  contrast-incomplete nodes and narrow none—not conformance or cleared contrast
+  assertions.163 guide links resolve. Existing product assets and brochure source
+  hashes match the pre-task snapshot. No font/colour matrix, dependency change,
+  Git or deployment operation.
+
+  Actual live Chromium verifies shell, columns and brochure with200 responses,
+  no failed requests/page errors/overlays. Inspected screenshot:1312px body,
+ 164px navigation,820px main,328px panel, each768px high. Old live Vite cached the
+  package's former export map; exact owned catalogue process64624 was checked
+  then restarted, leaving brochure61959 untouched. Catalogue session7090 now
+  serves http://localhost:5185/?layout=shell ; brochure http://localhost:5186/ .
+  Evidence:.cache/design-shell-2026-11-09/ ; tracker:
+  .agentic/03.product/design/plans/implementation/application-shell-v1.md .
+  Visual/manual accessibility review pending; shell not applied to brochure yet.
+
+- 2026-11-09: Region R6 complete: layout-lab columns/responsive rows now fill
+  the region's available inner height through app-scoped flex/grid composition.
+  Shared grid/token/product defaults unchanged. Inspection furniture moved to
+  collapsed footer/out-of-flow readout; long samples belong inside columns via
+  optional authored stressContent (absent for other LayoutSpecimen consumers).
+  No new error/input predicate; existing frontend exception unchanged. Build,
+  types, scoped preparation and seven focused browser cases pass, including
+  desktop/mobile/comparison fill, retention, overlay/RTL/nesting, natural growth,
+  viewport sizes and fixed-slot keyboard scrolling. Two axe scans:zero violations,
+  one narrow clipped-text contrast incomplete retained. Actual live5185 geometry:
+  region463px, padding64px, grid399px, all three columns399px; screenshot inspected,
+  no overlay/page/HTTP errors. Evidence:.cache/design-layout-stretch-2026-11-09/ .
+  Both local review servers remain available. No full matrix, generation, Git
+  or deployment.
+
+- 2026-11-09: Region R5 follow-up complete: merged columns and height into one
+  viewport-filling layout lab with one iframe/state and no mode switch/outside
+  canvas padding. Live size is default; simulation optional. Explicit viewport%
+  control and minimum/floor/cap explanation; shared grid and region compose in
+  the same specimen with retained comparison/nested/RTL/overlay/stress tools.
+  Private frame messages/v2 validate closed layout fields; no new thrown errors
+  or shared/product changes. Preview build/types, scoped preparation, ownership6,
+  README40 links and20 unique affected browser cases pass across runs. Retained
+  corrections: hidden controls test lookup;1px RTL hidden-description overflow;
+  parent h1; keyboard focus on scrollable oversized simulation. Corrected test
+  process exited143 after six individual passes, last case uncertain; confirmed
+  and stopped only its own orphan Vite53263 and reran that one case successfully.
+  Six final axe scans:zero violations, four clipped-text contrast incomplete
+  findings recorded—not conformance or cleared contrast assertions. Actual live
+  Chromium5185 verified flush header/sidebar/right/bottom bounds, working viewport
+  control and no old selector/overlay/page/HTTP errors. Screenshot inspected;
+  README skill replaced only the layout section with source-backed combined lab,
+  live/simulation and ownership explanations. Evidence:
+  .cache/design-layout-unified-2026-11-09/ . Both5185/5186 remain available. No
+  font/colour matrix, product regeneration, Git or deployment.
+
+- 2026-11-09: Region sizing R1–R4 complete in region-sizing-v1 tracker. Added
+  pure shared literal policy/variable resolver, schema facade/build resolver,
+  frozen runtime registry-v2 selected regions and LayoutRegion. Six sizing modes;
+  layout.schema.ts and old registry-v1/product-v1..v4 semantics retained. Catalogue
+  owns seven generated templates; product-v5 selects literal policies and all
+  eight Kanbien designs select hero-half-screen. Production apps import no
+  catalogue/formula JSON. The layout lab uses a real iframe viewport with checked
+  messages, retained specimen and sizing controls; brochure hero consumes the
+  product selection. Existing fixed frontend diagnostic exception remains; no
+  Core/backend diagnostic changes. README skill documented actual ownership/API,
+  generation and sizing-only limitations rather than promising menu/modal behaviour.
+  WSL interrupted browser launch; temporary logs/servers were lost, source and
+  crash trace retained. Resumed tests:18 shared/catalogue/product, five boundaries,
+  eight compatibility and six ownership fixtures pass; generation/type checks and
+  preview build pass. All19 region/original-grid and two production brochure
+  browser cases pass. Retained failed attempts: label lookup corrected to accessible
+  combobox role; distinct iframe/page main names;7px enlarged narrow-grid overflow
+  fixed in specimen chrome without weakening shared sizing. Frozen preparation
+  passes after corrections. Eight axe scans:zero violations, three contrast
+  incomplete results for scroll-clipped sidebar/frame text, explicitly pending
+  review—not cleared assertions or conformance. Product tokens/fonts/licences/
+  colours retain pre-slice hashes. Actual live Chromium URLs5185/?layout=regions
+  and5186 have no overlay/page errors/HTTP failures; screenshots inspected. Owned
+  server sessions90158(catalogue),37365(brochure) remain running. Evidence:
+  .cache/design-region-2026-11-09/resume/ plus original interrupted trace. No
+  full font/profile/colour matrix, Git mutation, dependency install or deployment.
+
+- 2026-11-09: Layout sidebar/available-height L1–L3 complete in layout tracker.
+  Root page now owns one header/navigation and collapsible sidebar with existing
+  design/width/composition/placement/RTL/stress controls plus Auto/Minimum/Fixed
+  preview height120..1200px. Fixed scroll regions are keyboard named/focusable;
+  overlay uses content coordinates after scroll/resize. No shared height token,
+  fill/alignment/overflow API or global page-height rule introduced. Legacy
+  typography controls retain their default path through an optional app slot.
+  No new thrown diagnostic predicates/Core work; existing chat exception retained.
+  Preview build/types, scoped preparation, six ownership and15 unique layout
+  cases pass across runs. Initial sidebar locator failed after its button's name
+  correctly changed; locator fixed, Full-width expansion fixture made explicit,
+  three affected cases rerun only. Existing visual Grid had unsupported aria-label;
+  removed at app call, not replaced by inappropriate interactive ARIA semantics.
+  Four final axe4.14.0 scans:zero violations; one desktop/open contrast incomplete
+  for partly scroll-clipped sidebar labels, explicitly pending—not a cleared
+  result or conformance claim.36 README links/source-reader/whitespace pass;
+  write-readme skill documented preview constraints versus future shared policy.
+  User reported real5185 Vite500:old running resolver cached absent new CSS;
+  fresh isolated proof servers worked but actual URL did not. Retained failure,
+  restarted only owned catalogue session32952 on the same5185 command, left
+  brochure5186 untouched. Live Chromium then showed working controls, no overlay,
+  failures/page errors; HTTP200 alone was not used as module proof. Evidence:
+  .cache/design-layout-sidebar-2026-11-09/{initial-browser,final-browser,live}/
+  and /tmp/design-layout-sidebar-*.log. Both review servers remain available.
+  No shared/product/generated/font/colour/dependency changes or Git/deployment.
+
+- 2026-11-09: Desert E1–E3 complete in colour tracker. Authored theme-set/v2
+  adds57 warm-light family treatments for all19 directions/seven current pairings.
+  Shared post-HEX bounds and explicit policy-v6/runtime-v5/engine-v7/product-v4
+  capability; old two-theme/unwrapped contracts retained. Desert overrides inverse
+  reading fills, preserves selected hero/anchors/requests, gives Near-white its
+  explicit warm counterpart. Existing chat-only fixed-error diagnostic exception
+  applies; no Core/backend work. All eight product sources opt in with light
+  default. Both menus consume actual capability. Generator verifies1596 Desert,
+  1596 Dark and2280 Default cases; product writes only colours.ts/manifest.json.
+  Baseline hashes confirm all old Default/Dark roles/ramps and four product CSS/
+  font/registry/licence artifacts unchanged. Builds/types,40 focused contracts,
+  six ownership and four boundaries, fresh generation, scoped preparation pass.
+  Six catalogue and18 brochure browser cases pass; all39 axe4.14.0 scans have
+  zero violations/incomplete. README skill bounded the changed API/source/menu
+  guides; source/reader review,178 relative guide paths and whitespace pass.
+  Evidence:.cache/design-desert-2026-11-09/ and /tmp/design-desert-*.log/before/
+  compatibility.json. Restarted stopped local previews on5185/colour and5186;
+  both serve Desert#F7F0E4/#EDE0CB/#FFFBF4 with hero#395D7B and zero page errors.
+  Captures inspected. Manual aesthetic/AT/conformance review remains separate.
+  No unchanged font/profile/deployment matrix, dependency change or Git action.
+
+- 2026-11-08: User requests complete Dark-theme coverage. C1–C3 complete in colour
+  tracker:19 directions/57 families/seven current pairings, including Near-white's
+  explicitly near-black counterpart; legacy v1 remains light-only as disclosed.
+  Wrapper admits only Near-white -> contrasting-accent Dark transition; raw white
+  bounds/other strategy invariants stay strict. No algorithm/engine/runtime change.
+  Six remaining product sources explicitly migrated to v3; all eight brochure
+  designs support Default/Dark with light default. Generator checks1596 Dark cases
+  before writes; incomplete direction/family source coverage rejects. Existing
+  fixed-error diagnostic exception applies; no Core/server work. README skill
+  updated actual source/runtime/menu/brochure contracts and limits across guides.
+  Shared/catalogue/apps builds/types,36 focused contracts, six ownership and four
+  boundaries, both generation freshness checks pass. Initial widened template-key
+  type failure retained and corrected in the test only. Hashes confirm all2280
+  Default and144 approved Dark role/ramp outputs unchanged; Default CSS/fonts/
+  registry/notices bytes unchanged. Product emitted only colours.ts/manifest.json.
+  Six catalogue and20 brochure browser cases pass, including all19 Dark directions,
+  Near-white switching and eight brochure designs at1440/320.35 axe4.14.0 reports
+  have zero violations/incomplete. No relaxed rules/timeouts or unchanged font/
+  profile/deployment matrix. Scoped preparation,171 guide paths/source-reader
+  review/whitespace pass. Evidence:.cache/design-dark-coverage-2026-11-08/ and
+  /tmp/design-dark-coverage-*.log/before and compatibility JSON. Both live previews
+  serve Neutral Dark#07090B/#0F1215/#171B1F/#111418 with no page errors; captures
+  inspected. Manual visual/AT/conformance review remains separate. No Git/deploy.
+
+- 2026-11-08: User requests a pairing per direction with near-white non-hero
+  backgrounds. W1–W3 owns all19 explicit `direction--near-white` source recipes,
+  page#FAFAFA/section#F4F4F4/raised#FFFFFF, preserved accepted anchors/hero/routing,
+  compact semantic colours and existing pairings/product defaults. Additive
+  strategy on composition-v4 only; v2/v3 keep six. Shared post-HEX reading bounds
+  L>=.96/C<=.01, light-only capability, standard runtime-v3/recipe4 compilation;
+  no conversion/role algorithm/version changes. New closed errors use existing
+  chat diagnostic exception. Scope/browser menu/bounds/consumer inventory in plan.
+  Initial generation exposed an eager circular strategy import; fixed by a pure
+  schema registry module, retaining failure under /tmp/design-nearwhite-generation.log.
+  Generator now validates2280 cases/1596 distinct v4 palettes, unchanged minimum
+  separation .044299886976415584. Initial baseline diagnostic's guessed compiled
+  compiler import did not exist; reran read-only using actual generated product
+  files and public colour exports. /tmp/design-nearwhite-before.json records all
+  2052 existing pairing role/ramp hash and six product artifact hashes for comparison.
+  Shared/catalogue/preview builds and focused types pass; connected proof pending.
+  README skill scope: actual new registry/bounds exports, source materialisation,
+  menu/theme limits and product opt-in; no broader guide rewrite or font changes.
+  W1–W3 complete:29 focused contracts, six ownership and four boundaries, both
+  generation freshness checks pass. Four browser batches cover all19 actual
+  white canvases/retained heroes/swatches; keyboard/comparison/narrow spacing/theme
+  separation case and its axe4.14.0 scan pass (zero violations/incomplete).
+  Initial eager option reads fixed by waiting for the lazy menu, no timeout change.
+  Preserve initial failed cases and preparation marked catalog-changed-during-
+  planning; final frozen preparation passes. All2052 old role/ramp outputs and six
+  product artifacts are byte-equivalent by hashes. No product file rewrites.
+  Live5185/colour Futuristic Near-white:#FAFAFA/#F4F4F4/#FFFFFF, hero#7D53DB,
+  zero page errors; captured composition inspected.136 guide links/source-reader
+  review/whitespace pass. Evidence:.cache/design-nearwhite-2026-11-08/ and
+  /tmp/design-nearwhite-*.log. Human aesthetic/AT acceptance remains separate.
+
+- 2026-11-08: User requests the unresolved off-palette page/section/raised colours
+  be corrected. S1–S3 in the colour tracker owns the source fix and visible palette.
+  Restored127 compositions to their declared parent's neutral and reading surfaces
+  across19 directions; catalogue validation rejects sibling substitutions. Shared
+  result adds four named surface swatches with provenance and rejects backgrounds
+  outside named surfaces/tonal families. No conversion, recipe/runtime/engine or
+  legacy semantic change; regenerate selected product values explicitly. Preserve
+  near-black Dark behaviour. Products changed only colours.ts/tokens.css/manifest.
+  Shared/catalogue/app builds/types,32 focused contracts (2052 registered cases plus
+  408 theme inputs), six ownership and four boundary cases, generation freshness
+  pass.1368 v4 palettes remain distinct with unchanged .044299886976415584 minimum.
+  README skill: scoped source/reader review of source ownership, surfacePalette
+  result, actual Neutral HEX and preview swatches;135 guide paths resolve.
+  First browser run retained under .cache/design-surfaces-2026-11-08/catalogue/:
+  five pass/seven fail. New swatch names omitted visible provenance text; comparison
+  repeated a landmark name. Both owning UI defects corrected, no scanner rules or
+  thresholds relaxed. Split numerical painted-swatch coverage from scanner/copy/
+  comparison steps to keep each browser case bounded without increasing timeouts.
+  Native button names with explicit text spaces close the remaining label mismatch;
+  retain both failed attempts. All-direction/default+inverse painted-surface check,
+  seven corrected affected catalogue cases and five brochure cases now pass.
+  Nineteen final axe4.14.0 reports have zero violations/incomplete. No relaxed
+  rules/thresholds/timeouts or unchanged font/profile/deployment matrix. Final
+  scoped preparation and whitespace pass. Inspected palette/brochure captures;
+  live5185/colour and5186 serve corrected#EEF2F6 page with zero page errors.
+  S1–S3 complete; manual visual/AT/conformance approval remains separate. No Git.
+
+- 2026-11-08: User requests genuinely near-black dark themes with only a hint of
+  palette hue, rejecting the initial coloured/inverse treatment. D1–D3 in colour
+  plan owns source darkness/tint bounds and theme precedence over inverse/hero
+  accent fills. Default colours/fonts/layout and two-direction support remain.
+  Explicit theme-engine-v6 recompilation; existing diagnostic exception retained.
+  Separate audited default surface-family corrections are not included here.
+  D1–D3 complete: near-black/tint limits enforced at source policy and final roles;
+  dark overrides large inverse/accent fills, while Default stays byte-equivalent
+  for roles/ramps. Generated selected runtime/provenance updated, not product
+  font/token CSS. Builds/types,16 focused theme/product/scope cases, six ownership
+  fixtures, fresh generation and scoped preparation pass. Four brochure theme
+  browser cases and one catalogue case pass, including48 painted bounds checks
+  across all six relationships.10 raw scans have zero violations/incomplete.
+  README skill documents bounds, precedence and explicit engine-v5 to v6
+  recompilation;115 guide paths/source-reader review/whitespace pass.
+  Live captures show Historical#100D0E/#191316 and Futuristic#080D0F/#101A1E
+  page/hero colours. Evidence:.cache/design-nearblack-2026-11-08/ and
+  /tmp/design-nearblack-*.log. Previews5186 and5185/colour remain available.
+  No broader palette repair, font/profile/full browser matrix, deployment or Git.
+
+- 2026-11-08: User authorizes selectable-theme implementation. T1–T3 in existing
+  colour plan starts with Historical/Futuristic Default+Dark. Preserve current
+  default/legacy recipe outputs; separate theme-set/v1, shared policy-v5 wrapper,
+  engine-v5 only for wrappers, explicit product source-v3/runtime-v4 capability.
+  Catalogue owns authored dark treatments, shared code owns validation/resolution,
+  product selects supported/default themes, apps own temporary choice state.
+  Predicate/consumer inventory recorded before executable edits; existing local
+  diagnostic exception remains. No font/layout/dependency/backend/deploy/Git work.
+  T1–T3 first pair complete: connected builds/types,18 colour cases (408 new theme
+  inputs), four compiled boundaries,13 product/scope cases, six ownership fixtures,
+  11 brochure and11 catalogue colour browser cases pass.17 raw axe reports have
+  zero violations/incomplete. Default roles/ramps and product-generated token/font
+  CSS are unchanged; only selected runtime/provenance gains theme capability.
+  Source/reader review,176 guide paths, scoped preparation and whitespace pass.
+  Keep initial generation/quantised-lime/legacy-validator failures alongside
+  corrected proof: /tmp/design-theme-*.log and.cache/design-themes-2026-11-08/.
+  Live previews5185/colour and5186 render; Historical/Futuristic offer Default/Dark,
+  other designs remain default-only. Source-backed guides explain versions,
+  public validators, authored treatments, selected-only runtime and limits.
+  User then questioned existing Neutral/Same-hue sage surfaces. Exact source is
+  neutral-slate-blue (#E9EFE5 page,#D4E0CD section,#F8FBF4 raised), not CSS leakage
+  or the theme change. Direct authored surfaces bypass displayed ramp stops;
+  same-hue constrains companions but not surfaces. Diagnosis only; no palette fix
+  authorized/applied. Further theme expansion and that separate fix remain pending.
+
+- 2026-11-08: User rejects hero/article misalignment and top inset after prior
+  visual handoff. A1/A2 correction in existing migration tracker: both text regions
+  use reading-width PageContainer; main retains only bottom padding at both
+  breakpoints. No fonts/palettes/tokens, public APIs or error predicates change.
+  Add exact geometric assertions for eight designs at desktop/narrow with settings
+  open/closed; previous scope/paint checks did not cover these requirements.
+  README skill keeps only the affected hero/layout description source-backed.
+  Complete: app types/production build, four focused brochure browser cases and
+  six ownership fixtures pass. All eight designs at1440/320px and settings open/
+  closed have matching text edges and flush frame top/inline bounds within1px.
+  Live1968px: hero/main top both72, hero/body text left both600, no page errors.
+  Inspected desktop/mobile captures;16 guide paths and source/reader review pass,
+  as do scoped preparation and whitespace. Evidence under
+  .cache/design-hero-alignment-2026-11-08/; /tmp/design-hero-alignment-*.log.
+  Preview remains http://localhost:5186/. No full accessibility/catalogue/font
+  matrix, deployment or Git action; user visual acceptance remains separate.
+
+- 2026-11-08: User requests Banner hero and removal of white content-edge strips.
+  Active H1–H3 follow-up in the product-design migration tracker. Main padding and
+  footer previously sat outside colour scope; provider/scope now wrap the whole
+  main region, which uses the shared semantic paint class. App-owned hero uses
+  public components and already-selected Banner/font/colour roles. One hero h1,
+  readable article Title h2 and section h3 preserve logical order and role limits.
+  No new shared API, font assets/ratings, product token/default/dependency or
+  runtime error predicates. Existing diagnostic exception remains. App types and
+  production build pass; focused brochure/ownership proof is complete and live
+  review remains available at http://localhost:5186/.
+  README skill updates scope ownership, local file inventory and Banner-versus-
+  Title explanation. No catalogue matrix, provider/deployment or Git action.
+  Final H1–H3: four scope cases, six ownership fixtures and all39 brochure browser
+  cases pass. Six-direction assertions cover actual Banner font loading, shared
+  banner colours, full main/footer ancestry/paint and canvas edges; all eight
+  designs pass320px,200% text/spacing and keyboard/focus.34 normal raw scans have
+  zero violations/incomplete; isolated negative retains its expected one finding.
+  Scoped preparation,29 links and whitespace pass. Initial SSR caught incorrect
+  single-grid child count; fixed the app composition to the existing uncomposed
+  24-span grid, preserving shared validation/assertions. Corrected build/preparation
+  and final proof pass; fresh live probe HTTP200/no page errors. Evidence including
+  initial failure, hero captures and coloured footer: .cache/design-hero-2026-11-08/.
+  No product/generated token, shared API or source change. Manual AT/real zoom,
+  other browsers and conformance remain unproved.
+
+- 2026-11-08: User approves six complete product-owned article compositions.
+  Active task is C1–C3 in the product-design-catalogue migration tracker. Six v2
+  sources select same-direction typography/colour and supported layout; default
+  and editorial sources/default ID are preserved. The unchanged brochure renderer
+  receives eight registry entries. Eighteen existing families/26 native faces and
+  notices are generated;14 locked font packages are additionally declared as
+  product production dependencies using offline lock-only npm (no new versions).
+  Builds/types and focused product/ownership/brochure proof pass. Live review is
+  available at http://localhost:5186/. README skill documents the selections and actual
+  product-to-app flow. No font reassessment, new renderer/theme/component, server
+  source, provider operation or Git action. Existing local diagnostic exception
+  applies; no runtime error predicates are changed.
+  Final C1–C3: nine product/shared cases, four scope cases and six ownership
+  fixtures pass; all39 production browser cases pass, including all eight designs
+  at1440/320px, keyboard/focus, synthetic200% text/spacing, native fonts/hashes,
+  real colour/layout switching and unchanged mounted content.34 normal raw
+  axe4.14.0 reports have zero violations/incomplete; isolated negative still
+  reports its one expected unnamed-control violation. Product generation is
+  fresh; scoped metadata/drift preparation,28 links and whitespace pass. Live
+  HTTP200/eight-choice probe has no browser errors. Evidence and six captures:
+  .cache/design-complete-2026-11-08/. Selected bundle307.13kB; same renderer/article,
+  no full font/profile/colour-catalogue matrix. Manual AT/real zoom/other browsers
+  and visual review remain unproved; no conformance/psychological-fit claim.
+
+- 2026-11-08: Implemented user-approved direction-led accepted-hue mapping. Added
+  shared v3 schema/selector,57 reference-backed authored families across19 directions,
+  family surfaces/curves and requested/resolved provenance. Catalogue v2 compiles
+  six v3 treatments each plus retained v1 recipes. Workbench exposes mapping and
+  same-input direction comparison, with source explanations collapsed. Historical
+  blue request resolves botanical#315742 on parchment; Futuristic resolves plasma
+  #7C3AED on dark violet. Explicitly migrated Kanbien default/editorial source
+  recipes to v3; runtime v2 carries only each allowed direction's three candidates.
+  Brochure picker/readout and shared scope use the same selector; source requests,
+  fonts and layout remain unchanged. Twelve colour cases/2052 combinations/342
+  family probes, four boundary, eight product/shared, four runtime and six ownership
+  cases pass. Nine catalogue and three brochure browser cases pass; seven axe4.14.0
+  scans report zero violations/incomplete. Builds/freshness, metadata1749,177 links
+  and whitespace pass. Corrected test tuple typing and an existing unit-detected
+  legacy detachment regression; final compiled/prepared proof passes unchanged
+  thresholds/assertions. Evidence .cache/design-direction-2026-11-08/. Live5185/colour
+  and5186 render with no browser errors. Existing local diagnostic exception applies.
+  README skill supplied source-backed API/consumer guides. No dependency, font
+  assessment/full typography suite, Git action or deployment. Reference associations
+  are authored/contextual, not measured psychology; manual AT/actual zoom/aesthetic
+  acceptance and full conformance remain open in the colour tracker.
+
+- 2026-11-08: User approved accent and six colour relationships. Added closed v2
+  policies, softened tonal curves, ninth family,28 roles/26 pairs and exact-primary
+  inverse application. Nineteen directions now have114 new recipes plus57 retained
+  legacy choices; original source records and existing product role fingerprints
+  are unchanged. Workbench exposes six choices/legacy group, preserves seeds and
+  relationship, demonstrates small accents. Product compiler/runtime support all
+  new recipes; Kanbien keeps its selected legacy recipes and article adds subtle
+  accent. Eight colour cases/2052 combinations, four boundary, eight product/shared,
+  four runtime and six ownership cases pass; eight colour browser and three brochure
+  primary cases pass. Six axe4.14.0 scans: zero violations/incomplete. Builds,
+  freshness, metadata1749,147 links and whitespace pass. Initial curve assertion
+  exposed gamut clipping; quadratic falloff fixed it without weakening proof.
+  Live5185/colour and5186 return200 with nine families, exact inverse blue and no
+  page errors. Evidence .cache/design-accent-2026-11-08/; README skill supplied
+  source-backed guides. Existing chat diagnostic exception applies. No dependency,
+  font reassessment/full font suite, Git action or deployment. Manual visual/AT/
+  actual zoom acceptance remains open; see colour tracker for review steps.
+
+- 2026-11-08: Enabled brochure primary variation as explicitly requested.
+  Product compilation now emits selected validated colours.ts definitions; shared
+  optional ./colour/react ColourScope resolves/apply-safe variables without
+  allowing arbitrary provider styles or importing catalogue data. Brochure binds
+  definitions to its registry, keeps local overrides per design, exposes native
+  picker/reset and preserves mounted article content. Defaults, secondary math,
+  fixed explicit secondary, fonts and unsupported theme controls are unchanged.
+  Three scoped unit cases, seven product/shared contracts, four compiled boundary
+  cases and six ownership fixtures pass.13 production browser cases pass; updated
+  the two old reverse-tab expectations for the new picker and both targeted reruns
+  pass. Ten raw scans: zero violations/incomplete. Build/typecheck,1749 metadata
+  and34 guide links pass; live5186 probe confirms enabled picker/applied red/no
+  errors. Evidence .cache/brochure-primary-2026-11-08/. README skill kept docs
+  source-backed. No dependency installation, full font/colour matrix or Git action.
+  Secondary-colour harmony discussion is next; no secondary rules were changed.
+- 2026-11-08: User approved the colour architecture proposal. Implemented the
+  pure shared OKLCH/sRGB engine,24 semantic roles, bounded policies and measured
+  pair validation; catalogue12 seeds/19 directions/57 proposed recipes; live
+  /colour workbench with independent collapsible sidebar, optional secondary,
+  ramps/copy, pair inspector and disclosures. Product design v2 separates
+  typographyRecipe from versioned colour selection; explicit colourless v1
+  compatibility remains. Kanbien compiles selected colours/provenance and its
+  article consumes them without catalogue/runtime-generator imports.
+  Six colour numerical/catalogue cases cover684 preset combinations; three
+  compiled boundary cases, seven product/shared contracts, six ownership cases,
+  five colour browser cases and twelve brochure browser cases pass. Ten retained
+  whole-page scans report zero violations/incomplete; negative scanner fixture
+  remains effective. Metadata1749 and141 guide links pass. Failure/recovery,
+  command bindings and outstanding human review are in the colour tracker.
+  No font data/dependency change, full font matrix, Git action or deployment.
+  README skill supplied bounded source-backed API and consumer guides.
+  Review http://localhost:5185/colour and http://localhost:5186/.
+- 2026-11-08: Added inline role-specific font specimens to candidate cards using
+  the catalogue's existing sample text/sizes and assessed native weight/style.
+  Existing font-load feedback identifies loading/failure rather than silently
+  presenting a fallback as the candidate. Ratings/eligibility/assets and the
+  brochure are unchanged. Bounded preparation and preview TypeScript pass;
+  six focused Chromium candidate cases pass, including all roles, failed loads
+  and narrow/enlarged RTL containment. No full font/profile suite or Git action.
+  Review: http://localhost:5185/typography?view=candidates; visual acceptance
+  remains pending.
 - Session started.
 - Branch created.
 - Chat-owned worktree created.
@@ -162,6 +2038,26 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 - Summary: Commit preparation also identified the new design-output ignore rules as an unmapped configuration input. The existing design ownership guard now checks its explicit output exclusions and the selector declares .gitignore as an actual proof input; no font matrix is added to commit scheduling.
   Durable evidence: scripts/03.product/design/ownership/check.mjs; scripts/repo/check-selection/checks.yml; .cache/design-products-2026-11-07/commit-preparation-complete.log
+
+
+- Summary: Brochure article follow-up: app-only content composition using reading-width PageContainer, native article/header/section landmarks, existing typography/list/quote components and one meaningful h1. Sidebar switching/collapse remain; unsupported controls stay disabled. No new validation branches, diagnostic predicates, public shared APIs, token generation, font ratings or server behavior.
+  Durable evidence: apps/design-system-brochure/src/BrochureArticle.tsx; .agentic/03.product/design/plans/migration/product-design-catalogue.md. Focused brochure build/three browser cases pending; user visual review follows at localhost:5186.
+
+
+- Summary: Article reading page complete: a shared reading-width container, original editorial copy with title/deck/byline, thirteen body paragraphs, four meaningful section headings, one quote and a practical three-item list. Removed the brochure's font-role ladder, code demo and forced columns; the catalogue is unchanged. Sidebar remains separate and the article is the only h1.
+  Durable evidence: Brochure TypeScript/production build PASS; three production browser cases PASS (article semantics, retained text/native selected fonts on design switching, sidebar keyboard focus and both designs at 320px). Ownership guard and five negative fixtures PASS. Visually inspected the editorial wide screenshot. Evidence: .cache/design-products-2026-11-07/article-brochure-check.log, article-ownership.log; apps/design-system-brochure/test-results/. User visual acceptance pending at localhost:5186; no full font matrices, package generation, deployment, staging or new commit.
+
+
+- Summary: Accessibility baseline authorized: add a design-owned standard/tracker and scoped whole-page axe/keyboard/layout checks; preserve the existing article follow-up. Native skip navigation targets main with tabindex -1; shell-only header measurement/observer cleanup gives focus scroll clearance. No new operational validation or shared API/token/font changes. The existing documented chat-only diagnostic exception stays bounded; no newer Core/ledger machinery is imported.
+  Durable evidence: Implementation tracker: .agentic/03.product/design/plans/implementation/accessibility-baseline-v1.md. @axe-core/playwright 4.14.0 and axe-core 4.14.0 installed via exact development pin (two packages, scripts disabled); existing browser command discovers tests and the selector binds adapter identity. Test typecheck added to existing brochure wrapper. Manual/AT conformance review remains pending; no commit/push/deployment authorized.
+
+
+- Summary: Accessibility baseline implemented with design-owned standard/workflow references and a tracked manual-review boundary. The app adds native skip-to-main navigation, visible focus, actual header-height scroll clearance with observer cleanup, and a nonsticky header at narrow/short viewports. Shared renderer/catalogue/token data remain unchanged; both designs preserve content, focus and configuration.
+  Durable evidence: Production app/test typecheck and build PASS; first brochure run12/12 PASS. Report persistence corrected after source review; final test typecheck and only accessibility cases9/9 PASS. Eight persisted whole-page axe4.14.0 scans: zero violations and zero incomplete results; negative fixture produces the one expected button-name failure. Keyboard, synthetic200% text,320px reflow/user spacing and forced-colour focus checks PASS. Ownership guard+five negative fixtures PASS; metadata1743 PASS;81 relative links resolve. Exact tool pin is development-only, two new packages with no existing version upgrades. Evidence: .cache/design-products-2026-11-07/accessibility-*.log; ignored brochure/test-results JSON/PNG. Five manual review items remain in accessibility-baseline-v1.md; no WCAG conformance/AT/cross-browser approval, commit or deployment claimed. README skill applied source-backed guide only.
+
+
+- Summary: Approved design checkpoint before main refresh; preservation scope is the 523 reviewed paths.
+  Durable evidence: Fetch pins main/origin-main at bd8e81db29262a0dbaea2c56301870790c34a639. Initial checkpoint preparation correctly stopped on three uncovered historical source manifests. Existing ownership guard now checks manifest source hashes/paths and negative fixtures; archives untouched. Added required reference README metadata and trimmed only AGENTS trailing whitespace. Initial evidence /tmp/design-main-refresh-checkpoint-preparation.log; corrected gate still pending. No stash, reset, push or source discard.
 
 ## Activity Log
 
@@ -405,6 +2301,41 @@ Message: feat(design): separate catalogue and product-owned design consumption
 Summary: Checkpoint the design chat: shared rendering, 240-family catalogue and assessments, catalogue product, Kanbien product-owned design compilation, brochure frontend, governance and scoped verification. Commit gate passed: 30 local check instances, zero findings, 36 later-boundary obligations deferred. Design ownership including generated-output exclusions and five negative fixtures passed. Earlier focused package, compiler and 14 browser checks passed; font/profile matrices were not rerun for this checkpoint. No push, merge or next-slice work.
 
 ADR impact: ADRs 0033 and 0034 cover build-time typography factoring and catalogue/product design ownership.
+
+
+### 2026-11-07T23:18:27Z - Context hygiene
+
+Summary: Brochure article follow-up: app-only content composition using reading-width PageContainer, native article/header/section landmarks, existing typography/list/quote components and one meaningful h1. Sidebar switching/collapse remain; unsupported controls stay disabled. No new validation branches, diagnostic predicates, public shared APIs, token generation, font ratings or server behavior.
+
+Durable evidence: apps/design-system-brochure/src/BrochureArticle.tsx; .agentic/03.product/design/plans/migration/product-design-catalogue.md. Focused brochure build/three browser cases pending; user visual review follows at localhost:5186.
+
+
+### 2026-11-07T23:25:45Z - Context hygiene
+
+Summary: Article reading page complete: a shared reading-width container, original editorial copy with title/deck/byline, thirteen body paragraphs, four meaningful section headings, one quote and a practical three-item list. Removed the brochure's font-role ladder, code demo and forced columns; the catalogue is unchanged. Sidebar remains separate and the article is the only h1.
+
+Durable evidence: Brochure TypeScript/production build PASS; three production browser cases PASS (article semantics, retained text/native selected fonts on design switching, sidebar keyboard focus and both designs at 320px). Ownership guard and five negative fixtures PASS. Visually inspected the editorial wide screenshot. Evidence: .cache/design-products-2026-11-07/article-brochure-check.log, article-ownership.log; apps/design-system-brochure/test-results/. User visual acceptance pending at localhost:5186; no full font matrices, package generation, deployment, staging or new commit.
+
+
+### 2026-11-07T23:44:40Z - Context hygiene
+
+Summary: Accessibility baseline authorized: add a design-owned standard/tracker and scoped whole-page axe/keyboard/layout checks; preserve the existing article follow-up. Native skip navigation targets main with tabindex -1; shell-only header measurement/observer cleanup gives focus scroll clearance. No new operational validation or shared API/token/font changes. The existing documented chat-only diagnostic exception stays bounded; no newer Core/ledger machinery is imported.
+
+Durable evidence: Implementation tracker: .agentic/03.product/design/plans/implementation/accessibility-baseline-v1.md. @axe-core/playwright 4.14.0 and axe-core 4.14.0 installed via exact development pin (two packages, scripts disabled); existing browser command discovers tests and the selector binds adapter identity. Test typecheck added to existing brochure wrapper. Manual/AT conformance review remains pending; no commit/push/deployment authorized.
+
+
+### 2026-11-07T23:57:00Z - Context hygiene
+
+Summary: Accessibility baseline implemented with design-owned standard/workflow references and a tracked manual-review boundary. The app adds native skip-to-main navigation, visible focus, actual header-height scroll clearance with observer cleanup, and a nonsticky header at narrow/short viewports. Shared renderer/catalogue/token data remain unchanged; both designs preserve content, focus and configuration.
+
+Durable evidence: Production app/test typecheck and build PASS; first brochure run12/12 PASS. Report persistence corrected after source review; final test typecheck and only accessibility cases9/9 PASS. Eight persisted whole-page axe4.14.0 scans: zero violations and zero incomplete results; negative fixture produces the one expected button-name failure. Keyboard, synthetic200% text,320px reflow/user spacing and forced-colour focus checks PASS. Ownership guard+five negative fixtures PASS; metadata1743 PASS;81 relative links resolve. Exact tool pin is development-only, two new packages with no existing version upgrades. Evidence: .cache/design-products-2026-11-07/accessibility-*.log; ignored brochure/test-results JSON/PNG. Five manual review items remain in accessibility-baseline-v1.md; no WCAG conformance/AT/cross-browser approval, commit or deployment claimed. README skill applied source-backed guide only.
+
+
+### 2026-11-21T19:44:20Z - Context hygiene
+
+Summary: Approved design checkpoint before main refresh; preservation scope is the 523 reviewed paths.
+
+Durable evidence: Fetch pins main/origin-main at bd8e81db29262a0dbaea2c56301870790c34a639. Initial checkpoint preparation correctly stopped on three uncovered historical source manifests. Existing ownership guard now checks manifest source hashes/paths and negative fixtures; archives untouched. Added required reference README metadata and trimmed only AGENTS trailing whitespace. Initial evidence /tmp/design-main-refresh-checkpoint-preparation.log; corrected gate still pending. No stash, reset, push or source discard.
 
 ## Sub-Agent Activity
 
@@ -2676,3 +4607,815 @@ M1–M5 are complete in the migration tracker. User visual review of the new pro
 compositions is still pending; future colour/themes/direction/viewport/backend
 support is not implemented. Receipts are under .cache/design-products-2026-11-07/,
 including preserved failures, resumed passes and final review screenshots.
+
+### Distinct colour compositions — 2026-11-08
+
+Continuing the same recorded October31 worktree/branch. User requests richer
+direction/pairing/default-primary coverage. The colour tracker owns M15–M17:
+retain57 accepted hue families, add228 approved compositions and explicit v4
+recipe selection/runtime-v3/engine-v4 migration for the two Kanbien designs.
+Shared v3 semantics and legacy role fingerprints remain compatibility inputs;
+old catalogue v3 source selections reject, never silently reinterpret.
+
+Catalogue source owns companion/tone/surface/ramp values and contextual references.
+Shared selection chooses nearest accepted family first, then nearest original
+request hue within it. Custom colours use the same rule; grey retains base fallback.
+The compiler checks1368 globally unique applied role maps and within-treatment
+preset separation before writing outputs. Two initial near-collisions were fixed
+at their palette source, not by lowering the.04 project guard. Current minimum
+separation is.044299886976415584. This is not a perception or psychological-fit
+claim. The generator shares candidates per direction to avoid sixfold duplication.
+
+Connected builds/types pass. Focused final contract/browser proof is complete;
+visual review is the next step. README skill applies only to the
+six affected colour sections, tracing actual public types/selection/runtime flow.
+No font assets/ratings, Core/server diagnostics, dependency, deployment or Git
+operation. Existing chat-only diagnostic exception covers local colour predicates.
+
+Final M15–M17 evidence:15 colour cases (all2052 default combinations;1368 distinct
+v4 results with minimum applied separation.044299886976415584), four compiled
+boundaries, eight shared/product cases, four runtime/scope cases and six ownership
+fixtures pass. Ten catalogue browser cases and three brochure-primary cases pass;
+seven raw accessibility reports have zero violations/incomplete findings. Builds,
+freshness,178 guide links and scoped metadata/drift preparation pass. No unchanged
+font/profile/history, backend or deployment matrix was run. Raw evidence and live
+comparison screenshot: .cache/design-compositions-2026-11-08/. The unchanged
+font-personality bundle warning remains; expanded colour chunk350.89kB, selected
+brochure267.24kB. Generated candidate data is shared once per direction.
+
+Live HTTP200/rendered probes: http://localhost:5185/colour and
+http://localhost:5186/, no page errors. Same blue request maps Historical to
+#71A286/historical-botanical-blue and Futuristic to#7D53DB/futuristic-plasma-blue.
+Guides now trace hue-family then composition selection and compatibility. Numeric
+diversity is not emotional-fit proof; custom HEX/secondary contrast is checked but
+distinctness coverage concerns the twelve registered default auto-secondary seeds.
+
+### Shell rails and progressive-disclosure geometry — 2026-11-09
+
+Continued the same recorded October31 branch/worktree under the existing frontend
+diagnostic exception. User requests 1/24 and 1/32 rails and secondary overlays
+beside or over a squeezed primary. S6 in the application-shell tracker is complete:
+explicit shell/recipe v3 keeps v1/v2 meanings, current lab uses v3, shared Grid
+remains24 tracks while the renderer uses96 quarter-tracks for exact1/32 widths.
+The six-track main floor remains an initial quarter-parent allocation guard, not
+a mobile width; readable rem minima determine stacking independently.
+
+Secondary overlayPlacement defaults to shell-edge, or selects beside-primary /
+over-primary for a same-side reflow anchor. Offsets retain outer navigation and
+rails, mirror in RTL and fall back to the shell edge when stacked. Invalid anchor
+or allocation rejects safely. Changing/removing an anchor resets lab placement.
+A focused failure found the panel toggle preferred an impossible reflow default;
+corrected its chrome to choose a valid overlay instead, without changing bounds.
+
+Builds,17 focused contract/compiler cases,5 boundaries and6 ownership fixtures
+pass. Three unique affected browser cases pass across focused runs; initial
+failed evidence is retained. Actual live probes additionally cover the opposite
+side, both placements/directions and320px/200% spacing without horizontal overflow.
+Narrow whole-frame axe:zero violations, one contrast-incomplete rule/four nodes
+due to overlapped text; not a conformance or cleared contrast claim. Screenshot
+inspected. README skill updated only source-backed shell usage/ownership sections;
+148 relative links resolve. Prior brochure/source hashes remain unchanged.
+
+Review http://localhost:5185/?layout=shell (refresh). Primary squeeze + secondary
+overlay on the same side exposes Secondary overlay placement. Brochure remains
+http://localhost:5186/. Evidence .cache/design-shell-disclosure-2026-11-09/.
+No unchanged font/colour suites, dependencies, backend, Git or deployment changes.
+
+### Three-panel shell ordering — 2026-11-09
+
+Same recorded October31 branch/worktree; S7 in the shell tracker is complete.
+Workspace is retired from current lab choices; Dashboard is default, with three
+sixth-width end panels. Explicit shell/recipe v4 adds tertiary-panel and required
+panelOrder while retaining v1-v3 meanings. Two current v4 presets join nine legacy
+records. Shared rendering/validation remains separate from catalogue presets,
+product selection and app authoring controls. Existing frontend diagnostic
+exception covers static layout.shell/shell.invalid predicates; no raw input logs.
+
+Drag and keyboard-friendly move buttons preserve identities and update DOM order.
+Secondary/Third have left/right-of-preceding shortcuts; side picks the band around
+main. Every visible panel advances the band; only squeeze reserves main width.
+An interposed squeeze separates overlays. Over-previous overlaps the outer enabled
+neighbour with inward painting above it. Actual combined extents remain bounded;
+narrow stacking retains only overlay offsets. Hiding an outer neighbour repairs
+orphaned authoring overlaps, never invalid saved source configurations.
+
+Builds/types,19 contract/compiler cases (including96 order/mode/side combinations),
+five package boundaries and six ownership fixtures pass. Four affected browser
+cases pass, including native drag, relative controls, interposed squeeze, RTL,
+retained notes, keyboard alternatives and narrow dismissal. No full font/colour
+or unchanged browser/backend matrix. Draft helper typing errors are retained in
+preview-build.log; final helper returns unknown edits to shared validation.
+
+Actual live v4, two choices, both directions and320px/200% spacing have no page/
+HTTP errors or horizontal overflow. Screenshots inspected; live outer-hide probe
+preserves valid overlaps and resets orphaned ones. Narrow whole-frame axe:zero
+violations, one contrast-incomplete rule/seven overlapped nodes, not cleared
+contrast/conformance evidence. Manual visual/zoom/AT acceptance remains separate.
+README skill updated bounded configuration and ownership explanations;149 relative
+links resolve. Brochure source/generated hashes remain unchanged. No dependency,
+Git or deployment operation. Evidence .cache/design-shell-order-2026-11-09/.
+
+Review http://localhost:5185/?layout=shell (refresh). Dashboard opens three panels;
+Panel order supports dragging and arrows. Panel settings below select side,
+relative position, squeeze/overlay and overlap placement. Brochure remains5186.
+
+### Complete Neutral colourway trial — 2026-11-10
+
+Continued the same recorded October31 worktree/branch and frontend diagnostic
+exception after user approved one complete coordinated colourway end-to-end.
+W1-W4 in the colour foundations tracker are complete. Added closed literal
+colourway/runtime contracts, deterministic catalogue source/generation and an
+explicit product-source-v8 selected compilation path. Shared ColourScope supports
+this distinct runtime without changing older generator contracts. All28 roles
+are authored as one set per Default/Dark/Desert theme;26 contrast pairs and shared
+Dark/Desert bounds reject invalid sets without automatic colour substitution.
+
+Showcase now defaults Neutral to Slate & copper, with quiet reading surfaces,
+slate hero, separate sage secondary and small copper tag. Generated choices and
+the old colour laboratory retain seed editing; fixed sets hide those inputs.
+Real primary/secondary links demonstrate use and navigate within the story.
+Only Neutral is re-authored; current brochure/product selections are unchanged.
+
+Shared/catalogue/preview builds, five contract/compiler cases, six boundaries,
+six ownership fixtures and four focused browser cases pass after scoped prep.
+Three raw whole-page axe reports at320px/200% text+spacing have zero violations
+and zero incomplete findings. This is bounded automated evidence, not full WCAG
+conformance or actual zoom/AT acceptance. All three desktop theme captures were
+inspected; primary/secondary/tag painted roles and retained notes/focus pass.
+Current brochure source and six generated outputs match prior baseline hashes.
+191 guide links resolve; README skill scoped explanations to source-backed
+ownership, exports and consumer setup. Retained draft/final evidence:
+.cache/design-colourway-2026-11-10/. No unrelated matrix, dependency, backend,
+Git or deployment action.
+
+Review http://localhost:5185/showcase -> Neutral -> Slate & copper — complete
+colourway, then Default/Dark/Desert. Generated alternatives remain available.
+Brochure http://localhost:5186/ remains unchanged.
+
+### Named-colour reference library — 2026-11-10
+
+User approved the MIT Color Names alternative to copying Colorguide's restricted
+database. Same recorded October31 worktree/branch and frontend diagnostic
+exception. N1-N3 in colour foundations tracker complete: pinned revision
+471fb3a6812d3943e99ef4bcc25b99eb77c4b502, original CSV/licence/hash manifest,
+closed browser-safe classifier/validator, deterministic complete JSON and public
+asset. Every one of32,004 names/HEX values retained; eleven categories are our
+versioned approximate OKLCH buckets, not upstream/Colorguide tags or mood scores.
+
+/colour/named-colours adds lazy local loading, neutral-labelled swatch cards,
+search/category filters,96-card pagination, complete attributed JSON download,
+collapsed source details and retry. Existing colour lab/generators/products stay
+unchanged. JSON:packages/design-catalogue/01.tokens/generated/named-colours.json.
+README skill documented sources, exports, method/limits and consumer ownership.
+
+Catalogue/preview builds, four data cases, six ownership fixtures and three
+browser cases pass;169 guide links and whitespace pass. Selected320px/200%
+text+spacing scan:axe4.14.0 zero violations/incomplete, not full conformance or
+actual zoom/AT acceptance. Desktop/mobile captures inspected. Retained draft
+failure/trace logs and final evidence:.cache/design-named-colours-2026-11-10/.
+Existing brochure source and six product output hashes unchanged. No dependency
+install, unchanged font/palette matrix, backend, Git or deployment actions.
+
+Fresh catalogue: http://localhost:5187/colour/named-colours (Vite PID40949;
+retained exec session60314). Live96 cards/32,004 download rows, no page errors,
+zero390px overflow. Older5185 keeps a stale package export map; preserved that
+process and chose a free port per workflow. Brochure5186 remains running.
+
+### Colour metrics, enrichment and category recalculation — 2026-11-10
+
+User attached the colour conversion/classification brief and explicitly added
+scored recalculation of the existing eleven categories. Same recorded worktree,
+branch and frontend diagnostic exception; no Git commit requested. Scope E1–E4
+and C1–C4 in colour-foundations-v1.md. Shared pure metrics reuse existing OKLab
+matrices/luminance, preserve palette arithmetic and add HWB/HSL/relative chroma.
+Catalogue owns independent versioned hue/tone/temperature/style memberships and
+the eleven-category config/classifier. Reference fixtures include independent
+Color.js conversion values and56 labelled category examples. No dependencies,
+harmonies, backend or product design changes.
+
+Read-only migration proposal presented in chat before changing catalogue:
+8,411/32,004 categories change;2,488 top-two margins below.05;3,668 winners
+below.25. These are heuristic memberships, not probabilities or audience evidence.
+Full matrix, ambiguity table and visual samples:
+.cache/colour-category-review/8056be777d62/. Reference56/56 matches follow a
+cornsilk-informed refinement, explicitly not blind accuracy. Existing assignments
+are comparison data, never authoritative training labels.
+
+Generator now writes categories/all11 scores/margins and calculated counts with
+full metrics. Keeps source/name/HEX/order. Small named-colours-index.json powers
+unchanged cards; download remains complete JSON. This fixes the full-asset browser
+load regression without changing layout/controls or inflating test timeouts.
+README skill documents algorithms, boundaries, migration/report commands and
+asset ownership. Logs and baseline snapshots:
+.cache/colour-enrichment-2026-11-10/.
+
+Completed 2026-11-11 without changing session/worktree at midnight. Shared,
+catalogue and product-preview builds pass; scoped lifecycle preparation passes.
+Final17 focused contract cases,6 ownership cases,6 boundary cases and4 browser
+cases pass. First indexed browser attempt timed out under WSL memory pressure
+during navigation/download; all four passed unchanged in the isolated rerun
+(56.7s). Failure traces retained. No timeout increases, assertion weakening or
+unchanged full design-system suite. Desktop/mobile evidence inspected; selected
+320px/200% spacing state has axe4.14.0 zero violations/incomplete, not full AT or
+human acceptance. All150 local guide links resolve.
+
+32,004 records retained exactly by name/HEX/order; source/licence and existing
+measurement metadata unchanged.8,411 category changes match the pre-write report;
+all eleven scores/margins and regenerated counts validated. Full JSON29,285,918
+bytes (gzip4,962,933); index2,036,888 (gzip386,939). Final freshness11,983ms,
+changed:false. Six product outputs and five brochure source hashes unchanged.
+No Git commit, package install, harmony generation or unrelated UI change.
+Live catalogue http://localhost:5187/colour/named-colours and brochure5186;
+both respondHTTP200. Category rules remain explicit heuristics, with56 reference
+matches and2,488 close margins—not a claim of measured audience accuracy.
+
+Preview recovery 2026-11-11: user observed the stale Vite export-map overlay on
+5187. HTTP200 alone had not proved the page rendered. Both source and workspace
+package exports contain named-colours-index.json, and the generated file exists.
+Kept the occupied server per workflow; fresh catalogue server on5188 (retained
+exec session92262). Actual browser inspection:96 rendered cards,32,004 total,
+no Vite overlay and no page errors. Screenshot:
+.cache/colour-enrichment-2026-11-10/preview-5188-recovery.png.
+Use http://localhost:5188/colour/named-colours instead of5187. No source fix or
+regression-suite rerun was necessary.
+
+### Named-colour tone filters, sorting and lazy batches — 2026-11-11
+
+User-approved inspection enhancement completed in the same worktree/session.
+Compact indexv2 projects existing tone scores and OKLCH lightness, validates
+finite0–1 values/all four keys and freezes detached tone maps. Its existing
+public export is unchanged; old v1 indexes require regeneration. Complete JSON
+is byte-identical (SHA3eb7a1f7f71134077156afedc09cd5b660e1f92b052924753ec842f90227621f).
+No source, category, membership algorithm or product-design changes.
+
+Pastel/Neon/Jewel tone/Earth tone filters use membership>=.5 and combine with
+search/category. Default source order plus stable Darkest/Lightest sorting by
+OKLCH L. Start96 cards; append96 on approaching the end, retaining previous
+cards. Native Load more fallback works without IntersectionObserver; changes
+to filters/sort reset96 and scroll top. Retry/sidebar state remains intact.
+README skill used for the bounded index/controls/threshold/limits walkthrough;
+unchanged unrelated guide sections preserved.
+
+Catalogue build and preview typecheck pass. Scoped preparation passes;17
+contract tests and6 browser tests pass (31.8s browser run), including cumulative
+96/192/288, partial last batch, all tone/sort combinations, fallback, download,
+retry, keyboard and narrow enlarged reflow. Initial TypeScript discriminated
+union error fixed in validated return narrowing; failure log retained. No
+timeouts/assertions weakened and no unrelated full typography/palette suites.
+Evidence .cache/named-colour-browsing-2026-11-11/; desktop/mobile inspected.
+Actual live http://localhost:5188/colour/named-colours confirmed96 cards,
+6,888 pastel matches, new selectors, zero overlay/page errors. The server is
+still running. No Git commit or dependency installation.
+
+### Clipboard and standalone harmony engine — 2026-11-11
+
+Approved attachment implemented after the separate HEX-copy request. Named-colour
+cards now use compact native HEX buttons with keyboard activation and polite
+success/blocked-clipboard feedback; reads occur only in isolated browser tests,
+never the application. Same active worktree/branch and frontend diagnostic exception.
+
+Shared public colour API adds generateHarmony/generateAllHarmonies, typed outcomes,
+frozen defaults and10 strategies. Separate modules own geometry, balance, mapping
+and tonal sampling. Existing conversion/gamut utilities reused; the direction
+selector's unchanged.015 low-chroma cutoff is a shared constant. No catalogue
+classification duplication, dataset edits, new harmony UI or production selection.
+Invalid HEX retains colour.invalid; options use safe colour.harmony.invalid;
+undefinedHue, unsupportedWheel and insufficientDistinctColours are explicit
+results. RYB deferred rather than inventing an inverse of authored family weights.
+
+Shared/catalogue builds, preview typecheck and scoped preparation pass. Extended
+registered colour contract:36 tests pass, including9 new harmony cases, plus6
+boundary cases. Existing2280 Default/1596 Dark/1596 Desert freshness proof reports
+changed:false. All7 named browser cases pass in1.1m, with real clipboard readback,
+denied/missing clipboard, retained browsing controls and accessible reflow. axe
+4.14.0 records0 violations and0 incomplete for the tested state; no conformance
+claim. All146 token/product snapshot hashes unchanged;161 local doc links resolve.
+No TS lint command configured; scoped whitespace diff check passes. Initial
+syntax/test-type errors are retained in draft logs; final source fixes preserve
+assertions. No package installs, full font matrices or Git commit.
+
+README skill used for the exact formula/default/metadata/error/limit walkthrough
+and per-file API map in packages/design-system/colour/README.md. Examples for
+#FF0000, #FFC0CB and #004D40 each generate10 successful default results; full
+outputs and logs: .cache/colour-harmony-2026-11-11/. Live named-colour page remains
+http://localhost:5188/colour/named-colours; actual copy yields#ff0000, with no Vite
+overlay/page errors. Screenshot inspected. Harmony candidates are mathematical
+relationships, not a promise of visual quality or accessible text/background pairs.
+
+### Catalogue-backed palette generator — 2026-11-11
+
+Implemented attachment45051da6 in this same recorded worktree. No change to
+authoritative named-colour bytes, existing classifiers, harmony API or products.
+New versioned registry/rules under catalogue01.tokens/06.colour/palettes own84
+directions/24 groups/86 memberships/24 starters,10 feelings and8 occasions.
+Calibration remains unvalidated; supplied URLs are offline provenance metadata.
+Pure catalogue public /palettes entry owns scoring/indexing/seeded bounded
+generation, distinct roles, alias-safe pinning, actual-pair constraints and
+exclusion/exhaustion results. Existing frontend diagnostic exception applies;
+no Core/backend diagnostics or raw rejected-value logging introduced.
+
+The builder preserves32,004 source records and unique HEXes, original order via
+sourceOrder and exact alias names/HEXes. Stable generated IDs use encoded names
+because this source has no IDs. Separate27,402,629-byte index retains upstream
+MIT/provenance and source/implementation/config identities. Atomic replacement,
+deterministic check mode and public package exports are wired. No dependencies
+installed. Root commands: design:palettes:build/check/generate/report/preview/browser.
+New preview /colour/palettes performs heavy work in a worker, not React renders.
+
+Real acceptance pin: named:Glazed%20Carrot, Glazed Carrot#e9692c. Seed42 Mod selects
+Stonewashed Pink#f4eee4/Black Pearl#1e272c; psychedelic selects Magenta Pink#cc338b/
+New Car#214fc6. Seeds0–19 give mean partner chroma .013803/.192958 and19 unique
+ordered triples each; deterministic replay passes. Report also includes feeling-
+only, grey-led, combined and conflicting requests. Warm pinned median/p95
+25.6/37.8ms; unpinned614.4/724.4ms. Observed build15.1s; real UI startup11–13s.
+
+Builds/types/preparation and9 new+26 existing contract tests pass. All3 new browser
+cases pass, including320px/200% text-spacing and real worker controls/replay.
+Final axe4.14.0:0 violations,0 incomplete for that state, not conformance. Corrected
+native-select overflow, textContent/innerText test mismatch, and labelled generic
+swatch semantics. Tests await actual asynchronous readiness and split startup
+from interactions inside unchanged30s budgets; no assertions/timeouts relaxed.
+Existing named-colour seven cases passed across runs, but cold development timing
+remains intermittent: latest run's old return-to-colour-lab5s visibility assertion
+failed again, while new cases passed. Retained all failures; do not claim a fully
+stable green browser gate. Source catalogue SHA still3eb7a1f7f71134077156afedc09cd5b660e1f92b052924753ec842f90227621f.
+
+Evidence .cache/catalogue-palettes-2026-11-11/, including report.json and live.json.
+Live preview http://localhost:5189/colour/palettes, retained server session15055;
+5188 preserved. Actual fresh browser:two comparison cards,correct names,two image
+roles,no errors/overlay. README skill used for source-backed API/file/command and
+limitations guide. No Git commit, deployment, font edits or product palette migration.
+
+### Interactive colour composer — 2026-11-14
+
+Added /colour/composer with primary HEX, secondary/accent side-panel generation,
+candidate selection and exact selected colours in the live specimen. Pure
+colour-catalogue machinery owns bounded, deterministic, post-HEX relationship
+filters and validated light-theme roles. Accent accounts for both anchors.
+Shared navigation exposes the hosted page; original colour lab is unchanged.
+User follow-up replaces hue-angle inputs with named relationship dropdowns and
+descriptive flexibility. No new third-party dependencies or catalogue data edits.
+
+Four focused engine tests, package build and initial app typecheck pass. Live
+browser generated and selected both candidate sets without errors or overlay.
+Interaction test passed before dropdown refinement. Axe found an accessible-name
+mismatch, since corrected; subsequent runs timed out, so final accessibility and
+reflow proof remains pending. Preparation hit an npm --version timeout after
+metadata/drift passed; no full verification success is claimed. Evidence retained
+under /tmp/colour-composer-*. Live preview localhost:5189/colour/composer.
+No commit. Existing frontend diagnostic exception applies.
+
+Composer follow-up: hide numeric controls under collapsed Advanced settings and
+remove Generate buttons. Memoised candidates follow active settings/anchors
+automatically; swatch selection remains explicit. Invalid input cannot leave
+stale candidates selectable. Updated focused browser assertions; no engine or
+catalogue data changes and no full regression run for this UI edit.
+
+Composer themes/swatch editors: all three selected colour swatches now open
+their own editor, replacing separate Edit buttons and moving Primary HEX into
+its panel. Native buttons retain accessible names, Escape and focus restoration.
+Added Default/Dark/Desert to the experimental composer resolver only. Shared
+surface bounds and26 contrast pairs validate before application. Dark uses
+near-black derived hero/surfaces, Desert warm sand; selected anchors persist.
+Ink now chooses the stronger black/white contrast, not white merely passing4.5.
+For #EB7E00 black7.5168:1 versus white2.7938:1 supports retaining black.
+Six focused unit tests and colour package build pass; browser/type results
+recorded separately below when complete. Existing recipes/products unchanged.
+
+Final scoped outcome: app typecheck and whitespace check pass; server5189
+returns200 and browser snapshot confirms new controls. Both focused browser
+cases timed out (stable-click wait and axe evaluation respectively), so browser
+acceptance/accessibility is not marked passed. Evidence retained under
+/tmp/colour-composer-theme-*. No commit and no broader regression matrix.
+
+Applied-colour variants follow-up: all seven role swatches open a side editor
+showing the palette source, named tint/shade options, current HEX and reset.
+Colour-catalogue owns closed recipe IDs and source mappings; preview retains
+separate per-theme recipes, not HEX overrides. Only the edited role and paired
+ink change; shared surface/contrast validation runs on final sRGB values.
+Primary/secondary/accent changes re-resolve those recipes. Defaults remain
+unchanged when no treatments are selected. Existing frontend exception applies.
+Eight focused engine tests pass, including all roles/themes/extreme anchors,
+source changes, isolation, duplicate swatches, reset and invalid selections.
+Initial Desert near-white candidates lost too much chroma during gamut mapping;
+lowered the recipe's upper lightness to keep the existing warm-tint bound intact.
+Retained failure evidence; no weakened bounds. Build/browser/type outcomes follow.
+
+Final: colour package build, preview app typecheck and whitespace checks pass.
+Single new browser flow passed7.5s (13.1s total), covering role selection, source
+updates, per-theme retention, reset, focus restoration and320px reflow. Live5189
+responds200. Evidence /tmp/colour-composer-variants-*. Earlier broader browser/
+axe timeouts remain outstanding; this is scoped proof, not conformance. No commit.
+
+Composer banner/URL follow-up: “space” uses the exact surface.page foreground,
+with contrast-safe backing when needed; resolver reports its actual ratio. Other
+specimen consumers keep the unchanged banner by default. Existing text.link is
+now the eighth editable applied role, with Primary-derived hue and theme-safe
+tones. Existing underlines and26 role-pair checks remain. Both features follow
+source/theme/role edits; no fixed colour overrides or product migration.
+Nine focused engine tests pass, including themed link variants and banner-word
+contrast/backing. Build, app types and browser evidence are recorded below.
+
+Build, app typecheck and whitespace checks pass. The single browser check passed
+9.3s (14.7s total), proving actual word/link painting and underlines across all
+three themes. Live5189 responds200. Logs /tmp/colour-composer-word-link-*.
+No commit or wider matrix; earlier outstanding accessibility evidence unchanged.
+
+2026-11-14 colour tool retirement: user cancelled the special banner-word
+foreground and approved replacing the laboratory/generator with the composer.
+Reverted word-specific JSX, CSS and resolver output; retained editable text.link.
+Before deletion, saved 13 exact source/context snapshots with SHA-256 hashes and
+a source-backed README under docs/03.product/design/retired-colour-tools/.
+Removed eight UI-only files; verified archive hashes and absence of those files.
+Composer now owns /colour; hosted /colour/composer and /colour/palettes alias it.
+Named colours/reference cards retain persistent navigation. Standalone old
+generator links lead to references because that app does not host the composer.
+Shared product/theme rules, specimen/controls/CSS and offline palette engine/CLI
+remain deliberately; this is UI retirement, not a public API/data purge.
+README-writing skill guided the retirement reference, scope and recovery notes;
+reviewed against removed sources and retained consumers. Updated active docs,
+browser expectations, command target and check-selection paths. Existing scoped
+frontend exception applies. Nine engine tests, preview typecheck and scoped
+whitespace checks pass. Runtime package rebuild and two focused browser checks
+follow; no full verification matrix or commit requested.
+
+Retirement handoff: package rebuild passed; banner/link browser flow passed
+(20.8s) across themes. The combined navigation check exhausted its30s budget
+after several reloads while loading Named colours. Split into independent cases
+without increasing timeouts; even initial composer loading then timed out.
+Stopped that focused run rather than retrying indefinitely. Navigation browser
+proof is incomplete, not green; retained logs/traces in /tmp/colour-retirement-*.
+Source/type checks passed and live server5189 remains running. No commit.
+
+2026-11-14 composer HEX/family follow-up: secondary/accent editors accept exact
+six-digit HEX overrides (optional #, trim/uppercase), retaining last valid values
+on rejection. Preview-only state; no product/source migration. Separate optional
+hue-family constraints augment the existing generator API without changing its
+default outputs. Reuse catalogue twelve-family membership on final mapped HEX;
+sample around family anchors and retain both accent anchor constraints. Unknown
+family rejects; incompatible constraints yield an explicit empty result. Direct
+HEX bypasses suggestion constraints, not theme/role validation. Accessible native
+forms, named selects, inline invalid-state alerts and keyboard submission added.
+Predicate owners remain composer engine and preview authoring form under the
+existing frontend diagnostic exception. Ten focused engine tests pass; build,
+consumer types and two targeted browser cases follow. README skill used for a
+bounded source-reviewed usage note; no whole-guide rewrite or full test matrix.
+
+HEX/family handoff: package build, preview types and scoped whitespace checks
+pass. Both new browser flows passed (9.0s and7.3s;19.7s total), covering exact
+overrides, invalid-input retention, keyboard apply, real accent paint, independent
+family state and candidate selection. Logs /tmp/colour-overrides-*. Restarted
+the stopped preview at http://localhost:5189/colour; left it running. This is
+focused proof only; earlier retirement navigation timeouts remain separate.
+No commit or full regression run.
+
+2026-11-15 shadow-colour follow-up: added optional role/surface-blend mode,
+object contribution and darkness to the shared closed shadow policy. Existing
+role-only drafts remain valid; new defaults blend object and receiving surfaces.
+Moved final colour resolution onto each caster; shared geometry and action
+elevation assignments remain data-driven, with a closed token-name type.
+Semantic surface containers supply receiver context, actions use actual state
+paint (transparent quiet uses receiver), and custom surfaces bind explicitly.
+Shadows lab exposes live blend/darkness and test-surface controls; validated
+lighting drafts continue to share with Controls per product/design/session.
+No product configuration migration, dependencies, commit or push.
+
+Shared build and shared/preview typechecks passed; fourteen focused shadow/action
+unit tests and five distinct browser cases passed. Includes actual state paint,
+blend endpoints, independent darkness/opacity, session restoration, edit/reset/
+native activation, three theme scans and320px reflow. First new endpoint test
+failed on the test input '.5'; corrected to '0.5' and passed. Initial typed
+state-key lookup error also corrected. Empty action elevation slots serialize as
+zero-sized transparent layers; reset proof checks that representation too.
+Focused preparation refreshed after changes; logs /tmp/shadow-surface-blend-*
+preparation.log, /tmp/shadow-surface-{build,unit-final,package-types,types}.log,
+/tmp/shadow-surface-browser*. Screenshot inspected under final browser output.
+README-writing skill guided source-backed controls/bindings/limits documentation.
+No full font/palette regression, physical-lighting or conformance claim.
+
+2026-11-15 named portable settings: implemented the approved preview/brochure
+ZIP flow with stable preset IDs, editable export names and optional descriptions.
+Archive contains closed versioned settings, only required WOFF2 faces and font
+notices; no executable CSS/JS, catalogue or article content. Pin fflate 0.8.3 in
+the isolated bundles entry; ordinary rendering remains archive/catalogue-free.
+Both apps use shared session workspace/dialog, explicit same-ID copy/replace,
+staged font decoding, atomic local persistence and imported-baseline reset.
+Host product identities remain unchanged. Existing local Save records remain
+compatible; known rendered subsets contribute to the portable working snapshot.
+Local controls override imported values, including per-template region/shell
+edits without dropping unrelated templates. Layout iframe refresh/control
+hydration is part of activation/reset. No backend/product-source save or sync.
+
+Final preparation passed with explicit files (an initial directory argument was
+rejected without applying lifecycle changes). Five bundle tests, sixteen shared
+runtime/action/shadow tests, three consumer/package typechecks, six boundaries
+and nine ownership fixtures passed. Three two-site browser scenarios passed in
+33.1s: four-font transfer and dark/desert return trip, local reset/reload, invalid
+ZIP/font/storage rollback, copy/replace, 320px dialog and keyboard focus, plus
+iframe region import and independent local overrides. Automated brochure scan
+returned no violations; no accessibility conformance claim. Screenshot inspected.
+Development caught/remedied pixel gutter admission and colour boundary coupling.
+Logs /tmp/design-bundles-*-final.log and preparation logs; paired screenshot in
+apps/design-system-preview/test-results/bundles. README-writing skill used for
+source-backed format, public API, session/cache and failure-limit documentation.
+Preview refreshed on5189 and brochure on5186; no commit/push or full catalogue
+regression. Session selection is not permanent storage: keep exported ZIPs.
+
+2026-11-15 action inspection/inset follow-ups: user confirmed Controls page
+only, not separate Kanbien brochure. Removed Edit/Try button and toggle state;
+specimens open the properties inspector by click/keyboard by default. Actual DOM
+class names update with variant/size; existing per-element edits/reset remain.
+Inspection outline is hover/focus-only, with no permanent dashed wrapper or
+large editing hint. Native actions retain behavior outside inspection; an
+unlinked fixture renders the same page without inspection for behavioral proof.
+
+Added semantic inset-edge colour to the existing action map/picker, independently
+of text, outer border and shadow tint. Hover/pressed/processing feedback reuses
+the same machinery; omitted roles preserve currentColor and old policies/ZIPs.
+Initial browser paint failure exposed early CSS variable resolution; corrected
+by inheriting numeric geometry and composing the final edge on each button.
+No raw CSS/HEX admission, new product renderer, dependencies or source save.
+
+Shared build/types, preview types, seventeen action units, five ZIP units and
+ownership/nine negative fixtures pass. Four inset-focused browser cases passed,
+then six final inspection/inset/native/shadow cases passed in1.2minutes. Reviewed
+both final screenshots; preparation and scoped whitespace pass. Evidence:
+/tmp/pressed-inset-*-final.log, /tmp/default-action-inspection-*.log and
+/tmp/default-action-inspection-browser/. Initial failed inset paint receipt
+retained separately. README skill guided scoped source-backed instructions.
+Controls live at http://localhost:5189/controls; both servers left running.
+No full font/palette suite, brochure change, commit, push or conformance claim.
+
+2026-11-15 Design one template and normal button colours: user selected
+C:\Users\Owner\Downloads\design-one-buttons.zip for Design one's repository
+default. Existing bounded archive admission passed. Promoted exact validated
+settings to products/design-system-catalogue/design/design-one.settings.json;
+original SHA-256 9f8f4e841906ae1bb2818df7cf05d55fc5887de4a6df199249f729105035f229.
+All three font hashes match existing catalogue faces; no asset duplication or
+changes to the Downloads ZIP, Design two, assessments or Kanbien product designs.
+Product bootstrap injects the map via App's public API; shared settings scope
+marks product versus preset origin, including same-ID imports. Existing product
+session keys remain compatible and explicit saves/local overrides retain priority.
+
+User added normal/rest appearance editing during implementation. Added compact
+Surface/Text/Border palette entry points under the selected action's Appearance,
+using the existing rest-role map/picker and shared Save flow. Corresponding
+buttons/icons/action links update together; interaction mappings and unrelated
+variants remain untouched. No new colour schema, raw HEX admission or storage.
+
+Shared build, preview/product/brochure types, seven template/ZIP units and
+ownership/nine negative fixtures pass. Seven distinct focused Chromium cases
+pass (six in combined run, corrected default-template case separately): template
+defaults/fonts/themes/design isolation, same-ID ZIP precedence, baseline palette
+parts and save/reload/Showcase, existing explicit saves/nested editing, catalogue
+switching and corrupt typography notices. Initial test expectations confused an
+inset shadow with outline and UI option indexes with semantic pairing IDs; only
+those assertions were corrected. Retained failures and mistaken brochure config
+path receipt; resumed from actual tsconfig without rerunning passed stages.
+Logs /tmp/design-one-base-*, /tmp/design-one-template-browser-final.log;
+captures inspected in /tmp/design-one-base-browser. Scoped preparation and
+whitespace pass. README skill guided small source-backed ownership/API/use notes.
+HTTP200 review URL http://localhost:5189/controls; server left running.
+No full catalogue matrices, Git commit/push or broader accessibility claim.
+
+2026-11-15 default button inset: added optional restInset (0–4 CSS pixels) to
+the existing action contract. Absence/zero leaves normal appearance unchanged;
+each button composes its stroke locally in currentColor alongside elevation,
+independently of configured state feedback. Inspector Appearance now has a
+Default inset edge checkbox and a width slider only while enabled. Explicit
+Save, session application and ZIP serialization reuse the existing policy.
+No changes to Design one's promoted source values or colour-role mappings.
+
+Scoped preparation, shared build, preview types,17 action/ZIP tests and one
+focused browser case pass. Browser proof covers primary/secondary/quiet text
+inheritance, custom text role, dark/desert/default, raised shadow coexistence,
+save/reload/Showcase and disabling. Screenshot inspected; README skill guided
+the concise optional-field/use/compatibility note, reviewed against source.
+Logs /tmp/default-inset-*.log; capture /tmp/default-inset-browser/.
+No full font/palette regression or Git work; localhost:5189/controls remains live.
+
+2026-11-15 normal inset colour follow-up: user requested independent colour
+selection. Enabled the existing normal inset role in the shared picker and
+bound colours.rest.<variant>.inset in each button's CSS. Inspector shows Inset
+edge colour while the edge is enabled; Match text colour removes that mapping.
+No new schema fields, persistence paths or product-default values. Theme and
+variant behavior follows existing role mappings; text fallback remains local.
+
+Shared build/preview types,17 action/ZIP units and two focused browser cases
+pass, including real chosen-role paint, unaffected other variants, three themes,
+Save/reload/Showcase and text-match reset. Screenshot inspected; README skill
+guided the small API/use correction. Scoped preparation/whitespace pass; logs
+/tmp/default-inset-colour-*.log and captures /tmp/default-inset-colour-browser/.
+HTTP200 at localhost:5189/controls; no full catalogue regression or Git operation.
+
+2026-11-15 updated Design one ZIP default: explicitly promoted the user's
+Downloads/design-one-buttons-design-one.zip through existing archive validation.
+Product design-one.settings.json exactly equals its complete validated settings;
+only name and normal/hover/pressed action values changed. Three bundled font
+hashes match installed catalogue assets. Source ZIP untouched, SHA-256
+6424e40bbfafc5477941fa41c7158f9955cb30140c04cae2c8771ad2f2ae125a.
+No shared defaults, Design two, Kanbien or saved-session precedence changes.
+
+Scoped preparation, exact archive equality/font checks, two template unit cases
+and one fresh-session Chromium cross-page case pass. Browser covers actual normal
+inset/text paint, updated policy, all three themes, Design two isolation and
+Controls/Showcase/typography/colour consumption. Screenshot inspected; README
+skill guided the concise source/provenance update, reviewed against source.
+Evidence /tmp/design-one-update-*.log and /tmp/design-one-update-browser/.
+Preview remains on http://localhost:5189/controls; existing saved/imported tab
+settings remain overrides, so review defaults in a fresh/private session.
+No full regression, commit or push.
+
+2026-11-15 latest Design one refresh: user selected the final Downloads file
+design-one-buttons-design-one (1).zip. Product template now exactly matches its
+validated settings. Normal inset removed; hover outline1px; quiet normal/hover/
+pressed colour maps updated. Other settings and three native assets unchanged.
+Archive SHA-256 d720cd7ab26ebba5c2a1707409b84c37d586af8e50b36421cfd871cf167e4daf;
+source untouched. README skill updated only current provenance/behaviour notes.
+Scoped preparation, exact equality/font hashes, two template units and one
+fresh-session cross-page browser case pass (11.8s). Design two isolation/themes
+and zero normal inset covered. Logs /tmp/design-one-latest-*.log; screenshot
+in /tmp/design-one-latest-browser/. No shared runtime change/full suite/Git.
+Preview remains http://localhost:5189/controls; saved/imported overrides retained.
+
+2026-11-18 user stopped the structural selection-control experiment and requested
+a fresh Controls demo with just a plain input. Replaced ControlsPage and its
+page-only browser cases; removed duplicate Fields navigation, retaining /fields
+and /__fixtures/controls as compatibility URLs. Native visible Text label/input,
+common navigation only: no templates, sidebar, click editor or save operation.
+Shared field/action/editor source and all saved/product presets are unchanged.
+Earlier template experiment is stopped, not fully approved; its final picker
+layout corrections were not browser-verified before this scope replacement.
+
+Two focused browser cases pass (6.8s): typing, exactly one native input, no
+editor, current navigation,320px containment and compatibility URL. README skill
+guided the source-backed replacement of obsolete demo instructions. Scoped
+preparation/whitespace evidence: /tmp/plain-input-reset-preparation.log and
+/tmp/plain-input-reset-browser.log. No full regression/shared build/Git work.
+The owned preview remains live at http://localhost:5189/controls.
+
+2026-11-18 Controls framing follow-up: added the existing Layout Foundations
+ApplicationShell, with a sixth-width left menu and quarter-width right Properties
+panel in reflow/squeeze mode. Right panel starts closed; native Edit below the
+input opens it and the top-right × closes it. Opening focuses Close; closing
+returns focus to Edit. Shared policy owns fractions, heights, scrolling and
+narrow stacking; input content survives toggles. No property form added yet.
+The detached preview-only shell is excluded from saved-shell capture metadata;
+existing design settings and product defaults remain unchanged.
+
+Scoped preparation and three Chromium cases pass (19.3s): exact geometry, native
+typing, pointer/keyboard toggle, focus return, retained values, narrow layout and
+Fields compatibility. Earlier sixth/sixth framing checks were superseded by the
+requested quarter-width follow-up. README skill guided the bounded ownership and
+usage correction; source/reader/link/whitespace review passes. Evidence:
+/tmp/controls-panel-toggle-preparation.log and /tmp/controls-panel-toggle-browser.log.
+No shared rebuild, full suite, Git or deploy operation. Manual visual/AT review
+is separate. Preview remains live at http://localhost:5189/controls.
+
+2026-11-18 Controls card/colours: wrapped the native input and Edit in a raised
+Text Field card with semantic h2. ColourScope applies selected imported/saved/
+product colours and theme to page, header, menu, panel, card, input, buttons,
+links, borders and keyboard focus. Colourless designs use the existing composer
+fallback; imported null colour settings retain the product baseline. No colour
+formula, shared schema or saved/product setting changed.
+
+Three native/shell/alias browser cases pass; final targeted colour case passes
+(39.1s), covering actual product and saved Default/Dark/Desert role paint and
+Design two isolation. Test-only JSON import and literal-primary assertion errors
+were corrected without weakening application checks; all failure receipts remain.
+Evidence /tmp/controls-card-colours-*.log and browser folders. Scoped preparation,
+source/reader/link/whitespace review pass. README skill guided the small current
+usage/precedence correction. No full regression/shared build/Git operation.
+Live review http://localhost:5189/controls; manual visual/AT acceptance separate.
+
+2026-11-18 click-focus follow-up: added Show focus rings on click in the Controls
+left menu, initially off. Pointer/programmatic selection rings are optional;
+keyboard events always restore visible semantic focus. External blur resets the
+visible baseline. No focus removal, prevented native events, hover/border changes,
+exported setting or shared component/CSS modification. README skill guided the
+brief preview-only behaviour description; source/reader review passes.
+
+Scoped preparation/whitespace and three Chromium cases pass (23.0s): off/on/off
+click rings, external-focus return, keyboard Tab/Enter, panel close/open focus,
+input retention and shell/narrow geometry. Evidence:
+/tmp/controls-click-focus-preparation.log and /tmp/controls-click-focus-browser.log.
+No unchanged colour/font suite or shared rebuild, commit or push. Manual AT and
+visual acceptance remain separate. Live http://localhost:5189/controls.
+
+2026-11-18 catalogue foundations roadmap and first layout slice: recorded the
+P0–P4 plan under design governance, paused the unfinished fifty-template Controls
+editor, and added shared Box/Flex/Container/Section, responsive Grid props, named
+breakpoints, generated spacing CSS, bounded spacing/scaling and session/ZIP
+support. Product values remain product-owned; local drafts/inspection settings
+are not exported. README skill guided public API and app usage explanations.
+
+Layout lab consumes selected colours across frame/header/menu/canvas, with real
+borders and alternating palette fills. Corrected fixed-colour header leaks
+revealed by Dark checks. Review follow-up replaces fixed counts with complete
+rows through24 columns for Box/Flex/Grid; adds a noninteractive24-track guide,
+exact480×720–3840×1600 presets/custom dimensions, visual fit scaling and independent
+0–200px physical gutters. A constant iframe receives React context and CSS only;
+these inspection options do not change exported contracts or product defaults.
+Live http://localhost:5189/?layout=primitives.
+
+Shared build/public types, seven layout/session tests, nine bundle/runtime tests,
+six boundary tests and ownership/negative fixtures pass. Preview source types and
+scoped preparation/whitespace pass. Three geometry/save/columns browser cases pass;
+an interrupted numeric-label locator was fixed with explicit names, then the two
+remaining viewport/theme cases passed. Raw framed-Dark axe has zero violations
+and one incomplete contrast rule (eleven scrolled/clipped sidebar labels/short
+outputs); ordinary three-theme scans have zero violations/incomplete results.
+Manual/AT, real zoom, forced colours/other browsers remain unverified. Full preview
+test-project tsc still reports seventeen pre-existing undefined geometry variables
+in paused controls.spec.ts143–160; no suppressions added. Evidence:
+/tmp/layout-viewport-preparation.log, /tmp/layout-viewport-final-preparation.log,
+/tmp/layout-viewport-browser.log, /tmp/layout-viewport-browser-final.log and raw
+/tmp/layout-viewport-browser-final/. The detailed ledger and remaining phases are
+in catalogue-foundations-and-controls.md. P1 acceptance stays open; Spacing &
+Surfaces and expanded Controls are not delivered.
+
+User explicitly requested a sub-agent for named-colour HEX placement. The agent
+changed only NamedColoursPage.tsx, named-colours.css and named-colours.spec.ts.
+HEX copy buttons sit directly on swatches; public contrastRatio chooses the higher
+black/white ratio and preserves it through hover/focus. Eight browser cases pass;
+seven axe reports have zero violations/incomplete results. Actual boundary greys,
+clipboard, lazy filters and narrow text-growth reflow were covered. Reviewed
+desktop capture. Evidence /tmp/named-colour-contrast-preparation.log,
+/tmp/named-colour-contrast-browser.log and /tmp/named-colour-contrast-browser/.
+Live http://localhost:5189/colour/named-colours. No Git publication, deployment,
+dependency installation or broad font matrices.
+
+2026-11-18 P2 first Spacing & Surfaces slice delivered for review at
+http://localhost:5189/surfaces. Shared surfaces policy, Surface card/menu container
+and native Divider consume the existing palette, spacing scale and lighting API.
+Left navigation exposes spacing/scaling, border, radius, divider, shadows and
+content card. Live local drafts use independent explicit Save/Reset; validated
+surface settings persist per product/design/preset and travel in saved-only ZIPs.
+Failed storage preserves saved baselines. Saved typography/colours apply to the
+page. Controls now consumes the shared card while retaining its named section.
+Other app-local cards, interactive overlays and further surface families remain
+the next slices; imported optional surfaces are supported without a catalogue
+runtime dependency. No claim of full brochure surface migration.
+
+Lighting controls moved to ShadowSettings/new page; removed standalone
+ShadowsPage.tsx and shadows.css. Public shadow code/classes and session keys are
+preserved; /shadows redirects to /surfaces?section=shadow. Explicit ShadowScope
+local mode fixes imported defaults masking preview lighting. Existing action
+editor callers and Showcase use that explicit boundary. Obsolete shadow cases
+depending on the previously retired Controls editor were replaced with current
+lighting/session/blend proof; action-state acceptance remains P3 work.
+
+Shared build, full shared/public types and full preview types pass; corrected
+the17 existing Controls geometry type errors with validated fixed-tuple indexing,
+without suppressions.15 focused units, ownership/9 negative fixtures and6 package
+boundaries pass.6 unique surface/lighting cases,4 final Controls cases and2 layout
+geometry/theme cases pass across retained scoped runs. Final surface Default/
+Dark/Desert axe reports each have0 violations/0 incomplete groups. Card gap now
+uses the composition layer, avoiding extra typography margins; Edit content card
+reopens hidden settings and focuses properties. Screenshots reviewed. Manual/AT,
+actual zoom/forced colours/other browsers and prior P1/button issues stay open;
+not AA certification. Earlier failures/receipts are retained, not baselined.
+
+Evidence /tmp/surfaces-contract-complete.log, /tmp/surfaces-ownership-complete.log,
+/tmp/surfaces-boundaries-complete.log, /tmp/surfaces-browser-complete.log,
+/tmp/surfaces-controls-complete.log, /tmp/surfaces-consumers-browser.log, associated
+raw browser folders and /tmp/surfaces-*-types-complete.log. Scoped preparation
+passes after correcting an exact-file argument; no unrelated font/colour matrices.
+README skill guided the public Surface API and current app save/migration notes;
+source/reader review and120 file links pass. Registered scoped checks; renamed
+the duplicate primitive check to design:layout:primitives:check so the existing
+direction-layout command is no longer overwritten. No dependency, product-default,
+Git or deployment mutation. Full P2 and expanded Controls remain unfinished.
+
+2026-11-20 Forms: added Text Area and Simple Select entries with shared global
+form inheritance, live drafts and explicit Save/Reset/session/ZIP settings.
+Shared field-elements owns closed bounded textarea dimensions/auto-grow and
+dropdown arrow/search/surface/divider/option-state appearance. Native Select
+API is retained; SimpleSelect supplies top-layer popup, keyboard/search/cancel,
+disabled-option guards and native form value/required/reset handling. No new
+dependencies. Text values and option choices remain specimen/application state.
+
+User review corrections: TextArea now supports1–24 grid spans through FieldBox
+kind=textarea, default24/full width, without the old character-width cap or
+global half-width ceiling. Existing saved character/vw requests are preserved;
+choose Grid spans in Width unit to switch. SimpleSelect now supplies focus/open/
+filled state to the shared in-field/floating/disappearing label frame; no
+separate label row or downward animation. Excluded popup search from inset and
+bottom-border entry resets, preserving its opaque themed background/boundary.
+Sticky-search scroll padding prevents highlighted options hiding behind it.
+
+Shared build and three final focused field-contract cases pass (0fail/skip),
+following scoped preparation. Earlier preview source types pass; no broad
+suite rerun. Live assertions verify growth/shrink/bounds, settings save/reload,
+selection/search/cancel/disabled, dark RTL/mobile geometry and exact three-defect
+reproduction:24 spans100% /12 spans48.99%, single-row55px label shell, floating
+filled label retained after blur, opaque white search during scroll,0page errors.
+Six dark option reading ratios are10.15–16.51:1. Shared/consumer browser/type
+fixtures extended; not separately run as full suites. Manual AT/OS high-contrast,
+zoom and other-browser acceptance remain open; no WCAG certification claim.
+README skill guided the source-backed public API note and legacy/native limits.
+Evidence /tmp/forms-three-fixes-{build,contract,preparation}.log,
+/tmp/forms-elements-preview-types-final.log, /tmp/forms-three-fixes-final.png,
+/tmp/forms-select-mobile-final.png and /tmp/forms-select-dark-rtl-mobile.png.
+The existing preview remains at http://localhost:5189/forms. No server restart,
+Git publication, dependency installation, deployment or product-default change.

@@ -4,7 +4,7 @@ id: product.design.checks.readme
 version: 1
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-09"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -24,6 +24,10 @@ consumption. No wrapper publishes, deploys or installs tools.
 
 | Command owner | Runs |
 | --- | --- |
+| check-shell/script.sh | Closed shell policies, recipes/freshness, selected product-v6 compilation and shared package boundaries. |
+| check-shell-browser/script.sh | Layout-lab shell fractions, panels, RTL, content retention, keyboard use and narrow-screen accessibility. |
+| check-region/script.sh | Region schemas/runtime, selected compilation, generation freshness and package boundaries; no font assessment matrix. |
+| check-region-browser/script.sh | Real iframe viewport, growth/scrolling, safe messages and accessibility in the region lab. |
 | check-package/script.sh | Shared package build/typecheck and its small runtime/boundary suite. |
 | check-catalogue/script.sh | Catalogue generation freshness, public build and catalogue boundaries. No full assessment matrix. |
 | check-preview/script.sh | Catalogue product typecheck/build through its public app module. |

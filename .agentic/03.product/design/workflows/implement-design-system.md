@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.workflow.implementation
-version: 5
+version: 7
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -30,6 +30,56 @@ this workflow or its standards. The user's task defines write and execution
 authority; this workflow does not grant Git or deployment approval.
 
 ## Required context and boundaries
+
+For configurable building blocks and named-variant boundaries follow
+[capability authoring v1](../standards/capability-authoring.v1.md). Its panel
+pilot groups contracts by catalogue family and reuses runtime validation;
+it does not imply editor integration or a completed authoring service.
+
+For the catalogue foundations/surfaces/controls sequence follow the
+[active phased plan](../plans/implementation/catalogue-foundations-and-controls.md).
+Implement shared contracts before authoring-page controls. Apply its explicit
+draft/save boundaries; do not resume the paused fifty-template editor ahead of
+Layout Foundations and Spacing & Surfaces. The layout-props section of the
+existing layout standard owns the new reusable primitives.
+For shared surface appearance and the consolidated editor follow
+[surfaces v1](../standards/surfaces.v1.md). Reuse the existing spacing and shadow
+contracts. Its approved colour-editor section and the linked catalogue colour
+selection rule apply to new element/property editors, including later controls.
+
+For direction-led page layouts and their combined showcase use the direction
+section of [layout foundations](../standards/layout-foundations.v1.md) and its
+[tracker](../plans/implementation/direction-layout-showcase-v1.md). Keep allowed
+creative choices separate from invariant structure and application behaviour.
+
+For application-shell compositions read [shell layout](../standards/application-shell.v1.md)
+and its [tracker](../plans/implementation/application-shell-v1.md). Keep shell
+geometry separate from navigation/modal interactions and preserve legacy schemas.
+
+For region/template sizing read [region sizing](../standards/region-sizing.v1.md)
+and its [tracker](../plans/implementation/region-sizing-v1.md). Keep layout v1
+unchanged and prove viewport rules with a real independent viewport.
+
+For colour work read [colour foundations](../standards/colour-foundations.v1.md)
+and its [tracker](../plans/implementation/colour-foundations-v1.md). Use the
+separate colour checks rather than unchanged font/profile matrices.
+For component-specific role/offset combinations, apply the colour standard's
+component contrast relationships after theme resolution. Reuse its resolver and
+declare the component's actual adjacent surfaces; picker validity alone is not
+contrast acceptance. Prove rendered states and preserved saved requests.
+For direction-led colour v3, research/reference the palette families before
+generation; prove Historical/Futuristic first, then complete19 directions. Use
+accepted-anchor mapping and requested/resolved provenance, not more global hue
+offset tuning. Follow the colour standard's explicit version/migration boundary.
+For v4 composition coverage, retain that first family decision; author twelve
+approved variants per direction and run the compiler's duplicate/separation gate
+before output writes. Use its existing colour proof, not the unchanged font matrix.
+
+For every design slice, apply the [accessibility standard](../standards/accessibility.v1.md).
+Record applicable criteria, affected states, automated evidence and outstanding
+human review in the owning plan. Use the existing scoped checks; scanner success
+alone is not conformance. The initial [baseline tracker](../plans/implementation/accessibility-baseline-v1.md)
+records the brochure implementation and its remaining review requirements.
 
 Read the current chat's recorded worktree/session, the applicable implementation
 tracker, the [layout standard](../standards/layout-foundations.v1.md), the
@@ -84,7 +134,10 @@ review contract does not replace existing typography recipes or approve their fi
    work; document-only work can proceed with no runtime predicate change.
 3. Decide whether the request changes a shared contract, a design value, a
    composition or only inspection chrome. Update its narrow owner and use the
-   existing rule pack's applicable checks.
+   existing rule pack's applicable checks. Apply the layout standard's
+   presentation-ownership section: name node owners and coordination interfaces
+   before changing geometry; run the existing design ownership guard and its
+   negative fixtures for affected shared code.
 4. Implement the smallest connected change: source data and validation,
    deterministic generation, public React/CSS API, then its actual consumer.
    Browser code consumes generated artifacts; design identity is selected at

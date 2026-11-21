@@ -1,0 +1,144 @@
+{
+  "direction": "emotional",
+  "intent": "Atmospheric coloured surfaces and a lyrical relationship between adjacent hues.",
+  "watchFor": "Emotional response depends on audience and content; intensity is not a measured feeling.",
+  "recipes": [
+    {
+      "id": "emotional--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Build a cohesive tonal atmosphere without competing points of attention. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "emotional--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Let neighbouring colour produce a gentle supporting wash rather than a second hero. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "emotional--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a small contrasting invitation inside an otherwise cohesive palette. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "emotional--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Soften the accent into a tender editorial detail, not a bright notification. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "emotional--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Let one invitation glow more strongly while the reading area stays settled. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "emotional--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Wrap the story in the primary colour and adapt foregrounds instead of dimming the words. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "emotional--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "emotional",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "emotional--quiet",
+      "label": "Intimate ink",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Atmospheric coloured surfaces and a lyrical relationship between adjacent hues. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.1495,
+        "secondaryChroma": 0.13,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": -45,
+        "referenceHue": 25,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "emotional--tinted",
+      "label": "Atmospheric wash",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Atmospheric coloured surfaces and a lyrical relationship between adjacent hues. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.1955,
+        "secondaryChroma": 0.17,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": -45,
+        "referenceHue": 25,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "emotional--contrast",
+      "label": "Expressive invitation",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Atmospheric coloured surfaces and a lyrical relationship between adjacent hues. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.23,
+        "secondaryChroma": 0.2,
+        "neutralChroma": 0.025,
+        "secondaryHueOffset": -45,
+        "referenceHue": 25,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.field-specimen-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;}
+.controls-specimen>.ds-fields>header {max-inline-size:72rem;margin-inline:auto;}
+.field-inspect-target {position:relative;display:block;min-inline-size:0;inline-size:100%;}
+.field-inspect-visual {display:block;}
+.field-inspect-trigger {position:absolute;inset:0;inline-size:100%;block-size:100%;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;}
+.field-inspect-trigger:hover {outline:none;}
+.field-inspect-trigger:focus-visible {outline:2px solid var(--ds-colour-focus-ring,Highlight);outline-offset:6px;}
+.project-form {display:grid;gap:1.25rem;max-inline-size:44rem;min-inline-size:0;}
+.project-form h2,.project-form p {margin:0;}
+@media(max-width:40rem){.field-specimen-grid{grid-template-columns:minmax(0,1fr);}}

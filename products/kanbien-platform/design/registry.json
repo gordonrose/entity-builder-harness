@@ -4,6 +4,12 @@
  "defaultDesign":"kanbien-default",
  "designs":[
   {"id":"kanbien-default","label":"Kanbien — clear product","source":"designs/kanbien-default.json"},
-  {"id":"kanbien-editorial","label":"Kanbien — expressive editorial","source":"designs/kanbien-editorial.json"}
+  {"id":"kanbien-editorial","label":"Kanbien — expressive editorial","source":"designs/kanbien-editorial.json"},
+  {"id":"kanbien-minimalist","label":"Minimalist — quiet clarity","source":"designs/kanbien-minimalist.json"},
+  {"id":"kanbien-authoritative","label":"Authoritative — institutional confidence","source":"designs/kanbien-authoritative.json"},
+  {"id":"kanbien-historical","label":"Historical — manuscript and folio","source":"designs/kanbien-historical.json"},
+  {"id":"kanbien-futuristic","label":"Futuristic — extended systems","source":"designs/kanbien-futuristic.json"},
+  {"id":"kanbien-playful","label":"Playful — storybook colour","source":"designs/kanbien-playful.json"},
+  {"id":"kanbien-romantic","label":"Romantic — lyrical garden","source":"designs/kanbien-romantic.json"}
  ]
 }

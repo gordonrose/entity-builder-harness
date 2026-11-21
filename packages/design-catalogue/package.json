@@ -9,8 +9,32 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
+    "./fields": {
+      "types": "./dist/fields/index.d.ts",
+      "default": "./dist/fields/index.js"
+    },
     "./compiler": "./02.resolvers/productDesigns.ts",
-    "./font-licenses.txt": "./01.tokens/generated/font-licenses.txt"
+    "./font-licenses.txt": "./01.tokens/generated/font-licenses.txt",
+    "./colour": {
+      "types": "./dist/colour/index.d.ts",
+      "default": "./dist/colour/index.js"
+    },
+    "./regions": {
+      "types": "./dist/regions/index.d.ts",
+      "default": "./dist/regions/index.js"
+    },
+    "./layouts": {
+      "types": "./dist/layouts/index.d.ts",
+      "default": "./dist/layouts/index.js"
+    },
+    "./shells": {
+      "types": "./dist/shells/index.d.ts",
+      "default": "./dist/shells/index.js"
+    },
+    "./palettes": {
+      "types": "./dist/colour/palettes/index.d.ts",
+      "default": "./dist/colour/palettes/index.js"
+    }
   },
   "sideEffects": [
     "**/*.css"
@@ -21,10 +45,11 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.check.json",
     "typecheck:product": "tsc -p tsconfig.product-check.json",
-    "test": "tsx --tsconfig tsconfig.check.json --test tests/tokens.test.ts tests/components.test.tsx tests/typography.test.tsx tests/brand-profiles.test.tsx tests/font-assets.test.ts tests/art-direction.test.ts tests/calibration.test.tsx tests/font-curation.test.tsx tests/font-personality.test.ts tests/font-candidates.test.ts tests/brand-role-retirement.test.tsx tests/font-geometry.test.ts",
+    "test": "tsx --tsconfig tsconfig.check.json --test tests/tokens.test.ts tests/components.test.tsx tests/typography.test.tsx tests/brand-profiles.test.tsx tests/font-assets.test.ts tests/art-direction.test.ts tests/calibration.test.tsx tests/font-curation.test.tsx tests/font-personality.test.ts tests/font-candidates.test.ts tests/brand-role-retirement.test.tsx tests/font-geometry.test.ts tests/field-templates.test.ts",
     "test:boundaries": "node --test tests/package-boundaries.test.mjs",
     "check": "npm run tokens:check && npm run build && npm run typecheck && npm test && npm run test:boundaries",
-    "watch": "tsc -p tsconfig.json --watch"
+    "watch": "tsc -p tsconfig.json --watch",
+    "prebuild": "npm run build --workspace @kanbien/colour-catalogue"
   },
   "peerDependencies": {
     "react": "^19.3.1"
@@ -274,6 +299,7 @@
     "@fontsource/yeseva-one": "5.3.0",
     "@fontsource/zen-dots": "5.3.0",
     "@fontsource/zen-tokyo-zoo": "5.3.0",
-    "@fontsource/zilla-slab": "5.3.0"
+    "@fontsource/zilla-slab": "5.3.0",
+    "@kanbien/colour-catalogue": "0.0.0"
   }
 }

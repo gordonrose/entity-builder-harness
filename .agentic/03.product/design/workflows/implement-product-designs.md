@@ -4,7 +4,7 @@ id: product.design.workflow.product-design-composition
 version: 1
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-07"
+updated_on: "2026-11-15"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture, agentic]
@@ -22,6 +22,29 @@ browser frontend composition. This is not the server-runtime bootstrap workflow
 and does not grant deployment, Git publication or backend feature authority.
 
 ## Required context
+
+For named ZIP preset portability follow the portable-settings section of
+[product-owned designs](../standards/product-owned-designs.v1.md) and the named
+bundle milestone in the migration tracker. Keep archive tooling separate from
+runtime imports and prove actual preview/brochure transfer, not just ZIP creation.
+
+For independent named-colour/classification/palette tooling use
+`packages/colour-catalogue` and `apps/design-system-preview/src/colour`; the extraction inventory
+and compatibility obligations are in the existing migration tracker. The preview
+consolidation and session Save/Reset boundary are owned by product-owned designs;
+the separate colour-preview app and reference-palette UI are retired. Keep
+design-specific direction/theme recipes with design-catalogue and generic
+conversion/rendering with design-system. Use their existing scoped colour checks.
+
+For colour compilation use the [colour standard](../standards/colour-foundations.v1.md).
+Migrate explicit source versions, retain colourless v1 compatibility and selected
+provenance. Use colour checks and real product consumption, not font matrices.
+
+Apply the [accessibility standard](../standards/accessibility.v1.md) to selected
+product configurations, app composition and temporary inspection chrome. Preserve
+content/focus on configuration changes and add proof at the responsible owner.
+Use its [baseline tracker](../plans/implementation/accessibility-baseline-v1.md)
+for the first brochure acceptance evidence and remaining manual review.
 
 Read [product-owned designs](../standards/product-owned-designs.v1.md), the
 [existing design workflow](implement-design-system.md), applicable layout and

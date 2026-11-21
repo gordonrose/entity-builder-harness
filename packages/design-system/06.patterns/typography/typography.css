@@ -20,8 +20,8 @@
   .ds-design[data-ds-typography] .ds-type--heading-1 { font-size: min(var(--ds-type-size), 2.5rem); }
   .ds-design[data-ds-typography] .ds-type--heading-2 { font-size: min(var(--ds-type-size), 2rem); }
 }
-.ds-quote { padding-inline-start: var(--ds-typography-quote-padding); }
-.ds-code-block { overflow-x: auto; padding: var(--ds-typography-code-padding); white-space: pre; overflow-wrap: normal; }
+.ds-quote { padding-inline-start: var(--ds-typography-quote-padding); margin-inline: 0; border-inline-start: 2px solid var(--ds-colour-border-control,currentColor); }
+.ds-code-block { overflow-x: auto; padding: var(--ds-typography-code-padding); white-space: pre; overflow-wrap: normal; background:var(--ds-colour-surface-section,Canvas);color:var(--ds-colour-text-primary,CanvasText);border:1px solid var(--ds-colour-border-control,currentColor);border-radius:var(--ds-surface-radius,0); }
 .ds-code-block > code { font: inherit; }
 .ds-code-block:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .ds-list-scope {

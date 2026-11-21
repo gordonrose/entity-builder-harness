@@ -1,0 +1,16 @@
+{
+  "version": "pair-first-v1",
+  "calibrationStatus": "experimental-unvalidated",
+  "sampling": {"dominants": 96, "companions": 256, "pairShortlist": 72, "alternatives": 4, "lightnessCell": 0.1, "chromaCell": 0.04, "hueCell": 30},
+  "minimumPairDistance": 0.18,
+  "alternativeDistance": 0.10,
+  "accent": {"minimumDistance": 0.13, "vividChroma": 0.14, "restrainedBaseChroma": 0.10, "chromaLift": 0.06, "hueChroma": 0.10, "hueSeparation": 55, "lightnessSeparation": 0.20},
+  "recipes": [
+    {"id":"neutral-anchor","label":"Light neutral + dark anchor","lightL":[0.88,1],"lightC":[0,0.035],"darkL":[0.12,0.43],"darkC":[0,0.14],"lightnessGap":0.42,"hueGap":[0,180]},
+    {"id":"soft-deep","label":"Soft tint + deep colour","lightL":[0.72,0.95],"lightC":[0.025,0.105],"darkL":[0.16,0.48],"darkC":[0,0.14],"lightnessGap":0.30,"hueGap":[0,180]},
+    {"id":"deep-tonal","label":"Deep colour + light tonal partner","lightL":[0.62,0.88],"lightC":[0.035,0.16],"darkL":[0.16,0.45],"darkC":[0.03,0.16],"lightnessGap":0.28,"hueGap":[0,50]},
+    {"id":"colour-pale","label":"Strong colour + pale neutral","lightL":[0.88,1],"lightC":[0,0.06],"darkL":[0.42,0.76],"darkC":[0.12,0.4],"lightnessGap":0.18,"hueGap":[0,180]},
+    {"id":"deep-bright","label":"Deep colour + bright related colour","lightL":[0.65,0.88],"lightC":[0.10,0.4],"darkL":[0.25,0.54],"darkC":[0.10,0.4],"lightnessGap":0.22,"hueGap":[0,85]},
+    {"id":"contrasting-hues","label":"Two contrasting hues","lightL":[0.50,0.90],"lightC":[0.09,0.4],"darkL":[0.25,0.70],"darkC":[0.09,0.4],"lightnessGap":0.16,"hueGap":[65,170]}
+  ]
+}

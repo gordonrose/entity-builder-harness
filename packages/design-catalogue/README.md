@@ -4,7 +4,7 @@ id: product.design.catalogue-package.readme
 version: 5
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-18"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -17,6 +17,169 @@ used_by:
 -->
 
 # Design authoring catalogue
+
+For named, reproducible three-colour suggestions by category, feeling, era and
+occasion, see the [catalogue palette generator](../colour-catalogue/colour/palettes/README.md).
+It is separate from existing product colour recipes. Run `npm run design:palettes:preview`
+from the repository root to build its index and open the comparison page.
+
+## Named-colour reference collection
+
+Independent colour data and palette tools now live in [colour-catalogue](../colour-catalogue/README.md). Existing classifier/palette function exports remain compatibility delegates. Import JSON assets from `@kanbien/colour-catalogue` subpaths; their old exports are retired.
+
+## Selection-control starting templates
+
+To try a different radio, checkbox or closed select appearance without adjusting
+every slider, import `fieldTemplates` from `@kanbien/design-catalogue/fields`.
+[fields/index.ts](fields/index.ts) implements this browser-safe export and the
+`FieldTemplate` and `SelectionFieldKind` types. The readonly registry has25
+named entries for each of radio, checkbox and select:75 total. Each entry has an
+ID, label, structural family and validated `FieldAppearance`; there are no alternative components,
+source-file reads or remote assets. The private recipe builder supplies complete
+geometry/size/symbol/motion defaults and validates them with the existing shared
+field contract. Each compiled appearance is frozen.
+
+These replace the earlier colour/size-heavy presets with structural families:
+layered cut-out/inset/raised indicators, actual SVG stroke marks, stamp/paper/
+bracket constructions, selectable rows/cards/tiles/segments, and distinct select
+triggers plus plain/divided/soft/rich/grid open menus. fieldTemplates remains the
+owner of recipes; the shared renderer implements the construction vocabulary.
+Old saved resolved values still work; template IDs were never stored in ZIPs.
+
+Original constructions draw on [Uiverse's visual experiments](https://uiverse.io/),
+[Radix radio-card anatomy](https://www.radix-ui.com/themes/docs/components/radio-cards)
+and [checkbox cards](https://www.radix-ui.com/themes/docs/components/checkbox-cards).
+Open-menu mechanics follow [MDN's native customizable select guide](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select).
+Sources reviewed2026-11-18; no third-party component snippets were copied.
+
+For example, an authoring application can choose the radio entry whose ID is
+`target` and put its appearance in `policy.elements.radio`. That recipe enables
+radioRing, uses a1.5rem control, a dot0.3 times its width and a separate ring0.8
+times its width. Checked paint uses the current raised surface and primary text
+roles. Shared FieldsScope renders it; the catalogue does not own radio semantics.
+Replace that kind's previous appearance rather than merging it, to clear old
+per-kind rings, colours and motion. Unassigned colour roles still inherit shared
+design settings. Other kinds and entered form values are not replaced.
+
+The preview's [Fields page](http://localhost:5189/fields) offers Starting template
+when editing one of those three kinds. Selection is a live draft, then all existing
+part/colour/size controls remain available. Further edits show Custom / current
+settings. Choosing a template while editing shared defaults switches to its
+specific kind. Save to design persists the resulting values, not a template ID;
+ZIPs and downstream consumers therefore need no catalogue dependency. Reset
+restores the saved values, not a hardcoded template. Nothing changes merely by
+opening the menu, and product source defaults are not rewritten.
+
+Templates keep native radio/checkbox/select behaviour, focus, reduced-motion and
+forced-colour handling. Select interactions stay browser-owned; enhanced popup
+styling requires native customizable-select support and otherwise falls back.
+Searchable combobox behaviour is not added by choosing a menu template. Colour pairs
+are semantic roles from the current design, not fixed HEX colours; arbitrary
+custom palettes still require contrast review. Templates are starting proposals,
+not a claim of visual approval or accessibility certification. The shared
+[field guide](../design-system/07.components/Fields/README.md) explains controls
+and bounds. [Template tests](tests/field-templates.test.ts) cover count, distinct
+resolved values, validation, determinism and replacement. The existing catalogue
+test command includes them; preview fields.spec.ts covers live/save/export use.
+
+## Complete colourway trial
+
+Slate/copper is the first complete Neutral colourway, with authored Default, Dark
+and Desert sets. It does not replace direction-led recipes, cover every primary
+seed or change other directions. Its [source](01.tokens/06.colour/colourways/neutral-slate-copper.json)
+owns intent, compact accent usage, source-review cues/limits and all28 role values
+per theme. GOV.UK/Adobe inform role ownership and purposeful usage; these HEX
+values are our proposals, not copied branding or scientific fit scores.
+
+[buildColourways.ts](02.resolvers/buildColourways.ts) implements colourwaySource
+(read/validate the single registered source) and buildColourways(mode), default
+check. All themes use the [shared contract](../design-system/colour/README.md#complete-authored-colourways).
+It strips references and emits [colourways.ts](01.tokens/generated/colourways.ts);
+labels/intent/usage stay for authoring UI. npm run design:colourway:tokens writes;
+:check only checks freshness. Invalid/stale data uses safe colour.reference/
+output.stale errors. Never hand-edit generated data. No old palette/font
+regeneration is part of this command.
+
+The public @kanbien/design-catalogue/colour entry forwards colourways. The showcase
+constructs a shared runtime definition without authoring metadata. Production
+products instead explicitly select source-v8. This example is a source projection:
+
+```json
+{"colour":{"recipe":"neutral--slate-copper","version":1,"theme":"light"}}
+```
+
+V8 retains v7's layoutTreatment, regions/shells and explicit three-theme declarations;
+typography/colour/layout directions must agree. Its colour object has no primary
+or secondary fields. Compilation emits only the selected runtime set in colours.ts,
+exact role CSS and manifest-v5 provenance—not labels, source URLs or other sets.
+Earlier outputs remain unchanged; existing brochure products have not opted in.
+See the [compiler guide](02.resolvers/README.md) for write/failure behaviour.
+
+The showcase defaults to this set for Neutral. Fixed sets hide seed controls and
+explain why; choosing a generated pairing restores those inputs. A compact copper
+label and primary/secondary in-page links demonstrate actual role proportions.
+These links navigate the story, rather than pretending to save or submit data.
+
+The [trial tracker](../../.agentic/03.product/design/plans/implementation/colour-foundations-v1.md)
+records evidence. npm run design:colourway:check covers validation, selected
+compilation and old-output preservation; design:colourway:browser covers painting,
+theme/state retention and full-page responsive scans. Neither proves artistic fit.
+
+[Direction-led layouts](layouts/README.md) provide19 registered directions with
+Editorial/Campaign variants, per-direction allowed values and selected product-v7
+compilation. The browser-safe layouts entry supports the combined showcase;
+production apps consume only their own compiled definitions.
+
+## Shell templates
+
+The current catalogue product registers Dashboard and Editorial recipe version4.
+Dashboard adds a third panel and an explicit panelOrder; each panel independently
+selects side, width and squeeze/overlay. Ordered bands and overlap-neighbour rules
+are checked by the shared contract. Workspace is retired from current lab choices,
+not deleted from version history. Nine earlier v1-v3 records remain unchanged;
+two v4 records bring the generated total to eleven. No brochure selection changes.
+
+[shell-templates.json](01.tokens/07.layout/shell-templates.json) owns Workspace,
+Editorial and Dashboard layout presets. Their labels, descriptions and allowed
+override fields are catalogue metadata, not shared rendering code. Policies use
+the [shared shell contract](../design-system/06.patterns/ApplicationShell/README.md).
+
+[validateShellTemplates/selectShellTemplate](01.tokens/schema/shell-templates.schema.ts)
+validate the source and a product's template/version/overrides selection. Allowed
+top-level overrides are bars, sides, mainMinimum and sideMinimum, plus panelOrder
+for v4; replacing bars
+or sides requires its complete closed map. Shared validation checks values and
+the aggregate reflow budget. Unknown versions/fields reject before output writes.
+[buildShellTemplates](02.resolvers/buildShellTemplates.ts) validates all presets
+then deterministically creates generated/shell-templates.ts. `npm run
+design:shell:tokens` writes; `npm run design:shell:tokens:check` only checks freshness.
+The browser-safe public `@kanbien/design-catalogue/shells` entry forwards these
+generated templates and ShellTemplate type, with no Node/source JSON imports.
+
+Product-design-v6 adds a shells map to v5. For example, selecting
+`workspace:{template:"dashboard",version:1,overrides:{mainMinimum:"24rem"}}`
+emits only Dashboard's checked literal policy under role workspace, plus selection
+provenance in the manifest. Existing source versions and product outputs remain
+unchanged. The catalogue product registers the two current authoring presets; the
+Kanbien brochure is intentionally not migrated to shells in this slice.
+
+## Region templates
+
+[`07.layout/region-templates.json`](01.tokens/07.layout/region-templates.json)
+authors seven proposed sizing recipes; [semantic values](01.tokens/02.semantic/region-sizing.tokens.json)
+supply literal lengths. [Validation/selection](01.tokens/schema/region-templates.schema.ts)
+delegates policy checking to shared contracts and permits only each template's
+declared numeric/dimension overrides. Mode, viewport basis, aliases and unknown
+parameters cannot be product overrides.
+
+`npm run design:region:tokens` runs [buildRegionTemplates](02.resolvers/buildRegionTemplates.ts)
+to validate every source before generating region-templates.ts. The `:check`
+variant is read-only. `@kanbien/design-catalogue/regions` exposes `regionTemplates`
+and type `RegionTemplate`, through [its browser entry](regions/index.ts), without
+Node/source reads. The catalogue product registers these authoring presets;
+production products compile only selected policies. No font regeneration occurs.
+The [shared guide](../design-system/05.primitives/LayoutRegion/README.md) explains
+sizing, refs, runtime fields, limits and production consumption.
 
 This package owns font families/assets/licences/assessments, spectra and suggested
 recipes. It is not a production app dependency. Shared rendering and generic
@@ -32,7 +195,99 @@ Use this package when a page needs the same 24-track layout under different
 spacing/width configurations. The page supplies content and a named design;
 shared React components render the structure and generated CSS supplies values.
 Typography adds native text/list APIs and its own per-design subset. There are
-no colour families, mode switching or product workflows in this package.
+no backend product workflows in this package. The colour authoring entry below
+adds colour families. All19 directions supply authored dark treatments through
+the separate theme capability, now including warm-light Desert treatments.
+
+## Colour recipes
+
+`@kanbien/design-catalogue/colour` exports `colourCatalogue`: twelve primary
+presets and nineteen directions with three accepted hue families, twelve approved
+compositions and seven proposed version4 pairings each,
+plus their three retained version1 treatments. The six are same-hue, nearby-hue,
+contrasting-accent, muted-accent, high-contrast-accent and inverse-contrast.
+The seventh, **Near-white**, keeps the same direction's hero/accepted colours but
+uses page#FAFAFA, section#F4F4F4 and raised#FFFFFF. Each pairing source explicitly
+supplies those three surfaces; the compiler validates near-white bounds and applies
+them to every candidate/grey fallback without changing the parent source palettes.
+Its ID is `direction--near-white`, version4. Its Default/raw policy is light-only;
+its explicit Dark wrapper uses that direction's near-black treatment. Products can
+explicitly select it through their existing source-v2 colour configuration; current
+product selections are unchanged. Shared validation enforces the light reading
+surfaces; this is not preview-only CSS or another universal colour-to-mood formula.
+`resolveColourSelection(directionId, recipeId, selection)` finds an eligible
+recipe and calls the shared [engine](../design-system/colour/README.md).
+Historical + historical--same-hue + `{primary:"#2563EB",secondary:null,theme:"light"}`
+returns requested blue, resolved#71A286, historical-botanical-blue, families, roles,
+variables and pairs, plus recipe ID/version/direction. Futuristic maps the same
+request to#7D53DB and its dark plasma-blue composition. Optional secondary maps inside the
+selected family; the caller never feeds a resolved primary back as the request.
+Cross-direction/unknown recipes reject. `ColourRecipe`, `ColourDirection` and
+`ResolvedColourSelection` are types, not personality certification.
+
+`availableColourThemes(directionId, recipeId)` returns `light,dark,desert` for all seven
+current pairings across all19 directions and only `light` for retained legacy
+treatments. UI labels light Default. Calling
+`resolveColourSelection` with dark or desert compiles that direction's
+[authored theme set](01.tokens/06.colour/themes.json) into the shared policy-v6
+wrapper, then uses the shared resolver. Unknown themes and legacy Dark/Desert reject.
+Default requests still use the original policy and produce unchanged roles.
+The source's per-family dark surfaces, neutral, primary lightness ceiling and
+highlight/shadow chroma scales become numeric palettes at compilation; no source
+descriptions enter a production product. These are authored proposals, not a
+font/personality reassessment or audience-perception guarantee.
+
+Dark treatment sources are constrained to near-black, softly tinted large
+surfaces by the shared validator. In Dark mode, inverse and high-contrast
+relationships cannot replace page/hero backgrounds with saturated colour fields.
+The theme-set/v2 source additionally has `desert`, exactly three treatments per
+direction: registered `family`, `neutral` equal to page, and `surfaces` containing
+page/section/raised HEX. Those are explicit warm sand/parchment swatches, validated
+after rounding; the hero and accepted colour anchors are inherited unchanged.
+`validateColourThemeSets` in [the schema](01.tokens/schema/colour-themes.schema.ts)
+checks both v1 and v2. `compileColourThemePolicy(base,set,true)` explicitly emits
+the three-theme policy-v6; omitting the third argument retains policy-v5 for
+two-theme product-source-v3 compatibility. Incomplete Desert sources reject.
+`DesertFamilyTreatment` describes these build-time inputs, not runtime metadata.
+The shared [Desert contract](../design-system/colour/README.md#desert-and-explicit-capability-versions)
+owns bounds, inverse precedence and runtime/engine identities.
+The separate surface correction now requires compositions to retain the neutral
+and page/section/raised colours of their declared parent family. For example,
+Neutral's slate-blue variant uses slate paper, not the sibling sage canvas.
+[Catalogue validation](01.tokens/schema/colour-catalogue.schema.ts) rejects each
+cross-family substitution before generation, even if its contrast passes.
+Recompile product outputs to consume this explicit catalogue value correction;
+the shared engine/policy versions and retained legacy recipe values are unchanged.
+
+Author seeds and recipes in [01.tokens/06.colour](01.tokens/06.colour/registry.json).
+`02.resolvers/buildColours.ts` validates complete19-direction Dark sources and
+1596 Dark and1596 Desert preset cases before output writes. Its result reports
+`darkCombinations` and `desertCombinations`;
+missing treatments reject. It also validates2280 Default auto-secondary combinations,
+including1596 distinct v4 role maps. Its internal
+[coverage assessor](02.resolvers/colourCoverage.ts) rejects duplicates and preset
+pairs below the project separation floor before any output write,
+before emitting `01.tokens/generated/colour-recipes.ts`. Run
+`npm run design:colour:tokens` to write; `npm run design:colour:tokens:check` checks
+without writing. This separate generator does not rebuild font data. The preview
+uses the public colour entry; products compile selected results only. The closed
+schema requires all seven pairings per direction and retains known legacy IDs;
+recipe versions must match policy shape. Direction-specific rationale and bounded
+hue/chroma/surface choices are authored heuristics, not personality certification.
+The v4 engine preserves the original24 v1 role values, but new directions no longer
+preserve arbitrary requested hue. [directions/](01.tokens/06.colour/directions/)
+owns57 accepted hue families,228 compositions and source-specific rationale.
+First choose closest accepted family hue; then choose the composition whose
+request hue is nearest inside that family. This preserves restricted hue vocabularies
+while giving every default primary its own approved tone/companion/banner treatment;
+custom inputs follow the same rule. The catalogue envelope is version3.
+[references.json](01.tokens/06.colour/references.json) records URLs, review dates,
+visual cues and limitations. Pairing source policies name direction/strategy;
+the compiler injects validated numeric/HEX candidates, keeping one authoring owner.
+References are contextual inspiration; authored HEX colours are not claimed to be
+extracted from artwork or measured emotional responses. Unpublished version2
+and version3 catalogue selections reject after their explicit v4 migration. Shared legacy v2
+policy compatibility remains separate from catalogue admission.
 
 ## Use the public API
 

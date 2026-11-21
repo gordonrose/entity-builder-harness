@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "rural",
+  "defaultFamily": "rural-woodland",
+  "families": [
+    {
+      "palette": {
+        "id": "rural-woodland",
+        "label": "Woodland and clay",
+        "primaryAnchors": [
+          "#3C6944"
+        ],
+        "secondaryAnchors": [
+          "#687B44"
+        ],
+        "accentAnchors": [
+          "#AD6740"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#3C6944"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials."
+    },
+    {
+      "palette": {
+        "id": "rural-wheat",
+        "label": "Wheat and washed blue",
+        "primaryAnchors": [
+          "#B48738"
+        ],
+        "secondaryAnchors": [
+          "#A96A36"
+        ],
+        "accentAnchors": [
+          "#536D99"
+        ],
+        "neutral": "#EEE0B9",
+        "surfaces": {
+          "page": "#EEE0B9",
+          "section": "#DAC58E",
+          "raised": "#FFF4D6",
+          "banner": "#B48738"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Warm vellum and wheat identity pair with washed blue instead of defaulting to industrial grey."
+    },
+    {
+      "palette": {
+        "id": "rural-clay",
+        "label": "Clay and weathered teal",
+        "primaryAnchors": [
+          "#AC5E40"
+        ],
+        "secondaryAnchors": [
+          "#B28045"
+        ],
+        "accentAnchors": [
+          "#497B77"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#AC5E40"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "rural-clay",
+      "request": "#DC2626",
+      "palette": {
+        "id": "rural-clay-red",
+        "label": "Clay and weathered teal / Earth ink",
+        "primaryAnchors": [
+          "#6E351E"
+        ],
+        "secondaryAnchors": [
+          "#6E4A1C"
+        ],
+        "accentAnchors": [
+          "#007974"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#6E351E"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Earth ink uses a deeper ink-weight primary with clay and weathered teal reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-clay",
+      "request": "#EA580C",
+      "palette": {
+        "id": "rural-clay-orange",
+        "label": "Clay and weathered teal / Weathered timber",
+        "primaryAnchors": [
+          "#86452B"
+        ],
+        "secondaryAnchors": [
+          "#805723"
+        ],
+        "accentAnchors": [
+          "#008881"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#86452B"
+        },
+        "lightness": [
+          0.99,
+          0.908333,
+          0.826667,
+          0.745,
+          0.663333,
+          0.581667,
+          0.5,
+          0.405,
+          0.31,
+          0.215,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.14,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Weathered timber uses a deeper ink-weight primary with clay and weathered teal reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-clay",
+      "request": "#D97706",
+      "palette": {
+        "id": "rural-clay-amber",
+        "label": "Clay and weathered teal / Clay pigment",
+        "primaryAnchors": [
+          "#9F5539"
+        ],
+        "secondaryAnchors": [
+          "#92642B"
+        ],
+        "accentAnchors": [
+          "#009690"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#9F5539"
+        },
+        "lightness": [
+          0.99,
+          0.918333,
+          0.846667,
+          0.775,
+          0.703333,
+          0.631667,
+          0.56,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.16,
+        "shadowChroma": 0.45
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Clay pigment uses a middle-weight pigment primary with clay and weathered teal reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-wheat",
+      "request": "#EAB308",
+      "palette": {
+        "id": "rural-wheat-yellow",
+        "label": "Wheat and washed blue / Field linen",
+        "primaryAnchors": [
+          "#996D17"
+        ],
+        "secondaryAnchors": [
+          "#A36531"
+        ],
+        "accentAnchors": [
+          "#5E89D1"
+        ],
+        "neutral": "#EEE0B9",
+        "surfaces": {
+          "page": "#EEE0B9",
+          "section": "#DAC58E",
+          "raised": "#FFF4D6",
+          "banner": "#996D17"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Warm vellum and wheat identity pair with washed blue instead of defaulting to industrial grey. Field linen uses a middle-weight pigment primary with wheat and washed blue reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-woodland",
+      "request": "#65A30D",
+      "palette": {
+        "id": "rural-woodland-lime",
+        "label": "Woodland and clay / Earth ink",
+        "primaryAnchors": [
+          "#2F5135"
+        ],
+        "secondaryAnchors": [
+          "#4A592F"
+        ],
+        "accentAnchors": [
+          "#9E5020"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#2F5135"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials. Earth ink uses a deeper ink-weight primary with woodland and clay reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-woodland",
+      "request": "#16A34A",
+      "palette": {
+        "id": "rural-woodland-green",
+        "label": "Woodland and clay / Clay pigment",
+        "primaryAnchors": [
+          "#416948"
+        ],
+        "secondaryAnchors": [
+          "#5B6B3B"
+        ],
+        "accentAnchors": [
+          "#B06132"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#416948"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials. Clay pigment uses a deeper ink-weight primary with woodland and clay reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-woodland",
+      "request": "#0D9488",
+      "palette": {
+        "id": "rural-woodland-teal",
+        "label": "Woodland and clay / Field linen",
+        "primaryAnchors": [
+          "#55835C"
+        ],
+        "secondaryAnchors": [
+          "#6B7E47"
+        ],
+        "accentAnchors": [
+          "#C37143"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#55835C"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature",
+        "figma-retro"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials. Field linen uses a middle-weight pigment primary with woodland and clay reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-woodland",
+      "request": "#0891B2",
+      "palette": {
+        "id": "rural-woodland-cyan",
+        "label": "Woodland and clay / Wheat wash",
+        "primaryAnchors": [
+          "#699D71"
+        ],
+        "secondaryAnchors": [
+          "#7C9254"
+        ],
+        "accentAnchors": [
+          "#D58254"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#699D71"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials. Wheat wash uses a lighter illuminated primary with woodland and clay reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-woodland",
+      "request": "#2563EB",
+      "palette": {
+        "id": "rural-woodland-blue",
+        "label": "Woodland and clay / Daylit plaster",
+        "primaryAnchors": [
+          "#7EB887"
+        ],
+        "secondaryAnchors": [
+          "#8EA661"
+        ],
+        "accentAnchors": [
+          "#E89364"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#7EB887"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces and woodland-green identity use clay detail to suggest chosen natural materials. Daylit plaster uses a lighter illuminated primary with woodland and clay reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-clay",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "rural-clay-indigo",
+        "label": "Clay and weathered teal / Herb paper",
+        "primaryAnchors": [
+          "#B86647"
+        ],
+        "secondaryAnchors": [
+          "#A47132"
+        ],
+        "accentAnchors": [
+          "#00A59E"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#B86647"
+        },
+        "lightness": [
+          0.99,
+          0.928333,
+          0.866667,
+          0.805,
+          0.743333,
+          0.681667,
+          0.62,
+          0.495,
+          0.37,
+          0.245,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.18,
+        "shadowChroma": 0.5
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Herb paper uses a middle-weight pigment primary with clay and weathered teal reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-clay",
+      "request": "#9333EA",
+      "palette": {
+        "id": "rural-clay-purple",
+        "label": "Clay and weathered teal / Wheat wash",
+        "primaryAnchors": [
+          "#D27755"
+        ],
+        "secondaryAnchors": [
+          "#B77F3A"
+        ],
+        "accentAnchors": [
+          "#04B5AD"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#D27755"
+        },
+        "lightness": [
+          0.99,
+          0.938333,
+          0.886667,
+          0.835,
+          0.783333,
+          0.731667,
+          0.68,
+          0.54,
+          0.4,
+          0.26,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.2,
+        "shadowChroma": 0.55
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Wheat wash uses a lighter illuminated primary with clay and weathered teal reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rural-clay",
+      "request": "#DB2777",
+      "palette": {
+        "id": "rural-clay-pink",
+        "label": "Clay and weathered teal / Daylit plaster",
+        "primaryAnchors": [
+          "#ED8963"
+        ],
+        "secondaryAnchors": [
+          "#CA8D42"
+        ],
+        "accentAnchors": [
+          "#2BC3BA"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#ED8963"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment supports clay identity and weathered teal, keeping the reading field visibly earthy. Daylit plaster uses a lighter illuminated primary with clay and weathered teal reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

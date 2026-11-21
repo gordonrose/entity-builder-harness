@@ -4,7 +4,7 @@ id: product.design.readme
 version: 8
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -18,6 +18,28 @@ used_by:
 
 # Product design
 
+The active [catalogue foundations and controls plan](plans/implementation/catalogue-foundations-and-controls.md)
+records the current sequence: reusable layout props and breakpoints, then
+Spacing & Surfaces, then control families. It names existing capabilities,
+unfinished work, ownership and acceptance. Use it to resume this work rather
+than treating historical completed lab slices as the remaining roadmap.
+The [surface standard](standards/surfaces.v1.md) owns the first Spacing & Surfaces
+slice and its shared appearance, lighting migration and saved-only capture.
+The [capability standard](standards/capability-authoring.v1.md) and
+[contract guide](../../../packages/design-system/capabilities/README.md) explain
+the first side-panel description, organised by catalogue family. It describes
+existing settings and boundaries; editor/authoring-engine migration is pending.
+
+Independent colour sources, classifications and palette experiments belong to
+[colour-catalogue](../../../packages/colour-catalogue/README.md). The composer and
+named-colour browser now live in [the design preview](../../../apps/design-system-preview/README.md),
+sharing its validated tab-session palette with the combined Showcase. Direction/theme recipes
+remain design-catalogue integrations. The [migration record](plans/migration/product-design-catalogue.md#colour-tool-extraction--2026-11-11)
+defines the compatibility boundary and focused proof.
+
+Reusable height templates follow [region sizing](standards/region-sizing.v1.md)
+and its [implementation tracker](plans/implementation/region-sizing-v1.md).
+
 A page should be able to change its spacing and proportions by selecting a
 design configuration while continuing to use the same React layout components.
 This area governs that separation. Runtime code belongs in
@@ -28,6 +50,25 @@ The first layout implementation is present; its
 automated verification and human review status are recorded in the tracker.
 
 ## Where to start
+
+Direction-led layout choices and the combined typography/colour/layout showcase
+follow the [layout standard](standards/layout-foundations.v1.md#direction-led-page-treatments)
+and [tracker](plans/implementation/direction-layout-showcase-v1.md). The first
+slice provides19 reference directions with Editorial/Campaign treatments, not
+all mixed-spectrum combinations. Review at /showcase in the catalogue app.
+
+For colour families and semantic roles, use the
+[colour standard](standards/colour-foundations.v1.md),
+[recipe template](templates/colour-pairing.md) and
+[tracker](plans/implementation/colour-foundations-v1.md).
+The `/colour` workbench explores twelve seeds and three proposed treatments per
+existing direction; products compile selected light-theme values only.
+
+For accessible foundations, components and real product pages, follow the
+[accessibility standard](standards/accessibility.v1.md) and
+[baseline tracker](plans/implementation/accessibility-baseline-v1.md).
+The standard separates shared/product/app responsibilities and automated proof
+from the human review needed before a conformance claim.
 
 For shared rendering versus catalogue authoring and product-owned browser design
 composition, use [implement-product-designs](workflows/implement-product-designs.md),
@@ -122,6 +163,10 @@ implemented capability.
 
 ## Responsibilities
 
+Reusable application-shell composition is governed by the
+[shell standard](standards/application-shell.v1.md) and
+[implementation tracker](plans/implementation/application-shell-v1.md).
+
 | Area | Responsibility |
 | --- | --- |
 | This README | Explain entry points, ownership and current limits. |
@@ -152,8 +197,10 @@ validation errors and local/browser tests remain in scope; the missing newer
 Core record APIs and adoption machinery are a named follow-up. Do not treat
 the exception as a rule for later chats or as diagnostic compliance evidence.
 
-Layout and typography subsets are implemented. Colour subsets, light/dark modes,
-product workflows, tenant storage and deployment remain outside these slices. Use the existing layer owners for
+Layout, typography and direction-led colours are implemented. The
+[colour plan](plans/implementation/colour-foundations-v1.md) tracks the first
+Historical/Futuristic Default/Dark theme capability and remaining direction
+expansion. Desert, tenant storage and deployment remain outside these slices. Use the existing layer owners for
 those concerns when they enter scope.
 
 ## Optional tools and retired research

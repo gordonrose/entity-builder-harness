@@ -1,0 +1,144 @@
+{
+  "direction": "conventional",
+  "intent": "Familiar restrained accents for the assumed general SaaS category.",
+  "watchFor": "Category familiarity is an assumed baseline, not a measured market frequency.",
+  "recipes": [
+    {
+      "id": "conventional--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Echo a single established house colour with predictable tonal hierarchy. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "conventional--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a conservative neighbouring companion rather than a surprising opposition. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "conventional--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Confine the contrasting colour to a restrained seal or editorial flag. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "conventional--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Treat accent like faded stationery ink, subordinate to the main house colour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "conventional--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a clearly bounded announcement, not a collection of competing badges. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "conventional--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Set a formal coloured cover around readable copy, preserving familiar control roles. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "conventional--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "conventional",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "conventional--quiet",
+      "label": "Established ink",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Familiar restrained accents for the assumed general SaaS category. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.078,
+        "secondaryChroma": 0.0585,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 25,
+        "referenceHue": 250,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "conventional--tinted",
+      "label": "Familiar surfaces",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Familiar restrained accents for the assumed general SaaS category. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.102,
+        "secondaryChroma": 0.0765,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 25,
+        "referenceHue": 250,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "conventional--contrast",
+      "label": "Steady emphasis",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Familiar restrained accents for the assumed general SaaS category. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.12,
+        "secondaryChroma": 0.09,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 25,
+        "referenceHue": 250,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

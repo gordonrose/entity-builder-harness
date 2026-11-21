@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "neutral",
+  "defaultFamily": "neutral-slate",
+  "families": [
+    {
+      "palette": {
+        "id": "neutral-slate",
+        "label": "Slate and copper",
+        "primaryAnchors": [
+          "#355C7D"
+        ],
+        "secondaryAnchors": [
+          "#336E70"
+        ],
+        "accentAnchors": [
+          "#B87538"
+        ],
+        "neutral": "#EEF2F6",
+        "surfaces": {
+          "page": "#EEF2F6",
+          "section": "#DCE5EE",
+          "raised": "#FFFFFF",
+          "banner": "#355C7D"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool paper and copper keep a clear reading hierarchy without a dominant coloured canvas."
+    },
+    {
+      "palette": {
+        "id": "neutral-sage",
+        "label": "Balanced sage",
+        "primaryAnchors": [
+          "#526256"
+        ],
+        "secondaryAnchors": [
+          "#6E704E"
+        ],
+        "accentAnchors": [
+          "#9A586C"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#526256"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Sage-tinted surfaces and a rose counterpoint keep both warm and cool requests restrained."
+    },
+    {
+      "palette": {
+        "id": "neutral-clay",
+        "label": "Quiet clay",
+        "primaryAnchors": [
+          "#9A6249"
+        ],
+        "secondaryAnchors": [
+          "#9A8051"
+        ],
+        "accentAnchors": [
+          "#4F6F8F"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#9A6249"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "neutral-clay",
+      "request": "#DC2626",
+      "palette": {
+        "id": "neutral-clay-red",
+        "label": "Quiet clay / Graphite",
+        "primaryAnchors": [
+          "#59311F"
+        ],
+        "secondaryAnchors": [
+          "#654F25"
+        ],
+        "accentAnchors": [
+          "#266CAA"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#59311F"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition. Graphite uses a deeper ink-weight primary with quiet clay reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-clay",
+      "request": "#EA580C",
+      "palette": {
+        "id": "neutral-clay-orange",
+        "label": "Quiet clay / Slate glaze",
+        "primaryAnchors": [
+          "#73442E"
+        ],
+        "secondaryAnchors": [
+          "#776037"
+        ],
+        "accentAnchors": [
+          "#387DBC"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#73442E"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition. Slate glaze uses a deeper ink-weight primary with quiet clay reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-clay",
+      "request": "#D97706",
+      "palette": {
+        "id": "neutral-clay-amber",
+        "label": "Quiet clay / Mineral print",
+        "primaryAnchors": [
+          "#8F583F"
+        ],
+        "secondaryAnchors": [
+          "#8B7243"
+        ],
+        "accentAnchors": [
+          "#498ECE"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#8F583F"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition. Mineral print uses a middle-weight pigment primary with quiet clay reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-clay",
+      "request": "#EAB308",
+      "palette": {
+        "id": "neutral-clay-yellow",
+        "label": "Quiet clay / Soft paper",
+        "primaryAnchors": [
+          "#AB6C50"
+        ],
+        "secondaryAnchors": [
+          "#A1844F"
+        ],
+        "accentAnchors": [
+          "#5A9FE1"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#AB6C50"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition. Soft paper uses a lighter illuminated primary with quiet clay reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-sage",
+      "request": "#65A30D",
+      "palette": {
+        "id": "neutral-sage-lime",
+        "label": "Balanced sage / Graphite",
+        "primaryAnchors": [
+          "#2A4432"
+        ],
+        "secondaryAnchors": [
+          "#545629"
+        ],
+        "accentAnchors": [
+          "#9F4765"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#2A4432"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Sage-tinted surfaces and a rose counterpoint keep both warm and cool requests restrained. Graphite uses a deeper ink-weight primary with balanced sage reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-sage",
+      "request": "#16A34A",
+      "palette": {
+        "id": "neutral-sage-green",
+        "label": "Balanced sage / Mineral print",
+        "primaryAnchors": [
+          "#546F5B"
+        ],
+        "secondaryAnchors": [
+          "#777A4C"
+        ],
+        "accentAnchors": [
+          "#C36885"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#546F5B"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Sage-tinted surfaces and a rose counterpoint keep both warm and cool requests restrained. Mineral print uses a middle-weight pigment primary with balanced sage reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-sage",
+      "request": "#0D9488",
+      "palette": {
+        "id": "neutral-sage-teal",
+        "label": "Balanced sage / Porcelain",
+        "primaryAnchors": [
+          "#819E88"
+        ],
+        "secondaryAnchors": [
+          "#9DA070"
+        ],
+        "accentAnchors": [
+          "#E989A6"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#819E88"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Sage-tinted surfaces and a rose counterpoint keep both warm and cool requests restrained. Porcelain uses a lighter illuminated primary with balanced sage reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-slate",
+      "request": "#0891B2",
+      "palette": {
+        "id": "neutral-slate-cyan",
+        "label": "Slate and copper / Graphite",
+        "primaryAnchors": [
+          "#224059"
+        ],
+        "secondaryAnchors": [
+          "#1A5D60"
+        ],
+        "accentAnchors": [
+          "#995504"
+        ],
+        "neutral": "#EEF2F6",
+        "surfaces": {
+          "page": "#EEF2F6",
+          "section": "#DCE5EE",
+          "raised": "#FFFFFF",
+          "banner": "#224059"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool paper and copper keep a clear reading hierarchy without a dominant coloured canvas. Graphite uses a deeper ink-weight primary with slate and copper reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-slate",
+      "request": "#2563EB",
+      "palette": {
+        "id": "neutral-slate-blue",
+        "label": "Slate and copper / Slate glaze",
+        "primaryAnchors": [
+          "#395D7B"
+        ],
+        "secondaryAnchors": [
+          "#367578"
+        ],
+        "accentAnchors": [
+          "#B16B27"
+        ],
+        "neutral": "#EEF2F6",
+        "surfaces": {
+          "page": "#EEF2F6",
+          "section": "#DCE5EE",
+          "raised": "#FFFFFF",
+          "banner": "#395D7B"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool paper and copper keep a clear reading hierarchy without a dominant coloured canvas. Slate glaze uses a deeper ink-weight primary with slate and copper reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-slate",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "neutral-slate-indigo",
+        "label": "Slate and copper / Chalk board",
+        "primaryAnchors": [
+          "#507BA0"
+        ],
+        "secondaryAnchors": [
+          "#4F8E91"
+        ],
+        "accentAnchors": [
+          "#C98140"
+        ],
+        "neutral": "#EEF2F6",
+        "surfaces": {
+          "page": "#EEF2F6",
+          "section": "#DCE5EE",
+          "raised": "#FFFFFF",
+          "banner": "#507BA0"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool paper and copper keep a clear reading hierarchy without a dominant coloured canvas. Chalk board uses a lighter illuminated primary with slate and copper reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-slate",
+      "request": "#9333EA",
+      "palette": {
+        "id": "neutral-slate-purple",
+        "label": "Slate and copper / Porcelain",
+        "primaryAnchors": [
+          "#699BC6"
+        ],
+        "secondaryAnchors": [
+          "#60AAAC"
+        ],
+        "accentAnchors": [
+          "#E6964D"
+        ],
+        "neutral": "#EEF2F6",
+        "surfaces": {
+          "page": "#EEF2F6",
+          "section": "#DCE5EE",
+          "raised": "#FFFFFF",
+          "banner": "#699BC6"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool paper and copper keep a clear reading hierarchy without a dominant coloured canvas. Porcelain uses a lighter illuminated primary with slate and copper reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "neutral-clay",
+      "request": "#DB2777",
+      "palette": {
+        "id": "neutral-clay-pink",
+        "label": "Quiet clay / Porcelain",
+        "primaryAnchors": [
+          "#C88162"
+        ],
+        "secondaryAnchors": [
+          "#B6965B"
+        ],
+        "accentAnchors": [
+          "#6CB0F3"
+        ],
+        "neutral": "#F2E7D6",
+        "surfaces": {
+          "page": "#F2E7D6",
+          "section": "#E5D1B5",
+          "raised": "#FFFAF0",
+          "banner": "#C88162"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cream surfaces support clay identity with a washed-blue counterpoint rather than a vivid opposition. Porcelain uses a lighter illuminated primary with quiet clay reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

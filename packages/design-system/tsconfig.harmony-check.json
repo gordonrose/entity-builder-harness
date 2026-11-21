@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {"noEmit": true},
+  "include": ["colour/index.ts", "tests/colour-harmony.test.ts", "tests/colour-metrics.test.ts"]
+}

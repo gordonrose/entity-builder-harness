@@ -1,0 +1,6 @@
+.foundation-viewport{block-size:100%;min-inline-size:0;display:grid;grid-template-rows:auto minmax(0,1fr);}
+.foundation-viewport-label{padding:.5rem .75rem;font: .8rem/1.5 system-ui,sans-serif;border-block-end:1px solid var(--ds-colour-border-control);overflow-wrap:anywhere;background:var(--ds-colour-surface-page);color:var(--ds-colour-text-primary);}
+.foundation-viewport-stage{min-inline-size:0;min-block-size:0;overflow:auto;}
+.foundation-viewport-canvas{position:relative;}
+/* The inspection canvas has physical pixel coordinates; app RTL stays inside it. */
+.foundation-viewport iframe{position:absolute;inset:0 auto auto 0;display:block;max-inline-size:none;border:0;transform-origin:top left;background:var(--ds-colour-surface-page);}

@@ -8,6 +8,11 @@
   },
   "include": [
     "index.ts",
+    "colour/**/*.ts",
+    "regions/**/*.ts",
+    "shells/**/*.ts",
+    "layouts/**/*.ts",
+    "fields/**/*.ts",
     "04.providers/**/*.tsx",
     "05.primitives/**/*.ts",
     "05.primitives/**/*.tsx",

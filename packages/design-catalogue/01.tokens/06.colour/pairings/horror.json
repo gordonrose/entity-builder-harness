@@ -1,0 +1,144 @@
+{
+  "direction": "horror",
+  "intent": "Desaturated surrounding fields punctuated by unsettling opposing accents.",
+  "watchFor": "This is a restrained suspense treatment, not a claim that dark or red inherently signifies horror.",
+  "recipes": [
+    {
+      "id": "horror--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use tonal concentration to build a severe atmosphere without decorating every element. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "horror--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the neighbouring companion close and subdued rather than festive. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "horror--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use one uncomfortable distant accent as a small narrative interruption. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "horror--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Let the accent appear faded or subdued rather than turning all surfaces muddy. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "horror--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a single sharp visual interruption while keeping actual status colours unambiguous. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "horror--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Make the selected primary the surrounding field; never sacrifice legibility for atmosphere. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "horror--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "horror",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "horror--quiet",
+      "label": "Uneasy trace",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Desaturated surrounding fields punctuated by unsettling opposing accents. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.078,
+        "secondaryChroma": 0.1235,
+        "neutralChroma": 0.027,
+        "secondaryHueOffset": 165,
+        "referenceHue": 20,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "horror--tinted",
+      "label": "Tainted paper",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Desaturated surrounding fields punctuated by unsettling opposing accents. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.102,
+        "secondaryChroma": 0.1615,
+        "neutralChroma": 0.027,
+        "secondaryHueOffset": 165,
+        "referenceHue": 20,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "horror--contrast",
+      "label": "Suspense field",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Desaturated surrounding fields punctuated by unsettling opposing accents. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.12,
+        "secondaryChroma": 0.19,
+        "neutralChroma": 0.027,
+        "secondaryHueOffset": 165,
+        "referenceHue": 20,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

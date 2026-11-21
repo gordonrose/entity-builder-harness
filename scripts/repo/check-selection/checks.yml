@@ -4,7 +4,7 @@
 #   version: 6
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-07"
+#   updated_on: "2026-11-21"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -26,6 +26,251 @@ dormant_package_commands:
 - package.json#scripts.rag:image:build
 - package.json#scripts.rag:image:smoke
 checks:
+  design-surfaces-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-package/surfaces.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [read-only]
+    owner: product.design.check.surfaces
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, fflate]
+    inputs: [package.json, package-lock.json, tsconfig.design.json, packages/design-system, apps/design-system-preview/src/inspection/usePreviewSurfaces.tsx, apps/design-system-preview/src/inspection/usePreviewShadows.ts, apps/design-system-preview/src/inspection/palette-options.ts, apps/design-system-preview/src/colour/composer-groups.ts, apps/design-system-preview/src/colour/usePreviewDesign.ts, apps/design-system-preview/src/colour-session.ts, apps/design-system-preview/unit/surfaces-session.test.tsx]
+  design-surfaces-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-browser/surfaces.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.surfaces-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, fflate, vite, '@vitejs/plugin-react', '@playwright/test', '@axe-core/playwright', '@fontsource-variable/inter', '@fontsource-variable/space-grotesk', '@fontsource-variable/unbounded', '@fontsource-variable/jetbrains-mono']
+    inputs: [package.json, package-lock.json, packages/design-system, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated, products/design-system-catalogue, apps/design-system-preview/src, apps/design-system-preview/tests/fixtures, apps/design-system-preview/tests/surfaces.spec.ts, apps/design-system-preview/tests/shadows.spec.ts, apps/design-system-preview/tests/side-panel.spec.ts, apps/design-system-preview/tests/palette-helpers.ts, apps/design-system-preview/playwright.config.ts]
+  design-layout-primitives-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-package/layout-primitives.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [read-only]
+    owner: product.design.check.layout-primitives
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom]
+    inputs: [package.json, package-lock.json, tsconfig.design.json, packages/design-system, apps/design-system-preview/src/inspection/usePreviewLayoutPrimitives.tsx, apps/design-system-preview/src/colour-session.ts, apps/design-system-preview/src/colour/usePreviewDesign.ts, apps/design-system-preview/unit/layout-primitives-session.test.tsx]
+  design-layout-primitives-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-browser/layout-primitives.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.layout-primitives-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, vite, '@vitejs/plugin-react', '@playwright/test', '@axe-core/playwright', '@fontsource-variable/inter', '@fontsource-variable/space-grotesk', '@fontsource-variable/unbounded', '@fontsource-variable/jetbrains-mono']
+    inputs: [package.json, package-lock.json, packages/design-system, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated, products/design-system-catalogue, apps/design-system-preview/src, apps/design-system-preview/tests/layout-primitives.spec.ts, apps/design-system-preview/playwright.config.ts]
+  design-bundles-contract:
+    scope_inputs: false
+    argv: [npm, run, 'design:bundles:check']
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [read-only]
+    owner: product.design.workflow.product-design-composition
+    runtime:
+      tools: [node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, fflate]
+    inputs: [package.json, package-lock.json, packages/design-system, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated, apps/design-system-preview/src/colour-session.ts, apps/design-system-preview/src/typography-session.ts, apps/design-system-preview/src/typography/font-choices.ts, apps/design-system-preview/src/saved-design-events.ts, apps/design-system-preview/unit/colour-session.test.ts, apps/design-system-preview/unit/typography-session.test.ts, tsconfig.design.json]
+  design-bundles-browser:
+    scope_inputs: false
+    argv: [npm, run, 'design:bundles:browser']
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.workflow.product-design-composition
+    runtime:
+      tools: [node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH, DESIGN_BROCHURE_URL]
+      config_inputs: [tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, fflate, vite, '@vitejs/plugin-react', '@playwright/test', '@axe-core/playwright', '@fontsource-variable/unbounded', '@fontsource-variable/space-grotesk', '@fontsource-variable/inter', '@fontsource-variable/jetbrains-mono']
+    inputs: [package.json, package-lock.json, packages/design-system, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated, products/design-system-catalogue/frontend, products/kanbien-platform/frontend/brochure, products/kanbien-platform/design/generated, apps/design-system-preview/src, apps/design-system-preview/tests/bundles.spec.ts, apps/design-system-preview/playwright.bundles.config.ts, apps/design-system-brochure/src]
+  design-layout-directions-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-layout-directions/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.layout-directions
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
+    inputs: [packages/design-system, package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/region-sizing.ts, packages/design-system/registry.ts, packages/design-system/04.providers, packages/design-system/05.primitives/LayoutRegion, packages/design-system/01.tokens/schema/region-sizing.schema.ts, packages/design-system/02.resolvers/resolveRegionSizing.ts, packages/design-system/tests/region-sizing.test.tsx, packages/design-system/tests/package-boundaries.test.mjs, packages/design-catalogue/package.json, packages/design-catalogue/tsconfig.region-check.json, packages/design-catalogue/02.resolvers/productDesigns.ts, packages/design-catalogue/02.resolvers/buildRegionTemplates.ts, packages/design-catalogue/01.tokens/07.layout, packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json, packages/design-catalogue/01.tokens/schema/region-templates.schema.ts, packages/design-catalogue/01.tokens/generated/region-templates.ts, packages/design-catalogue/tests/region-templates.test.ts, packages/design-catalogue/tests/product-designs.test.ts, products/kanbien-platform/design, scripts/03.product/design/check-region, packages/design-catalogue/tsconfig.product-check.json, platform/contracts/package.json, products/design-system-catalogue/src/product.manifest.ts, products/design-system-catalogue/package.json, products/kanbien-platform/frontend/product.manifest.ts, products/kanbien-platform/package.json, apps/design-system-preview/src/app.manifest.ts, apps/design-system-preview/package.json, apps/design-system-brochure/src/app.manifest.ts, apps/design-system-brochure/package.json, tsconfig.design.json, scripts/03.product/design/check-product/script.sh, packages/design-catalogue/02.resolvers, packages/design-catalogue/01.tokens, platform/contracts/src/frontend-app.ts, packages/design-system/tests/runtime.test.tsx, packages/design-system/shell-layout.ts, packages/design-system/01.tokens/schema/shell-layout.schema.ts, packages/design-system/06.patterns/ApplicationShell, packages/design-system/tests/shell-layout.test.tsx, packages/design-catalogue/shell-layout.types.ts, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/07.layout/shell-templates.json, packages/design-catalogue/01.tokens/schema/shell-templates.schema.ts, packages/design-catalogue/01.tokens/generated/shell-templates.ts, packages/design-catalogue/02.resolvers/buildShellTemplates.ts, packages/design-catalogue/tests/shell-templates.test.ts, packages/design-catalogue/tsconfig.shell-check.json, scripts/03.product/design/check-shell, packages/design-catalogue/layouts, packages/design-catalogue/tsconfig.layout-check.json, packages/design-catalogue/tests/page-layout.test.ts, packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts, packages/design-catalogue/01.tokens/generated/layout-profiles.ts, packages/design-system/tests/page-layout.test.tsx, packages/design-system/06.patterns/PageLayout, packages/design-system/page-layout.ts, scripts/03.product/design/check-layout-directions]
+  design-showcase-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-showcase-browser/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.showcase-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, vite, "@vitejs/plugin-react", "@playwright/test", "@axe-core/playwright"]
+    inputs: [package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/styles.css, packages/design-system/06.patterns/layout/region-sizing.css, packages/design-catalogue/package.json, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated/region-templates.ts, products/design-system-catalogue, apps/design-system-preview/package.json, apps/design-system-preview/src, apps/design-system-preview/tests/showcase.spec.ts, apps/design-system-preview/playwright.config.ts, scripts/03.product/design/check-showcase-browser, packages/design-system/06.patterns/ApplicationShell, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/generated/shell-templates.ts, packages/design-catalogue/layouts, packages/design-catalogue/tsconfig.layout-check.json, packages/design-catalogue/tests/page-layout.test.ts, packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts, packages/design-catalogue/01.tokens/generated/layout-profiles.ts, packages/design-system/tests/page-layout.test.tsx, packages/design-system/06.patterns/PageLayout, packages/design-system/page-layout.ts]
+  design-shell-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-shell/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.shell
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
+    inputs: [packages/design-system, package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/region-sizing.ts, packages/design-system/registry.ts, packages/design-system/04.providers, packages/design-system/05.primitives/LayoutRegion, packages/design-system/01.tokens/schema/region-sizing.schema.ts, packages/design-system/02.resolvers/resolveRegionSizing.ts, packages/design-system/tests/region-sizing.test.tsx, packages/design-system/tests/package-boundaries.test.mjs, packages/design-catalogue/package.json, packages/design-catalogue/tsconfig.region-check.json, packages/design-catalogue/02.resolvers/productDesigns.ts, packages/design-catalogue/02.resolvers/buildRegionTemplates.ts, packages/design-catalogue/01.tokens/07.layout, packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json, packages/design-catalogue/01.tokens/schema/region-templates.schema.ts, packages/design-catalogue/01.tokens/generated/region-templates.ts, packages/design-catalogue/tests/region-templates.test.ts, packages/design-catalogue/tests/product-designs.test.ts, products/kanbien-platform/design, scripts/03.product/design/check-region, packages/design-catalogue/tsconfig.product-check.json, platform/contracts/package.json, products/design-system-catalogue/src/product.manifest.ts, products/design-system-catalogue/package.json, products/kanbien-platform/frontend/product.manifest.ts, products/kanbien-platform/package.json, apps/design-system-preview/src/app.manifest.ts, apps/design-system-preview/package.json, apps/design-system-brochure/src/app.manifest.ts, apps/design-system-brochure/package.json, tsconfig.design.json, scripts/03.product/design/check-product/script.sh, packages/design-catalogue/02.resolvers, packages/design-catalogue/01.tokens, platform/contracts/src/frontend-app.ts, packages/design-system/tests/runtime.test.tsx, packages/design-system/shell-layout.ts, packages/design-system/01.tokens/schema/shell-layout.schema.ts, packages/design-system/06.patterns/ApplicationShell, packages/design-system/tests/shell-layout.test.tsx, packages/design-catalogue/shell-layout.types.ts, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/07.layout/shell-templates.json, packages/design-catalogue/01.tokens/schema/shell-templates.schema.ts, packages/design-catalogue/01.tokens/generated/shell-templates.ts, packages/design-catalogue/02.resolvers/buildShellTemplates.ts, packages/design-catalogue/tests/shell-templates.test.ts, packages/design-catalogue/tsconfig.shell-check.json, scripts/03.product/design/check-shell]
+  design-shell-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-shell-browser/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.shell-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, vite, "@vitejs/plugin-react", "@playwright/test", "@axe-core/playwright"]
+    inputs: [package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/styles.css, packages/design-system/06.patterns/layout/region-sizing.css, packages/design-catalogue/package.json, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated/region-templates.ts, products/design-system-catalogue, apps/design-system-preview/package.json, apps/design-system-preview/src, apps/design-system-preview/tests/shell-layout.spec.ts, apps/design-system-preview/playwright.config.ts, scripts/03.product/design/check-shell-browser, packages/design-system/06.patterns/ApplicationShell, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/generated/shell-templates.ts]
+  design-region-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-region/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.region
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
+    inputs: [package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/region-sizing.ts, packages/design-system/registry.ts, packages/design-system/04.providers, packages/design-system/05.primitives/LayoutRegion, packages/design-system/01.tokens/schema/region-sizing.schema.ts, packages/design-system/02.resolvers/resolveRegionSizing.ts, packages/design-system/tests/region-sizing.test.tsx, packages/design-system/tests/package-boundaries.test.mjs, packages/design-catalogue/package.json, packages/design-catalogue/tsconfig.region-check.json, packages/design-catalogue/02.resolvers/productDesigns.ts, packages/design-catalogue/02.resolvers/buildRegionTemplates.ts, packages/design-catalogue/01.tokens/07.layout, packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json, packages/design-catalogue/01.tokens/schema/region-templates.schema.ts, packages/design-catalogue/01.tokens/generated/region-templates.ts, packages/design-catalogue/tests/region-templates.test.ts, packages/design-catalogue/tests/product-designs.test.ts, products/kanbien-platform/design, scripts/03.product/design/check-region, packages/design-catalogue/tsconfig.product-check.json, platform/contracts/package.json, products/design-system-catalogue/src/product.manifest.ts, products/design-system-catalogue/package.json, products/kanbien-platform/frontend/product.manifest.ts, products/kanbien-platform/package.json, apps/design-system-preview/src/app.manifest.ts, apps/design-system-preview/package.json, apps/design-system-brochure/src/app.manifest.ts, apps/design-system-brochure/package.json, tsconfig.design.json, scripts/03.product/design/check-product/script.sh, packages/design-catalogue/02.resolvers, packages/design-catalogue/01.tokens, platform/contracts/src/frontend-app.ts, packages/design-system/tests/runtime.test.tsx]
+  design-region-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-region-browser/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.region-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, vite, "@vitejs/plugin-react", "@playwright/test", "@axe-core/playwright"]
+    inputs: [package.json, package-lock.json, packages/design-system/package.json, packages/design-system/dist, packages/design-system/styles.css, packages/design-system/06.patterns/layout/region-sizing.css, packages/design-catalogue/package.json, packages/design-catalogue/dist, packages/design-catalogue/01.tokens/generated/region-templates.ts, products/design-system-catalogue, apps/design-system-preview/package.json, apps/design-system-preview/src, apps/design-system-preview/tests/region-sizing.spec.ts, apps/design-system-preview/playwright.config.ts, scripts/03.product/design/check-region-browser]
+  design-colour-contract:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-colour/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.colour
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TSX_TSCONFIG_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, "@types/node", "@types/react", "@types/react-dom"]
+    inputs:
+    - package.json
+    - package-lock.json
+    - scripts/03.product/design/check-colour
+    - packages/design-system/package.json
+    - packages/design-system/colour
+    - packages/design-system/01.tokens
+    - packages/design-system/02.resolvers/colour
+    - packages/design-system/03.foundations/colour.css
+    - packages/design-system/styles.css
+    - packages/design-system/dist
+    - packages/design-system/tests/colour.test.ts
+    - packages/design-system/tests/colour-tones.test.ts
+    - packages/design-system/tests/colour-harmony.test.ts
+    - packages/design-system/tests/colour-metrics.test.ts
+    - packages/design-system/tests/fixtures/colour-metrics-reference.json
+    - packages/design-system/tsconfig.harmony-check.json
+    - packages/design-system/tests/direction-colour.test.ts
+    - packages/design-system/tests/package-boundaries.test.mjs
+    - packages/design-catalogue/package.json
+    - packages/design-catalogue/colour
+    - packages/design-catalogue/01.tokens/06.colour
+    - packages/design-catalogue/01.tokens/generated/colour-recipes.ts
+    - packages/design-catalogue/01.tokens/generated/art-direction.ts
+    - packages/design-catalogue/01.tokens/schema/colour-catalogue.schema.ts
+    - packages/design-catalogue/01.tokens/schema/colour-themes.schema.ts
+    - packages/design-catalogue/02.resolvers/buildColours.ts
+    - packages/design-catalogue/02.resolvers/colourCoverage.ts
+    - packages/design-catalogue/02.resolvers/productDesigns.ts
+    - packages/design-catalogue/tsconfig.colour-check.json
+    - packages/design-catalogue/tests/colour-catalogue.test.ts
+    - packages/design-catalogue/tests/colour-themes.test.ts
+    - packages/design-catalogue/tests/product-designs.test.ts
+  design-colour-browser:
+    scope_inputs: false
+    argv: [bash, scripts/03.product/design/check-colour-browser/script.sh]
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects: [writes-files]
+    owner: product.design.check.colour-browser
+    runtime:
+      tools: [bash, node, npm, typescript]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, LD_LIBRARY_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
+      node_packages: [typescript, tsx, react, react-dom, vite, "@vitejs/plugin-react", "@playwright/test", "@axe-core/playwright"]
+    inputs:
+    - package.json
+    - package-lock.json
+    - packages/design-system/package.json
+    - packages/design-system/styles.css
+    - packages/design-system/03.foundations
+    - packages/design-system/dist
+    - scripts/03.product/design/check-colour-browser/script.sh
+    - apps/design-system-preview/src
+    - apps/design-system-preview/package.json
+    - apps/design-system-preview/playwright.config.ts
+    - products/design-system-catalogue/frontend
+    - products/design-system-catalogue/design
+    - apps/design-system-preview/tests/colour-session.spec.ts
+    - apps/design-system-preview/tests/colour-composer.spec.ts
+    - packages/colour-catalogue/colour/composer.ts
+    - packages/colour-catalogue/dist/colour/
+    - apps/design-system-preview/src/colour/ColourViewNavigation.tsx
   design-layout-package:
     scope_inputs: false
     argv: [bash, scripts/03.product/design/check-package/script.sh]
@@ -38,7 +283,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node"]
     inputs:
     - package.json
     - package-lock.json
@@ -57,7 +302,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node","@fontsource-variable/alegreya","@fontsource-variable/anybody","@fontsource-variable/archivo","@fontsource-variable/assistant","@fontsource-variable/atkinson-hyperlegible-next","@fontsource-variable/baloo-2","@fontsource-variable/bitter","@fontsource-variable/bodoni-moda","@fontsource-variable/bricolage-grotesque","@fontsource-variable/caveat","@fontsource-variable/chivo","@fontsource-variable/cinzel","@fontsource-variable/cormorant-garamond","@fontsource-variable/cormorant-infant","@fontsource-variable/crimson-pro","@fontsource-variable/dancing-script","@fontsource-variable/dm-sans","@fontsource-variable/domine","@fontsource-variable/eb-garamond","@fontsource-variable/exo-2","@fontsource-variable/figtree","@fontsource-variable/fira-code","@fontsource-variable/fraunces","@fontsource-variable/fredoka","@fontsource-variable/gelasio","@fontsource-variable/genos","@fontsource-variable/ibm-plex-sans","@fontsource-variable/inconsolata","@fontsource-variable/inter","@fontsource-variable/jetbrains-mono","@fontsource-variable/libre-baskerville","@fontsource-variable/libre-bodoni","@fontsource-variable/literata","@fontsource-variable/lora","@fontsource-variable/manrope","@fontsource-variable/merriweather","@fontsource-variable/montserrat","@fontsource-variable/newsreader","@fontsource-variable/noto-serif","@fontsource-variable/nunito","@fontsource-variable/onest","@fontsource-variable/open-sans","@fontsource-variable/orbitron","@fontsource-variable/oswald","@fontsource-variable/outfit","@fontsource-variable/oxanium","@fontsource-variable/petrona","@fontsource-variable/playfair-display","@fontsource-variable/plus-jakarta-sans","@fontsource-variable/public-sans","@fontsource-variable/raleway","@fontsource-variable/recursive","@fontsource-variable/red-hat-display","@fontsource-variable/red-hat-text","@fontsource-variable/roboto","@fontsource-variable/rokkitt","@fontsource-variable/sora","@fontsource-variable/sour-gummy","@fontsource-variable/source-sans-3","@fontsource-variable/source-serif-4","@fontsource-variable/space-grotesk","@fontsource-variable/syne","@fontsource-variable/teko","@fontsource-variable/unbounded","@fontsource-variable/urbanist","@fontsource-variable/vollkorn","@fontsource-variable/work-sans","@fontsource/abril-fatface","@fontsource/alex-brush","@fontsource/alfa-slab-one","@fontsource/allura","@fontsource/almendra-display","@fontsource/almendra-sc","@fontsource/amatic-sc","@fontsource/anta","@fontsource/anton","@fontsource/architects-daughter","@fontsource/archivo-black","@fontsource/arvo","@fontsource/astloch","@fontsource/audiowide","@fontsource/bagel-fat-one","@fontsource/bangers","@fontsource/barlow","@fontsource/barlow-condensed","@fontsource/barrio","@fontsource/bebas-neue","@fontsource/bellefair","@fontsource/berkshire-swash","@fontsource/bevan","@fontsource/black-ops-one","@fontsource/bowlby-one","@fontsource/bruno-ace","@fontsource/bruno-ace-sc","@fontsource/bubblegum-sans","@fontsource/bungee","@fontsource/bungee-inline","@fontsource/bungee-shade","@fontsource/butcherman","@fontsource/cardo","@fontsource/caudex","@fontsource/chakra-petch","@fontsource/changa-one","@fontsource/cherry-bomb-one","@fontsource/cinzel-decorative","@fontsource/cormorant-sc","@fontsource/cormorant-unicase","@fontsource/courgette","@fontsource/courier-prime","@fontsource/covered-by-your-grace","@fontsource/creepster","@fontsource/dela-gothic-one","@fontsource/dm-serif-display","@fontsource/dm-serif-text","@fontsource/dynapuff","@fontsource/eater","@fontsource/electrolize","@fontsource/emilys-candy","@fontsource/fascinate","@fontsource/fascinate-inline","@fontsource/flavors","@fontsource/forum","@fontsource/fredericka-the-great","@fontsource/frijole","@fontsource/geo","@fontsource/geostar","@fontsource/geostar-fill","@fontsource/gloock","@fontsource/gloria-hallelujah","@fontsource/goldman","@fontsource/graduate","@fontsource/gravitas-one","@fontsource/great-vibes","@fontsource/griffy","@fontsource/henny-penny","@fontsource/ibm-plex-mono","@fontsource/ibm-plex-serif","@fontsource/iceland","@fontsource/im-fell-double-pica","@fontsource/im-fell-dw-pica","@fontsource/im-fell-english-sc","@fontsource/im-fell-french-canon","@fontsource/im-fell-great-primer","@fontsource/italiana","@fontsource/italianno","@fontsource/jacquard-12","@fontsource/jersey-10","@fontsource/jolly-lodger","@fontsource/kablammo","@fontsource/kalam","@fontsource/kaushan-script","@fontsource/knewave","@fontsource/lato","@fontsource/leckerli-one","@fontsource/libre-caslon-display","@fontsource/libre-caslon-text","@fontsource/lilita-one","@fontsource/limelight","@fontsource/lobster","@fontsource/lobster-two","@fontsource/londrina-sketch","@fontsource/londrina-solid","@fontsource/marcellus","@fontsource/marck-script","@fontsource/medievalsharp","@fontsource/megrim","@fontsource/metal","@fontsource/metal-mania","@fontsource/michroma","@fontsource/mochiy-pop-one","@fontsource/modak","@fontsource/monofett","@fontsource/monoton","@fontsource/monsieur-la-doulaise","@fontsource/mystery-quest","@fontsource/new-rocker","@fontsource/norican","@fontsource/nosifer","@fontsource/nothing-you-could-do","@fontsource/nova-flat","@fontsource/nova-mono","@fontsource/nova-square","@fontsource/oi","@fontsource/old-standard-tt","@fontsource/oleo-script","@fontsource/pacifico","@fontsource/parisienne","@fontsource/patrick-hand","@fontsource/pinyon-script","@fontsource/pirata-one","@fontsource/poiret-one","@fontsource/poppins","@fontsource/potta-one","@fontsource/prata","@fontsource/press-start-2p","@fontsource/quantico","@fontsource/rajdhani","@fontsource/rammetto-one","@fontsource/reenie-beanie","@fontsource/ribeye-marrow","@fontsource/righteous","@fontsource/rozha-one","@fontsource/rubik-beastly","@fontsource/rubik-bubbles","@fontsource/rubik-dirt","@fontsource/rubik-glitch","@fontsource/rubik-marker-hatch","@fontsource/rubik-mono-one","@fontsource/rubik-moonrocks","@fontsource/rubik-puddles","@fontsource/rubik-vinyl","@fontsource/rubik-wet-paint","@fontsource/russo-one","@fontsource/rye","@fontsource/sacramento","@fontsource/sancreek","@fontsource/sedgwick-ave-display","@fontsource/shrikhand","@fontsource/silkscreen","@fontsource/sixtyfour","@fontsource/slabo-27px","@fontsource/space-mono","@fontsource/spectral","@fontsource/spicy-rice","@fontsource/stalinist-one","@fontsource/stardos-stencil","@fontsource/stick","@fontsource/tangerine","@fontsource/train-one","@fontsource/turret-road","@fontsource/uncial-antiqua","@fontsource/unifrakturcook","@fontsource/unifrakturmaguntia","@fontsource/vast-shadow","@fontsource/vidaloka","@fontsource/wallpoet","@fontsource/yeseva-one","@fontsource/zen-dots","@fontsource/zen-tokyo-zoo","@fontsource/zilla-slab"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
     inputs:
     - docs/03.product/design/font-personality
     - packages/design-system/package.json
@@ -79,7 +324,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node","vite","@vitejs/plugin-react","@playwright/test","@fontsource-variable/alegreya","@fontsource-variable/anybody","@fontsource-variable/archivo","@fontsource-variable/assistant","@fontsource-variable/atkinson-hyperlegible-next","@fontsource-variable/baloo-2","@fontsource-variable/bitter","@fontsource-variable/bodoni-moda","@fontsource-variable/bricolage-grotesque","@fontsource-variable/caveat","@fontsource-variable/chivo","@fontsource-variable/cinzel","@fontsource-variable/cormorant-garamond","@fontsource-variable/cormorant-infant","@fontsource-variable/crimson-pro","@fontsource-variable/dancing-script","@fontsource-variable/dm-sans","@fontsource-variable/domine","@fontsource-variable/eb-garamond","@fontsource-variable/exo-2","@fontsource-variable/figtree","@fontsource-variable/fira-code","@fontsource-variable/fraunces","@fontsource-variable/fredoka","@fontsource-variable/gelasio","@fontsource-variable/genos","@fontsource-variable/ibm-plex-sans","@fontsource-variable/inconsolata","@fontsource-variable/inter","@fontsource-variable/jetbrains-mono","@fontsource-variable/libre-baskerville","@fontsource-variable/libre-bodoni","@fontsource-variable/literata","@fontsource-variable/lora","@fontsource-variable/manrope","@fontsource-variable/merriweather","@fontsource-variable/montserrat","@fontsource-variable/newsreader","@fontsource-variable/noto-serif","@fontsource-variable/nunito","@fontsource-variable/onest","@fontsource-variable/open-sans","@fontsource-variable/orbitron","@fontsource-variable/oswald","@fontsource-variable/outfit","@fontsource-variable/oxanium","@fontsource-variable/petrona","@fontsource-variable/playfair-display","@fontsource-variable/plus-jakarta-sans","@fontsource-variable/public-sans","@fontsource-variable/raleway","@fontsource-variable/recursive","@fontsource-variable/red-hat-display","@fontsource-variable/red-hat-text","@fontsource-variable/roboto","@fontsource-variable/rokkitt","@fontsource-variable/sora","@fontsource-variable/sour-gummy","@fontsource-variable/source-sans-3","@fontsource-variable/source-serif-4","@fontsource-variable/space-grotesk","@fontsource-variable/syne","@fontsource-variable/teko","@fontsource-variable/unbounded","@fontsource-variable/urbanist","@fontsource-variable/vollkorn","@fontsource-variable/work-sans","@fontsource/abril-fatface","@fontsource/alex-brush","@fontsource/alfa-slab-one","@fontsource/allura","@fontsource/almendra-display","@fontsource/almendra-sc","@fontsource/amatic-sc","@fontsource/anta","@fontsource/anton","@fontsource/architects-daughter","@fontsource/archivo-black","@fontsource/arvo","@fontsource/astloch","@fontsource/audiowide","@fontsource/bagel-fat-one","@fontsource/bangers","@fontsource/barlow","@fontsource/barlow-condensed","@fontsource/barrio","@fontsource/bebas-neue","@fontsource/bellefair","@fontsource/berkshire-swash","@fontsource/bevan","@fontsource/black-ops-one","@fontsource/bowlby-one","@fontsource/bruno-ace","@fontsource/bruno-ace-sc","@fontsource/bubblegum-sans","@fontsource/bungee","@fontsource/bungee-inline","@fontsource/bungee-shade","@fontsource/butcherman","@fontsource/cardo","@fontsource/caudex","@fontsource/chakra-petch","@fontsource/changa-one","@fontsource/cherry-bomb-one","@fontsource/cinzel-decorative","@fontsource/cormorant-sc","@fontsource/cormorant-unicase","@fontsource/courgette","@fontsource/courier-prime","@fontsource/covered-by-your-grace","@fontsource/creepster","@fontsource/dela-gothic-one","@fontsource/dm-serif-display","@fontsource/dm-serif-text","@fontsource/dynapuff","@fontsource/eater","@fontsource/electrolize","@fontsource/emilys-candy","@fontsource/fascinate","@fontsource/fascinate-inline","@fontsource/flavors","@fontsource/forum","@fontsource/fredericka-the-great","@fontsource/frijole","@fontsource/geo","@fontsource/geostar","@fontsource/geostar-fill","@fontsource/gloock","@fontsource/gloria-hallelujah","@fontsource/goldman","@fontsource/graduate","@fontsource/gravitas-one","@fontsource/great-vibes","@fontsource/griffy","@fontsource/henny-penny","@fontsource/ibm-plex-mono","@fontsource/ibm-plex-serif","@fontsource/iceland","@fontsource/im-fell-double-pica","@fontsource/im-fell-dw-pica","@fontsource/im-fell-english-sc","@fontsource/im-fell-french-canon","@fontsource/im-fell-great-primer","@fontsource/italiana","@fontsource/italianno","@fontsource/jacquard-12","@fontsource/jersey-10","@fontsource/jolly-lodger","@fontsource/kablammo","@fontsource/kalam","@fontsource/kaushan-script","@fontsource/knewave","@fontsource/lato","@fontsource/leckerli-one","@fontsource/libre-caslon-display","@fontsource/libre-caslon-text","@fontsource/lilita-one","@fontsource/limelight","@fontsource/lobster","@fontsource/lobster-two","@fontsource/londrina-sketch","@fontsource/londrina-solid","@fontsource/marcellus","@fontsource/marck-script","@fontsource/medievalsharp","@fontsource/megrim","@fontsource/metal","@fontsource/metal-mania","@fontsource/michroma","@fontsource/mochiy-pop-one","@fontsource/modak","@fontsource/monofett","@fontsource/monoton","@fontsource/monsieur-la-doulaise","@fontsource/mystery-quest","@fontsource/new-rocker","@fontsource/norican","@fontsource/nosifer","@fontsource/nothing-you-could-do","@fontsource/nova-flat","@fontsource/nova-mono","@fontsource/nova-square","@fontsource/oi","@fontsource/old-standard-tt","@fontsource/oleo-script","@fontsource/pacifico","@fontsource/parisienne","@fontsource/patrick-hand","@fontsource/pinyon-script","@fontsource/pirata-one","@fontsource/poiret-one","@fontsource/poppins","@fontsource/potta-one","@fontsource/prata","@fontsource/press-start-2p","@fontsource/quantico","@fontsource/rajdhani","@fontsource/rammetto-one","@fontsource/reenie-beanie","@fontsource/ribeye-marrow","@fontsource/righteous","@fontsource/rozha-one","@fontsource/rubik-beastly","@fontsource/rubik-bubbles","@fontsource/rubik-dirt","@fontsource/rubik-glitch","@fontsource/rubik-marker-hatch","@fontsource/rubik-mono-one","@fontsource/rubik-moonrocks","@fontsource/rubik-puddles","@fontsource/rubik-vinyl","@fontsource/rubik-wet-paint","@fontsource/russo-one","@fontsource/rye","@fontsource/sacramento","@fontsource/sancreek","@fontsource/sedgwick-ave-display","@fontsource/shrikhand","@fontsource/silkscreen","@fontsource/sixtyfour","@fontsource/slabo-27px","@fontsource/space-mono","@fontsource/spectral","@fontsource/spicy-rice","@fontsource/stalinist-one","@fontsource/stardos-stencil","@fontsource/stick","@fontsource/tangerine","@fontsource/train-one","@fontsource/turret-road","@fontsource/uncial-antiqua","@fontsource/unifrakturcook","@fontsource/unifrakturmaguntia","@fontsource/vast-shadow","@fontsource/vidaloka","@fontsource/wallpoet","@fontsource/yeseva-one","@fontsource/zen-dots","@fontsource/zen-tokyo-zoo","@fontsource/zilla-slab"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "vite", "@vitejs/plugin-react", "@playwright/test", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
     inputs:
     - packages/design-system/package.json
     - packages/design-catalogue/package.json
@@ -117,7 +362,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node","vite","@vitejs/plugin-react","@playwright/test","@fontsource-variable/alegreya","@fontsource-variable/anybody","@fontsource-variable/archivo","@fontsource-variable/assistant","@fontsource-variable/atkinson-hyperlegible-next","@fontsource-variable/baloo-2","@fontsource-variable/bitter","@fontsource-variable/bodoni-moda","@fontsource-variable/bricolage-grotesque","@fontsource-variable/caveat","@fontsource-variable/chivo","@fontsource-variable/cinzel","@fontsource-variable/cormorant-garamond","@fontsource-variable/cormorant-infant","@fontsource-variable/crimson-pro","@fontsource-variable/dancing-script","@fontsource-variable/dm-sans","@fontsource-variable/domine","@fontsource-variable/eb-garamond","@fontsource-variable/exo-2","@fontsource-variable/figtree","@fontsource-variable/fira-code","@fontsource-variable/fraunces","@fontsource-variable/fredoka","@fontsource-variable/gelasio","@fontsource-variable/genos","@fontsource-variable/ibm-plex-sans","@fontsource-variable/inconsolata","@fontsource-variable/inter","@fontsource-variable/jetbrains-mono","@fontsource-variable/libre-baskerville","@fontsource-variable/libre-bodoni","@fontsource-variable/literata","@fontsource-variable/lora","@fontsource-variable/manrope","@fontsource-variable/merriweather","@fontsource-variable/montserrat","@fontsource-variable/newsreader","@fontsource-variable/noto-serif","@fontsource-variable/nunito","@fontsource-variable/onest","@fontsource-variable/open-sans","@fontsource-variable/orbitron","@fontsource-variable/oswald","@fontsource-variable/outfit","@fontsource-variable/oxanium","@fontsource-variable/petrona","@fontsource-variable/playfair-display","@fontsource-variable/plus-jakarta-sans","@fontsource-variable/public-sans","@fontsource-variable/raleway","@fontsource-variable/recursive","@fontsource-variable/red-hat-display","@fontsource-variable/red-hat-text","@fontsource-variable/roboto","@fontsource-variable/rokkitt","@fontsource-variable/sora","@fontsource-variable/sour-gummy","@fontsource-variable/source-sans-3","@fontsource-variable/source-serif-4","@fontsource-variable/space-grotesk","@fontsource-variable/syne","@fontsource-variable/teko","@fontsource-variable/unbounded","@fontsource-variable/urbanist","@fontsource-variable/vollkorn","@fontsource-variable/work-sans","@fontsource/abril-fatface","@fontsource/alex-brush","@fontsource/alfa-slab-one","@fontsource/allura","@fontsource/almendra-display","@fontsource/almendra-sc","@fontsource/amatic-sc","@fontsource/anta","@fontsource/anton","@fontsource/architects-daughter","@fontsource/archivo-black","@fontsource/arvo","@fontsource/astloch","@fontsource/audiowide","@fontsource/bagel-fat-one","@fontsource/bangers","@fontsource/barlow","@fontsource/barlow-condensed","@fontsource/barrio","@fontsource/bebas-neue","@fontsource/bellefair","@fontsource/berkshire-swash","@fontsource/bevan","@fontsource/black-ops-one","@fontsource/bowlby-one","@fontsource/bruno-ace","@fontsource/bruno-ace-sc","@fontsource/bubblegum-sans","@fontsource/bungee","@fontsource/bungee-inline","@fontsource/bungee-shade","@fontsource/butcherman","@fontsource/cardo","@fontsource/caudex","@fontsource/chakra-petch","@fontsource/changa-one","@fontsource/cherry-bomb-one","@fontsource/cinzel-decorative","@fontsource/cormorant-sc","@fontsource/cormorant-unicase","@fontsource/courgette","@fontsource/courier-prime","@fontsource/covered-by-your-grace","@fontsource/creepster","@fontsource/dela-gothic-one","@fontsource/dm-serif-display","@fontsource/dm-serif-text","@fontsource/dynapuff","@fontsource/eater","@fontsource/electrolize","@fontsource/emilys-candy","@fontsource/fascinate","@fontsource/fascinate-inline","@fontsource/flavors","@fontsource/forum","@fontsource/fredericka-the-great","@fontsource/frijole","@fontsource/geo","@fontsource/geostar","@fontsource/geostar-fill","@fontsource/gloock","@fontsource/gloria-hallelujah","@fontsource/goldman","@fontsource/graduate","@fontsource/gravitas-one","@fontsource/great-vibes","@fontsource/griffy","@fontsource/henny-penny","@fontsource/ibm-plex-mono","@fontsource/ibm-plex-serif","@fontsource/iceland","@fontsource/im-fell-double-pica","@fontsource/im-fell-dw-pica","@fontsource/im-fell-english-sc","@fontsource/im-fell-french-canon","@fontsource/im-fell-great-primer","@fontsource/italiana","@fontsource/italianno","@fontsource/jacquard-12","@fontsource/jersey-10","@fontsource/jolly-lodger","@fontsource/kablammo","@fontsource/kalam","@fontsource/kaushan-script","@fontsource/knewave","@fontsource/lato","@fontsource/leckerli-one","@fontsource/libre-caslon-display","@fontsource/libre-caslon-text","@fontsource/lilita-one","@fontsource/limelight","@fontsource/lobster","@fontsource/lobster-two","@fontsource/londrina-sketch","@fontsource/londrina-solid","@fontsource/marcellus","@fontsource/marck-script","@fontsource/medievalsharp","@fontsource/megrim","@fontsource/metal","@fontsource/metal-mania","@fontsource/michroma","@fontsource/mochiy-pop-one","@fontsource/modak","@fontsource/monofett","@fontsource/monoton","@fontsource/monsieur-la-doulaise","@fontsource/mystery-quest","@fontsource/new-rocker","@fontsource/norican","@fontsource/nosifer","@fontsource/nothing-you-could-do","@fontsource/nova-flat","@fontsource/nova-mono","@fontsource/nova-square","@fontsource/oi","@fontsource/old-standard-tt","@fontsource/oleo-script","@fontsource/pacifico","@fontsource/parisienne","@fontsource/patrick-hand","@fontsource/pinyon-script","@fontsource/pirata-one","@fontsource/poiret-one","@fontsource/poppins","@fontsource/potta-one","@fontsource/prata","@fontsource/press-start-2p","@fontsource/quantico","@fontsource/rajdhani","@fontsource/rammetto-one","@fontsource/reenie-beanie","@fontsource/ribeye-marrow","@fontsource/righteous","@fontsource/rozha-one","@fontsource/rubik-beastly","@fontsource/rubik-bubbles","@fontsource/rubik-dirt","@fontsource/rubik-glitch","@fontsource/rubik-marker-hatch","@fontsource/rubik-mono-one","@fontsource/rubik-moonrocks","@fontsource/rubik-puddles","@fontsource/rubik-vinyl","@fontsource/rubik-wet-paint","@fontsource/russo-one","@fontsource/rye","@fontsource/sacramento","@fontsource/sancreek","@fontsource/sedgwick-ave-display","@fontsource/shrikhand","@fontsource/silkscreen","@fontsource/sixtyfour","@fontsource/slabo-27px","@fontsource/space-mono","@fontsource/spectral","@fontsource/spicy-rice","@fontsource/stalinist-one","@fontsource/stardos-stencil","@fontsource/stick","@fontsource/tangerine","@fontsource/train-one","@fontsource/turret-road","@fontsource/uncial-antiqua","@fontsource/unifrakturcook","@fontsource/unifrakturmaguntia","@fontsource/vast-shadow","@fontsource/vidaloka","@fontsource/wallpoet","@fontsource/yeseva-one","@fontsource/zen-dots","@fontsource/zen-tokyo-zoo","@fontsource/zilla-slab"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "vite", "@vitejs/plugin-react", "@playwright/test", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
     inputs:
     - packages/design-system/package.json
     - packages/design-catalogue/package.json
@@ -155,7 +400,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node","@fontsource-variable/alegreya","@fontsource-variable/anybody","@fontsource-variable/archivo","@fontsource-variable/assistant","@fontsource-variable/atkinson-hyperlegible-next","@fontsource-variable/baloo-2","@fontsource-variable/bitter","@fontsource-variable/bodoni-moda","@fontsource-variable/bricolage-grotesque","@fontsource-variable/caveat","@fontsource-variable/chivo","@fontsource-variable/cinzel","@fontsource-variable/cormorant-garamond","@fontsource-variable/cormorant-infant","@fontsource-variable/crimson-pro","@fontsource-variable/dancing-script","@fontsource-variable/dm-sans","@fontsource-variable/domine","@fontsource-variable/eb-garamond","@fontsource-variable/exo-2","@fontsource-variable/figtree","@fontsource-variable/fira-code","@fontsource-variable/fraunces","@fontsource-variable/fredoka","@fontsource-variable/gelasio","@fontsource-variable/genos","@fontsource-variable/ibm-plex-sans","@fontsource-variable/inconsolata","@fontsource-variable/inter","@fontsource-variable/jetbrains-mono","@fontsource-variable/libre-baskerville","@fontsource-variable/libre-bodoni","@fontsource-variable/literata","@fontsource-variable/lora","@fontsource-variable/manrope","@fontsource-variable/merriweather","@fontsource-variable/montserrat","@fontsource-variable/newsreader","@fontsource-variable/noto-serif","@fontsource-variable/nunito","@fontsource-variable/onest","@fontsource-variable/open-sans","@fontsource-variable/orbitron","@fontsource-variable/oswald","@fontsource-variable/outfit","@fontsource-variable/oxanium","@fontsource-variable/petrona","@fontsource-variable/playfair-display","@fontsource-variable/plus-jakarta-sans","@fontsource-variable/public-sans","@fontsource-variable/raleway","@fontsource-variable/recursive","@fontsource-variable/red-hat-display","@fontsource-variable/red-hat-text","@fontsource-variable/roboto","@fontsource-variable/rokkitt","@fontsource-variable/sora","@fontsource-variable/sour-gummy","@fontsource-variable/source-sans-3","@fontsource-variable/source-serif-4","@fontsource-variable/space-grotesk","@fontsource-variable/syne","@fontsource-variable/teko","@fontsource-variable/unbounded","@fontsource-variable/urbanist","@fontsource-variable/vollkorn","@fontsource-variable/work-sans","@fontsource/abril-fatface","@fontsource/alex-brush","@fontsource/alfa-slab-one","@fontsource/allura","@fontsource/almendra-display","@fontsource/almendra-sc","@fontsource/amatic-sc","@fontsource/anta","@fontsource/anton","@fontsource/architects-daughter","@fontsource/archivo-black","@fontsource/arvo","@fontsource/astloch","@fontsource/audiowide","@fontsource/bagel-fat-one","@fontsource/bangers","@fontsource/barlow","@fontsource/barlow-condensed","@fontsource/barrio","@fontsource/bebas-neue","@fontsource/bellefair","@fontsource/berkshire-swash","@fontsource/bevan","@fontsource/black-ops-one","@fontsource/bowlby-one","@fontsource/bruno-ace","@fontsource/bruno-ace-sc","@fontsource/bubblegum-sans","@fontsource/bungee","@fontsource/bungee-inline","@fontsource/bungee-shade","@fontsource/butcherman","@fontsource/cardo","@fontsource/caudex","@fontsource/chakra-petch","@fontsource/changa-one","@fontsource/cherry-bomb-one","@fontsource/cinzel-decorative","@fontsource/cormorant-sc","@fontsource/cormorant-unicase","@fontsource/courgette","@fontsource/courier-prime","@fontsource/covered-by-your-grace","@fontsource/creepster","@fontsource/dela-gothic-one","@fontsource/dm-serif-display","@fontsource/dm-serif-text","@fontsource/dynapuff","@fontsource/eater","@fontsource/electrolize","@fontsource/emilys-candy","@fontsource/fascinate","@fontsource/fascinate-inline","@fontsource/flavors","@fontsource/forum","@fontsource/fredericka-the-great","@fontsource/frijole","@fontsource/geo","@fontsource/geostar","@fontsource/geostar-fill","@fontsource/gloock","@fontsource/gloria-hallelujah","@fontsource/goldman","@fontsource/graduate","@fontsource/gravitas-one","@fontsource/great-vibes","@fontsource/griffy","@fontsource/henny-penny","@fontsource/ibm-plex-mono","@fontsource/ibm-plex-serif","@fontsource/iceland","@fontsource/im-fell-double-pica","@fontsource/im-fell-dw-pica","@fontsource/im-fell-english-sc","@fontsource/im-fell-french-canon","@fontsource/im-fell-great-primer","@fontsource/italiana","@fontsource/italianno","@fontsource/jacquard-12","@fontsource/jersey-10","@fontsource/jolly-lodger","@fontsource/kablammo","@fontsource/kalam","@fontsource/kaushan-script","@fontsource/knewave","@fontsource/lato","@fontsource/leckerli-one","@fontsource/libre-caslon-display","@fontsource/libre-caslon-text","@fontsource/lilita-one","@fontsource/limelight","@fontsource/lobster","@fontsource/lobster-two","@fontsource/londrina-sketch","@fontsource/londrina-solid","@fontsource/marcellus","@fontsource/marck-script","@fontsource/medievalsharp","@fontsource/megrim","@fontsource/metal","@fontsource/metal-mania","@fontsource/michroma","@fontsource/mochiy-pop-one","@fontsource/modak","@fontsource/monofett","@fontsource/monoton","@fontsource/monsieur-la-doulaise","@fontsource/mystery-quest","@fontsource/new-rocker","@fontsource/norican","@fontsource/nosifer","@fontsource/nothing-you-could-do","@fontsource/nova-flat","@fontsource/nova-mono","@fontsource/nova-square","@fontsource/oi","@fontsource/old-standard-tt","@fontsource/oleo-script","@fontsource/pacifico","@fontsource/parisienne","@fontsource/patrick-hand","@fontsource/pinyon-script","@fontsource/pirata-one","@fontsource/poiret-one","@fontsource/poppins","@fontsource/potta-one","@fontsource/prata","@fontsource/press-start-2p","@fontsource/quantico","@fontsource/rajdhani","@fontsource/rammetto-one","@fontsource/reenie-beanie","@fontsource/ribeye-marrow","@fontsource/righteous","@fontsource/rozha-one","@fontsource/rubik-beastly","@fontsource/rubik-bubbles","@fontsource/rubik-dirt","@fontsource/rubik-glitch","@fontsource/rubik-marker-hatch","@fontsource/rubik-mono-one","@fontsource/rubik-moonrocks","@fontsource/rubik-puddles","@fontsource/rubik-vinyl","@fontsource/rubik-wet-paint","@fontsource/russo-one","@fontsource/rye","@fontsource/sacramento","@fontsource/sancreek","@fontsource/sedgwick-ave-display","@fontsource/shrikhand","@fontsource/silkscreen","@fontsource/sixtyfour","@fontsource/slabo-27px","@fontsource/space-mono","@fontsource/spectral","@fontsource/spicy-rice","@fontsource/stalinist-one","@fontsource/stardos-stencil","@fontsource/stick","@fontsource/tangerine","@fontsource/train-one","@fontsource/turret-road","@fontsource/uncial-antiqua","@fontsource/unifrakturcook","@fontsource/unifrakturmaguntia","@fontsource/vast-shadow","@fontsource/vidaloka","@fontsource/wallpoet","@fontsource/yeseva-one","@fontsource/zen-dots","@fontsource/zen-tokyo-zoo","@fontsource/zilla-slab"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "@fontsource-variable/alegreya", "@fontsource-variable/anybody", "@fontsource-variable/archivo", "@fontsource-variable/assistant", "@fontsource-variable/atkinson-hyperlegible-next", "@fontsource-variable/baloo-2", "@fontsource-variable/bitter", "@fontsource-variable/bodoni-moda", "@fontsource-variable/bricolage-grotesque", "@fontsource-variable/caveat", "@fontsource-variable/chivo", "@fontsource-variable/cinzel", "@fontsource-variable/cormorant-garamond", "@fontsource-variable/cormorant-infant", "@fontsource-variable/crimson-pro", "@fontsource-variable/dancing-script", "@fontsource-variable/dm-sans", "@fontsource-variable/domine", "@fontsource-variable/eb-garamond", "@fontsource-variable/exo-2", "@fontsource-variable/figtree", "@fontsource-variable/fira-code", "@fontsource-variable/fraunces", "@fontsource-variable/fredoka", "@fontsource-variable/gelasio", "@fontsource-variable/genos", "@fontsource-variable/ibm-plex-sans", "@fontsource-variable/inconsolata", "@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono", "@fontsource-variable/libre-baskerville", "@fontsource-variable/libre-bodoni", "@fontsource-variable/literata", "@fontsource-variable/lora", "@fontsource-variable/manrope", "@fontsource-variable/merriweather", "@fontsource-variable/montserrat", "@fontsource-variable/newsreader", "@fontsource-variable/noto-serif", "@fontsource-variable/nunito", "@fontsource-variable/onest", "@fontsource-variable/open-sans", "@fontsource-variable/orbitron", "@fontsource-variable/oswald", "@fontsource-variable/outfit", "@fontsource-variable/oxanium", "@fontsource-variable/petrona", "@fontsource-variable/playfair-display", "@fontsource-variable/plus-jakarta-sans", "@fontsource-variable/public-sans", "@fontsource-variable/raleway", "@fontsource-variable/recursive", "@fontsource-variable/red-hat-display", "@fontsource-variable/red-hat-text", "@fontsource-variable/roboto", "@fontsource-variable/rokkitt", "@fontsource-variable/sora", "@fontsource-variable/sour-gummy", "@fontsource-variable/source-sans-3", "@fontsource-variable/source-serif-4", "@fontsource-variable/space-grotesk", "@fontsource-variable/syne", "@fontsource-variable/teko", "@fontsource-variable/unbounded", "@fontsource-variable/urbanist", "@fontsource-variable/vollkorn", "@fontsource-variable/work-sans", "@fontsource/abril-fatface", "@fontsource/alex-brush", "@fontsource/alfa-slab-one", "@fontsource/allura", "@fontsource/almendra-display", "@fontsource/almendra-sc", "@fontsource/amatic-sc", "@fontsource/anta", "@fontsource/anton", "@fontsource/architects-daughter", "@fontsource/archivo-black", "@fontsource/arvo", "@fontsource/astloch", "@fontsource/audiowide", "@fontsource/bagel-fat-one", "@fontsource/bangers", "@fontsource/barlow", "@fontsource/barlow-condensed", "@fontsource/barrio", "@fontsource/bebas-neue", "@fontsource/bellefair", "@fontsource/berkshire-swash", "@fontsource/bevan", "@fontsource/black-ops-one", "@fontsource/bowlby-one", "@fontsource/bruno-ace", "@fontsource/bruno-ace-sc", "@fontsource/bubblegum-sans", "@fontsource/bungee", "@fontsource/bungee-inline", "@fontsource/bungee-shade", "@fontsource/butcherman", "@fontsource/cardo", "@fontsource/caudex", "@fontsource/chakra-petch", "@fontsource/changa-one", "@fontsource/cherry-bomb-one", "@fontsource/cinzel-decorative", "@fontsource/cormorant-sc", "@fontsource/cormorant-unicase", "@fontsource/courgette", "@fontsource/courier-prime", "@fontsource/covered-by-your-grace", "@fontsource/creepster", "@fontsource/dela-gothic-one", "@fontsource/dm-serif-display", "@fontsource/dm-serif-text", "@fontsource/dynapuff", "@fontsource/eater", "@fontsource/electrolize", "@fontsource/emilys-candy", "@fontsource/fascinate", "@fontsource/fascinate-inline", "@fontsource/flavors", "@fontsource/forum", "@fontsource/fredericka-the-great", "@fontsource/frijole", "@fontsource/geo", "@fontsource/geostar", "@fontsource/geostar-fill", "@fontsource/gloock", "@fontsource/gloria-hallelujah", "@fontsource/goldman", "@fontsource/graduate", "@fontsource/gravitas-one", "@fontsource/great-vibes", "@fontsource/griffy", "@fontsource/henny-penny", "@fontsource/ibm-plex-mono", "@fontsource/ibm-plex-serif", "@fontsource/iceland", "@fontsource/im-fell-double-pica", "@fontsource/im-fell-dw-pica", "@fontsource/im-fell-english-sc", "@fontsource/im-fell-french-canon", "@fontsource/im-fell-great-primer", "@fontsource/italiana", "@fontsource/italianno", "@fontsource/jacquard-12", "@fontsource/jersey-10", "@fontsource/jolly-lodger", "@fontsource/kablammo", "@fontsource/kalam", "@fontsource/kaushan-script", "@fontsource/knewave", "@fontsource/lato", "@fontsource/leckerli-one", "@fontsource/libre-caslon-display", "@fontsource/libre-caslon-text", "@fontsource/lilita-one", "@fontsource/limelight", "@fontsource/lobster", "@fontsource/lobster-two", "@fontsource/londrina-sketch", "@fontsource/londrina-solid", "@fontsource/marcellus", "@fontsource/marck-script", "@fontsource/medievalsharp", "@fontsource/megrim", "@fontsource/metal", "@fontsource/metal-mania", "@fontsource/michroma", "@fontsource/mochiy-pop-one", "@fontsource/modak", "@fontsource/monofett", "@fontsource/monoton", "@fontsource/monsieur-la-doulaise", "@fontsource/mystery-quest", "@fontsource/new-rocker", "@fontsource/norican", "@fontsource/nosifer", "@fontsource/nothing-you-could-do", "@fontsource/nova-flat", "@fontsource/nova-mono", "@fontsource/nova-square", "@fontsource/oi", "@fontsource/old-standard-tt", "@fontsource/oleo-script", "@fontsource/pacifico", "@fontsource/parisienne", "@fontsource/patrick-hand", "@fontsource/pinyon-script", "@fontsource/pirata-one", "@fontsource/poiret-one", "@fontsource/poppins", "@fontsource/potta-one", "@fontsource/prata", "@fontsource/press-start-2p", "@fontsource/quantico", "@fontsource/rajdhani", "@fontsource/rammetto-one", "@fontsource/reenie-beanie", "@fontsource/ribeye-marrow", "@fontsource/righteous", "@fontsource/rozha-one", "@fontsource/rubik-beastly", "@fontsource/rubik-bubbles", "@fontsource/rubik-dirt", "@fontsource/rubik-glitch", "@fontsource/rubik-marker-hatch", "@fontsource/rubik-mono-one", "@fontsource/rubik-moonrocks", "@fontsource/rubik-puddles", "@fontsource/rubik-vinyl", "@fontsource/rubik-wet-paint", "@fontsource/russo-one", "@fontsource/rye", "@fontsource/sacramento", "@fontsource/sancreek", "@fontsource/sedgwick-ave-display", "@fontsource/shrikhand", "@fontsource/silkscreen", "@fontsource/sixtyfour", "@fontsource/slabo-27px", "@fontsource/space-mono", "@fontsource/spectral", "@fontsource/spicy-rice", "@fontsource/stalinist-one", "@fontsource/stardos-stencil", "@fontsource/stick", "@fontsource/tangerine", "@fontsource/train-one", "@fontsource/turret-road", "@fontsource/uncial-antiqua", "@fontsource/unifrakturcook", "@fontsource/unifrakturmaguntia", "@fontsource/vast-shadow", "@fontsource/vidaloka", "@fontsource/wallpoet", "@fontsource/yeseva-one", "@fontsource/zen-dots", "@fontsource/zen-tokyo-zoo", "@fontsource/zilla-slab"]
     inputs:
     - packages/design-system/package.json
     - packages/design-catalogue/package.json
@@ -192,7 +437,7 @@ checks:
       tools: [bash, node, npm, typescript]
       environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, CI, PLAYWRIGHT_BROWSERS_PATH, TSX_TSCONFIG_PATH, LD_LIBRARY_PATH]
       config_inputs: [.npmrc, .node-version, .nvmrc, tsconfig.design.json]
-      node_packages: ["typescript","tsx","react","react-dom","@types/react","@types/react-dom","@types/node","vite","@vitejs/plugin-react","@playwright/test","@fontsource-variable/inter","@fontsource-variable/lora","@fontsource-variable/source-sans-3","@fontsource-variable/jetbrains-mono"]
+      node_packages: ["typescript", "tsx", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node", "vite", "@vitejs/plugin-react", "@playwright/test", "@axe-core/playwright", "@fontsource-variable/inter", "@fontsource-variable/lora", "@fontsource-variable/source-sans-3", "@fontsource-variable/jetbrains-mono"]
     inputs:
     - packages/design-system/package.json
     - products/kanbien-platform/package.json
@@ -205,6 +450,7 @@ checks:
     - apps/design-system-brochure/playwright.config.ts
     - apps/design-system-brochure/src
     - apps/design-system-brochure/tests
+    - apps/design-system-brochure/unit
     - products/kanbien-platform/frontend
     - products/kanbien-platform/design/generated
     - products/kanbien-platform/tsconfig.frontend.json
@@ -233,6 +479,12 @@ checks:
     - package-lock.json
     - tsconfig.design.json
     - scripts/03.product/design/ownership/check.mjs
+    - scripts/03.product/design/ownership/policy.mjs
+    - scripts/03.product/design/ownership/policy.test.mjs
+    - docs/03.product/design/retired-colour-tools
+    - packages/colour-catalogue/colour
+    - packages/colour-catalogue/02.resolvers
+    - packages/colour-catalogue/package.json
     - packages/design-system
     - packages/design-catalogue
     - apps/design-system-brochure/package.json
@@ -3028,7 +3280,817 @@ checks:
       - requirements.txt
     inputs:
     - scripts/02.rag-rulebook/generate-retrieval-selector-fixture
+  design-complete-colourway-contract:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-colourway/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.complete-colourway
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - TSX_TSCONFIG_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - typescript
+      - tsx
+      - react
+      - react-dom
+      - '@types/react'
+      - '@types/react-dom'
+      - '@types/node'
+      - '@fontsource-variable/alegreya'
+      - '@fontsource-variable/anybody'
+      - '@fontsource-variable/archivo'
+      - '@fontsource-variable/assistant'
+      - '@fontsource-variable/atkinson-hyperlegible-next'
+      - '@fontsource-variable/baloo-2'
+      - '@fontsource-variable/bitter'
+      - '@fontsource-variable/bodoni-moda'
+      - '@fontsource-variable/bricolage-grotesque'
+      - '@fontsource-variable/caveat'
+      - '@fontsource-variable/chivo'
+      - '@fontsource-variable/cinzel'
+      - '@fontsource-variable/cormorant-garamond'
+      - '@fontsource-variable/cormorant-infant'
+      - '@fontsource-variable/crimson-pro'
+      - '@fontsource-variable/dancing-script'
+      - '@fontsource-variable/dm-sans'
+      - '@fontsource-variable/domine'
+      - '@fontsource-variable/eb-garamond'
+      - '@fontsource-variable/exo-2'
+      - '@fontsource-variable/figtree'
+      - '@fontsource-variable/fira-code'
+      - '@fontsource-variable/fraunces'
+      - '@fontsource-variable/fredoka'
+      - '@fontsource-variable/gelasio'
+      - '@fontsource-variable/genos'
+      - '@fontsource-variable/ibm-plex-sans'
+      - '@fontsource-variable/inconsolata'
+      - '@fontsource-variable/inter'
+      - '@fontsource-variable/jetbrains-mono'
+      - '@fontsource-variable/libre-baskerville'
+      - '@fontsource-variable/libre-bodoni'
+      - '@fontsource-variable/literata'
+      - '@fontsource-variable/lora'
+      - '@fontsource-variable/manrope'
+      - '@fontsource-variable/merriweather'
+      - '@fontsource-variable/montserrat'
+      - '@fontsource-variable/newsreader'
+      - '@fontsource-variable/noto-serif'
+      - '@fontsource-variable/nunito'
+      - '@fontsource-variable/onest'
+      - '@fontsource-variable/open-sans'
+      - '@fontsource-variable/orbitron'
+      - '@fontsource-variable/oswald'
+      - '@fontsource-variable/outfit'
+      - '@fontsource-variable/oxanium'
+      - '@fontsource-variable/petrona'
+      - '@fontsource-variable/playfair-display'
+      - '@fontsource-variable/plus-jakarta-sans'
+      - '@fontsource-variable/public-sans'
+      - '@fontsource-variable/raleway'
+      - '@fontsource-variable/recursive'
+      - '@fontsource-variable/red-hat-display'
+      - '@fontsource-variable/red-hat-text'
+      - '@fontsource-variable/roboto'
+      - '@fontsource-variable/rokkitt'
+      - '@fontsource-variable/sora'
+      - '@fontsource-variable/sour-gummy'
+      - '@fontsource-variable/source-sans-3'
+      - '@fontsource-variable/source-serif-4'
+      - '@fontsource-variable/space-grotesk'
+      - '@fontsource-variable/syne'
+      - '@fontsource-variable/teko'
+      - '@fontsource-variable/unbounded'
+      - '@fontsource-variable/urbanist'
+      - '@fontsource-variable/vollkorn'
+      - '@fontsource-variable/work-sans'
+      - '@fontsource/abril-fatface'
+      - '@fontsource/alex-brush'
+      - '@fontsource/alfa-slab-one'
+      - '@fontsource/allura'
+      - '@fontsource/almendra-display'
+      - '@fontsource/almendra-sc'
+      - '@fontsource/amatic-sc'
+      - '@fontsource/anta'
+      - '@fontsource/anton'
+      - '@fontsource/architects-daughter'
+      - '@fontsource/archivo-black'
+      - '@fontsource/arvo'
+      - '@fontsource/astloch'
+      - '@fontsource/audiowide'
+      - '@fontsource/bagel-fat-one'
+      - '@fontsource/bangers'
+      - '@fontsource/barlow'
+      - '@fontsource/barlow-condensed'
+      - '@fontsource/barrio'
+      - '@fontsource/bebas-neue'
+      - '@fontsource/bellefair'
+      - '@fontsource/berkshire-swash'
+      - '@fontsource/bevan'
+      - '@fontsource/black-ops-one'
+      - '@fontsource/bowlby-one'
+      - '@fontsource/bruno-ace'
+      - '@fontsource/bruno-ace-sc'
+      - '@fontsource/bubblegum-sans'
+      - '@fontsource/bungee'
+      - '@fontsource/bungee-inline'
+      - '@fontsource/bungee-shade'
+      - '@fontsource/butcherman'
+      - '@fontsource/cardo'
+      - '@fontsource/caudex'
+      - '@fontsource/chakra-petch'
+      - '@fontsource/changa-one'
+      - '@fontsource/cherry-bomb-one'
+      - '@fontsource/cinzel-decorative'
+      - '@fontsource/cormorant-sc'
+      - '@fontsource/cormorant-unicase'
+      - '@fontsource/courgette'
+      - '@fontsource/courier-prime'
+      - '@fontsource/covered-by-your-grace'
+      - '@fontsource/creepster'
+      - '@fontsource/dela-gothic-one'
+      - '@fontsource/dm-serif-display'
+      - '@fontsource/dm-serif-text'
+      - '@fontsource/dynapuff'
+      - '@fontsource/eater'
+      - '@fontsource/electrolize'
+      - '@fontsource/emilys-candy'
+      - '@fontsource/fascinate'
+      - '@fontsource/fascinate-inline'
+      - '@fontsource/flavors'
+      - '@fontsource/forum'
+      - '@fontsource/fredericka-the-great'
+      - '@fontsource/frijole'
+      - '@fontsource/geo'
+      - '@fontsource/geostar'
+      - '@fontsource/geostar-fill'
+      - '@fontsource/gloock'
+      - '@fontsource/gloria-hallelujah'
+      - '@fontsource/goldman'
+      - '@fontsource/graduate'
+      - '@fontsource/gravitas-one'
+      - '@fontsource/great-vibes'
+      - '@fontsource/griffy'
+      - '@fontsource/henny-penny'
+      - '@fontsource/ibm-plex-mono'
+      - '@fontsource/ibm-plex-serif'
+      - '@fontsource/iceland'
+      - '@fontsource/im-fell-double-pica'
+      - '@fontsource/im-fell-dw-pica'
+      - '@fontsource/im-fell-english-sc'
+      - '@fontsource/im-fell-french-canon'
+      - '@fontsource/im-fell-great-primer'
+      - '@fontsource/italiana'
+      - '@fontsource/italianno'
+      - '@fontsource/jacquard-12'
+      - '@fontsource/jersey-10'
+      - '@fontsource/jolly-lodger'
+      - '@fontsource/kablammo'
+      - '@fontsource/kalam'
+      - '@fontsource/kaushan-script'
+      - '@fontsource/knewave'
+      - '@fontsource/lato'
+      - '@fontsource/leckerli-one'
+      - '@fontsource/libre-caslon-display'
+      - '@fontsource/libre-caslon-text'
+      - '@fontsource/lilita-one'
+      - '@fontsource/limelight'
+      - '@fontsource/lobster'
+      - '@fontsource/lobster-two'
+      - '@fontsource/londrina-sketch'
+      - '@fontsource/londrina-solid'
+      - '@fontsource/marcellus'
+      - '@fontsource/marck-script'
+      - '@fontsource/medievalsharp'
+      - '@fontsource/megrim'
+      - '@fontsource/metal'
+      - '@fontsource/metal-mania'
+      - '@fontsource/michroma'
+      - '@fontsource/mochiy-pop-one'
+      - '@fontsource/modak'
+      - '@fontsource/monofett'
+      - '@fontsource/monoton'
+      - '@fontsource/monsieur-la-doulaise'
+      - '@fontsource/mystery-quest'
+      - '@fontsource/new-rocker'
+      - '@fontsource/norican'
+      - '@fontsource/nosifer'
+      - '@fontsource/nothing-you-could-do'
+      - '@fontsource/nova-flat'
+      - '@fontsource/nova-mono'
+      - '@fontsource/nova-square'
+      - '@fontsource/oi'
+      - '@fontsource/old-standard-tt'
+      - '@fontsource/oleo-script'
+      - '@fontsource/pacifico'
+      - '@fontsource/parisienne'
+      - '@fontsource/patrick-hand'
+      - '@fontsource/pinyon-script'
+      - '@fontsource/pirata-one'
+      - '@fontsource/poiret-one'
+      - '@fontsource/poppins'
+      - '@fontsource/potta-one'
+      - '@fontsource/prata'
+      - '@fontsource/press-start-2p'
+      - '@fontsource/quantico'
+      - '@fontsource/rajdhani'
+      - '@fontsource/rammetto-one'
+      - '@fontsource/reenie-beanie'
+      - '@fontsource/ribeye-marrow'
+      - '@fontsource/righteous'
+      - '@fontsource/rozha-one'
+      - '@fontsource/rubik-beastly'
+      - '@fontsource/rubik-bubbles'
+      - '@fontsource/rubik-dirt'
+      - '@fontsource/rubik-glitch'
+      - '@fontsource/rubik-marker-hatch'
+      - '@fontsource/rubik-mono-one'
+      - '@fontsource/rubik-moonrocks'
+      - '@fontsource/rubik-puddles'
+      - '@fontsource/rubik-vinyl'
+      - '@fontsource/rubik-wet-paint'
+      - '@fontsource/russo-one'
+      - '@fontsource/rye'
+      - '@fontsource/sacramento'
+      - '@fontsource/sancreek'
+      - '@fontsource/sedgwick-ave-display'
+      - '@fontsource/shrikhand'
+      - '@fontsource/silkscreen'
+      - '@fontsource/sixtyfour'
+      - '@fontsource/slabo-27px'
+      - '@fontsource/space-mono'
+      - '@fontsource/spectral'
+      - '@fontsource/spicy-rice'
+      - '@fontsource/stalinist-one'
+      - '@fontsource/stardos-stencil'
+      - '@fontsource/stick'
+      - '@fontsource/tangerine'
+      - '@fontsource/train-one'
+      - '@fontsource/turret-road'
+      - '@fontsource/uncial-antiqua'
+      - '@fontsource/unifrakturcook'
+      - '@fontsource/unifrakturmaguntia'
+      - '@fontsource/vast-shadow'
+      - '@fontsource/vidaloka'
+      - '@fontsource/wallpoet'
+      - '@fontsource/yeseva-one'
+      - '@fontsource/zen-dots'
+      - '@fontsource/zen-tokyo-zoo'
+      - '@fontsource/zilla-slab'
+    inputs:
+    - packages/design-system
+    - package.json
+    - package-lock.json
+    - packages/design-system/package.json
+    - packages/design-system/dist
+    - packages/design-system/region-sizing.ts
+    - packages/design-system/registry.ts
+    - packages/design-system/04.providers
+    - packages/design-system/05.primitives/LayoutRegion
+    - packages/design-system/01.tokens/schema/region-sizing.schema.ts
+    - packages/design-system/02.resolvers/resolveRegionSizing.ts
+    - packages/design-system/tests/region-sizing.test.tsx
+    - packages/design-system/tests/package-boundaries.test.mjs
+    - packages/design-catalogue/package.json
+    - packages/design-catalogue/tsconfig.region-check.json
+    - packages/design-catalogue/02.resolvers/productDesigns.ts
+    - packages/design-catalogue/02.resolvers/buildRegionTemplates.ts
+    - packages/design-catalogue/01.tokens/07.layout
+    - packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json
+    - packages/design-catalogue/01.tokens/schema/region-templates.schema.ts
+    - packages/design-catalogue/01.tokens/generated/region-templates.ts
+    - packages/design-catalogue/tests/region-templates.test.ts
+    - packages/design-catalogue/tests/product-designs.test.ts
+    - products/kanbien-platform/design
+    - scripts/03.product/design/check-region
+    - packages/design-catalogue/tsconfig.product-check.json
+    - platform/contracts/package.json
+    - products/design-system-catalogue/src/product.manifest.ts
+    - products/design-system-catalogue/package.json
+    - products/kanbien-platform/frontend/product.manifest.ts
+    - products/kanbien-platform/package.json
+    - apps/design-system-preview/src/app.manifest.ts
+    - apps/design-system-preview/package.json
+    - apps/design-system-brochure/src/app.manifest.ts
+    - apps/design-system-brochure/package.json
+    - tsconfig.design.json
+    - scripts/03.product/design/check-product/script.sh
+    - packages/design-catalogue/02.resolvers
+    - packages/design-catalogue/01.tokens
+    - platform/contracts/src/frontend-app.ts
+    - packages/design-system/tests/runtime.test.tsx
+    - packages/design-system/shell-layout.ts
+    - packages/design-system/01.tokens/schema/shell-layout.schema.ts
+    - packages/design-system/06.patterns/ApplicationShell
+    - packages/design-system/tests/shell-layout.test.tsx
+    - packages/design-catalogue/shell-layout.types.ts
+    - packages/design-catalogue/shells
+    - packages/design-catalogue/01.tokens/07.layout/shell-templates.json
+    - packages/design-catalogue/01.tokens/schema/shell-templates.schema.ts
+    - packages/design-catalogue/01.tokens/generated/shell-templates.ts
+    - packages/design-catalogue/02.resolvers/buildShellTemplates.ts
+    - packages/design-catalogue/tests/shell-templates.test.ts
+    - packages/design-catalogue/tsconfig.shell-check.json
+    - scripts/03.product/design/check-shell
+    - packages/design-catalogue/layouts
+    - packages/design-catalogue/tsconfig.layout-check.json
+    - packages/design-catalogue/tests/page-layout.test.ts
+    - packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts
+    - packages/design-catalogue/01.tokens/generated/layout-profiles.ts
+    - packages/design-system/tests/page-layout.test.tsx
+    - packages/design-system/06.patterns/PageLayout
+    - packages/design-system/page-layout.ts
+    - scripts/03.product/design/check-layout-directions
+    - packages/design-system/colour/colourways.ts
+    - packages/design-system/tests/colourway.test.tsx
+    - packages/design-catalogue/01.tokens/06.colour/colourways
+    - packages/design-catalogue/01.tokens/generated/colourways.ts
+    - packages/design-catalogue/02.resolvers/buildColourways.ts
+    - packages/design-catalogue/tsconfig.colourway-check.json
+    - packages/design-catalogue/tests/colourway.test.ts
+    - apps/design-system-preview/tests/colourway.spec.ts
+    - scripts/03.product/design/check-colourway/script.sh
+  design-complete-colourway-browser:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-colourway-browser/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.complete-colourway-browser
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - CI
+      - PLAYWRIGHT_BROWSERS_PATH
+      - LD_LIBRARY_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - typescript
+      - tsx
+      - react
+      - react-dom
+      - vite
+      - '@vitejs/plugin-react'
+      - '@playwright/test'
+      - '@axe-core/playwright'
+    inputs:
+    - package.json
+    - package-lock.json
+    - packages/design-system/package.json
+    - packages/design-system/dist
+    - packages/design-system/styles.css
+    - packages/design-system/06.patterns/layout/region-sizing.css
+    - packages/design-catalogue/package.json
+    - packages/design-catalogue/dist
+    - packages/design-catalogue/01.tokens/generated/region-templates.ts
+    - products/design-system-catalogue
+    - apps/design-system-preview/package.json
+    - apps/design-system-preview/src
+    - apps/design-system-preview/tests/showcase.spec.ts
+    - apps/design-system-preview/playwright.config.ts
+    - scripts/03.product/design/check-showcase-browser
+    - packages/design-system/06.patterns/ApplicationShell
+    - packages/design-catalogue/shells
+    - packages/design-catalogue/01.tokens/generated/shell-templates.ts
+    - packages/design-catalogue/layouts
+    - packages/design-catalogue/tsconfig.layout-check.json
+    - packages/design-catalogue/tests/page-layout.test.ts
+    - packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts
+    - packages/design-catalogue/01.tokens/generated/layout-profiles.ts
+    - packages/design-system/tests/page-layout.test.tsx
+    - packages/design-system/06.patterns/PageLayout
+    - packages/design-system/page-layout.ts
+    - packages/design-system/colour/colourways.ts
+    - packages/design-system/tests/colourway.test.tsx
+    - packages/design-catalogue/01.tokens/06.colour/colourways
+    - packages/design-catalogue/01.tokens/generated/colourways.ts
+    - packages/design-catalogue/02.resolvers/buildColourways.ts
+    - packages/design-catalogue/tsconfig.colourway-check.json
+    - packages/design-catalogue/tests/colourway.test.ts
+    - apps/design-system-preview/tests/colourway.spec.ts
+    - scripts/03.product/design/check-colourway-browser/script.sh
+  design-palette-contract:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-palettes/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.palettes
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - TSX_TSCONFIG_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - tsx
+      - typescript
+      - "@types/node"
+      - "@types/react"
+      - "@kanbien/design-system"
+      - "@kanbien/colour-catalogue"
+    inputs:
+    - packages/colour-catalogue/colour/palettes/
+    - packages/colour-catalogue/01.tokens/06.colour/palettes/
+    - packages/colour-catalogue/01.tokens/generated/palette-index.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours.json
+    - packages/colour-catalogue/colour/classify-colour.ts
+    - packages/colour-catalogue/colour/classification-config.ts
+    - packages/colour-catalogue/colour/classify-category.ts
+    - packages/colour-catalogue/colour/category-config.ts
+    - packages/colour-catalogue/colour/named-colours.ts
+    - packages/colour-catalogue/02.resolvers/buildPaletteIndex.ts
+    - packages/colour-catalogue/02.resolvers/paletteCli.ts
+    - packages/colour-catalogue/tests/palettes.test.ts
+    - packages/colour-catalogue/tests/composer.test.ts
+    - packages/colour-catalogue/colour/composer.ts
+    - packages/colour-catalogue/tests/fixtures/pair-first-references.json
+    - packages/colour-catalogue/tsconfig.palettes-check.json
+    - packages/colour-catalogue/package.json
+    - packages/design-system/02.resolvers/colour/
+    - packages/design-system/colour/
+    - packages/design-system/dist/
+    - packages/design-system/package.json
+    - tsconfig.design.json
+    - package.json
+    - package-lock.json
+    - scripts/03.product/design/check-palettes/script.sh
+  design-named-colours-contract:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-named-colours/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.named-colours
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - TSX_TSCONFIG_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - tsx
+      - typescript
+      - "@types/node"
+      - "@types/react"
+      - "@kanbien/design-system"
+      - "@kanbien/colour-catalogue"
+    inputs:
+    - packages/colour-catalogue/01.tokens/06.colour/named/colornames.csv
+    - packages/colour-catalogue/01.tokens/06.colour/named/LICENSE
+    - packages/colour-catalogue/01.tokens/06.colour/named/source.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours-index.json
+    - packages/colour-catalogue/colour/named-colours.ts
+    - packages/colour-catalogue/colour/classify-colour.ts
+    - packages/colour-catalogue/colour/classify-category.ts
+    - packages/colour-catalogue/colour/category-config.ts
+    - packages/colour-catalogue/colour/classification-config.ts
+    - packages/colour-catalogue/colour/index.ts
+    - packages/colour-catalogue/dist/colour/
+    - packages/colour-catalogue/package.json
+    - packages/design-system/colour/
+    - packages/design-system/01.tokens/colour-roles.ts
+    - packages/design-system/01.tokens/schema/colour.schema.ts
+    - packages/design-system/01.tokens/schema/colour-themes.schema.ts
+    - packages/design-system/01.tokens/schema/direction-colour.schema.ts
+    - packages/design-system/02.resolvers/colour/
+    - packages/design-system/dist/
+    - packages/design-system/package.json
+    - package.json
+    - package-lock.json
+    - tsconfig.design.json
+    - scripts/03.product/design/check-named-colours/script.sh
+    - packages/colour-catalogue/02.resolvers/buildNamedColours.ts
+    - packages/colour-catalogue/tests/named-colours.test.ts
+    - packages/colour-catalogue/tests/colour-classification.test.ts
+    - packages/colour-catalogue/tests/colour-category.test.ts
+    - packages/colour-catalogue/tests/fixtures/colour-category-reference.json
+    - packages/colour-catalogue/02.resolvers/assessNamedColourCategories.ts
+    - packages/design-system/tests/colour-metrics.test.ts
+    - packages/design-system/tests/fixtures/colour-metrics-reference.json
+    - packages/colour-catalogue/tsconfig.named-colours-check.json
+  design-palette-browser:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-palettes-browser/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.palettes-browser
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - CI
+      - PLAYWRIGHT_BROWSERS_PATH
+      - LD_LIBRARY_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - typescript
+      - tsx
+      - react
+      - react-dom
+      - vite
+      - "@vitejs/plugin-react"
+      - "@playwright/test"
+      - "@axe-core/playwright"
+    inputs:
+    - apps/design-system-preview/src/
+    - apps/design-system-preview/tests/colour-session.spec.ts
+    - products/design-system-catalogue/frontend/
+    - packages/colour-catalogue/colour/palettes/
+    - packages/colour-catalogue/01.tokens/06.colour/palettes/
+    - packages/colour-catalogue/01.tokens/generated/palette-index.json
+    - packages/colour-catalogue/01.tokens/06.colour/named/colornames.csv
+    - packages/colour-catalogue/01.tokens/06.colour/named/LICENSE
+    - packages/colour-catalogue/01.tokens/06.colour/named/source.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours-index.json
+    - packages/colour-catalogue/colour/named-colours.ts
+    - packages/colour-catalogue/colour/classify-colour.ts
+    - packages/colour-catalogue/colour/classify-category.ts
+    - packages/colour-catalogue/colour/category-config.ts
+    - packages/colour-catalogue/colour/classification-config.ts
+    - packages/colour-catalogue/colour/index.ts
+    - packages/colour-catalogue/dist/colour/
+    - packages/colour-catalogue/package.json
+    - packages/design-system/colour/
+    - packages/design-system/01.tokens/colour-roles.ts
+    - packages/design-system/01.tokens/schema/colour.schema.ts
+    - packages/design-system/01.tokens/schema/colour-themes.schema.ts
+    - packages/design-system/01.tokens/schema/direction-colour.schema.ts
+    - packages/design-system/02.resolvers/colour/
+    - packages/design-system/dist/
+    - packages/design-system/package.json
+    - package.json
+    - package-lock.json
+    - tsconfig.design.json
+    - scripts/03.product/design/check-palettes-browser/script.sh
+    - apps/design-system-preview/src/
+    - apps/design-system-preview/tests/colour-session.spec.ts
+    - apps/design-system-preview/playwright.config.ts
+    - apps/design-system-preview/tsconfig.json
+    - apps/design-system-preview/package.json
+    - products/design-system-catalogue/frontend/
+    - products/design-system-catalogue/package.json
+    - products/design-system-catalogue/design/
 repository_inputs:
+- inputs: [packages/design-system/02.resolvers/shadowStyles.ts, packages/design-system/02.resolvers/buildShadows.ts]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-package, design-ownership]
+- inputs: [apps/design-system-preview/tests/fixtures/shared-appearance.html, apps/design-system-preview/tests/fixtures/shared-appearance.tsx]
+  checks: [design-surfaces-browser, design-ownership]
+- inputs: [packages/design-system/field-layout.ts, packages/design-system/field-elements.ts, packages/design-system/fields.ts, packages/design-system/04.providers/fieldContext.ts, packages/design-system/06.patterns/fields/, packages/design-system/07.components/Fields/, packages/design-system/tests/fields.test.tsx, packages/design-system/tests/fields-types.test.tsx, apps/design-system-preview/src/inspection/FieldGlobalSettings.tsx, apps/design-system-preview/src/inspection/FieldElementSettings.tsx, apps/design-system-preview/src/specimens/ProjectForm.tsx]
+  checks: [design-layout-package, design-layout-preview, design-layout-browser, design-bundles-contract, design-ownership]
+- inputs: [apps/design-system-preview/src/action-session.ts, apps/design-system-preview/src/inspection/usePreviewActions.ts, apps/design-system-preview/unit/action-session.test.ts]
+  checks: [design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [packages/design-system/settings.ts, packages/design-system/bundles, packages/design-system/04.providers/DesignSettingsScope.tsx, packages/design-system/04.providers/settingsContext.ts, packages/design-system/tests/bundles.test.tsx, apps/design-system-preview/tests/bundles.spec.ts, apps/design-system-preview/playwright.bundles.config.ts, apps/design-system-preview/src/inspection/PreviewExportSource.tsx, apps/design-system-preview/src/saved-design-events.ts, apps/design-system-preview/src/colour-session.ts, apps/design-system-preview/src/typography-session.ts, apps/design-system-preview/unit/colour-session.test.ts, apps/design-system-preview/unit/typography-session.test.ts, apps/design-system-brochure/src/BrochureExportSource.tsx]
+  checks: [design-bundles-contract, design-bundles-browser, design-layout-package, design-layout-preview, design-brochure-consumer, design-ownership]
+- inputs: [packages/design-system/shadows.ts, packages/design-system/04.providers/ShadowScope.tsx, packages/design-system/03.foundations/shadows.css, packages/design-system/tests/shadows.test.tsx, apps/design-system-preview/src/inspection/InspectableActions.tsx, apps/design-system-preview/src/inspection/ActionElementPanel.tsx, apps/design-system-preview/src/inspection/usePreviewShadows.ts, apps/design-system-preview/src/pages/ShadowsPage.tsx, apps/design-system-preview/src/pages/shadows.css, apps/design-system-preview/tests/shadows.spec.ts]
+  checks: [design-layout-package, design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [packages/design-system/action-policy.ts, packages/design-system/action-colours.ts, apps/design-system-preview/src/inspection/ActionStateMenu.tsx, apps/design-system-preview/src/inspection/ActionColourPanel.tsx]
+  checks: [design-layout-package, design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [packages/design-system/actions.ts, packages/design-system/01.tokens/schema/actions.schema.ts, packages/design-system/02.resolvers/resolveActions.ts, packages/design-system/04.providers/ActionsScope.tsx, packages/design-system/05.primitives/Action/, packages/design-system/06.patterns/actions/, packages/design-system/07.components/Actions/, packages/design-system/tests/actions.test.tsx, packages/design-system/tests/actions-types.test.tsx, apps/design-system-preview/src/pages/ControlsPage.tsx, apps/design-system-preview/src/pages/controls.css, apps/design-system-preview/tests/controls.spec.ts]
+  checks: [design-layout-package, design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/typography-session.ts, apps/design-system-preview/src/typography/font-choices.ts, apps/design-system-preview/unit/typography-session.test.ts, apps/design-system-preview/tests/typography-session.spec.ts]
+  checks: [design-layout-browser, design-layout-preview, design-ownership]
+- inputs: [apps/design-system-preview/src/colour-session.ts, apps/design-system-preview/unit/colour-session.test.ts, apps/design-system-preview/tests/colour-session.spec.ts]
+  checks: [design-colour-browser, design-ownership]
+- inputs: [packages/colour-catalogue/colour/composer.ts, packages/colour-catalogue/tests/composer.test.ts]
+  checks: [design-palette-contract, design-colour-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/colour/ColourComposerPage.tsx, apps/design-system-preview/src/colour/colour-composer.css, apps/design-system-preview/src/colour/ColourRelationshipPanel.tsx, apps/design-system-preview/tests/colour-composer.spec.ts]
+  checks: [design-colour-browser, design-ownership]
+- inputs: [packages/colour-catalogue/package.json, packages/colour-catalogue/tsconfig.json, packages/colour-catalogue/colour/index.ts]
+  checks: [design-named-colours-contract, design-palette-contract, design-ownership]
+- inputs: [apps/design-system-preview/src/colour, apps/design-system-preview/src/colour-session.ts]
+  checks: [design-named-colours-browser, design-colour-browser, design-ownership]
+- inputs: [packages/design-system/shell-layout.ts, packages/design-system/01.tokens/schema/shell-layout.schema.ts, packages/design-system/06.patterns/ApplicationShell, packages/design-system/tests/shell-layout.test.tsx, packages/design-catalogue/shell-layout.types.ts, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/07.layout/shell-templates.json, packages/design-catalogue/01.tokens/schema/shell-templates.schema.ts, packages/design-catalogue/01.tokens/generated/shell-templates.ts, packages/design-catalogue/02.resolvers/buildShellTemplates.ts, packages/design-catalogue/tests/shell-templates.test.ts, packages/design-catalogue/tsconfig.shell-check.json, scripts/03.product/design/check-shell]
+  checks: [design-shell-contract, design-shell-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/ShellControls.tsx, apps/design-system-preview/src/specimens/ShellSpecimen.tsx, apps/design-system-preview/src/pages/ShellFrame.tsx, apps/design-system-preview/src/pages/shell-lab.css, apps/design-system-preview/tests/shell-layout.spec.ts, scripts/03.product/design/check-shell-browser]
+  checks: [design-shell-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/region-sizing.ts, packages/design-system/01.tokens/schema/region-sizing.schema.ts, packages/design-system/02.resolvers/resolveRegionSizing.ts, packages/design-system/05.primitives/LayoutRegion, packages/design-system/06.patterns/layout/region-sizing.css, packages/design-system/tests/region-sizing.test.tsx, packages/design-catalogue/region-sizing.types.ts, packages/design-catalogue/regions, packages/design-catalogue/01.tokens/07.layout, packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json, packages/design-catalogue/01.tokens/schema/region-templates.schema.ts, packages/design-catalogue/01.tokens/generated/region-templates.ts, packages/design-catalogue/02.resolvers/buildRegionTemplates.ts, packages/design-catalogue/tests/region-templates.test.ts, packages/design-catalogue/tsconfig.region-check.json, scripts/03.product/design/check-region]
+  checks: [design-region-contract, design-region-browser, design-brochure-consumer, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/RegionSizingControls.tsx, apps/design-system-preview/src/specimens/RegionSizingSpecimen.tsx, apps/design-system-preview/src/pages/RegionSizingFrame.tsx, apps/design-system-preview/src/pages/region-sizing.css, apps/design-system-preview/tests/region-sizing.spec.ts, scripts/03.product/design/check-region-browser]
+  checks: [design-region-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/01.tokens/schema/colour-strategies.ts]
+  checks: [design-colour-contract, design-colour-browser, design-brochure-consumer, design-ownership]
+- inputs: [packages/design-system/01.tokens/schema/colour-themes.schema.ts, packages/design-catalogue/01.tokens/schema/colour-themes.schema.ts, packages/design-catalogue/tests/colour-themes.test.ts]
+  checks: [design-colour-contract, design-colour-browser, design-brochure-consumer, design-ownership]
+- inputs: [scripts/03.product/design/check-colour-browser]
+  checks: [design-colour-browser]
+- inputs: [packages/design-system/colour, packages/design-system/01.tokens/colour-roles.ts, packages/design-system/01.tokens/schema/colour.schema.ts, packages/design-system/01.tokens/schema/direction-colour.schema.ts, packages/design-system/02.resolvers/colour, packages/design-system/03.foundations/colour.css, packages/design-system/tests/colour.test.ts, packages/design-system/tests/direction-colour.test.ts, packages/design-catalogue/colour, packages/design-catalogue/01.tokens/06.colour, packages/design-catalogue/01.tokens/generated/colour-recipes.ts, packages/design-catalogue/01.tokens/schema/colour-catalogue.schema.ts, packages/design-catalogue/02.resolvers/buildColours.ts, packages/design-catalogue/tsconfig.colour-check.json, packages/design-catalogue/tests/colour-catalogue.test.ts, scripts/03.product/design/check-colour]
+  checks: [design-colour-contract, design-colour-browser, design-ownership]
+- inputs: [packages/design-catalogue/02.resolvers/colourCoverage.ts]
+  checks: [design-colour-contract, design-colour-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/colour/ColourComposerPage.tsx, apps/design-system-preview/src/pages/colour-workbench.css, apps/design-system-preview/src/inspection/ColourControls.tsx, apps/design-system-preview/src/colour/ColourPairInspector.tsx, apps/design-system-preview/src/colour/ColourSpecimen.tsx, apps/design-system-preview/tests/colour-session.spec.ts]
+  checks: [design-colour-browser, design-ownership]
+- inputs: [.gitignore]
+  checks: [design-ownership]
+- inputs: [docs/03.product/design/font-personality]
+  checks: [design-catalogue-configuration]
+- inputs: [scripts/03.product/design/README.md]
+  checks: [design-ownership]
+- inputs: [packages/design-system, tsconfig.design.json, scripts/03.product/design/check-package]
+  checks: [design-layout-package, design-layout-preview, design-layout-browser, design-brochure-consumer, design-ownership]
+- inputs: [packages/design-catalogue, scripts/03.product/design/check-catalogue]
+  checks: [design-catalogue-configuration, design-product-configuration, design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [apps/design-system-preview, products/design-system-catalogue, scripts/03.product/design/check-preview, scripts/03.product/design/check-browser]
+  checks: [design-layout-preview, design-layout-browser, design-ownership]
+- inputs: [products/kanbien-platform/design, scripts/03.product/design/check-product]
+  checks: [design-product-configuration, design-brochure-consumer, design-ownership]
+- inputs: [apps/design-system-brochure, products/kanbien-platform/frontend, products/kanbien-platform/tsconfig.frontend.json, scripts/03.product/design/check-brochure]
+  checks: [design-brochure-consumer, design-ownership]
+- inputs: [platform/contracts/src/frontend-app.ts, scripts/03.product/design/ownership]
+  checks: [design-product-configuration, design-ownership]
+- inputs:
+  - .github/workflows/deploy-rag-rulebook-staging.yml
+  - infra/04.deploy/02.rag-rulebook/environments/staging/deploy-readiness.yml
+  - infra/04.deploy/02.rag-rulebook/ecs-fargate/cloudformation/foundation.yml
+  - infra/04.deploy/02.rag-rulebook/ecs-fargate/cloudformation/service.yml
+  - infra/04.deploy/02.rag-rulebook/ecs-fargate/cloudformation/github-oidc-bootstrap.yml
+  - scripts/04.deploy/verify-rag-rulebook-deploy-readiness
+  design-named-colours-browser:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-named-colours-browser/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.named-colours-browser
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - CI
+      - PLAYWRIGHT_BROWSERS_PATH
+      - LD_LIBRARY_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - typescript
+      - tsx
+      - react
+      - react-dom
+      - vite
+      - "@vitejs/plugin-react"
+      - "@playwright/test"
+      - "@axe-core/playwright"
+    inputs:
+    - apps/design-system-preview/src/
+    - apps/design-system-preview/tests/colour-session.spec.ts
+    - products/design-system-catalogue/frontend/
+    - packages/colour-catalogue/01.tokens/06.colour/named/colornames.csv
+    - packages/colour-catalogue/01.tokens/06.colour/named/LICENSE
+    - packages/colour-catalogue/01.tokens/06.colour/named/source.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours-index.json
+    - packages/colour-catalogue/colour/named-colours.ts
+    - packages/colour-catalogue/colour/classify-colour.ts
+    - packages/colour-catalogue/colour/classify-category.ts
+    - packages/colour-catalogue/colour/category-config.ts
+    - packages/colour-catalogue/colour/classification-config.ts
+    - packages/colour-catalogue/colour/index.ts
+    - packages/colour-catalogue/dist/colour/
+    - packages/colour-catalogue/package.json
+    - packages/design-system/colour/
+    - packages/design-system/01.tokens/colour-roles.ts
+    - packages/design-system/01.tokens/schema/colour.schema.ts
+    - packages/design-system/01.tokens/schema/colour-themes.schema.ts
+    - packages/design-system/01.tokens/schema/direction-colour.schema.ts
+    - packages/design-system/02.resolvers/colour/
+    - packages/design-system/dist/
+    - packages/design-system/package.json
+    - package.json
+    - package-lock.json
+    - tsconfig.design.json
+    - scripts/03.product/design/check-named-colours-browser/script.sh
+    - apps/design-system-preview/src/
+    - apps/design-system-preview/tests/named-colours.spec.ts
+    - apps/design-system-preview/playwright.config.ts
+    - apps/design-system-preview/tsconfig.json
+    - apps/design-system-preview/package.json
+    - products/design-system-catalogue/frontend/
+    - products/design-system-catalogue/package.json
+    - products/design-system-catalogue/design/
+repository_inputs:
+- inputs: [packages/design-system/shell-layout.ts, packages/design-system/01.tokens/schema/shell-layout.schema.ts, packages/design-system/06.patterns/ApplicationShell, packages/design-system/tests/shell-layout.test.tsx, packages/design-catalogue/shell-layout.types.ts, packages/design-catalogue/shells, packages/design-catalogue/01.tokens/07.layout/shell-templates.json, packages/design-catalogue/01.tokens/schema/shell-templates.schema.ts, packages/design-catalogue/01.tokens/generated/shell-templates.ts, packages/design-catalogue/02.resolvers/buildShellTemplates.ts, packages/design-catalogue/tests/shell-templates.test.ts, packages/design-catalogue/tsconfig.shell-check.json, scripts/03.product/design/check-shell]
+  checks: [design-shell-contract, design-shell-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/ShellControls.tsx, apps/design-system-preview/src/specimens/ShellSpecimen.tsx, apps/design-system-preview/src/pages/ShellFrame.tsx, apps/design-system-preview/src/pages/shell-lab.css, apps/design-system-preview/tests/shell-layout.spec.ts, scripts/03.product/design/check-shell-browser]
+  checks: [design-shell-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/region-sizing.ts, packages/design-system/01.tokens/schema/region-sizing.schema.ts, packages/design-system/02.resolvers/resolveRegionSizing.ts, packages/design-system/05.primitives/LayoutRegion, packages/design-system/06.patterns/layout/region-sizing.css, packages/design-system/tests/region-sizing.test.tsx, packages/design-catalogue/region-sizing.types.ts, packages/design-catalogue/regions, packages/design-catalogue/01.tokens/07.layout, packages/design-catalogue/01.tokens/02.semantic/region-sizing.tokens.json, packages/design-catalogue/01.tokens/schema/region-templates.schema.ts, packages/design-catalogue/01.tokens/generated/region-templates.ts, packages/design-catalogue/02.resolvers/buildRegionTemplates.ts, packages/design-catalogue/tests/region-templates.test.ts, packages/design-catalogue/tsconfig.region-check.json, scripts/03.product/design/check-region]
+  checks: [design-region-contract, design-region-browser, design-brochure-consumer, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/RegionSizingControls.tsx, apps/design-system-preview/src/specimens/RegionSizingSpecimen.tsx, apps/design-system-preview/src/pages/RegionSizingFrame.tsx, apps/design-system-preview/src/pages/region-sizing.css, apps/design-system-preview/tests/region-sizing.spec.ts, scripts/03.product/design/check-region-browser]
+  checks: [design-region-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/01.tokens/schema/colour-strategies.ts]
+  checks: [design-colour-contract, design-colour-browser, design-brochure-consumer, design-ownership]
+- inputs: [packages/design-system/01.tokens/schema/colour-themes.schema.ts, packages/design-catalogue/01.tokens/schema/colour-themes.schema.ts, packages/design-catalogue/tests/colour-themes.test.ts]
+  checks: [design-colour-contract, design-colour-browser, design-brochure-consumer, design-ownership]
+- inputs: [scripts/03.product/design/check-colour-browser]
+  checks: [design-colour-browser]
+- inputs: [packages/design-system/colour, packages/design-system/01.tokens/colour-roles.ts, packages/design-system/01.tokens/schema/colour.schema.ts, packages/design-system/01.tokens/schema/direction-colour.schema.ts, packages/design-system/02.resolvers/colour, packages/design-system/03.foundations/colour.css, packages/design-system/tests/colour.test.ts, packages/design-system/tests/direction-colour.test.ts, packages/design-catalogue/colour, packages/design-catalogue/01.tokens/06.colour, packages/design-catalogue/01.tokens/generated/colour-recipes.ts, packages/design-catalogue/01.tokens/schema/colour-catalogue.schema.ts, packages/design-catalogue/02.resolvers/buildColours.ts, packages/design-catalogue/tsconfig.colour-check.json, packages/design-catalogue/tests/colour-catalogue.test.ts, scripts/03.product/design/check-colour]
+  checks: [design-colour-contract, design-colour-browser, design-ownership]
+- inputs: [packages/design-catalogue/02.resolvers/colourCoverage.ts]
+  checks: [design-colour-contract, design-colour-browser, design-ownership]
+- inputs: [apps/design-system-preview/src/colour/ColourComposerPage.tsx, apps/design-system-preview/src/pages/colour-workbench.css, apps/design-system-preview/src/inspection/ColourControls.tsx, apps/design-system-preview/src/colour/ColourPairInspector.tsx, apps/design-system-preview/src/colour/ColourSpecimen.tsx, apps/design-system-preview/tests/colour-session.spec.ts]
+  checks: [design-colour-browser, design-ownership]
 - inputs: [.gitignore]
   checks: [design-ownership]
 - inputs: [docs/03.product/design/font-personality]
@@ -3258,3 +4320,31 @@ repository_inputs:
   - scripts/02.rag-rulebook/generate-retrieval-selector-fixture
   checks:
   - rag-selector-regression
+- inputs: [packages/design-system/layout-primitives.ts, packages/design-system/spacing.ts, packages/design-system/layout-breakpoints.ts, apps/design-system-preview/src/inspection/SpacingSettings.tsx, packages/design-system/02.resolvers/layoutPrimitiveStyles.ts, packages/design-system/02.resolvers/buildLayoutPrimitives.ts, packages/design-system/03.foundations/layout-primitives.css, packages/design-system/04.providers/LayoutPrimitivesScope.tsx, packages/design-system/04.providers/layoutPrimitivesContext.ts, packages/design-system/05.primitives/Box, packages/design-system/tests/layout-primitives.test.tsx, packages/design-system/tests/layout-primitives-types.test.tsx, apps/design-system-preview/src/inspection/usePreviewLayoutPrimitives.tsx, apps/design-system-preview/src/inspection/LayoutPrimitivesLab.tsx, apps/design-system-preview/src/inspection/LayoutViewport.tsx, apps/design-system-preview/src/inspection/layout-primitives-lab.css, apps/design-system-preview/tests/layout-primitives.spec.ts, apps/design-system-preview/unit/layout-primitives-session.test.tsx]
+  checks: [design-layout-primitives-contract, design-layout-primitives-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/surfaces.ts, packages/design-system/04.providers/SurfacesScope.tsx, packages/design-system/05.primitives/Surface, packages/design-system/03.foundations/surfaces.css, packages/design-system/tests/surfaces.test.tsx, packages/design-system/tests/surfaces-types.test.tsx, apps/design-system-preview/src/inspection/usePreviewSurfaces.tsx, apps/design-system-preview/src/inspection/preview-foundations.css, apps/design-system-preview/src/inspection/ShadowSettings.tsx, apps/design-system-preview/src/inspection/usePreviewColours.ts, apps/design-system-preview/src/inspection/usePreviewShadows.ts, apps/design-system-preview/src/pages/SpacingSurfacesPage.tsx, apps/design-system-preview/src/pages/surfaces.css, apps/design-system-preview/tests/surfaces.spec.ts, apps/design-system-preview/tests/shadows.spec.ts, apps/design-system-preview/unit/surfaces-session.test.tsx]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/06.patterns/SidePanel, packages/design-system/tests/side-panel.test.tsx, apps/design-system-preview/src/inspection/PanelSettings.tsx, apps/design-system-preview/tests/side-panel.spec.ts]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/07.components/Dialog, packages/design-system/06.patterns/overlays, apps/design-system-preview/src/inspection/ModalSettings.tsx, apps/design-system-preview/src/inspection/PaletteTonePicker.tsx, apps/design-system-preview/src/inspection/SurfaceColourSettings.tsx, apps/design-system-preview/src/inspection/palette-options.ts, apps/design-system-preview/src/colour/composer-groups.ts, apps/design-system-preview/src/specimens/ModalSurfaceSpecimen.tsx]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/05.primitives/ResizeBar, packages/design-system/05.primitives/ScrollArea, packages/design-system/03.foundations/surface-interactions.css, apps/design-system-preview/src/inspection/SurfaceInteractionSettings.tsx, apps/design-system-preview/src/inspection/CursorSettings.tsx, apps/design-system-preview/src/specimens/SurfaceInteractionSpecimens.tsx]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/SurfaceReference.tsx, apps/design-system-preview/src/inspection/surface-reference.ts, apps/design-system-preview/src/inspection/PageBackgroundLab.tsx]
+  checks: [design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [apps/design-system-preview/tests/palette-helpers.ts, .agentic/03.product/design/standards/colour-foundations.v1.md, .agentic/03.product/design/standards/surfaces.v1.md]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/PreviewDocumentScrollbar.tsx, apps/design-system-preview/src/inspection/useHeaderClearance.ts]
+  checks: [design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/cursor-art.ts]
+  checks: [design-surfaces-contract, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/tests/colour-tones.test.ts]
+  checks: [design-colour-contract, design-ownership]
+- inputs: [apps/design-system-preview/src/colour/AppliedColourTones.tsx, apps/design-system-preview/src/colour/composer-groups.ts, apps/design-system-preview/src/colour/colour-composer.css, apps/design-system-preview/tests/colour-composer.spec.ts]
+  checks: [design-colour-browser, design-layout-preview, design-ownership]
+- inputs: [apps/design-system-preview/src/inspection/LayoutViewport.tsx, apps/design-system-preview/src/inspection/ViewportSettings.tsx, apps/design-system-preview/src/inspection/layout-viewport.css]
+  checks: [design-layout-primitives-browser, design-surfaces-browser, design-layout-preview, design-ownership]
+- inputs: [packages/design-system/capabilities, packages/design-system/tests/panel-capability.test.tsx, packages/design-system/tests/panel-capability-types.test.ts, .agentic/03.product/design/standards/capability-authoring.v1.md]
+  checks: [design-surfaces-contract, design-layout-package, design-ownership]
+- inputs: [docs/03.product/design/retired-colour-tools]
+  checks: [design-ownership]

@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "playful",
+  "defaultFamily": "playful-lemon",
+  "families": [
+    {
+      "palette": {
+        "id": "playful-lemon",
+        "label": "Lemon and violet",
+        "primaryAnchors": [
+          "#F1C40F"
+        ],
+        "secondaryAnchors": [
+          "#EF812D"
+        ],
+        "accentAnchors": [
+          "#7D3CC8"
+        ],
+        "neutral": "#FFF1B8",
+        "surfaces": {
+          "page": "#FFF1B8",
+          "section": "#FFDE7A",
+          "raised": "#FFFBE8",
+          "banner": "#F1C40F"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "A broad lemon reading field establishes play immediately; violet is a small contrast rather than another full-page block."
+    },
+    {
+      "palette": {
+        "id": "playful-pink",
+        "label": "Bubblegum and mint",
+        "primaryAnchors": [
+          "#F03491"
+        ],
+        "secondaryAnchors": [
+          "#D738BD"
+        ],
+        "accentAnchors": [
+          "#31B9AB"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#F03491"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink fields, bubblegum identity and mint detail create visible colour play rather than a faint neutral tint."
+    },
+    {
+      "palette": {
+        "id": "playful-turquoise",
+        "label": "Turquoise playground",
+        "primaryAnchors": [
+          "#00B7C7"
+        ],
+        "secondaryAnchors": [
+          "#2989E8"
+        ],
+        "accentAnchors": [
+          "#FF8A33"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#00B7C7"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "playful-pink",
+      "request": "#DC2626",
+      "palette": {
+        "id": "playful-pink-red",
+        "label": "Bubblegum and mint / Toy ink",
+        "primaryAnchors": [
+          "#C93C7D"
+        ],
+        "secondaryAnchors": [
+          "#8B0A79"
+        ],
+        "accentAnchors": [
+          "#007A70"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#C93C7D"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink fields, bubblegum identity and mint detail create visible colour play rather than a faint neutral tint. Toy ink uses a deeper ink-weight primary with bubblegum and mint reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-pink",
+      "request": "#EA580C",
+      "palette": {
+        "id": "playful-pink-orange",
+        "label": "Bubblegum and mint / Candy shell",
+        "primaryAnchors": [
+          "#FB519F"
+        ],
+        "secondaryAnchors": [
+          "#AF1699"
+        ],
+        "accentAnchors": [
+          "#009286"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FB519F"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink fields, bubblegum identity and mint detail create visible colour play rather than a faint neutral tint. Candy shell uses a deeper ink-weight primary with bubblegum and mint reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-lemon",
+      "request": "#D97706",
+      "palette": {
+        "id": "playful-lemon-amber",
+        "label": "Lemon and violet / Toy ink",
+        "primaryAnchors": [
+          "#947700"
+        ],
+        "secondaryAnchors": [
+          "#803D00"
+        ],
+        "accentAnchors": [
+          "#7B49BC"
+        ],
+        "neutral": "#FFF1B8",
+        "surfaces": {
+          "page": "#FFF1B8",
+          "section": "#FFDE7A",
+          "raised": "#FFFBE8",
+          "banner": "#947700"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "A broad lemon reading field establishes play immediately; violet is a small contrast rather than another full-page block. Toy ink uses a deeper ink-weight primary with lemon and violet reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-lemon",
+      "request": "#EAB308",
+      "palette": {
+        "id": "playful-lemon-yellow",
+        "label": "Lemon and violet / Play block",
+        "primaryAnchors": [
+          "#CFA800"
+        ],
+        "secondaryAnchors": [
+          "#B55900"
+        ],
+        "accentAnchors": [
+          "#9F62F0"
+        ],
+        "neutral": "#FFF1B8",
+        "surfaces": {
+          "page": "#FFF1B8",
+          "section": "#FFDE7A",
+          "raised": "#FFFBE8",
+          "banner": "#CFA800"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "A broad lemon reading field establishes play immediately; violet is a small contrast rather than another full-page block. Play block uses a middle-weight pigment primary with lemon and violet reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-lemon",
+      "request": "#65A30D",
+      "palette": {
+        "id": "playful-lemon-lime",
+        "label": "Lemon and violet / Confetti light",
+        "primaryAnchors": [
+          "#FFDF7C"
+        ],
+        "secondaryAnchors": [
+          "#EC7600"
+        ],
+        "accentAnchors": [
+          "#BC91FF"
+        ],
+        "neutral": "#FFF1B8",
+        "surfaces": {
+          "page": "#FFF1B8",
+          "section": "#FFDE7A",
+          "raised": "#FFFBE8",
+          "banner": "#FFDF7C"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "A broad lemon reading field establishes play immediately; violet is a small contrast rather than another full-page block. Confetti light uses a lighter illuminated primary with lemon and violet reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-turquoise",
+      "request": "#16A34A",
+      "palette": {
+        "id": "playful-turquoise-green",
+        "label": "Turquoise playground / Toy ink",
+        "primaryAnchors": [
+          "#0B8A96"
+        ],
+        "secondaryAnchors": [
+          "#005399"
+        ],
+        "accentAnchors": [
+          "#A24E00"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#0B8A96"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink. Toy ink uses a deeper ink-weight primary with turquoise playground reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-turquoise",
+      "request": "#0D9488",
+      "palette": {
+        "id": "playful-turquoise-teal",
+        "label": "Turquoise playground / Candy shell",
+        "primaryAnchors": [
+          "#18A6B4"
+        ],
+        "secondaryAnchors": [
+          "#0364B6"
+        ],
+        "accentAnchors": [
+          "#BA5B00"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#18A6B4"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink. Candy shell uses a deeper ink-weight primary with turquoise playground reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-turquoise",
+      "request": "#0891B2",
+      "palette": {
+        "id": "playful-turquoise-cyan",
+        "label": "Turquoise playground / Play block",
+        "primaryAnchors": [
+          "#23C2D2"
+        ],
+        "secondaryAnchors": [
+          "#0A76D4"
+        ],
+        "accentAnchors": [
+          "#D26700"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#23C2D2"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink. Play block uses a middle-weight pigment primary with turquoise playground reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-turquoise",
+      "request": "#2563EB",
+      "palette": {
+        "id": "playful-turquoise-blue",
+        "label": "Turquoise playground / Soda fizz",
+        "primaryAnchors": [
+          "#2FDFF1"
+        ],
+        "secondaryAnchors": [
+          "#1289F3"
+        ],
+        "accentAnchors": [
+          "#EA7400"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#2FDFF1"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink. Soda fizz uses a lighter illuminated primary with turquoise playground reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-turquoise",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "playful-turquoise-indigo",
+        "label": "Turquoise playground / Confetti light",
+        "primaryAnchors": [
+          "#94F3FF"
+        ],
+        "secondaryAnchors": [
+          "#419EFF"
+        ],
+        "accentAnchors": [
+          "#FF8522"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#94F3FF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Turquoise surfaces with orange punctuation make the whole specimen feel lively while retaining readable ink. Confetti light uses a lighter illuminated primary with turquoise playground reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-pink",
+      "request": "#9333EA",
+      "palette": {
+        "id": "playful-pink-purple",
+        "label": "Bubblegum and mint / Comic panel",
+        "primaryAnchors": [
+          "#FF9AC0"
+        ],
+        "secondaryAnchors": [
+          "#D522BA"
+        ],
+        "accentAnchors": [
+          "#00AB9D"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FF9AC0"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink fields, bubblegum identity and mint detail create visible colour play rather than a faint neutral tint. Comic panel uses a lighter illuminated primary with bubblegum and mint reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "playful-pink",
+      "request": "#DB2777",
+      "palette": {
+        "id": "playful-pink-pink",
+        "label": "Bubblegum and mint / Confetti light",
+        "primaryAnchors": [
+          "#FFD4E2"
+        ],
+        "secondaryAnchors": [
+          "#FC2EDD"
+        ],
+        "accentAnchors": [
+          "#00C5B5"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FFD4E2"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink fields, bubblegum identity and mint detail create visible colour play rather than a faint neutral tint. Confetti light uses a lighter illuminated primary with bubblegum and mint reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

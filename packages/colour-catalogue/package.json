@@ -1,0 +1,21 @@
+{
+  "name": "@kanbien/colour-catalogue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {"types":"./dist/colour/index.d.ts","default":"./dist/colour/index.js"},
+    "./palettes": {"types":"./dist/colour/palettes/index.d.ts","default":"./dist/colour/palettes/index.js"},
+    "./named-colours.json":"./01.tokens/generated/named-colours.json",
+    "./named-colours-index.json":"./01.tokens/generated/named-colours-index.json",
+    "./palette-index.json":"./01.tokens/generated/palette-index.json"
+  },
+  "scripts": {
+    "build":"tsc -p tsconfig.json",
+    "test":"tsx --tsconfig ../../tsconfig.design.json --test tests/*.test.ts",
+    "named:check":"tsx 02.resolvers/buildNamedColours.ts --check",
+    "palettes:build":"tsx 02.resolvers/buildPaletteIndex.ts --write",
+    "palettes:check":"tsx 02.resolvers/buildPaletteIndex.ts --check"
+  },
+  "dependencies":{"@kanbien/design-system":"0.0.0"}
+}

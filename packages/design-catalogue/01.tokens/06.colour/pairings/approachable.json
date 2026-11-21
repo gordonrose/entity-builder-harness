@@ -1,0 +1,144 @@
+{
+  "direction": "approachable",
+  "intent": "Gentle coloured transitions and visible welcoming accents.",
+  "watchFor": "Soft surfaces never reduce control or text contrast; approachable is not accessibility certification.",
+  "recipes": [
+    {
+      "id": "approachable--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a friendly coherent palette without making every element a colourful invitation. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "approachable--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Add a gentle neighbouring tint to supporting sections and interactions. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "approachable--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a small welcome note as the contrasting detail, not an interruptive warning cue. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "approachable--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Give supporting details a softened, low-pressure accent. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "approachable--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Make one invitation easy to spot without surrounding it with competing colour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "approachable--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the coloured page welcoming through readable copy and clearly visible controls. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "approachable--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "approachable",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "approachable--quiet",
+      "label": "Open invitation",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Gentle coloured transitions and visible welcoming accents. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.117,
+        "secondaryChroma": 0.091,
+        "neutralChroma": 0.018,
+        "secondaryHueOffset": 35,
+        "referenceHue": 45,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "approachable--tinted",
+      "label": "Gentle surroundings",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Gentle coloured transitions and visible welcoming accents. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.153,
+        "secondaryChroma": 0.119,
+        "neutralChroma": 0.018,
+        "secondaryHueOffset": 35,
+        "referenceHue": 45,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "approachable--contrast",
+      "label": "Friendly emphasis",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Gentle coloured transitions and visible welcoming accents. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.18,
+        "secondaryChroma": 0.14,
+        "neutralChroma": 0.018,
+        "secondaryHueOffset": 35,
+        "referenceHue": 45,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

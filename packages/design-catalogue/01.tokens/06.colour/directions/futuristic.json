@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "futuristic",
+  "defaultFamily": "futuristic-cyan",
+  "families": [
+    {
+      "palette": {
+        "id": "futuristic-cyan",
+        "label": "Cryogenic cyan",
+        "primaryAnchors": [
+          "#00B8D4"
+        ],
+        "secondaryAnchors": [
+          "#2683E8"
+        ],
+        "accentAnchors": [
+          "#F43F91"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00B8D4"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Deep blue-black reading surfaces support electric cyan with magenta signal detail; this is not a pale corporate-blue page."
+    },
+    {
+      "palette": {
+        "id": "futuristic-plasma",
+        "label": "Plasma violet",
+        "primaryAnchors": [
+          "#7C3AED"
+        ],
+        "secondaryAnchors": [
+          "#B52A94"
+        ],
+        "accentAnchors": [
+          "#B9ED32"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#7C3AED"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "A dark violet field supports plasma-purple identity and a synthetic lime counterpoint."
+    },
+    {
+      "palette": {
+        "id": "futuristic-lime",
+        "label": "Synthetic lime",
+        "primaryAnchors": [
+          "#C5EC00"
+        ],
+        "secondaryAnchors": [
+          "#55C7A7"
+        ],
+        "accentAnchors": [
+          "#AC36E5"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#C5EC00"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "futuristic-lime",
+      "request": "#DC2626",
+      "palette": {
+        "id": "futuristic-lime-red",
+        "label": "Synthetic lime / Reactor core",
+        "primaryAnchors": [
+          "#697F00"
+        ],
+        "secondaryAnchors": [
+          "#00614D"
+        ],
+        "accentAnchors": [
+          "#9032BF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#697F00"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Reactor core uses a deeper ink-weight primary with synthetic lime reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-lime",
+      "request": "#EA580C",
+      "palette": {
+        "id": "futuristic-lime-orange",
+        "label": "Synthetic lime / Ion chamber",
+        "primaryAnchors": [
+          "#7B9500"
+        ],
+        "secondaryAnchors": [
+          "#00715A"
+        ],
+        "accentAnchors": [
+          "#A13AD4"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#7B9500"
+        },
+        "lightness": [
+          0.99,
+          0.908333,
+          0.826667,
+          0.745,
+          0.663333,
+          0.581667,
+          0.5,
+          0.405,
+          0.31,
+          0.215,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.14,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Ion chamber uses a deeper ink-weight primary with synthetic lime reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-lime",
+      "request": "#D97706",
+      "palette": {
+        "id": "futuristic-lime-amber",
+        "label": "Synthetic lime / Plasma field",
+        "primaryAnchors": [
+          "#8DAA00"
+        ],
+        "secondaryAnchors": [
+          "#008267"
+        ],
+        "accentAnchors": [
+          "#B142E9"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#8DAA00"
+        },
+        "lightness": [
+          0.99,
+          0.918333,
+          0.846667,
+          0.775,
+          0.703333,
+          0.631667,
+          0.56,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.16,
+        "shadowChroma": 0.45
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Plasma field uses a middle-weight pigment primary with synthetic lime reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-lime",
+      "request": "#EAB308",
+      "palette": {
+        "id": "futuristic-lime-yellow",
+        "label": "Synthetic lime / Cryogenic shell",
+        "primaryAnchors": [
+          "#A0C000"
+        ],
+        "secondaryAnchors": [
+          "#009375"
+        ],
+        "accentAnchors": [
+          "#C24BFF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#A0C000"
+        },
+        "lightness": [
+          0.99,
+          0.928333,
+          0.866667,
+          0.805,
+          0.743333,
+          0.681667,
+          0.62,
+          0.495,
+          0.37,
+          0.245,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.18,
+        "shadowChroma": 0.5
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Cryogenic shell uses a middle-weight pigment primary with synthetic lime reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-lime",
+      "request": "#65A30D",
+      "palette": {
+        "id": "futuristic-lime-lime",
+        "label": "Synthetic lime / Hologram",
+        "primaryAnchors": [
+          "#B3D700"
+        ],
+        "secondaryAnchors": [
+          "#00A483"
+        ],
+        "accentAnchors": [
+          "#CA6AFF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#B3D700"
+        },
+        "lightness": [
+          0.99,
+          0.938333,
+          0.886667,
+          0.835,
+          0.783333,
+          0.731667,
+          0.68,
+          0.54,
+          0.4,
+          0.26,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.2,
+        "shadowChroma": 0.55
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Hologram uses a lighter illuminated primary with synthetic lime reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-lime",
+      "request": "#16A34A",
+      "palette": {
+        "id": "futuristic-lime-green",
+        "label": "Synthetic lime / Photon bloom",
+        "primaryAnchors": [
+          "#C7EE00"
+        ],
+        "secondaryAnchors": [
+          "#00B592"
+        ],
+        "accentAnchors": [
+          "#D183FF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#C7EE00"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces and acid-lime identity concentrate energy into an instrument-like field. Photon bloom uses a lighter illuminated primary with synthetic lime reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-cyan",
+      "request": "#0D9488",
+      "palette": {
+        "id": "futuristic-cyan-teal",
+        "label": "Cryogenic cyan / Reactor core",
+        "primaryAnchors": [
+          "#008397"
+        ],
+        "secondaryAnchors": [
+          "#03519D"
+        ],
+        "accentAnchors": [
+          "#B72168"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#008397"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Deep blue-black reading surfaces support electric cyan with magenta signal detail; this is not a pale corporate-blue page. Reactor core uses a deeper ink-weight primary with cryogenic cyan reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-cyan",
+      "request": "#0891B2",
+      "palette": {
+        "id": "futuristic-cyan-cyan",
+        "label": "Cryogenic cyan / Photon bloom",
+        "primaryAnchors": [
+          "#91EBFF"
+        ],
+        "secondaryAnchors": [
+          "#499DFF"
+        ],
+        "accentAnchors": [
+          "#FF75AA"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#91EBFF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Deep blue-black reading surfaces support electric cyan with magenta signal detail; this is not a pale corporate-blue page. Photon bloom uses a lighter illuminated primary with cryogenic cyan reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-plasma",
+      "request": "#2563EB",
+      "palette": {
+        "id": "futuristic-plasma-blue",
+        "label": "Plasma violet / Reactor core",
+        "primaryAnchors": [
+          "#7D53DB"
+        ],
+        "secondaryAnchors": [
+          "#881F6F"
+        ],
+        "accentAnchors": [
+          "#587500"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#7D53DB"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "A dark violet field supports plasma-purple identity and a synthetic lime counterpoint. Reactor core uses a deeper ink-weight primary with plasma violet reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-plasma",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "futuristic-plasma-indigo",
+        "label": "Plasma violet / Plasma field",
+        "primaryAnchors": [
+          "#9D78FF"
+        ],
+        "secondaryAnchors": [
+          "#AB2C8C"
+        ],
+        "accentAnchors": [
+          "#6B8C00"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#9D78FF"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "A dark violet field supports plasma-purple identity and a synthetic lime counterpoint. Plasma field uses a deeper ink-weight primary with plasma violet reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-plasma",
+      "request": "#9333EA",
+      "palette": {
+        "id": "futuristic-plasma-purple",
+        "label": "Plasma violet / Cryogenic shell",
+        "primaryAnchors": [
+          "#BAA8FF"
+        ],
+        "secondaryAnchors": [
+          "#D03AAB"
+        ],
+        "accentAnchors": [
+          "#7DA400"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#BAA8FF"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "A dark violet field supports plasma-purple identity and a synthetic lime counterpoint. Cryogenic shell uses a lighter illuminated primary with plasma violet reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "futuristic-plasma",
+      "request": "#DB2777",
+      "palette": {
+        "id": "futuristic-plasma-pink",
+        "label": "Plasma violet / Photon bloom",
+        "primaryAnchors": [
+          "#DCD4FF"
+        ],
+        "secondaryAnchors": [
+          "#F548CB"
+        ],
+        "accentAnchors": [
+          "#91BD00"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#DCD4FF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "A dark violet field supports plasma-purple identity and a synthetic lime counterpoint. Photon bloom uses a lighter illuminated primary with plasma violet reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+import {shellPanelWidths,panelHeights,mobilePanelModes,type SidePanelPolicy} from '@kanbien/design-system';
+import {SpacingChoice} from './SpacingSettings';
+import {SurfaceColourSettings} from './SurfaceColourSettings';
+export function PanelSettings({policy,change,roles}:{policy:SidePanelPolicy;change:(policy:SidePanelPolicy)=>void;roles:Readonly<Record<string,string>>}){
+ const patch=(value:Partial<SidePanelPolicy>)=>change({...policy,...value});
+ return <div className="panel-settings">
+  <label>Panel width<select value={policy.width} onChange={e=>patch({width:e.target.value as SidePanelPolicy['width']})}>{shellPanelWidths.map(width=><option key={width}>{width}</option>)}</select></label>
+  <label>Panel side<select value={policy.side} onChange={e=>patch({side:e.target.value as SidePanelPolicy['side']})}><option value="start">Start (left in LTR)</option><option value="end">End (right in LTR)</option></select></label>
+  <label>Panel mode<select value={policy.mode} onChange={e=>patch({mode:e.target.value as SidePanelPolicy['mode']})}><option value="docked">Docked / squeeze</option><option value="overlay-nonmodal">Overlay / non-modal</option><option value="overlay">Modal overlay</option></select></label>
+  <label>Panel height<select value={policy.height??'default'} onChange={e=>{const {height,...rest}=policy;void height;change(e.target.value==='default'?rest:{...rest,height:e.target.value as NonNullable<SidePanelPolicy['height']>});}}><option value="default">Existing mode default</option>{panelHeights.map(height=><option key={height} value={height}>{height==='content'?'Content-sized':height==='parent'?'Fill parent allocation':'Full viewport'}</option>)}</select></label>
+  <details><summary>Mobile behaviour</summary>
+   <label>Mobile presentation<select value={policy.mobile?.mode??'default'} onChange={e=>{const {mobile,...rest}=policy;const mode=e.target.value;if(mode==='default')change(rest);else change({...rest,mobile:{mode:mode as NonNullable<SidePanelPolicy['mobile']>['mode'],height:mode==='fullscreen-overlay'?'viewport':mobile?.height??(mode==='top-push'?'content':'viewport')}});}}><option value="default">Existing responsive layout</option>{mobilePanelModes.map(mode=><option key={mode} value={mode}>{mode==='top-push'?'Top panel / push content down':mode==='side-overlay'?'Modal side overlay':'Modal full-screen overlay'}</option>)}</select></label>
+   {policy.mobile&&<label>Mobile panel height<select disabled={policy.mobile.mode==='fullscreen-overlay'} value={policy.mobile.height} onChange={e=>patch({mobile:{...policy.mobile!,height:e.target.value as 'content'|'viewport'}})}><option value="content">Content-sized, capped at viewport for overlays</option><option value="viewport">Full viewport</option></select></label>}
+   {policy.mobile?.mode==='side-overlay'&&<>
+    <label><input type="checkbox" checked={policy.mobile.widthPercent!==undefined} onChange={e=>{const {widthPercent,...mobile}=policy.mobile!;void widthPercent;patch({mobile:e.target.checked?{...mobile,widthPercent:80}:mobile});}}/>Override mobile side width</label>
+    {policy.mobile.widthPercent!==undefined&&<label>Mobile width (% of viewport)<output>{policy.mobile.widthPercent}%</output><input aria-label="Mobile width (% of viewport)" type="range" min="50" max="100" step="1" value={policy.mobile.widthPercent} onChange={e=>patch({mobile:{...policy.mobile!,widthPercent:Number(e.target.value)}})}/></label>}
+    <p>Choose 50–100% of the preview viewport. Without an override, the normal panel fraction and readability minimum apply. Height is independent; at 100% this is still a side sheet.</p>
+   </>}
+   <p>Uses the shared narrow-screen breakpoint. Top-push stays interactive and precedes page content. Both overlays are modal; full-screen always fills the viewport. These choices save with the design.</p>
+  </details>
+  {(['padding','gap'] as const).map(key=><SpacingChoice key={key} label={key==='padding'?'Panel padding':'Panel content gap'} value={policy[key]} change={value=>patch({[key]:value})}/>)}
+  <SurfaceColourSettings part="Panel surface" policy={policy} change={change} roles={roles}/>
+  <p>Attached container: square corners, no outer gap or shadow. Squeeze reserves space in this workspace. Non-modal overlay covers its edge without blocking the page. Modal overlay holds focus and blocks the rest of its document. Widths adapt for readability; mobile side-overlay can override its viewport percentage. Escape inside the panel or the close button dismisses; the backdrop does not discard edits.</p>
+ </div>;
+}

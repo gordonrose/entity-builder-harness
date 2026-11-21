@@ -1,0 +1,678 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "horror",
+  "defaultFamily": "horror-blood",
+  "families": [
+    {
+      "palette": {
+        "id": "horror-blood",
+        "label": "Blood and ash",
+        "primaryAnchors": [
+          "#8F1023"
+        ],
+        "secondaryAnchors": [
+          "#873745"
+        ],
+        "accentAnchors": [
+          "#789C39"
+        ],
+        "neutral": "#12090C",
+        "surfaces": {
+          "page": "#12090C",
+          "section": "#261015",
+          "raised": "#32141B",
+          "banner": "#8F1023"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Blood-dark surfaces, deep red identity and sickly green detail provide visible unease without sacrificing text contrast."
+    },
+    {
+      "palette": {
+        "id": "horror-sickly",
+        "label": "Sickly green",
+        "primaryAnchors": [
+          "#71862F"
+        ],
+        "secondaryAnchors": [
+          "#628153"
+        ],
+        "accentAnchors": [
+          "#9E416A"
+        ],
+        "neutral": "#12170C",
+        "surfaces": {
+          "page": "#12170C",
+          "section": "#222B16",
+          "raised": "#303A20",
+          "banner": "#71862F"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Moss-black surfaces carry a sickly olive identity; bruised rose is a narrative accent, not an error-state replacement."
+    },
+    {
+      "palette": {
+        "id": "horror-bruise",
+        "label": "Bruised violet",
+        "primaryAnchors": [
+          "#64366E"
+        ],
+        "secondaryAnchors": [
+          "#7F345A"
+        ],
+        "accentAnchors": [
+          "#82923B"
+        ],
+        "neutral": "#170E1B",
+        "surfaces": {
+          "page": "#170E1B",
+          "section": "#2B1931",
+          "raised": "#3B2342",
+          "banner": "#64366E"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Bruise-dark surfaces and violet identity use a sour green counterpoint instead of romantic lavender paper."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "horror-blood",
+      "request": "#DC2626",
+      "palette": {
+        "id": "horror-blood-red",
+        "label": "Blood and ash / Ash ink",
+        "primaryAnchors": [
+          "#4F000C"
+        ],
+        "secondaryAnchors": [
+          "#7B3C46"
+        ],
+        "accentAnchors": [
+          "#56751B"
+        ],
+        "neutral": "#12090C",
+        "surfaces": {
+          "page": "#12090C",
+          "section": "#261015",
+          "raised": "#32141B",
+          "banner": "#4F000C"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Blood-dark surfaces, deep red identity and sickly green detail provide visible unease without sacrificing text contrast. Ash ink uses a deeper ink-weight primary with blood and ash reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-blood",
+      "request": "#EA580C",
+      "palette": {
+        "id": "horror-blood-orange",
+        "label": "Blood and ash / Dried stain",
+        "primaryAnchors": [
+          "#7F081C"
+        ],
+        "secondaryAnchors": [
+          "#9C4F5A"
+        ],
+        "accentAnchors": [
+          "#6A8B2E"
+        ],
+        "neutral": "#12090C",
+        "surfaces": {
+          "page": "#12090C",
+          "section": "#261015",
+          "raised": "#32141B",
+          "banner": "#7F081C"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Blood-dark surfaces, deep red identity and sickly green detail provide visible unease without sacrificing text contrast. Dried stain uses a deeper ink-weight primary with blood and ash reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-blood",
+      "request": "#D97706",
+      "palette": {
+        "id": "horror-blood-amber",
+        "label": "Blood and ash / Sickly glaze",
+        "primaryAnchors": [
+          "#AB2633"
+        ],
+        "secondaryAnchors": [
+          "#BD626F"
+        ],
+        "accentAnchors": [
+          "#7DA33A"
+        ],
+        "neutral": "#12090C",
+        "surfaces": {
+          "page": "#12090C",
+          "section": "#261015",
+          "raised": "#32141B",
+          "banner": "#AB2633"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Blood-dark surfaces, deep red identity and sickly green detail provide visible unease without sacrificing text contrast. Sickly glaze uses a lighter illuminated primary with blood and ash reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-sickly",
+      "request": "#EAB308",
+      "palette": {
+        "id": "horror-sickly-yellow",
+        "label": "Sickly green / Ash ink",
+        "primaryAnchors": [
+          "#212B00"
+        ],
+        "secondaryAnchors": [
+          "#425B36"
+        ],
+        "accentAnchors": [
+          "#9D486C"
+        ],
+        "neutral": "#12170C",
+        "surfaces": {
+          "page": "#12170C",
+          "section": "#222B16",
+          "raised": "#303A20",
+          "banner": "#212B00"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Moss-black surfaces carry a sickly olive identity; bruised rose is a narrative accent, not an error-state replacement. Ash ink uses a deeper ink-weight primary with sickly green reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-sickly",
+      "request": "#65A30D",
+      "palette": {
+        "id": "horror-sickly-lime",
+        "label": "Sickly green / Dried stain",
+        "primaryAnchors": [
+          "#3B4900"
+        ],
+        "secondaryAnchors": [
+          "#577349"
+        ],
+        "accentAnchors": [
+          "#B75C82"
+        ],
+        "neutral": "#12170C",
+        "surfaces": {
+          "page": "#12170C",
+          "section": "#222B16",
+          "raised": "#303A20",
+          "banner": "#3B4900"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Moss-black surfaces carry a sickly olive identity; bruised rose is a narrative accent, not an error-state replacement. Dried stain uses a deeper ink-weight primary with sickly green reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-sickly",
+      "request": "#16A34A",
+      "palette": {
+        "id": "horror-sickly-green",
+        "label": "Sickly green / Sickly glaze",
+        "primaryAnchors": [
+          "#566A00"
+        ],
+        "secondaryAnchors": [
+          "#6C8E5C"
+        ],
+        "accentAnchors": [
+          "#D46D98"
+        ],
+        "neutral": "#12170C",
+        "surfaces": {
+          "page": "#12170C",
+          "section": "#222B16",
+          "raised": "#303A20",
+          "banner": "#566A00"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Moss-black surfaces carry a sickly olive identity; bruised rose is a narrative accent, not an error-state replacement. Sickly glaze uses a lighter illuminated primary with sickly green reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-sickly",
+      "request": "#0D9488",
+      "palette": {
+        "id": "horror-sickly-teal",
+        "label": "Sickly green / Spectral glow",
+        "primaryAnchors": [
+          "#738C14"
+        ],
+        "secondaryAnchors": [
+          "#82A96F"
+        ],
+        "accentAnchors": [
+          "#F37FAF"
+        ],
+        "neutral": "#12170C",
+        "surfaces": {
+          "page": "#12170C",
+          "section": "#222B16",
+          "raised": "#303A20",
+          "banner": "#738C14"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Moss-black surfaces carry a sickly olive identity; bruised rose is a narrative accent, not an error-state replacement. Spectral glow uses a lighter illuminated primary with sickly green reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-bruise",
+      "request": "#0891B2",
+      "palette": {
+        "id": "horror-bruise-cyan",
+        "label": "Bruised violet / Ash ink",
+        "primaryAnchors": [
+          "#38163F"
+        ],
+        "secondaryAnchors": [
+          "#773C58"
+        ],
+        "accentAnchors": [
+          "#637205"
+        ],
+        "neutral": "#170E1B",
+        "surfaces": {
+          "page": "#170E1B",
+          "section": "#2B1931",
+          "raised": "#3B2342",
+          "banner": "#38163F"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Bruise-dark surfaces and violet identity use a sour green counterpoint instead of romantic lavender paper. Ash ink uses a deeper ink-weight primary with bruised violet reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-bruise",
+      "request": "#2563EB",
+      "palette": {
+        "id": "horror-bruise-blue",
+        "label": "Bruised violet / Dried stain",
+        "primaryAnchors": [
+          "#592F62"
+        ],
+        "secondaryAnchors": [
+          "#974E71"
+        ],
+        "accentAnchors": [
+          "#778828"
+        ],
+        "neutral": "#170E1B",
+        "surfaces": {
+          "page": "#170E1B",
+          "section": "#2B1931",
+          "raised": "#3B2342",
+          "banner": "#592F62"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Bruise-dark surfaces and violet identity use a sour green counterpoint instead of romantic lavender paper. Dried stain uses a deeper ink-weight primary with bruised violet reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-bruise",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "horror-bruise-indigo",
+        "label": "Bruised violet / Sickly glaze",
+        "primaryAnchors": [
+          "#7C4987"
+        ],
+        "secondaryAnchors": [
+          "#B7628B"
+        ],
+        "accentAnchors": [
+          "#8D9E41"
+        ],
+        "neutral": "#170E1B",
+        "surfaces": {
+          "page": "#170E1B",
+          "section": "#2B1931",
+          "raised": "#3B2342",
+          "banner": "#7C4987"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Bruise-dark surfaces and violet identity use a sour green counterpoint instead of romantic lavender paper. Sickly glaze uses a lighter illuminated primary with bruised violet reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-bruise",
+      "request": "#9333EA",
+      "palette": {
+        "id": "horror-bruise-purple",
+        "label": "Bruised violet / Spectral glow",
+        "primaryAnchors": [
+          "#A166AE"
+        ],
+        "secondaryAnchors": [
+          "#D976A5"
+        ],
+        "accentAnchors": [
+          "#A3B64F"
+        ],
+        "neutral": "#170E1B",
+        "surfaces": {
+          "page": "#170E1B",
+          "section": "#2B1931",
+          "raised": "#3B2342",
+          "banner": "#A166AE"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Bruise-dark surfaces and violet identity use a sour green counterpoint instead of romantic lavender paper. Spectral glow uses a lighter illuminated primary with bruised violet reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "horror-blood",
+      "request": "#DB2777",
+      "palette": {
+        "id": "horror-blood-pink",
+        "label": "Blood and ash / Spectral glow",
+        "primaryAnchors": [
+          "#DA414B"
+        ],
+        "secondaryAnchors": [
+          "#E07686"
+        ],
+        "accentAnchors": [
+          "#91BC46"
+        ],
+        "neutral": "#12090C",
+        "surfaces": {
+          "page": "#12090C",
+          "section": "#261015",
+          "raised": "#32141B",
+          "banner": "#DA414B"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-gothic",
+        "cinema-method"
+      ],
+      "rationale": "Blood-dark surfaces, deep red identity and sickly green detail provide visible unease without sacrificing text contrast. Spectral glow uses a lighter illuminated primary with blood and ash reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

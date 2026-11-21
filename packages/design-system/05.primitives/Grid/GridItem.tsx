@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { LayoutInputError } from "../../validation.js";
 import type { GridItemProps } from "./Grid.types.js";
+import {splitLayoutProps} from '../../layout-primitives.js';
 export function GridItem({ span = 24, className, ...props }: GridItemProps) {
-  if (!Number.isInteger(span) || span < 1 || span > 24) throw new LayoutInputError("layout.span");
-  return <div {...props} className={["ds-grid-item", className].filter(Boolean).join(" ")}
-    data-ds-grid-item="" data-span={span} style={{ "--ds-item-span": span } as CSSProperties} />;
+  if (typeof span!=='object'&&(!Number.isInteger(span) || span < 1 || span > 24)) throw new LayoutInputError("layout.span");
+  const {dom,variables,names}=splitLayoutProps({...props,...(typeof span==='object'?{span}:{})} as Record<string,unknown>);
+  return <div {...dom} className={["ds-grid-item",'ds-layout-props', className].filter(Boolean).join(" ")} data-ds-layout={names}
+    data-ds-grid-item="" data-span={typeof span==='number'?span:undefined} style={{...variables,"--ds-item-span":typeof span==='number'?span:24} as CSSProperties} />;
 }
 

@@ -1,0 +1,5 @@
+{
+ "extends":"../../tsconfig.design.json",
+ "compilerOptions":{"noEmit":true},
+ "include":["shells/**/*.ts","02.resolvers/buildShellTemplates.ts","02.resolvers/productDesigns.ts","tests/shell-templates.test.ts","../design-system/tests/shell-layout.test.tsx"]
+}

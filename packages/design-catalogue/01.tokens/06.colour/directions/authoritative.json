@@ -1,0 +1,670 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "authoritative",
+  "defaultFamily": "authoritative-oxford",
+  "families": [
+    {
+      "palette": {
+        "id": "authoritative-oxford",
+        "label": "Oxford ink",
+        "primaryAnchors": [
+          "#17314F"
+        ],
+        "secondaryAnchors": [
+          "#194C50"
+        ],
+        "accentAnchors": [
+          "#A77F30"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#17314F"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Weighty Oxford-blue ink on stone-ivory surfaces reserves gold for a small formal highlight."
+    },
+    {
+      "palette": {
+        "id": "authoritative-burgundy",
+        "label": "Burgundy seal",
+        "primaryAnchors": [
+          "#6E2035"
+        ],
+        "secondaryAnchors": [
+          "#653B56"
+        ],
+        "accentAnchors": [
+          "#46603C"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#6E2035"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field."
+    },
+    {
+      "palette": {
+        "id": "authoritative-evergreen",
+        "label": "Evergreen authority",
+        "primaryAnchors": [
+          "#143F34"
+        ],
+        "secondaryAnchors": [
+          "#244653"
+        ],
+        "accentAnchors": [
+          "#B85B3D"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#143F34"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Deep evergreen identity gives restrained pale surfaces a firm visual anchor and copper punctuation."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "authoritative-burgundy",
+      "request": "#DC2626",
+      "palette": {
+        "id": "authoritative-burgundy-red",
+        "label": "Burgundy seal / Seal ink",
+        "primaryAnchors": [
+          "#470D1E"
+        ],
+        "secondaryAnchors": [
+          "#6B445D"
+        ],
+        "accentAnchors": [
+          "#45782E"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#470D1E"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field. Seal ink uses a deeper ink-weight primary with burgundy seal reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-burgundy",
+      "request": "#EA580C",
+      "palette": {
+        "id": "authoritative-burgundy-orange",
+        "label": "Burgundy seal / Formal imprint",
+        "primaryAnchors": [
+          "#641F31"
+        ],
+        "secondaryAnchors": [
+          "#7E556F"
+        ],
+        "accentAnchors": [
+          "#54893E"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#641F31"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-romantic",
+        "figma-nature"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field. Formal imprint uses a deeper ink-weight primary with burgundy seal reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-burgundy",
+      "request": "#D97706",
+      "palette": {
+        "id": "authoritative-burgundy-amber",
+        "label": "Burgundy seal / Oxide finish",
+        "primaryAnchors": [
+          "#823245"
+        ],
+        "secondaryAnchors": [
+          "#936582"
+        ],
+        "accentAnchors": [
+          "#659A4F"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#823245"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-romantic",
+        "figma-neutral"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field. Oxide finish uses a middle-weight pigment primary with burgundy seal reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-burgundy",
+      "request": "#EAB308",
+      "palette": {
+        "id": "authoritative-burgundy-yellow",
+        "label": "Burgundy seal / Polished paper",
+        "primaryAnchors": [
+          "#A1465B"
+        ],
+        "secondaryAnchors": [
+          "#A97696"
+        ],
+        "accentAnchors": [
+          "#75AB5F"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#A1465B"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field. Polished paper uses a lighter illuminated primary with burgundy seal reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-evergreen",
+      "request": "#65A30D",
+      "palette": {
+        "id": "authoritative-evergreen-lime",
+        "label": "Evergreen authority / Seal ink",
+        "primaryAnchors": [
+          "#082D24"
+        ],
+        "secondaryAnchors": [
+          "#245A6E"
+        ],
+        "accentAnchors": [
+          "#A14C31"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#082D24"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Deep evergreen identity gives restrained pale surfaces a firm visual anchor and copper punctuation. Seal ink uses a deeper ink-weight primary with evergreen authority reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-evergreen",
+      "request": "#16A34A",
+      "palette": {
+        "id": "authoritative-evergreen-green",
+        "label": "Evergreen authority / Oxide finish",
+        "primaryAnchors": [
+          "#315B4F"
+        ],
+        "secondaryAnchors": [
+          "#497E93"
+        ],
+        "accentAnchors": [
+          "#CA6B4C"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#315B4F"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature",
+        "figma-neutral"
+      ],
+      "rationale": "Deep evergreen identity gives restrained pale surfaces a firm visual anchor and copper punctuation. Oxide finish uses a middle-weight pigment primary with evergreen authority reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-evergreen",
+      "request": "#0D9488",
+      "palette": {
+        "id": "authoritative-evergreen-teal",
+        "label": "Evergreen authority / Ivory field",
+        "primaryAnchors": [
+          "#588D7D"
+        ],
+        "secondaryAnchors": [
+          "#6EA4BA"
+        ],
+        "accentAnchors": [
+          "#F88762"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#588D7D"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature",
+        "figma-romantic"
+      ],
+      "rationale": "Deep evergreen identity gives restrained pale surfaces a firm visual anchor and copper punctuation. Ivory field uses a lighter illuminated primary with evergreen authority reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-oxford",
+      "request": "#0891B2",
+      "palette": {
+        "id": "authoritative-oxford-cyan",
+        "label": "Oxford ink / Seal ink",
+        "primaryAnchors": [
+          "#14273E"
+        ],
+        "secondaryAnchors": [
+          "#1A5D62"
+        ],
+        "accentAnchors": [
+          "#886100"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#14273E"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Weighty Oxford-blue ink on stone-ivory surfaces reserves gold for a small formal highlight. Seal ink uses a deeper ink-weight primary with oxford ink reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-oxford",
+      "request": "#2563EB",
+      "palette": {
+        "id": "authoritative-oxford-blue",
+        "label": "Oxford ink / Formal imprint",
+        "primaryAnchors": [
+          "#2B4461"
+        ],
+        "secondaryAnchors": [
+          "#36757A"
+        ],
+        "accentAnchors": [
+          "#A2750A"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#2B4461"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neutral",
+        "figma-romantic"
+      ],
+      "rationale": "Weighty Oxford-blue ink on stone-ivory surfaces reserves gold for a small formal highlight. Formal imprint uses a deeper ink-weight primary with oxford ink reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-oxford",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "authoritative-oxford-indigo",
+        "label": "Oxford ink / Stone panel",
+        "primaryAnchors": [
+          "#456286"
+        ],
+        "secondaryAnchors": [
+          "#4F8E93"
+        ],
+        "accentAnchors": [
+          "#B98C2F"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#456286"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neutral",
+        "figma-nature"
+      ],
+      "rationale": "Weighty Oxford-blue ink on stone-ivory surfaces reserves gold for a small formal highlight. Stone panel uses a lighter illuminated primary with oxford ink reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-oxford",
+      "request": "#9333EA",
+      "palette": {
+        "id": "authoritative-oxford-purple",
+        "label": "Oxford ink / Ivory field",
+        "primaryAnchors": [
+          "#6083AD"
+        ],
+        "secondaryAnchors": [
+          "#69A8AD"
+        ],
+        "accentAnchors": [
+          "#D2A245"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#6083AD"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Weighty Oxford-blue ink on stone-ivory surfaces reserves gold for a small formal highlight. Ivory field uses a lighter illuminated primary with oxford ink reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "authoritative-burgundy",
+      "request": "#DB2777",
+      "palette": {
+        "id": "authoritative-burgundy-pink",
+        "label": "Burgundy seal / Ivory field",
+        "primaryAnchors": [
+          "#C15A71"
+        ],
+        "secondaryAnchors": [
+          "#C087AA"
+        ],
+        "accentAnchors": [
+          "#86BD70"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#C15A71"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic",
+        "figma-nature"
+      ],
+      "rationale": "Burgundy and linen establish a deliberate editorial hierarchy rather than a playful pastel field. Ivory field uses a lighter illuminated primary with burgundy seal reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

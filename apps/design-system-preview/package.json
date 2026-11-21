@@ -3,7 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "exports": {".":"./src/app.manifest.ts","./browser":"./src/App.tsx","./inspection.css":"./src/inspection/inspection.css"},
+  "exports": {
+    ".": "./src/app.manifest.ts",
+    "./browser": "./src/App.tsx",
+    "./inspection.css": "./src/inspection/inspection.css"
+  },
   "scripts": {
     "dev": "vite --config ../../products/design-system-catalogue/frontend/vite.config.ts --host 127.0.0.1",
     "build": "tsc -p tsconfig.build.json && vite build --config ../../products/design-system-catalogue/frontend/vite.config.ts",
@@ -16,6 +20,7 @@
     "@kanbien/design-catalogue": "0.0.0",
     "@kanbien/platform-contracts": "0.0.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@kanbien/colour-catalogue": "0.0.0"
   }
 }

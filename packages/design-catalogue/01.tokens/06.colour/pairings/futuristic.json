@@ -1,0 +1,144 @@
+{
+  "direction": "futuristic",
+  "intent": "Synthetic accent opposition and precise luminous-looking colour fields.",
+  "watchFor": "These are speculative screen references, not a prediction or a requirement for cyan.",
+  "recipes": [
+    {
+      "id": "futuristic--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Let a precise single-colour field suggest a technical environment. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "futuristic--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a clean neighbouring companion with very restrained surface tint. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "futuristic--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Place a sharp distant accent in a small signal-like detail. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "futuristic--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use subdued technical annotations rather than another luminous hero hue. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "futuristic--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Concentrate the brighter counterpoint into a compact interface signal. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "futuristic--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use an immersive primary field with distinct reading and instrument-like surface layers. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "futuristic--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "futuristic",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "futuristic--quiet",
+      "label": "Signal trace",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Synthetic accent opposition and precise luminous-looking colour fields. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.182,
+        "secondaryChroma": 0.156,
+        "neutralChroma": 0.012,
+        "secondaryHueOffset": 140,
+        "referenceHue": 285,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "futuristic--tinted",
+      "label": "Synthetic fields",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Synthetic accent opposition and precise luminous-looking colour fields. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.238,
+        "secondaryChroma": 0.204,
+        "neutralChroma": 0.012,
+        "secondaryHueOffset": 140,
+        "referenceHue": 285,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "futuristic--contrast",
+      "label": "Future interface",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Synthetic accent opposition and precise luminous-looking colour fields. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.28,
+        "secondaryChroma": 0.24,
+        "neutralChroma": 0.012,
+        "secondaryHueOffset": 140,
+        "referenceHue": 285,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

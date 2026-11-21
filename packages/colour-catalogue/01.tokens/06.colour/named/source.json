@@ -1,0 +1,10 @@
+{
+  "schema": "kanbien.named-colours-source/v1",
+  "repository": "https://github.com/meodai/color-names",
+  "revision": "471fb3a6812d3943e99ef4bcc25b99eb77c4b502",
+  "retrievedOn": "2026-11-10",
+  "records": 32004,
+  "dataSha256": "f34bd13b369da0c35475b9008b0693228a0a5fecf59fb2a3eb1c80eea4e72fc9",
+  "license": "MIT",
+  "licenseSha256": "c5bc9b96e07b83b190604b21d0e03f2f95c551986ffd05ab3c613a23d5b0c5a5"
+}
