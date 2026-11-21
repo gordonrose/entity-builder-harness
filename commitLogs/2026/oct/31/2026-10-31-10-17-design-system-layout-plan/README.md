@@ -10,17 +10,17 @@ status: ready
 raised_at_utc: 2026-10-31T10:17:39Z
 transcript_provider: codex
 transcript_path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl
-transcript_bytes: 
-transcript_source: 
+transcript_bytes: 7325465
+transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-07T13:11:36Z
-latest_commit_sha: 1f77d2397f4bac06b3089aff35bb513e9d82d8b3
-chat_duration: 615237s (07:02:53:57)
-estimated_chat_tokens: unavailable; transcript source not supplied by chat
-estimated_chat_cost: unavailable; estimated chat tokens are unavailable
-estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
+latest_commit_at_utc: 2026-11-21T20:11:02Z
+latest_commit_sha: a22a634a79d1b97f769769e95afbfb9b5943c17a
+chat_duration: 1850003s (21:09:53:23)
+estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
+estimated_chat_cost: unavailable; no pricing profile selected
+estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
 -->
 
 ## Initial Intent
@@ -2337,6 +2337,17 @@ Summary: Approved design checkpoint before main refresh; preservation scope is t
 
 Durable evidence: Fetch pins main/origin-main at bd8e81db29262a0dbaea2c56301870790c34a639. Initial checkpoint preparation correctly stopped on three uncovered historical source manifests. Existing ownership guard now checks manifest source hashes/paths and negative fixtures; archives untouched. Added required reference README metadata and trimmed only AGENTS trailing whitespace. Initial evidence /tmp/design-main-refresh-checkpoint-preparation.log; corrected gate still pending. No stash, reset, push or source discard.
 
+
+### 2026-11-21T20:11:02Z - Commit recorded
+
+Commit: `a22a634a79d1b97f769769e95afbfb9b5943c17a`
+
+Message: feat(design): checkpoint catalogue foundations and component capabilities
+
+Summary: Preserved all 523 approved design-system, catalogue, brochure, product preset and owning harness paths before refreshing from main. Final commit gates passed after one transient delivery-inventory failure; standalone inventory passed in 24.04 seconds and unchanged full gate retry passed. No deployments, discarded work or pushes.
+
+ADR impact: Covered by existing design catalogue ownership ADRs 0033 and 0034; no new architectural decision for this checkpoint.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -2356,6 +2367,13 @@ Durable evidence: Fetch pins main/origin-main at bd8e81db29262a0dbaea2c563018707
   Summary: Checkpoint the design chat: shared rendering, 240-family catalogue and assessments, catalogue product, Kanbien product-owned design compilation, brochure frontend, governance and scoped verification. Commit gate passed: 30 local check instances, zero findings, 36 later-boundary obligations deferred. Design ownership including generated-output exclusions and five negative fixtures passed. Earlier focused package, compiler and 14 browser checks passed; font/profile matrices were not rerun for this checkpoint. No push, merge or next-slice work.
   ADR impact: ADRs 0033 and 0034 cover build-time typography factoring and catalogue/product design ownership.
 
+
+- Commit: `a22a634a79d1b97f769769e95afbfb9b5943c17a`
+  Time UTC: 2026-11-21T20:11:02Z
+  Message: feat(design): checkpoint catalogue foundations and component capabilities
+  Summary: Preserved all 523 approved design-system, catalogue, brochure, product preset and owning harness paths before refreshing from main. Final commit gates passed after one transient delivery-inventory failure; standalone inventory passed in 24.04 seconds and unchanged full gate retry passed. No deployments, discarded work or pushes.
+  ADR impact: Covered by existing design catalogue ownership ADRs 0033 and 0034; no new architectural decision for this checkpoint.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2369,12 +2387,12 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-07T13:11:36Z
-Latest commit SHA: 1f77d2397f4bac06b3089aff35bb513e9d82d8b3
-Chat duration: 615237s (07:02:53:57)
-Estimated chat tokens: unavailable; transcript source not supplied by chat
-Estimated chat cost: unavailable; estimated chat tokens are unavailable
-Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
+Latest commit at UTC: 2026-11-21T20:11:02Z
+Latest commit SHA: a22a634a79d1b97f769769e95afbfb9b5943c17a
+Chat duration: 1850003s (21:09:53:23)
+Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
+Estimated chat cost: unavailable; no pricing profile selected
+Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
 
 ## Notes
 
