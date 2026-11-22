@@ -1,0 +1,22 @@
+{
+  "name": "@kanbien/product-kanbien-platform-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./product.manifest.ts",
+    "./brochure": "./brochure/main.tsx"
+  },
+  "dependencies": {
+    "@kanbien/app-design-system-brochure": "0.0.0",
+    "@kanbien/product-kanbien-platform-design": "0.0.0",
+    "@kanbien/design-system": "0.0.0",
+    "@kanbien/platform-contracts": "0.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.3.5",
+    "@vitejs/plugin-react": "5.2.0"
+  }
+}

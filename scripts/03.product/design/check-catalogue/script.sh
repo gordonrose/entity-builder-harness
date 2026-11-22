@@ -6,7 +6,7 @@ set -euo pipefail
 #   version: 1
 #   status: active
 #   created_on: "2026-11-07"
-#   updated_on: "2026-11-07"
+#   updated_on: "2026-11-21"
 #   layer: 03.product
 #   domain: product-design-composition
 #   disciplines: [frontend, agentic]
@@ -21,4 +21,5 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
 npm run design:tokens:check
 npm run design:catalogue:build
+npm test --workspace @kanbien/design-catalogue
 npm run test:boundaries --workspace @kanbien/design-catalogue

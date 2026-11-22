@@ -4,7 +4,7 @@ id: product.adrs.readme
 version: 1
 status: active
 created_on: "2026-08-31"
-updated_on: "2026-11-07"
+updated_on: "2026-11-21"
 layer: 03.product
 domain: architecture
 disciplines:
@@ -42,3 +42,6 @@ The design-system scaling decision is recorded in
 
 Product ownership and browser composition are recorded in
 [ADR0034](0034-separate-design-catalogue-and-product-designs.md).
+
+- [ADR 0043 Own diagnostic contracts in runtime code](0043-own-diagnostic-contracts-in-runtime-code.md)
+  records schema ownership, internal reporting, generated exports and incremental adoption.

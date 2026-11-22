@@ -22,11 +22,11 @@ export function defineFrontendApp(raw:unknown):FrontendAppManifest {
 }
 export function defineProductFrontend(raw:unknown):ProductFrontend {
  if(!record(raw)||!keys(raw,["productId","app","entryModule"])||!id(raw.productId)||typeof raw.entryModule!=="string"||
-  !raw.entryModule.startsWith(`@kanbien/product-${raw.productId}/`)||!/^[a-z][a-z0-9-]*$/.test(raw.entryModule.split("/")[2]??"")||raw.entryModule.split("/").length!==3)throw new FrontendCompositionError();
+  ![`@kanbien/product-${raw.productId}`,`@kanbien/product-${raw.productId}-frontend`].includes(raw.entryModule.split("/").slice(0,2).join("/"))||!/^[a-z][a-z0-9-]*$/.test(raw.entryModule.split("/")[2]??"")||raw.entryModule.split("/").length!==3)throw new FrontendCompositionError();
  return Object.freeze({productId:raw.productId,app:defineFrontendApp(raw.app),entryModule:raw.entryModule});
 }
 export const frontendFieldGuide={
  manifest:"kanbien.frontend-app/v1, kind browser, bounded IDs/label and a public <package>/browser export; no server mount/jobs/config secrets.",
- registration:"Exact productId/app/entryModule; product entry must be @kanbien/product-<productId>/<public-export>, never a URL or private source path.",
+ registration:"Exact productId/app/entryModule; product entry must be @kanbien/product-<productId>/<public-export> or its -frontend package, never another product, a URL or private source path.",
  meaning:"Local browser composition metadata only, not a deployed route, hosting declaration or backend PlatformApp.",
 } as const;

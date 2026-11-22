@@ -4,7 +4,7 @@
 //   version: 3
 //   status: active
 //   created_on: "2026-11-07"
-//   updated_on: "2026-11-21"
+//   updated_on: "2026-11-22"
 //   layer: 03.product
 //   domain: product-design-composition
 //   disciplines: [frontend, architecture, agentic]
@@ -55,12 +55,14 @@ for(const path of [...files('packages/design-system/colour'),...files('packages/
 const shared=json('packages/design-system/package.json'),brochure=json('apps/design-system-brochure/package.json');
 for(const pkg of [shared,brochure])for(const name of Object.keys(pkg.dependencies??{}))assert.ok(!name.includes('design-catalogue')&&!name.startsWith('@kanbien/product-'),'runtime dependency direction');
 failures.push(...chromeViolations(read('apps/design-system-brochure/src/brochure.css')));
-const app=json('apps/design-system-preview/package.json'),catalogueProduct=json('products/design-system-catalogue/package.json'),product=json('products/kanbien-platform/package.json');
+const app=json('apps/design-system-preview/package.json'),catalogueProduct=json('products/design-system-catalogue/package.json'),product=json('products/kanbien-platform/package.json'),frontend=json('products/kanbien-platform/frontend/package.json'),design=json('products/kanbien-platform/design/package.json');
 assert.equal(app.exports['./browser'],'./src/App.tsx');assert.equal(brochure.exports['./browser'],'./src/DesignSystemBrochure.tsx');
-for(const [pkg,folder,key]of [[catalogueProduct,'products/design-system-catalogue','./browser'],[product,'products/kanbien-platform','./brochure']])assert.ok(existsSync(resolve(folder,pkg.exports[key])),'product public browser entry exists');
+for(const [pkg,folder,key]of [[catalogueProduct,'products/design-system-catalogue','./browser'],[frontend,'products/kanbien-platform/frontend','./brochure']])assert.ok(existsSync(resolve(folder,pkg.exports[key])),'product public browser entry exists');
+assert.deepEqual(Object.keys(product.exports),['.'],'server public exports must remain browser-free');
+for(const name of Object.keys(product.dependencies))assert.ok(!/design|brochure|frontend|fontsource/.test(name),'server dependency closure starts browser-free');
 const manifest=json('products/kanbien-platform/design/generated/manifest.json');
 assert.ok(manifest.fonts.length>0&&manifest.fonts.length<240,'product assets must be selected, not the whole catalogue');
-for(const font of manifest.fonts)assert.equal(product.dependencies[font.package],font.version,'selected font dependency/version');
+for(const font of manifest.fonts)assert.equal(design.dependencies[font.package],font.version,'selected font dependency/version');
 for(const path of files('products/kanbien-platform/src').filter(p=>p.endsWith('.ts')))assert.ok(!sourceImportsBrowser(read(path)),'server entry imports browser runtime');
 function sourceImportsBrowser(text){return /from\s*["'](?:react|react-dom|[^"']+\/(?:browser|brochure))["']/.test(text);}
 assert.deepEqual(failures,[]);console.log('Design ownership boundaries passed (shared, catalogue, product, brochure).');

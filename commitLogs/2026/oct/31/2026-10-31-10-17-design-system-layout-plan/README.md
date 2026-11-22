@@ -29,6 +29,81 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- 2026-11-22 integration handoff: all5 registered focused checks passed, findings[]:
+  design-ownership24.545s, design-product-configuration123.414s,
+  module-index-structure-regression26.030s, module-index-structure15.188s,
+  runtime-payload-assembly168.558s. Total registered run650.997s including planning
+  and identity work. /tmp/product-boundary-focused.json retains the report and
+  trusted receipts stay in this preflight's Git metadata. Adoption gate passed
+  after correcting the one stale frontend-registration source review hash;
+  /tmp/product-boundary-adoption.json retains that initial stale-review failure,
+  /tmp/product-boundary-adoption-final.json records the pass. All11 scoped headers,
+  process/command drift,33guide links and the17-path conflict audit pass.
+  /tmp/product-boundary-combined-plan.json is a read-only staged comparison to
+  the old chat HEAD:1638inputs/188checks, findings[],580.844s. It includes incoming
+  main-only RAG definition changes and therefore selects dormant rebuild checks.
+  No RAG rebuild was executed. This staged comparison is not the final promotion
+  impact: the existing CI owner compares the committed candidate against accepted
+  main. Record the approved isolated merge as branch maintenance (not a chat task
+  commit), then run that actual integration comparison before any active-branch
+  application. Focused input bytes are frozen and reusable; full integration,
+  active-branch application and later-stage proof remain pending. The initial
+  30-minute focused-work estimate is exceeded; no safety or proof requirement is
+  waived. No push, source discard, provider operation or live acceptance claim.
+
+- 2026-11-22 source review/freeze: parent self-reviewed the complete26-path
+  package-boundary repair against the inventory below. No implementation moved;
+  parent Node package keeps its original public name and only server dependencies.
+  Nested frontend/design manifests keep all source/design/generated locations;
+  registration's same-product -frontend allowance is additive and closed.
+  Browser test/build dependencies now belong to their actual manifests, not root
+  borrowing. No external lock entry changed; installed two workspace links using
+  pinned dependencies with scripts disabled. README skill guided the source-backed
+  frontend/design/contract/inspector explanations and limits. Shared strict Node
+  deriveWorkspaceInputs remains unchanged; separate export observation is called
+  only by static inspection. Existing declaration stat/path validation is reused.
+  Review counterexamples: valid type export cannot hide missing runtime branch;
+  arbitrary conditions/arrays/patterns/symlinks reject; observed dependency cannot
+  grant import permission; invented node: module rejects; runtime harmony.config
+  and src/vite.config cannot borrow dev declarations; original Node peer/TSX
+  rejection remains; wrong-product/private frontend entries reject. Tests live in
+  existing dependencies/project-selection/product-registration/boundary owners.
+  Exploratory21 cases, product boundary,15design guard fixtures, complete static
+  inspection (945sources/4542imports/9computed) and brochure production build pass.
+  Computed imports remain counted, not approved; browser/Node qualification and
+  Core diagnostic adoption limits remain explicit. New branch/array fixtures and
+  final registered proof follow preparation; no claim of complete integration.
+  Four changed runtime review entries remain partial/support with current hashes.
+  The local main ref has independently advanced to f77339a1 (startup-only changes);
+  candidate remains pinned to the approved fa10515d update, not silently replaced.
+  No other writer/sub-agent is editing verification inputs. Preserve prior failed
+  workspace/payload reports. Next: final registered focused proof, complete combined
+  impact verification, audited merge commit and governed active-branch apply.
+
+- 2026-11-22: User approved completing integration priority1. Resume the same
+  isolated candidate (HEAD d3bb304f, MERGE_HEAD fa10515d), not a new refresh;
+  active recorded branch remains clean. All17 conflicts already resolved.
+  Bounded repair inventory: products/kanbien-platform/package.json retains the
+  Node public root; nested frontend and design manifests own existing browser
+  assembly and generated design inputs without moving files or changing values.
+  Root workspace/lock declarations, the one public frontend registration/test,
+  product boundary test and explanatory guides must agree. Browser registration
+  permits only the product's conventional -frontend package as an additive public
+  entry, preserving old registrations and rejecting other products/private paths.
+  Shared workspace dependency inspection must observe declarations independently
+  of strict Node payload export projection, using TypeScript resolution for
+  browser conditional entries and explicit assets. Keep actual Node compiler and
+  payload admission unchanged. Existing dependency/project-selection fixtures,
+  product and brochure builds, module structure and registered payload checks
+  prove the boundary before combined integration selection. Diagnostic inventory:
+  reuse WorkspaceDeclarationError finite missing/invalid/unsupported/symlink
+  observations, WORKSPACE_* import findings and frontend.registration; no new
+  Core runtime vocabulary or silent diagnostic fallback. Source reviews remain
+  partial/support with current hashes, not automatic adoption. Existing consumer
+  inventory extends to selector package identities, generated artifact ownership
+  and public guide links. Budget30minutes for diagnosis/focused proof, then
+  assess complete integration cost; no provider calls, push, bypass or discard.
+
 - 2026-11-21: User explicitly approved a local checkpoint of this chat's work,
   followed by rehearsed main refresh and application if safe. Inspected all523
   changed/untracked paths: design packages/apps/products and their supporting
@@ -2348,6 +2423,380 @@ Summary: Preserved all 523 approved design-system, catalogue, brochure, product 
 
 ADR impact: Covered by existing design catalogue ownership ADRs 0033 and 0034; no new architectural decision for this checkpoint.
 
+
+### 2026-11-21T20:12:12Z - Main refresh conflict recorded
+
+Path: `.agentic/03.product/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:15Z - Main refresh conflict recorded
+
+Path: `.agentic/03.product/workflows/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:17Z - Main refresh conflict recorded
+
+Path: `.agentic/04.deploy/standards/declaration-coverage.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:20Z - Main refresh conflict recorded
+
+Path: `.gitignore`
+
+Type: `unsupported-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:22Z - Main refresh conflict recorded
+
+Path: `AGENTS.md`
+
+Type: `unsupported-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:24Z - Main refresh conflict recorded
+
+Path: `docs/03.product/adrs/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:27Z - Main refresh conflict recorded
+
+Path: `package-lock.json`
+
+Type: `unsupported-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:29Z - Main refresh conflict recorded
+
+Path: `package.json`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:31Z - Main refresh conflict recorded
+
+Path: `products/kanbien-platform/package.json`
+
+Type: `unsupported-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:34Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:36Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:39Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/delivery_inventory.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:42Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/acceptance-route-rehearsal/smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:44Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:46Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/checks.yml`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:49Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/local_cache.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:12:52Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+
+
+### 2026-11-21T20:44:28Z - Main refresh conflict recorded
+
+Path: `.agentic/03.product/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Combined design/catalogue links with main feature/entity/configuration/testing ownership links; retained main metadata version and current reconciliation date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:30Z - Main refresh conflict recorded
+
+Path: `.agentic/03.product/workflows/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained combined workflow index; reconciled only the lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:33Z - Main refresh conflict recorded
+
+Path: `.agentic/04.deploy/standards/declaration-coverage.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Preserved both governed Vite/workspace-alias source-census requirements and main AWS preparation-selection rules. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:35Z - Main refresh conflict recorded
+
+Path: `.gitignore`
+
+Type: `unsupported-conflict`
+
+Mode: manual
+
+Action: Kept all catalogue/build/browser output exclusions and main entity-smoke release-succession lock exclusion. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:38Z - Main refresh conflict recorded
+
+Path: `AGENTS.md`
+
+Type: `unsupported-conflict`
+
+Mode: manual
+
+Action: Retained main software-factory purpose, completion, reuse and verification-efficiency rules together with the stricter chat router limit; 67 lines, with no contradictory 100-line limit. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:41Z - Main refresh conflict recorded
+
+Path: `docs/03.product/adrs/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained both design ADR 0033/0034 links and main diagnostic ADR 0043 link. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:43Z - Main refresh conflict recorded
+
+Path: `package-lock.json`
+
+Type: `unsupported-conflict`
+
+Mode: manual
+
+Action: Recursively combined base/ours/main JSON without ambiguous scalar conflicts; regenerated using npm install --package-lock-only --ignore-scripts --no-audit --no-fund against the merged manifests. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:45Z - Main refresh conflict recorded
+
+Path: `package.json`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Recursively combined base/ours/main manifests; preserved all chat and main scripts and dependencies, including main workspace-build projections. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:48Z - Main refresh conflict recorded
+
+Path: `products/kanbien-platform/package.json`
+
+Type: `unsupported-conflict`
+
+Mode: manual
+
+Action: Combined brochure/design exports, fonts and runtime contracts with entity-smoke and Core dependencies; removed duplicate runtime/development dependency declarations. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:50Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained combined documentation, including bounded Vite config tracing and main preparation ownership; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:53Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Combined main safe-command diagnostic fixture dependency with the full-census boundary explanation and all catalogue/Vite regression cases. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:44:56Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/delivery_inventory.py`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Preserved main census architecture plus chat catalogue CI preparation, Vite config and workspace-alias tracing; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:45:00Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/acceptance-route-rehearsal/smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained the automatically combined authored test changes; reconciled lifecycle date only. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:45:03Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Preserved main registered units, dependency proof and safe reporting guidance with chat documentation; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:45:05Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/checks.yml`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Combined every design check with main verification/diagnostic units; both parent identity sets are retained, 204 merged check IDs, catalog version 28. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:45:08Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/local_cache.py`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained main typed LocalCheckError, execution-window caching and fresh-boundary checks; preserved chat 512-package font-catalogue bound and rejection of entry 513. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-21T20:45:11Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: manual
+
+Action: Retained main compatibility facade and split suite ownership; migrated font-bound regression to mechanics_test.py with exact typed error/code assertion. Reused main five registered owner units and aggregate-membership proof instead of duplicating nested owner execution. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -2376,7 +2825,380 @@ ADR impact: Covered by existing design catalogue ownership ADRs 0033 and 0034; n
 
 ## Main Refresh Conflicts
 
-- None recorded yet.
+
+
+- Path: `.agentic/03.product/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `.agentic/03.product/workflows/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `.agentic/04.deploy/standards/declaration-coverage.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `.gitignore`
+  Type: `unsupported-conflict`
+  Mode: stopped
+  Reason: Classifier has no deterministic rule for this path; explicit manual-resolution approval or a harness update is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `AGENTS.md`
+  Type: `unsupported-conflict`
+  Mode: stopped
+  Reason: Classifier has no deterministic rule for this path; explicit manual-resolution approval or a harness update is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `docs/03.product/adrs/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `package-lock.json`
+  Type: `unsupported-conflict`
+  Mode: stopped
+  Reason: Classifier has no deterministic rule for this path; explicit manual-resolution approval or a harness update is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `package.json`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `products/kanbien-platform/package.json`
+  Type: `unsupported-conflict`
+  Mode: stopped
+  Reason: Classifier has no deterministic rule for this path; explicit manual-resolution approval or a harness update is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/delivery_inventory.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/acceptance-route-rehearsal/smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/repo/check-selection/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/repo/check-selection/checks.yml`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/repo/check-selection/local_cache.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `scripts/repo/check-selection/smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored repository content has no more specific deterministic conflict type; explicit resolution approval is required.
+  Action: Stopped without resolving; preserve both Git stages and the isolated preflight. Await user approval for a manual three-way merge, retaining accepted main changes and chat design-system work.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: None; conflict stages remain unresolved.
+  Checks: Checkpoint commit gates passed before rehearsal. Rehearsal and per-path classifier completed; post-merge verification not run because resolution is not yet authorized.
+
+
+- Path: `.agentic/03.product/README.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Combined design/catalogue links with main feature/entity/configuration/testing ownership links; retained main metadata version and current reconciliation date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: .agentic/03.product/README.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `.agentic/03.product/workflows/README.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained combined workflow index; reconciled only the lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: .agentic/03.product/workflows/README.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `.agentic/04.deploy/standards/declaration-coverage.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Preserved both governed Vite/workspace-alias source-census requirements and main AWS preparation-selection rules. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: .agentic/04.deploy/standards/declaration-coverage.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `.gitignore`
+  Type: `unsupported-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Kept all catalogue/build/browser output exclusions and main entity-smoke release-succession lock exclusion. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: .gitignore
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `AGENTS.md`
+  Type: `unsupported-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained main software-factory purpose, completion, reuse and verification-efficiency rules together with the stricter chat router limit; 67 lines, with no contradictory 100-line limit. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: AGENTS.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `docs/03.product/adrs/README.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained both design ADR 0033/0034 links and main diagnostic ADR 0043 link. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: docs/03.product/adrs/README.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `package-lock.json`
+  Type: `unsupported-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Recursively combined base/ours/main JSON without ambiguous scalar conflicts; regenerated using npm install --package-lock-only --ignore-scripts --no-audit --no-fund against the merged manifests. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: package-lock.json
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `package.json`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Recursively combined base/ours/main manifests; preserved all chat and main scripts and dependencies, including main workspace-build projections. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: package.json
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `products/kanbien-platform/package.json`
+  Type: `unsupported-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Combined brochure/design exports, fonts and runtime contracts with entity-smoke and Core dependencies; removed duplicate runtime/development dependency declarations. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: products/kanbien-platform/package.json
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained combined documentation, including bounded Vite config tracing and main preparation ownership; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/04.deploy/inventory-deploy-control/README.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Combined main safe-command diagnostic fixture dependency with the full-census boundary explanation and all catalogue/Vite regression cases. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/delivery_inventory.py`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Preserved main census architecture plus chat catalogue CI preparation, Vite config and workspace-alias tracing; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/04.deploy/inventory-deploy-control/delivery_inventory.py
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/acceptance-route-rehearsal/smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained the automatically combined authored test changes; reconciled lifecycle date only. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/acceptance-route-rehearsal/smoke-test.py
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/repo/check-selection/README.md`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Preserved main registered units, dependency proof and safe reporting guidance with chat documentation; reconciled lifecycle date. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/repo/check-selection/README.md
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/repo/check-selection/checks.yml`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Combined every design check with main verification/diagnostic units; both parent identity sets are retained, 204 merged check IDs, catalog version 28. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/repo/check-selection/checks.yml
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/repo/check-selection/local_cache.py`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained main typed LocalCheckError, execution-window caching and fresh-boundary checks; preserved chat 512-package font-catalogue bound and rejection of entry 513. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/repo/check-selection/local_cache.py
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
+
+
+- Path: `scripts/repo/check-selection/smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: manual
+  Reason: The user explicitly approved manual reconciliation after the classified rehearsal stop; ownership and both Git stages were reviewed.
+  Action: Retained main compatibility facade and split suite ownership; migrated font-bound regression to mechanics_test.py with exact typed error/code assertion. Reused main five registered owner units and aggregate-membership proof instead of duplicating nested owner execution. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad/20261121201120`
+  Preflight worktree: `/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-d3bb304f29ad-20261121201120`
+  Files changed by resolution: scripts/repo/check-selection/smoke-test.py and scripts/repo/check-selection/mechanics_test.py
+  Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
 
 ## ADR Disposition
 
@@ -5437,3 +6259,289 @@ Evidence /tmp/forms-three-fixes-{build,contract,preparation}.log,
 /tmp/forms-select-mobile-final.png and /tmp/forms-select-dark-rtl-mobile.png.
 The existing preview remains at http://localhost:5189/forms. No server restart,
 Git publication, dependency installation, deployment or product-default change.
+
+## Approved main-refresh reconciliation — 2026-11-21
+
+The user approved manual reconciliation of the 17 classified conflicts and
+verification/application of the isolated merge. Incoming main is pinned by
+MERGE_HEAD fa10515d85f3b2cd8abc43a811ed1f674ff37779; the active chat remains at
+d3bb304f29ad55099db8f25acb3c533b859b346f until verified promotion.
+
+Consumer/reuse inventory: combine root/product package dependencies, exports,
+scripts and lock entries without losing either workspace; retain main's shared
+verification runner, diagnostic errors, execution-window cache and split test
+owners. Preserve catalogue registrations, Vite config/workspace-alias census,
+CI preparation rules, archive ownership coverage and the bounded 512-package
+font-catalogue capacity. Move the font-bound regression into the existing
+mechanics owner. Main already replaces the chat's nested five-owner execution
+test with five registered units and exact aggregate-membership proof; retain
+that replacement rather than running those owners twice. Combine authored
+indexes, ignore rules and declaration requirements; retain stricter router size
+and main's reuse/verification rules. No new platform engine or public API.
+
+Diagnostic predicate inventory: cache package overflow remains rejected with
+the existing named LocalCheckError; malformed manifests, identity mismatches,
+unsafe paths and execution-window invalidation retain main's typed failures.
+No provider calls, application diagnostics, error response shapes, telemetry
+definitions or live evidence change. Existing selector/cache fixtures and
+delivery census regressions prove these preserved boundaries; diagnostic
+adoption must be checked against the combined source without weakening gates.
+
+Verification plan: review merged source and dependency graph, prepare only
+reconciled paths, run existing focused selector/cache and delivery fixtures,
+then required commit/integration selection on frozen inputs. Reuse only matching
+trusted receipts. Local verification is not deployment or WCAG certification;
+no cloud mutation, push, history rewrite or discarded work is authorized.
+
+### Reconciliation outcome and remaining approval boundary
+
+All 17 conflict paths have manually reviewed resolutions and audit entries.
+The compatibility facade remains main's; the font-bound case now lives in
+mechanics_test.py. The redundant nested five-owner runner is replaced by main's
+existing registered units and exact-membership assertion, not duplicated.
+Both parent npm-script sets and both check-ID sets are retained (204 merged
+identities). npm lock-only reconciliation succeeded with lifecycle scripts off.
+AGENTS.md preserves the stricter 80-line limit and is 67 lines.
+
+Thirteen focused exploratory tests passed: three font-bound/facade/aggregate
+cases, four cache-window/link compatibility cases and six Vite/census/build
+guard cases. Evidence: /tmp/design-refresh-focused-reconciliation.log,
+/tmp/design-refresh-cache-compatibility.log and
+/tmp/design-refresh-delivery-reconciliation.log. These direct focused runs do
+not seed trusted registered receipts or establish full integration proof.
+
+The incoming structural diagnostic-adoption gate blocks the combined tree:
+342 findings, comprising 339 new/changed unreviewed files and three stale
+reviews (delivery_inventory.py, mechanics_test.py and local_cache.py).
+The unreviewed scope is predominantly the accumulated design-system/catalogue,
+preview/brochure, generated/configuration sources and design tooling; it also
+includes the earlier frontend-related Platform contract edit. The three stale
+tooling reviews require reviewed source-matched evidence, not blind hash updates.
+Evidence: /tmp/design-refresh-diagnostic-adoption-final.json. No adoption gate
+was weakened and no file was declared reviewed merely to clear the merge.
+
+Expanding into this 339-file diagnostics-adoption review is materially larger
+than the approved 17-conflict reconciliation and requires the user's decision.
+Final preparation, registered integration checks, merge commit and promotion
+remain pending. The active chat stays clean at d3bb304f; the isolated rehearsal
+retains the resolved staged merge and all audit evidence without a merge commit.
+No dependency installation, cloud work, push or discarded user work occurred.
+Existing committed whitespace from both parents is retained; whole-parent
+diffs report those pre-existing EOF/blank-metadata issues, not a clean global
+whitespace result. The conflict-resolution paths were checked separately.
+No end-to-end delivery timing or deployment acceptance is claimed by this
+local maintenance task.
+
+### Approved diagnostics adoption review
+
+The user approved extending this maintenance task to review the 339 uncovered
+design/catalogue files and three stale tooling reviews, then finish the merge.
+The existing reviews.v1.json remains the only review ledger. No scanner baseline,
+root, exclusion, required check or diagnostic vocabulary is weakened.
+
+Review inventory: (1) generated inert token/font/colour data and public type or
+re-export contracts; (2) pure palette/layout/field/settings validation and CSS
+resolution; (3) React presentation and DOM interaction; (4) browser session and
+IndexedDB storage, bundle/font fetch/import/export and loading; (5) build-time
+filesystem compilers and verification wrappers; (6) merged delivery census and
+cache-window proof plumbing. Trace each operational group's returned failures
+through existing UI/CLI consumers and fixtures. Keep support status limited to
+non-operational contracts/verification; use partial status with concrete existing
+debt where formal Core diagnostic production/delivery is not implemented.
+
+This is source adoption and evidence reconciliation, not certification that all
+legacy browser/build code emits structured diagnostics. Preserve compatible
+validation/errors and user-visible failure notices; review unsafe output or
+misattributed effects as corrections, not as automatically accepted debt.
+Named existing tests and check IDs must establish actual covered boundaries.
+Generated data is reviewed through its AST/data shape, authoritative generators
+and deterministic-output checks rather than a claimed line-by-line review of
+more than 90,000 generated lines. No new registry or bespoke verifier is added.
+
+Review disposition: 47 inert/declaration/re-export sources and 27 verification
+sources are support; 265 sources have partial reviews across validation,
+colour/palette engines, catalogue selection/generation, React/DOM interaction,
+browser session/bundle storage and frontend composition. No new file is labelled
+fully adopted and no existing Core vocabulary/export is changed. Each partial
+entry names concrete remaining context/definition/receiver/predicate/effect debt.
+In particular browser API failures, multi-output writes and post-save font/DOM
+publication are not claimed to be transactionally rolled back or fully diagnosed.
+
+Reviewed counterexamples are tied to existing assertions: malformed and
+CSS/foreign-bound settings cannot reach storage or CSS compilation; invalid
+archives cannot bypass path/size/hash checks; inaccessible JSON differs from
+malformed JSON in the source reader; failed saves cannot report success in the
+tested session cases; temporary-file collisions cannot overwrite the canary;
+cache entry 513 rejects with exact LocalCheckError while 512 is accepted.
+Definition/context/delivery completeness remains the explicitly partial debt,
+not a claimed consequence of hashes or a passing structural gate.
+
+Proof wiring corrections reuse existing owners: comparison-session fixtures
+are added to design:bundles:check with their calibration inputs; action/field
+session fixtures already execute in the existing browser wrapper and are not
+duplicated. Catalogue negative/generator tests now execute in its existing
+registered configuration check in addition to freshness/build/boundary proof.
+No new runner, check catalogue or persistence mechanism is introduced.
+
+The isolated npm-ci prerequisite installed 412 locked packages with lifecycle
+scripts disabled. Metadata preparation initially wrote exactly two date-only
+updates but could not record its receipt under sandbox permissions. Both writes
+were confirmed against returned SHA-256 values before resuming idempotent
+preparation with Git-metadata access; the receipt succeeded with no further
+source changes. Only those two reviewed date-only hashes were then reconciled.
+The initial post-review structural adoption gate passed; source-matched final
+registered checks and merge promotion remain pending.
+
+### 2026-11-21 - Bounded bundle-check registration repair
+
+User approved repairing the two rejected bundle check commands, separately from
+the unresolved workspace-context observation. Both registered entries currently
+invoke npm directly, while validate_check requires a Bash command with matching
+artifact owner/effects. Existing design check-package/check-browser wrappers are
+the reusable pattern; the runner guard and npm test definitions stay unchanged.
+
+Add one fixed wrapper per existing bundle check, align catalogue ownership and
+Bash runtime declarations, and extend the existing repository-contract tests.
+The focused assertions must validate actual catalogue entries, prove execution
+from another working directory, and preserve child success/failure exit status.
+These are verification-support boundaries, not new product diagnostic producers;
+review their exact source hashes as support in the existing ledger. Source review
+must preserve all existing input/runtime bindings and avoid new aggregate rules.
+
+Planned proof: the focused repository-contract regression, structural diagnostic
+adoption and the two registered bundle checks. Broader merge verification remains
+blocked by the separate workspace observation; no merge application is authorised
+by a passing focused result alone. Target approximately five minutes for focused
+verification, reporting browser/environment failures rather than weakening tests.
+
+Initial focused proof accepted both registrations. The contract check passed.
+The browser command exited 1 before launch because libnspr4.so was unavailable;
+the resulting error artifacts under the fingerprinted preview app also caused
+check-input-changed-during-execution, so no browser receipt was accepted.
+Existing approved isolated libraries remain at
+/tmp/select-thumbnail-libs.aSKvEy/root/usr/lib/x86_64-linux-gnu; use only a
+process-local LD_LIBRARY_PATH, not an installation or machine-specific config.
+The browser wrapper now directs Playwright artifacts to ignored
+.cache/design-bundles-browser, retaining the same test membership and assertions.
+The actual-wrapper fixture checks that exact argument handoff. Existing failed
+artifacts remain preserved; no runner fingerprint/guard is weakened.
+
+Final bounded results: actual-wrapper repository-contract regression passes
+(one method, both wrappers with success and exit-23 alternatives); Bash syntax,
+four artifact headers and strict scoped index pass. Structural adoption passes
+with zero findings (1,092 discovered; 134 adopted, 124 legacy debt and 834 reviewed
+partial/support). No new product source is claimed fully adopted.
+
+Registered browser rerun passes in154.31s with the process-local library path
+and cache artifact output. The final two-check selector run passes with zero
+findings in107.63s: design-bundles-contract executes against final source bytes;
+design-bundles-browser reuses its matching trusted receipt. Only8.79s is command
+execution in that last run;79.63s is planning. Initial failed run154.91s remains
+failure/uncertainty evidence, not a passing receipt. The five-minute focused
+target was exceeded across failure investigation and requalification; complete
+merge/delivery timing and acceptance are not established.
+
+Safe observation references: /tmp/design-bundle-registration-final.json,
+/tmp/design-bundle-registration-browser-final.json and
+/tmp/design-bundle-registration-adoption-final.json. Trusted receipts remain in
+the preflight's existing Git metadata cache; arbitrary reports are not proof.
+The whole repository-contract suite and full affected integration remain pending.
+The independent workspace-context-observation-failed finding is intentionally
+untouched. No merge application, commit, push, deployment or system install was
+performed by this bounded correction.
+
+### 2026-11-21 - Workspace observation blocker goal
+
+User explicitly assigned the goal of resolving workspace-context-observation-failed.
+The active design chat remains at d3bb304f; all repairs stay in the existing
+fa10515d merge preflight. No branch replacement, discarded work or provider work.
+
+Read-only reproduction through the actual wrapper/projector identifies
+workspace-dependency-kind-unsupported, not a timeout: the product closure reaches
+design-system/catalogue React peer declarations. Core-only observation succeeds.
+An in-memory experiment removing peers (no file writes) then encounters
+workspace-export-target-unsupported for browser conditional/CSS exports. The
+projector currently calls deriveWorkspaceInputs although it consumes only
+package names, external dependencies and manifest paths, not compiler aliases
+or payload maps. That is the responsibility mismatch being repaired.
+
+Owner plan: extract the existing declaration traversal once; add a read-only
+observation projection which fingerprints whole selected package directories
+and required external peers without manufacturing compiler/export maps.
+Keep deriveWorkspaceInputs and all compiler/payload consumer restrictions
+unchanged. Unsupported optional/workspace-peer semantics still reject.
+The installed-package identity and manifest/lock bytes remain evidence owners;
+observation is not semver qualification or runtime import/deployment approval.
+
+Predicate/consumer inventory: validate roots/selection/dependency maps using the
+existing finite WorkspaceDeclarationError codes; include all direct/transitive
+runtime dependencies and only selected-root development dependencies; retain
+unresolved workspace-link, symlink, unsafe-input and handwritten-alias rejection.
+check-inputs is the new projection's only caller. Compiler, payload and module
+import gates keep the strict existing projection. Python workspace_context keeps
+its bounded response/uncertainty contract and real selector consumption.
+No new public diagnostic vocabulary or native error disclosure is introduced.
+
+Planned proof: declaration and projector owner fixtures (renamed browser/peer
+packages and strict-compiler counterexamples), actual Python caller selection,
+fingerprint invalidation and blocked malformed inputs; full actual 20-check
+workspace observation; then registered owner checks, structural adoption and
+affected integration planning. Preserve source-matched partial diagnostic debt
+in the existing ledger. Goal is the observation blocker, not an assertion that
+every unrelated merged product/runtime check or the complete merge has passed.
+
+Goal outcome: workspace observation is repaired. The actual Python
+workspace_context.load caller now observes all 20 registered package contexts
+and 29 discovery inputs. Complete combined-candidate planning covers 1,570 paths,
+selects 183 checks (162 local and 21 deferred package/later-stage obligations),
+and returns planned with zero findings. This is planning, not merge acceptance.
+
+Source review: one private traversal is shared; only the observer uses its
+required-external-peer treatment. The compiler, runtime-package builder and
+static import gate retain strict deriveWorkspaceInputs. The observer exposes
+only names/dependency names/manifest paths, never compiler or payload maps.
+Manifest/package-directory bytes remain bound; the unchanged fingerprint owner
+rejects nested symlinks, and effective handwritten TypeScript aliases still
+reject in the projector. No manifests, lockfile, app code, compiler admission
+rules, scanner exclusions or Core diagnostic definitions were changed.
+Existing partial diagnostic adoption remains partial.
+
+Proof and retained limitations:
+
+- 25 declaration/projector cases pass, including browser exports, required peers,
+ strict-payload counterexamples, invalid/optional/workspace peers and aliases.
+- 3 focused Python caller cases pass; all 158 mechanics cases subsequently pass
+ in an unchanged-source diagnostic run (511.657s).
+- Final registered check-selection-mechanics passes with zero findings in 354.926s,
+ including 336.198s command execution. It emits a trusted local receipt.
+- The initial two-owner registered run failed both children in 1,559.084s.
+ Mechanics' original failure was not reproduced; its cause is not established.
+ Preserve that failed report; do not label it an environmental failure as fact.
+- Runtime-payload-assembly remains failed at the existing actual legacy-project
+ fixture. Diagnostic isolation passes 26 of 27 companion cases, with the one failure
+ reporting workspace-dependency-kind-unsupported.
+- A read-only in-memory control using the exact staged pre-repair declarations
+ blob 55f3c44d8bf7c1cf7fbeb4720e427d01d6871c1b confirms identical rejection before
+ and after the repair for platform/server/tsconfig.image.json and
+ scripts/repo/diagnostic-coverage/tsconfig.json. Their product closure reaches
+ browser dependencies; strict Node payload admission still refuses React peers.
+ This existing merged-candidate incompatibility is not fixed by pretending that
+ read-only observation authorises compilation or by weakening the fixture.
+- Six artifact headers and strict scoped index validation pass. One intermediate
+ metadata preparation failed on Markdown-header indentation; the header was
+ corrected before final preparation, which succeeded without further changes.
+ Structural diagnostic adoption passes with zero findings and fresh source hashes.
+
+Safe evidence: /tmp/workspace-observation-merge-plan.json,
+/tmp/workspace-observation-mechanics-final.json,
+/tmp/workspace-observation-registered-focused.json,
+/tmp/workspace-observation-adoption.json. Trusted proof remains in the existing
+preflight Git metadata cache; diagnostic/exploratory output is not imported.
+The complete merge/delivery budget is not established. The initial verification
+overrun and extra diagnosis are retained, not removed from timing.
+
+The requested observation goal is complete; the broader main refresh is still
+stopped before application. Resolving the product's browser-versus-Node build
+ownership and completing affected integration are separate remaining merge work.
+No merge commit, active-branch fast-forward, push, deployment, system installation,
+discard or history rewrite occurred during this goal.

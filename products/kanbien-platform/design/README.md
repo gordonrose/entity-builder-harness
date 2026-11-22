@@ -4,7 +4,7 @@ id: product.design.kanbien-selection.readme
 version: 1
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-09"
+updated_on: "2026-11-22"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -42,6 +42,7 @@ overrides, compiles them once, then supplies the results to its apps.
 
 | File | Meaning |
 | --- | --- |
+| [package.json](package.json) | Separate `@kanbien/product-kanbien-platform-design` workspace: selected runtime design exports, pinned fonts and build-only catalogue dependency. Not a server dependency. |
 | [registry.json](registry.json) | kanbien.product-design-registry/v1: productId, explicit defaultDesign and allowed labelled IDs/source files. |
 | [designs/kanbien-default.json](designs/kanbien-default.json) | Neutral starting recipe, shared starting layout values, no overrides. |
 | [designs/kanbien-editorial.json](designs/kanbien-editorial.json) | Emotional/editorial recipe,40px gutter and72rem wide maximum. Same shared behaviour. |
@@ -59,8 +60,10 @@ The [compiler guide](../../../packages/design-catalogue/02.resolvers/README.md)
 describes accepted inputs, strict bounds and safe failures.
 
 [frontend/product.manifest.ts](../frontend/product.manifest.ts) registers the
-brochure through the product's public `./frontends` entry. The existing server
-manifest and its app mounts remain separate and unchanged.
+brochure through `@kanbien/product-kanbien-platform-frontend`. Its public
+`./brochure` entry starts the browser app. The parent
+`@kanbien/product-kanbien-platform` keeps only its Node root export; server
+callers do not acquire React, design or font dependencies.
 
 [frontend/brochure/main.tsx](../frontend/brochure/main.tsx) imports these artifacts
 and passes the registry to the public brochure app. This explicit composition is
@@ -117,7 +120,12 @@ reset; this does not save or rewrite product source. General per-app override
 merging, text-direction control, persistence and deployment
 remain unsupported.
 Adding a selected family also requires its exact locked Fontsource package in
-the product's production dependencies; the ownership check enforces the match.
+this design workspace's production dependencies; the ownership check enforces
+the match. Its public `./registry` and `./colours` exports provide the generated
+runtime definitions; `./tokens.css`, `./fonts.css` and `./font-licenses.txt`
+provide the selected assets. The sibling frontend declares this dependency even
+where its imports use a relative path. These names expose generated files, not
+handwritten replacements or access to the authoring catalogue.
 
 ## Six complete article compositions
 

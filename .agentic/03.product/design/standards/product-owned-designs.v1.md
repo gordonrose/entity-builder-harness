@@ -4,7 +4,7 @@ id: product.design.standard.product-owned-designs-v1
 version: 4
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-21"
+updated_on: "2026-11-22"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture, agentic]
@@ -79,6 +79,18 @@ routes/jobs/health checks. Existing server exports remain browser/React-free.
 Browser product bootstraps may import public app/browser modules and selected
 compiled design modules, never app internals. Product roots must not introduce
 an app/product import cycle. Registration does not imply deployed hosting.
+
+Separate browser source files are not sufficient package isolation. When a
+product also has a Node composition, give its frontend and selected design
+assets nested workspace manifests; the Node package must not depend on them.
+The existing Kanbien folders use `product-kanbien-platform-frontend` and
+`product-kanbien-platform-design` respectively, preserving source/generated
+locations and the server's existing package name. Browser registration accepts
+the product's conventional `@kanbien/product-<productId>-frontend/<export>` as
+well as the existing single-package form; neither permits another product's
+package, arbitrary suffixes, URLs or private paths. Fonts belong to the selected
+design asset package. Tooling and product-fixture dependencies belong in the
+actual test/build owner's devDependencies, never its runtime dependency list.
 
 ## Compilation and runtime
 

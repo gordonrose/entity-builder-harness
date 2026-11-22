@@ -15,6 +15,11 @@
     "test:capture": "playwright test tests/layout-visual.spec.ts",
     "test:comparison": "tsx --tsconfig tsconfig.json --test unit/font-comparison.test.ts"
   },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@axe-core/playwright": "4.14.0",
+    "@kanbien/product-design-system-catalogue": "0.0.0"
+  },
   "dependencies": {
     "@kanbien/design-system": "0.0.0",
     "@kanbien/design-catalogue": "0.0.0",

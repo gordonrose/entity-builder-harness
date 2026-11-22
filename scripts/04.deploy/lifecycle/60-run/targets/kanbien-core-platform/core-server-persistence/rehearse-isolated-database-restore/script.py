@@ -60,6 +60,13 @@ def task_evidence():
     return module
 
 
+def task_operations():
+    path=Path(__file__).resolve().parents[8]/"scripts/04.deploy/shared/provider-adapters/aws/tasks.py"
+    spec=importlib.util.spec_from_file_location("persistence_restore_task_observation",path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+
 def emit(verdict,*codes,facts=None):
  v={"schema":"deploy/isolated-persistence-restore-rehearsal-report/v1","target":"kanbien-core-platform","scope":"core-server-persistence","verdict":verdict,"findings":[{"code":c} for c in codes]};
  if facts:v["facts"]=facts
@@ -211,7 +218,7 @@ def retain_verifier_rejection(m, operation, result, restored_database, task, exe
   if isinstance(artifact,str) and re.fullmatch(r"sha256:[a-f0-9]{64}",artifact):facts["artifact_identity"]=artifact
   task_id=task.get("taskArn","").rsplit("/",1)[-1] if isinstance(task.get("taskArn"),str) else ""
   evidence_reference=f"provider-operation:{operation}"+(f"/{task_id}" if re.fullmatch(r"[a-f0-9]{32}",task_id) else "")
-  report=module.build_report(target="kanbien-core-platform",scope="core-server-persistence",operation_id=operation,stage="run",original_code=result,exit_status=exit_status,outcome="failed",classification=observation["classification"],evidence_reference=evidence_reference,next_decision="inspect-retained-evidence",collection_status=observation["status"],collection_observation=observation["observation"],collection_attempts=observation["attempts"],execution=execution,facts=facts,task_observation=("complete" if task_observation["status"] in {"accepted","rejected","diagnosed","diagnostic-failed"} else task_observation["status"]) if task_observation else None,task_attempts=task_observation["attempts"] if task_observation else None)
+  report=module.build_report(target="kanbien-core-platform",scope="core-server-persistence",operation_id=operation,stage="run",original_code=result,exit_status=exit_status,outcome="failed",classification=observation["classification"],evidence_reference=evidence_reference,next_decision="inspect-retained-evidence",collection_status=observation["status"],collection_observation=observation["observation"],collection_attempts=observation["attempts"],execution=execution,facts=facts,diagnostic=task_observation.get("diagnostic") if task_observation else None,related_diagnostics=task_observation.get("related_diagnostics") if task_observation else None,task_observation=("complete" if task_observation["status"] in {"accepted","rejected","diagnosed","diagnostic-failed"} else task_observation["status"]) if task_observation else None,task_attempts=task_observation["attempts"] if task_observation else None)
   persist_observation(module,report)
   findings=[]
   if observation["status"]!="collected":findings.append("persistence-diagnostic-collection-"+observation["status"])
@@ -422,7 +429,9 @@ def observe_terminal_result(m,arn,diagnostic=False):
   codes={result["code"] for result in failures}
   retained=failures[0] if len(codes)==1 else results[0] if len(results)==1 and status in {"accepted","diagnosed"} else None
   execution=retained.get("execution") if retained and all(value.get("execution")==retained.get("execution") for value in failures) else None
-  return {"status":status,"result":retained["code"] if retained else None,"execution":execution,"attempts":attempt}
+  detail=retained.get("diagnostic") if retained and all(value.get("diagnostic")==retained.get("diagnostic") for value in failures) else None
+  related=retained.get("related_diagnostics") if detail and all(value.get("related_diagnostics")==retained.get("related_diagnostics") for value in failures) else None
+  return {"status":status,"result":retained["code"] if retained else None,"execution":execution,"diagnostic":detail,"related_diagnostics":related,"attempts":attempt}
  for attempt in range(1,LOG_READ_LIMIT+1):
   args=("--next-token",token) if token else ()
   ok,value,code=m.aws("logs","get-log-events","--log-group-name",LOG_GROUP,"--log-stream-name",f"persistence-restoration-verifier/persistence-restoration-verifier/{tid}","--start-from-head","--limit",str(RESTORE_SERVER_LOG_EVENT_LIMIT),*args)
@@ -454,25 +463,19 @@ def terminal_result(m,arn):
  observation=observe_terminal_result(m,arn); return observation["status"],observation["result"]
 
 def verifier_tasks(m,operation,definition):
- arns = []
- family = definition.rsplit("/", 1)[-1].split(":", 1)[0]
- for state in ("RUNNING", "STOPPED"):
-     # AWS forbids combining startedBy with another ListTasks filter.
-     ok, listed, code = m.aws("ecs", "list-tasks", "--cluster", CLUSTER, "--family", family, "--max-results", "100", "--no-paginate", "--desired-status", state)
-     values = listed.get("taskArns") if ok and isinstance(listed, dict) else None
-     if not isinstance(values, list) or len(values)>100 or listed.get("nextToken") or not all(isinstance(value, str) for value in values):
-         return None, "persistence-restoration-verifier-observation-uncertain"
-     arns.extend(values)
- arns = list(dict.fromkeys(arns))
- matching = []
- for offset in range(0, len(arns), 100):
-     batch = arns[offset:offset + 100]
-     ok, described, code = m.aws("ecs", "describe-tasks", "--cluster", CLUSTER, "--tasks", *batch)
-     tasks = described.get("tasks") if ok and isinstance(described, dict) else None
-     if not isinstance(tasks, list) or described.get("failures") or len(tasks) != len(batch) or not all(isinstance(task, dict) and isinstance(task.get("taskArn"), str) for task in tasks) or {task["taskArn"] for task in tasks} != set(batch):
-         return None, "persistence-restoration-verifier-observation-uncertain"
-     matching.extend(task["taskArn"] for task in tasks if operation is None or task.get("startedBy") == operation)
- return matching,"ok"
+ tasks=task_operations()
+ def provider(service,action,**parameters):
+  if service!="ecs" or action not in {"list-tasks","describe-tasks"}:raise tasks.ProviderFailure("persistence-restoration-verifier-observation-uncertain")
+  if action=="list-tasks":
+   arguments=("--cluster",parameters["cluster"],"--family",parameters["family"],"--max-results","100","--no-paginate","--desired-status",parameters["desiredStatus"])
+  else:arguments=("--cluster",parameters["cluster"],"--tasks",*parameters["tasks"])
+  ok,value,code=m.aws(service,action,*arguments)
+  if not ok:raise tasks.ProviderFailure(code)
+  return value
+ try:
+  observed=tasks.observed_tasks(provider,cluster=CLUSTER,definition=definition,operation_id=operation,maximum_list_size=100)
+  return [task["taskArn"] for task in observed],"ok"
+ except tasks.TaskFailure:return None,"persistence-restoration-verifier-observation-uncertain"
 def restore_run_identity(restored):
  # A snapshot can be restored more than once.  The ECS started-by value must
  # identify this particular isolated database incarnation, not merely the

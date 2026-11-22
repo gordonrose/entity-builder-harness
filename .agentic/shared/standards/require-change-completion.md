@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: shared.standard.require-change-completion
-version: 1
+version: 14
 status: active
 created_on: "2026-10-24"
-updated_on: "2026-10-26"
+updated_on: "2026-11-20"
 layer: 06.shared
 domain: process.change-completion
 disciplines: [agentic, architecture, sre]
@@ -12,6 +12,8 @@ kind: standard
 purpose: Require connected implementation, proportionate authorized verification and honest completion evidence across layers.
 portability: { class: reusable, targets: [entity-builder] }
 used_by:
+- id: repo.agents
+  path: AGENTS.md
 - id: shared.workflows.change-shared-process
   path: .agentic/shared/workflows/change-shared-process.md
 -->
@@ -22,16 +24,175 @@ consumers and required verification agree. A plan, declaration or passing
 individual check proves only its own boundary. Report uncovered impact and
 missing required proof explicitly instead of treating either as completion.
 
+Coding work also follows [diagnostic coverage](../workflows/verify-diagnostic-coverage.md).
+Completion includes the affected diagnostic definitions, error propagation,
+consumers and tests; a catalog without producers or a producer without its
+reader is incomplete.
+
+For README additions or edits, follow the
+[readable-README standard](require-readable-readmes.md) using the
+[README-writing skill](../skills/write-readme.md). Keep the task's scope and
+verification proportionate; this does not require unrelated documentation work.
+
+## Execution continuity and final-response checklist
+
+<!-- deterministic-check: allow reason="matching user intent, remaining work and genuine blockers requires judgment; repository checks do not intercept the client's final-response event" -->
+For an authorized execution task, continue until the requested outcome and its
+required verification are complete. Do not issue a final response while an
+authorized, actionable step remains. Use intermediate updates for progress;
+a checkpoint, passing stage or running command is not task completion.
+Monitor required commands and delegated work through terminal results, inspect
+those results, and take the next authorized step without another user prompt.
+Use bounded waits so progress remains visible. A process identifier or a running
+check is not an autonomous continuation of the whole task.
+
+Before issuing a final response, review the existing task/session record:
+
+- The user's requested outcome is supported by the required evidence, not just
+  a plan, an agent's completion claim or a successful earlier stage.
+- No required operation is still running or has an unread terminal result;
+  failures and uncertain effects have been resolved through their owning flow.
+- No required authorized step is left as a recommendation for the user to ask
+  for again. Additional unrelated improvements are not completion requirements.
+- If work is incomplete, an actual external blocker needs user input, access,
+  authority or a governance decision after safe in-scope alternatives and
+  independent authorized work have been exhausted. Name the attempted checks,
+  exact blocker, remaining work and any processes still running. Do not report
+  completion or imply background continuation.
+
+An explicit user pause, cancellation or replacement of the task takes precedence.
+An explanatory/status request does not itself authorize new mutations; answer it
+without treating it as cancellation of an already-authorized task. Platform
+interruptions and enforced limits are not voluntary completion: preserve state
+when possible and reconcile it on resumption. This rule neither expands task
+authority nor overrides safety gates, explicit proof deferrals or goal controls.
+
+Carry the original task, acceptance criteria, authority, evidence references,
+pending process/run identifiers and next incomplete step through existing
+session logs, delegation handoffs and compaction. Resume from that state rather
+than ending at the handoff or replaying an uncertain operation. Do not create a
+parallel task registry. Do not create or resume a persistent goal without the
+required user instruction; a paused goal is not active continuation. Claim that
+work will continue after a final response only when the user requested that
+handoff and the actual continuation mechanism and its covered steps are verified.
+
+### Enforcement boundary
+
+This checklist governs agent behavior; prose and commit checks cannot themselves
+prevent a client from accepting a final response. A mechanical completion guard
+requires a supported, active client hook plus evidence-backed task-state checks.
+Neither an agent-written `done` flag nor always repeating a prompt proves task
+completion. Any such guard must honor user stop/pause, genuine blockers and
+platform limits, and be tested through the actual client before being described
+as enforced. Reuse existing task/evidence and goal mechanisms rather than adding
+another scheduler. Record missing wiring honestly; do not imply it is installed.
+
+## Reuse, simplicity and normal delivery
+
+Assess every change for duplication and missed reuse before implementation.
+For repository machinery, actively inspect existing code, instructions, rules,
+checks and callers for competing ownership or contradictory behaviour. Record
+their disposition in the existing consumer inventory: reuse, extend, reconcile,
+or retire through the owning migration process. Adding a new rule does not
+resolve an old conflicting rule; historical evidence is not deletion debt.
+
+Features, apps and products consume shared build, packaging, deployment and
+recovery capabilities. Workload-specific code, schemas, migrations, declarations
+and behaviour tests are expected; another execution engine for the same
+capability is not. New infrastructure/runtime support must become a reusable
+platform capability exposed through the normal delivery path. Prefer the
+smallest connected change, with one authoritative owner and no unnecessary
+registries, wrappers, mandatory fields or manual steps.
+
+Normal delivery has an engineering budget of at most ten minutes from the
+initial delivery invocation to the changed application running remotely with
+its required smoke checks and acceptance complete. This applies to updates
+and new features, apps and products using supported capabilities. It is a
+requirement to design and measure against, not a claim already achieved.
+The [test-execution standard](../testing/standards/test-execution.md#delivery-budget-accounting)
+owns timing, exclusions and reporting. Budget misses require correction; they
+do not authorise bypassing safety checks, killing uncertain operations or
+calling incomplete proof successful.
+
+In the existing task plan or session record, briefly identify the reused owner,
+any genuinely new capability, conflicting/superseded consumers, delivery-cost
+impact and proportional verification. Scale this assessment to the change;
+a small correction does not require a new plan or a repository-wide audit.
+The implementing agent owns it. Escalate material scope/risk tradeoffs, not
+routine implementation choices already authorised by the task.
+
 ## Implementation and consumers
 
-Identify affected contracts, configuration, packages, entrypoints, deployment
-scopes and downstream consumers in their existing owner records. Update the
-supported implementations and compatibility assumptions in the same change.
+For new modules, public-surface changes and refactoring, apply the
+[public module structure standard](../../03.product/standards/public-module-structure.md).
+Record its applicability and implementation ownership in the existing inventory;
+follow its bounded treatment of legacy code rather than silently waiving the
+rule or expanding an unrelated fix into a repository-wide cleanup.
+
+Before implementation, record a bounded consumer inventory in the existing task
+plan or session record and reconcile their existing owner records. Cover affected
+contracts, configuration, packages, entrypoints and deployment scopes, including
+producers, wrappers, readers, catalog registration, adapters, package dependencies,
+test setup and compiled payloads. Name owning paths, compatibility requirements
+and proving checks. Update supported implementations in the same change; record
+non-applicability with a reason. Discovery supports, but does not replace,
+reviewing connected behavior.
 Use the owning executable discovery and validation controls; an unowned or
 unsupported requirement is a gap, not an implicit exclusion. A valid
 non-applicability has a reason and does not hide an affected consumer.
 
+## Consolidated source review
+
+Exploratory tests are allowed during implementation. Before declaring a final
+focused verification pass, the designated reviewer must review the whole change
+against the consumer inventory and applicable requirements, including the
+diagnostic predicate inventory. The parent owns this review for delegated work;
+without delegation or a separate reviewer, perform and record an explicit
+self-review. Collect required corrections in one consolidated list rather than
+feeding enhancements into an announced final test pass.
+
+Include the reuse/contradiction assessment and delivery impact in that review.
+Confirm which old owners were retained or reconciled and which implementation
+or measurement gaps remain; a passing test alone does not establish simplicity,
+reusability or the delivery budget.
+
+For each material behavioral guarantee changed by coding work, identify a
+plausible incorrect outcome and the exact assertions that would reject it.
+<!-- deterministic-check: allow reason="choosing material counterexamples and assessing assertion sensitivity requires source-review judgment" -->
+Check that those assertions distinguish the claimed behavior from that
+counterexample; schema validity, counts or successful business output alone
+may not do so. Where test sensitivity is uncertain, demonstrate it with a
+bounded counterexample and record the result. Keep this review proportionate
+to the change: it does not require a mutation campaign for every edit or
+behavior tests for documentation-only changes. Use the existing inventories
+and plan or session record rather than a separate tracking system.
+
+Close required corrections and finish affected consumers, generated artifacts,
+metadata preparation and source-matched reviews before final focused testing.
+Record the inventory references, reviewer, correction disposition and reviewed
+task paths in the existing plan or session record. An unresolved requirement or
+affected consumer, or an unresolved gap in rejecting a material counterexample,
+blocks this handoff; a passing exploratory test does not close it. Source review
+does not grant git, deployment or other external authority.
+
 ## Verification and stage boundaries
+
+Follow the [test-execution standard](../testing/standards/test-execution.md)
+for development feedback versus commit/integration proof. During implementation,
+path-scoped development selection may execute declared fast checks and leave the
+full integration obligations pending. Report that state as partial, not complete
+verification. Do not run full regression after every edit. The sequence below
+applies when closing integration proof on stable inputs; development feedback
+cannot satisfy or bypass staged, CI or local-main promotion gates.
+
+Before broad verification or image qualification, complete implementation and
+affected-consumer changes required by the applicable requirements, close the
+consolidated source review, pass final focused tests, and validate the existing
+selector plan without executing broad checks. Record the focused commands and
+outcomes and obtain confirmation from every contributing agent that verification
+inputs will remain unchanged. Do not launch these checks while any agent is
+still editing their inputs. Any subsequent input change reopens affected review
+and preparation before retrying the affected verification.
 
 Select existing checks in proportion to affected consumers and declared
 requirements. Deduplicate identical checks only within the same stage and
@@ -40,6 +201,29 @@ artifact bindings and freshness still match; a prior static pass cannot
 satisfy package, target or live behavior proof. Preserve mandatory checks,
 stage ordering and each command's permissions. A selector may identify a
 provider or publication check without being allowed to execute it.
+
+Where a suitable registered verification unit exists, use the trusted selector
+for final focused verification. Compose aggregate checks from reusable registered
+units rather than repeating their commands, while retaining full impact
+selection and stage-specific proof. Direct commands remain allowed for
+exploratory testing but do not seed trusted reuse. Where no suitable unit exists,
+record that limitation and still complete the required proof. When adding or
+changing units or aggregates, include owning regressions for complete membership,
+child-failure propagation, matching-result reuse and invalidation after relevant
+source, runtime or verification-contract changes.
+
+Declare applicable focused prerequisites and aggregate members in the existing
+check catalog. The selector orders and revalidates those prerequisites before
+starting broad commands, including explicit requests and default wrappers; a
+failed, missing, ambiguous or changed prerequisite blocks that command. Impact,
+CI and all-input selection provide their own task context. Explicit broad work
+requires the matching prepared task; caller-supplied paths or environment text
+are not preparation evidence. Nested aggregates use an execution-scoped binding
+in the same private preparation mechanism, which expires on completion/failure
+without replacing lifecycle preparation. Aggregate wrappers must dispatch only
+their declared catalog members, not undeclared executable children. Ordinary
+exploratory shell commands prove their own boundary; this gate does not claim to
+control arbitrary commands outside the registered runner.
 
 Commit and integration scheduling are separate from execution effects and
 package, deployment and acceptance boundaries. Expensive local behavioral
@@ -54,6 +238,16 @@ runtime tests, actual container qualification, CI and live evidence in the
 existing session record and completion report. Name checks, outcomes and safe
 evidence references; planned commands and fixtures are not execution evidence.
 
+The existing selector's report and retained run summary must state requested
+local results separately from complete declared-impact local integration,
+package qualification, live-target proof and acceptance. Explicit, development,
+commit-only and empty selections cannot establish complete affected integration.
+Preserve original statuses and distinguish absent, failed, observed interruption,
+stale and deferred evidence. Missing later-stage proof does not fail successful
+local checks: those stages remain unevaluated until their owning controller
+provides proof. A report is an observation, not a new source of trusted evidence
+or execution authority; do not import it to bypass existing custody checks.
+
 ## Correction and continuation
 
 After failure, retain safe evidence, repair the relevant owner, rerun affected
@@ -62,6 +256,15 @@ changed impact or unresolved evidence warrants it. Continue independent
 authorized work while another operation is blocked. Reconcile an interrupted
 operation before repeating a mutation or a completed task; pending, failed and
 uncertain outcomes must remain distinct.
+
+A genuine failure or newly discovered required consumer reopens the affected
+inventory and source review. Keep unrelated enhancements in a separate task;
+neither freeze nor a correction list permits leaving a required fix unresolved.
+
+For inadequately explained failures discovered during authorised work, use the
+[diagnostic discovery procedure](../workflows/verify-diagnostic-coverage.md#when-work-uncovers-an-inadequately-explained-failure).
+It determines the correction or escalation path; recording necessary in-scope
+work in a backlog does not satisfy this completion requirement.
 
 ## Authoritative specialization
 
