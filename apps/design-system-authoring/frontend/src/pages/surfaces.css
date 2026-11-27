@@ -109,5 +109,5 @@
 .surface-resize-remainder{flex:1;min-inline-size:0;min-block-size:0;overflow:auto;padding:var(--ds-space-3,.75rem);background:var(--ds-colour-surface-section);color:var(--ds-colour-text-primary);overflow-wrap:anywhere;}
 .surface-scroll-demo{max-block-size:18rem;padding-inline-end:var(--ds-space-3,.75rem);}
 .panel-workspace label{display:grid;gap:.5rem;}
-.ds-action,.ds-menu-link,.ds-menu-section-heading),.surfaces-viewport-page :focus-visible:not(.ds-field__control,.ds-action,.ds-menu-link,.ds-menu-section-heading){outline:3px solid var(--ds-surface-focus,var(--ds-colour-focus-ring));outline-offset:3px;}
+.surfaces-main :focus-visible:not(.ds-field__control,.ds-action,.ds-menu-link,.ds-menu-section-heading),.surfaces-viewport-page :focus-visible:not(.ds-field__control,.ds-action,.ds-menu-link,.ds-menu-section-heading){outline:3px solid var(--ds-surface-focus,var(--ds-colour-focus-ring));outline-offset:3px;}
 .surfaces-main:focus-visible{outline-offset:-3px;}

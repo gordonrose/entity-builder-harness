@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.repository-contracts
-#   version: 31
+#   version: 32
 #   status: active
 #   created_on: "2026-10-29"
 #   updated_on: "2026-11-27"
@@ -23,10 +23,40 @@ from test_support import *
 class RepositoryContractTests(unittest.TestCase):
     def codes(self, report): return {item["code"] for item in report["findings"]}
 
+    def test_design_check_wrappers_have_normal_impact_owners(self):
+        catalog = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())
+        owners = {
+            'check-colourway': 'design-complete-colourway-contract',
+            'check-colourway-browser': 'design-complete-colourway-browser',
+            'check-layout-directions': 'design-layout-directions-contract',
+            'check-named-colours': 'design-named-colours-contract',
+            'check-named-colours-browser': 'design-named-colours-browser',
+            'check-palettes': 'design-palette-contract',
+            'check-palettes-browser': 'design-palette-browser',
+            'check-showcase-browser': 'design-showcase-browser',
+        }
+        for family, identity in owners.items():
+            with self.subTest(check=identity):
+                wrapper = f'scripts/03.product/design/{family}/script.sh'
+                check = catalog['checks'][identity]
+                self.assertEqual(check['argv'], ['bash', wrapper])
+                self.assertEqual(check['stage'], 'local')
+                self.assertEqual(check['boundary'], 'integration')
+                self.assertEqual(check.get('cadence', 'candidate'), 'candidate')
+                self.assertEqual(selection.validate_check(ROOT, identity, check), [])
+                self.assertTrue(any(selection.below(wrapper, value) for value in check['inputs']))
+                self.assertTrue(any(identity in rule['checks'] and any(
+                    selection.below(wrapper, value) for value in rule['inputs'])
+                    for rule in catalog['repository_inputs']))
+        browser = catalog['checks']['design-named-colours-browser']
+        self.assertIn('apps/design-system-authoring/frontend/tests/named-colours.spec.ts', browser['inputs'])
+        self.assertIn('@playwright/test', browser['runtime']['node_packages'])
+
     def test_design_bundle_wrappers_match_catalogue_and_preserve_child_status(self):
         checks = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())['checks']
         cases = (
-            ('design-bundles-contract', 'check-package', 'design:bundles:check', ['read-only'], []),
+            ('design-bundles-contract', 'check-package/bundles.sh', 'design:bundles:check', ['read-only'], []),
+            ('design-named-colours-browser', 'check-named-colours-browser/script.sh', 'design:named-colours:browser', ['writes-files'], []),
         )
         with tempfile.TemporaryDirectory(prefix='design-bundle-wrapper-') as directory:
             root = Path(directory)
@@ -35,7 +65,7 @@ class RepositoryContractTests(unittest.TestCase):
             npm.chmod(0o755)
             for identity, family, script, effects, arguments in cases:
                 check = checks[identity]
-                wrapper = 'scripts/03.product/design/' + family + '/bundles.sh'
+                wrapper = 'scripts/03.product/design/' + family
                 with self.subTest(check=identity):
                     self.assertEqual(check['argv'], ['bash', wrapper])
                     self.assertIn('bash', check['runtime']['tools'])

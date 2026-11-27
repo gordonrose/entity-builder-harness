@@ -5380,6 +5380,60 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Activity Log
 
+### 2026-11-27 — Final rehearsal build and wrapper coverage correction inventory
+
+- Approved refresh expansion continues in the existing rehearsal; active chat
+  HEAD remains ebb32d13 and candidate commits 489057e2/158d3570 preserve both
+  branches and session history. No saved/published design data is in scope.
+- Production preview build observed 16 strict TypeScript failures. The shared
+  PreviewTheme hook loses schema/selection correlation when copying either
+  literal-colourway or legacy colour definitions. Preserve that discrimination
+  at this existing display-only owner; no selection or persistence semantics
+  change. All twelve dependent catalogue renderers consume the same hook.
+- ColourViewNavigation has tuple values inferred as potentially absent; retain
+  literal route/label pairs. PreviewExportSource must omit an absent tooltip
+  key rather than constructing an explicitly undefined optional property.
+  text-field-declarations must describe the existing checked field state.
+  These are typed-construction corrections, not new runtime error vocabulary,
+  admission rules, outgoing calls or replay/recovery paths.
+- Prove with strict production preview compilation/bundling and existing
+  catalogue/field browser consumers; missing legacy selection fields, an
+  explicitly undefined tooltip or incomplete state metadata must still reject.
+  Reconcile existing design-catalogue-preview and browser-bundle review hashes;
+  retain their partial diagnostic/browser/assistive-technology debt.
+- Integration plan failed with eight uncovered design script paths. Review
+  their actual commands and register normal impact ownership, without a path
+  exception or changing existing cadence. Seven have existing check identities;
+  the named-colour browser wrapper/test has no registered identity and needs
+  its own reusable local browser unit. This corrects the earlier assumption
+  that every wrapper was already registered. Input changes invalidate matching
+  receipts normally; no new script source or review requirement is planned.
+- Verification budget: focused correction 15 minutes, final integration 45
+  minutes initially; overruns are reported, never interpreted as success or
+  permission to skip required checks. Final integration remains pending.
+- Strict typing passed after the four corrections, then Lightning CSS rejected
+  a malformed focus selector already present in checkpoint 978214dd. Restore
+  the missing surfaces-main focus-visible/not prefix, retaining exclusions for
+  governed controls and the existing viewport rule. This one stylesheet has
+  no runtime predicates or diagnostic vocabulary; production minification is
+  the exact counterexample check. No surface tokens or saved settings change.
+- Consolidated self-review closes the typed-construction, CSS syntax and wrapper
+  ownership corrections above. Exact changed consumers: four catalogue TS/TSX
+  files, surfaces.css, check catalogue, existing repository fixture and three
+  existing review reasons/source hashes. Existing runtime admission and error
+  mappings, theme preference/storage/export boundaries and saved data stay fixed.
+  Missing named-browser registration is corrected with one local integration
+  unit, not a separate runner/cache or exception. All seven existing cadences
+  remain unchanged. Its inputs bind the browser test and actual frontend,
+  generated-colour/package/runtime closure; relevant changes invalidate proof.
+- Focused observations: original 16 TypeScript failures now reject no valid
+  construction; strict production build PASS, Vite 12.35 seconds (large-chunk
+  warnings retained, not suppressed). Both registration/child-status fixtures
+  PASS, 5.769 seconds. A temporary fixture indentation mistake failed import,
+  was corrected, and is not counted as passed evidence. Registered integration
+  proof remains pending. No new script source; one existing fixture expanded.
+
+
 ### 2026-11-03 - Stable integration proof and typography handoff
 
 - Final status-documentation preparation PASS with zero findings and zero

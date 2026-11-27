@@ -8927,6 +8927,80 @@ checks:
     - apps/design-system-authoring/frontend/package.json
     - products/design-system-catalogue/package.json
     - products/design-system-catalogue/design/
+  design-named-colours-browser:
+    scope_inputs: false
+    argv:
+    - bash
+    - scripts/03.product/design/check-named-colours-browser/script.sh
+    stage: local
+    boundary: integration
+    evidence_class: local-runtime
+    effects:
+    - writes-files
+    owner: product.design.check.named-colours-browser
+    runtime:
+      tools:
+      - bash
+      - node
+      - npm
+      - typescript
+      environment:
+      - PATH
+      - LANG
+      - LC_ALL
+      - NODE_OPTIONS
+      - NODE_PATH
+      - CI
+      - PLAYWRIGHT_BROWSERS_PATH
+      - LD_LIBRARY_PATH
+      config_inputs:
+      - .npmrc
+      - .node-version
+      - .nvmrc
+      - tsconfig.design.json
+      node_packages:
+      - typescript
+      - tsx
+      - react
+      - react-dom
+      - vite
+      - '@vitejs/plugin-react'
+      - '@playwright/test'
+      - '@axe-core/playwright'
+    inputs:
+    - apps/design-system-authoring/frontend/src/
+    - apps/design-system-authoring/frontend/tests/named-colours.spec.ts
+    - products/design-system-catalogue/frontend/
+    - packages/colour-catalogue/01.tokens/06.colour/named/colornames.csv
+    - packages/colour-catalogue/01.tokens/06.colour/named/LICENSE
+    - packages/colour-catalogue/01.tokens/06.colour/named/source.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours.json
+    - packages/colour-catalogue/01.tokens/generated/named-colours-index.json
+    - packages/colour-catalogue/colour/named-colours.ts
+    - packages/colour-catalogue/colour/classify-colour.ts
+    - packages/colour-catalogue/colour/classify-category.ts
+    - packages/colour-catalogue/colour/category-config.ts
+    - packages/colour-catalogue/colour/classification-config.ts
+    - packages/colour-catalogue/colour/index.ts
+    - packages/colour-catalogue/dist/colour/
+    - packages/colour-catalogue/package.json
+    - packages/design-system/colour/
+    - packages/design-system/01.tokens/colour-roles.ts
+    - packages/design-system/01.tokens/schema/colour.schema.ts
+    - packages/design-system/01.tokens/schema/colour-themes.schema.ts
+    - packages/design-system/01.tokens/schema/direction-colour.schema.ts
+    - packages/design-system/02.resolvers/colour/
+    - packages/design-system/dist/
+    - packages/design-system/package.json
+    - package.json
+    - package-lock.json
+    - tsconfig.design.json
+    - scripts/03.product/design/check-named-colours-browser/script.sh
+    - apps/design-system-authoring/frontend/playwright.config.ts
+    - apps/design-system-authoring/frontend/tsconfig.json
+    - apps/design-system-authoring/frontend/package.json
+    - products/design-system-catalogue/package.json
+    - products/design-system-catalogue/design/
   helper-catalogue-regression:
     boundary: commit
     argv:
@@ -8961,6 +9035,38 @@ checks:
       - pyproject.toml
       - requirements.txt
 repository_inputs:
+- inputs:
+  - scripts/03.product/design/check-colourway
+  checks:
+  - design-complete-colourway-contract
+- inputs:
+  - scripts/03.product/design/check-colourway-browser
+  checks:
+  - design-complete-colourway-browser
+- inputs:
+  - scripts/03.product/design/check-layout-directions
+  checks:
+  - design-layout-directions-contract
+- inputs:
+  - scripts/03.product/design/check-named-colours
+  checks:
+  - design-named-colours-contract
+- inputs:
+  - scripts/03.product/design/check-named-colours-browser
+  checks:
+  - design-named-colours-browser
+- inputs:
+  - scripts/03.product/design/check-palettes
+  checks:
+  - design-palette-contract
+- inputs:
+  - scripts/03.product/design/check-palettes-browser
+  checks:
+  - design-palette-browser
+- inputs:
+  - scripts/03.product/design/check-showcase-browser
+  checks:
+  - design-showcase-browser
 - inputs:
   - scripts/repo/check-selection/smoke-test.sh
   - scripts/repo/check-selection/check-inputs.mjs

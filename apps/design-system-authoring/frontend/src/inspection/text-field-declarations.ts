@@ -50,7 +50,7 @@ const explanations:Readonly<Record<string,string>>={
  '--field-inset-width':'Thickness of the optional inner edge. This is separate from the outer border width.',
  '--field-gap':'Space between the control, its label and its supporting messages.',
 };
-const stateDescriptions:Readonly<Record<FieldState,string>>={rest:'in its normal resting state',hover:'while the pointer is over it',focus:'while it has focus',active:'while it is being activated or edited',invalid:'when it has a validation error',disabled:'when interaction is disabled',readOnly:'when its value can be read but not changed'};
+const stateDescriptions:Readonly<Record<FieldState,string>>={rest:'in its normal resting state',hover:'while the pointer is over it',focus:'while it has focus',active:'while it is being activated or edited',checked:'when it is selected',invalid:'when it has a validation error',disabled:'when interaction is disabled',readOnly:'when its value can be read but not changed'};
 function describeDeclaration(d:DeclarationDefinition):string{
  let explanation:string;
  if(d.state&&d.part){

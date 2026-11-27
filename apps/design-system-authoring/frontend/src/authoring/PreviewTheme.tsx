@@ -32,5 +32,7 @@ export function usePreviewTheme(){const value=useContext(Context);if(!value)thro
 /** Display-only definition. Export/capture must keep using usePreviewColours. */
 export function useThemedPreviewColours(){
  const definition=usePreviewColours(),{theme}=usePreviewTheme();
- return useMemo(()=>({...definition,selection:{...definition.selection,theme}}),[definition,theme]);
+ return useMemo(()=>definition.schema==='kanbien.runtime-colourway/v1'
+  ?{...definition,selection:{...definition.selection,theme}}
+  :{...definition,selection:{...definition.selection,theme}},[definition,theme]);
 }
