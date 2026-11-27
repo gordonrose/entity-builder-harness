@@ -1,4 +1,5 @@
 import {shellPanelWidths} from '../foundations/index';
+import {scrollBoundaryVariables} from '../foundations/scroll-boundary';
 export {shellPanelWidths} from '../foundations/index';
 import {LayoutInputError} from "./validation.js";
 import {validateRegionSizing,type RegionSizingPolicy} from "./region-sizing.js";
@@ -150,3 +151,21 @@ export const shellLayoutFieldGuide={
   minima:"V1-v3 mainMinimum16..32rem and sideMinimum6..16rem. V4 allows explicit zero minima up to32/16rem. Derived40/48/64/80/96/128rem container thresholds use the selected minima.",
   overlays:"Non-modal geometry only. Same-side overlays are adjacent from the parent's logical edge; V3 secondary overlays may anchor beside/over a same-side reflow primary, with shell-edge fallback below stacking. Apps own dismissal and future drawer interactions.",
 } as const;
+/** Fixed track/overlay construction consumes the already validated shell selection. */
+export const shellMainMode='reflow' as const;
+export function shellPlacementVariables(resolved:ReturnType<typeof resolveShellLayout>){
+ const {policy,order,placements}=resolved;
+ const v4=policy.schema==='kanbien.shell-layout/v4';
+ const scale=v4?4:policy.schema==='kanbien.shell-layout/v3'?4:policy.schema==='kanbien.shell-layout/v2'?2:1;
+  const overlays=order.filter((s):s is ShellSideSlot=>s!=="main"&&policy.sides[s]?.mode==="overlay");
+  const overlayWidth=(slot:ShellSideSlot)=>{
+    const span=placements[slot]!.span,others=overlays.filter(s=>s!==slot).reduce((sum,s)=>sum+placements[s]!.span,0);
+    return `max(${span/24*100}%, min(12rem, ${100/Math.max(1,overlays.length)}%, ${(24-others)/24*100}%))`;
+  };
+ return Object.freeze(Object.fromEntries(order.map(slot=>{
+  const side=slot==='main'?null:policy.sides[slot as ShellSideSlot]!,place=placements[slot]!;
+  const anchored=!v4&&side?.overlayPlacement&&side.overlayPlacement!=="shell-edge";
+  const preceding=!anchored&&place.offset?overlays.find(s=>s!==slot&&policy.sides[s]!.side===side?.side):undefined;
+  return [slot,Object.freeze({"--ds-shell-layer":place.layer??(side?.mode==="overlay"?2:0),"--ds-shell-track-start":(place.start-1)*scale+1,"--ds-shell-track-span":place.span*scale,"--ds-shell-anchor-offset":anchored?place.offset/24*100+"%":"0%","--ds-shell-width":side?.mode==="overlay"?v4?place.span/24*100+"%":anchored?place.span/24*100+"%":overlayWidth(slot as ShellSideSlot):place.span/24*100+"%","--ds-shell-offset":v4?`calc(${(place.narrowOffset??0)/24*100}% + var(--ds-shell-anchor-scale, 0) * ${(place.offset-(place.narrowOffset??0))/24*100}%)`:anchored?"calc(var(--ds-shell-anchor-scale, 0) * var(--ds-shell-anchor-offset))":preceding?overlayWidth(preceding):"0%",...(slot==='main'&&policy.scrollBoundary!==undefined?scrollBoundaryVariables(null):{})})];
+ })));
+}

@@ -1,7 +1,7 @@
 // agentic-artifact:
 //   schema: agentic-artifact/v3
 //   id: product.design.check.ownership
-//   version: 5
+//   version: 6
 //   status: active
 //   created_on: "2026-11-07"
 //   updated_on: "2026-11-27"
@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sourceViolations,paletteEditorViolations,specimenStyleViolations,sourceSnapshotViolations,presentationSourceViolations,presentationCSSViolations} from './policy.mjs';
+import {sourceViolations,paletteEditorViolations,specimenStyleViolations,sourceSnapshotViolations,presentationSourceViolations,ownedPresentationCSSViolations} from './policy.mjs';
 import {spawnSync} from 'node:child_process';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));process.chdir(root);
 const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
@@ -31,8 +31,8 @@ const failures=[];
 // not render components. Every runtime source/CSS file is scanned, with no
 // per-component allowlist, suppression comment or legacy-success baseline.
 for(const path of files('packages/design-system').filter(path=>/\.(?:[cm]?[jt]sx?|css)$/.test(path)&&!/^packages\/design-system\/(?:contracts|01\.tokens|02\.resolvers|compiler|tests|capabilities)\//.test(path)&&!path.endsWith('.d.ts'))){
- const inspect=path.endsWith('.css')?presentationCSSViolations:presentationSourceViolations;
- for(const error of inspect(path,read(path)))failures.push(path+': '+error);
+ const inspect=path.endsWith('.css')?ownedPresentationCSSViolations:presentationSourceViolations;
+ for(const error of await inspect(path,read(path)))failures.push(path+': '+error);
 }
 for(const path of files('apps/design-system-authoring/frontend/src').filter(p=>p.endsWith('.css')))for(const error of specimenStyleViolations(path,read(path)))failures.push(path+': '+error);
 for(const path of files('apps/design-system-authoring/frontend/src').filter(p=>p.endsWith('.tsx')))for(const error of paletteEditorViolations(path,read(path)))failures.push(path+': '+error);
@@ -62,5 +62,5 @@ assert.ok(manifest.fonts.length>0&&manifest.fonts.length<240,'product assets mus
 for(const font of manifest.fonts)assert.equal(design.dependencies[font.package],font.version,'selected font dependency/version');
 for(const path of files('products/kanbien-platform/src').filter(p=>p.endsWith('.ts')))assert.ok(!/from\s*["'](?:react|react-dom|[^"']+\/(?:browser|brochure))["']/.test(read(path)),'server entry imports browser runtime');
 assert.deepEqual(failures,[]);console.log('Design ownership boundaries passed (shared values, catalogue, colour, product).');
-const fixtures=spawnSync(process.execPath,['--test',fileURLToPath(new URL('./policy.test.mjs',import.meta.url))],{stdio:'inherit'});
+const fixtures=spawnSync(process.execPath,[...process.execArgv,'--test',fileURLToPath(new URL('./policy.test.mjs',import.meta.url))],{stdio:'inherit'});
 if(fixtures.status!==0)process.exit(fixtures.status??1);

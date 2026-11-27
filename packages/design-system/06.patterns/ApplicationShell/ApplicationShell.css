@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#applicationShellStyles; do not edit. */
 .ds-shell {--ds-shell-columns:initial;--ds-shell-rows:initial;--ds-shell-row:initial;--ds-shell-column:initial;--ds-shell-span:initial;--ds-shell-child-min:initial;--ds-shell-overflow:initial;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min(12rem,100%),1fr) auto;block-size:100%;min-inline-size:0;min-block-size:0;container:ds-shell/inline-size;}
 .ds-shell * {box-sizing:border-box;}
 .ds-shell {--ds-shell-track-count:24;--ds-shell-tool-flow:row;}

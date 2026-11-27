@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#gridCompositionsStyles; do not edit. */
 @container ds-grid (min-width: 40rem) {
   .ds-grid[data-composition="two"],
   .ds-grid[data-composition="three"],

@@ -59,6 +59,12 @@ spacing roles/steps/multipliers and types, panel-width and shadow choices,
 tone-step range, and `LayoutInputError`. Their values were moved, not redesigned.
 Detailed visual behavior remains in [the design-system guide](../README.md).
 
+Fixed construction rules now also have pure contract producers. The
+[construction guide](src/design/styles/README.md) explains their public exports,
+generated CSS, editable-token connection and verification limits. These are
+build-time stylesheet producers, not CSS imports, an arbitrary-style editor or
+new saved settings. Existing policy validation remains the authoring boundary.
+
 [Contract tests](tests/panel.test.ts) exercise admission, omission, safe field
 feedback and version mismatch. Existing renderer tests also prove the descriptor
 and renderer reach the same checker. The strict Node workspace build proves this

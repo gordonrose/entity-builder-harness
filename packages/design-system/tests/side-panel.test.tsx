@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {SidePanel,SidePanelLayout,SurfacesScope,defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,shellPanelWidths,resolveShellLayout,shadowPresets} from '../index.js';
 import {sidePanelShell,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
+import {sidePanelShell as contractPanelShell,panelPresentation as contractPanelPresentation,panelBorderVariables,panelFrameBorderVariables} from '@kanbien/design-system-contracts/panel';
+test('panel rendering forwards contract presentation without copying defaults',()=>{
+ assert.equal(sidePanelShell,contractPanelShell);assert.equal(panelPresentation,contractPanelPresentation);
+ assert.deepEqual(panelBorderVariables(false),{'--ds-surface-border-width':'0px'});
+ assert.deepEqual(panelBorderVariables(true),{});
+ assert.deepEqual(panelFrameBorderVariables(undefined),{});
+ assert.deepEqual(panelFrameBorderVariables(true),{borderWidth:0});
+});
 test('sixth and eighth docked fractions use selected minima rather than the old hidden floor',()=>{
  for(const width of ['sixth','eighth'] as const){
   const policy={...defaultSidePanelPolicy,width},layout=resolveShellLayout(sidePanelShell(policy,true));

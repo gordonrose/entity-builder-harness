@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.diagnostics.regression
-#   version: 10
+#   version: 12
 #   status: active
 #   created_on: "2026-10-27"
-#   updated_on: "2026-11-15"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: diagnostics
 #   disciplines: [architecture, security, sre]
@@ -43,6 +43,7 @@ def load(name: str, path: Path):
 coverage = load("adoption", ROOT / "scripts/repo/diagnostic-coverage/script.py")
 reader = load("runtime_contract", ROOT / "scripts/repo/diagnostic-coverage/runtime_contract.py")
 deployment = load("deployment", ROOT / "scripts/04.deploy/shared/deployment-operation-diagnostics.py")
+persistence_diagnostics = load("persistence_diagnostics", ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/deployment-diagnostics/binding.py")
 
 class DiscoveryTests(unittest.TestCase):
     def verification_fixture(self, relative, arguments, *, fail=0, output=False):
@@ -104,8 +105,8 @@ class DiscoveryTests(unittest.TestCase):
         for path, identity in [
             ('scripts/repo/diagnostic-coverage/verify.sh', 'diagnostic-runtime-contracts'),
             ('scripts/repo/check-selection/smoke-test.sh', 'check-selection-regression'),
-            ('scripts/04.deploy/build-platform-shell-image/check-source.sh', 'shell-package-source'),
-            ('scripts/04.deploy/verify-platform-shell-infrastructure/script.sh', 'shell-infrastructure'),
+            ('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', 'shell-package-source'),
+            ('scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-infrastructure/script.sh', 'shell-infrastructure'),
         ]:
             for failure in [0, 7]:
                 code, calls = self.verification_fixture(path, [], fail=failure)
@@ -148,9 +149,9 @@ class DiscoveryTests(unittest.TestCase):
         for unit, command in [('entity-smoke', 'app:entity-smoke:check'), ('server', 'platform:server:check'), ('product', 'product:kanbien-platform:check'), ('cloudwatch', 'platform:adapter:aws:observability:cloudwatch:check'), ('ecs-fargate', 'platform:adapter:aws:runtime:ecs-fargate:check'), ('dynamodb-persistence', 'platform:adapter:aws:persistence:dynamodb:check'), ('sqs-queue', 'platform:adapter:aws:queue:sqs:check')]:
             self.assertEqual(self.verification_fixture(path, ['--unit', unit]), (0, ['npm --ignore-scripts run ' + command]))
             self.assertEqual(self.verification_fixture(path, ['--unit', unit], fail=7), (7, ['npm --ignore-scripts run ' + command]))
-        self.assertEqual(self.verification_fixture('scripts/04.deploy/build-platform-shell-image/check-source.sh', ['--payload-only']),
+        self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', ['--payload-only']),
                          (0, ['npm --ignore-scripts run platform:server:image-runtime-check']))
-        self.assertEqual(self.verification_fixture('scripts/04.deploy/build-platform-shell-image/check-source.sh', ['--payload-only'], fail=7),
+        self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', ['--payload-only'], fail=7),
                          (7, ['npm --ignore-scripts run platform:server:image-runtime-check']))
         code, calls = self.verification_fixture(path, ['--unit', 'base'], fail=7)
         self.assertEqual(code, 7)
@@ -160,7 +161,7 @@ class DiscoveryTests(unittest.TestCase):
         for arguments in [['--unit'], ['--unit', 'unknown'], ['--unit', 'server', 'extra'], ['--unknown', 'server']]:
             self.assertEqual(self.verification_fixture('scripts/repo/diagnostic-coverage/verify.sh', arguments), (2, []))
         for arguments in [['--payload-only', 'extra'], ['--unknown']]:
-            self.assertEqual(self.verification_fixture('scripts/04.deploy/build-platform-shell-image/check-source.sh', arguments), (2, []))
+            self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', arguments), (2, []))
 
     def test_each_split_package_dispatch_preserves_command_and_failure(self):
         for unit, command in [('core', 'core'), ('smoke-app', 'app:platform-smoke')] + [(name, 'platform:' + name) for name in ['contracts', 'config', 'security', 'observability', 'health', 'persistence', 'runtime', 'testing', 'workers']]:
@@ -193,7 +194,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(lines[1], 'bash scripts/repo/check-selection/script.sh --checks platform-shell-payload --execute-local --json')
         original = ['npm run platform:server:check', 'npm run platform:server:image-runtime-check', 'npm run product:kanbien-platform:check', 'npm run platform:shell:infrastructure:check', 'npm run platform:shell:deployment-workflow:check', 'bash scripts/04.deploy/validate-container-boundaries/script.sh']
         self.assertEqual(lines[2:], original)
-        self.assertIn('bash scripts/04.deploy/build-platform-shell-image/check-source.sh', (ROOT / 'scripts/04.deploy/build-platform-shell-image/script.sh').read_text().splitlines())
+        self.assertIn('bash scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', (ROOT / 'scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/script.sh').read_text().splitlines())
         with tempfile.TemporaryDirectory(prefix='ci-source-order-') as directory:
             root = Path(directory)
             for relative in ['scripts/repo/check-selection/script.sh', 'scripts/04.deploy/validate-container-boundaries/script.sh']:
@@ -242,6 +243,16 @@ class DiscoveryTests(unittest.TestCase):
                 rules = coverage.review_rules(root, ledger_changed=True, comparison_base='fixture-base')
             self.assertEqual(rules[-1], {'inputs': [coverage.REVIEWS], 'checks': ['new-check', 'old-check']})
             self.assertNotIn(coverage.REVIEWS, rules[1]['inputs'])
+            catalog = {identity: {'inputs': [source]} for identity, source in
+                       [('new-check', 'renamed.ts'), ('stable-check', 'stable.ts')]}
+            with patch.object(coverage, 'git', side_effect=baseline):
+                retired = coverage.review_rules(root, checks=catalog, ledger_changed=True)
+                self.assertEqual(retired[-1], {'inputs': [coverage.REVIEWS], 'checks': ['new-check']})
+                surviving = coverage.review_rules(root, checks={**catalog, 'old-check': {'inputs': ['deleted.ts']}}, ledger_changed=True)
+                self.assertEqual(surviving[-1]['checks'], ['new-check', 'old-check'])
+                unknown = coverage.review_rules(root, checks={'stable-check': catalog['stable-check']}, ledger_changed=True)
+                self.assertTrue(any('new-check' in rule['checks'] for rule in unknown),
+                                'unknown current review checks must not be hidden by retirement')
             with patch.object(coverage, 'git', side_effect=lambda _root, *args: b'' if args[0] == 'ls-tree' else b'a' * 40):
                 self.assertEqual(coverage.review_rules(root, ledger_changed=True)[-1]['checks'], ['new-check', 'stable-check'])
             with patch.object(coverage, 'git', return_value=b'malformed'):
@@ -1197,7 +1208,7 @@ process.stdout.write(JSON.stringify([
         self.assertEqual(state, "ok")
         self.assertEqual(retained["diagnostic"], diagnostic)
         restored = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": diagnostic}
-        self.assertEqual(deployment.validate_verifier_result(restored)["diagnostic"], diagnostic)
+        self.assertEqual(persistence_diagnostics.validate_verifier_result(restored)["diagnostic"], diagnostic)
         for operation, code, detail, expected in [
             ("prove-effective-privilege", "PERSISTENCE_RUNTIME_IAM_ACCESS_NOT_CONFIRMED", diagnostic, True),
             ("prove-effective-privilege", "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID", diagnostic, True),
@@ -1479,9 +1490,9 @@ process.stdout.write(JSON.stringify([
         configuration = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": source}
         execution = {"classification": "tls_trust_invalid", "phase": "tls_probe", "code_status": "recognized", "elapsed_ms": 1}
         envelope = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "diagnostic-failed", "code": "KANBIEN_CORE_PERSISTENCE_RESTORE_TLS_TRUST_INVALID", "execution": execution, "diagnostic": primary, "related_diagnostics": [security]}
-        deployment.validate_verifier_result(configuration)
-        deployment.validate_verifier_result({**configuration, "diagnostic": content})
-        self.assertEqual(deployment.validate_verifier_result(envelope), envelope)
+        persistence_diagnostics.validate_verifier_result(configuration)
+        persistence_diagnostics.validate_verifier_result({**configuration, "diagnostic": content})
+        self.assertEqual(persistence_diagnostics.validate_verifier_result(envelope), envelope)
         limit = json.loads(reader.TARGET_CATALOG.read_text())["delivery"]["maxRelatedRecords"]
         for bad in [
             {**configuration, "diagnostic": security}, {**configuration, "diagnostic": primary},
@@ -1494,7 +1505,7 @@ process.stdout.write(JSON.stringify([
             {**envelope, "execution": {**execution, "phase": "pool_connect"}},
         ]:
             with self.subTest(bad=bad):
-                with self.assertRaises(deployment.DiagnosticFailure): deployment.validate_verifier_result(bad)
+                with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
         folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
         migration = load("tls_migration", folder / "run-migration/script.py")
         administration = load("tls_administration", folder / "run-administration/script.py")
@@ -1558,14 +1569,14 @@ process.stdout.write(JSON.stringify([
         restore = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "KANBIEN_CORE_PERSISTENCE_RESTORE_AUTHENTICATION_REJECTED",
                    "execution": {"classification": "authentication_rejected", "phase": "pool_query", "code_status": "recognized", "elapsed_ms": 1},
                    "diagnostic": sources[0], "related_diagnostics": sources[1:]}
-        self.assertEqual(deployment.validate_verifier_result(restore), restore)
+        self.assertEqual(persistence_diagnostics.validate_verifier_result(restore), restore)
         boundary = {"schema": "core/diagnostic-record/v1", "code": "persistence.boundary-observed", "definitionVersion": 1,
                     "detail": {"operation": "restore_verification", "phase": "invocation", "boundary": "body", "condition": "threw", "effect": "not-assessed"}}
-        self.assertEqual(deployment.validate_verifier_result({**restore, "diagnostic": boundary}), {**restore, "diagnostic": boundary},
+        self.assertEqual(persistence_diagnostics.validate_verifier_result({**restore, "diagnostic": boundary}), {**restore, "diagnostic": boundary},
                          "Body boundary phase is not a newly invented native execution phase")
         for bad in [{**restore, "verdict": "accepted"}, {**restore, "execution": {**restore["execution"], "phase": "synthetic-secret-canary"}},
                     {**restore, "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID"}, {**restore, "diagnostic": content}]:
-            with self.assertRaises(deployment.DiagnosticFailure): deployment.validate_verifier_result(bad)
+            with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
         folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
         migration = load("b04_source_migration", folder / "run-migration/script.py")
         administration = load("b04_source_administration", folder / "run-administration/script.py")
@@ -1618,15 +1629,15 @@ process.stdout.write(JSON.stringify([
         self.assertEqual(json.loads(result.stdout), expected)
 
     def test_historical_envelope_and_new_detail_are_both_readable(self):
-        deployment.validate_verifier_result({"verdict": "rejected", "code": "SAFE_REJECTED"})
+        persistence_diagnostics.validate_verifier_result({"verdict": "rejected", "code": "SAFE_REJECTED"})
         record = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.configuration-invalid", "definitionVersion": 1,
                   "detail": {"issues": [{"setting": "database.host", "reason": "blank"}]}}
         value = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": record}
-        self.assertEqual(deployment.validate_verifier_result(value)["diagnostic"], record)
+        self.assertEqual(persistence_diagnostics.validate_verifier_result(value)["diagnostic"], record)
         bad = copy.deepcopy(value)
         bad["diagnostic"]["detail"]["issues"][0]["value"] = "synthetic-sensitive-canary"
-        with self.assertRaises(deployment.DiagnosticFailure): deployment.validate_verifier_result(bad)
-        with self.assertRaises(deployment.DiagnosticFailure): deployment.validate_verifier_result({**value, "verdict": "accepted"})
+        with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
+        with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result({**value, "verdict": "accepted"})
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

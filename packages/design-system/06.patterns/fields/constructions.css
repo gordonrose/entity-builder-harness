@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#fieldConstructionsStyles; do not edit. */
 /* Original layered constructions; colours always come from the current field roles. */
 .ds-field[data-ds-choice=inset] .ds-field__choice {
  background-image:linear-gradient(145deg,color-mix(in oklab,currentColor 9%,transparent),transparent 70%);

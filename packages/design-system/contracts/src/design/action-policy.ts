@@ -11,6 +11,7 @@ export const actionFocusVariables=Object.freeze({
 });
 
 export const actionDensities = ['comfortable', 'compact'] as const;
+export const actionVariants=Object.freeze(['primary','secondary','quiet'] as const);
 export type ActionDensity = typeof actionDensities[number];
 export const actionHoverTypes = ['standard', 'underline', 'outline', 'lift', 'none'] as const;
 export type ActionHover = typeof actionHoverTypes[number];

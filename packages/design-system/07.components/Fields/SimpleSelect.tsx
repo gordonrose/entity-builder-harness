@@ -5,8 +5,8 @@ import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {MenuOverlay,useMenuMobile} from '../../06.patterns/overlays/MenuOverlay.js';
-import {defaultDropdownSettings,validateSelectPresentation,selectPresentationVariables,type SelectPresentation} from '../../field-elements.js';
-import {dropdownVariables} from '../../06.patterns/fields/dropdownVariables.js';
+import {defaultDropdownSettings,selectPresentations,validateSelectPresentation,selectPresentationVariables,type SelectPresentation} from '../../field-elements.js';
+import {dropdownVariables} from '@kanbien/design-system-contracts/design/dropdown-variables';
 import {LayoutInputError} from '../../validation.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import type {ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
@@ -37,7 +37,7 @@ function Thumbnail({src}:{src?:string|undefined}){
 }
 function SelectControl({props,thumbnail}:{props:SimpleSelectProps|SimpleSelectThumbnailProps;thumbnail:boolean}){
  const {id,label,helperText,error,options:rawOptions,value,defaultValue,onValueChange,name,form,required,disabled,readOnly,placeholder='Choose an option'}=props;
- const presentation=validateSelectPresentation(props.presentation===undefined?'field':props.presentation);
+ const presentation=validateSelectPresentation(props.presentation===undefined?selectPresentations[0]:props.presentation);
  if(Object.keys(props).some(k=>!['id','label','helperText','error','options','value','defaultValue','onValueChange','name','form','required','disabled','readOnly','placeholder','presentation','controlSize'].includes(k))||
   [required,disabled,readOnly].some(v=>v!==undefined&&typeof v!=='boolean')||[name,form].some(v=>v!==undefined&&(typeof v!=='string'||!v.trim()||v.length>200))||typeof placeholder!=='string'||onValueChange!==undefined&&typeof onValueChange!=='function')throw new LayoutInputError('fields.props');
  const uid=useId(),fieldId=id??'field-'+uid,listId=fieldId+'-list',searchId=fieldId+'-search';

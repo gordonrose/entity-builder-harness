@@ -36,7 +36,8 @@ export const dropdownPopupWidthRange=Object.freeze({minimum:8,maximum:80});
 export const defaultDropdownPopupWidth:DropdownPopupWidth=Object.freeze({mode:'content',max:24});
 export const dropdownPopupWidthRecipes=Object.freeze({intrinsic:'max-content',triggerMaximum:'0rem'});
 /** Existing popup anchor clearance, owned here rather than in its positioning engine. */
-export const dropdownPlacementRecipe=Object.freeze({viewportInset:8,anchorGap:4});
+export const dropdownPlacementRecipe=Object.freeze({viewportInset:8,anchorGap:4,minimum:0,axisEdges:2,automatic:'auto',position:'anchor'} as const);
+export const textAreaMeasurementRecipe=Object.freeze({frameExtra:0,boxExtra:0,lastWidth:-1,minimum:0,maximumProbe:'min(100%,var(--ds-textarea-width-max,100%))',minimumProbe:'min(100%,var(--ds-textarea-width-min,0px))'});
 export interface DropdownSettings {
  /** Omitted inherits content growth capped at the shared default. Wider triggers remain a minimum; viewport space wins. */
  readonly popupWidth?:DropdownPopupWidth;

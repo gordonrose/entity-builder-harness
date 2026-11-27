@@ -26,6 +26,7 @@ export function validateHeightLimits(raw:unknown,path:readonly string[]=[]):Heig
  return Object.freeze({minimum:value.minimum as HeightLimitToken,maximum:value.maximum as HeightLimitToken});
 }
 export interface HeightMeasurements{readonly viewportHeight:number;readonly viewportTop:number;readonly containerTop:number;readonly contentHeight:number;readonly elementTop?:number;readonly layoutTop?:number;readonly layoutBottom?:number;readonly containerInsetTop?:number;readonly containerInsetBottom?:number}
+export const heightMeasurementDefaults:Readonly<{absentLength:number;allocationContent:number}>=Object.freeze({absentLength:0,allocationContent:0});
 export function resolveHeightLimits(raw:HeightLimits,measurement:HeightMeasurements){
  const limits=validateHeightLimits(raw);
  const keys=['viewportHeight','viewportTop','containerTop','contentHeight'] as const;

@@ -1,6 +1,6 @@
 export {LayoutInputError} from './errors';
 export {colourRoles,colourVariable,type ColourRole,type HexColour} from './colour-roles';
-export {shellPanelWidths,shadowPresets,colourToneStepRange} from './geometry';
+export {shellPanelWidths,shadowPresets,colourToneStepRange,measuredPixels} from './geometry';
 export {spaceMultipliers,spacingRoleDefinitions,spacingRoles,type SpaceStep,type SpaceValue,type SpacingRole} from './spacing';
 export {PresentationPolicyError} from './presentation-input';
 export * from './surface-appearance';

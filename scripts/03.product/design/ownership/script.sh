@@ -3,10 +3,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: product.design.command.ownership
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-11-07"
-#   updated_on: "2026-11-07"
+#   updated_on: "2026-11-27"
 #   layer: 03.product
 #   domain: product-design-composition
 #   disciplines: [frontend, architecture]
@@ -19,4 +19,4 @@ set -euo pipefail
 #     path: scripts/repo/check-selection/checks.yml
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
-node scripts/03.product/design/ownership/check.mjs
+node --import tsx scripts/03.product/design/ownership/check.mjs

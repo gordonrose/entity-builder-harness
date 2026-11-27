@@ -1,4 +1,5 @@
-import {allocationSlices,SpaceAllocationError,validateSpaceAllocation,type SpaceAllocationPolicy} from './policy';
+import {allocationSlices,SpaceAllocationError,validateSpaceAllocation,type SpaceAllocationPolicy,type AllocationSlotPolicy} from './policy';
+export function initialAllocationSlot(slot:AllocationSlotPolicy):AllocationSlotState{return Object.freeze({id:slot.id,span:slot.preferred,mode:'full',size:0});}
 
 export interface AllocationSlotState{readonly id:string;readonly span:number;readonly mode:'full'|'compact';readonly size:number}
 export interface SpaceAllocationResult{

@@ -1,3 +1,5 @@
+import {textAreaMeasurementRecipe} from '../../field-elements.js';
+import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
 import {createContext,useContext,useLayoutEffect,useRef,type RefObject} from 'react';
 import type {FieldPolicy} from '../../fields.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
@@ -19,26 +21,26 @@ export function useTextAreaSizing(policy:FieldPolicy,control:RefObject<HTMLTextA
   const element=control?.current,field=frame.current,body=bodyRef.current,box=boxRef?.current;
   if(!element||!field)return;
   const view=element.ownerDocument.defaultView!;
-  let frameExtra=0,boxExtra=0,lastWidth=-1;
+  let frameExtra:number=textAreaMeasurementRecipe.frameExtra,boxExtra:number=textAreaMeasurementRecipe.boxExtra,lastWidth:number=textAreaMeasurementRecipe.lastWidth;
   const fit=()=>{
    const width=element.offsetWidth;if(Math.abs(width-lastWidth)<.1)return;lastWidth=width;
-   field.style.inlineSize=(width+frameExtra)+'px';
-   if(box)box.style.inlineSize=(width+frameExtra+boxExtra)+'px';
+   field.style.inlineSize=measuredPixels(width+frameExtra);
+   if(box)box.style.inlineSize=measuredPixels(width+frameExtra+boxExtra);
   };
   const measure=(initial=false)=>{
    const current=element.offsetWidth;
    box?.style.removeProperty('inline-size');field.style.removeProperty('inline-size');body?.style.removeProperty('inline-size');
    element.style.removeProperty('width');element.style.removeProperty('inline-size');element.style.removeProperty('min-inline-size');element.style.removeProperty('max-inline-size');
-   const natural=field.offsetWidth;frameExtra=Math.max(0,natural-element.offsetWidth);
+   const natural=field.offsetWidth;frameExtra=Math.max(textAreaMeasurementRecipe.minimum,natural-element.offsetWidth);
    const style=box?view.getComputedStyle(box):undefined;
-   boxExtra=style?parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth):0;
-   field.style.inlineSize='min(100%,var(--ds-textarea-width-max,100%))';
-   const maximum=Math.max(0,field.offsetWidth-frameExtra),axis=policy.textarea?.width;
-   field.style.inlineSize='min(100%,var(--ds-textarea-width-min,0px))';
-   const minimum=Math.min(maximum,Math.max(0,axis?.unit==='grid'?natural*axis.min/axis.initial-frameExtra:field.offsetWidth-frameExtra));
-   element.style.minInlineSize=minimum+'px';element.style.maxInlineSize=maximum+'px';
-   element.style.inlineSize=Math.max(minimum,Math.min(maximum,initial?natural-frameExtra:current))+'px';
-   lastWidth=-1;fit();
+   boxExtra=style?parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth):textAreaMeasurementRecipe.boxExtra;
+   field.style.inlineSize=textAreaMeasurementRecipe.maximumProbe;
+   const maximum=Math.max(textAreaMeasurementRecipe.minimum,field.offsetWidth-frameExtra),axis=policy.textarea?.width;
+   field.style.inlineSize=textAreaMeasurementRecipe.minimumProbe;
+   const minimum=Math.min(maximum,Math.max(textAreaMeasurementRecipe.minimum,axis?.unit==='grid'?natural*axis.min/axis.initial-frameExtra:field.offsetWidth-frameExtra));
+   element.style.minInlineSize=measuredPixels(minimum);element.style.maxInlineSize=measuredPixels(maximum);
+   element.style.inlineSize=measuredPixels(Math.max(minimum,Math.min(maximum,initial?natural-frameExtra:current)));
+   lastWidth=textAreaMeasurementRecipe.lastWidth;fit();
   };
   const key=JSON.stringify([policy.textarea?.width.unit,policy.textarea?.width.initial]);
   measure(widthDefault.current!==key);widthDefault.current=key;

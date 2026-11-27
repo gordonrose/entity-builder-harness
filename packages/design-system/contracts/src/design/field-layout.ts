@@ -4,6 +4,7 @@ import {spacingRoles,type SpaceValue} from './spacing.js';
 import type {LayoutColumns} from './layout-primitives.js';
 export interface FieldLayoutPolicy {readonly span:LayoutColumns;readonly gap:SpaceValue;readonly minSpan?:LayoutColumns;readonly maxSpan?:LayoutColumns;readonly maxColumns?:LayoutColumns;readonly boxed?:boolean}
 export const defaultFieldLayout:FieldLayoutPolicy=Object.freeze({span:24,gap:'contentGap'});
+export const fieldLayoutDefaults=Object.freeze({outlines:false});
 /** Label allocation reuses the existing 24-track field grid; the value is shared by a row group. */
 export const fieldLabelColumnWidths=Object.freeze(['content','quarter','third','half'] as const);
 export type FieldLabelColumnWidth=typeof fieldLabelColumnWidths[number];

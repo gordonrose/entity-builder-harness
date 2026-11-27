@@ -1,3 +1,5 @@
+import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
+import {selectionModalPresentation} from '../../surfaces.js';
 import {useEffect,useLayoutEffect,useMemo,useState,type RefObject,type ToggleEvent} from 'react';
 import {DropdownSurface,type DropdownSurfaceProps} from '../../05.primitives/Surface/DropdownSurface.js';
 import {Dialog} from '../../07.components/Dialog/Dialog.js';
@@ -24,7 +26,7 @@ export interface MenuOverlayProps extends Omit<DropdownSurfaceProps,'ref'|'popov
  position?:'anchor'|'custom';
 }
 /** Shared popup presentation, not an option or selection engine. */
-export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRef,initialFocusRef,presentation='dropdown',panel,position='anchor',children,...surface}:MenuOverlayProps){
+export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRef,initialFocusRef,presentation='dropdown',panel,position=dropdownPlacementRecipe.position,children,...surface}:MenuOverlayProps){
  const policy=useSurfacesPolicy(),modal=mobile||presentation==='panel';
  const panelScope=useMemo(()=>({...policy,panel:resolveSelectionPanel(policy.panel??defaultSidePanelPolicy,panel)}),[policy,panel]);
  if(typeof mobile!=='boolean'||typeof open!=='boolean'||typeof onOpenChange!=='function'||!['dropdown','panel'].includes(presentation)||!['anchor','custom'].includes(position))throw new LayoutInputError('surfaces.policy');
@@ -41,16 +43,16 @@ export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRe
   const {viewportInset,anchorGap}=dropdownPlacementRecipe;
   const update=()=>{
    const rect=button.getBoundingClientRect(),viewportWidth=button.ownerDocument.documentElement.clientWidth;
-   menu.style.setProperty('--ds-dropdown-anchor-width',rect.width+'px');
-   menu.style.setProperty('--ds-dropdown-viewport-width',Math.max(0,viewportWidth-2*viewportInset)+'px');
-   menu.style.setProperty('--ds-dropdown-available',view.innerHeight+'px');
+   menu.style.setProperty('--ds-dropdown-anchor-width',measuredPixels(rect.width));
+   menu.style.setProperty('--ds-dropdown-viewport-width',measuredPixels(Math.max(dropdownPlacementRecipe.minimum,viewportWidth-dropdownPlacementRecipe.axisEdges*viewportInset)));
+   menu.style.setProperty('--ds-dropdown-available',measuredPixels(view.innerHeight));
    const maximum=parseFloat(view.getComputedStyle(menu).maxBlockSize),wanted=Number.isFinite(maximum)?maximum:menu.scrollHeight;
    const below=view.innerHeight-rect.bottom-viewportInset,above=rect.top-viewportInset,up=below<wanted&&above>below;
-   menu.style.setProperty('--ds-dropdown-available',Math.max(0,(up?above:below)-anchorGap)+'px');
+   menu.style.setProperty('--ds-dropdown-available',measuredPixels(Math.max(dropdownPlacementRecipe.minimum,(up?above:below)-anchorGap)));
    const width=menu.getBoundingClientRect().width,rtl=view.getComputedStyle(button).direction==='rtl';
-   menu.style.left=Math.max(viewportInset,Math.min(rtl?rect.right-width:rect.left,viewportWidth-width-viewportInset))+'px';
-   menu.style.top=up?'auto':Math.min(view.innerHeight-viewportInset,rect.bottom+anchorGap)+'px';
-   menu.style.bottom=up?Math.max(viewportInset,view.innerHeight-rect.top+anchorGap)+'px':'auto';
+   menu.style.left=measuredPixels(Math.max(viewportInset,Math.min(rtl?rect.right-width:rect.left,viewportWidth-width-viewportInset)));
+   menu.style.top=up?dropdownPlacementRecipe.automatic:measuredPixels(Math.min(view.innerHeight-viewportInset,rect.bottom+anchorGap));
+   menu.style.bottom=up?measuredPixels(Math.max(viewportInset,view.innerHeight-rect.top+anchorGap)):dropdownPlacementRecipe.automatic;
   };
   update();const observer=new ResizeObserver(update);observer.observe(button);observer.observe(menu);
   view.addEventListener('resize',update);view.addEventListener('scroll',update,true);
@@ -60,5 +62,5 @@ export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRe
  const content=<DropdownSurface {...surface} ref={surfaceRef} {...(!modal?{popover:'auto' as const,onToggle:(event:ToggleEvent<HTMLDivElement>)=>{if(event.target===event.currentTarget&&event.currentTarget.isConnected)onOpenChange(event.newState==='open');}}:{})}>{children}</DropdownSurface>;
  if(!modal)return content;
  if(presentation==='panel')return <SurfacesScope policy={panelScope}><SidePanel open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</SidePanel></SurfacesScope>;
- return <SurfacesScope policy={{...policy,modal:{...(policy.modal??defaultModalPolicy),mobile:'fullscreen',height:'viewport'}}}><Dialog open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</Dialog></SurfacesScope>;
+ return <SurfacesScope policy={{...policy,modal:{...(policy.modal??defaultModalPolicy),...selectionModalPresentation}}}><Dialog open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</Dialog></SurfacesScope>;
 }

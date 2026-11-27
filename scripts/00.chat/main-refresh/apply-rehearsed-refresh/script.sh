@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.main-refresh.apply-rehearsed-refresh
-#   version: 2
+#   version: 3
 #   status: active
 #   created_on: "2026-06-17"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-26"
 #   layer: 00.chat
 #   domain: main-refresh
 #   disciplines:
@@ -32,20 +32,23 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  script.sh <preflight-branch>
+  script.sh <preflight-branch> [--retain-preflight]
 
 Fast-forwards the current chat branch to a tested preflight refresh branch,
 then removes the temporary preflight worktree and deletes the preflight branch.
-The current worktree and preflight worktree must both be clean.
+The current worktree and preflight worktree must both be clean. With
+--retain-preflight all verification still runs, but no worktree or branch is
+removed; use it when cleanup is not authorized.
 EOF
 }
 
-if [ $# -ne 1 ]; then
+if [ $# -lt 1 ] || [ $# -gt 2 ] || { [ $# -eq 2 ] && [ "$2" != --retain-preflight ]; }; then
   usage >&2
   exit 2
 fi
 
 PREFLIGHT_BRANCH="$1"
+RETAIN_PREFLIGHT="${2:-}"
 
 read_failed() { echo "ERROR: refresh-$1-read-failed; applied=$APPLIED" >&2; exit 2; }
 APPLIED=no
@@ -178,6 +181,19 @@ if [ -n "$current_status" ]; then
 fi
 
 PREFLIGHT_HEAD="$(observe preflight-head git rev-parse "$PREFLIGHT_BRANCH")"
+BASE_HEAD="$(observe base-head git config --local --get "branch.${PREFLIGHT_BRANCH}.agenticRefreshBase")"
+if [[ ! "$BASE_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "ERROR: refresh-base-identity-invalid; applied=no" >&2
+  exit 1
+fi
+if git merge-base --is-ancestor "$BASE_HEAD" "$PREFLIGHT_HEAD" 2>/dev/null; then
+  :
+else
+  ancestry_status=$?
+  [ "$ancestry_status" -eq 1 ] || read_failed base-ancestry
+  echo "ERROR: rehearsed result does not contain its recorded base; applied=no" >&2
+  exit 1
+fi
 
 if git merge-base --is-ancestor HEAD "$PREFLIGHT_BRANCH" 2>/dev/null; then
   :
@@ -226,19 +242,24 @@ fi
 if [ -f scripts/repo/check-selection/script.sh ]; then
   # Revalidate matching preflight receipts in the promoted tree before their
   # worktree is removed. Changed inputs rerun only their affected local checks.
-  base_head="$(observe base-head git rev-parse main)"
-  BASE_SHA="$base_head" HEAD_SHA="$PROMOTED_COMMIT" \
-    bash scripts/repo/check-selection/script.sh --ci --boundary integration \
+  BASE_SHA="$BASE_HEAD" HEAD_SHA="$PROMOTED_COMMIT" \
+    bash scripts/repo/check-selection/script.sh --ci --changed-only --boundary integration \
     --execute-local --reuse-from-worktree "$PREFLIGHT_WORKTREE" --json
 fi
 
-perform_refresh remove-preflight-worktree git worktree remove "$PREFLIGHT_WORKTREE"
-perform_refresh delete-preflight-branch git branch -d "$PREFLIGHT_BRANCH" >/dev/null
-cleanup_stale_preflight_siblings "$PREFLIGHT_BRANCH"
+if [ "$RETAIN_PREFLIGHT" = --retain-preflight ]; then
+  CLEANUP_RESULT=retained-worktree-and-branches
+else
+  perform_refresh remove-preflight-worktree git worktree remove "$PREFLIGHT_WORKTREE"
+  perform_refresh delete-preflight-branch git branch -d "$PREFLIGHT_BRANCH" >/dev/null
+  cleanup_stale_preflight_siblings "$PREFLIGHT_BRANCH"
+  CLEANUP_RESULT=removed-worktree-and-deleted-branch
+fi
 
 echo "Applied rehearsed refresh:"
 echo "current_branch=${CURRENT_BRANCH}"
 echo "preflight_branch=${PREFLIGHT_BRANCH}"
 echo "preflight_worktree=${PREFLIGHT_WORKTREE}"
 echo "applied_commit=${PROMOTED_COMMIT}"
-echo "cleanup_result=removed-worktree-and-deleted-branch"
+echo "base_head=${BASE_HEAD}"
+echo "cleanup_result=${CLEANUP_RESULT}"

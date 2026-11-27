@@ -1,4 +1,5 @@
 import {validatePanelHeaderPolicy,type PanelHeaderPolicy} from '../surfaces-and-spaces/panel-header/index';
+export {modalPresentationStyles} from './modal-presentation';
 import {validateTooltipSurfacePolicy,type TooltipSurfacePolicy} from '../surfaces-and-spaces/tooltip/index';
 import {scrollbarVariants,type ScrollbarVariant} from '../foundations/scrollbars';
 export {scrollbarVariants,scrollbarLabels,defaultScrollbarVariant,type ScrollbarVariant} from '../foundations/scrollbars';
@@ -31,6 +32,11 @@ export const dividerEffects=['flat','inset','raised'] as const;
 export type DividerEffect=typeof dividerEffects[number];
 export type DividerWeight='subtle'|'strong';
 export const dividerVariants=['surface','container','menu'] as const;
+/** Instance defaults are construction requirements, not saved appearance overrides. */
+export const surfaceComponentDefaults=Object.freeze({variant:'card',nested:false} as const);
+export const dividerComponentDefaults=Object.freeze({variant:'surface',weight:'subtle',container:'container'} as const);
+export const menuSurfaceDefaults=Object.freeze({variant:'menu',tone:'raised',border:false,toneSteps:0} as const);
+export const dropdownSurfaceDefaults=Object.freeze({colour:'surface.raised',toneSteps:0,shadow:'floating',scrollWithChrome:'body',scrollWithoutChrome:'surface'} as const);
 export type DividerVariant=typeof dividerVariants[number];
 export type DividerSpacing=Readonly<Record<DividerVariant,{readonly before:SpaceValue;readonly after:SpaceValue}>>;
 const defaultDividerSpacing:DividerSpacing=Object.freeze({surface:Object.freeze({before:6,after:6}),container:Object.freeze({before:4,after:4}),menu:Object.freeze({before:2,after:2})});
@@ -62,6 +68,8 @@ export const defaultCardHeightSettings:Readonly<{heightLimits:HeightLimits;scrol
 export const modalWidths=['reading','wide'] as const;
 export interface ModalPolicy{readonly showHeader?:boolean;readonly width:typeof modalWidths[number];readonly height:'content'|'viewport';readonly mobile:'inset'|'fullscreen';readonly padding:SpaceValue;readonly gap:SpaceValue;readonly gutter:SpaceStep;readonly tone:SurfaceTone;readonly shadow:ShadowPreset;readonly dividers:boolean;readonly backdropOpacity:number;readonly backdropColour?:ColourRole;readonly backdropToneSteps?:number;readonly colour?:ColourRole;readonly toneSteps?:number}
 export const defaultModalPolicy:ModalPolicy=Object.freeze({width:'reading',height:'content',mobile:'inset',padding:'surfaceInset',gap:'contentGap',gutter:4,tone:'raised',shadow:'floating',dividers:true,backdropOpacity:48});
+export const selectionModalPresentation=Object.freeze({mobile:'fullscreen',height:'viewport'} as const);
+export const modalScrollLock='hidden';
 export interface SurfacesPolicy{
  readonly tooltip?:TooltipSurfacePolicy;
  readonly panelHeader?:PanelHeaderPolicy;

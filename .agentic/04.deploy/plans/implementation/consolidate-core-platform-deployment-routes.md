@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: deploy.plan.consolidate-core-platform-deployment-routes
-version: 3
+version: 5
 status: draft
 created_on: "2026-11-14"
-updated_on: "2026-11-21"
+updated_on: "2026-11-26"
 layer: 04.deploy
 domain: deployment.consolidation
 disciplines: [architecture, sre, security]
@@ -862,7 +862,7 @@ a conflict outside this inspected set is claimed.
 | --- | --- | --- | --- |
 | RD01 — Objective ownership | Shared completion already requires connected consumers and proportionate tests; lifecycle ownership already forbids duplicate capability checks/gates. Neither establishes the user's end-to-end ten-minute objective. Adding copies everywhere would conflict with single ownership. | Put the cross-layer objective in `.agentic/shared/standards/require-change-completion.md`; keep timing/test policy in `.agentic/shared/testing/standards/test-execution.md` and deployment semantics with `.agentic/04.deploy/standards/lifecycle-stage-ownership.md`. Feature/deployment workflows reference those owners. | Review a feature change, new app and new infrastructure capability against one short reuse/impact assessment. Do not pretend a text-presence check proves architectural simplicity. |
 | RD02 — Workload-only governance | `.agentic/aws/standards/operational-realization-applicability.md` still restricts read-only preflight, expected-unready observation and disposable-restore cleanup to entity-smoke. A future workload cannot acquire these capabilities merely by using the shared code. | General capability/admission semantics stay with `.agentic/04.deploy/standards/operational-realization-gate.md`; AWS execution conditions stay with the existing applicability standard and provider adapters. Separate reusable rules from incident-specific approval/history; bind new uses to declared ownership and operation scope. | Another declared workload can use the capability; undeclared/widened operations and replay remain rejected. Test actual callers, not just renamed fixtures. Preserve resource protection and execution-authority boundaries. |
-| RD03 — Qualification versus ordinary release | `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-route.py` requires the exact `A.TASKS` set and seven `CONTROLS`, including replacement, stop/restart, snapshot, restore and cleanup. The scope declaration's server-mediated proof includes replacement. The acceptance workflow explicitly requires replacement/restore for first acceptance. A readiness-only report cannot satisfy these contracts. | Keep declaration/health-recovery owners and shared `release-succession`; define applicability for new platform capability qualification, first workload use of an already-qualified capability, ordinary update and changes invalidating prior proof. Reconcile collector, declarations, acceptance workflow and their tests together. Preserve the historical complete-proof reader. | Exercise each change class: routine changes retain relevant capability proof plus fresh workload evidence; changed permissions/schema/runtime/recovery invalidate the affected proof; missing first-use obligations cannot pass. Do not assume every new feature needs full infrastructure qualification or silently exclude its required tests from the budget. |
+| RD03 — Qualification versus ordinary release | `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-evaluation/implementation/acceptance-route.py` requires the exact `A.TASKS` set and seven `CONTROLS`, including replacement, stop/restart, snapshot, restore and cleanup. The scope declaration's server-mediated proof includes replacement. The acceptance workflow explicitly requires replacement/restore for first acceptance. A readiness-only report cannot satisfy these contracts. | Keep declaration/health-recovery owners and shared `release-succession`; define applicability for new platform capability qualification, first workload use of an already-qualified capability, ordinary update and changes invalidating prior proof. Reconcile collector, declarations, acceptance workflow and their tests together. Preserve the historical complete-proof reader. | Exercise each change class: routine changes retain relevant capability proof plus fresh workload evidence; changed permissions/schema/runtime/recovery invalidate the affected proof; missing first-use obligations cannot pass. Do not assume every new feature needs full infrastructure qualification or silently exclude its required tests from the budget. |
 | RD04 — Broad suite labelled fast | `scripts/repo/check-selection/checks.yml` labels `entity-smoke-composition` development-eligible with a 60-second estimate. Its `20-build/entity-smoke-composition/smoke-test.sh` compiles fresh output and invokes alignment, administration, task, failure/restart/credential, infrastructure, restore, acceptance and qualification fixtures. It is not just a small composition check. | Keep `checks.yml` as the single catalog and the existing selector as scheduler. Separate focused units from the broad composition/controller aggregate, retaining full required membership. Update the estimate/rationale from measured results after the split. | Changed feature logic selects fast relevant units; controller changes select their tests; integration still includes every former assertion; aggregate child failures propagate. Do not meet the budget by dropping coverage. |
 | RD05 — Package prechecks rerun directly | `40-package/build-entity-smoke-image/script.sh` directly runs catalog, app and full composition checks. Its workflow and shared `build-candidate-image/operations.sh` both call delivery inventory. The persistence builder also directly invokes PostgreSQL diagnostics/integration/composition checks. These direct calls do not themselves consult selector receipts. | Keep builders, shared candidate prechecks and selector/cache owners. Route reusable local prerequisites through their registered checks with exact input identity, while retaining distinct container/package proof. Reconcile publication callers as well as local builders. | Matching local evidence avoids duplicate execution; changed relevant input/runtime reruns it; direct package entry cannot skip required prerequisites. Measure both cold and warm paths. The Dockerfile's isolated compilation is a separate trust boundary, not automatically safe to delete. |
 | <!-- deterministic-check: allow reason="observational inventory and proposed proof requirements, not an executable procedure or replacement for the existing stage owners" --> RD06 — CI and release boundary | `.github/workflows/delivery-coverage.yml` executes integration selection. Entity-smoke publication independently installs, validates, builds, qualifies, scans and attests, and explicitly does not deploy. These are separate phases, not one measured normal-delivery command. A 35-minute job timeout is a safety ceiling, not measured duration or a conflicting delivery promise. | Preserve CI, package custody and deploy/run owners. Connect one source/artifact-bound delivery identity and timing observation across their existing entrypoints. Define when the clock starts, required stages, interruptions and completion before claiming a result. Do not introduce a second deployment engine or import arbitrary local receipts into CI. | A publication-only run cannot claim delivery; missing/failed deploy or smoke remains incomplete; resumed runs retain gaps and original elapsed time; overlaps are not double-counted; cold installation and repo-controlled setup remain visible. |
@@ -884,7 +884,7 @@ The future change set must use the smallest connected subset for each finding.
 - RD03: `.agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md`;
   `infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml`
   (`server_mediated_dependency_proof` and health/recovery proof);
-  `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-route.py`
+  `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-evaluation/implementation/acceptance-route.py`
   (`CONTROLS`, `acceptance-proof-set-incomplete`), `acceptance-evidence.py`,
   `acceptance-controls.py`, and their route/control tests.
 - RD04/RD05: `scripts/04.deploy/lifecycle/20-build/entity-smoke-composition/smoke-test.sh`;
@@ -1003,11 +1003,11 @@ The user approved the proposed schema/validator/applicability/collector batch.
 Tracing its real consumers before editing exposed a material gap in that file
 map: entity-smoke does not yet have an ordinary successor delivery route.
 
-- `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-route.py:gather`
+- `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/acceptance-evaluation/implementation/acceptance-route.py:gather`
   requires `accepted_release_id == "none"` and the initial stop/preserve-data
   policy; otherwise it raises `acceptance-subsequent-release-proof-required`.
   This is explicit rejection, not merely an overly large test selection.
-- `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/deployment-control.py:prepare`
+- `scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/controls-and-readiness/implementation/deployment-control.py:prepare`
   permits initial CREATE only when the stack is absent, or activation UPDATE
   after confirming desired count zero with the candidate bindings. It does not
   implement an accepted-running-predecessor to successor image transition.
@@ -4624,3 +4624,98 @@ and restrict the additive field to restore-deployment only. Existing historical
 archives remain valid; complete control validation still requires original
 custody. Focused acceptance controls test both shapes and malformed/misplaced
 values; the connected restore fixture covers the actual archive handoff.
+
+## Phase 1 — deployment script topology and objective layout (Nov21)
+
+This approved Phase 1 adds a read-only, source-backed topology view before any
+structural migration. It reuses the delivery-control inventory, artifact
+metadata, existing caller references and placement validator; it does not
+create a second registry or change a live deployment route. The view records
+each script source unit's path, owner, role, callers, effects, scope, nearby
+overlap, proposed objective-oriented destination, provisional disposition and
+migration dependencies. Its compact report is a decision aid; JSON is the
+complete review artifact.
+
+The placement owner now accepts the objective-oriented shape for newly
+migrated slices: public commands, shared lifecycle capabilities, provider
+adapters and target/workload bindings distinguish their implementation or
+binding from tests and fixtures. Existing canonical lifecycle paths remain
+valid until an approved path-migration plan moves their consumers. New generic
+root names such as `script`, `control`, `steps`, `route`, `helpers` and `utils`
+are not a substitute for an objective; a generic existing path is surfaced for
+review rather than silently reclassified.
+
+Consumer and diagnostic inventory: the delivery-control CLI and shell wrapper
+expose the view; its README defines the output boundary; the delivery-inventory
+regression constructs disposable public-command, adapter, binding, test,
+fixture and transitional examples; and the placement regression accepts each
+new valid shape and rejects a missing objective segment. The topology must be
+read-only, must not execute discovered units, and cannot combine with
+delivery-coverage `--check`. Invalid topology input returns the same bounded
+inventory failure envelope. Role classification is lexical and metadata-backed,
+not a claim that static source inspection proves semantic ownership.
+
+No files move in this phase. The next proposal must select one bounded slice,
+first inventory its import/caller, shell/package/check-catalog and metadata
+consumers, then use the governed artifact-path migration workflow with
+compatibility only where a concrete consumer needs it.
+
+## Operating boundary — qualification, deployment, and runtime verification
+
+The next slices follow three separate machines, each with a distinct authority
+and evidence product:
+
+| Machine | Owns | Must not do | Evidence handoff |
+| --- | --- | --- | --- |
+| Qualification | Source checks, artifact construction, artifact integrity/provenance, and exact local proof selection | Read, mutate, or depend on a live target | An immutable, input-bound qualification record naming source revision, artifact digest, declared inputs and passed proof identities |
+| Deployment and bounded recovery | Target preflight, approved plan application, reconciliation and explicitly governed recovery of an uncertain or failed provider operation | Rerun broad source/artifact regressions or silently repair an unqualified artifact | Deployment plan, execution/recovery result and exact target observation |
+| Runtime verification | Probes and acceptance checks against the deployed identity and runtime contract | Mutate a deployment or substitute a local test for live observation | Acceptance or incident evidence tied to the deployed identity |
+
+Qualification normally spans target alignment, build and package ownership;
+deployment is owned by the deployment stage; runtime verification is owned by
+the run stage. These lifecycle labels do not permit a machine to absorb another
+machine's work. In particular, a live route consumes immutable qualification
+evidence and performs only environment-specific preflight, execution and
+verification. It cannot launch broad local regressions. A runtime verifier that
+finds a problem creates evidence for a governed corrective deployment or a new
+qualified artifact; it does not apply an ad-hoc fix.
+
+The candidate first migration slice is therefore not an in-route shared test
+runner. It is a qualification-to-deployment handoff for entity-smoke's existing
+`entity-smoke-composition` and `secret-dependency-declaration-regression`
+proofs. First inventory whether existing custody/acceptance evidence can carry
+their exact input-bound result; reuse that owner if it can. If it cannot, pause
+and design one durable evidence contract rather than treating a temporary local
+test-run path as deployment proof. Only then add a thin entity binding that
+validates target, source, artifact, declared inputs and proof identities before
+provider work, and remove the duplicated `local_checks()` invocations from live
+entity-smoke routes. Preserve the existing checks as the proof owners and add
+negative coverage for absent, stale, malformed, wrong-target, wrong-artifact
+and wrong-input evidence. No move or implementation is authorised by this plan
+change.
+
+### First-slice consumer inventory and implementation decision (Nov21)
+
+Inspection found that the existing package-custody receipt already binds a
+published entity-smoke image to its source revision, but its v1 schema does not
+carry local check identities or selector input/evidence identities. The selector
+already emits those facts for each registered check. Extend the existing
+package-custody owner with a backwards-readable v2 receipt carrying one bounded
+`local_qualification` record; do not add a new receipt store or test runner.
+The entity publication workflow remains the producer: it executes the existing
+three qualifying leaf checks before packaging, captures their source/input/
+evidence identities, and embeds the checked record in its normal custody
+receipt. The entity run binding consumes and validates that record before any
+provider read or mutation.
+
+Affected consumers are the package-custody capture/validation owner, entity
+publication workflow and workflow validator, entity source-alignment reader,
+the existing infrastructure/restart/credential/snapshot/failure callers, their
+controlled fixtures, the check catalog input mapping, and diagnostic-review
+ledger. V1 receipts remain readable for unrelated historical owners; entity
+live routes require the v2 qualification field once this slice is active. The
+counterexamples are a missing qualification, wrong target/scope, changed source,
+missing/extra check identity, malformed selector digest/key, and a local proof
+runner invoked from a live route. The new focused capability and binding tests
+must reject each before provider work; existing publication and entity
+composition checks prove the connected workflow and callers.

@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#fieldsStyles; do not edit. */
 .ds-field {display:grid;gap:.375rem;min-inline-size:0;color:var(--ds-colour-text-primary,CanvasText);font-family:var(--ds-typography-helper-font-family,system-ui,sans-serif);font-size:var(--ds-typography-helper-font-size,1rem);font-weight:var(--ds-typography-helper-font-weight,400);font-style:var(--ds-typography-helper-font-style,normal);font-kerning:var(--ds-typography-helper-font-kerning,normal);letter-spacing:var(--ds-typography-helper-letter-spacing,normal);line-height:var(--ds-typography-helper-line-height,1.5);}
 .ds-field {
  gap:var(--ds-field-size-gap,.375rem);

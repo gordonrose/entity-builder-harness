@@ -31,3 +31,4 @@ export function defineRuntimePageLayout(raw:unknown):RuntimePageLayoutDefinition
 export const pageLayoutFieldGuide={dimensions:"Complete rem dimensions; spacing0.5..8, reading32..48, wide48..120. reading<=wide; sectionSpace>=cardPadding.",hero:"Content-growing viewport-minimum using small viewport, bounded floor/cap and zero internal padding; sections own space.",selection:"Selected runtime literal definition matches provider product/design. No catalogue data or arbitrary CSS in production."} as const;
 
 export {LayoutInputError} from "./validation.js";
+export const pageSectionDefaults=Object.freeze({variant:'section',width:'wide',heroAlignment:'start',storyWidth:'wide'} as const);

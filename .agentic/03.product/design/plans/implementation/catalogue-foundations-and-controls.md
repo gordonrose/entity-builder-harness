@@ -17,6 +17,18 @@ used_by:
 -->
 # Catalogue foundations and controls
 
+## Required ownership migration during main refresh (2026-11-27)
+
+User approved the bounded migration required to satisfy the existing ownership
+gate before applying the rehearsed main merge. Start with generated layout CSS:
+the layout/spacing/field contracts retain values and inheritance, a pure contract
+owns fixed generation requirements, and the existing ownership check verifies
+exact generated output rather than misclassifying it as hand-authored CSS.
+Then reconcile remaining component values with their actual existing owners;
+do not suppress findings, add legacy success baselines, alter saved/published
+data or claim the migration complete before required consumer proof passes.
+The session record holds the increment inventory, evidence and unresolved work.
+
 ## Approved execution — persisted panel and published consumer (2026-11-22)
 
 User approved implementation of the modular browser-independent contracts under

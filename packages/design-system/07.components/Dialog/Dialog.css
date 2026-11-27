@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#dialogStyles; do not edit. */
 .ds-dialog{--ds-modal-safe-gutter:min(var(--ds-modal-gutter),5dvw,5dvh);--ds-modal-safe-padding:min(var(--ds-modal-padding),8dvw);--ds-modal-safe-gap:min(var(--ds-modal-gap),4dvw);position:fixed;inset:0;margin:auto;padding:0;inline-size:var(--ds-modal-width);max-inline-size:calc(100dvw - 2 * var(--ds-modal-safe-gutter));block-size:fit-content;max-block-size:calc(100dvh - 2 * var(--ds-modal-safe-gutter));min-block-size:0;overflow:auto;overflow-wrap:anywhere;}
 .ds-dialog:not([open]){display:none;}
 .ds-dialog,.ds-dialog-body{scrollbar-gutter:auto;}

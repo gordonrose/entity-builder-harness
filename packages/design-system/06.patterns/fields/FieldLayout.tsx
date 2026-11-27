@@ -4,12 +4,12 @@ import {Grid} from '../../05.primitives/Grid/Grid.js';
 import {GridItem} from '../../05.primitives/Grid/GridItem.js';
 import type {GridItemProps} from '../../05.primitives/Grid/Grid.types.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
-import {defaultFieldLayout} from '../../field-layout.js';
+import {defaultFieldLayout,fieldLayoutDefaults} from '../../field-layout.js';
 import {LayoutInputError} from '../../validation.js';
 import type {FieldKind} from '../../fields.js';
 export interface FieldGridProps extends Omit<HTMLAttributes<HTMLDivElement>,'style'|'align'>{outlines?:boolean}
 const Allocation=createContext<{columns:number;narrow:boolean;minReadableSpan:number;root:RefObject<HTMLDivElement|null>|null}>({columns:1,narrow:true,minReadableSpan:24,root:null});
-export function FieldGrid({outlines=false,className,children,...props}:FieldGridProps){
+export function FieldGrid({outlines=fieldLayoutDefaults.outlines,className,children,...props}:FieldGridProps){
  const layout=useFieldAppearance('text').layout??defaultFieldLayout;
  const host=useRef<HTMLDivElement>(null),[allocation,setAllocation]=useState({columns:1,narrow:true,minReadableSpan:24});
  const ranged=layout.minSpan!==undefined||layout.maxSpan!==undefined||layout.maxColumns!==undefined;

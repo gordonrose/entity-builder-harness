@@ -7,6 +7,24 @@ import {ColourScope} from '../04.providers/ColourScope.js';
 import {resolveActionInteraction, actionProcessingTypes} from '../index.js';
 import {ActionsScope, Button, IconButton, Link, defaultActionPolicy, actionHoverTypes, validateActions, actionVariables, compileActions, LayoutInputError} from '../index.js';
 import {actionFocusGeometry,actionFocusVariables} from '../action-policy.js';
+import {actionVariables as contractActionVariables,compileActions as contractCompileActions} from '@kanbien/design-system-contracts/design/actions';
+import {actionStyles,actionStyleSchema} from '@kanbien/design-system-contracts/design/action-styles';
+
+test('the action renderer consumes the versioned fixed construction with policy token references',()=>{
+  assert.equal(actionStyleSchema,'kanbien.action-construction/v1');
+  const css=actionStyles();
+  assert.equal(css,readFileSync(new URL('../06.patterns/actions/actions.css',import.meta.url),'utf8'));
+  for(const name of ['--ds-action-height-small','--ds-action-height-medium','--ds-action-height-large','--ds-action-hover-shadow','--ds-action-processing-animation','--ds-action-focus-width']){
+    assert.ok(css.includes('var('+name));
+    assert.ok(Object.hasOwn(actionVariables(defaultActionPolicy),name)||Object.hasOwn(actionFocusVariables,name));
+  }
+});
+
+test('runtime actions and product compilation consume the same contract construction',()=>{
+  assert.equal(actionVariables,contractActionVariables);
+  assert.equal(compileActions,contractCompileActions);
+  assert.notEqual(actionVariables(defaultActionPolicy)['--ds-action-height-small'],actionVariables({...defaultActionPolicy,density:'compact'})['--ds-action-height-small']);
+});
 
 test('native actions use the same mandatory focus geometry with and without a scope',()=>{
   assert.equal(actionFocusVariables['--ds-action-focus-width'],actionFocusGeometry.width+'px');

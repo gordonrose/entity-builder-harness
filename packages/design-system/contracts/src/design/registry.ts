@@ -1,6 +1,7 @@
 import {LayoutInputError} from "./validation.js";
 import {validateRegionSizing,regionId,type RegionSizingMap} from "./region-sizing.js";
 import {validateShellLayout,type ShellLayoutMap} from "./shell-layout.js";
+export const defaultDesignScopeOptions=Object.freeze({settingsTypography:true});
 
 export interface DesignOption {readonly id:string;readonly label:string;readonly regions?:RegionSizingMap;readonly shells?:ShellLayoutMap}
 export interface DesignRegistry {

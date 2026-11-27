@@ -101,7 +101,16 @@ test('card spacing binds roles without rewriting explicit numeric recipes',()=>{
  for(const padding of ['PRIVATE_CANARY',undefined,null,10])assert.throws(()=>validateSurfaces({...p,card:{...p.card,padding}}),/^LayoutInputError: surfaces.policy$/);
 });
 import {Dialog} from '../07.components/Dialog/Dialog.js';
-import {defaultModalPolicy,modalWidths} from '../surfaces.js';
+import {defaultModalPolicy,modalWidths,modalPresentationStyles} from '../surfaces.js';
+test('modal construction encodes instance identity and preserves backdrop/fullscreen requirements',()=>{
+ const styles=modalPresentationStyles('R:1</style>',defaultModalPolicy);
+ assert.ok(Object.isFrozen(styles));assert.match(styles.instance,/^[a-z0-9_-]+$/i);
+ assert.ok(!styles.rules.includes('</style>'));assert.ok(styles.rules.includes('data-modal-instance="'+styles.instance+'"'));
+ assert.ok(styles.rules.includes('background:#0000007a;'));
+ assert.ok(styles.rules.includes('@media(max-width:40rem)'));
+ assert.ok(styles.rules.includes('inline-size:100dvw;max-inline-size:100dvw;block-size:100dvh;max-block-size:100dvh;border-radius:0;margin:0;'));
+ assert.ok(modalPresentationStyles('one',{...defaultModalPolicy,backdropOpacity:0}).rules.includes('background:#00000000;'));
+});
 import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
@@ -327,7 +336,10 @@ test('divider variants and nested radius accept old settings without losing new 
  assert.match(surfacesVariables(shaded)['--ds-divider-colour']!,/var\(--ds-surface-paint.*75%,black\)/);assert.match(surfacesVariables(shaded)['--ds-divider-strong-colour']!,/color-mix\(in oklab/);
  for(const divider of [{...p.divider,colourMode:'custom'},{...p.divider,shade:'invalid'},{...p.divider,shade:undefined},{...p.divider,strong:{...p.divider.strong,colourMode:'custom'}}])assert.throws(()=>validateSurfaces({...p,divider}),/surfaces.policy/);
  const html=renderToStaticMarkup(<SurfacesScope policy={p}><Surface nested><Surface><Divider weight="strong" label="Next & later"/><Divider effect="raised"/></Surface></Surface></SurfacesScope>);
- assert.match(html,/data-nested-radius="true"/);assert.match(html,/calc\(var\(--ds-surface-radius\) \+ var\(--ds-card-padding\) \+ var\(--ds-surface-border-width\)\)/);
+ const radius=/calc\(var\(--ds-surface-radius\) \+ var\(--ds-surface-padding\) \+ var\(--ds-surface-border-width\)\)/;
+ assert.match(html,/data-nested-radius="true"/);assert.match(html,radius);
+ const menu=renderToStaticMarkup(<SurfacesScope policy={p}><Surface variant="menu" nested><Surface variant="menu">Nested menu</Surface></Surface></SurfacesScope>);
+ assert.match(menu,radius);assert.match(menu,/--ds-surface-padding:var\(--ds-spacing-control-gap/);
  assert.match(html,/role="separator" aria-orientation="horizontal" aria-label="Next &amp; later"/);assert.match(html,/data-divider-weight="strong"/);assert.match(html,/ds-shadow--inset/);assert.match(html,/ds-shadow--raised/);assert.match(html,/<hr/);
  for(const node of [<Divider {...({weight:'heavy'} as any)}/>,<Divider {...({effect:'glow'} as any)}/>,<Divider {...({label:123} as any)}/>,<Divider label={'a'.repeat(257)}/>,<Divider {...({children:'not a label'} as any)}/>,<Surface {...({nested:'true'} as any)}/>])assert.throws(()=>renderToStaticMarkup(node),/surfaces.policy/);
 });

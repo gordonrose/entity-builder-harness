@@ -1,11 +1,12 @@
+import {modalScrollLock} from '../../surfaces.js';
 import {useEffect,useRef,type RefObject,type SyntheticEvent} from 'react';
 
 const scrollLocks=new WeakMap<Document,{count:number;value:string;priority:string}>();
 function lockScroll(doc:Document){
  let lock=scrollLocks.get(doc);
- if(!lock){lock={count:0,value:doc.documentElement.style.getPropertyValue('overflow'),priority:doc.documentElement.style.getPropertyPriority('overflow')};scrollLocks.set(doc,lock);doc.documentElement.style.setProperty('overflow','hidden');}
+ if(!lock){lock={count:0,value:doc.documentElement.style.getPropertyValue('overflow'),priority:doc.documentElement.style.getPropertyPriority('overflow')};scrollLocks.set(doc,lock);doc.documentElement.style.setProperty('overflow',modalScrollLock);}
  lock.count++;
- return ()=>{const current=scrollLocks.get(doc);if(current&&!--current.count){if(doc.documentElement.style.getPropertyValue('overflow')==='hidden'){if(current.value)doc.documentElement.style.setProperty('overflow',current.value,current.priority);else doc.documentElement.style.removeProperty('overflow');}scrollLocks.delete(doc);}};
+ return ()=>{const current=scrollLocks.get(doc);if(current&&!--current.count){if(doc.documentElement.style.getPropertyValue('overflow')===modalScrollLock){if(current.value)doc.documentElement.style.setProperty('overflow',current.value,current.priority);else doc.documentElement.style.removeProperty('overflow');}scrollLocks.delete(doc);}};
 }
 /** Internal owning-document lifecycle shared by native dialogs and attached panels. */
 export function useSurfaceOverlay({open,modal,root,dialog,heading,triggerRef,initialFocusRef,onOpenChange}:{open:boolean;modal:boolean;root:RefObject<HTMLElement|null>;dialog:RefObject<HTMLDialogElement|null>;heading:RefObject<HTMLHeadingElement|null>;triggerRef?:RefObject<HTMLElement|null>|undefined;initialFocusRef?:RefObject<HTMLElement|null>|undefined;onOpenChange:(open:boolean)=>void}){

@@ -1,5 +1,5 @@
 import {useContext,useLayoutEffect,useState,type CSSProperties,type RefObject} from 'react';
-import {heightLimitVariables,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
+import {heightLimitVariables,heightMeasurementDefaults,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
 import {HeightLayoutContext} from '../../04.providers/HeightLayoutScope.js';
 
 /** Measurements stay in the owning document; only selections belong in saved settings. */
@@ -18,22 +18,22 @@ export function useHeightLimits(root:RefObject<HTMLElement|null>,content:RefObje
   const measure=()=>{
    frame=undefined;if(disposed||!node.getClientRects().length)return;
    const viewport=view.visualViewport,rect=body.getBoundingClientRect(),style=view.getComputedStyle(body);
-   const paddingTop=Number.parseFloat(style.paddingTop)||0,paddingBottom=Number.parseFloat(style.paddingBottom)||0;
-   const extent=Math.max(paddingTop,...renderedChildren(body).map(child=>child.getBoundingClientRect().bottom-rect.top+body.scrollTop+(Number.parseFloat(view.getComputedStyle(child).marginBottom)||0)));
+   const paddingTop=Number.parseFloat(style.paddingTop)||heightMeasurementDefaults.absentLength,paddingBottom=Number.parseFloat(style.paddingBottom)||heightMeasurementDefaults.absentLength;
+   const extent=Math.max(paddingTop,...renderedChildren(body).map(child=>child.getBoundingClientRect().bottom-rect.top+body.scrollTop+(Number.parseFloat(view.getComputedStyle(child).marginBottom)||heightMeasurementDefaults.absentLength)));
    const rootStyle=view.getComputedStyle(node),siblings=Array.from(node.children).filter(child=>child!==body);
-   const decoration=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(Number.parseFloat(rootStyle[key as keyof CSSStyleDeclaration] as string)||0),0);
-   const otherContent=siblings.reduce((sum,child)=>sum+child.getBoundingClientRect().height,0)+(Number.parseFloat(rootStyle.rowGap)||0)*siblings.length;
-   const natural=allocation?0:Math.ceil(extent+paddingBottom+decoration+otherContent);
-   const viewportHeight=viewport?.height??view.innerHeight,viewportTop=viewport?.offsetTop??0;
+   const decoration=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(Number.parseFloat(rootStyle[key as keyof CSSStyleDeclaration] as string)||heightMeasurementDefaults.absentLength),heightMeasurementDefaults.absentLength);
+   const otherContent=siblings.reduce((sum,child)=>sum+child.getBoundingClientRect().height,heightMeasurementDefaults.absentLength)+(Number.parseFloat(rootStyle.rowGap)||heightMeasurementDefaults.absentLength)*siblings.length;
+   const natural=allocation?heightMeasurementDefaults.allocationContent:Math.ceil(extent+paddingBottom+decoration+otherContent);
+   const viewportHeight=viewport?.height??view.innerHeight,viewportTop=viewport?.offsetTop??heightMeasurementDefaults.absentLength;
    // Portals into the preview iframe must not inherit measurements from its host page.
-   const allocations=layouts.map(ref=>ref.current).filter((element):element is HTMLElement=>!!element&&element.ownerDocument===node.ownerDocument&&element.getClientRects().length>0);
+   const allocations=layouts.map(ref=>ref.current).filter((element):element is HTMLElement=>!!element&&element.ownerDocument===node.ownerDocument&&element.getClientRects().length>heightMeasurementDefaults.absentLength);
    const layoutTop=Math.max(viewportTop,...allocations.map(element=>element.getBoundingClientRect().top+element.clientTop));
    const layoutBottom=Math.min(viewportTop+viewportHeight,...allocations.map(element=>element.getBoundingClientRect().top+element.clientTop+element.clientHeight));
-   let containerInsetTop=0,containerInsetBottom=0;
+   let containerInsetTop=heightMeasurementDefaults.absentLength,containerInsetBottom=heightMeasurementDefaults.absentLength;
    // Only spacing is accumulated from content-grown ancestors; never their height.
    const nearest=allocations.at(-1);
    for(let element=node.parentElement;element;element=element.parentElement){
-    if(element.getClientRects().length){const parentStyle=view.getComputedStyle(element);containerInsetTop+=(Number.parseFloat(parentStyle.paddingTop)||0)+(element===nearest?0:Number.parseFloat(parentStyle.borderTopWidth)||0);containerInsetBottom+=(Number.parseFloat(parentStyle.paddingBottom)||0)+(element===nearest?0:Number.parseFloat(parentStyle.borderBottomWidth)||0);}
+    if(element.getClientRects().length){const parentStyle=view.getComputedStyle(element);containerInsetTop+=(Number.parseFloat(parentStyle.paddingTop)||heightMeasurementDefaults.absentLength)+(element===nearest?heightMeasurementDefaults.absentLength:Number.parseFloat(parentStyle.borderTopWidth)||heightMeasurementDefaults.absentLength);containerInsetBottom+=(Number.parseFloat(parentStyle.paddingBottom)||heightMeasurementDefaults.absentLength)+(element===nearest?heightMeasurementDefaults.absentLength:Number.parseFloat(parentStyle.borderBottomWidth)||heightMeasurementDefaults.absentLength);}
     if(element===nearest)break;
    }
    const anchorTop=anchor.getBoundingClientRect().top;

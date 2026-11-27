@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#regionSizingStyles; do not edit. */
 .ds-region {box-sizing:border-box;min-inline-size:0;block-size:var(--ds-region-size,auto);min-block-size:var(--ds-region-minimum,0px);max-block-size:var(--ds-region-maximum,none);padding-block:var(--ds-region-padding,0px);overflow-wrap:anywhere;}
 .ds-region[data-ds-region-mode="fixed"],.ds-region[data-ds-region-mode="fill-parent"],.ds-region[data-ds-region-mode="bounded"] {overflow:auto;min-block-size:0;}
 .ds-region[data-ds-region-mode="fill-parent"] {flex:1 1 0;}

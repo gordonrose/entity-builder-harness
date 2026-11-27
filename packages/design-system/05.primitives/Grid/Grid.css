@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#gridStyles; do not edit. */
 .ds-grid-frame { min-inline-size: 0; inline-size: 100%; container: ds-grid / inline-size; }
 .ds-grid {
   display: grid;

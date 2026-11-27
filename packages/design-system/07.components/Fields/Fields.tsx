@@ -1,3 +1,4 @@
+import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
 import {useId,useRef,useLayoutEffect,useImperativeHandle,type ComponentPropsWithRef,type ReactNode} from 'react';
 import {NativeTextInput,NativeTextArea,type NativeTextInputProps,type NativeTextAreaProps} from '../../05.primitives/TextControl/TextControl.js';
 import {FieldFrame,FieldMessages} from '../../06.patterns/fields/FieldFrame.js';
@@ -44,7 +45,7 @@ function TextAreaControl({label,helperText,error,id,className,'aria-describedby'
   element.style.blockSize='var(--ds-textarea-height-initial)';
   if(element.scrollHeight>element.clientHeight){
    const style=element.ownerDocument.defaultView!.getComputedStyle(element);
-   element.style.blockSize=(element.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))+'px';
+   element.style.blockSize=measuredPixels(element.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth));
   }
  };
  useLayoutEffect(grow,[props.value,props.defaultValue,policy.textarea?.grow,policy.textarea?.height.unit,policy.textarea?.height.min,policy.textarea?.height.initial,policy.textarea?.height.max,policy.sizes?.paddingBlock,sizing?.metrics.fontSize,sizing?.metrics.lineHeight,sizing?.metrics.paddingBlock]);

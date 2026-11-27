@@ -17,6 +17,21 @@ used_by:
 -->
 # Retire brochure and preview applications
 
+## Refresh reconciliation (2026-11-27)
+
+The retained bundle browser command still referenced the removed brochure and
+retired Design presets UI. Its three test/configuration/wrapper files are now
+removed with that app-only command and check. Their exact source remains in
+checkpoint `978214dd772850096309c5f669ad213ba46e7809`; shared portable archive,
+capture, validation and package contract tests are retained. The ordinary browser
+configuration no longer carries an exclusion for the deleted test. The bundle
+README describes only current public library exports, not removed React/storage
+entries or session-only Save behaviour. This does not restore the brochure,
+introduce a replacement import/export UI, or claim replacement browser coverage.
+Current persistent authoring/consumer browser proof uses its own disposable
+fixture and is separate from portable ZIP contract proof. Registered integration
+verification of the combined refresh remains pending.
+
 ## Current disposition: catalogue UI restored (2026-11-22)
 
 The user explicitly requested restoring the catalogue editing UI after discovering

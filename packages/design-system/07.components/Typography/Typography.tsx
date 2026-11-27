@@ -1,4 +1,4 @@
-import { headingVariants, textVariants } from "../../01.tokens/typography-roles.js";
+import { headingVariants, textVariants, defaultTextVariant } from "../../01.tokens/typography-roles.js";
 import { LayoutInputError } from "../../validation.js";
 import type { CodeProps, HeadingProps, QuoteProps, TextProps } from "./Typography.types.js";
 
@@ -10,7 +10,7 @@ export function Heading({ level, variant, className, children, ...props }: Headi
   return <Tag {...props} className={["ds-type", "ds-heading", `ds-type--${role}`, className].filter(Boolean).join(" ")}
     data-typography-role={role}>{children}</Tag>;
 }
-export function Text({ variant = "paragraph", className, ...props }: TextProps) {
+export function Text({ variant = defaultTextVariant, className, ...props }: TextProps) {
   if (!(textVariants as readonly unknown[]).includes(variant)) throw new LayoutInputError("typography.variant");
   return <p {...props} className={["ds-type", `ds-type--${variant}`, className].filter(Boolean).join(" ")} data-typography-role={variant} />;
 }

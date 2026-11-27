@@ -100,7 +100,8 @@ test('selection panel overrides preserve inherited settings and reject unsupport
  assert.equal(resolveSelectionPanel({...base,width:'three-quarters' as const},selectionPanel).width,'half');
  assert.equal(resolveSelectionPanel({...base,width:'three-quarters' as const},{}).width,'three-quarters');
 });
-import {dropdownVariables,dropdownOptionColours} from '../06.patterns/fields/dropdownVariables.js';
+import {dropdownVariables,dropdownOptionColours} from '@kanbien/design-system-contracts/design/dropdown-variables';
+import {fieldOptionLimit} from '@kanbien/design-system-contracts/design/fields';
 test('multi-select settings are closed and portable while native values remain app data',()=>{
  const choices=[{value:'studio',label:'Studio',description:'A workspace'},{value:'team',label:'Team'},{value:'off',label:'Unavailable',disabled:true}];
  assert.equal(validateDropdownSettings(defaultDropdownSettings).multiSelect,undefined);
@@ -290,7 +291,13 @@ test('complete deterministic field variables reset nested roles and preserve bou
  const p={...defaultFieldPolicy,radius:'1rem',density:'compact' as const,colours:{rest:{text:'accent.foreground' as const}}};
  const a=fieldVariables(p);assert.deepEqual(a,fieldVariables(p));assert.equal(a['--ds-field-rest-text'],'var(--ds-colour-accent-foreground)');
  assert.equal(a['--ds-field-min-height'],'2.5rem');assert.equal(fieldVariables(defaultFieldPolicy)['--ds-field-rest-text'],'initial');
- assert.equal(Object.keys(a).length,15+Object.keys(fieldAnatomies).length+fieldStates.length*fieldColourParts.length+Object.keys(fieldSizeRanges).length+fieldMotionParts.length*6);
+ const fixed=['label-columns','radius','border-width','padding-inline','padding-block','min-height','focus-width','radio-ring-display','checkbox-radius','choice-hidden','choice-labelWeight','choice-labelGap','choice-labelMinimum','border-style','label-duration','label-scale','symbol-checkbox','symbol-checkboxMixed','symbol-radio','symbol-select'].map(name=>'--ds-field-'+name);
+ const expected=[...fixed,'--ds-dropdown-thumbnail-lines','--ds-dropdown-thumbnail-radius',
+  ...Object.keys(fieldAnatomies).map(name=>'--ds-field-anatomy-'+name),
+  ...fieldStates.flatMap(state=>fieldColourParts.map(part=>'--ds-field-'+state+'-'+part)),
+  ...Object.keys(fieldSizeRanges).map(name=>'--ds-field-size-'+name),
+  ...fieldMotionParts.flatMap(part=>['transition','translate','scale','rotate','duration','easing'].map(name=>'--ds-field-motion-'+part+'-'+name))];
+ assert.deepEqual(Object.keys(a).sort(),expected.sort());
  assert.match(compileFields(p),/--ds-field-radius:1rem;/);
  assert.match(renderToStaticMarkup(<FieldsScope policy={p}><FieldsScope><TextInput label="Name"/></FieldsScope></FieldsScope>),/--ds-field-rest-text:initial/);
 });
@@ -375,7 +382,10 @@ test('selection controls retain native labels, names, values and described error
 });
 test('selection options, unsupported semantics and controlled defaults fail safely',()=>{
  const options=[{value:'one',label:'One'}];
- for(const bad of [[],[...options,...options],[{value:'one',label:' '}],[{value:'one',label:'One',extra:true}],[{value:'one',label:'One',disabled:'yes'}],Array.from({length:101},(_,i)=>({value:String(i),label:String(i)}))]){
+ const maximum=Array.from({length:fieldOptionLimit},(_,i)=>({value:String(i),label:String(i)}));
+ assert.doesNotThrow(()=>renderToStaticMarkup(<Select label="Choose" options={maximum}/>));
+ assert.doesNotThrow(()=>renderToStaticMarkup(<RadioGroup label="Choose" name="choice" options={maximum}/>));
+ for(const bad of [[],[...options,...options],[{value:'one',label:' '}],[{value:'one',label:'One',extra:true}],[{value:'one',label:'One',disabled:'yes'}],[...maximum,{value:'extra',label:'Extra'}]]){
   assert.throws(()=>renderToStaticMarkup(<Select label="Choose" options={bad as any}/>),/fields.props/);
   assert.throws(()=>renderToStaticMarkup(<RadioGroup label="Choose" name="choice" options={bad as any}/>),/fields.props/);
  }

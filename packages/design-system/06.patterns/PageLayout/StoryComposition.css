@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#storyCompositionStyles; do not edit. */
 /* Opt-in shared page composition. Values remain relative to selected profile/type roles. */
 .ds-page-layout[data-page-composition=story] {font-size:clamp(1.125rem,var(--ds-typography-paragraph-font-size),1.25rem);}
 .ds-page-layout[data-page-composition=story] .ds-page-section {padding-block:clamp(2.5rem,var(--ds-page-section-space),6rem);}

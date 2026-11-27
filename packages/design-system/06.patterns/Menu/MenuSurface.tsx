@@ -1,3 +1,4 @@
+import {menuSurfaceDefaults} from '../../surfaces.js';
 import {useId,useState,type ReactNode,type RefObject} from 'react';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {Surface,type SurfaceProps} from '../../05.primitives/Surface/Surface.js';
@@ -40,7 +41,7 @@ export function MenuSurface({title,children,className,...props}:MenuSurfaceProps
  const header=useMenu().header??defaultMenuHeader;
  titleValue(title);
  const fixed=header.visible&&header.sticky,heading=<MenuHeader title={title}/>;
- return <Surface {...props} as="nav" variant="menu" aria-label={title} className={['ds-menu-surface',className].filter(Boolean).join(' ')} data-menu-header-fixed={fixed}>
+ return <Surface {...props} as="nav" variant={menuSurfaceDefaults.variant} aria-label={title} className={['ds-menu-surface',className].filter(Boolean).join(' ')} data-menu-header-fixed={fixed}>
   {fixed&&heading}
   <div className="ds-menu-body ds-scrollbar--minor" tabIndex={0} role="region" aria-label={title+' items'}>{!fixed&&heading}{children}</div>
  </Surface>;

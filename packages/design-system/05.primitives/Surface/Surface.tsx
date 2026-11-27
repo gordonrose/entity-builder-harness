@@ -1,3 +1,4 @@
+import {surfaceComponentDefaults,dividerComponentDefaults} from '../../surfaces.js';
 import {useEffect,useRef,type CSSProperties,type HTMLAttributes} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
 import {surfaceTones,surfaceToneRoles,dividerEffects,dividerVariants,defaultScrollbars,defaultCardHeightSettings,type SurfaceTone,type DividerWeight,type DividerEffect} from '../../surfaces.js';
@@ -19,7 +20,7 @@ export function PageBackground({className,children,...props}:PageBackgroundProps
  if(Object.hasOwn(props,'style'))throw new LayoutInputError('surfaces.policy');
  return <div {...props} className={['ds-page-background',className].filter(Boolean).join(' ')} data-background-kind={policy.pageBackground?.kind??'solid'} data-contrast-background={solid?'solid':'decorated-needs-review'} style={useSurfaceVariables(policy) as CSSProperties}><SurfacePaintContext.Provider value={solid?resolved?.paint.hex:null}>{children}</SurfacePaintContext.Provider></div>;
 }
-export function Surface({as:Tag='div',variant='card',tone,colour,toneSteps,appearance,nested=false,className,children,heightLimits,scrollbar,onMeasure,...props}:SurfaceProps){
+export function Surface({as:Tag='div',variant=surfaceComponentDefaults.variant,tone,colour,toneSteps,appearance,nested=surfaceComponentDefaults.nested,className,children,heightLimits,scrollbar,onMeasure,...props}:SurfaceProps){
  const p=useSurfacesPolicy(),selectedLimits=heightLimits===undefined?(variant==='card'?p.card.heightLimits:undefined):heightLimits;
  const root=useRef<HTMLElement>(null),content=useRef<HTMLDivElement>(null),checked=selectedLimits===undefined?undefined:validateHeightLimits(selectedLimits),height=useHeightLimits(root,content,checked);
  const selectedScrollbar=scrollbar===undefined&&checked&&variant==='card'?(p.card.scrollbar??defaultCardHeightSettings.scrollbar):scrollbar;
@@ -40,7 +41,7 @@ export function Surface({as:Tag='div',variant='card',tone,colour,toneSteps,appea
  return <Tag {...props} ref={node=>{root.current=node;}} role={props.role??(checked&&named?'region':undefined)} tabIndex={props.tabIndex??(checked?0:undefined)} data-ds-surface={variant} data-surface-tone={paint} data-contrast-background={selectedStyle?.transparency?'decorated-needs-review':undefined} data-nested-radius={followsInner||undefined} data-height-minimum={checked?.minimum} data-height-maximum={checked?.maximum} className={['ds-surface',`ds-surface--${variant}`,variant==='card'?shadowClass(p.card.shadow):selectedStyle?shadowClass(selectedStyle.shadow):'',checked?'ds-height-region ds-scrollbar--'+selectedScrollbar:'',className].filter(Boolean).join(' ')} style={variables as CSSProperties}><SurfacePaintContext.Provider value={selectedStyle?.transparency?null:resolved?.paint.hex}><div ref={content} className="ds-surface-content">{children}</div></SurfacePaintContext.Provider></Tag>;
 }
 export type DividerProps=Omit<HTMLAttributes<HTMLElement>,'style'|'children'>&{weight?:DividerWeight;effect?:DividerEffect}&({variant?:'surface';label?:string|undefined}|{variant:'container'|'menu';label?:never});
-export function Divider({className,variant='surface',weight='subtle',effect,label,...props}:DividerProps){
+export function Divider({className,variant=dividerComponentDefaults.variant,weight=dividerComponentDefaults.weight,effect,label,...props}:DividerProps){
  const p=useSurfacesPolicy(),depth=effect??p.divider.effect??'flat';
  if(!dividerVariants.includes(variant)||!['subtle','strong'].includes(weight)||!dividerEffects.includes(depth)||label!==undefined&&(typeof label!=='string'||label.length>256||variant!=='surface')||Object.hasOwn(props,'style')||Object.hasOwn(props,'children'))throw new LayoutInputError('surfaces.policy');
  const variables={...useSurfaceVariables(p),'--ds-divider-space-before':`var(--ds-divider-${variant}-space-before)`,'--ds-divider-space-after':`var(--ds-divider-${variant}-space-after)`,...(weight==='strong'?{'--ds-divider-width':'var(--ds-divider-strong-width)','--ds-divider-style':'var(--ds-divider-strong-style)','--ds-divider-colour':'var(--ds-divider-strong-colour)'}:{})};

@@ -5,3 +5,4 @@ export const headingVariants = ["banner","title","heading-1","heading-2","headin
 export type HeadingVariant = typeof headingVariants[number];
 export const textVariants = ["paragraph","subtitle","eyebrow","caption","helper"] as const;
 export type TextVariant = typeof textVariants[number];
+export const defaultTextVariant:TextVariant='paragraph';

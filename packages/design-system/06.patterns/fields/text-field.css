@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#textFieldStyles; do not edit. */
 /* One native input survives every appearance change; labels never disappear. */
 .ds-text-field-surface {display:block;position:relative;min-inline-size:0;}
 .ds-field[data-ds-field-kind="text"][data-ds-text-construction] {position:relative;inline-size:100%;}

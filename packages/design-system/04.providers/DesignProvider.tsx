@@ -1,3 +1,4 @@
+import {defaultDesignScopeOptions} from '@kanbien/design-system-contracts/design/registry';
 import {createContext,useContext,useMemo,useRef,type HTMLAttributes,type ReactNode,type CSSProperties} from "react";
 import {useDesignSettings} from './DesignSettingsScope.js';
 import {settingsVariables} from '../settings.js';
@@ -19,7 +20,7 @@ export function DesignRegistryProvider({registry,children}:{registry:DesignRegis
 }
 export type DesignProviderProps=Omit<HTMLAttributes<HTMLDivElement>,"style">&{readonly registry?:DesignRegistry;readonly design?:string;readonly settingsTypography?:boolean};
 /** Set precompiled product/design scope; components never select fonts or resolve tokens. */
-export function DesignProvider({registry,design,className,settingsTypography=true,...props}:DesignProviderProps) {
+export function DesignProvider({registry,design,className,settingsTypography=defaultDesignScopeOptions.settingsTypography,...props}:DesignProviderProps) {
   if(Object.hasOwn(props,"style"))throw new LayoutInputError("design.registry");
   const inherited=useContext(RegistryContext),selected=registry??inherited;
   const checked=useMemo(()=>selected?defineDesignRegistry(selected):undefined,[selected]);

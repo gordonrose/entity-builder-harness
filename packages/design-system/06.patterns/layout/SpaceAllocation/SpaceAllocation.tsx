@@ -1,5 +1,5 @@
 import {useMemo,useRef,type CSSProperties,type ReactNode} from 'react';
-import {allocationSlotVariables,spaceAllocationVariables,validateSpaceAllocation,SpaceAllocationError,type AllocationSlotState,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
+import {allocationSlotVariables,initialAllocationSlot,spaceAllocationVariables,validateSpaceAllocation,SpaceAllocationError,type AllocationSlotState,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
 import {useSpaceAllocation} from './useSpaceAllocation.js';
 import {useControlSizing} from '../../../04.providers/ControlSizingScope.js';
 
@@ -14,7 +14,7 @@ export function SpaceAllocation({label,policy:raw,slots,...rest}:SpaceAllocation
   <span ref={unit} className="ds-space-allocation__probe" data-allocation-probe="unit" aria-hidden="true"/>
   <span ref={gap} className="ds-space-allocation__probe" data-allocation-probe="gap" aria-hidden="true"/>
   {policy.slots.map(slot=>{
-   const resolved=result?.slots.find(value=>value.id===slot.id),state:AllocationSlotState=resolved??{id:slot.id,span:slot.preferred,mode:'full',size:0},content=slots[slot.id];
+   const resolved=result?.slots.find(value=>value.id===slot.id),state:AllocationSlotState=resolved??initialAllocationSlot(slot),content=slots[slot.id];
    return <div key={slot.id} ref={node=>{if(node)nodes.current.set(slot.id,node);else nodes.current.delete(slot.id);}} className="ds-space-allocation__slot" data-allocation-slot={slot.id} data-allocation-span={state.span} data-allocation-mode={state.mode} data-allocation-control={slot.control} aria-hidden={slot.kind==='empty'||undefined} hidden={state.span===0} style={allocationSlotVariables(state.span,resolved?.size) as CSSProperties}>
     {slot.kind==='content'?(typeof content==='function'?content(state):content):null}
    </div>;

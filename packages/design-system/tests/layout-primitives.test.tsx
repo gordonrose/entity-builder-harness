@@ -5,14 +5,24 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Box,Flex,Grid,GridItem,Container,Section,LayoutPrimitivesScope,DesignProvider,DesignSettingsScope,defineDesignRegistry,defaultLayoutPrimitivesPolicy,layoutPrimitivesVariables,validateLayoutPrimitives,layoutPropVariables,layoutBreakpoints,layoutPropNames} from '../index.js';
 import {layoutPrimitiveStyles} from '../02.resolvers/layoutPrimitiveStyles.js';
 import {spacingRoleVariable,spacingScaleVariables,spacingValueCSS} from '../spacing.js';
-import {spaceAllocationVariables,resolveSpaceAllocation,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
+import {spaceAllocationVariables,resolveSpaceAllocation,initialAllocationSlot,measuredPixels,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
 import {actionFocusGeometry} from '../action-policy.js';
+import {layoutPrimitiveStyles as contractLayoutStyles,layoutStyleRequirements} from '@kanbien/design-system-contracts/design/layout-styles';
+test('layout build helper consumes the contract without copying fixed layout requirements',()=>{
+ assert.equal(layoutPrimitiveStyles,contractLayoutStyles);
+ assert.ok(Object.isFrozen(layoutStyleRequirements));
+ assert.equal(layoutStyleRequirements.gapCapacity,48);
+ assert.match(layoutPrimitiveStyles(),/column-gap:min\([^\n]+calc\(100cqi \/ 48\)\)/);
+ assert.ok(layoutPrimitiveStyles().includes('box-sizing:'+layoutStyleRequirements.boxSizing));
+});
 test('allocation clearance follows action geometry without changing the slice budget',()=>{
  const policy:SpaceAllocationPolicy={schema:'kanbien.space-allocation/v1',axis:'inline',unit:'control',gap:0,slots:[
   {id:'empty',kind:'empty',preferred:22,minimum:0,priority:0},
   {id:'save',kind:'content',preferred:1,minimum:1,priority:1,control:'square'},
   {id:'publish',kind:'content',preferred:1,minimum:1,priority:1,control:'fill'},
  ]};
+ const initial=initialAllocationSlot(policy.slots[1]!);assert.deepEqual(initial,{id:'save',span:1,mode:'full',size:0});assert.ok(Object.isFrozen(initial));
+ assert.equal(measuredPixels(0),'0px');assert.equal(measuredPixels(12.5),'12.5px');
  for(const axis of ['inline','block'] as const){
   const vars=spaceAllocationVariables({...policy,axis});
   assert.equal(vars['--ds-allocation-padding-inline'],actionFocusGeometry.width+actionFocusGeometry.offset+'px');

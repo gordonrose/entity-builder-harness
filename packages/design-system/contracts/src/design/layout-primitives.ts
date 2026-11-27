@@ -6,6 +6,7 @@ export {spaceMultipliers,type SpaceStep} from './spacing.js';
 
 export type LayoutLength='auto'|'full'|'fit-content'|'reading'|'wide'|`${number}rem`|`${number}px`|`${number}%`|`${number}dvh`;
 export type LayoutColumns=1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24;
+export const layoutComponentDefaults=Object.freeze({containerMaximum:'wide',sectionPadding:6,gridSpan:24,direction:'row',wrap:'wrap',pageWidth:'wide',pagePlacement:'center'} as const);
 export interface LayoutProps {
  padding?:Responsive<SpaceValue>;paddingInline?:Responsive<SpaceValue>;paddingBlock?:Responsive<SpaceValue>;
  paddingInlineStart?:Responsive<SpaceValue>;paddingInlineEnd?:Responsive<SpaceValue>;

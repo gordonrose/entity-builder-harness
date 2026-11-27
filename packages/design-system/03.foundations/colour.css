@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#colourStyles; do not edit. */
 /* Opt-in semantic application; product scopes or the validated authoring wrapper supply all values. */
 /* Receiving-surface context for child shadows; caster paint is bound separately. */
 .ds-colour {--ds-shadow-receiver:var(--ds-colour-surface-page,Canvas);}

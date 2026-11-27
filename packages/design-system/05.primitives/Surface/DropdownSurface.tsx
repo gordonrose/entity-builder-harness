@@ -1,3 +1,4 @@
+import {dropdownSurfaceDefaults} from '../../surfaces.js';
 import {useContext,type ComponentPropsWithRef,type CSSProperties,type ReactNode} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
@@ -17,7 +18,7 @@ export interface DropdownSurfaceProps extends Omit<ComponentPropsWithRef<'div'>,
  scroll?:'surface'|'body';
 }
 /** Appearance and native overflow only; the consumer owns popup/focus/selection. */
-export function DropdownSurface({children,header,footer,colour='surface.raised',toneSteps=0,headerColour=colour,headerToneSteps=toneSteps,shadow='floating',scroll=header||footer?'body':'surface',className,...props}:DropdownSurfaceProps){
+export function DropdownSurface({children,header,footer,colour=dropdownSurfaceDefaults.colour,toneSteps=dropdownSurfaceDefaults.toneSteps,headerColour=colour,headerToneSteps=toneSteps,shadow=dropdownSurfaceDefaults.shadow,scroll=header||footer?dropdownSurfaceDefaults.scrollWithChrome:dropdownSurfaceDefaults.scrollWithoutChrome,className,...props}:DropdownSurfaceProps){
  if(Object.hasOwn(props,'style')||!['surface','body'].includes(scroll)||scroll==='surface'&&(header||footer))throw new LayoutInputError('surfaces.policy');
  const policy=useSurfacesPolicy(),roles=useContext(ColourContext),base=useSurfaceVariables(policy);
  const pair=surfaceToneRoles.raised,paint=surfaceColourVariables({colour,toneSteps},pair,roles),head=surfaceColourVariables({colour:headerColour,toneSteps:headerToneSteps},pair,roles);

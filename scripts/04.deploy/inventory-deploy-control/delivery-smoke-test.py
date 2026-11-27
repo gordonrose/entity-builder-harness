@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.delivery-inventory
-#   version: 4
+#   version: 5
 #   status: active
 #   created_on: "2026-10-26"
 #   updated_on: "2026-11-27"
@@ -20,6 +20,7 @@ from pathlib import Path
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import unittest
@@ -46,6 +47,46 @@ class DeliveryInventoryCLI(unittest.TestCase):
         result = subprocess.run(['python3', str(ROOT / 'scripts/04.deploy/inventory-deploy-control/script.py'), '--root', str(self.root), '--delivery', '--check', '--json'], cwd=self.root, env=self.env, text=True, capture_output=True)
         self.assertTrue(result.stdout, result.stderr)
         return result.returncode, json.loads(result.stdout)
+
+    def invoke_topology(self):
+        header_discovery = 'scripts/01.harness/artifact-metadata/header_discovery.py'
+        destination = self.root / header_discovery
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / header_discovery, destination)
+        result = subprocess.run(['python3', str(ROOT / 'scripts/04.deploy/inventory-deploy-control/script.py'), '--root', str(self.root), '--topology', '--json'], cwd=self.root, env=self.env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(result.stdout, result.stderr)
+        return json.loads(result.stdout)
+
+    def topology_source(self, relative, body=''):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        identity = 'fixture.' + re.sub(r'[^a-z0-9]+', '-', relative.lower()).strip('-')
+        path.write_text('# agentic-artifact:\n#   schema: agentic-artifact/v3\n#   id: ' + identity + '\n#   version: 1\n#   status: active\n#   created_on: "2026-11-21"\n#   updated_on: "2026-11-21"\n#   layer: 04.deploy\n#   domain: deployment.fixture\n#   disciplines: [architecture]\n#   kind: script\n#   purpose: Disposable topology classification fixture.\n#   portability: { class: reusable, targets: [entity-builder] }\n#   effects: [read-only]\n' + body)
+
+    def test_script_topology_classifies_roles_and_preserves_caller_evidence(self):
+        command = 'scripts/04.deploy/run-synthetic/script.sh'
+        adapter = 'scripts/04.deploy/shared/provider-adapters/aws/synthetic/request.py'
+        binding = 'scripts/04.deploy/lifecycle/60-run/targets/synthetic/worker/script.py'
+        test = 'scripts/04.deploy/lifecycle/60-run/targets/synthetic/worker/route-test.py'
+        fixture_path = 'scripts/04.deploy/lifecycle/60-run/targets/synthetic/worker/fixtures/route-fixture.py'
+        transition = 'scripts/04.deploy/lifecycle/60-run/targets/synthetic/worker/source-transition.py'
+        self.topology_source(command, '#!/usr/bin/env bash\npython3 ' + adapter + '\n')
+        self.topology_source(adapter, 'print("adapter")\n')
+        self.topology_source(binding, 'print("binding")\n')
+        self.topology_source(test, 'print("test")\n')
+        self.topology_source(fixture_path, 'print("fixture")\n')
+        self.topology_source(transition, 'print("transition")\n')
+        units = {item['current_path']: item for item in self.invoke_topology()['units']}
+        self.assertTrue({'current_path', 'owner', 'role', 'current_callers', 'effects', 'scope', 'overlap_candidates', 'proposed_destination', 'disposition', 'migration_dependencies'} <= set(units[command]))
+        self.assertEqual(units[command]['role'], 'public command')
+        self.assertEqual(units[adapter]['role'], 'provider adapter')
+        self.assertEqual(units[binding]['role'], 'target/workload binding')
+        self.assertEqual(units[binding]['disposition'], 'merge')
+        self.assertEqual(units[test]['role'], 'test')
+        self.assertEqual(units[fixture_path]['role'], 'fixture')
+        self.assertEqual(units[transition]['disposition'], 'remove')
+        self.assertIn(command, units[adapter]['current_callers'])
 
     def test_valid_second_target_has_bound_report(self):
         code, report = self.invoke()
@@ -154,26 +195,35 @@ class DeliveryInventoryCLI(unittest.TestCase):
                 self.assertIn(expected, {item['code'] for item in report['findings']})
                 self.assertFalse((self.root / 'census-must-not-execute').exists())
 
-    def test_catalog_member_edit_selects_independent_census_via_real_consumer_metadata(self):
+    def test_catalog_member_edit_requires_explicit_census_selection_owner(self):
         compiler = self.root / 'scripts/04.deploy/inventory-deploy-control/delivery_inventory.py'
         compiler.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / compiler.relative_to(self.root), compiler)
-        self.fixture.check_script('inventory-proof', ['read-only', 'writes-files'], 'printf fixture\n')
+        self.fixture.check_script('inventory-proof', ['read-only', 'writes-files'], 'touch census-must-not-execute\n')
+        catalog_ref = 'scripts/repo/check-selection/checks.yml'
+        inventory_ref = 'scripts/04.deploy/inventory-deploy-control'
         self.fixture.catalog['checks']['delivery-inventory-regression'] = copy.deepcopy(self.fixture.catalog['checks']['local'])
-        self.fixture.catalog['checks']['delivery-inventory-regression'].update(argv=['bash', 'scripts/inventory-proof.sh'], inputs=['scripts/04.deploy/inventory-deploy-control'])
-        self.fixture.catalog['repository_inputs'] = [{'inputs': ['scripts/04.deploy/inventory-deploy-control'], 'checks': ['delivery-inventory-regression']}]
-        self.fixture.save()
-        catalog = (ROOT / 'scripts/repo/check-selection/checks.yml').read_text()
+        self.fixture.catalog['checks']['delivery-inventory-regression'].update(argv=['bash', 'scripts/inventory-proof.sh'], inputs=[inventory_ref, catalog_ref])
+        catalog = (ROOT / catalog_ref).read_text()
         header = catalog[:catalog.index('schema: repo/check-catalog/v1')]
-        original = self.fixture.catalog_path.read_text()
-        for present in (True, False):
-            with self.subTest(consumer_edge=present):
-                prefix = header if present else header.replace('#   - id: deploy.compiler.delivery-inventory\n#     path: scripts/04.deploy/inventory-deploy-control/delivery_inventory.py\n', '')
-                self.fixture.catalog_path.write_text(prefix + original)
-                with patch.object(fixture.selection, 'changed_catalog_checks', return_value=set()):
-                    report = self.fixture.run_plan(paths=['scripts/repo/check-selection/checks.yml'])
-                selected = {item['check_id'] for item in report['checks']}
-                self.assertEqual('delivery-inventory-regression' in selected, present, report['findings'])
+        for explicit_owner in (True, False):
+            refs = [inventory_ref, catalog_ref] if explicit_owner else [inventory_ref]
+            self.fixture.catalog['repository_inputs'] = [{'inputs': refs, 'checks': ['delivery-inventory-regression']}]
+            self.fixture.save()
+            original = self.fixture.catalog_path.read_text()
+            for consumer_edge in (True, False):
+                with self.subTest(explicit_owner=explicit_owner, consumer_edge=consumer_edge):
+                    prefix = header if consumer_edge else header.replace('#   - id: deploy.compiler.delivery-inventory\n#     path: scripts/04.deploy/inventory-deploy-control/delivery_inventory.py\n', '')
+                    self.fixture.catalog_path.write_text(prefix + original)
+                    with patch.object(fixture.selection, 'changed_catalog_checks', return_value=set()):
+                        report = self.fixture.run_plan(paths=[catalog_ref])
+                    selected = {item['check_id'] for item in report['checks']}
+                    self.assertEqual('delivery-inventory-regression' in selected, explicit_owner, report['findings'])
+                    expected = [] if explicit_owner else [{'code': 'changed-input-uncovered', 'path': catalog_ref, 'state': 'present'}]
+                    self.assertEqual(report['findings'], expected)
+                    self.assertFalse((self.root / 'census-must-not-execute').exists())
+                    self.assertFalse((self.root / 'operations').exists())
+                    self.assertFalse((self.root / 'counts').exists())
 
     def test_catalogued_dormant_root_does_not_block_active_delivery_inventory(self):
         dormant = self.root / 'dormant-rag'
@@ -269,10 +319,13 @@ class DeliveryInventoryCLI(unittest.TestCase):
                 code, report = self.invoke()
                 self.assertEqual(code, 1)
                 self.assertIn(('delivery-entrypoint-unregistered', path), {(f['code'], f.get('path')) for f in report['findings']})
-                # Focused selection consumes declared routes only. The independent
-                # census, above, remains the mandatory global discovery gate.
+                # The independent census discovers undeclared operations; focused
+                # selection separately rejects changed source with no proof owner.
                 code, report = self.invoke_selector(path)
-                self.assertEqual(code, 0, report['findings'])
+                self.assertEqual(code, 1, report['findings'])
+                self.assertIn({'code': 'changed-input-uncovered', 'path': path, 'state': 'present'}, report['findings'])
+                self.assertFalse((self.root / 'operations').exists())
+                self.assertFalse((self.root / 'counts').exists())
                 (self.root / path).unlink()
 
     def test_supported_javascript_effect_headers_override_fixture_names(self):
@@ -286,7 +339,10 @@ class DeliveryInventoryCLI(unittest.TestCase):
                     self.assertEqual(code, 1)
                     self.assertIn(('delivery-entrypoint-unregistered', path), {(f['code'], f.get('path')) for f in report['findings']})
                     code, report = self.invoke_selector(path)
-                    self.assertEqual(code, 0, report['findings'])
+                    self.assertEqual(code, 1, report['findings'])
+                    self.assertIn({'code': 'changed-input-uncovered', 'path': path, 'state': 'present'}, report['findings'])
+                    self.assertFalse((self.root / 'operations').exists())
+                    self.assertFalse((self.root / 'counts').exists())
                     target.unlink()
 
     def test_bash_wrapper_and_npm_alias_require_each_consequential_implementation(self):
@@ -571,7 +627,7 @@ class DeliveryInventoryCLI(unittest.TestCase):
 
     def test_actual_builder_blocks_before_compilation_or_docker(self):
         # Full census remains the boundary before any build or provider operation.
-        for path in ('scripts/04.deploy/inventory-deploy-control/script.py', 'scripts/04.deploy/inventory-deploy-control/delivery_inventory.py', 'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py', 'scripts/04.deploy/shared/safe-command-diagnostics.sh'):
+        for path in ('scripts/04.deploy/inventory-deploy-control/script.py', 'scripts/04.deploy/inventory-deploy-control/delivery_inventory.py', 'scripts/04.deploy/inventory-deploy-control/script_topology.py', 'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py', 'scripts/04.deploy/shared/safe-command-diagnostics.sh'):
             target = self.root / path; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(ROOT / path, target)
         (self.root / 'package.json').write_text(json.dumps({'scripts': {'inventory': 'python3 scripts/04.deploy/inventory-deploy-control/script.py', 'coverage': 'python3 scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py'}}))
         (self.fixture.target / 'scope-index.yml').unlink()

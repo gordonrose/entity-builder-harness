@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#sidePanelStyles; do not edit. */
 .ds-side-panel{box-sizing:border-box;min-inline-size:0;min-block-size:0;margin:0;color:var(--ds-surface-ink);background:var(--ds-surface-paint);border:var(--ds-surface-border-width) var(--ds-surface-border-style) var(--ds-surface-border-colour);border-radius:0;box-shadow:none;overflow-wrap:anywhere;}
 .ds-side-panel[hidden]{display:none;}
 .ds-side-panel-body{display:flex;flex-direction:column;gap:var(--ds-side-panel-gap);padding:var(--ds-side-panel-padding);min-inline-size:0;min-block-size:0;overflow:auto;--ds-shadow-receiver:var(--ds-surface-paint);}

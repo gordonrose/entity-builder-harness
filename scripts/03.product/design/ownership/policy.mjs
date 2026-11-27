@@ -1,7 +1,7 @@
 // agentic-artifact:
 //   schema: agentic-artifact/v3
 //   id: product.design.ownership.policy
-//   version: 5
+//   version: 6
 //   status: active
 //   created_on: "2026-11-07"
 //   updated_on: "2026-11-27"
@@ -18,7 +18,8 @@
 import ts from 'typescript';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {parse as parseCSS} from 'postcss';
-const contractExports=new Set(Object.keys(JSON.parse(readFileSync(new URL('../../../../packages/design-system/contracts/package.json',import.meta.url),'utf8')).exports).map(key=>'@kanbien/design-system-contracts'+(key==='.'?'':key.slice(1))));
+const contractTargets=new Map(Object.entries(JSON.parse(readFileSync(new URL('../../../../packages/design-system/contracts/package.json',import.meta.url),'utf8')).exports).map(([key,target])=>['@kanbien/design-system-contracts'+(key==='.'?'':key.slice(1)),new URL('../../../../packages/design-system/contracts/'+target,import.meta.url).href]));
+const contractExports=new Set(contractTargets.keys());
 import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 /** Historical source manifests are data, never imported or executed as code. */
@@ -165,6 +166,22 @@ function settingsCSSValue(raw){
  return references>0&&!value.replace(/\b(?:calc|min|max|clamp|round|mod|rem|abs|sign|sqrt|pow|hypot|log|exp|sin|cos|tan|asin|acos|atan|atan2)\s*\(/g,'(').replace(/[\s()+*/,-]/g,'');
 }
 const dimensionLiteral=/(?:\d*\.)?\d+(?:rem|em|px|ch|ex|cap|ic|lh|rlh|vw|vh|vi|vb|vmin|vmax|dvw|dvh|dvi|dvb|svw|svh|lvw|lvh|cqw|cqh|cqi|cqb|cqmin|cqmax|cm|mm|in|pt|pc|ms|s|deg|rad|turn|dpi|dppx|%)\b|\d+%/i;
+/** Generated values need executable contract provenance, not a path/comment exemption. */
+export async function ownedPresentationCSSViolations(file,text,{loadContract=url=>import(url)}={}){
+ if(!text.startsWith('/* Generated from '))return presentationCSSViolations(file,text);
+ const claim=/^\/\* Generated from (@kanbien\/design-system-contracts(?:\/[\w./-]+)?)#([A-Za-z_]\w*); do not edit\. \*\/(?:\r?\n|$)/.exec(text);
+ const fail=reason=>[`design.value.generated-${reason} at 1:1: generated CSS must exactly match its public contract producer`];
+ if(!claim||!contractTargets.has(claim[1]))return fail('owner');
+ let expected;
+ try{
+  const producer=(await loadContract(contractTargets.get(claim[1])))[claim[2]];
+  if(typeof producer!=='function')return fail('producer');
+  expected=producer();
+ }catch{return fail('producer');}
+ if(typeof expected!=='string'||text!==expected)return fail('output');
+ try{parseCSS(text,{from:file});}catch{return fail('syntax');}
+ return [];
+}
 /** The existing guard scans renderer CSS, not the token/settings definitions it consumes. */
 export function presentationCSSViolations(file,text){
  const errors=[],report=(node,code,message)=>errors.push(`${code} at ${node.source?.start?.line??1}:${node.source?.start?.column??1}: ${message}`);
@@ -175,7 +192,7 @@ export function presentationCSSViolations(file,text){
  });return errors;
 }
 
-const presentationProperty=/^(?:--[\w-]+|.*(?:width|height|inline[-]?size|block[-]?size|padding|margin|gap|inset|radius|shadow|opacity|colour|color|typography|border|backdrop|breakpoint|scrollbar|scrolling|placement|alignment)|(?:main|side)Minimum|(?:padding|margin|inset|border|outline|font|background|overflow|overscroll|flex|grid|align|justify|place|animation|transition|transform|stroke)[\w-]*|(?:textAlign|textDecoration|textTransform|textIndent|textShadow|textOverflow|textWrap|letterSpacing|lineHeight|wordSpacing|boxSizing|display|position|top|right|bottom|left|zIndex|order|filter|cursor|objectFit|tone|toneSteps|variant|size|side|mode|visible|sticky|collapsible))$/i;
+const presentationProperty=/^(?:--[\w-]+|.*(?:width|height|inline[-]?size|block[-]?size|padding|margin|gap|inset|radius|shadow|opacity|colour|color|typography|border|backdrop|breakpoint|scrollbar|scrolling|placement|alignment)|(?:main|side)Minimum|(?:padding|margin|inset|border|outline|background|overflow|overscroll|flex|grid|align|justify|animation|transition|transform|stroke)[\w-]*|font(?:Family|Size|Weight|Style|Kerning|Variant[\w-]*|Stretch|FeatureSettings|VariationSettings|-[\w-]+)?|place(?:Content|Items|Self|-(?:content|items|self))|(?:textAlign|textDecoration|textTransform|textIndent|textShadow|textOverflow|textWrap|letterSpacing|lineHeight|wordSpacing|boxSizing|display|position|top|right|bottom|left|zIndex|order|filter|cursor|objectFit|tone|toneSteps|variant|size|side|mode|visible|sticky|collapsible))$/i;
 /** Bounded syntax/data-flow rejection, not proof of arbitrary helper semantics. */
 export function presentationSourceViolations(file,text,{readSource=path=>existsSync(path)&&statSync(path).isFile()?readFileSync(path,'utf8'):undefined}={}){
  const contexts=new Map(),errors=new Set();
@@ -220,7 +237,7 @@ export function presentationSourceViolations(file,text,{readSource=path=>existsS
   if(ts.isNumericLiteral(node)||[ts.SyntaxKind.TrueKeyword,ts.SyntaxKind.FalseKeyword,ts.SyntaxKind.NullKeyword].includes(node.kind))return true;
   if(ts.isConditionalExpression(node))return inline(node.whenTrue,ctx,seen)||inline(node.whenFalse,ctx,seen);
   if(ts.isIdentifier(node)){
-   const symbol=ctx.checker.getSymbolAtLocation(node),declarations=symbol?.declarations??[];
+   const symbol=ts.isShorthandPropertyAssignment(node.parent)&&node.parent.name===node?ctx.checker.getShorthandAssignmentValueSymbol(node.parent):ctx.checker.getSymbolAtLocation(node),declarations=symbol?.declarations??[];
    if((ctx.assignments.get(symbol)??[]).some(value=>inline(value,ctx,seen)))return true;
    for(const declaration of declarations){
     if((ts.isVariableDeclaration(declaration)||ts.isBindingElement(declaration)||ts.isParameter(declaration))&&declaration.initializer&&inline(declaration.initializer,ctx,seen))return true;
@@ -246,19 +263,40 @@ export function presentationSourceViolations(file,text,{readSource=path=>existsS
      if(ts.isVariableDeclaration(declaration)&&declaration.initializer){
       const init=unwrap(declaration.initializer);
       if(ts.isObjectLiteralExpression(init)&&name){const entry=init.properties.find(item=>ts.isPropertyAssignment(item)&&property(item.name)===name);if(entry&&inline(entry.initializer,ctx,seen))return true;}
-      else if(inline(init,ctx,seen))return true;
+      // A helper's arguments are not its returned object's members (DOM refs,
+      // for example, start as null). Computed return provenance needs review;
+      // literal objects and their aliases still have inspectable members.
+      else if(ts.isConditionalExpression(init)){
+       // A null alternative has no member; it cannot become a property's paint.
+       if([init.whenTrue,init.whenFalse].some(value=>value.kind!==ts.SyntaxKind.NullKeyword&&inline(value,ctx,seen)))return true;
+      }else if(!ts.isCallExpression(init)&&inline(init,ctx,seen))return true;
      }
     }
    }return false; // Supplied settings/inputs: their actual provenance is a review obligation.
   }
   if(ts.isTemplateExpression(node)){
    const css=node.head.text+node.templateSpans.map(span=>'var(--dynamic)'+span.literal.text).join('');
-   return !settingsCSSValue(css)||node.templateSpans.some(span=>inline(span.expression,ctx,seen));
+   const reference=node.head.text+node.templateSpans.map(span=>'resolved'+span.literal.text).join('');
+   return !settingsCSSValue(css)&&!settingsCSSValue(reference)||node.templateSpans.some(span=>inline(span.expression,ctx,seen));
   }
-  if(ts.isCallExpression(node))return node.arguments.some(argument=>inline(argument,ctx,seen));
+  if(ts.isCallExpression(node)){
+   // Math and primitive conversions preserve operands. An arbitrary call does
+   // not: a context key, dependency list or DOM ref is not the returned paint.
+   // Computed helper return provenance remains a mandatory source-review duty.
+   if(ts.isPropertyAccessExpression(node.expression)&&ts.isIdentifier(node.expression.expression)&&node.expression.expression.text==='Math')return node.arguments.some(argument=>inline(argument,ctx,seen));
+   if(ts.isIdentifier(node.expression)&&['String','Number','parseFloat','parseInt'].includes(node.expression.text))return node.arguments[0]?inline(node.arguments[0],ctx,seen):false;
+   return node.arguments.some(argument=>{
+    const value=unwrap(argument);
+    if(ts.isStringLiteralLike(value)&&!dimensionLiteral.test(value.text)||ts.isArrayLiteralExpression(value)||ts.isArrowFunction(value)||ts.isFunctionExpression(value)||[ts.SyntaxKind.TrueKeyword,ts.SyntaxKind.FalseKeyword,ts.SyntaxKind.NullKeyword].includes(value.kind))return false;
+    return inline(value,ctx,seen);
+   });
+  }
   if(ts.isObjectLiteralExpression(node))return node.properties.some(entry=>ts.isPropertyAssignment(entry)?inline(entry.initializer,ctx,seen):ts.isShorthandPropertyAssignment(entry)?inline(entry.name,ctx,seen):ts.isSpreadAssignment(entry)?inline(entry.expression,ctx,seen):false);
   if(ts.isArrayLiteralExpression(node))return node.elements.some(element=>inline(element,ctx,seen));
-  if(ts.isBinaryExpression(node))return inline(node.left,ctx,seen)||inline(node.right,ctx,seen);
+  if(ts.isBinaryExpression(node)){
+   if([ts.SyntaxKind.EqualsEqualsToken,ts.SyntaxKind.EqualsEqualsEqualsToken,ts.SyntaxKind.ExclamationEqualsToken,ts.SyntaxKind.ExclamationEqualsEqualsToken,ts.SyntaxKind.LessThanToken,ts.SyntaxKind.LessThanEqualsToken,ts.SyntaxKind.GreaterThanToken,ts.SyntaxKind.GreaterThanEqualsToken].includes(node.operatorToken.kind))return false;
+   return inline(node.left,ctx,seen)||inline(node.right,ctx,seen);
+  }
   if(ts.isPrefixUnaryExpression(node))return inline(node.operand,ctx,seen);
   return false;
  }
@@ -267,7 +305,11 @@ export function presentationSourceViolations(file,text,{readSource=path=>existsS
  function visit(node){
   if(ts.isTypeNode(node))return;
   if(ts.isPropertyAssignment(node)&&presentationProperty.test(property(node.name)??''))inspectValue(node.initializer,'inline');
-  if((ts.isVariableDeclaration(node)||ts.isParameter(node)||ts.isBindingElement(node))&&ts.isIdentifier(node.name)&&node.initializer&&presentationProperty.test(node.name.text))inspectValue(node.initializer,'inline');
+  if(ts.isShorthandPropertyAssignment(node)&&presentationProperty.test(node.name.text))inspectValue(node.name,'inline');
+  // Names alone are not style sinks: `height` can hold a measured result object.
+  // Locals (including clamps/defaults) are followed when a presentation property
+  // or DOM/style attribute actually consumes them. Parameter defaults stay checked.
+  if((ts.isParameter(node)||ts.isBindingElement(node))&&ts.isIdentifier(node.name)&&node.initializer&&presentationProperty.test(node.name.text))inspectValue(node.initializer,'inline');
   if(ts.isJsxAttribute(node)&&node.initializer&&(node.name.getText(root.source)==='style'||presentationProperty.test(node.name.getText(root.source))))inspectValue(ts.isJsxExpression(node.initializer)?node.initializer.expression??node.initializer:node.initializer,'inline');
   if(ts.isStringLiteralLike(node)&&dimensionLiteral.test(node.text))report(node,'dimension');
   if(ts.isTemplateExpression(node)&&dimensionLiteral.test(node.head.text+node.templateSpans.map(span=>span.literal.text).join('')))inspectValue(node,'dimension');

@@ -1,3 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#menuStyles; do not edit. */
 .ds-menu-surface{block-size:100%;min-block-size:0;padding:0;}
 .ds-menu-surface>.ds-surface-content{block-size:100%;min-block-size:0;display:grid;grid-template-rows:minmax(0,1fr);gap:0;}
 .ds-menu-surface[data-menu-header-fixed=true]>.ds-surface-content{grid-template-rows:auto minmax(0,1fr);}
