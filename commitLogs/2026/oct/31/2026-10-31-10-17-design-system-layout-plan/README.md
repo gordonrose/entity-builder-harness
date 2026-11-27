@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-21T20:11:02Z
-latest_commit_sha: a22a634a79d1b97f769769e95afbfb9b5943c17a
-chat_duration: 1850003s (21:09:53:23)
+latest_commit_at_utc: 2026-11-27T06:51:07Z
+latest_commit_sha: 978214dd772850096309c5f669ad213ba46e7809
+chat_duration: 2320408s (26:20:33:28)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -5653,6 +5653,17 @@ Summary: Nov27: final registered regression repair passed all eight checks with 
 
 Durable evidence: Private evidence: /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/final-regression-checks.log. Passed: diagnostic-adoption, design-panel-node, design-panel-services, delivery-inventory-regression, package-custody-regression, shell-negative-authz-client-check, shell-persistence-write-client-check, shell-postgresql-reference-regression. Fresh regression-repaired-worktree.zip independently verified readable and byte-equal for 563 included files plus 45 recorded deletions; SHA256 d9eac3f344191144e335f809ab1dbeeb9970d79276b617072deb3c5ccb5012bf. Archive predates only this bookkeeping evidence entry. No saved/published design data changed.
 
+
+### 2026-11-27T06:51:07Z - Commit recorded
+
+Commit: `978214dd772850096309c5f669ad213ba46e7809`
+
+Message: Checkpoint governed design-system catalogue and runtime work
+
+Summary: Preserved the approved 608-path accumulated design-system work plus reviewed diagnostic coverage and bounded verification corrections. Final registered focused proof: 8/8 passed. Mandatory staged gate: preparation matched, 40 passed, 128 correctly deferred to later boundaries; 29 exact results reused and 11 executed in 199.920 seconds. Narrow log-only preparation had replaced the full preparation record; corrected by complete explicit-path preparation before the successful gate. No check waived, no saved/published design data changed; main refresh still pending.
+
+ADR impact: Existing design decisions retain their recorded ADR disposition; this checkpoint adds no new architecture decision.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -5678,6 +5689,13 @@ Durable evidence: Private evidence: /home/owner/projects/.chat-preservation/desi
   Message: feat(design): checkpoint catalogue foundations and component capabilities
   Summary: Preserved all 523 approved design-system, catalogue, brochure, product preset and owning harness paths before refreshing from main. Final commit gates passed after one transient delivery-inventory failure; standalone inventory passed in 24.04 seconds and unchanged full gate retry passed. No deployments, discarded work or pushes.
   ADR impact: Covered by existing design catalogue ownership ADRs 0033 and 0034; no new architectural decision for this checkpoint.
+
+
+- Commit: `978214dd772850096309c5f669ad213ba46e7809`
+  Time UTC: 2026-11-27T06:51:07Z
+  Message: Checkpoint governed design-system catalogue and runtime work
+  Summary: Preserved the approved 608-path accumulated design-system work plus reviewed diagnostic coverage and bounded verification corrections. Final registered focused proof: 8/8 passed. Mandatory staged gate: preparation matched, 40 passed, 128 correctly deferred to later boundaries; 29 exact results reused and 11 executed in 199.920 seconds. Narrow log-only preparation had replaced the full preparation record; corrected by complete explicit-path preparation before the successful gate. No check waived, no saved/published design data changed; main refresh still pending.
+  ADR impact: Existing design decisions retain their recorded ADR disposition; this checkpoint adds no new architecture decision.
 
 ## Main Refresh Conflicts
 
@@ -6065,9 +6083,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-21T20:11:02Z
-Latest commit SHA: a22a634a79d1b97f769769e95afbfb9b5943c17a
-Chat duration: 1850003s (21:09:53:23)
+Latest commit at UTC: 2026-11-27T06:51:07Z
+Latest commit SHA: 978214dd772850096309c5f669ad213ba46e7809
+Chat duration: 2320408s (26:20:33:28)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
