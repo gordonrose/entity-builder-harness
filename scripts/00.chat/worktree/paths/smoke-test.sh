@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.worktree.paths.smoke-test
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-10-04"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: worktree
 #   disciplines:
@@ -252,7 +252,7 @@ set -euo pipefail
 original=("$@")
 if [ "${1:-}" = -C ]; then shift 2; fi
 case "${FAULT:-}:$1:${2:-}" in
-  root:rev-parse:--show-toplevel|branch:branch:--show-current|reference:show-ref:--verify)
+  root:rev-parse:--show-toplevel|branch:branch:--show-current|reference:show-ref:--verify|refresh-base:config:--local|refresh-history:merge-base:--is-ancestor)
     echo "private-registration-canary@example.invalid" >&2
     exit 128 ;;
 esac
@@ -386,5 +386,81 @@ fi
   && "$creation_output" != *private-registration-canary* ]] || fail "creation failure lost safe effect/phase"
 [ -f "$TMP_ROOT/mutation" ] || fail "creation double was not exercised"
 [ ! -d "$planned" ] || fail "creation fault fixture changed the intended target"
+
+# A rehearsal is not a new chat: commit checks must verify its original owner.
+repo="$TMP_ROOT/rehearsal/repo"
+init_repo "$repo"
+branch="chat/2026-11-27-rehearsal-owner-with-a-shared-long-prefix-original"
+owner_worktree="$TMP_ROOT/rehearsal owner"
+git -C "$repo" worktree add -q -b "$branch" "$owner_worktree"
+log_path="commitLogs/2026/nov/27/2026-11-27-rehearsal-owner/README.md"
+mkdir -p "$owner_worktree/${log_path%/*}"
+printf '<!-- agentic-session\nid: %s\nbranch: %s\nworktree: %s\n-->\n' \
+  "${branch#chat/}" \
+  "$branch" "$owner_worktree" > "$owner_worktree/$log_path"
+git -C "$owner_worktree" add "$log_path"
+git -C "$owner_worktree" commit -q -m 'record owner'
+source_head="$(git -C "$owner_worktree" rev-parse HEAD)"
+prefix="$(printf '%s' "$branch" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-48 | sed -E 's/[-.]+$//')"
+rehearsal_branch="agentic/preflight/${prefix}-${source_head:0:12}/20261127000000"
+rehearsal="$TMP_ROOT/rehearsal candidate"
+git -C "$repo" worktree add -q -b "$rehearsal_branch" "$rehearsal" "$source_head"
+git -C "$repo" config "branch.${rehearsal_branch}.agenticRefreshBase" "$source_head"
+check_result="$(cd "$rehearsal" && bash scripts/00.chat/worktree/check-write-location/script.sh)"
+[ "$check_result" = chat-refresh-rehearsal-worktree ] || fail 'valid rehearsal was refused'
+resolved="$(cd "$rehearsal" && source scripts/00.chat/session-log/paths/lib.sh && chat_commit_owner_branch "$rehearsal_branch")"
+[ "$resolved" = "$branch" ] || fail 'rehearsal resolved the wrong owner'
+if (cd "$rehearsal" && source scripts/00.chat/session-log/paths/lib.sh && chat_session_id_from_branch "$rehearsal_branch"); then
+  fail 'commit-only repair changed ordinary chat identity'
+fi
+
+expect_rehearsal_refusal() {
+  local reason="$1" output
+  if output="$(cd "$rehearsal" && bash scripts/00.chat/worktree/check-write-location/script.sh 2>&1)"; then
+    fail "rehearsal accepted $reason"
+  fi
+  [[ "$output" == *"$reason"* && "$output" != *private-registration-canary* ]] || fail "rehearsal lost bounded $reason"
+}
+git -C "$repo" config --unset "branch.${rehearsal_branch}.agenticRefreshBase"
+expect_rehearsal_refusal refresh-owner-base-missing
+git -C "$repo" config "branch.${rehearsal_branch}.agenticRefreshBase" not-a-commit
+expect_rehearsal_refusal refresh-owner-base-invalid
+git -C "$repo" config "branch.${rehearsal_branch}.agenticRefreshBase" "$source_head"
+# A newer, unmerged main commit must not be mistaken for the pinned base.
+git -C "$repo" -c user.name=Smoke -c user.email=smoke@example.invalid commit --allow-empty -q -m 'new main'
+git -C "$repo" config "branch.${rehearsal_branch}.agenticRefreshBase" "$(git -C "$repo" rev-parse HEAD)"
+expect_rehearsal_refusal refresh-owner-history-mismatch
+git -C "$repo" config "branch.${rehearsal_branch}.agenticRefreshBase" "$source_head"
+printf '<!-- agentic-session\nbranch: chat/wrong-owner\nworktree: %s\n-->\n' "$owner_worktree" > "$rehearsal/$log_path"
+expect_rehearsal_refusal refresh-owner-session-mismatch
+cp "$owner_worktree/$log_path" "$rehearsal/$log_path"
+git -C "$owner_worktree" switch -q -c unrelated-owner
+expect_rehearsal_refusal refresh-owner-missing-or-ambiguous
+git -C "$owner_worktree" switch -q "$branch"
+collision_branch="${branch%-original}-other"
+git -C "$repo" worktree add -q -b "$collision_branch" "$TMP_ROOT/colliding-owner" "$source_head"
+expect_rehearsal_refusal refresh-owner-missing-or-ambiguous
+git -C "$TMP_ROOT/colliding-owner" switch -q -c unrelated-collision
+# Refusal must propagate unavailable reads without leaking native output.
+for fault in refresh-base refresh-history metadata; do
+  if fault_output="$(cd "$rehearsal" && PATH="$TMP_ROOT/fault-bin:$PATH" FAULT="$fault" \
+    READ_COUNT="$TMP_ROOT/read-count" FAIL_READ=0 \
+    bash scripts/00.chat/worktree/check-write-location/script.sh 2>&1)"; then
+    fail "rehearsal accepted unavailable $fault observation"
+  else
+    [ "$?" -eq 2 ] || fail "rehearsal lost unavailable $fault status"
+  fi
+  [[ "$fault_output" != *private-registration-canary* && "$fault_output" != chat-refresh-rehearsal-worktree ]] || fail "rehearsal accepted or leaked $fault failure"
+done
+# Observation failures cannot be interpreted as absence or grant ownership.
+printf '0\n' > "$TMP_ROOT/read-count"
+if fault_output="$(cd "$rehearsal" && PATH="$TMP_ROOT/fault-bin:$PATH" \
+  READ_COUNT="$TMP_ROOT/read-count" FAIL_READ=1 \
+  bash scripts/00.chat/worktree/check-write-location/script.sh 2>&1)"; then
+  fail 'rehearsal accepted failed registration observation'
+fi
+[[ "$fault_output" == *worktree-registration-read-failed* && "$fault_output" != *private-registration-canary* ]] || fail 'rehearsal registration failure leaked or lost reason'
+git -C "$rehearsal" switch -q -c arbitrary-temporary-branch
+expect_rehearsal_refusal commit-owner-not-chat-or-rehearsal
 
 echo "persistent chat worktree smoke test passed."

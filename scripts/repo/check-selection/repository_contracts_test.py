@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.repository-contracts
-#   version: 32
+#   version: 33
 #   status: active
 #   created_on: "2026-10-29"
 #   updated_on: "2026-11-27"
@@ -17,11 +17,39 @@
 #   - id: repo.test.check-selection.wrapper
 #     path: scripts/repo/check-selection/smoke-test.sh
 from __future__ import annotations
+import re
 from test_support import *
 
 
 class RepositoryContractTests(unittest.TestCase):
     def codes(self, report): return {item["code"] for item in report["findings"]}
+
+    def test_browser_output_does_not_invalidate_source_or_compiled_input_proof(self):
+        frontend = Path('apps/design-system-authoring/frontend')
+        config = (ROOT / frontend / 'playwright.config.ts').read_text()
+        output = re.search(r'outputDir:\s*[\"\']([^\"\']+)', config)
+        self.assertIsNotNone(output)
+        relative_output = Path(output.group(1))
+        self.assertFalse(relative_output.is_absolute())
+        self.assertNotIn('..', relative_output.parts)
+        self.assertEqual(relative_output.parts[0], '.cache')
+        with tempfile.TemporaryDirectory(prefix='browser-proof-output-') as directory:
+            root = Path(directory)
+            source = root / frontend / 'src/example.ts'
+            compiled = root / frontend / 'dist/example.js'
+            artifact = root / frontend / relative_output / 'result.json'
+            for path in (source, compiled, artifact):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('before')
+            references = {frontend.as_posix()}
+            before = selection.fingerprint(root, references)
+            artifact.write_text('after')
+            self.assertEqual(selection.fingerprint(root, references), before)
+            source.write_text('after')
+            after_source = selection.fingerprint(root, references)
+            self.assertNotEqual(after_source, before)
+            compiled.write_text('after')
+            self.assertNotEqual(selection.fingerprint(root, references), after_source)
 
     def test_design_check_wrappers_have_normal_impact_owners(self):
         catalog = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())

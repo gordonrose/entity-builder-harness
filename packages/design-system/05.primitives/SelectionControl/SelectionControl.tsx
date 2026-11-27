@@ -5,7 +5,7 @@ import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {fieldSymbolShapes,fieldSymbolGeometry} from '../../field-symbols.js';
 import {fieldIndicatorShapes,fieldSizeRanges} from '../../fields.js';
 
-export type NativeChoiceProps=Omit<ComponentPropsWithRef<'input'>,'style'|'dangerouslySetInnerHTML'|'children'|'type'|'readOnly'|'aria-checked'>&{type:'checkbox'|'radio';indeterminate?:boolean};
+export type NativeChoiceProps=Omit<ComponentPropsWithRef<'input'>,'style'|'dangerouslySetInnerHTML'|'children'|'type'|'readOnly'|'aria-checked'>&{type:'checkbox'|'radio';indeterminate?:boolean;'aria-checked'?:never};
 export function NativeChoice({type,indeterminate,ref,...props}:NativeChoiceProps){
  const node=useRef<HTMLInputElement>(null);
  useImperativeHandle(ref,()=>node.current!,[]);

@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
-  outputDir: "./test-results",
+  outputDir: "./.cache/test-results",
   fullyParallel: true,
   workers: process.env.CI ? 2 : 1,
   reporter: "list",

@@ -39,7 +39,7 @@ test('side menu width limits are selected independently rather than copied from 
 });
 test('panel descriptors and server-safe validation share every advertised choice',()=>{
  const {heightLimits,...legacyDefault}=defaultSidePanelPolicy;void heightLimits;
- for(const [field,setting]of Object.entries(panelCapability.settings))if(setting.kind==='choice')for(const value of setting.values)assert.equal((validatePanelPolicy({...field==='height'?legacyDefault:defaultSidePanelPolicy,[field]:value}) as Record<string,unknown>)[field],value);
+ for(const [field,setting]of Object.entries(panelCapability.settings))if(setting.kind==='choice')for(const value of setting.values)assert.equal(Reflect.get(validatePanelPolicy({...field==='height'?legacyDefault:defaultSidePanelPolicy,[field]:value}),field),value);
  assert.equal(validatePanelPolicy({...defaultSidePanelPolicy,shadow:'raised'}).width,'third');assert.equal('shadow'in validatePanelPolicy({...defaultSidePanelPolicy,shadow:'raised'}),false);
 });
 test('new panel and side-menu height limits use one validator and replace concrete legacy fields only when selected',()=>{

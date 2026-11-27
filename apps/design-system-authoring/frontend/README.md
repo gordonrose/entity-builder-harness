@@ -4,7 +4,7 @@ id: product.design.preview.readme
 version: 8
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-22"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -853,7 +853,7 @@ demonstrates roles rather than prescribing a product page's outline.
 | `tests/typography-controls.ts` | Explicitly open collapsed settings for contract/geometry cases, or drive the four actual native spectrum inputs and return every visited profile for exact font-request proof. No hidden app-state setter. |
 | `tests/font-loading.spec.ts` | Same-origin WOFF2 bytes, all registered loaded families in bounded groups, no eager downloads, delayed/failing/obsolete loads, unsupported/empty APIs, per-profile web-font stress in both designs and a real Vite production-preview process with licence asset resolution. |
 | `tests/layout-visual.spec.ts` | Capture deterministic screenshots for review. No unapproved golden baseline is treated as accepted. |
-| `test-results/` (ignored) | Browser artifacts, screenshots and retained failure traces. |
+| `.cache/test-results/` (ignored) | Browser artifacts, screenshots and retained failure traces. Keeping disposable output under `.cache` prevents browser runs from changing their own source-verification inputs. |
 
 ## Verify and capture
 

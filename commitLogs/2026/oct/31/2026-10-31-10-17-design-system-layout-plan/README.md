@@ -29,6 +29,160 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov27 narrow repair self-review: inspected all five changed runtime shell
+  consumers, existing worktree helper and public preparation/refresh owners.
+  No gates were removed; only commit-session lookup recognizes the registered
+  rehearsal. Reconciled the old README's false compatibility-wrapper claim.
+  Restored this older rehearsal's missing existing agenticRefreshBase key only
+  after checking merge 489057e2c697d0297c961bdb869f1f668a9cc417 has exactly
+  source e693c44eec7bf79fc58a83c33c430d391d766e53 and incoming
+  2220763a974580eb37d3c14f7e38075a4a9e47c7 as parents, matching the existing
+  session record. Both are ancestors of the candidate; no ancestry changed.
+  Direct exploratory preparation, prerequisite, commit-metrics and worktree
+  regressions passed. Added worktree assertions reject missing/malformed base,
+  unmerged base, wrong session, absent/colliding owners and failed config,
+  ancestry, registration and metadata observations with private canaries.
+  These exact assertions distinguish acceptance of arbitrary temporary branches
+  and failed reads from verified ownership. Startup identity remains chat-only.
+  Normal rehearsal write-location and prerequisite commands now pass. Existing
+  review statuses/debt remain partial; hashes identify reviewed source, not
+  universal diagnostic adoption. Final registered focused proof follows this
+  stable-source self-review. Source scripts added/removed/moved: 0/0/0;
+  six existing script/test files edited, no new recurring check or review.
+
+- Nov27 approved bounded rehearsal-commit repair: extend the existing session
+  path helper with commit-only owner resolution. Consumers are write-location,
+  prerequisite checking, staged preparation and commit recording. Ordinary chat
+  startup/session identity remains unchanged. No new registry, check or script
+  file is added. Existing Git worktree registration, rehearsal name/source-head,
+  pinned refresh base, ancestry and both session-log copies establish ownership.
+  Missing/malformed identity, missing base, divergent history, ambiguous owner,
+  inaccessible registration or mismatched session metadata fail closed with
+  bounded reasons; Git/metadata observation failures cannot grant write access.
+  Existing worktree regression will assert accepted rehearsal plus rejected
+  counterexamples; existing preparation/prerequisite/recording regressions retain
+  downstream gates. This inventory/source review is limited to that repair;
+  browser corrections and full integration remain pending. Script files added,
+  removed or moved: zero; recurring checks/reviews unchanged. Focused repair
+  verification budget: fifteen minutes, not a new full integration run.
+  User reports configuration visible on the frontend-only preview; read-only
+  browser download requested, not yet received. No database initialization,
+  migration, saved/published settings write or merge application is authorized
+  by that visual observation alone.
+
+- Nov27 terminal handoff for preservation hold: the existing check-package
+  wrapper now finishes exit 0 exploratorily, including build, strict typecheck,
+  54/54 package unit tests (2.934s) and 9/9 boundaries (3.495s). This direct
+  feedback does not seed trusted reuse or close the refused commit preparation.
+  No command is left running. Active branch is still clean at ebb32d13;
+  rehearsal HEAD b889fef4 has eleven explicit uncommitted correction paths.
+  No source correction commit, apply, cleanup, rebase, push, Save/Publish,
+  replacement database or saved-design migration occurred in this increment.
+  Remaining holds: original local Design One data/export recovery; user decision
+  on the rehearsal correction-commit governance route; unresolved existing
+  colour/UI browser failures and complete affected integration afterward. No
+  blocker is labelled completion, and no future background continuation is
+  promised. Current source files and this handoff are exported without
+  overwriting the first copy as rehearsal-corrections-source-only-v2.zip in
+  /home/owner/projects/.chat-preservation/design-system-main-refresh-source-proof.UKRXeK/.
+  Verify CRC, exact bytes and modes before relying on that copy. Source archives
+  and hashes cannot restore database rows; the user-facing next question is
+  whether the original configured browser tab is still open without refresh.
+
+- Nov27 commit-route governance hold: running the mandatory
+  scripts/00.chat/worktree/check-write-location/script.sh in the existing
+  rehearsal returns exit 1, current worktree is not on a chat branch.
+  Normal before-verification/staged preparation calls this gate, while the
+  main-refresh workflow requires a clean tested rehearsal before application.
+  Do not silently substitute repository-only gates, weaken the write-location
+  gate, rename branches, apply an unqualified result, or introduce a new bypass.
+  Need a user decision on the governed route for further rehearsal correction
+  commits. Current corrections stay uncommitted and explicitly preserved; old
+  b889fef4 remains the rehearsal HEAD. Active ebb32d13 and saved/published data
+  remain unchanged. Previous preparation observations do not authorize skipping
+  this reproduced required gate. Exploratory package feedback can still finish,
+  but it does not establish commit readiness or complete integration. Recovery
+  of actual Design System One configuration remains independently unresolved.
+
+- Nov27 focused correction outcome: registered catalogue and palette checks pass
+  (214.025s and 40.472s); package failed again (33.374s). Full focused report
+  /var/tmp/refresh-correction-focused-2.json, terminal gap, 335.617s total.
+  Palette regeneration changed only versions.classifier; all other fields and
+  all 32,004 colour/classification records are identical. The package follow-up
+  exposed my overly broad map return annotation: it made known edge properties
+  optional. Preserve inferred required keys with the string-map index instead;
+  strict typecheck then passed. Existing boundary tests additionally confused
+  ordinary comment prose with document access, rejected the existing pure Core
+  validation dependency, and mistook capabilities/catalogue.ts for an authoring
+  package. Correct only those assumptions using the existing TS printer/resolver
+  and bounded shared-contract predicate. Keep recursive traversal and forbidden
+  React/Node/catalogue/compiler/product/JSON checks, adding explicit rejecting
+  counterexamples. All nine boundary cases now pass in 3.469s. This remains
+  focused proof, not a full integration pass. The new output-isolation test and
+  existing wrapper ownership/child-status tests pass 3/3 (1.433s); the earlier
+  second invocation from the repository root failed module discovery, then the
+  correct test-directory invocation passed. Diagnostic structure passes with
+  zero findings; the final map correction reopened only its source hash/review.
+  No new script files, removed/moved script files, automatic check, or review
+  schedule. Existing test files gained bounded assertions; recurring cadence is
+  unchanged. No speedup or complete delivery-budget claim. No ADR is needed for
+  these compatibility/test-output corrections. All data protections remain.
+  Source-only preservation: explicit-worktree export succeeded through the
+  existing owner; the earlier default-target refusal was not a missing export
+  capability. Archive in
+  /home/owner/projects/.chat-preservation/design-system-main-refresh-source-proof.UKRXeK/rehearsal-corrections-source-only.zip
+  passed CRC, exact bytes and modes for all ten then-current source files;
+  SHA256 331ee4781381135bfee51561f71bd29e70a9548fb281e05a37e38259d075a8be.
+  Subsequent map/boundary corrections require a new export, not overwriting it.
+  Safe structured integration/focused reports are copied beside that archive.
+  None includes the missing database. Both existing Windows Docker endpoints
+  were unavailable and no local Docker socket was present; no provider state or
+  context was changed. Actual user settings recovery still requires an original
+  open tab/export or recoverable original data, not the old committed template.
+
+- Nov27 configuration-preservation hold and integration result: the user has no
+  known database backup and requires local Design System One to survive refresh.
+  Active branch remains clean at ebb32d13; candidate b889fef4 is not applied.
+  The committed design-one.settings.json is byte-identical in both trees
+  (SHA256 6cabba946ca6bdef96a75fa94acccebbbd03be5f48327cfd4c180b31eeae56f3),
+  but this is not a backup of later database changes. The previously observed
+  disposable database directory and preview launcher are absent in this
+  environment; recovery searches found no complete copy. Do not initialize a
+  replacement, apply the refresh, or change saved/published data. An already
+  open original browser tab may retain the full loaded settings; a read-only
+  extraction was validated on an isolated fixture with exact equality and zero
+  write requests. Actual user recovery remains unproved and awaits that export.
+  No database cause or loss/recovery claim is established by source archives.
+  Full integration resume finished gap in 2441.316s: 103 passed, 3 failed,
+  31 uncertain, 4 dependency-blocked and 28 deferred. Report:
+  /var/tmp/refresh-integration-execution-resume-1.json. Earlier receipts were
+  not reused because runtime identity changed; module-index inputs also changed.
+  The earlier interrupted run remains incomplete. The 45-minute run budget was
+  met for this invocation only; total refresh/delivery budget is not established.
+  Bounded recovery inventory: existing package check fails typechecking a panel
+  test's unsafe dynamic cast, a generated allocation map's missing index type,
+  and an ineffective JSX ARIA exclusion. Keep all existing assertions: Reflect.get
+  performs the descriptor-driven test lookup; annotate the actual CSS string map;
+  explicitly type aria-checked as never, preserving native semantics and runtime
+  rejection. Catalogue units passed 92/93, exposing exactly one stale v6 expected
+  schema against the actual v7 generator; update that expected version without
+  changing generation or admission. Palette no-emit compilation passes, while
+  owning generator --check reports stale library output; regenerate that index,
+  compare semantic changes, and never touch user settings. Browser output under
+  frontend/test-results changes a declared workspace input during execution.
+  Move only disposable output to existing excluded .cache/test-results instead
+  of narrowing source/artifact inputs or changing the fingerprint engine. Keep
+  prior failure artifacts. Existing repository-contract owner adds a bounded
+  counterexample: output changes keep identity, source/compiled changes invalidate
+  it. Its first exploratory invocation failed because re was not imported;
+  corrected that test setup, retaining the failure observation. README skill
+  limits documentation to the changed artifact path. No new check, schedule,
+  runtime diagnostic or persistence route is introduced. Reopen the four existing
+  source-review owners; preserve partial/support debt. Budget: twenty minutes for
+  this correction/focused proof batch, with complete integration still pending.
+  Existing colour browser failures also expose stale native-select assumptions
+  and an accessibility name mismatch; these remain unresolved, not waived.
+
 - Nov27 ownership expansion consolidation: the full ownership command now
   passes with 22 positive/negative fixture groups; changed generated bytes,
   unknown producers, source syntax failures, raw values, imported aliases and

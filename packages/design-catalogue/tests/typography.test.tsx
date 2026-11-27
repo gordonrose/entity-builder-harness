@@ -205,7 +205,7 @@ test("actual generator emits fifteen deterministic artifacts and rejects invalid
   assert.deepEqual(artifacts, generatedArtifacts());
   assert.match(artifacts["typography-roles.ts"]!, /headingVariants/);
   const docs = JSON.parse(artifacts["token-docs.json"]!) as { schema: string; designs: { variables: Record<string, string> }[] };
-  assert.equal(docs.schema, "kanbien.resolved-design/v6");
+  assert.equal(docs.schema, "kanbien.resolved-design/v7");
   for (const design of docs.designs) assert.ok(Object.hasOwn(design.variables, "--ds-typography-helper-font-size"));
   const temp = mkdtempSync(resolve(tmpdir(), "typography-generation-"));
   try {

@@ -66,7 +66,7 @@ export function spaceAllocationVariables(raw:SpaceAllocationPolicy,unit?:number,
  // the focus edge is shared with native actions, not another nav spacing setting.
  const focus=actionFocusGeometry.width+actionFocusGeometry.offset;
  const hover='var(--ds-action-hover-offset,0px)',pressed='var(--ds-action-pressed-offset,0px)';
- return Object.freeze({
+ const variables=Object.freeze({
   ...(policy.unit==='control'?controlSizingVariables(sizing??resolveControlSizing()):{}),
   '--ds-allocation-source-unit':source,'--ds-allocation-unit':unit===undefined?source:unit+'px','--ds-allocation-gap':spacingValueCSS(policy.gap),
   '--ds-allocation-control-size':policy.unit==='control'?source:unit===undefined?source:unit+'px',
@@ -78,4 +78,6 @@ export function spaceAllocationVariables(raw:SpaceAllocationPolicy,unit?:number,
   '--ds-allocation-overflow':'auto','--ds-allocation-overscroll':'contain','--ds-allocation-content-margin':'0px','--ds-allocation-control-whitespace':'nowrap',
   '--ds-allocation-probe-position':'absolute','--ds-allocation-probe-size':'0px','--ds-allocation-probe-visibility':'hidden','--ds-allocation-probe-events':'none',
  });
+ const result:typeof variables&Readonly<Record<string,string>>=variables;
+ return result;
 }
