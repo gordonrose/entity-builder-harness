@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-27T17:04:48Z
-latest_commit_sha: ca83bdaa
-chat_duration: 2357229s (27:06:47:09)
+latest_commit_at_utc: 2026-11-27T17:39:32Z
+latest_commit_sha: 5045a86711089c868b1f0b52fa16f4a5eec09983
+chat_duration: 2359313s (27:07:21:53)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -6785,6 +6785,17 @@ Summary: Approved rehearsal-only correction batch; registered focused checks 7/7
 
 ADR impact: Covered by existing refresh and source-ownership decisions; no new product contract.
 
+
+### 2026-11-27T17:39:32Z - Commit recorded
+
+Commit: `5045a86711089c868b1f0b52fa16f4a5eec09983`
+
+Message: Checkpoint merge rehearsal corrections with browser proof outstanding
+
+Summary: Preservation checkpoint only. Exact-task preparation and complete staged commit gate passed; current package check passed. Four of eleven colour browser cases failed (two timeouts and two remaining landmark scans), so full preflight is not qualified and no merge is applied. Three rehearsal-maintenance/readiness/refresh checks passed. Pre-existing legacy browser-test migration awaits the user scope choice. Active ebb32d13 is clean; preview5194 responds; committed Design One settings retain SHA256 6cabba946ca6bdef96a75fa94acccebbbd03be5f48327cfd4c180b31eeae56f3. No real saved/published settings write, DB replacement, rebase, push, promotion or cleanup.
+
+ADR impact: Existing refresh/ownership decisions; no new product schema or token.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -6824,6 +6835,13 @@ ADR impact: Covered by existing refresh and source-ownership decisions; no new p
   Message: Repair rehearsed refresh ownership and merged design verification
   Summary: Approved rehearsal-only correction batch; registered focused checks 7/7 passed in 417.966s and full staged preparation passed. Active branch and saved/published design data untouched. Browser proof and final integration/application remain pending.
   ADR impact: Covered by existing refresh and source-ownership decisions; no new product contract.
+
+
+- Commit: `5045a86711089c868b1f0b52fa16f4a5eec09983`
+  Time UTC: 2026-11-27T17:39:32Z
+  Message: Checkpoint merge rehearsal corrections with browser proof outstanding
+  Summary: Preservation checkpoint only. Exact-task preparation and complete staged commit gate passed; current package check passed. Four of eleven colour browser cases failed (two timeouts and two remaining landmark scans), so full preflight is not qualified and no merge is applied. Three rehearsal-maintenance/readiness/refresh checks passed. Pre-existing legacy browser-test migration awaits the user scope choice. Active ebb32d13 is clean; preview5194 responds; committed Design One settings retain SHA256 6cabba946ca6bdef96a75fa94acccebbbd03be5f48327cfd4c180b31eeae56f3. No real saved/published settings write, DB replacement, rebase, push, promotion or cleanup.
+  ADR impact: Existing refresh/ownership decisions; no new product schema or token.
 
 ## Main Refresh Conflicts
 
@@ -7638,9 +7656,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-27T17:04:48Z
-Latest commit SHA: ca83bdaa
-Chat duration: 2357229s (27:06:47:09)
+Latest commit at UTC: 2026-11-27T17:39:32Z
+Latest commit SHA: 5045a86711089c868b1f0b52fa16f4a5eec09983
+Chat duration: 2359313s (27:07:21:53)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
