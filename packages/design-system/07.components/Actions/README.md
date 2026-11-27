@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.actions.readme
-version: 1
+version: 2
 status: active
 created_on: "2026-11-14"
-updated_on: "2026-11-15"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: design-actions
 disciplines: [frontend, architecture]
@@ -16,6 +16,10 @@ used_by:
   path: packages/design-system/README.md
 -->
 # Buttons and links
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 Use a button to change something and a link to go somewhere. Both can look like
 a primary action, but they retain different native HTML behaviour. These controls
@@ -268,10 +272,10 @@ Focus uses the selected focus role; forced-colour
 mode uses system colours. Ordinary buttons activate with Enter/Space; anchors
 retain normal link behaviour. Do not nest interactive elements in labels/icons.
 
-The [Controls page](../../../../apps/design-system-preview/src/pages/ControlsPage.tsx)
+The Controls page (retired app example)
 demonstrates icons before/after text, icon-only variants, hover treatments, saved
 fonts/colours and geometry. Its radius slider spans 0–2rem in 0.0625rem steps. The
-[Showcase](../../../../apps/design-system-preview/src/pages/ShowcasePage.tsx)
+Showcase (retired app example)
 uses native action-shaped links and an actual Clear notes button.
 
 ## Proof and remaining review
@@ -279,7 +283,7 @@ uses native action-shaped links and an actual Clear notes button.
 [Contract tests](../../tests/actions.test.tsx) cover policy bounds, deterministic
 generation, nesting, names, unsafe inputs and native markup.
 [Type fixtures](../../tests/actions-types.test.tsx) reject unsupported public props.
-[Browser cases](../../../../apps/design-system-preview/tests/controls.spec.ts)
+Browser cases (retired app example)
 exercise keyboard/busy/disabled states, saved design consumption, themes, scans,
 geometry and narrow enlarged text. Existing package/boundary/browser commands
 include these tests; no extra dependency or exhaustive font matrix is needed.

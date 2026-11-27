@@ -1,3 +1,1 @@
-// Compatibility for existing resolver/schema/test imports; maths is runtime-owned.
-export {toOklch,toSrgbHex,linearChannels,type Oklch} from '../../colour/conversions.js';
-export {rgb,relativeLuminance,contrastRatio} from '../../colour/values.js';
+export * from "@kanbien/design-system-contracts/design/02.resolvers/colour/convertColour";

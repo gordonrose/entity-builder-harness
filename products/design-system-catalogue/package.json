@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/product.manifest.ts",
-    "./browser": "./frontend/main.tsx"
+    "./browser": "./frontend/main.tsx",
+    "./design-systems": "./src/design-systems.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit && vite build --config frontend/vite.config.ts",
@@ -16,7 +17,8 @@
     "@vitejs/plugin-react": "5.2.0"
   },
   "dependencies": {
-    "@kanbien/design-system-preview": "0.0.0",
+    "@kanbien/design-system-contracts": "0.0.0",
+    "@kanbien/design-system-authoring-frontend": "0.0.0",
     "@kanbien/design-catalogue": "0.0.0",
     "@kanbien/design-system": "0.0.0",
     "@kanbien/platform-contracts": "0.0.0",

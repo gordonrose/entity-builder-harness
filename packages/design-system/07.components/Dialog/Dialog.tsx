@@ -5,7 +5,8 @@ import {defaultModalPolicy,surfaceToneRoles} from '../../surfaces.js';
 import {layoutBreakpoints} from '../../layout-primitives.js';
 import {LayoutInputError} from '../../validation.js';
 import {shadowClass} from '../../shadows.js';
-import {IconButton} from '../Actions/Actions.js';
+import {PanelHeaderFrame,PanelDismissAction} from '../../06.patterns/PanelHeader/PanelHeader.js';
+import {defaultPanelHeaderVisible} from '@kanbien/design-system-contracts';
 import {Divider} from '../../05.primitives/Surface/Surface.js';
 import {ScrollArea} from '../../05.primitives/ScrollArea/ScrollArea.js';
 import {useSurfaceOverlay} from '../../06.patterns/overlays/useSurfaceOverlay.js';
@@ -30,12 +31,11 @@ export function Dialog({open,onOpenChange,title,description,children,footer,id,c
  // Literal validated paint avoids ::backdrop inheritance differences across browsers.
  const rules=`.ds-dialog[data-modal-instance="${instance}"]::backdrop{background:${backdrop};}@media(max-width:${layoutBreakpoints.xs}rem){.ds-dialog[data-modal-instance="${instance}"][data-modal-mobile=fullscreen]{inline-size:100dvw;max-inline-size:100dvw;block-size:100dvh;max-block-size:100dvh;border-radius:0;margin:0;}}`;
  const variables={...useSurfaceVariables(surfaces),'--ds-surface-paint':'var(--ds-modal-paint)','--ds-surface-ink':'var(--ds-modal-ink)','--ds-surface-link':'var(--ds-modal-link)','--ds-surface-focus':'var(--ds-modal-focus)','--ds-surface-effective-radius':'var(--ds-surface-radius)'};
- const hasFooter=footer!==undefined&&footer!==null&&footer!==false;
+ const headerVisible=policy.showHeader??defaultPanelHeaderVisible,hasFooter=footer!==undefined&&footer!==null&&footer!==false;
  return <dialog ref={node=>{dialog.current=node;root.current=node;}} id={id} className={['ds-surface','ds-dialog','ds-scrollbar--major',shadowClass(policy.shadow),className].filter(Boolean).join(' ')} style={variables as CSSProperties} data-modal-instance={instance} data-modal-height={policy.height} data-modal-mobile={policy.mobile} data-surface-tone={policy.tone} aria-labelledby={uid+'-title'} aria-describedby={description?uid+'-description':undefined} aria-modal="true" {...native}>
   <SurfacePaintContext.Provider value={resolved?.paint.hex}><style nonce={nonce}>{rules}</style>
-  <header className="ds-dialog-header"><h2 ref={heading} id={uid+'-title'} tabIndex={-1} className="ds-type ds-heading ds-type--heading-3 ds-dialog-title" data-typography-role="heading-3">{title}</h2><IconButton variant="secondary" size="small" aria-label={'Close '+title.toLowerCase()} onClick={()=>onOpenChange(false)}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></IconButton></header>
-  {policy.dividers&&<Divider variant="container"/>}
+  <PanelHeaderFrame title={title} id={uid+'-title'} headingRef={heading} visible={policy.showHeader??defaultPanelHeaderVisible} onClose={()=>onOpenChange(false)}/>
   <ScrollArea label={title} variant="major" className="ds-dialog-body">{description&&<p id={uid+'-description'} className="ds-type ds-type--paragraph" data-typography-role="paragraph">{description}</p>}{children}</ScrollArea>
-  {hasFooter&&<>{policy.dividers&&<Divider variant="container"/>}<footer className="ds-dialog-footer">{footer}</footer></>}
+  {(hasFooter||!headerVisible)&&<>{policy.dividers&&<Divider variant="container"/>}<footer className="ds-dialog-footer">{footer}{!headerVisible&&<PanelDismissAction title={title} onClose={()=>onOpenChange(false)}/>}</footer></>}
  </SurfacePaintContext.Provider></dialog>;
 }

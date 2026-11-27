@@ -1,9 +1,10 @@
 export {capabilityFamilies,type CapabilityFamily,type CapabilitySetting,type CapabilityContract} from './contract.js';
-import {panelCapability} from './surfaces-and-spaces/panel.js';
 export {panelCapability,validatePanelSettings} from './surfaces-and-spaces/panel.js';
-/** Empty groups are deliberately not claims of migrated layout/form contracts. */
-export const capabilitiesByFamily=Object.freeze({
- layout:Object.freeze([]),
- 'surfaces-and-spaces':Object.freeze([panelCapability]),
- 'form-controls':Object.freeze([]),
-});
+export {sideMenuPanelCapability,validateSideMenuPanelSettings} from './surfaces-and-spaces/side-menu-panel.js';
+export {menuCapability,validateMenuSettings} from './surfaces-and-spaces/menu.js';
+export {navigationSurfaceCapability,validateNavigationSurfaceSettings} from './surfaces-and-spaces/navigation-surface.js';
+export {capabilitiesByFamily} from './catalogue.js';
+export {heightLimitCapability,validateHeightLimitSettings} from './layout/height-limits.js';
+export {scrollBoundaryCapability,validateScrollBoundarySettings} from './layout/scroll-boundary.js';
+export {panelHeaderCapability,validatePanelHeaderPolicy as validatePanelHeaderSettings} from '@kanbien/design-system-contracts';
+export {tooltipSurfaceCapability,validateTooltipSurfacePolicy as validateTooltipSurfaceSettings} from '@kanbien/design-system-contracts';

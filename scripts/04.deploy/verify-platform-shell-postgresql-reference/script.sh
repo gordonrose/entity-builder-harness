@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 3
 #   status: active
 #   created_on: "2026-09-26"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: persistence.operations
 #   disciplines:
@@ -28,7 +28,7 @@ set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
-RENDERED_FOUNDATION="$(mktemp /tmp/platform-shell-relational-reference.XXXXXX.yml)"
+RENDERED_FOUNDATION="$(mktemp "${TMPDIR:-/tmp}/platform-shell-relational-reference.XXXXXX.yml")"
 trap 'rm -f "$RENDERED_FOUNDATION"' EXIT
 bash scripts/04.deploy/render-platform-shell-foundation-template/script.sh --output "$RENDERED_FOUNDATION" >/dev/null
 

@@ -20,12 +20,7 @@
 .ds-field[data-ds-text-label-placement="inside"] .ds-field__control {padding-block-start:calc(var(--ds-field-size-paddingBlock,.75rem) + 1.5em);min-block-size:calc(var(--ds-field-size-minHeight,2.75rem) + 1.1em);}
 .ds-field[data-ds-text-label-placement="notched"] {padding-block-start:.75rem;}
 .ds-field[data-ds-text-label-placement="notched"]>.ds-field__label {position:absolute;z-index:1;inset-block-start:.75rem;inset-inline-start:var(--ds-field-padding-inline,.875rem);transform:translateY(-50%);max-inline-size:calc(100% - 2 * var(--ds-field-padding-inline,.875rem));padding-inline:.35em;background:var(--ds-colour-surface-raised,Canvas);font-size:calc(var(--ds-field-size-label,1em) * .85);}
-.ds-field[data-ds-text-label-placement="beside"] {grid-template-columns:minmax(5rem,1fr) minmax(0,3fr);align-items:center;column-gap:1rem;}
-.ds-field[data-ds-text-label-placement="beside"]>.ds-field__label {grid-column:1;grid-row:1;}
-.ds-field[data-ds-text-label-placement="beside"]>.ds-text-field-surface {grid-column:2;grid-row:1;}
-.ds-field[data-ds-text-label-placement="beside"]>:is(.ds-field__helper,.ds-field__error) {grid-column:2;}
 .ds-field[data-ds-text-label-placement="bar"] {gap:0;}
 .ds-field[data-ds-text-label-placement="bar"]>.ds-field__label {padding:.55rem var(--ds-field-padding-inline,.875rem);background:var(--ds-colour-surface-section,Canvas);border:var(--ds-field-border-width,.0625rem) solid var(--ds-field-rest-border,var(--ds-colour-border-control,CanvasText));border-block-end:0;border-radius:var(--ds-field-radius,.375rem) var(--ds-field-radius,.375rem) 0 0;}
 .ds-field[data-ds-text-label-placement="bar"] .ds-field__control {border-start-start-radius:0;border-start-end-radius:0;}
-@media(max-width:40rem){.ds-field[data-ds-text-label-placement="beside"]{grid-template-columns:minmax(0,1fr);}.ds-field[data-ds-text-label-placement="beside"]>:is(.ds-field__label,.ds-text-field-surface,.ds-field__helper,.ds-field__error){grid-column:1;grid-row:auto;}}
 @media(forced-colors:active){.ds-field[data-ds-text-construction] .ds-field__control{border:2px solid CanvasText;background:Canvas;box-shadow:none;}.ds-field[data-ds-text-label-placement="notched"]>.ds-field__label{background:Canvas;}}

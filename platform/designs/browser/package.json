@@ -1,0 +1,1 @@
+{"name":"@kanbien/platform-designs-browser","private":true,"version":"0.0.0","type":"module","exports":{".":"./index.ts","./browser":"./index.ts"},"dependencies":{"@kanbien/platform-designs":"0.0.0","@kanbien/design-system":"0.0.0","@kanbien/design-system-contracts":"0.0.0","react":"19.3.1"}}

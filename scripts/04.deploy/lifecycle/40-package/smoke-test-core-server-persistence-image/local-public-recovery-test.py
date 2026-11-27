@@ -5,7 +5,7 @@
 #   version: 3
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-16"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.core-server-persistence
 #   disciplines: [security, sre]
@@ -39,6 +39,8 @@ CONTRACT=DOCKERFILE.with_name('image-contract.yml')
 DIAGNOSTIC_CHECK=Path('scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/postgresql-diagnostics-check.sh')
 INTEGRATION_CHECK=Path('scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/postgresql-integration-check.sh')
 INTEGRATION_RUNNER=Path('platform/adapters/aws/persistence/postgresql/tests/run-disposable-integration.mjs')
+POSTGRESQL_FIXTURE=Path('platform/testing/src/fixtures/postgresql.ts')
+TESTING_MANIFEST=Path('platform/testing/package.json')
 CORE_BUILD=Path('scripts/04.deploy/lifecycle/40-package/build-core-server-image/script.sh')
 CORE_SMOKE=Path('scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-image/script.sh')
 CORE_DOCKERFILE=Path('infra/04.deploy/03.product/image/core-server/Dockerfile')
@@ -89,7 +91,7 @@ def run_case(name,*,package="persistence",environment=None,arguments=None,mutate
  global COUNT
  with tempfile.TemporaryDirectory(prefix='public-recovery-test-') as directory:
   fixture=Path(directory);binaries=fixture/'bin';binaries.mkdir();events=fixture/'events';events.touch()
-  selected=((CORE_BUILD,CORE_SMOKE,CORE_DOCKERFILE,CORE_CONTRACT) if package=='core' else (BUILD,SMOKE,DOCKERFILE,CONTRACT,DIAGNOSTIC_CHECK,INTEGRATION_CHECK,INTEGRATION_RUNNER,BUILD_OPERATIONS,Path("scripts/04.deploy/shared/postgresql-version.py"),Path("scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py")))+(SAFE_COMMAND,)
+  selected=((CORE_BUILD,CORE_SMOKE,CORE_DOCKERFILE,CORE_CONTRACT) if package=='core' else (BUILD,SMOKE,DOCKERFILE,CONTRACT,DIAGNOSTIC_CHECK,INTEGRATION_CHECK,INTEGRATION_RUNNER,POSTGRESQL_FIXTURE,TESTING_MANIFEST,BUILD_OPERATIONS,Path("scripts/04.deploy/shared/postgresql-version.py"),Path("scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py")))+(SAFE_COMMAND,)
   tag='kanbien-core-server:test' if package=='core' else 'kanbien-core-server-persistence:test'
   for relative in selected:
    path=fixture/relative;path.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,path)
@@ -150,7 +152,7 @@ run_case('signal-cleanup',environment={'RECOVERY_SLEEP':'build'},expected=143,co
 for arguments in (['--tag'],['--build-arg','anything'],['--tag','private.invalid/image:test','--port','39456'],['--tag','kanbien-core-server-persistence:test','--port','0'],['--tag','kanbien-core-server-persistence:test','--port','bad']):
  run_case('invalid-argument',arguments=arguments,expected=1,code='local-public-recovery-arguments-invalid')
 for name,mutate in (
- ('private-nested-postgres',replace(INTEGRATION_RUNNER,'postgres:17.11-bookworm','private.invalid/postgres:17.11-bookworm')),
+ ('private-nested-postgres',replace(POSTGRESQL_FIXTURE,'postgres:17.11-bookworm','private.invalid/postgres:17.11-bookworm')),
  ('changed-nested-integration-check',lambda root:(root/INTEGRATION_CHECK).write_text((root/INTEGRATION_CHECK).read_text()+'\n# unreviewed owner edit\n')),
  ('changed-nested-diagnostic-check',lambda root:(root/DIAGNOSTIC_CHECK).write_text((root/DIAGNOSTIC_CHECK).read_text()+'\n# unreviewed owner edit\n')),
  ('changed-safe-command-helper',lambda root:(root/SAFE_COMMAND).write_text((root/SAFE_COMMAND).read_text()+'\n# unreviewed helper edit\n')),

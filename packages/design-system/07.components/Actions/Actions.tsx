@@ -2,11 +2,14 @@ import type {ReactNode} from 'react';
 import {NativeButton, NativeLink, type NativeButtonProps, type NativeLinkProps} from '../../05.primitives/Action/Action.js';
 import {actionClass, type ActionVariant, type ActionSize} from '../../06.patterns/actions/actions.js';
 import {LayoutInputError} from '../../validation.js';
+import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
+import {defaultControlSizingPolicy} from '@kanbien/design-system-contracts/foundations';
 
 type Appearance = {variant?: ActionVariant; size?: ActionSize; fullWidth?: boolean};
 export type ButtonProps = NativeButtonProps & Appearance & {children: ReactNode; startIcon?: ReactNode; endIcon?: ReactNode};
-export function Button({variant = 'primary', size = 'medium', fullWidth = false, className, children, startIcon, endIcon, ...props}: ButtonProps) {
-  return <NativeButton {...props} className={actionClass(variant, size, fullWidth, className)}>
+export function Button({variant = 'primary', size,controlSize, fullWidth = false, className, children, startIcon, endIcon, ...props}: ButtonProps) {
+  const inherited=useControlSizing();
+  return <NativeButton {...props} controlSize={controlSize===undefined?(inherited?size:undefined):controlSize} className={actionClass(variant, size??defaultControlSizingPolicy.defaultSize, fullWidth, className)}>
     {props.loading && <span className="ds-action-indicator" aria-hidden="true">
       <span className="ds-action-spinner"/>
       <span className="ds-action-double-ring"/>
@@ -27,6 +30,7 @@ export function IconButton({'aria-label': label, className, children, ...props}:
   </Button>;
 }
 export type LinkProps = NativeLinkProps & Omit<Appearance, 'variant'> & {children: ReactNode; variant?: ActionVariant | 'inline'};
-export function Link({variant = 'inline', size = 'medium', fullWidth = false, className, ...props}: LinkProps) {
-  return <NativeLink {...props} className={variant === 'inline' ? ['ds-link', className].filter(Boolean).join(' ') : actionClass(variant, size, fullWidth, className)}/>;
+export function Link({variant = 'inline', size,controlSize, fullWidth = false, className, ...props}: LinkProps) {
+  const inherited=useControlSizing();
+  return <NativeLink {...props} controlSize={controlSize===undefined?(inherited?size:undefined):controlSize} className={variant === 'inline' ? ['ds-link', className].filter(Boolean).join(' ') : actionClass(variant, size??defaultControlSizingPolicy.defaultSize, fullWidth, className)}/>;
 }

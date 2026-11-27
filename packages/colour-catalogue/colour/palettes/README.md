@@ -12,8 +12,8 @@ The interactive generator and pair-first page were retired in favour of the
 colour composer. The engines, data and CLI remain for reuse and reproducible
 research; they no longer have a browser generator UI. See the
 [retirement record](../../../../docs/03.product/design/retired-colour-tools/README.md)
-for source snapshots and limitations. Open `/colour` in the design preview for
-the replacement composer; `design:palettes:preview` now opens reference cards.
+for source snapshots and limitations. The replacement composer and preview
+were subsequently retired as well; there is currently no browser UI.
 
 Descriptions of browser controls and historical browser results below document
 the retired experiment, not controls available in the current app. Engine/API
@@ -26,7 +26,6 @@ npm run design:palettes:build
 npm run design:palettes:check
 npm run design:palettes:report
 npm run design:palettes:generate -- '{"primaryCategory":"orange","feeling":"playful","eraSetting":"mod","seed":42}'
-npm test --workspace @kanbien/colour-preview -- tests/palettes.spec.ts
 ```
 
 The check command type-checks the engine, runs fixture and real-catalogue tests,
@@ -69,9 +68,9 @@ temporary file; unchanged output is not rewritten. An interrupted write cannot
 replace a valid output with a partially written JSON file.
 
 [paletteCli.ts](../../02.resolvers/paletteCli.ts) loads this index, not CSV or remote
-data. The [preview worker](../../../../apps/colour-preview/src/pages/palette.worker.ts)
-uses the same engine behind the [page](../../../../apps/colour-preview/src/pages/PaletteGeneratorPage.tsx).
-It fetches the index once and performs search outside React rendering. Existing
+data. The former preview worker and page are retired source examples. They
+used the same engine, fetching the index once and performing search outside
+React rendering. Existing
 colour/theme and named-colour browsing pages retain their own behaviour.
 
 ## One request through the engine
@@ -266,8 +265,8 @@ adoption is implied.
 [Engine tests](../../tests/palettes.test.ts) separate small synthetic fixtures from
 real-catalogue generation and check reproducibility, alias handling, all IDs,
 score ranges, fixed/relative/neutral hues, seasonal assignment, exclusions,
-contrast and the pinned comparison. [Browser tests](../../../../apps/colour-preview/tests/palettes.spec.ts)
-now exercise retained reference cards and substitution. Retired worker/sidebar
+contrast and the pinned comparison. Historical browser tests exercised
+reference cards and substitution before app retirement. Retired worker/sidebar
 checks are preserved in the archive, not active regression coverage.
 The executable owner is [check-palettes](../../../../scripts/03.product/design/check-palettes/script.sh),
 under the [design workflow](../../../../.agentic/03.product/design/workflows/implement-design-system.md).

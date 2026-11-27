@@ -12,7 +12,7 @@ test("numbered source layers and token folders provide the documented reading or
   assert.deepEqual(directories.filter(name=>/^\d{2}\./.test(name)).sort(),layers);
   for(const layer of layers) assert.ok(!directories.includes(layer.slice(3)),layer);
   assert.deepEqual(readdirSync(resolve(root,"01.tokens")).sort(),[
-    "01.foundation","02.semantic","03.builder","04.designs","05.brand-profiles","generated","schema",
+    "01.foundation","02.semantic","03.builder","04.designs","05.brand-profiles","06.colour","07.layout","generated","schema",
   ]);
 });
 test("public stylesheet imports resolve through the numbered source layers",()=>{
@@ -60,12 +60,7 @@ test("browser dependency closure contains no build-only or product dependencies"
   visit(resolve(root,"dist/index.js"));
   assert.ok(visited.size>5);
 });
-test("preview consumes public package paths and component source contains no design-specific forks",()=>{
-  const app=resolve(root,"../../apps/design-system-preview");
-  for(const file of files(resolve(app,"src")).filter(f=>/\.tsx?$/.test(f))) {
-    const text=readFileSync(file,"utf8");
-    assert.doesNotMatch(text,/packages\/design-system|@kanbien\/design-system\/(?!styles\.css|font-licenses\.txt\?url)/);
-  }
+test("shared component source contains no design-specific forks",()=>{
   for(const area of ["05.primitives","07.components"]) for(const file of files(resolve(root,"../design-system",area)).filter(f=>f.endsWith(".tsx"))) {
     assert.doesNotMatch(readFileSync(file,"utf8"),/design-one|design-two|tokens\/.*\.json/);
   }

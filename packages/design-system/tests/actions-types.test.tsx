@@ -10,6 +10,9 @@ export function actionTypeFixtures() {
   <Button type="submit" variant="secondary" loading>Submit</Button>;
   <IconButton aria-label="Add">+</IconButton>;
   <Button startIcon={<svg/>} endIcon={<svg/>}>Continue</Button>;
+  <Button controlSize="inherit">Inherited</Button>;<IconButton aria-label="Sized" controlSize="small">+</IconButton>;<Link href="/next" controlSize="large">Sized next</Link>;
+  // @ts-expect-error controlSize is a governed shared preset
+  <Button controlSize="tiny">Invalid</Button>;
   <ActionsScope policy={{...defaultActionPolicy, hover:'lift'}}/>;
   <ActionsScope policy={{...defaultActionPolicy,colours:{pressed:{primary:{inset:'accent.background'}}}}}/>;
   // @ts-expect-error Inset colours use semantic roles, never arbitrary HEX.

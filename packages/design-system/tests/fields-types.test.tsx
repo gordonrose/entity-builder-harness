@@ -5,6 +5,13 @@ const multiple:MultiSelectProps={label:'Plans',options:[{value:'studio',label:'S
 // @ts-expect-error multi-select values are arrays, not a single select string
 <MultiSelectSimple label="Plans" options={[]} value="studio"/>;
 import {TextInput,TextArea,Checkbox,RadioGroup,Select,SimpleSelect,SimpleSelectThumbnail,FieldsScope,defaultFieldPolicy,defaultTextAreaSettings,defaultDropdownSettings,type FieldPolicy,type SelectThumbnailSettings} from '../index.js';
+import {ControlSizingScope,type ControlSizeSelection} from '../index.js';
+const controlSize:ControlSizeSelection='inherit';
+<ControlSizingScope size="small"><TextInput label="Sized" controlSize={controlSize} size={30}/><TextArea label="Sized notes" controlSize="large"/><Checkbox label="Sized choice" controlSize="medium"/><RadioGroup name="sized" label="Sized radio" options={[]} controlSize="inherit"/><Select label="Sized native" options={[]} controlSize="small"/><SimpleSelect label="Sized custom" options={[]} controlSize="small"/><SimpleSelectThumbnail label="Sized image" options={[]} controlSize="small"/><MultiSelectSimple label="Sized multi" options={[]} controlSize="small"/><MultiSelectPanel label="Sized panel" options={[]} controlSize="small"/></ControlSizingScope>;
+// @ts-expect-error shared control sizes are foundation choices, not CSS lengths
+<TextInput label="Invalid scale" controlSize="2rem"/>;
+// @ts-expect-error a scope has no CSS escape or painted wrapper
+<ControlSizingScope style={{height:100}}><TextInput label="Unsafe"/></ControlSizingScope>;
 const thumbnail:SelectThumbnailSettings={lines:3,shape:'circle'};
 <FieldsScope policy={{...defaultFieldPolicy,dropdown:{...defaultDropdownSettings,thumbnail}}}><SimpleSelectThumbnail label="Workspace" options={[{value:'studio',label:'Studio',thumbnail:'/studio.jpg'}]} onValueChange={value=>value.toUpperCase()}/></FieldsScope>;
 // @ts-expect-error thumbnail options must supply an image source
@@ -110,3 +117,11 @@ void bad;
 <Select label="Mode" options={[]}>Other</Select>;
 // @ts-expect-error selection controls retain native semantics
 <Checkbox label="Updates" type="radio"/>;
+
+<Checkbox label="Select all" ref={input} indeterminate checked={false} onChange={event=>event.currentTarget.checked}/>;
+// @ts-expect-error mixed selection is a native boolean, not an ARIA string
+<Checkbox label="Select all" indeterminate="mixed"/>;
+// @ts-expect-error native mixed semantics are managed by the shared control
+<Checkbox label="Select all" aria-checked="mixed"/>;
+const mixedCheckbox:FieldPolicy={...defaultFieldPolicy,elements:{checkbox:{indicators:{checkboxMixed:'dash'}}}};
+void mixedCheckbox;

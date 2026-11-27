@@ -5,7 +5,7 @@
 #   version: 3
 #   status: active
 #   created_on: "2026-10-31"
-#   updated_on: "2026-11-15"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.package-candidates
 #   disciplines: [architecture, security, sre]
@@ -131,11 +131,15 @@ class PreparationDiagnostics(unittest.TestCase):
                     compiled = directory / (".cache/platform-shell-image-build" if kind == "platform-shell" else CANARY)
                     self.stub_exports(compiled)
                     if phase == "shim-directory":
-                        (compiled / "node_modules").write_text(CANARY)
+                        # Fail the named package, not whichever package happens
+                        # to sort first in the current workspace graph.
+                        blocker = compiled / "node_modules/@kanbien/core"
+                        blocker.parent.mkdir(parents=True)
+                        blocker.write_text(CANARY)
                     else:
                         blocker = compiled / "node_modules/@kanbien/core" / filename
                         blocker.mkdir(parents=True)
-                    location = {"package": "@kanbien/app-entity-smoke" if kind == "platform-shell" and phase == "shim-directory" else "@kanbien/core"}
+                    location = {"package": "@kanbien/core"}
                     if phase != "manifest-write":
                         location["export"] = "."
                     self.run_preparer(kind, directory, phase=phase, effect="earlier-writes-possible", location=location)

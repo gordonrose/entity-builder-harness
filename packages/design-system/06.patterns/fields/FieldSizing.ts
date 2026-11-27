@@ -1,10 +1,12 @@
 import {createContext,useContext,useLayoutEffect,useRef,type RefObject} from 'react';
 import type {FieldPolicy} from '../../fields.js';
+import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
 
 /** Layout owners explicitly register their own nodes; controls never discover them. */
 export const FieldBoxSizingContext=createContext<{box:RefObject<HTMLDivElement|null>;allocation:RefObject<HTMLDivElement|null>|null}|null>(null);
 
 export function useTextAreaSizing(policy:FieldPolicy,control:RefObject<HTMLTextAreaElement|null>|undefined,frame:RefObject<HTMLDivElement|null>,bodyRef:RefObject<HTMLDivElement|null>,onAllocationChange:(()=>void)|undefined){
+ const sizing=useControlSizing();
  const layout=useContext(FieldBoxSizingContext),boxRef=layout?.box,allocationRef=layout?.allocation;
  const notify=useRef(onAllocationChange);notify.current=onAllocationChange;
  const widthDefault=useRef<string|undefined>(undefined);
@@ -56,5 +58,5 @@ export function useTextAreaSizing(policy:FieldPolicy,control:RefObject<HTMLTextA
   };
   queueMicrotask(()=>{disconnect=connect();});
   return ()=>{active=false;disconnect?.();};
- },[control,frame,bodyRef,boxRef,allocationRef,policy.textarea?.width.unit,policy.textarea?.width.min,policy.textarea?.width.initial,policy.textarea?.width.max,policy.labelPlacement,policy.insetEdge]);
+ },[control,frame,bodyRef,boxRef,allocationRef,policy.textarea?.width.unit,policy.textarea?.width.min,policy.textarea?.width.initial,policy.textarea?.width.max,policy.labelPlacement,policy.insetEdge,policy.paddingInline,policy.sizes?.controlText,sizing?.metrics.fontSize,sizing?.metrics.lineHeight,sizing?.metrics.paddingInline,sizing?.metrics.paddingBlock]);
 }

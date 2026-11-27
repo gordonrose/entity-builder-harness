@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {SidePanel,SidePanelLayout,SurfacesScope,defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,shellPanelWidths,resolveShellLayout,shadowPresets} from '../index.js';
 import {sidePanelShell,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
+test('sixth and eighth docked fractions use selected minima rather than the old hidden floor',()=>{
+ for(const width of ['sixth','eighth'] as const){
+  const policy={...defaultSidePanelPolicy,width},layout=resolveShellLayout(sidePanelShell(policy,true));
+  assert.equal(layout.breakpoint,40);assert.equal(layout.policy.sideMinimum,'0rem');
+  const explicit=resolveShellLayout(sidePanelShell({...policy,widthLimits:{minimum:16,mainMinimum:24}},true));
+  assert.equal(explicit.breakpoint,width==='sixth'?96:128);
+ }
+});
 test('mobile panel presentation and heights are explicit and preserve legacy defaults',()=>{
+ const {heightLimits,...legacyDefault}=defaultSidePanelPolicy;void heightLimits;
  assert.deepEqual(panelPresentation(defaultSidePanelPolicy,true),{mode:'docked',height:'parent',mobile:undefined});
  assert.equal(panelPresentation({...defaultSidePanelPolicy,mode:'overlay'},true).height,'viewport');
- for(const mode of ['top-push','side-overlay','fullscreen-overlay'] as const){const policy=validateSurfaces({...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,height:'content',mobile:{mode,height:mode==='fullscreen-overlay'?'viewport':'content'}}}).panel!;assert.ok(Object.isFrozen(policy.mobile));assert.equal(panelPresentation(policy,false).height,'content');assert.equal(panelPresentation(policy,true).mode,mode==='top-push'?'docked':'overlay');assert.equal(panelPresentation(policy,true).mobile,mode);}
+ for(const mode of ['top-push','side-overlay','fullscreen-overlay'] as const){const policy=validateSurfaces({...defaultSurfacesPolicy,panel:{...legacyDefault,height:'content',mobile:{mode,height:mode==='fullscreen-overlay'?'viewport':'content'}}}).panel!;assert.ok(Object.isFrozen(policy.mobile));assert.equal(panelPresentation(policy,false).height,'content');assert.equal(panelPresentation(policy,true).mode,mode==='top-push'?'docked':'overlay');assert.equal(panelPresentation(policy,true).mobile,mode);}
  for(const panel of [{...defaultSidePanelPolicy,height:undefined},{...defaultSidePanelPolicy,height:'fixed'},{...defaultSidePanelPolicy,mobile:null},{...defaultSidePanelPolicy,mobile:{mode:'top-push',height:'parent'}},{...defaultSidePanelPolicy,mobile:{mode:'fullscreen-overlay',height:'content'}},{...defaultSidePanelPolicy,mobile:{mode:'side-overlay',height:'content',width:100}},{...defaultSidePanelPolicy,mobile:{mode:'unknown',height:'viewport'}}])assert.throws(()=>validateSurfaces({...defaultSurfacesPolicy,panel}),/surfaces.policy/);
 });
 test('mobile side width is optional, bounded, detached and side-overlay only',()=>{
@@ -28,7 +37,9 @@ test('panel policy is optional, closed and detached with existing width fraction
 });
 test('runtime panels use native landmarks and labelled native dialog with closed props',()=>{
  const html=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,panel:defaultSidePanelPolicy}}><SidePanelLayout open title="Properties" onOpenChange={()=>{}} panel={<p>Editable details</p>}><p>Main</p></SidePanelLayout></SurfacesScope>);assert.match(html,/data-ds-shell="side-panel"/);assert.match(html,/data-panel-mode="docked"/);assert.match(html,/<aside/);assert.match(html,/Close properties/);assert.match(html,/class="ds-side-panel-frame"/);assert.doesNotMatch(html,/class="ds-side-panel ds-shadow/);
- assert.match(html,/<h2[^>]+class="ds-type ds-heading ds-type--heading-3 ds-side-panel-title"[^>]+data-typography-role="heading-3"/);
+ assert.match(html,/<h2[^>]+class="ds-type ds-heading ds-type--heading-3 ds-panel-header-title"[^>]+data-typography-role="heading-3"/);
+ assert.match(html,/<div class="ds-side-panel-body ds-scrollbar--minor" role="region" aria-labelledby="[^"]+" tabindex="0">/);
+ assert.doesNotMatch(html,/ds-side-panel-body ds-scrollbar--major/);
  const modal=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,mode:'overlay'}}}><SidePanel open={false} title="Properties" onOpenChange={()=>{}}>Details</SidePanel></SurfacesScope>);assert.match(modal,/<dialog/);assert.match(modal,/aria-modal="true"/);assert.doesNotMatch(modal,/<dialog[^>]*\sopen[=\s>]/);
  const nonmodal=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,mode:'overlay-nonmodal'}}}><SidePanelLayout open title="Properties" onOpenChange={()=>{}} panel="Details">Main</SidePanelLayout></SurfacesScope>);assert.match(nonmodal,/<aside[^>]+data-panel-mode="overlay-nonmodal"/);assert.doesNotMatch(nonmodal,/aria-modal|<dialog/);
  for(const props of [{title:''},{title:'x'.repeat(121)},{open:'true'},{style:{color:'red'}},{onOpenChange:null}])assert.throws(()=>renderToStaticMarkup(<SidePanel open={false} title="Properties" onOpenChange={()=>{}} {...props as any}>Details</SidePanel>),/surfaces.policy/);

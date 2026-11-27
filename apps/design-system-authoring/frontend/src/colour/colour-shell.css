@@ -1,0 +1,8 @@
+.named-colours *,.named-colours *::before,.named-colours *::after {box-sizing:border-box;}
+.named-colours .colour-kicker {font-size:.7rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-colour-text-secondary);}
+.named-colours .colour-disclosure {border-block-start:1px solid var(--ds-colour-border-control);padding-block:1rem;margin-block-start:1rem;overflow-wrap:anywhere;font-size:.8rem;}
+.named-colours .colour-disclosure summary {font-weight:600;cursor:pointer;}
+.named-colours .colour-main {min-inline-size:0;padding:var(--ds-spacing-surface-inset);overflow-wrap:anywhere;scroll-margin-block-start:6rem;}
+.named-colours .colour-page-heading {display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-block-end:1.5rem;}
+.named-colours .colour-page-heading h1 {font-size:1.7rem;margin:0;}
+.named-colours .colour-page-heading>p {font-size:.8rem;color:var(--ds-colour-text-secondary);}

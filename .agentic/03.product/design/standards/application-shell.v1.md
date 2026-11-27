@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.standard.application-shell-v1
-version: 1
+version: 3
 status: active
 created_on: "2026-11-09"
-updated_on: "2026-11-09"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: application-shell
 disciplines: [frontend, architecture]
@@ -17,7 +17,44 @@ used_by:
 -->
 # Application shell v1
 
+## Page scroll boundary
+
+Shell policies optionally select scrollBoundary available-layout or viewport.
+Omission preserves legacy input/output and rendering; explicit values opt the
+main slot into an owned native scroll region. The shared scrollable-page default
+selects available-layout with no bars/sides or implicit readability minima.
+The setting is stored in settings.shells, not navigation appearance. Existing
+whole-document admission, capture, save, publication and readers retain it.
+
+Available-layout considers only attached surfaces whose actual animated bounds
+span the complete owning allocation on its device pixel grid. Floating/inset
+surfaces leave the native track full-height. Top/bottom bounds exclude the band
+through each participating surface, without summing overlapping heights. A shadow
+is not surface coverage. Viewport explicitly retains overlay/full-height scrolling.
+
+BarLayout reports explicit node references and attachment through ScrollLayoutScope;
+it never changes discovered ancestors. The layout owns the scrolling element,
+content frame and natural canvas. Only contiguous reserved space or a sticky
+bar's already-consumed leading content is trimmed. Unreserved unread content is
+not discarded. Stable nodes, coordinated offsets and disabled native anchoring
+avoid double compensation. Trigger distances use logical scroll coordinates,
+independent of boundary changes; geometry uses the original content allocation.
+The remaining native scroll region is registered with HeightLayoutScope so
+available-layout/available-container consumers see the actual reduced allocation.
+
+Current height and coverage are runtime measurements, never stored. The authoring
+preview and read-only entity-smoke example reuse ApplicationShell, not local
+scrollbar CSS or parallel execution machinery. Existing static shell bar slots
+already sit outside the main allocation and must not be subtracted a second time.
+
 ## Additive shell-v4: ordered panel bands
+
+V4 admits explicit zero main/side minima to disable a readability restriction.
+Current bounds are shared contract values: main 0–32rem, side 0–16rem. Component
+compositions supply their resolved limits instead of inventing renderer floors.
+Older v1-v3 bounds and stored values remain unchanged. Threshold resolution still
+uses the selected shared shell breakpoints; zero does not bypass track capacity,
+ordering, viewport constraints or required mobile/accessibility behaviour.
 
 V4 adds tertiary-panel and a panelOrder permutation containing primary-panel,
 secondary-panel and tertiary-panel exactly once, including omitted panels. Order

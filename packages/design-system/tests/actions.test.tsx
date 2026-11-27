@@ -6,6 +6,16 @@ import {resolveRuntimeColours,contrastRatio,colourRoles,type ColourRole,type Hex
 import {ColourScope} from '../04.providers/ColourScope.js';
 import {resolveActionInteraction, actionProcessingTypes} from '../index.js';
 import {ActionsScope, Button, IconButton, Link, defaultActionPolicy, actionHoverTypes, validateActions, actionVariables, compileActions, LayoutInputError} from '../index.js';
+import {actionFocusGeometry,actionFocusVariables} from '../action-policy.js';
+
+test('native actions use the same mandatory focus geometry with and without a scope',()=>{
+  assert.equal(actionFocusVariables['--ds-action-focus-width'],actionFocusGeometry.width+'px');
+  assert.equal(actionFocusVariables['--ds-action-focus-offset'],actionFocusGeometry.offset+'px');
+  for(const content of [<Button>Save</Button>,<Link href="/">Home</Link>,<ActionsScope><Button>Scoped</Button></ActionsScope>]){
+    const html=renderToStaticMarkup(content);
+    for(const [name,value] of Object.entries(actionFocusVariables))assert.ok(html.includes(name+':'+value));
+  }
+});
 
 test('action paint pairs the actual state surface with readable theme text without mutating the preset',()=>{
   const template=JSON.parse(readFileSync(new URL('../../../products/design-system-catalogue/design/design-one.settings.json',import.meta.url),'utf8'));

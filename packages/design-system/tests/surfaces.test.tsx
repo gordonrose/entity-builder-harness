@@ -1,4 +1,85 @@
 import test from 'node:test';
+import {defaultTooltipPolicy,validateTooltipPolicy,tooltipCapability,chooseTooltipPlacement,positionTooltip} from '@kanbien/design-system-contracts';
+import {Tooltip} from '../07.components/Tooltip/Tooltip.js';
+import {createTooltipSession} from '../07.components/Tooltip/session.js';
+test('tooltip interaction validates shared timing and coordinates a document browsing session',()=>{
+ assert.deepEqual(validateTooltipPolicy(defaultTooltipPolicy),{openDelay:1500,resetDelay:1500,closeDelay:150});
+ assert.deepEqual(Object.keys(tooltipCapability.settings).sort(),Object.keys(defaultTooltipPolicy).sort());
+ for(const bad of [null,{}, {...defaultTooltipPolicy,openDelay:'1500'}, {...defaultTooltipPolicy,resetDelay:-1},{...defaultTooltipPolicy,closeDelay:151},{...defaultTooltipPolicy,openDelay:NaN},{...defaultTooltipPolicy,extra:'PRIVATE_CANARY'}])assert.throws(()=>validateTooltipPolicy(bad),error=>error instanceof Error&&error.message==='surfaces.policy'&&!error.message.includes('PRIVATE_CANARY'));
+ let time=0,closed=0;const session=createTooltipSession(()=>time),first={},second={};
+ assert.equal(session.delay(1500),1500);session.activate(first,()=>{closed++;session.release(first,1500);});assert.equal(session.delay(1500),0);
+ session.activate(second,()=>{});assert.equal(closed,1);assert.equal(session.delay(1500),0);session.release(second,1500);
+ time=1499;assert.equal(session.delay(1500),0);time=1500;assert.equal(session.delay(1500),1500);
+ assert.equal(createTooltipSession(()=>time).delay(1500),1500);
+ assert.match(renderToStaticMarkup(<Tooltip description="Explains a property">Name</Tooltip>),/tabindex="0"/);
+ assert.throws(()=>renderToStaticMarkup(<Tooltip description=" ">Name</Tooltip>),/surfaces.policy/);
+});
+test('tooltip placement fits viewport edges and keeps the arrow aimed at its trigger',()=>{
+ const viewport={left:8,top:8,right:792,bottom:592};
+ for(const anchor of [{left:10,right:50,top:10,bottom:30},{left:750,right:790,top:560,bottom:590},{left:350,right:400,top:250,bottom:280}]){
+  const natural={width:240,height:140},placement=chooseTooltipPlacement(anchor,viewport,natural,8);
+  const bubble={width:Math.min(natural.width,placement.width),height:Math.min(natural.height,placement.height)};
+  const p=positionTooltip(anchor,viewport,bubble,placement.side,8);
+  assert.ok(p.x>=viewport.left&&p.y>=viewport.top);assert.ok(p.x+bubble.width<=viewport.right&&p.y+bubble.height<=viewport.bottom);
+  assert.ok(p.arrowX>=0&&p.arrowX<=bubble.width);assert.ok(p.arrowY>=0&&p.arrowY<=bubble.height);
+ }
+ const constrained=chooseTooltipPlacement({left:100,right:120,top:20,bottom:40},{left:0,right:200,top:0,bottom:100},{width:500,height:500},8);
+ assert.ok(constrained.width<=200&&constrained.height<=100);
+});
+import {TooltipSurface,defaultTooltipSurfacePolicy,validateTooltipSurfacePolicy,tooltipSurfaceCapability,tooltipSurfaceVariables,tooltipArrowSides,spacingValueCSS} from '../index.js';
+test('tooltip surface validates governed settings and preserves older documents',()=>{
+ const tooltip={...defaultTooltipSurfacePolicy,maxWidth:18,maxHeight:8,paddingInline:3 as const,border:'all' as const};
+ const policy=validateSurfaces({...defaultSurfacesPolicy,tooltip,scrollbars:{...defaultScrollbars,tooltip:{...defaultScrollbars.tooltip,thumb:'text.primary' as const}}});
+ assert.deepEqual(policy.tooltip,tooltip);assert.notEqual(policy.tooltip,tooltip);assert.ok(Object.isFrozen(policy.tooltip));
+ assert.deepEqual(Object.keys(tooltipSurfaceCapability.settings).sort(),Object.keys(defaultTooltipSurfacePolicy).sort());
+ assert.deepEqual(validateTooltipSurfacePolicy(tooltipSurfaceCapability.defaults),defaultTooltipSurfacePolicy);
+ const legacy={...defaultSurfacesPolicy,scrollbars:{major:defaultScrollbars.major,minor:defaultScrollbars.minor}};
+ assert.deepEqual(validateSurfaces(legacy),legacy);assert.equal(Object.hasOwn(validateSurfaces(legacy),'tooltip'),false);
+ assert.equal(Object.hasOwn(validateSurfaces(legacy).scrollbars!,'tooltip'),false);
+ assert.equal(surfacesVariables(legacy)['--ds-scrollbar-tooltip-width'],'thin');
+ const invalid=[null,undefined,{}, {...tooltip,maxWidth:7},{...tooltip,maxWidth:49},{...tooltip,maxWidth:NaN},{...tooltip,maxWidth:8.5},{...tooltip,maxHeight:3},{...tooltip,maxHeight:41},{...tooltip,maxHeight:Infinity},{...tooltip,colour:'PRIVATE_CANARY'},{...tooltip,textColour:'#ffffff'},{...tooltip,typography:'missing'},{...tooltip,paddingInline:10},{...tooltip,arrowSize:-1},{...tooltip,viewportInset:null},{...tooltip,radius:2},{...tooltip,border:'bottom'},{...tooltip,shadow:'new'},{...tooltip,scrollbar:'none'},{...tooltip,extra:true}];
+ for(const value of invalid)assert.throws(()=>validateSurfaces({...defaultSurfacesPolicy,tooltip:value}),error=>error instanceof Error&&error.message==='surfaces.policy'&&!error.message.includes('PRIVATE_CANARY'));
+ for(const value of [null,undefined,{...defaultScrollbars.tooltip,width:'none'}])assert.throws(()=>validateSurfaces({...legacy,scrollbars:{...legacy.scrollbars,tooltip:value}}),/surfaces.policy/);
+});
+test('tooltip surface consumes its selected policy and leaves the arrow outside overflow',()=>{
+ const tooltip={...defaultTooltipSurfacePolicy,maxWidth:18,maxHeight:8,typography:'caption' as const,paddingInline:3 as const,border:'all' as const,radius:'square' as const,scrollbar:'tooltip' as const};
+ const surfaces={...defaultSurfacesPolicy,tooltip,border:{...defaultSurfacesPolicy.border,width:3}};
+ const html=renderToStaticMarkup(<SurfacesScope policy={surfaces}><TooltipSurface scrollLabel="Additional information">A description</TooltipSurface></SurfacesScope>);
+ assert.match(html,/data-ds-surface="tooltip"/);assert.match(html,/--ds-tooltip-maximum-width:min\(100%, 18rem/);assert.match(html,/--ds-tooltip-maximum-height:max\(0px, min\(8rem/);
+ assert.ok(html.includes('--ds-tooltip-padding-inline:'+spacingValueCSS(3)));assert.match(html,/--ds-tooltip-border-width:var\(--ds-surface-border-width\)/);assert.match(html,/--ds-surface-border-width:3px/);
+ assert.ok(html.includes('--ds-tooltip-content-margin:'+spacingValueCSS(0)));
+ assert.match(html,/ds-type--caption ds-scrollbar--tooltip/);assert.match(html,/aria-label="Additional information" tabindex="0"/);assert.match(html,/A description<\/div><svg/);assert.doesNotMatch(html,/role="tooltip"|popover=/);
+ for(const side of tooltipArrowSides)assert.ok(tooltipSurfaceVariables(tooltip,side)['--ds-tooltip-arrow-transform']);
+ assert.throws(()=>renderToStaticMarkup(<TooltipSurface {...{style:{}} as any}>Bad</TooltipSurface>),/surfaces.policy/);
+ assert.throws(()=>tooltipSurfaceVariables(tooltip,'invalid' as any),/surfaces.policy/);
+ assert.match(renderToStaticMarkup(<ScrollArea label="Tooltip content" variant="tooltip">Text</ScrollArea>),/ds-scrollbar--tooltip/);
+});
+test('tooltip surface protects requested text in each theme without rewriting the request',()=>{
+ const tooltip={...defaultTooltipSurfacePolicy,colour:'accent.background' as const,textColour:'accent.background' as const};
+ for(const theme of ['light','dark','desert'] as const){
+  const roles=resolveComposerPreview('#EB7E00','#D4EAFF','#002E51',theme).roles;
+  const html=renderToStaticMarkup(<ColourContext.Provider value={roles}><SurfacesScope policy={{...defaultSurfacesPolicy,tooltip}}><TooltipSurface>Readable supporting text</TooltipSurface></SurfacesScope></ColourContext.Provider>);
+  const ink=html.match(/--ds-surface-ink:(#[\da-f]{6})/i)![1]!;
+  assert.ok(contrastRatio(ink,roles['accent.background'])>=4.5);
+  assert.equal(validateSurfaces({...defaultSurfacesPolicy,tooltip}).tooltip!.textColour,'accent.background');
+ }
+});
+import {PanelHeader,defaultPanelHeaderPolicy,defaultSidePanelPolicy,defaultSideMenuPanelPolicy} from '../index.js';
+import {PanelHeaderFrame} from '../06.patterns/PanelHeader/PanelHeader.js';
+test('shared panel header settings round-trip and reject unknown or malformed values',()=>{
+ const raw={...defaultSurfacesPolicy,panelHeader:{...defaultPanelHeaderPolicy,height:9 as const},panel:{...defaultSidePanelPolicy,showHeader:false},sideMenuPanel:{...defaultSideMenuPanelPolicy,showHeader:false},modal:{...defaultModalPolicy,showHeader:false}},p=validateSurfaces(raw);
+ assert.deepEqual(p,raw);assert.ok(Object.isFrozen(p.panelHeader));assert.notEqual(p.panelHeader,raw.panelHeader);
+ assert.equal(Object.hasOwn(validateSurfaces(defaultSurfacesPolicy),'panelHeader'),false);
+ for(const panelHeader of [null,undefined,{}, {...defaultPanelHeaderPolicy,colour:'PRIVATE_CANARY'},{...defaultPanelHeaderPolicy,textColour:'#FFFFFF'},{...defaultPanelHeaderPolicy,height:10},{...defaultPanelHeaderPolicy,height:'viewport'},{...defaultPanelHeaderPolicy,typography:'unknown'},{...defaultPanelHeaderPolicy,extra:true},{...defaultPanelHeaderPolicy,border:'unknown'},{...defaultPanelHeaderPolicy,border:null},{...defaultPanelHeaderPolicy,border:undefined}])assert.throws(()=>validateSurfaces({...raw,panelHeader}));
+ for(const part of ['panel','sideMenuPanel','modal'] as const)for(const showHeader of [undefined,null,'false',0])assert.throws(()=>validateSurfaces({...raw,[part]:{...raw[part],showHeader}}));
+});
+test('header consumes shared height and typography without removing dismissal',()=>{
+ const policy={...defaultSurfacesPolicy,panelHeader:{...defaultPanelHeaderPolicy,height:9 as const,typography:'heading-4' as const}};
+ const html=renderToStaticMarkup(<SurfacesScope policy={policy}><PanelHeader title="Details" onClose={()=>{}}/></SurfacesScope>);
+ assert.match(html,/--ds-panel-header-minimum:var\(--ds-space-9/);assert.match(html,/data-typography-role="heading-4"/);assert.match(html,/aria-label="Close details"/);
+ const hidden=renderToStaticMarkup(<SurfacesScope policy={policy}><PanelHeaderFrame title="Details" id="details-title" visible={false} onClose={()=>{}}/></SurfacesScope>);
+ assert.doesNotMatch(hidden,/<header|<button/);assert.match(hidden,/id="details-title"/);assert.match(hidden,/ds-panel-header-title--hidden/);
+});
 test('remaining surface spacing accepts governed roles and preserves legacy numeric recipes',()=>{
  const raw={...defaultSurfacesPolicy,menu:{padding:'surfaceInset' as const,gap:'controlGap' as const},panel:{width:'third' as const,side:'end' as const,mode:'docked' as const,padding:'surfaceInset' as const,gap:'contentGap' as const,tone:'raised' as const},modal:{...defaultModalPolicy,padding:'surfaceInset' as const,gap:'controlGap' as const},resizeBar:{...defaultResizeBarPolicy,gap:'captionGap' as const},divider:{...defaultSurfacesPolicy.divider,spacing:{surface:{before:'sectionGap' as const,after:'contentGap' as const},container:{before:4 as const,after:4 as const},menu:{before:2 as const,after:2 as const}}}};
  const p=validateSurfaces(raw),v=surfacesVariables(p);assert.deepEqual(p,raw);assert.deepEqual(validateSurfaces(p),p);
@@ -122,7 +203,7 @@ test('all surface colour offsets are closed optional integers and preserve role 
  });
 test('Dialog renders closed native semantics and safe isolated backdrop rules without caller styles',()=>{
  const html=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,modal:defaultModalPolicy}}><Dialog open={false} title="A task" description="One short purpose" onOpenChange={()=>{}} footer={<button>Done</button>}>Body</Dialog></SurfacesScope>);
- assert.match(html,/<dialog[^>]*aria-modal="true"/);assert.doesNotMatch(html,/<dialog[^>]*\sopen(?:=|\s|>)/);assert.match(html,/aria-labelledby=/);assert.match(html,/aria-describedby=/);assert.match(html,/ds-dialog-header/);assert.match(html,/ds-dialog-footer/);assert.match(html,/container-divider/);assert.match(html,/::backdrop\{background:#0000007a;/);assert.doesNotMatch(html,/<dialog[^>]*\stabindex=|z-index|opacity:0\.48/);assert.match(html,/role="region" aria-label="A task" tabindex="0"/);
+ assert.match(html,/<dialog[^>]*aria-modal="true"/);assert.doesNotMatch(html,/<dialog[^>]*\sopen(?:=|\s|>)/);assert.match(html,/aria-labelledby=/);assert.match(html,/aria-describedby=/);assert.match(html,/ds-panel-header/);assert.match(html,/ds-dialog-footer/);assert.match(html,/container-divider/);assert.match(html,/::backdrop\{background:#0000007a;/);assert.doesNotMatch(html,/<dialog[^>]*\stabindex=|z-index|opacity:0\.48/);assert.match(html,/role="region" aria-label="A task" tabindex="0"/);
  const plain=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,modal:{...defaultModalPolicy,dividers:false}}}><Dialog open={false} title="A task" onOpenChange={()=>{}} footer={false}>Body</Dialog></SurfacesScope>);assert.doesNotMatch(plain,/ds-dialog-footer|aria-describedby|container-divider/);
  for(const props of [{title:''},{title:'x'.repeat(121)},{description:''},{description:'x'.repeat(501)},{description:null},{open:'true'},{onOpenChange:null},{style:{color:'red'}},{dismissOnBackdrop:true},{nonce:''},{nonce:'x'.repeat(257)},{id:''}])assert.throws(()=>renderToStaticMarkup(<Dialog open={false} title="Task" onOpenChange={()=>{}} {...props as any}>Body</Dialog>),e=>e instanceof LayoutInputError&&e.message==='surfaces.policy');
 });
@@ -265,4 +346,17 @@ test('divider classes have independently bounded spacing and reject misplaced la
  const html=renderToStaticMarkup(<SurfacesScope policy={p}><Surface><Divider/><Divider variant="container"/><Divider variant="menu" effect="raised"/></Surface></SurfacesScope>);
  assert.match(html,/surface-divider/);assert.match(html,/container-divider/);assert.match(html,/menu-divider/);assert.match(html,/ds-shadow--contact/);assert.match(html,/--ds-divider-space-before:var\(--ds-divider-menu-space-before\)/);
  for(const node of [<Divider {...({variant:'unknown'} as any)}/>,<Divider {...({variant:'menu',label:'Not allowed'} as any)}/>,<Divider {...({variant:'container',label:'Not allowed'} as any)}/>])assert.throws(()=>renderToStaticMarkup(node),/surfaces.policy/);
+});
+
+test('header borders reuse shared edge settings and headerless modals provide footer dismissal',()=>{
+ for(const border of ['none','top','bottom','both','all'] as const){
+  const policy={...defaultSurfacesPolicy,panelHeader:{...defaultPanelHeaderPolicy,border},border:{...defaultSurfacesPolicy.border,width:3,style:'dashed' as const}};
+  const html=renderToStaticMarkup(<SurfacesScope policy={policy}><PanelHeader title="Border example"/></SurfacesScope>);
+  assert.match(html,/--ds-surface-border-width:3px/);assert.match(html,/--ds-surface-border-style:dashed/);
+  assert.ok(html.includes('--ds-surface-border-bottom-width:'+(border==='bottom'||border==='both'||border==='all'?'var(--ds-surface-border-width)':'0px')));
+ }
+ const {border,...oldHeader}=defaultPanelHeaderPolicy;void border;
+ assert.equal(Object.hasOwn(validateSurfaces({...defaultSurfacesPolicy,panelHeader:oldHeader}).panelHeader!,'border'),false);
+ const html=renderToStaticMarkup(<SurfacesScope policy={{...defaultSurfacesPolicy,modal:{...defaultModalPolicy,showHeader:false}}}><Dialog title="Headerless task" open onOpenChange={()=>{}}>Task body</Dialog></SurfacesScope>);
+ assert.doesNotMatch(html,/<header/);assert.match(html,/ds-panel-header-title--hidden/);assert.match(html,/<footer[^>]*class="ds-dialog-footer"[^>]*>.*aria-label="Close headerless task"/);
 });

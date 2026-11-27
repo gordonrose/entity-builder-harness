@@ -30,9 +30,13 @@ is unchanged; side-panel content owns its own landmark, avoiding duplicate
 nested complementary landmarks.
 
 [SidePanel.css](SidePanel.css) consumes shared border, spacing and palette pairs.
-Its title remains a semantic h2 and consumes the heading-3 typography role, just
-like Dialog. Changing that role updates the panel family/size/weight/leading;
-there is no panel-specific font-size override in the catalogue.
+Its header uses the shared [PanelHeader](../PanelHeader/PanelHeader.tsx), also
+used by Dialog and the side menu panel. `surfaces.panelHeader` selects its
+typography (heading-3 by default), colours, spacing, minimum height and border
+edges. Border width, style and colour inherit the shared Border foundation.
+The title remains a semantic h2; no catalogue CSS overrides its font size.
+`surfaces.panel.showHeader` defaults to true. False removes the whole visible
+header, its button and its layout row; an off-screen title preserves the name.
 The [surfaces policy](../../surfaces.ts) optionally adds SidePanelPolicy: width,
 logical side, mode, padding/gap steps and tone. defaultSidePanelPolicy is
 third/end/docked, surfaceInset/contentGap and raised tone (a colour role, not elevation).
@@ -107,8 +111,10 @@ chrome before cycling to the other panel edge; inert background controls never
 join that sequence. We do not intercept access to browser controls. See the
 [HTML focus rules](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation).
 Escape/cancel requests controlled closure. Clicking the
-backdrop does not discard work. Close is always a visible shared IconButton,
-with decorative glyph hidden from assistive technology and an explicit name.
+backdrop does not discard work. A visible header provides a shared IconButton
+with an accessible Close name. When the header is hidden, modal presentations
+provide a footer Close button. Nonmodal presentations have no replacement row;
+their external application controls and Escape remain available.
 
 Closing restores a connected trigger. Document scroll locking is reference
 counted and restores the prior inline value/priority; it is not an overflow
@@ -117,10 +123,13 @@ panel during mode changes or React StrictMode's effect replay. No entrance motio
 is introduced. Modern native dialog support is required; unsupported browsers
 are not silently given pretend modality.
 
-The [catalogue](../../../../apps/design-system-preview/src/pages/SpacingSurfacesPage.tsx)
+The [authoring catalogue](../../../../apps/design-system-authoring/frontend/src/pages/SpacingSurfacesPage.tsx)
 uses the Side panel section's real properties editor as the first consumer.
-Explicit Save/Reset/session and ZIP carry panel appearance/layout settings; open
-state, titles and content never save. Other existing editors migrate separately.
+Its explicit Save/Reset operations use the app's PostgreSQL-backed authoring API;
+publication creates a separately selected immutable version for consumers. Open
+state, titles and content never save. Legacy surfaces session/ZIP documents remain
+readable, but the current persisted panel is not included in the legacy ZIP export.
+Other existing editors migrate separately.
 The catalogue shows actual content on a shared Surface over surface.page. Its
 Design and inspection menu reuses the Layout Foundations viewport tool. In exact
 mode the panel uses its iframe document's media/focus/scroll context; native
@@ -143,15 +152,24 @@ height. Side-overlay is a native modal, with its width fraction/readability floo
 instead of automatically making every sheet full-width. Fullscreen-overlay is
 native modal and requires viewport height; contradictory values reject.
 Omission retains legacy stacking/full-width-modal rules. Explicit responsive
-choices and height save through the existing surfaces subset and ZIPs; current
-viewport and open state remain application-owned. The visible close header,
-body scrolling and native focus/scroll cleanup remain in every presentation.
-Panel bodies use the shared major native scrollbar treatment.
+choices and height remain valid in legacy surfaces subsets/ZIPs and the current
+persisted panel contract; current
+viewport and open state remain application-owned. Body scrolling and native
+focus/scroll cleanup remain in every presentation. Header visibility follows
+showHeader; a headerless modal retains its footer Close action.
+Panel bodies use the shared minor native scrollbar treatment. The labelled body
+can receive keyboard focus and owns panel scrolling; the shell side wrapper does
+not add a second scrollbar. Main content keeps its major scrollbar, and narrow
+shell stacking may scroll the combined workspace. Supply a definite parent
+allocation when the panel should scroll rather than grow with its content.
+In parent-height mode, stacked shell rows share that allocation instead of
+expanding to the panel form's full length. Each region can scroll; a short
+allocation retains the shell's readable row minimum and workspace scrolling.
 The package-root panelHeights and mobilePanelModes lists expose those closed
 choices from surfaces.ts for authoring UIs; they do not select behaviour themselves.
 
 See [contract tests](../../tests/side-panel.test.tsx),
-[browser tests](../../../../apps/design-system-preview/tests/side-panel.spec.ts),
+[connected browser proof](../../../../products/kanbien-platform/tests/design-authoring/panel-browser.test.ts),
 [surface governance](../../../../.agentic/03.product/design/standards/surfaces.v1.md)
 and the [execution plan](../../../../.agentic/03.product/design/plans/implementation/catalogue-foundations-and-controls.md).
 Keyboard/theme/reflow scans do not replace manual screen-reader, actual zoom,

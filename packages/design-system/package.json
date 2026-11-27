@@ -21,9 +21,10 @@
       "default": "./dist/compiler/index.js"
     },
     "./styles.css": "./styles.css",
-    "./bundles": {"types":"./dist/bundles/index.d.ts","default":"./dist/bundles/index.js"},
-    "./bundles/react": {"types":"./dist/bundles/Workspace.d.ts","default":"./dist/bundles/Workspace.js"},
-    "./bundles/styles.css": "./bundles/bundles.css",
+    "./bundles": {
+      "types": "./dist/bundles/index.d.ts",
+      "default": "./dist/bundles/index.js"
+    },
     "./colour": {
       "types": "./dist/colour/index.d.ts",
       "default": "./dist/colour/index.js"
@@ -49,9 +50,11 @@
   },
   "devDependencies": {
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
   },
   "dependencies": {
-    "fflate": "0.8.3"
+    "fflate": "0.8.3",
+    "@kanbien/design-system-contracts": "0.0.0"
   }
 }

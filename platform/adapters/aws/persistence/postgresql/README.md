@@ -145,3 +145,13 @@ query cancellation under a configured statement timeout. It injects a test-only 
 disposable loopback fixture has no trusted certificate. The public production
 pool constructor continues to require `verify-full` TLS; Stage 5 proves that
 live boundary.
+
+## Reusing an already-created driver pool
+
+The public `nodePoolAdapter` export forwards the existing adapter in
+`src/connection.ts`.
+It converts a `pg.Pool` to the provider-neutral pool interface; it does not create
+a pool, validate deployment settings or choose TLS/authentication. Local disposable
+proof composition uses it with its isolated loopback fixture. Production callers
+should continue through the existing checked connection/configuration path, not
+copy the local fixture's TLS setting.

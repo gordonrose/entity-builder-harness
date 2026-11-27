@@ -27,12 +27,80 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {TextInput,TextArea,Checkbox,RadioGroup,Select} from '../07.components/Fields/Fields.js';
 import {FieldsScope} from '../04.providers/FieldsScope.js';
 import {FieldGrid,FieldBox} from '../06.patterns/fields/FieldLayout.js';
-import {defaultFieldLayout,validateFieldLayout,fieldLayoutStyles} from '../field-layout.js';
-import {defaultFieldPolicy,validateFields,fieldVariables,compileFields,resolveFieldAppearance,resolveFieldColours,fieldStates,fieldColourParts,fieldSizeRanges,fieldMotionParts,fieldAnatomies,type FieldPolicy} from '../fields.js';
+import {defaultFieldLayout,validateFieldLayout,fieldLayoutStyles,fieldLabelColumnWidths,defaultFieldLabelColumnWidth,fieldLabelColumnVariables} from '../field-layout.js';
+import {FieldRow} from '../06.patterns/fields/FieldRow.js';
+import {defaultFieldPolicy,validateFields,fieldVariables,compileFields,fieldColourRequest,resolveFieldAppearance,resolveFieldColours,fieldStates,fieldColourParts,fieldSizeRanges,fieldMotionParts,fieldAnatomies,type FieldPolicy} from '../fields.js';
 import {colourRoles,type ColourRole,type HexColour} from '../01.tokens/colour-roles.js';
-import {defaultTextAreaSettings,defaultDropdownSettings,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint} from '../field-elements.js';
+import {defaultTextAreaSettings,defaultDropdownSettings,defaultDropdownPopupWidth,dropdownPopupWidthModes,dropdownPopupWidthRange,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint,dropdownOptionState} from '../field-elements.js';
 import {SimpleSelect,SimpleSelectThumbnail} from '../07.components/Fields/SimpleSelect.js';
 import {MultiSelectSimple,MultiSelectPanel} from '../07.components/Fields/MultiSelect.js';
+import {resolveSelectionPanel,validateSelectionPanelOverrides} from '../field-elements.js';
+import {defaultSidePanelPolicy} from '../surfaces.js';
+import {ControlSizingScope} from '../04.providers/ControlSizingScope.js';
+import {Button,IconButton,Link} from '../07.components/Actions/Actions.js';
+import {defaultControlSizingPolicy,controlSizes,resolveControlSizing} from '@kanbien/design-system-contracts/foundations';
+import {applyFieldControlSizing,fieldControlSizingVariables} from '../fields.js';
+
+test('shared control size scopes cover every control family and preserve unconfigured markup',()=>{
+ const choices=[{value:'one',label:'One'},{value:'two',label:'Two'}];
+ const controls=[<Button key="button">Action</Button>,<IconButton key="icon" aria-label="Add">+</IconButton>,<Link key="link" href="/next">Next</Link>,
+  <TextInput key="text" id="text" label="Text"/>,<TextArea key="area" id="area" label="Area"/>,<Checkbox key="check" id="check" label="Check"/>,
+  <RadioGroup key="radio" id="radio" name="radio" label="Radio" options={choices}/>,<Select key="native" id="native" label="Native" options={choices}/>,
+  <SimpleSelect key="simple" id="simple" label="Simple" options={choices}/>,<SimpleSelectThumbnail key="thumbnail" id="thumbnail" label="Thumbnail" options={choices.map(o=>({...o,thumbnail:'/sample.png'}))}/>,
+  <MultiSelectSimple key="multi" id="multi" label="Multi" options={choices}/>,<MultiSelectPanel key="panel" id="panel" label="Panel" options={choices}/>];
+ for(const control of controls){
+  const old=renderToStaticMarkup(control);assert.doesNotMatch(old,/data-ds-control-size|--ds-control-font-size|controlSize=/);
+  for(const size of controlSizes){
+   const html=renderToStaticMarkup(<ControlSizingScope size={size}>{control}</ControlSizingScope>),m=defaultControlSizingPolicy.presets[size];
+   assert.match(html,new RegExp('data-ds-control-size="'+size+'"'));
+   assert.match(html,new RegExp('--ds-control-font-size:'+m.fontSize+'rem'));
+   assert.match(html,new RegExp('--ds-control-height:'+m.height+'rem'));
+   assert.doesNotMatch(html,/controlSize=|data-ds-control-size="inherit"/);
+  }
+  assert.equal(renderToStaticMarkup(control),old);
+ }
+ const nested=renderToStaticMarkup(<ControlSizingScope size="small"><ControlSizingScope><TextInput id="nested" label="Nested"/></ControlSizingScope></ControlSizingScope>);
+ assert.match(nested,/data-ds-control-size="small"/);assert.doesNotMatch(nested,/data-ds-control-size="medium"/);
+ for(const [control,size]of [[<Button size="large">Legacy explicit</Button>,'large'],[<TextInput label="Own" controlSize="large"/>,'large'],[<Checkbox label="Own check" controlSize="medium"/>,'medium'],[<SimpleSelect label="Own select" controlSize="large" options={choices}/>,'large'],[<MultiSelectPanel label="Own panel" controlSize="large" options={choices}/>,'large']] as const){
+  const html=renderToStaticMarkup(<ControlSizingScope size="small">{control}</ControlSizingScope>),sizes=[...html.matchAll(/data-ds-control-size="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(sizes[0],size);
+  if(control.type===MultiSelectPanel)assert.match(html,/data-ds-control-size="large" data-ds-field-kind="checkbox"/);
+ }
+ assert.match(renderToStaticMarkup(<Button size="small" controlSize="large">Common choice wins</Button>),/data-ds-control-size="large"/);
+ for(const control of [<Button controlSize={'unknown' as never}>Bad</Button>,<TextInput label="Bad" controlSize={null as never}/>,<RadioGroup name="bad" label="Bad" options={choices} controlSize={'2rem' as never}/>,<SimpleSelect label="Bad" options={choices} controlSize={'tiny' as never}/>,<MultiSelectSimple label="Bad" options={choices} controlSize={false as never}/>])assert.throws(()=>renderToStaticMarkup(control),/surfaces.policy/);
+ assert.throws(()=>renderToStaticMarkup(<ControlSizingScope policy={null as never}><Button>Bad policy</Button></ControlSizingScope>),/surfaces.policy/);
+ assert.throws(()=>renderToStaticMarkup(<ControlSizingScope {...{style:{color:'red'}} as any}><Button>Bad scope</Button></ControlSizingScope>),/design.settings/);
+ for(const control of [<Button {...{style:{height:1}} as any}>Bad</Button>,<TextInput label="Bad" {...{style:{height:1}} as any}/>,<SimpleSelect label="Bad" options={choices} {...{style:{height:1}} as any}/>])assert.throws(()=>renderToStaticMarkup(<ControlSizingScope>{control}</ControlSizingScope>));
+});
+test('shared field size mapping counts shell chrome inside height and retains authored numeric overrides',()=>{
+ const small=resolveControlSizing('small'),base=resolveFieldAppearance(defaultFieldPolicy,'select');
+ const scoped=applyFieldControlSizing(base,small);
+ assert.deepEqual(scoped.sizes,{minHeight:2.25,choice:1,chevron:1.09375});
+ const inset=fieldControlSizingVariables({...scoped,insetEdge:true},small,'select',true);
+ assert.equal(inset['--ds-field-size-minHeight'],'1.625rem');
+ assert.equal(inset['--ds-field-size-paddingBlock'],'0.15625rem');
+ assert.equal(inset['--ds-control-height'],'2.25rem');
+ assert.equal(Object.hasOwn(defaultFieldPolicy,'sizes'),false);
+ const authored=applyFieldControlSizing(resolveFieldAppearance({...defaultFieldPolicy,paddingInline:'1.25rem',sizes:{minHeight:4,paddingBlock:.75,choice:2,controlText:1.25,chevron:1.5}},'text'),small);
+ assert.equal(authored.sizes?.minHeight,4);assert.equal(authored.sizes?.choice,2);assert.equal(authored.sizes?.controlText,1.25);
+ const variables=fieldControlSizingVariables(authored,small,'text');
+ assert.equal(variables['--ds-control-height'],'4rem');assert.equal(variables['--ds-field-size-paddingBlock'],'0.75rem');assert.equal(variables['--ds-field-padding-inline'],'1.25rem');
+ const html=renderToStaticMarkup(<ControlSizingScope size="small"><FieldsScope policy={{...defaultFieldPolicy,elements:{checkbox:{sizes:{choice:2}}}}}><Checkbox id="override-check" label="Override"/></FieldsScope></ControlSizingScope>);
+ assert.match(html,/--ds-field-size-choice:2rem/);assert.match(html,/data-ds-control-size="small"/);
+});
+test('selection panel overrides preserve inherited settings and reject unsupported layouts',()=>{
+ const legacy=validateDropdownSettings(defaultDropdownSettings);assert.equal(legacy.selectionPanel,undefined);
+ const base={...defaultSidePanelPolicy,width:'quarter' as const,side:'start' as const};
+ const inherited=resolveSelectionPanel(base);assert.equal(inherited.width,'quarter');assert.equal(inherited.side,'start');assert.equal(inherited.mode,'overlay');
+ const selectionPanel=validateSelectionPanelOverrides({width:'half',heightLimits:{minimum:'content',maximum:'viewport'},mobile:{mode:'side-overlay'},showHeader:false});
+ const settings=validateDropdownSettings({...legacy,selectionPanel});
+ assert.deepEqual(validateDropdownSettings(JSON.parse(JSON.stringify(settings))),settings);
+ const resolved=resolveSelectionPanel(base,settings.selectionPanel);assert.equal(resolved.width,'half');assert.equal(resolved.side,'start');assert.equal(resolved.showHeader,false);assert.equal(resolved.mobile?.mode,'side-overlay');assert.equal(base.width,'quarter');
+ for(const raw of [{mode:'docked'},{height:'viewport'},{mobile:{mode:'top-push'}},{mobile:{mode:'side-overlay',height:'content'}},{width:'not-a-width'},{showHeader:'yes'},{unknown:true},null])assert.throws(()=>validateSelectionPanelOverrides(raw));
+ assert.equal(resolveSelectionPanel({...base,width:'three-quarters' as const},selectionPanel).width,'half');
+ assert.equal(resolveSelectionPanel({...base,width:'three-quarters' as const},{}).width,'three-quarters');
+});
+import {dropdownVariables,dropdownOptionColours} from '../06.patterns/fields/dropdownVariables.js';
 test('multi-select settings are closed and portable while native values remain app data',()=>{
  const choices=[{value:'studio',label:'Studio',description:'A workspace'},{value:'team',label:'Team'},{value:'off',label:'Unavailable',disabled:true}];
  assert.equal(validateDropdownSettings(defaultDropdownSettings).multiSelect,undefined);
@@ -105,6 +173,29 @@ test('textarea dimensions validate ordered units, freeze settings and remain por
  const html=renderToStaticMarkup(<FieldsScope policy={policy}><TextArea label="Notes" name="notes" error="Write a note."/></FieldsScope>);assert.match(html,/<textarea/);assert.match(html,/aria-invalid="true"/);assert.match(html,/ds-scrollbar--minor/);
 });
 test('dropdown appearance is closed, detached, inherited and round trips without selections',()=>{
+ const {popupWidth:defaultWidth,...legacy}=defaultDropdownSettings;
+ assert.deepEqual(defaultWidth,{mode:'content',max:24});assert.ok(Object.isFrozen(defaultWidth));
+ assert.ok(Object.isFrozen(dropdownPopupWidthModes));assert.ok(Object.isFrozen(dropdownPopupWidthRange));
+ const inherited=validateDropdownSettings(legacy);assert.equal(Object.hasOwn(inherited,'popupWidth'),false);
+ assert.equal(dropdownVariables({...defaultFieldPolicy,dropdown:inherited},null)['--ds-dropdown-width-limit'],defaultDropdownPopupWidth.max+'rem');
+ for(const mode of dropdownPopupWidthModes)for(const max of [dropdownPopupWidthRange.minimum,defaultDropdownPopupWidth.max,dropdownPopupWidthRange.maximum]){
+  const source={mode,max},dropdown=validateDropdownSettings({...legacy,popupWidth:source});
+  assert.deepEqual(dropdown.popupWidth,source);assert.notEqual(dropdown.popupWidth,source);assert.ok(Object.isFrozen(dropdown.popupWidth));
+  const fields=validateFields({...defaultFieldPolicy,dropdown,elements:{select:{dropdown}}});
+  assert.deepEqual(validateFields(JSON.parse(JSON.stringify(fields))),fields);
+  const resolved=resolveFieldAppearance(fields,'select'),variables=dropdownVariables(resolved,null);
+  assert.equal(variables['--ds-dropdown-width-limit'],mode==='content'?max+'rem':'0rem');
+  assert.equal(variables['--ds-dropdown-width'],'max-content');
+  const choices=[{value:'one',label:'One'}];
+  for(const control of [<SimpleSelect label="Width example" options={choices}/>,<SimpleSelectThumbnail label="Width example" options={choices.map(o=>({...o,thumbnail:'/example.png'}))}/>,<MultiSelectSimple label="Width example" options={choices}/>,<MultiSelectPanel label="Width example" options={choices}/>]){
+   const html=renderToStaticMarkup(<FieldsScope policy={fields}>{control}</FieldsScope>);
+   assert.ok(html.includes('--ds-dropdown-width-limit:'+variables['--ds-dropdown-width-limit']));assert.ok(html.includes('--ds-dropdown-width:'+variables['--ds-dropdown-width']));
+  }
+ }
+ for(const popupWidth of [undefined,null,{}, {mode:'other',max:24},{mode:'content'}, {mode:'content',max:'24'}, {mode:'content',max:NaN},{mode:'content',max:Infinity},{mode:'content',max:24.5},{mode:'content',max:dropdownPopupWidthRange.minimum-1},{mode:'trigger',max:dropdownPopupWidthRange.maximum+1},{mode:'content',max:24,extra:true}]){
+  assert.throws(()=>validateDropdownSettings({...legacy,popupWidth}),/fields.policy/);
+  assert.throws(()=>validateFields({...defaultFieldPolicy,elements:{select:{dropdown:{...legacy,popupWidth}}}}),/fields.policy/);
+ }
  const dropdown=validateDropdownSettings({...defaultDropdownSettings,search:true,arrow:'triangle',searchHeader:{surface:'surface.section',surfaceSteps:-2},options:{hover:{surface:'accent.subtle',text:'accent.on-subtle',surfaceSteps:2,textSteps:-2}}});
  assert.ok(Object.isFrozen(dropdown.searchHeader));
  assert.equal(validateDropdownSettings(defaultDropdownSettings).searchHeader,undefined);
@@ -154,6 +245,29 @@ test('inset edges, independent text sizes and replacement labels share the porta
  for(const patch of [{insetEdge:undefined},{insetEdge:'yes'},{sizes:{placeholder:.5}},{sizes:{placeholder:Infinity}},{sizes:{insetGap:.6}},{sizes:{insetWidth:0}}])assert.throws(()=>validateFields({...p,...patch}),/fields.policy/);
 });
 test('field layout preserves old settings and validates shared spans and gaps independently of a catalogue',()=>{
+ assert.equal(defaultFieldLabelColumnWidth,'half');assert.ok(Object.isFrozen(fieldLabelColumnWidths));
+ assert.equal(Object.hasOwn(validateFields(defaultFieldPolicy),'labelColumnWidth'),false);
+ const expected={content:'fit-content(50%) minmax(0,1fr)',quarter:'minmax(0,6fr) minmax(0,18fr)',third:'minmax(0,8fr) minmax(0,16fr)',half:'minmax(0,12fr) minmax(0,12fr)'};
+ assert.equal(fieldVariables(defaultFieldPolicy)['--ds-field-label-columns'],expected.half);
+ for(const labelColumnWidth of fieldLabelColumnWidths){
+  const policy=validateFields({...defaultFieldPolicy,labelPlacement:'beside',labelColumnWidth,elements:{select:{labelColumnWidth:'half'}}});
+  assert.deepEqual(validateFields(JSON.parse(JSON.stringify(policy))),policy);assert.ok(Object.isFrozen(policy));
+  assert.equal(fieldVariables(policy,'text')['--ds-field-label-columns'],expected[labelColumnWidth]);
+  assert.equal(fieldVariables(policy,'select')['--ds-field-label-columns'],expected.half);
+  assert.ok(Object.isFrozen(fieldLabelColumnVariables(labelColumnWidth)));
+  const markup=renderToStaticMarkup(<FieldsScope policy={policy}><TextInput id="column-name" label="A longer field label"/><TextArea label="Notes"/><SimpleSelect label="Choices" options={[{value:'one',label:'One'}]}/><FieldRow label="Property"><SimpleSelect presentation="inline" label="Property value" options={[{value:'one',label:'One'}]}/></FieldRow></FieldsScope>);
+  assert.ok(markup.includes('--ds-field-label-columns:'+expected[labelColumnWidth]));assert.match(markup,/class="ds-field-label-host"/);assert.match(markup,/class="ds-field-row__label">Property/);assert.match(markup,/for="column-name"/);
+ }
+ for(const labelColumnWidth of [undefined,null,'full','12rem',1,{},false]){
+  assert.throws(()=>validateFields({...defaultFieldPolicy,labelColumnWidth}),/fields.policy/);
+  assert.throws(()=>validateFields({...defaultFieldPolicy,elements:{text:{labelColumnWidth}}}),/fields.policy/);
+ }
+ const choice=renderToStaticMarkup(<FieldsScope policy={{...defaultFieldPolicy,labelPlacement:'beside'}}><Checkbox label="Keep choice layout"/><RadioGroup name="column-radio" label="Keep radio layout" options={[{value:'one',label:'One'}]}/></FieldsScope>);
+ assert.doesNotMatch(choice,/ds-field-label-host/);
+ for(const labelPlacement of ['above','inside','notched','replacement'] as const)assert.doesNotMatch(renderToStaticMarkup(<FieldsScope policy={{...defaultFieldPolicy,labelPlacement}}><TextInput label="Unchanged label"/></FieldsScope>),/ds-field-label-host/);
+ assert.match(renderToStaticMarkup(<FieldsScope policy={{...defaultFieldPolicy,text:{labelPlacement:'beside'}}}><TextInput label="Construction fallback"/></FieldsScope>),/ds-field-label-host/);
+ assert.throws(()=>renderToStaticMarkup(<FieldRow label="No styles" {...{style:{}} as any}>Value</FieldRow>),/fields.props/);
+ assert.match(fieldLayoutStyles(),/@container ds-field-label \(max-width:24rem\)/);
  assert.equal(Object.hasOwn(validateFields(defaultFieldPolicy),'layout'),false);
  assert.deepEqual(defaultFieldLayout,{span:24,gap:'contentGap'});
  for(let span=1;span<=24;span++)assert.equal(validateFieldLayout({span,gap:'controlGap'}).span,span);
@@ -278,4 +392,48 @@ test('checked styling is optional, complete, theme-relative and nested scopes re
  assert.equal(fieldVariables(defaultFieldPolicy)['--ds-field-checked-surface'],'initial');
  assert.deepEqual(vars,fieldVariables(policy));assert.match(compileFields(policy),/--ds-field-checked-text:var\(--ds-colour-accent-foreground\)/);
  assert.match(renderToStaticMarkup(<FieldsScope policy={policy}><FieldsScope><Checkbox label="Notify"/></FieldsScope></FieldsScope>),/--ds-field-checked-surface:initial/);
+});
+
+test('checkbox mixed marks round-trip and inherit independently without saving sample selection',()=>{
+ const base={...defaultFieldPolicy,indicators:{checkbox:'cross' as const},sizes:{choice:1.5}};
+ const policy=validateFields({...base,elements:{checkbox:{sizes:{choice:2},radius:'0.125rem',indicators:{checkboxMixed:'square'}}}});
+ assert.deepEqual(validateFields(JSON.parse(JSON.stringify(policy))),policy);
+ assert.equal(resolveFieldAppearance(policy,'checkbox').indicators?.checkbox,'cross');
+ assert.equal(fieldVariables(policy,'checkbox')['--ds-field-checkbox-radius'],'0.125rem');
+ assert.equal(fieldVariables(policy,'checkbox')['--ds-field-size-choice'],'2rem');
+ assert.equal(fieldVariables(policy,'radio')['--ds-field-size-choice'],'1.5rem');
+ assert.notEqual(fieldVariables(policy,'checkbox')['--ds-field-symbol-checkboxMixed'],fieldVariables(base,'checkbox')['--ds-field-symbol-checkboxMixed']);
+ for(const checkboxMixed of ['tick',null,undefined,{},'url(x)'])assert.throws(()=>validateFields({...base,indicators:{checkboxMixed}}),/fields.policy/);
+ for(const props of [{indeterminate:'mixed'},{indeterminate:null},{checked:'yes'},{defaultChecked:1}])assert.throws(()=>renderToStaticMarkup(<Checkbox label="Selection" {...props as any}/>),/fields.props/);
+ const html=renderToStaticMarkup(<FieldsScope policy={{...policy,elements:{checkbox:{anatomy:{choice:'stroke'}}}}}><Checkbox id="mixed" label="Select all" indeterminate helperText="Some items selected"/></FieldsScope>);
+ assert.match(html,/type="checkbox"/);assert.match(html,/for="mixed"/);assert.match(html,/aria-describedby="mixed-help"/);
+ assert.match(html,/data-choice-mark="checked"/);assert.match(html,/data-choice-mark="mixed"/);
+ assert.doesNotMatch(html,/ indeterminate=/);
+ assert.deepEqual(fieldColourRequest(defaultFieldPolicy,'checked','indicator','checkbox'),fieldColourRequest(defaultFieldPolicy,'checked','text','checkbox'));
+});
+
+test('multi-select rows resolve one receiver without overriding shared Checkbox appearance',()=>{
+ const policy=validateFields({...defaultFieldPolicy,elements:{checkbox:{radius:'0.125rem',sizes:{choice:2},indicators:{checkbox:'cross'},colours:{rest:{label:'accent.background',helper:'accent.background'}}},select:{dropdown:{...defaultDropdownSettings,options:{checked:{surface:'text.primary',surfaceSteps:0,text:'text.primary',textSteps:0}}}}}});
+ const bytes=JSON.stringify(policy),select=resolveFieldAppearance(policy,'select');
+ const roles=Object.fromEntries(colourRoles.map(role=>[role,'#FFFFFF'])) as unknown as Record<ColourRole,HexColour>;roles['text.primary']='#111111';roles['accent.background']='#111111';
+ for(const state of ['rest','hover','checked','active','disabled'] as const){
+  const row=dropdownOptionColours(select,roles,state),variables=dropdownVariables(select,roles);
+  assert.equal(variables['--ds-dropdown-'+state+'-surface'],row.paint);
+  assert.equal(variables['--ds-dropdown-'+state+'-text'],row.text);
+  const checkbox=fieldVariables(policy,'checkbox',roles,row.paint);
+  assert.equal(checkbox['--ds-field-size-choice'],'2rem');assert.equal(checkbox['--ds-field-checkbox-radius'],'0.125rem');
+  assert.ok(resolveFieldColours(policy,roles,'rest',row.paint,'checkbox').label.meetsContrast);
+ }
+ const flags={disabled:false,pressed:false,selected:false,hovered:true};
+ assert.equal(dropdownOptionState(defaultDropdownSettings,flags),'hover');
+ assert.equal(dropdownOptionState(defaultDropdownSettings,{...flags,selected:true}),'checked');
+ assert.equal(dropdownOptionState({...defaultDropdownSettings,clickEffect:'fill'},{...flags,selected:true,pressed:true}),'active');
+ assert.equal(dropdownOptionState(defaultDropdownSettings,{...flags,disabled:true,selected:true,pressed:true}),'disabled');
+ assert.equal(dropdownOptionState({...defaultDropdownSettings,hoverEffect:'none'},flags),'rest');
+ for(const Control of [MultiSelectSimple,MultiSelectPanel]){
+  const html=renderToStaticMarkup(<FieldsScope policy={policy}><Control label="Pick" options={[{value:'one',label:'One',description:'Details'}]}/></FieldsScope>);
+  assert.match(html,/data-row-state="rest"/);assert.match(html,/type="checkbox"/);assert.match(html,/--ds-field-size-choice:2rem/);assert.match(html,/--ds-field-checkbox-radius:0.125rem/);
+  assert.doesNotMatch(html,/role="option"|role="menuitemcheckbox"/);
+ }
+ assert.equal(JSON.stringify(policy),bytes);
 });

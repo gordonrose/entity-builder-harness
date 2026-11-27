@@ -2,19 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {capabilityFamilies,capabilitiesByFamily,panelCapability,validatePanelSettings,type CapabilitySetting} from '../capabilities/index.js';
+import {capabilityFamilies,capabilitiesByFamily,panelCapability,validatePanelSettings,heightLimitCapability,type CapabilitySetting} from '../capabilities/index.js';
 import {defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,type SidePanelPolicy} from '../surfaces.js';
 import {SidePanel,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
 import {SurfacesScope} from '../04.providers/SurfacesScope.js';
 import {LayoutInputError} from '../validation.js';
 import {colourToneStepRange,adjustColourTone} from '../colour/tones.js';
+import {validatePanelPolicy,PanelPolicyError} from '@kanbien/design-system-contracts';
+
+test('the renderer and discovery entry use the same shared server-safe admission function',()=>{
+ assert.equal(validatePanelSettings,validatePanelPolicy);
+ assert.throws(()=>validateSurfaces({...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,width:'SENSITIVE_CANARY'}}),cause=>{
+  assert.ok(cause instanceof PanelPolicyError);assert.deepEqual(cause.issues[0]!.path,['width']);return true;
+ });
+});
 
 const complete={...defaultSidePanelPolicy,colour:'accent.background',toneSteps:-2,height:'content',mobile:{mode:'side-overlay',height:'viewport',widthPercent:80}} as const satisfies SidePanelPolicy;
+const {heightLimits:modernHeightLimits,...legacyDefault}=defaultSidePanelPolicy;void modernHeightLimits;
 const rejected=(value:unknown)=>assert.throws(()=>validatePanelSettings(value),error=>error instanceof LayoutInputError&&error.message==='surfaces.policy');
 
 test('family discovery exposes only the implemented panel and immutable serialisable data',()=>{
  assert.deepEqual(Object.keys(capabilitiesByFamily),capabilityFamilies);
- assert.deepEqual(capabilitiesByFamily.layout,[]);assert.deepEqual(capabilitiesByFamily['form-controls'],[]);
+ assert.deepEqual(capabilitiesByFamily.layout,[heightLimitCapability]);assert.deepEqual(capabilitiesByFamily['form-controls'],[]);
  assert.equal(capabilitiesByFamily['surfaces-and-spaces'][0],panelCapability);
  assert.equal(panelCapability.id,'surface.side-panel');assert.equal(panelCapability.version,1);assert.equal(panelCapability.status,'pilot');
  assert.deepEqual(JSON.parse(JSON.stringify(panelCapability)),panelCapability);
@@ -27,7 +36,7 @@ test('description covers all current editable fields, nested fields and required
  assert.deepEqual(Object.keys(panelCapability.settings).sort(),Object.keys(complete).sort());
  assert.deepEqual(Object.keys(panelCapability.settings.mobile.settings).sort(),Object.keys(complete.mobile).sort());
  for(const [key,description] of Object.entries(panelCapability.settings)){
-  assert.ok(description.description.length>10);assert.equal(description.variantOverride,true);
+  assert.ok(description.description.length>10);assert.equal(description.variantOverride,key!=='height');
   if(description.required)assert.ok(Object.hasOwn(defaultSidePanelPolicy,key));
  }
  assert.deepEqual(validatePanelSettings(defaultSidePanelPolicy),defaultSidePanelPolicy);
@@ -37,7 +46,7 @@ test('description covers all current editable fields, nested fields and required
 test('every advertised top-level choice passes owner admission; invented choices fail',()=>{
  for(const [key,description] of Object.entries(panelCapability.settings) as [keyof SidePanelPolicy,CapabilitySetting][]){
   if(description.kind!=='choice')continue;
-  for(const value of description.values)assert.equal(validatePanelSettings({...defaultSidePanelPolicy,[key]:value})[key],value,key);
+  for(const value of description.values)assert.equal(validatePanelSettings({...key==='height'?legacyDefault:defaultSidePanelPolicy,[key]:value})[key],value,key);
   rejected({...defaultSidePanelPolicy,[key]:'PRIVATE_CANARY'});
  }
  for(const key of ['colour','height','toneSteps','mobile'])rejected({...defaultSidePanelPolicy,[key]:undefined});
@@ -56,7 +65,7 @@ test('tone steps share the colour owner bounds and reject fractional or nonfinit
 test('mobile choices and conditional rules match actual presentation without new behaviours',()=>{
  const settings=panelCapability.settings.mobile.settings;
  for(const mode of settings.mode.values)for(const height of settings.height.values){
-  const input={...defaultSidePanelPolicy,mobile:{mode,height}};
+  const input={...legacyDefault,mobile:{mode,height}};
   if(mode==='fullscreen-overlay'&&height!=='viewport'){rejected(input);continue;}
   const policy=validatePanelSettings(input),presentation=panelPresentation(policy,true);
   assert.equal(presentation.mode,mode==='top-push'?'docked':'overlay');

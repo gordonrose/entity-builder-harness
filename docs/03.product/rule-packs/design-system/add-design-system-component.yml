@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.architecture.rule-packs.add-design-system-component
-#   version: 2
+#   version: 3
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-11-21"
+#   updated_on: "2026-11-27"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -22,7 +22,7 @@
 #     path: .agentic/01.harness/workflows/change-harness.md
 id: pack.add-design-system-component
 title: Add or modify a design-system component
-version: 2
+version: 3
 status: active
 
 description: >
@@ -103,7 +103,7 @@ agent_steps:
 must_not:
   - "Do not create a design-label-specific React component fork for a visual difference."
   - "Do not let builder tokens mutate React components at runtime."
-  - "Do not hardcode brand values in React components."
+  - "Follow mandatory component value ownership at .agentic/03.product/design/standards/capability-authoring.v1.md#mandatory-ownership-of-component-values; its scope includes all presentation values, not only brand values or React source."
   - "Do not make components import raw token JSON files to compute visual decisions."
   - "Do not put product behavior, routing, permissions, analytics, data fetching, domain objects, tenant-specific logic, or hardcoded product copy in the design-system component."
   - "Do not use divs or spans where native HTML elements provide required accessibility behavior."

@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.standard.product-owned-designs-v1
-version: 4
+version: 5
 status: active
 created_on: "2026-11-07"
 updated_on: "2026-11-22"
@@ -16,6 +16,8 @@ used_by:
   path: .agentic/03.product/design/workflows/implement-product-designs.md
 -->
 # Product-owned designs v1
+
+Current application status (2026-11-22): the catalogue UI in `apps/design-system-authoring/frontend` and its `products/design-system-catalogue/frontend` bootstrap have been restored at the user’s request. The brochure remains retired. Preview-only routes and checks apply again; brochure transfer/deployment claims remain historical. See the [recovery record](../plans/migration/retire-brochure-and-preview-apps.md).
 
 The [colour standard](colour-foundations.v1.md) specializes the earlier colourless
 boundary below: product design v2 supports selected compiled light-theme colours.
@@ -45,14 +47,11 @@ auxiliary text, or permission to restore files over live work.
   only on shared design-system maths/contracts, never design-catalogue or apps.
   Design-specific direction/theme recipes remain in design-catalogue. Its old
   classifier/palette public APIs delegate to colour-catalogue, without copies.
-- apps/design-system-preview owns the composer and named-colour browser under
-  src/colour, lazy-loaded at /colour and /colour/named-colours. These authoring
-  pages use public colour-catalogue APIs. Its /showcase applies the saved palette
-  with catalogue typography and layout choices. The brochure is a separate
-  product consumer with no catalogue dependency or colour-editing routes.
-  No cross-app session synchronization is implied. The separate colour-preview
-  app, product entry and reference-palette UI remain retired and archived; the
-  shared catalogue data, licences, classifier and offline palette APIs remain.
+- The former composer, named-colour browser, preview and brochure applications
+  are retired. Shared catalogue data, licences, classifier and offline palette
+  APIs remain. A future authoring app must explicitly compose those public APIs
+  and the shared renderers through the agreed feature boundary; no existing
+  browser routes or cross-app session synchronization remain available.
 
 - packages/design-system owns domain-neutral rendering, semantic contracts,
   generic compilation and a registry-injected provider. Its browser entry point
@@ -67,8 +66,9 @@ auxiliary text, or permission to restore files over live work.
   Build-time tools may consult the catalogue; emitted browser definitions must
   contain only selected design metadata and required font faces, not assessments
   or the entire recipe catalogue. No handwritten generated outputs.
-- products/design-system-catalogue composes the existing preview app and its
-  catalogue configuration. products/kanbien-platform composes the brochure.
+- products/design-system-catalogue owns the restored catalogue browser bootstrap
+  and its selected configuration fixtures. products/kanbien-platform retains
+  selected design assets and its server; the brochure bootstrap remains removed.
 - apps own page content, state and inspection chrome. Public browser app modules
   receive product configuration; they do not import their product composition
   root. Product-owned HTML/browser bootstrap supplies that configuration.

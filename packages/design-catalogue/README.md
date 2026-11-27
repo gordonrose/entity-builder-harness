@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.catalogue-package.readme
-version: 5
+version: 6
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-18"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -18,10 +18,14 @@ used_by:
 
 # Design authoring catalogue
 
+Catalogue UI restored (2026-11-22): `apps/design-system-authoring/frontend` again hosts the
+catalogue pages through `products/design-system-catalogue/frontend`. Start with
+`npm run design:dev`. The brochure remains removed; shared APIs/data are unchanged.
+
 For named, reproducible three-colour suggestions by category, feeling, era and
 occasion, see the [catalogue palette generator](../colour-catalogue/colour/palettes/README.md).
-It is separate from existing product colour recipes. Run `npm run design:palettes:preview`
-from the repository root to build its index and open the comparison page.
+It is separate from existing product colour recipes. The restored catalogue UI provides the browser composer; the palette data
+and CLI also remain available.
 
 ## Named-colour reference collection
 
@@ -338,8 +342,6 @@ Run from the repository root:
 ```bash
 npm run design:tokens
 npm run design:check
-npm run design:preview:build
-npm run design:dev
 ```
 
 The first command maintains fifteen generated artifacts from validated sources,
@@ -348,18 +350,14 @@ updating only changed outputs.
 type-checks and tests shared rendering only. The catalogue's own focused
 generation/build/boundary proof is `bash scripts/03.product/design/check-catalogue/script.sh`.
 
-`design:dev` starts the catalogue product on port 5185. It does not rebuild
-dependencies or regenerate tokens. Build shared rendering and the catalogue
-before first use, as shown in the product guide.
-To rebuild JS/declarations as package source changes, use a second terminal:
+To rebuild JS/declarations as package source changes:
 
 ```bash
 npm run watch --workspace @kanbien/design-catalogue
 ```
 
-After token-source changes, regenerate explicitly. The preview receives generated
-CSS changes through the public stylesheet. See the
-[preview guide](../../apps/design-system-preview/README.md) for browser commands.
+After token-source changes, regenerate explicitly. Consumers use the generated
+public stylesheet. The restored preview application hosts the catalogue editing screens.
 
 ## Files and responsibilities
 
@@ -670,7 +668,7 @@ are separate, described below. The ten earlier font/layout outputs stay unchange
 
 The internal art-direction regression fixture consumes this metadata and shows
 nine explicitly labelled old comparisons and ten uncalibrated comparison states.
-The [public review page](../../apps/design-system-preview/README.md#art-direction-review)
+The public review page (catalogue UI example)
 instead uses the separately authored calibrations below for all nineteen
 directions. Neither mode saves approval or certifies a viewer's perception.
 
@@ -746,12 +744,12 @@ Unsupported styles/weights, decorative functional faces, unsafe prose, missing
 anchors and wrong brief revisions fail before output writes with fixed
 calibration.shape/reference/capability or existing source/token errors.
 
-The [preview guide](../../apps/design-system-preview/README.md#art-direction-review)
+The preview guide (catalogue UI example)
 explains proposed-versus-legacy mode, actual font readiness and review questions.
 [Unit tests](tests/calibration.test.tsx) cover the contract, complete deterministic
 scopes, public guards and failure-before-write. Actual fonts, loading fallback,
 scope isolation and narrow/enlarged behaviour have
-[browser consumers](../../apps/design-system-preview/tests/calibration.spec.ts).
+browser consumers (catalogue UI example).
 These checks do not certify visual fit, accessibility or multilingual support.
 
 ## Layout details and limits
@@ -843,7 +841,7 @@ the existing catalogue and asset builder.
 
 [Focused curation tests](tests/font-curation.test.tsx) and
 [calibration tests](tests/calibration.test.tsx) exercise source/provider constraints.
-The [browser expansion cases](../../apps/design-system-preview/tests/font-expansion.spec.ts)
+The browser expansion cases (catalogue UI example)
 check the generated selections and actual delivery of the forty earlier additions.
 Execution results and still-open human acceptance belong to the
 [tracker](../../.agentic/03.product/design/plans/implementation/brand-art-direction-v1.md).
@@ -968,7 +966,7 @@ their historical curated approvals, not retrospectively claimed new evidence.
 The [tests](tests/font-candidates.test.ts) cover all endpoint/role requests,
 safe failures, stale/native/restricted exclusions, independent scores and exact
 preservation of all 57 previous recipes. The
-[browser cases](../../apps/design-system-preview/tests/font-candidates.spec.ts)
+browser cases (catalogue UI example)
 check controls and actual new paired rendering/captures, not audience accuracy.
 
 ### Optional outline measurements

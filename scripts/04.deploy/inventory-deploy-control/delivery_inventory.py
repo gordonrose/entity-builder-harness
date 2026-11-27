@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.compiler.delivery-inventory
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-21"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.declaration-coverage
 #   disciplines: [architecture, sre]
@@ -31,7 +31,10 @@ import yaml
 
 sys.dont_write_bytecode = True
 SKIP = {'.git', 'node_modules', '__pycache__', '.cache', 'artifacts', 'dist', 'build', 'commitLogs'}
-PATH = re.compile(r'(?<![A-Za-z0-9_.-])(?:\.github|\.agentic|infra|scripts|platform|packages|products|apps)/[A-Za-z0-9_./-]+')
+REFERENCE_ROOTS = ('.github', '.agentic', 'infra', 'scripts', 'platform', 'packages', 'products', 'apps')
+LOCAL_SUFFIXES = ('yml', 'yaml', 'py', 'sh', 'mjs')
+PATH = re.compile(r'(?<![A-Za-z0-9_.-])(?:' + '|'.join(map(re.escape, REFERENCE_ROOTS)) + r')/[A-Za-z0-9_./-]+')
+LOCAL_PATH = re.compile(r'(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:' + '|'.join(LOCAL_SUFFIXES) + r')\b')
 
 class Loader(getattr(yaml, 'CSafeLoader', yaml.SafeLoader)):
     pass
@@ -152,13 +155,12 @@ def repository_ci_findings(root, documents, catalog):
         if selected.get('env') != {'BASE_SHA': '${{ github.event.pull_request.base.sha }}', 'HEAD_SHA': '${{ github.sha }}'}: raise ValueError('ci-diff-identity-substituted')
         installs = [i for i, step in enumerate(steps) if 'npm ci' in step.get('run', '')]
         if len(installs) != 1 or not inventory < installs[0] < regression < selector: raise ValueError('ci-stage-order-invalid')
-        if (root / 'packages/design-system/package.json').is_file() and (root / 'apps/design-system-preview/package.json').is_file():
+        if (root / 'packages/design-system/package.json').is_file():
             compile_design, _ = guard.protected_step(steps, 'Compile design-system dependency', [['npm', 'run', 'build', '--workspace', '@kanbien/design-system']])
-            browser, _ = guard.protected_step(steps, 'Install matching Chromium for local proof', [['npx', '--no-install', 'playwright', 'install', '--with-deps', 'chromium']])
-            if not installs[0] < compile_design < browser < regression: raise ValueError('ci-design-preparation-order-invalid')
+            if not installs[0] < compile_design < regression: raise ValueError('ci-design-preparation-order-invalid')
             if (root / 'packages/design-catalogue/package.json').is_file():
                 compile_catalogue, _ = guard.protected_step(steps, 'Compile design-catalogue dependency', [['npm', 'run', 'build', '--workspace', '@kanbien/design-catalogue']])
-                if not compile_design < compile_catalogue < browser: raise ValueError('ci-catalogue-preparation-order-invalid')
+                if not compile_design < compile_catalogue < regression: raise ValueError('ci-catalogue-preparation-order-invalid')
         for index, step in enumerate(steps):
             if index < inventory and re.search(r'(?:npm|docker|aws|podman|kubectl|terraform)\s', step.get('run', '')): raise ValueError('ci-consequence-before-inventory')
     except (KeyError, TypeError, ValueError) as error:
@@ -362,9 +364,14 @@ def report(root, source_revision=None, *, routes_only=False):
     declared = set()
     references = {}
     for source, body in bodies.items():
-        references[source] = {match.rstrip('.') for match in PATH.findall(body)}
+        # Still inspect every source and retain every hash. A rooted match
+        # cannot exist when none of the matcher's literal prefixes occurs.
+        references[source] = {match.rstrip('.') for match in PATH.findall(body)} if any(prefix + '/' in body for prefix in REFERENCE_ROOTS) else set()
         # Provider compositions and wrappers commonly use paths relative to themselves.
-        for local in re.findall(r'(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:yml|yaml|py|sh|mjs)\b', body):
+        # This is only a necessary-condition shortcut: keep the same matcher
+        # whenever a match is possible, including inside data documents.
+        local_paths = LOCAL_PATH.findall(body) if any('.' + suffix in body for suffix in LOCAL_SUFFIXES) else ()
+        for local in local_paths:
             candidate = (root / source).parent / local
             if candidate.is_file() and candidate.resolve().is_relative_to(root):
                 references[source].add(candidate.resolve().relative_to(root).as_posix())

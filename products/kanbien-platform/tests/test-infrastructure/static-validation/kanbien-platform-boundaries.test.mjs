@@ -13,7 +13,7 @@ const importSpecifierPatterns = [
   /\bexport\s+(?:type\s+)?[^"']*?\s+from\s+["']([^"']+)["']/g,
   /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g,
 ];
-const allowedSourceImportPattern = /^@kanbien\/app-(?:platform-smoke|entity-smoke)$/;
+const allowedSourceImportPattern = /^@kanbien\/(?:app-(?:platform-smoke|entity-smoke|design-system-authoring)|platform-designs)$/;
 for (const appRoot of ["@kanbien/app-platform-smoke", "@kanbien/app-entity-smoke"]) {
   assert.equal(allowedSourceImportPattern.test(appRoot), true, "declared public app roots are permitted");
 }
@@ -54,12 +54,7 @@ assert.equal(packageJson.dependencies?.["@kanbien/app-entity-smoke"], "0.0.0", "
 assert.equal(packageJson.dependencies?.["@kanbien/platform-server"], undefined, "product production dependencies must not include platform/server");
 assert.equal(packageJson.dependencies?.["@kanbien/platform-workers"], undefined, "product production dependencies must not include platform/workers");
 assert.deepEqual(Object.keys(packageJson.exports), ["."], "Node product owns only its server public export");
-assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ["@kanbien/app-entity-smoke", "@kanbien/app-platform-smoke", "@kanbien/platform-contracts"], "browser assembly and fonts must not enter Node runtime dependencies");
-const frontendPackage = JSON.parse(await readFile(path.join(packageRoot, "frontend/package.json"), "utf8"));
-assert.equal(frontendPackage.name, "@kanbien/product-kanbien-platform-frontend");
-assert.equal(frontendPackage.exports["./brochure"], "./brochure/main.tsx");
-assert.equal(frontendPackage.dependencies["@kanbien/product-kanbien-platform-design"], "0.0.0");
-assert.equal(frontendPackage.dependencies["@kanbien/app-design-system-brochure"], "0.0.0");
+assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ["@kanbien/app-design-system-authoring", "@kanbien/app-entity-smoke", "@kanbien/app-platform-smoke", "@kanbien/platform-contracts", "@kanbien/platform-designs"], "browser assembly and fonts must not enter Node runtime dependencies");
 
 const sourceFiles = (await walk(srcRoot)).filter((file) => file.endsWith(".ts"));
 assert.ok(sourceFiles.length > 0, "products/kanbien-platform should expose source files");

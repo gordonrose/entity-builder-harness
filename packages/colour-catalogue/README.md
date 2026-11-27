@@ -1,5 +1,9 @@
 # Colour catalogue
 
+Catalogue UI restored (2026-11-22): `apps/design-system-authoring/frontend` again hosts the
+catalogue pages through `products/design-system-catalogue/frontend`. Start with
+`npm run design:dev`. The brochure remains removed; shared APIs/data are unchanged.
+
 Given a HEX value such as `#EB7E00`, this package can classify its colour qualities
 and supply candidates for palette experiments. It owns the named-colour dataset,
 classification rules and palette-generation logic independently of font/layout
@@ -29,10 +33,8 @@ demand rather than importing the full dataset with the functions.
 ## Commands and consumers
 
 From the repository root, `npm run colour:catalogue:build` emits the public JS
-and types. `npm run colour:dev` now starts the [preview colour pages](../../apps/design-system-preview/README.md).
-Data/CLI `design:named-colours:*` and `design:palettes:*` commands still target this
-package; browser commands now exercise preview browsing and session palette saving.
-`npm test --workspace @kanbien/colour-catalogue` runs its focused unit tests.
+and types. Data/CLI `design:named-colours:*` and retained `design:palettes:*`
+commands target this package. The catalogue browser UI is restored; start it with `npm run design:dev`. `npm test --workspace @kanbien/colour-catalogue` runs its unit tests.
 
 `design-catalogue` retains its direction/theme recipes and product compiler; its
 old colour classification/palette exports delegate here for compatibility.
@@ -119,7 +121,7 @@ expression such as url(example) fails HEX validation before reaching a swatch.
 The scored method below replaces the old ordered hard buckets. The reader still
 accepts their exact versioned descriptor for migration, not for new generation.
 
-The lazy [NamedColoursPage](../../apps/design-system-preview/src/colour/NamedColoursPage.tsx)
+The lazy NamedColoursPage (catalogue UI example)
 fetches the compact local index only when /colour/named-colours is visited,
 validates it before applying swatches, and initially renders96 cards. Scrolling
 near the end appends another96; Load more colours provides a keyboard fallback
@@ -147,7 +149,7 @@ manually; no automatic copy or deprecated fallback is attempted.
 
 The [named-colour tests](tests/named-colours.test.ts) prove exact row retention,
 hashes/freshness, all eleven buckets, canonical examples, parsing and rejection.
-The [browser tests](../../apps/design-system-preview/tests/named-colours.spec.ts)
+The browser tests (catalogue UI example)
 cover combined tone/search/category filters, lightness sorting, cumulative
 scroll batches, keyboard loading without an observer, complete download, retry and
 narrow text growth. Commands are design:named-colours:check and

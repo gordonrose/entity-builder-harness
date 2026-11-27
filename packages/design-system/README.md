@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.package.readme
-version: 2
+version: 3
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -17,6 +17,10 @@ used_by:
 -->
 
 # Shared design-system rendering
+
+Catalogue UI restored (2026-11-22): `apps/design-system-authoring/frontend` again hosts the
+catalogue pages through `products/design-system-catalogue/frontend`. Start with
+`npm run design:dev`. The brochure remains removed; shared APIs/data are unchanged.
 
 For machine-readable controls and fixed boundaries grouped as Layout, Surfaces &
 Spaces and Form Controls, see the [capability guide](capabilities/README.md).
@@ -148,7 +152,7 @@ visual depth; they do not change stacking order,
 focus, overlay behavior or component semantics. The geometry is original work
 informed by [Josh W. Comeau's shadow article](https://www.joshwcomeau.com/css/designing-shadows/).
 
-The [Spacing & Surfaces lab](../../apps/design-system-preview/src/pages/SpacingSurfacesPage.tsx)
+The Spacing & Surfaces lab (catalogue UI example)
 compares these classes on the shared content card. Lighting previews locally,
 then Save stores it per product/design in sessionStorage using the existing key.
 Controls and Showcase consume the saved lighting; this is preview authoring,

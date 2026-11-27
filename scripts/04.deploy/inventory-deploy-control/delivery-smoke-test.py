@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.delivery-inventory
-#   version: 3
+#   version: 4
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-21"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.declaration-coverage
 #   disciplines: [architecture, sre]
@@ -583,17 +583,17 @@ class DeliveryInventoryCLI(unittest.TestCase):
         self.assertIn('scope-inventory-missing', result.stdout + result.stderr)
         self.assertFalse(marker.exists())
 
-    def test_design_ci_prepares_compiled_dependency_and_matching_browser_before_proof(self):
+    def test_design_ci_prepares_compiled_dependencies_before_proof(self):
         path = '.github/workflows/delivery-coverage.yml'
         target = self.root / path; target.parent.mkdir(parents=True)
-        for relative, name in [('packages/design-system/package.json', '@kanbien/design-system'), ('packages/design-catalogue/package.json', '@kanbien/design-catalogue'), ('apps/design-system-preview/package.json', '@kanbien/design-system-preview')]:
+        for relative, name in [('packages/design-system/package.json', '@kanbien/design-system'), ('packages/design-catalogue/package.json', '@kanbien/design-catalogue')]:
             package = self.root / relative; package.parent.mkdir(parents=True)
             package.write_text(json.dumps({'name': name, 'private': True}))
         self.fixture.catalog['repository_inputs'] = [{'inputs': [path], 'checks': ['local']}]
         self.fixture.save()
         source = yaml.safe_load((ROOT / path).read_text()); fixture.write(target, source)
         code, report = self.invoke(); self.assertEqual(code, 0, report['findings'])
-        for name in ('Compile design-system dependency', 'Compile design-catalogue dependency', 'Install matching Chromium for local proof'):
+        for name in ('Compile design-system dependency', 'Compile design-catalogue dependency'):
             for mutation in ('remove', 'substitute', 'move-before-install'):
                 with self.subTest(name=name, mutation=mutation):
                     changed = copy.deepcopy(source); steps = changed['jobs']['source-and-local-proof']['steps']

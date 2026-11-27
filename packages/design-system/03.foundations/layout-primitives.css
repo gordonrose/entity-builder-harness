@@ -302,6 +302,17 @@
 .ds-grid.ds-layout-props[data-ds-layout~="gap"]{column-gap:min(var(--ds-l-gap-xxl,var(--ds-l-gap-xl,var(--ds-l-gap-lg,var(--ds-l-gap-md,var(--ds-l-gap-sm,var(--ds-l-gap-xs,var(--ds-l-gap-initial,revert-layer))))))),calc(100cqi / 48));}
 .ds-grid.ds-layout-props[data-ds-layout~="columnGap"]{column-gap:min(var(--ds-l-column-gap-xxl,var(--ds-l-column-gap-xl,var(--ds-l-column-gap-lg,var(--ds-l-column-gap-md,var(--ds-l-column-gap-sm,var(--ds-l-column-gap-xs,var(--ds-l-column-gap-initial,revert-layer))))))),calc(100cqi / 48));}
 }
+.ds-field-label-host{container:ds-field-label / inline-size;min-inline-size:0;}
+.ds-field-box>.ds-field-label-host{flex:1;}
+:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"]),.ds-field-row{grid-template-columns:var(--ds-field-label-columns);align-items:center;}
+:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"])>.ds-field__label{grid-column:1;grid-row:1;}
+:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"])>:is(.ds-text-field-surface,.ds-field__select,.ds-simple-select,textarea,.ds-field__body){grid-column:2;grid-row:1;}
+:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"])>:is(.ds-field__helper,.ds-field__error){grid-column:2;}
+.ds-field-row{display:grid;gap:var(--ds-field-size-gap);min-inline-size:0;}
+.ds-field-row__label{min-inline-size:0;overflow-wrap:anywhere;}
+.ds-field-row__control{display:flex;align-items:center;gap:var(--ds-field-size-gap);min-inline-size:0;}
+.ds-field-row__control>.ds-field{flex:1;min-inline-size:0;}
+@container ds-field-label (max-width:24rem){:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"]),.ds-field-row{grid-template-columns:minmax(0,1fr);}:is(.ds-field[data-ds-label-placement="beside"],.ds-field[data-ds-text-label-placement="beside"]):not([data-ds-field-kind="checkbox"]):not([data-ds-field-kind="radio"])>:is(.ds-field__label,.ds-text-field-surface,.ds-field__select,.ds-simple-select,textarea,.ds-field__body,.ds-field__helper,.ds-field__error){grid-column:1;grid-row:auto;}}
 .ds-field-grid{align-items:stretch;}
 .ds-field-grid>.ds-field-box{grid-column:1 / -1;box-sizing:border-box;display:flex;flex-direction:column;align-self:stretch;}
 .ds-field-box>.ds-field{flex:1;align-content:start;}

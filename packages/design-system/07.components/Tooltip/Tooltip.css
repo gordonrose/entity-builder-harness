@@ -1,0 +1,4 @@
+.ds-tooltip__trigger{display:var(--ds-tip-trigger-display);}
+.ds-tooltip__trigger:focus-visible{outline:var(--ds-tip-focus-width) var(--ds-tip-focus-style);}
+.ds-tooltip__popup{position:var(--ds-tip-position);inset:var(--ds-tip-inset);left:var(--ds-tooltip-x,var(--ds-tip-zero));top:var(--ds-tooltip-y,var(--ds-tip-zero));margin:var(--ds-tip-zero);padding:var(--ds-tip-zero);border:var(--ds-tip-border);background:var(--ds-tip-background);overflow:var(--ds-tip-overflow);inline-size:var(--ds-tip-width);block-size:var(--ds-tip-height);visibility:var(--ds-tooltip-ready,var(--ds-tip-hidden));}
+.ds-tooltip__measure{position:var(--ds-tip-measure-position);inline-size:var(--ds-tooltip-inset);block-size:var(--ds-tooltip-arrow-size);visibility:var(--ds-tip-hidden);}

@@ -1,5 +1,9 @@
 # Resize bar
 
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
+
 A pane can change size without supplying its own mouse/keyboard implementation.
 [ResizeBar.tsx](ResizeBar.tsx) implements ResizeBar and ResizeBarProps, exported
 through the package root. It is a controlled separator, not a layout engine:
@@ -64,7 +68,7 @@ const [size, setSize] = useState(45);
 
 Here the caller must implement my-split-layout and apply size to details, plus
 provide decrease/increase or numeric controls. See the real
-[catalogue composition](../../../../apps/design-system-preview/src/specimens/SurfaceInteractionSpecimens.tsx)
+catalogue composition (retired app example)
 for both axes and the non-drag controls. Its current size is inspection state,
 not an automatically saved design dimension. Existing shell panels are not
 silently replaced with a new sizing engine or made draggable by this primitive.
@@ -93,7 +97,7 @@ Native fallbacks retain the resize task. No entrance/drag animation
 is added. Save/session/ZIP carry appearance, not the current pane size.
 
 See [surface contracts](../../tests/surfaces.test.tsx),
-[browser interactions](../../../../apps/design-system-preview/tests/side-panel.spec.ts)
+browser interactions (retired app example)
 and [surface governance](../../../../.agentic/03.product/design/standards/surfaces.v1.md).
 The [APG window-splitter guidance](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)
 remains under review; the [WCAG dragging guidance](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)

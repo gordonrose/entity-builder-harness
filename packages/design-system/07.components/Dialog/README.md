@@ -1,5 +1,9 @@
 # Shared modal dialog
 
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
+
 Use Dialog for a focused task that temporarily blocks the rest of its document.
 It combines the selected design's surface with native dialog behaviour; it is
 not a floating card or a shell side panel.
@@ -16,8 +20,10 @@ The application supplies open, onOpenChange, a nonempty title (up to 120
 characters) and children. Optional description is short plain text up to 500
 characters; complex body content keeps its own headings/lists rather than being
 flattened into aria-describedby. Optional footer holds application-owned actions;
-omit it or pass false/null for no footer. The component always supplies a visible
-Close button. id/className are optional; arbitrary styles/event handlers and
+omit it or pass false/null for no application footer. The component always
+supplies a visible Close button: in the header when shown, or in a footer when
+`surfaces.modal.showHeader` is false. Hiding removes the header and its layout
+space; an off-screen title preserves the accessible name. id/className are optional; arbitrary styles/event handlers and
 backdrop-dismiss settings are not exposed. Invalid props use surfaces.policy.
 
 Illustrative consumer, inside the app's existing design/colour/layout/surface/
@@ -60,9 +66,15 @@ needed, so idle scroll allocations do not inset header/footer dividers.
 
 Optional surfaces.modal has these defaults:
 
+Header appearance comes from the shared `surfaces.panelHeader` settings, not
+the modal body's spacing or colour. Its border selects none (default), top,
+bottom, both or all edges, using shared border width/style/colour. The modal's
+dividers setting controls the body/footer boundary, not an extra header line.
+
 | Setting | Default | Allowed |
 | --- | --- | --- |
 | width | reading | reading / wide, using existing container maxima |
+| showHeader | true when omitted | true / false; false moves Close to the footer |
 | height | content | content / viewport |
 | mobile | inset | inset / fullscreen below the shared xs breakpoint |
 | padding / gap / gutter | steps 5 / 4 / 4 | integer 0–9 / 0–9 / 1–9 |
@@ -107,7 +119,7 @@ Forced colours use system paint; no animation is enabled by default.
 
 Appearance travels in existing validated surface session saves and ZIPs. Open
 state, text values, titles, footer actions and rendered HEX never save. The
-[catalogue specimen](../../../../apps/design-system-preview/src/specimens/ModalSurfaceSpecimen.tsx)
+catalogue specimen (retired app example)
 keeps appearance controls inside the real modal, so live editing does not make
 the background interactive. The viewport tool uses the iframe's own document.
 Other apps opt into Dialog explicitly; this does not migrate arbitrary overlays.
@@ -122,7 +134,7 @@ remain outside this rollout.
 
 [Surface contracts](../../tests/surfaces.test.tsx),
 [portable settings](../../tests/bundles.test.tsx) and
-[browser interactions](../../../../apps/design-system-preview/tests/side-panel.spec.ts)
+browser interactions (retired app example)
 cover the shared owners. The
 [modal standard](../../../../.agentic/03.product/design/standards/surfaces.v1.md#modal-surface)
 owns requirements. Follow [WAI modal guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)

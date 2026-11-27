@@ -1,5 +1,71 @@
 # Shared surfaces
 
+The current catalogue runs in `apps/design-system-authoring/frontend`. Older
+brochure/preview examples below are historical; the Tooltip section describes
+the restored authoring app and the current shared surface.
+
+## Tooltip bubble surface
+
+A short explanation needs a readable bubble with an arrow; a long explanation
+also needs a bounded scrolling area. [TooltipSurface.tsx](TooltipSurface.tsx)
+implements that material using the selected design system's `surfaces.tooltip`
+settings. [TooltipSurface.css](TooltipSurface.css) consumes the variables emitted
+by the [tooltip contract](../../contracts/src/surfaces-and-spaces/tooltip/policy.ts).
+It does not itself open on hover or take focus. The shared
+[Tooltip interaction](../../07.components/Tooltip/README.md) composes this
+surface with delayed opening, automatic placement and tooltip semantics.
+
+In the catalogue, choose **Spacing & Surfaces → Tooltip**. Changes in its side
+panel update the working design through the existing Save/Publish route. Long
+content and arrow direction are preview-only controls. **Tooltip scrollbar** is
+a third foundation entry beside Major and Minor; all use the existing native
+scrollbar renderer and contrast resolver.
+
+Illustrative use inside an existing design provider:
+
+```tsx
+import {TooltipSurface} from '@kanbien/design-system';
+
+<TooltipSurface arrowSide="bottom" scrollLabel="Supporting information">
+  Save your changes before publishing.
+</TooltipSurface>
+```
+
+`TooltipSurfaceProps` accepts content and ordinary div attributes, a ref, an
+optional physical `arrowSide` (top/right/bottom/left; default bottom), and an
+optional `scrollLabel`. Supplying the label makes the content a named,
+keyboard-focusable scrolling region; the surface never moves focus itself.
+Inline `style` is rejected. The arrow is a sibling of the scrolling content,
+so scrolling does not move or clip it.
+
+`defaultTooltipSurfacePolicy` supplies raised background, primary text, helper
+typography, control-gap padding, shared radius, no border, floating shadow,
+24rem maximum width, 16rem maximum height, spacing-step-2 arrow/inset and the
+Tooltip scrollbar. `TooltipSurfacePolicy` describes this complete saved recipe.
+`validateTooltipSurfacePolicy` returns a detached, frozen value; it rejects
+unknown keys, invalid references and maxima outside the whole-rem bounds in
+`tooltipSizeBounds` (width8–48, height4–40), using the existing `surfaces.policy`
+error with safe field issues. Omitted settings on old designs remain omitted;
+rendering uses the default recipe without saving it automatically.
+
+For example, selecting maximum height8 stores `maxHeight: 8`. The renderer's
+`tooltipSurfaceVariables` uses that cap or the smaller viewport allowance.
+Short text remains short; longer text scrolls. Colour and readable text resolve
+against the actual theme; typography, spacing, border and lighting reuse their
+shared owners. `tooltipBorderValues`, `tooltipArrowSides` and
+`defaultTooltipArrowSide` expose the editor/renderer choices.
+`tooltipSurfaceCapability` describes these same settings for discovery, rather
+than maintaining a second validator. The public contracts entry additionally
+exports the fixed SVG `tooltipArrowArtwork` used by the renderer.
+
+The current preview is in normal document flow. Width/height caps account for
+its viewport; the separate Tooltip interaction supplies anchor collision
+avoidance and top-layer placement. Native scrollbars vary with OS preferences.
+The focused cases in [surface tests](../../tests/surfaces.test.tsx) and
+[bundle tests](../../tests/bundles.test.tsx) cover policy admission, old-document
+preservation and published consumer rendering; browser evidence is recorded in
+the chat session. This surface alone is not an accessible interactive tooltip.
+
 Different products can use rounded/elevated or square/flat containers without
 changing their content or React components. Surface renders the same native
 container using validated settings. This slice supplies card and navigation
@@ -116,8 +182,8 @@ The lighting policy separately supports `colourSteps` in selected-role mode.
 ShadowScope carries that recipe; shared surface casters re-resolve its offset
 against their nearest colour scope, including nested theme scopes.
 
-The catalogue's [PaletteTonePicker](../../../../apps/design-system-preview/src/inspection/PaletteTonePicker.tsx)
-and [adapters](../../../../apps/design-system-preview/src/inspection/SurfaceColourSettings.tsx)
+The catalogue's PaletteTonePicker (retired app example)
+and adapters (retired app example)
 edit those shared recipes. They show one preview row per current HEX and retain
 semantic aliases, so choosing equal colours does not lose theme-following intent.
 Darken/Original/Lighten change a local draft. Save stores relationships; Reset
@@ -427,14 +493,14 @@ settings and browser-support limits.
 
 ## Authoring and proof
 
-The [preview](../../../../apps/design-system-preview/README.md) has local drafts
+The preview (retired app example) has local drafts
 and explicit tab-session Save/Reset. Optional surfaces travel through named ZIP
 settings; older presets retain defaults. Controls demonstrates a migrated shared
 card. Legacy page-local cards require explicit migration, not global HTML/CSS
 overrides. Buttons and fields retain their own appearance policies.
 
 [Unit](../../tests/surfaces.test.tsx), [types](../../tests/surfaces-types.test.tsx),
-[bundle](../../tests/bundles.test.tsx) and [browser](../../../../apps/design-system-preview/tests/surfaces.spec.ts)
+[bundle](../../tests/bundles.test.tsx) and browser (retired app example)
 tests cover the connected boundary. Follow [surface governance](../../../../.agentic/03.product/design/standards/surfaces.v1.md)
 and the [phased plan](../../../../.agentic/03.product/design/plans/implementation/catalogue-foundations-and-controls.md).
 Remaining surface families/overlays and manual accessibility acceptance are

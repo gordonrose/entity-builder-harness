@@ -1,0 +1,10 @@
+/* These coordinated dimensions come only from the shared control-size owner.
+   The existing field rules consume the resolved padding, minimum and glyph sizes. */
+.ds-action[data-ds-control-size]{--ds-action-height:var(--ds-control-height);box-sizing:var(--ds-control-box-sizing);min-block-size:var(--ds-control-height);padding:var(--ds-control-padding-block) var(--ds-control-padding-inline);font-size:var(--ds-control-font-size);line-height:var(--ds-control-line-height);}
+.ds-action--icon[data-ds-control-size]{inline-size:var(--ds-control-height);padding-inline:var(--ds-control-padding-block);}
+.ds-action[data-ds-control-size] :is(.ds-action-icon,.ds-action-icon svg),.ds-action--icon[data-ds-control-size] svg{inline-size:var(--ds-control-icon-size);block-size:var(--ds-control-icon-size);}
+.ds-link[data-ds-control-size],.ds-field[data-ds-control-size]{font-size:var(--ds-control-font-size);line-height:var(--ds-control-line-height);}
+.ds-field[data-ds-control-size]>.ds-field__body{box-sizing:var(--ds-control-box-sizing);}
+.ds-field[data-ds-control-size] .ds-field__control{line-height:var(--ds-control-line-height);}
+.ds-field[data-ds-control-size] .ds-field__choice-row>label{min-block-size:var(--ds-control-height);}
+.ds-field[data-ds-control-size] .ds-field__icon{inline-size:var(--ds-control-icon-size);block-size:var(--ds-control-icon-size);}

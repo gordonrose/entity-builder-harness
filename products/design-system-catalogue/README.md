@@ -4,7 +4,7 @@ id: product.design.catalogue-product.readme
 version: 2
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -19,14 +19,14 @@ used_by:
 # Design-system catalogue product
 
 Colour composer and named-colour browsing belong to the
-[design-system preview](../../apps/design-system-preview/README.md#colour-composer).
+[authoring frontend](../../apps/design-system-authoring/frontend/README.md#colour-composer).
 Its /colour routes use this product’s existing preview entry and injected registry;
 saved session palettes can be combined with typography/layout in /showcase. This
 product no longer registers the separate colour-preview app or a ./colour browser
-entry. The Kanbien brochure is a separate consumer, without cross-app save.
+entry. The former brochure is retired. Entity-smoke is the read-only published-panel consumer.
 
 This product owns the development/review catalogue experience. It composes
-[the preview app](../../apps/design-system-preview/README.md) with the full
+[the authoring frontend](../../apps/design-system-authoring/frontend/README.md) with the full
 [authoring catalogue](../../packages/design-catalogue/README.md). Its fixture
 designs are examples, not customer-approved product selections.
 
@@ -86,3 +86,10 @@ design:preview:build checks/bundles this public consumer. npm run
 design:catalogue:browser exercises its product registration and compact font
 navigation without running the entire unchanged catalogue/profile matrices.
 The Kanbien brochure is a separate app/product composition on5186.
+
+## Persisted panel authoring
+
+The existing frontend now lives under `apps/design-system-authoring/frontend`.
+Its panel editor uses the app-owned authoring API; other sections retain session
+saves. Run `npm run design:local` for the editor, PostgreSQL API and independent
+entity-smoke consumer. See [the walkthrough](../kanbien-platform/tests/test-infrastructure/local-design-proof/README.md).

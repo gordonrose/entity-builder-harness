@@ -1,4 +1,7 @@
 export {
+  createKanbienDesignAuthoringApps,
+} from './design-authoring';
+export {
   createKanbienPlatformApps,
   kanbienPlatformApps,
   kanbienPlatformProductManifest,

@@ -1,5 +1,9 @@
 # Native scroll areas
 
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
+
 A page's main region and a compact menu can share scroll behaviour while using
 different visual weights. [ScrollArea.tsx](ScrollArea.tsx) implements ScrollArea
 and ScrollAreaProps. The package-root exports these alongside the optional
@@ -84,8 +88,8 @@ policy; [auto/thin](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/P
 is not a promise of exact pixel width. Forced colours restore
 native auto styling. Nothing hides scrollbars or replaces user scrolling.
 
-See the [catalogue specimen](../../../../apps/design-system-preview/src/specimens/SurfaceInteractionSpecimens.tsx),
+See the catalogue specimen (retired app example),
 [contract tests](../../tests/surfaces.test.tsx),
-[browser proof](../../../../apps/design-system-preview/tests/side-panel.spec.ts)
+browser proof (retired app example)
 and [surface standard](../../../../.agentic/03.product/design/standards/surfaces.v1.md).
 Native semantics and automated checks do not replace actual OS/browser/AT review.

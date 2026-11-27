@@ -3,8 +3,6 @@ import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,existsSync,rmSync,symli
 import {validateProductDesignRegistry,productDesignArtifacts,buildProductDesigns} from "../02.resolvers/productDesigns.js";
 import {defineFrontendApp,defineProductFrontend,FrontendCompositionError} from "@kanbien/platform-contracts/frontend";
 import {DesignConfigurationError} from "@kanbien/design-system/compiler";
-import {kanbienPlatformFrontendManifest} from "@kanbien/product-kanbien-platform-frontend";
-import {designCatalogueProductManifest} from "@kanbien/product-design-system-catalogue";
 const source=JSON.parse(readFileSync(new URL("../../../products/kanbien-platform/design/registry.json",import.meta.url),"utf8"));
 test("product can explicitly select near-white without bundling catalogue data or changing existing selections",()=>{
  const root=mkdtempSync(join(tmpdir(),"product-near-white-"));try{
@@ -124,8 +122,6 @@ test("invalid sources and symlink escapes cannot write generated outputs; check 
  }finally{rmSync(root,{recursive:true,force:true});rmSync(foreign,{recursive:true,force:true});}
 });
 test("frontend registration remains browser metadata, not a server app or private entry",()=>{
- assert.equal(kanbienPlatformFrontendManifest.frontendApps[0].entryModule,"@kanbien/product-kanbien-platform-frontend/brochure");
- assert.equal(designCatalogueProductManifest.frontendApps[0].entryModule,"@kanbien/product-design-system-catalogue/browser");
  const app=defineFrontendApp({schema:"kanbien.frontend-app/v1",kind:"browser",appId:"example",packageName:"@kanbien/app-example",displayName:"Example",browserModule:"@kanbien/app-example/browser"});
  assert.equal(defineProductFrontend({productId:"example",app,entryModule:"@kanbien/product-example/browser"}).app.kind,"browser");
  for(const invalid of [{...app,kind:"server"},{...app,mount:()=>{}},{...app,browserModule:"./src/private.ts"}])assert.throws(()=>defineFrontendApp(invalid),FrontendCompositionError);

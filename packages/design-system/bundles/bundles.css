@@ -1,9 +1,0 @@
-.design-bundle-dialog{box-sizing:border-box;inline-size:min(34rem,calc(100vw - 2rem));max-block-size:calc(100dvh - 2rem);overflow:auto;padding:1.5rem;border:1px solid #8b9daf;border-radius:.6rem;background:white;color:#172a3b;font:400 1rem/1.5 system-ui,sans-serif;}
-.design-bundle-dialog::backdrop{background:rgb(0 0 0 / .4);}
-.design-bundle-dialog header{display:flex;justify-content:space-between;align-items:start;gap:1rem;}
-.design-bundle-dialog h2{margin:0;}
-.design-bundle-dialog label{display:block;margin-block:1rem;}
-.design-bundle-dialog input:not([type=radio]),.design-bundle-dialog select,.design-bundle-dialog textarea{box-sizing:border-box;display:block;inline-size:100%;min-block-size:2.75rem;padding:.5rem;font:inherit;color:inherit;background:white;border:1px solid #687b8b;}
-.design-bundle-dialog .ds-action{margin-inline-end:.5rem;}
-.design-bundle-dialog p{overflow-wrap:anywhere;}
-.design-bundle-dialog :focus-visible,.design-bundle-trigger:focus-visible{outline:3px solid #205ed0;outline-offset:3px;}

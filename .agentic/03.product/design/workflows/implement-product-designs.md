@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.workflow.product-design-composition
-version: 1
+version: 2
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-15"
+updated_on: "2026-11-22"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture, agentic]
@@ -16,6 +16,8 @@ used_by:
   path: .agentic/03.product/design/workflows/implement-design-system.md
 -->
 # Implement product-owned designs
+
+Current application status (2026-11-22): the catalogue UI in `apps/design-system-authoring/frontend` and its `products/design-system-catalogue/frontend` bootstrap have been restored at the user’s request. The brochure remains retired. Preview-only routes and checks apply again; brochure transfer/deployment claims remain historical. See the [recovery record](../plans/migration/retire-brochure-and-preview-apps.md).
 
 Use for the catalogue/rendering separation, product design configuration and
 browser frontend composition. This is not the server-runtime bootstrap workflow
@@ -29,7 +31,7 @@ bundle milestone in the migration tracker. Keep archive tooling separate from
 runtime imports and prove actual preview/brochure transfer, not just ZIP creation.
 
 For independent named-colour/classification/palette tooling use
-`packages/colour-catalogue` and `apps/design-system-preview/src/colour`; the extraction inventory
+`packages/colour-catalogue`; its catalogue preview UI is restored. The extraction inventory
 and compatibility obligations are in the existing migration tracker. The preview
 consolidation and session Save/Reset boundary are owned by product-owned designs;
 the separate colour-preview app and reference-palette UI are retired. Keep

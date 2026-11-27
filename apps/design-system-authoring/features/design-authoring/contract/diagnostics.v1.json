@@ -1,0 +1,209 @@
+{
+  "schema": "core/diagnostic-catalog-export/v1",
+  "delivery": {
+    "maxRelatedRecords": 8
+  },
+  "catalog": {
+    "owner": "design-system-authoring.configuration",
+    "definitions": [
+      {
+        "code": "design-system-authoring.configuration.invalid",
+        "version": 1,
+        "classification": {
+          "failureKind": "validation",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "invalid"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "design-system-authoring.configuration.forbidden",
+        "version": 1,
+        "classification": {
+          "failureKind": "authorization",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "forbidden"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "design-system-authoring.configuration.missing",
+        "version": 1,
+        "classification": {
+          "failureKind": "validation",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "missing"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "design-system-authoring.configuration.conflict",
+        "version": 1,
+        "classification": {
+          "failureKind": "conflict",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "conflict"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "design-system-authoring.configuration.operation-failed",
+        "version": 1,
+        "classification": {
+          "failureKind": "unknown",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "operation-failed"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "design-system-authoring.configuration.stored-invalid",
+        "version": 1,
+        "classification": {
+          "failureKind": "data_integrity",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "stored-invalid"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-started",
+                "not-saved",
+                "not-published",
+                "not-returned",
+                "outcome-uncertain"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

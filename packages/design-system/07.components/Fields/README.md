@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.fields.readme
-version: 1
+version: 2
 status: active
 created_on: "2026-11-15"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: design-fields
 disciplines: [frontend, architecture]
@@ -17,6 +17,10 @@ used_by:
 -->
 
 # Form fields
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 Use these controls when someone needs to enter text or make a choice.
 A visible label identifies the field; helper text gives instructions; an error
@@ -789,7 +793,7 @@ remain native input content. Save to design stores the validated FieldPolicy;
 Reset draft restores its saved baseline. Captures on other pages and ZIP
 exports use saved fields, never the unsaved draft or entered values.
 
-The existing [Showcase form](../../../../apps/design-system-preview/src/specimens/ProjectForm.tsx)
+The existing Showcase form (retired app example)
 uses FieldGrid/FieldBox under the same saved FieldsScope. Its application still
 owns required validation, error focus and local submission. Saving is per design
 and imported preset in this tab session; storage failure retains the previous

@@ -48,7 +48,7 @@
 .ds-action-spinner {font-size:calc(1em * var(--ds-action-processing-scale,1));inline-size:var(--ds-action-processing-width,1em);block-size:var(--ds-action-processing-height,1em);margin-inline:var(--ds-action-processing-margin,0em);flex-shrink:0;border:var(--ds-action-processing-border,2px solid currentColor);border-inline-end-color:transparent;border-radius:var(--ds-action-processing-radius,50%);background:var(--ds-action-processing-background,transparent);box-shadow:var(--ds-action-processing-shadow,none);animation:var(--ds-action-processing-animation,ds-action-spin .8s linear infinite);}
 .ds-link {color:var(--ds-colour-text-link,LinkText);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;cursor:var(--ds-cursor-pointer,pointer);}
 .ds-link:hover {text-decoration-thickness:.15em;}
-.ds-action:focus-visible,.ds-link:focus-visible {outline:3px solid var(--ds-colour-focus-ring,Highlight);outline-offset:3px;}
+.ds-action:focus-visible,.ds-link:focus-visible {outline:var(--ds-action-focus-width) var(--ds-action-focus-style) var(--ds-colour-focus-ring,Highlight);outline-offset:var(--ds-action-focus-offset);}
 @keyframes ds-action-spin {to {transform:rotate(360deg);}}
 @keyframes ds-action-pulse {50% {opacity:.55;}}
 

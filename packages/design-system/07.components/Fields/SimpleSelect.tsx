@@ -5,26 +5,31 @@ import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {MenuOverlay,useMenuMobile} from '../../06.patterns/overlays/MenuOverlay.js';
-import {defaultDropdownSettings} from '../../field-elements.js';
+import {defaultDropdownSettings,validateSelectPresentation,selectPresentationVariables,type SelectPresentation} from '../../field-elements.js';
 import {dropdownVariables} from '../../06.patterns/fields/dropdownVariables.js';
 import {LayoutInputError} from '../../validation.js';
+import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
+import type {ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
 
 export interface SimpleSelectProps {
  id?:string;label:string;helperText?:string|undefined;error?:string|undefined;
  options:readonly FieldOption[];value?:string;defaultValue?:string;
  onValueChange?:(value:string)=>void;name?:string;form?:string;required?:boolean;disabled?:boolean;readOnly?:boolean;
  placeholder?:string;
+ /** A single-line trigger without a separate visible label; its accessible name remains. */
+ presentation?:SelectPresentation;
+ controlSize?:ControlSizeSelection|undefined;
 }
 /** Images supplement the option label; they never replace its accessible name. */
 export interface ThumbnailFieldOption extends FieldOption {readonly thumbnail:string}
 export type SimpleSelectThumbnailProps=Omit<SimpleSelectProps,'options'>&{options:readonly ThumbnailFieldOption[]};
 /** Single select with a native form value and a top-layer, non-modal popup. */
 export function SimpleSelect(props:SimpleSelectProps){
- return <SelectControl props={props} thumbnail={false}/>;
+ return <FieldControlSizing size={props.controlSize}><SelectControl props={props} thumbnail={false}/></FieldControlSizing>;
 }
 /** Same select engine and policy, with leading, square-aspect option media. */
 export function SimpleSelectThumbnail(props:SimpleSelectThumbnailProps){
- return <SelectControl props={props} thumbnail/>;
+ return <FieldControlSizing size={props.controlSize}><SelectControl props={props} thumbnail/></FieldControlSizing>;
 }
 function Thumbnail({src}:{src?:string|undefined}){
  const [failed,setFailed]=useState(false);
@@ -32,7 +37,8 @@ function Thumbnail({src}:{src?:string|undefined}){
 }
 function SelectControl({props,thumbnail}:{props:SimpleSelectProps|SimpleSelectThumbnailProps;thumbnail:boolean}){
  const {id,label,helperText,error,options:rawOptions,value,defaultValue,onValueChange,name,form,required,disabled,readOnly,placeholder='Choose an option'}=props;
- if(Object.keys(props).some(k=>!['id','label','helperText','error','options','value','defaultValue','onValueChange','name','form','required','disabled','readOnly','placeholder'].includes(k))||
+ const presentation=validateSelectPresentation(props.presentation===undefined?'field':props.presentation);
+ if(Object.keys(props).some(k=>!['id','label','helperText','error','options','value','defaultValue','onValueChange','name','form','required','disabled','readOnly','placeholder','presentation','controlSize'].includes(k))||
   [required,disabled,readOnly].some(v=>v!==undefined&&typeof v!=='boolean')||[name,form].some(v=>v!==undefined&&(typeof v!=='string'||!v.trim()||v.length>200))||typeof placeholder!=='string'||onValueChange!==undefined&&typeof onValueChange!=='function')throw new LayoutInputError('fields.props');
  const uid=useId(),fieldId=id??'field-'+uid,listId=fieldId+'-list',searchId=fieldId+'-search';
  const images=new Map<string,string>();
@@ -93,11 +99,12 @@ function SelectControl({props,thumbnail}:{props:SimpleSelectProps|SimpleSelectTh
   owner.addEventListener('reset',reset);return ()=>owner.removeEventListener('reset',reset);
  },[value,defaultValue,form]);
  useEffect(()=>{if(open&&activeId)popup.current?.querySelector('[data-option-index="'+active+'"]')?.scrollIntoView({block:'nearest'});},[open,active,activeId]);
- const vars=dropdownVariables(policy,roles);
+ const vars={...dropdownVariables(policy,roles),...selectPresentationVariables(presentation)};
  const selectedOption=choices.find(o=>o.value===selected);
- return <FieldFrame kind="select" id={fieldId} label={label} helperText={helperText} error={effectiveError} required={required} labelState={{active:focused||open,filled:!!selected}}>
-  <span className="ds-simple-select" data-thumbnail={thumbnail||undefined} data-open={open} data-readonly={readOnly||undefined} data-arrow-behaviour={p.arrowBehaviour} style={vars as CSSProperties} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
+ return <FieldFrame kind="select" id={fieldId} label={label} helperText={helperText} error={effectiveError} required={required} selectPresentation={presentation} labelState={{active:focused||open,filled:!!selected}}>
+  <span className="ds-simple-select" data-presentation={presentation} data-thumbnail={thumbnail||undefined} data-open={open} data-readonly={readOnly||undefined} data-arrow-behaviour={p.arrowBehaviour} style={vars as CSSProperties} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
     <button {...attrs} ref={trigger} type="button" className={attrs.className+' ds-simple-select__trigger'} disabled={disabled} aria-readonly={!p.search&&!mobile&&readOnly||undefined} aria-disabled={(p.search||mobile)&&readOnly||undefined} aria-invalid={error||invalid?true:undefined}
+    aria-label={presentation==='inline'?label:undefined} title={presentation==='inline'?selectedOption?.label??placeholder:undefined}
     role={p.search||mobile?undefined:'combobox'} aria-haspopup={p.search||mobile?'dialog':'listbox'} aria-expanded={open} aria-controls={p.search||mobile?fieldId+'-popup':listId} aria-activedescendant={!p.search&&!mobile?activeId:undefined} aria-required={!p.search&&!mobile&&required||undefined}
     onClick={()=>open?close(true):show()} onKeyDown={keys}><span className="ds-simple-select__value">{thumbnail&&<Thumbnail key={images.get(selected)} src={images.get(selected)}/>}<span className="ds-simple-select__value-text">{selectedOption?.label??placeholder}</span></span><span className="ds-simple-select__arrow" aria-hidden="true"/></button>
    <select className="ds-simple-select__native" ref={native} tabIndex={-1} aria-hidden="true" name={name} form={form} value={selected} disabled={disabled} required={required&&!readOnly} onChange={e=>{if(value===undefined)setLocal(e.target.value);onValueChange?.(e.target.value);}} onInvalid={event=>{event.preventDefault();setInvalid(true);trigger.current?.focus();}}>

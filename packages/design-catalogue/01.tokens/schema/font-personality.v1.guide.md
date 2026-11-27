@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.guide.font-personality-v1
-version: 7
+version: 8
 status: active
 created_on: "2026-11-05"
-updated_on: "2026-11-07"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -17,6 +17,10 @@ used_by:
 -->
 
 # Font personality collection v3
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 The established .v1.guide.md path and artifact ID remain stable for links;
 the live source contract is explicitly v3, bound to nine-axis brief4.
@@ -54,7 +58,7 @@ generated collection value. No validator, file reader or runtime font resolver
 enters that browser API.
 
 The Typography workbench lazy-loads the
-[individual inspector](../../../../apps/design-system-preview/src/pages/FontPersonalityInspector.tsx)
+individual inspector (retired app example)
 only in Font assessments view. It shows one actual face at four role sizes,
 the eighteen fit values/reasons, role decisions, context and evidence state.
 It labels fit /100 and confidence as assessor judgment, explicitly not empirical
@@ -127,7 +131,7 @@ contain dated snapshots, 480 current captures and the preserved earlier nine dec
 [Unit/type proof](../../tests/font-personality.test.ts) covers source coverage,
 anchored/null scores, independent ends, capabilities/freshness, safe rejection,
 evidence integrity, failure-before-write and readonly contracts.
-[Browser proof](../../../../apps/design-system-preview/tests/font-personality.spec.ts)
+Browser proof (retired app example)
 covers all 240 actual selected faces, displayed values/reasons, lazy
 loading, switching/keyboard, failed-face recovery and enlarged RTL containment.
 Execution outcomes belong to the existing tracker, not to a test file's presence.

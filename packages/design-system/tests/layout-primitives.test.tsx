@@ -5,6 +5,27 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Box,Flex,Grid,GridItem,Container,Section,LayoutPrimitivesScope,DesignProvider,DesignSettingsScope,defineDesignRegistry,defaultLayoutPrimitivesPolicy,layoutPrimitivesVariables,validateLayoutPrimitives,layoutPropVariables,layoutBreakpoints,layoutPropNames} from '../index.js';
 import {layoutPrimitiveStyles} from '../02.resolvers/layoutPrimitiveStyles.js';
 import {spacingRoleVariable,spacingScaleVariables,spacingValueCSS} from '../spacing.js';
+import {spaceAllocationVariables,resolveSpaceAllocation,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
+import {actionFocusGeometry} from '../action-policy.js';
+test('allocation clearance follows action geometry without changing the slice budget',()=>{
+ const policy:SpaceAllocationPolicy={schema:'kanbien.space-allocation/v1',axis:'inline',unit:'control',gap:0,slots:[
+  {id:'empty',kind:'empty',preferred:22,minimum:0,priority:0},
+  {id:'save',kind:'content',preferred:1,minimum:1,priority:1,control:'square'},
+  {id:'publish',kind:'content',preferred:1,minimum:1,priority:1,control:'fill'},
+ ]};
+ for(const axis of ['inline','block'] as const){
+  const vars=spaceAllocationVariables({...policy,axis});
+  assert.equal(vars['--ds-allocation-padding-inline'],actionFocusGeometry.width+actionFocusGeometry.offset+'px');
+  for(const edge of [vars['--ds-allocation-padding-block-start'],vars['--ds-allocation-padding-block-end']]){
+   assert.ok(edge.includes('var(--ds-action-hover-offset,0px)'));
+   assert.ok(edge.includes('var(--ds-action-pressed-offset,0px)'));
+  }
+  assert.equal(vars['--ds-allocation-justify'],'safe flex-end');
+  assert.equal(vars['--ds-allocation-overflow'],'auto');
+  assert.equal(resolveSpaceAllocation({...policy,axis},{available:72,unit:36,gap:0}).phase,'empty');
+  assert.equal(resolveSpaceAllocation({...policy,axis},{available:71,unit:36,gap:0}).phase,'overflow');
+ }
+});
 const registry=defineDesignRegistry({schema:'kanbien.runtime-design-registry/v1',productId:'sample-product',defaultDesign:'sample',designs:[{id:'sample',label:'Sample'}]});
 test('spacing fallbacks, generated defaults and runtime scopes share one scale',()=>{
  const scale=spacingScaleVariables(),runtime=layoutPrimitivesVariables(defaultLayoutPrimitivesPolicy),css=layoutPrimitiveStyles();

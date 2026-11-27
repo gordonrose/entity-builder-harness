@@ -51,3 +51,17 @@ historical error code, contract errors and reason. A malformed primary does not
 erase valid companions; getters and nested causes are not diagnostic sources.
 The historical `Error.message` projection still runs first and may itself throw.
 There is no automatic sink or Runtime dependency in this test helper.
+
+## Disposable PostgreSQL fixture
+
+`createPostgreSqlFixture` is available from the public
+`@kanbien/platform-testing/postgresql-fixture` entry, implemented in
+`src/fixtures/postgresql.ts`. It starts a private loopback database, returns its
+host/port/database/user, private password-file path and child environment, and
+provides `close()` to stop only that database and remove its temporary directory.
+It reuses the previously adapter-owned Docker/native-engine lifecycle; there is
+no second engine launcher. Cloud credentials are removed from child environments.
+By default Docker must already have the fixed image; otherwise installed native
+PostgreSQL is used. `{allowImagePull:true}` is reserved for the existing explicitly
+network-authorized integration runner. The local panel command uses the offline
+default. This is test infrastructure, not a production connection provider.

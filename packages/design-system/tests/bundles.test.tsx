@@ -24,10 +24,176 @@ import {validateDesignSettings} from '../bundles/validate.js';
 import {readDesignBundle,writeDesignBundle,bundleFilename,bundleLimits} from '../bundles/archive.js';
 import {captureDesignSettings,readDesignTokens} from '../bundles/capture.js';
 import {resolveComposerPreview} from '../colour/composer-runtime.js';
+import {controlSizes,controlSizeSelections,controlSizingRanges,defaultControlSizingPolicy,validateControlSizeSelection,validateControlSizingPolicy,resolveControlSizing,PresentationPolicyError,type ControlSizeMetrics} from '@kanbien/design-system-contracts/foundations';
+import {validatePublishedDesignSystem} from '@kanbien/design-system-contracts/design-system';
+import {defaultTooltipSurfacePolicy} from '@kanbien/design-system-contracts';
+import {defaultTooltipPolicy} from '@kanbien/design-system-contracts';
+test('tooltip behaviour survives capture archive and publication without changing old settings',async()=>{
+ const original=fixture();assert.equal(Object.hasOwn(original,'tooltip'),false);
+ const tooltip={...defaultTooltipPolicy,openDelay:500,resetDelay:2000};
+ const captured=captureDesignSettings({...original,tooltip},original);
+ const restored=await readDesignBundle(await writeDesignBundle({settings:captured,fonts:[],files:{}}));
+ const published=validatePublishedDesignSystem({schema:'kanbien.published-design-system/v1',designSystemId:'design-one',version:1,settings:restored.settings});
+ assert.deepEqual(published.settings.tooltip,tooltip);assert.equal(Object.hasOwn(validateDesignSettings(original),'tooltip'),false);
+ assert.throws(()=>validateDesignSettings({...original,tooltip:{...tooltip,openDelay:'PRIVATE_CANARY'}}),error=>error instanceof Error&&error.message==='design.settings');
+});
+import {TooltipSurface} from '../05.primitives/Surface/TooltipSurface.js';
+test('tooltip surface and third scrollbar survive export publication and consumer rendering',async()=>{
+ const surfaces={...defaultSurfacesPolicy,tooltip:{...defaultTooltipSurfacePolicy,maxWidth:20,maxHeight:8,typography:'caption' as const},scrollbars:{...defaultScrollbars,tooltip:{...defaultScrollbars.tooltip,thumb:'text.primary' as const}}};
+ const settings=validateDesignSettings({...fixture(),surfaces}),restored=await readDesignBundle(await writeDesignBundle({settings,fonts:[],files:{}}));
+ const published=validatePublishedDesignSystem({schema:'kanbien.published-design-system/v1',designSystemId:'design-one',version:1,settings:restored.settings});
+ assert.deepEqual(restored.settings.surfaces,surfaces);assert.deepEqual(published.settings.surfaces,surfaces);
+ const html=renderToStaticMarkup(<DesignSettingsScope settings={published.settings}><TooltipSurface>Published description</TooltipSurface></DesignSettingsScope>);
+ assert.match(html,/--ds-tooltip-maximum-width:min\(100%, 20rem/);assert.match(html,/--ds-tooltip-maximum-height:max\(0px, min\(8rem/);assert.match(html,/ds-type--caption ds-scrollbar--tooltip/);
+ assert.throws(()=>validateDesignSettings({...settings,surfaces:{...surfaces,tooltip:{...surfaces.tooltip,maxHeight:0}}}),/design.settings/);
+});
+import {ControlSizingScope} from '../04.providers/ControlSizingScope.js';
+import {Button} from '../07.components/Actions/Actions.js';
+import {TextInput} from '../07.components/Fields/Fields.js';
+import {SimpleSelect} from '../07.components/Fields/SimpleSelect.js';
+import {TopNav} from '../07.components/TopNav/TopNav.js';
+import {SecondaryNav} from '../07.components/SecondaryNav/SecondaryNav.js';
+import {validateNavigationPolicy,defaultNavigationPolicy,resolveSecondaryNavAllocation,resolveSecondaryNavControlSize,type SecondaryNavAllocation} from '@kanbien/design-system-contracts';
+import {spaceAllocationVariables} from '@kanbien/design-system-contracts/foundations';
 function fixture():DesignSettings{
  const tokens=Object.fromEntries(settingTokenNames.map(k=>[k,k.endsWith('font-family')?'system-ui, sans-serif':k.endsWith('font-weight')?'400':k.endsWith('font-style')?'normal':k.endsWith('font-kerning')?'normal':k.endsWith('letter-spacing')?'0em':k.endsWith('line-height')?'1.5':k.endsWith('text-transform')?'none':k.includes('reading-max')||k.endsWith('maximum-reading')?'44rem':k.includes('wide-max')||k.endsWith('maximum-wide')?'80rem':'1rem']));
  return validateDesignSettings({schema:'kanbien.design-settings/v1',id:'preset-12345678-1234-1234-1234-123456789abc',name:'Harbour Editorial',description:'Quiet reading, strong opening.',source:{productId:'design-system-catalogue',designId:'design-one'},tokens,colours:null,actions:defaultActionPolicy,shadows:defaultShadowPolicy,page:null,regions:{},shells:{},authoring:{calibration:null,colours:null}});
 }
+test('shared control sizing admits coordinated presets and resolves explicit, parent and default selections',()=>{
+ assert.deepEqual(controlSizes,['small','medium','large']);
+ assert.deepEqual(controlSizeSelections,['inherit','small','medium','large']);
+ assert.equal(defaultControlSizingPolicy.defaultSize,'medium');
+ assert.deepEqual(defaultControlSizingPolicy.presets,{
+  small:{height:2.25,fontSize:.875,lineHeight:1.5,paddingInline:.875,paddingBlock:.25,iconSize:1.09375,choiceSize:1},
+  medium:{height:2.75,fontSize:1,lineHeight:1.5,paddingInline:1.125,paddingBlock:.375,iconSize:1.25,choiceSize:1.25},
+  large:{height:3.25,fontSize:1.125,lineHeight:1.5,paddingInline:1.5,paddingBlock:.5,iconSize:1.40625,choiceSize:1.5},
+ });
+ assert.ok(Object.isFrozen(controlSizes)&&Object.isFrozen(controlSizeSelections)&&Object.isFrozen(controlSizingRanges));
+ assert.ok(Object.isFrozen(defaultControlSizingPolicy)&&Object.isFrozen(defaultControlSizingPolicy.presets));
+ const input=JSON.parse(JSON.stringify(defaultControlSizingPolicy));
+ input.defaultSize='large';input.presets.small.height=2.5;
+ const policy=validateControlSizingPolicy(input);
+ input.presets.small.height=6;assert.equal(policy.presets.small.height,2.5);
+ for(const size of controlSizes){
+  assert.ok(Object.isFrozen(policy.presets[size]));
+  for(const parent of controlSizeSelections){
+   const explicit=resolveControlSizing(size,parent,policy);
+   assert.equal(explicit.size,size);assert.deepEqual(explicit.metrics,policy.presets[size]);
+   assert.ok(Object.isFrozen(explicit)&&Object.isFrozen(explicit.metrics));
+  }
+  assert.equal(resolveControlSizing('inherit',size,policy).size,size);
+  const changedDefault={...policy,defaultSize:size};
+  assert.equal(resolveControlSizing('inherit','inherit',changedDefault).size,size);
+ }
+ assert.equal(resolveControlSizing().size,'medium');
+ assert.equal(resolveControlSizing('inherit','small',policy).metrics.height,2.5);
+ // A nested inheriting scope passes the already resolved parent, not a DOM lookup.
+ const parent=resolveControlSizing('small','large',policy);
+ assert.deepEqual(resolveControlSizing('inherit',parent.size,policy),parent);
+ const rejected=(run:()=>unknown,path:readonly string[],reason:string)=>assert.throws(run,cause=>{
+  assert.ok(cause instanceof PresentationPolicyError);assert.equal(cause.code,'surfaces.policy');
+  assert.deepEqual(cause.issues[0]!.path,path);assert.equal(cause.issues[0]!.code,'design.presentation.'+reason);
+  assert.doesNotMatch(String(cause)+JSON.stringify(cause.issues),/SENSITIVE_CANARY/);return true;
+ });
+ for(const value of [null,undefined,'SENSITIVE_CANARY',3,[],true])rejected(()=>validateControlSizingPolicy(value),['controlSizing'],'object');
+ rejected(()=>validateControlSizingPolicy({}),['controlSizing','defaultSize'],'required');
+ rejected(()=>validateControlSizingPolicy({...policy,extra:'SENSITIVE_CANARY'}),['controlSizing'],'unknown-field');
+ for(const value of ['inherit','SENSITIVE_CANARY',null,undefined,0,{}])rejected(()=>validateControlSizingPolicy({...policy,defaultSize:value}),['controlSizing','defaultSize'],'choice');
+ for(const value of [null,undefined,'SENSITIVE_CANARY',{},'SMALL',1]){
+  rejected(()=>validateControlSizeSelection(value),['controlSizing','size'],'choice');
+  if(value!==undefined){
+   rejected(()=>resolveControlSizing(value as never),['controlSizing','size'],'choice');
+   rejected(()=>resolveControlSizing('small',value as never),['controlSizing','inheritedSize'],'choice');
+  }
+ }
+ for(const size of controlSizes){
+  const { [size]:removed,...missing }=policy.presets;void removed;
+  rejected(()=>validateControlSizingPolicy({...policy,presets:missing}),['controlSizing','presets',size],'required');
+  rejected(()=>validateControlSizingPolicy({...policy,presets:{...policy.presets,[size]:null}}),['controlSizing','presets',size],'object');
+  rejected(()=>validateControlSizingPolicy({...policy,presets:{...policy.presets,[size]:{...policy.presets[size],extra:'SENSITIVE_CANARY'}}}),['controlSizing','presets',size],'unknown-field');
+  for(const key of Object.keys(controlSizingRanges) as (keyof ControlSizeMetrics)[]){
+   const range=controlSizingRanges[key];assert.ok(Object.isFrozen(range));
+   const {[key]:removed,...missing}=policy.presets[size];void removed;
+   const change=(metrics:unknown)=>({...policy,presets:{...policy.presets,[size]:metrics}});
+   rejected(()=>validateControlSizingPolicy(change(missing)),['controlSizing','presets',size,key],'required');
+   for(const value of [null,undefined,true,'SENSITIVE_CANARY',NaN,Infinity,-Infinity,range.minimum-.01,range.maximum+.01])rejected(()=>validateControlSizingPolicy(change({...policy.presets[size],[key]:value})),['controlSizing','presets',size,key],'range');
+  }
+ }
+ rejected(()=>validateControlSizingPolicy({...policy,presets:{...policy.presets,extra:'SENSITIVE_CANARY'}}),['controlSizing','presets'],'unknown-field');
+ for(const metrics of [{fontSize:2,lineHeight:2},{iconSize:2,paddingBlock:.25},{choiceSize:3}])rejected(()=>validateControlSizingPolicy({...policy,presets:{...policy.presets,small:{...policy.presets.small,height:2,...metrics}}}),['controlSizing','presets','small','height'],'fit');
+ // Each declared endpoint is admitted with sufficient room for the other metrics.
+ const roomy={height:6,fontSize:.75,lineHeight:1,paddingInline:0,paddingBlock:0,iconSize:.5,choiceSize:1};
+ for(const key of Object.keys(controlSizingRanges) as (keyof ControlSizeMetrics)[])for(const value of Object.values(controlSizingRanges[key])){
+  const checked=validateControlSizingPolicy({...policy,presets:{...policy.presets,small:{...roomy,[key]:value}}});
+  assert.equal(checked.presets.small[key],value);
+ }
+});
+test('navigation control sizing shares presets, retains legacy choices and rejects invalid selections',async()=>{
+ const allocation:SecondaryNavAllocation={schema:'kanbien.space-allocation/v1',axis:'inline',slots:[{id:'spare',kind:'empty',preferred:20,minimum:0,priority:0},{id:'select',kind:'content',preferred:3,minimum:3,priority:1},{id:'save',kind:'content',preferred:1,minimum:1,priority:1,control:'square'}]};
+ const base=fixture(),before=JSON.stringify(base),options=[{value:'one',label:'One'}];
+ for(const size of controlSizes){
+  const navigation=validateNavigationPolicy({...defaultNavigationPolicy,top:{controlSize:size},secondary:{...defaultNavigationPolicy.secondary,controlSize:size}});
+  const settings=validateDesignSettings({...base,navigation});
+  const restored=await readDesignBundle(await writeDesignBundle({settings,fonts:[],files:{}}));
+  assert.deepEqual(restored.settings.navigation,navigation);
+  assert.deepEqual(validatePublishedDesignSystem({schema:'kanbien.published-design-system/v1',designSystemId:'design-one',version:1,settings:restored.settings}).settings.navigation,navigation);
+  const {id,name,description,...snapshot}=settings;void id;void name;void description;
+  assert.deepEqual(captureDesignSettings(snapshot,settings).navigation,navigation);
+  const controls=<><TopNav label="Top" brand={{label:'Home',href:'/'}} items={[{id:'one',label:'One',href:'/one'}]} end={<Button>Accessory</Button>}/><SecondaryNav label="Secondary" allocation={allocation} slots={{select:<FieldsScope><SimpleSelect label="Choice" options={options}/></FieldsScope>,save:<Button>Save</Button>}}/></>;
+  const html=renderToStaticMarkup(<DesignSettingsScope settings={settings}>{controls}</DesignSettingsScope>);
+  assert.equal((html.match(new RegExp('data-ds-control-size="'+size+'"','g'))??[]).length,5);
+  assert.match(html,/--ds-allocation-source-unit:var\(--ds-control-height\)/);
+  assert.match(html,new RegExp('--ds-control-height:'+defaultControlSizingPolicy.presets[size].height+'rem'));
+ }
+ const inherited=validateDesignSettings({...base,navigation:{...defaultNavigationPolicy,top:{controlSize:'inherit'},secondary:{...defaultNavigationPolicy.secondary,controlSize:'inherit'}},controlSizing:{...defaultControlSizingPolicy,defaultSize:'large'}});
+ const html=renderToStaticMarkup(<DesignSettingsScope settings={inherited}><ControlSizingScope size="small"><TopNav label="Top inherited" brand={{label:'Home',href:'/'}} items={[]}/><SecondaryNav label="Secondary inherited" allocation={allocation} slots={{select:<SimpleSelect label="Inherited" options={options}/>,save:<Button>Save</Button>}}/></ControlSizingScope></DesignSettingsScope>);
+ assert.equal((html.match(/data-ds-control-size="small"/g)??[]).length,3);assert.doesNotMatch(html,/data-ds-control-size="large"/);
+ for(const size of controlSizes){
+  const secondary={unit:('action-'+size) as 'action-small'|'action-medium'|'action-large',gap:'controlGap' as const};
+  assert.equal(resolveSecondaryNavControlSize(secondary),size);
+  assert.equal(resolveSecondaryNavControlSize({...secondary,controlSize:'inherit'}),'inherit');
+  assert.equal(resolveSecondaryNavAllocation(allocation,{secondary}).unit,'control');
+ }
+ assert.equal(resolveSecondaryNavAllocation(allocation,{secondary:{unit:'contentGap',gap:0}}).unit,'contentGap');
+ const resolved=resolveSecondaryNavAllocation(allocation,defaultNavigationPolicy);
+ assert.equal(spaceAllocationVariables(resolved)['--ds-allocation-source-unit'],'var(--ds-control-height)');
+ assert.equal(spaceAllocationVariables(resolved,80)['--ds-allocation-unit'],'80px');
+ assert.equal(spaceAllocationVariables(resolved,80)['--ds-allocation-control-size'],'var(--ds-control-height)');
+ assert.equal(spaceAllocationVariables(resolved,80,resolveControlSizing('large'))['--ds-control-height'],'3.25rem');
+ for(const component of ['top','secondary'] as const)for(const controlSize of [null,undefined,4,'tiny','24px']){
+  const policy={...defaultNavigationPolicy,[component]:{...defaultNavigationPolicy[component],controlSize}};
+  assert.throws(()=>validateNavigationPolicy(policy),error=>error instanceof PresentationPolicyError&&error.issues[0]?.code==='design.presentation.choice'&&JSON.stringify(error.issues[0]?.path)===JSON.stringify(['navigation',component,'controlSize']));
+  assert.throws(()=>validateDesignSettings({...base,navigation:policy}),/design.settings/);
+ }
+ assert.equal(JSON.stringify(base),before);
+});
+test('optional shared control sizing survives saved capture, ZIP and publication without changing older documents',async()=>{
+ const old=fixture(),before=JSON.stringify(old);
+ assert.equal(Object.hasOwn(old,'controlSizing'),false);
+ const legacy=await readDesignBundle(await writeDesignBundle({settings:old,fonts:[],files:{}}));
+ assert.deepEqual(legacy.settings,old);assert.equal(Object.hasOwn(legacy.settings,'controlSizing'),false);
+ const controlSizing=validateControlSizingPolicy({...defaultControlSizingPolicy,defaultSize:'small',presets:{...defaultControlSizingPolicy.presets,medium:{...defaultControlSizingPolicy.presets.medium,fontSize:1.1}}});
+ const settings=validateDesignSettings({...old,controlSizing});
+ assert.deepEqual(settings.controlSizing,controlSizing);assert.notEqual(settings.controlSizing,controlSizing);
+ const {id,name,description,...snapshot}=settings;void id;void name;void description;
+ assert.deepEqual(captureDesignSettings(snapshot,settings).controlSizing,controlSizing);
+ const input={settings,fonts:[],files:{}},bytes=await writeDesignBundle(input),restored=await readDesignBundle(bytes);
+ assert.deepEqual(await writeDesignBundle(input),bytes);
+ assert.deepEqual(restored.settings,settings);assert.deepEqual(Object.keys(restored.files).sort(),['manifest.json','settings.json']);
+ const publication={schema:'kanbien.published-design-system/v1',designSystemId:'design-one',version:1,settings:restored.settings};
+ assert.deepEqual(validatePublishedDesignSystem(publication).settings.controlSizing,controlSizing);
+ const html=renderToStaticMarkup(<DesignSettingsScope settings={restored.settings}><Button>Saved default</Button><FieldsScope><TextInput id="saved-sized" label="Saved field"/></FieldsScope></DesignSettingsScope>);
+ assert.equal((html.match(/data-ds-control-size="small"/g)??[]).length,2);
+ const isolated=renderToStaticMarkup(<DesignSettingsScope settings={settings}><ControlSizingScope size="large"><DesignSettingsScope settings={null}><Button>Null boundary</Button><TextInput id="null-boundary" label="Null field"/></DesignSettingsScope><DesignSettingsScope settings={old}><Button>No foundation</Button></DesignSettingsScope></ControlSizingScope></DesignSettingsScope>);
+ assert.doesNotMatch(isolated,/data-ds-control-size|--ds-control-font-size/);
+ const other=renderToStaticMarkup(<DesignSettingsScope settings={settings}><ControlSizingScope size="large"><DesignSettingsScope settings={{...settings,controlSizing:{...controlSizing,defaultSize:'medium'}}}><Button>Other foundation</Button></DesignSettingsScope></ControlSizingScope></DesignSettingsScope>);
+ assert.match(other,/data-ds-control-size="medium"/);assert.match(other,/--ds-control-font-size:1.1rem/);assert.doesNotMatch(other,/data-ds-control-size="large"/);
+ assert.equal(JSON.stringify(old),before);
+ for(const controlSizing of [undefined,null,{},'small',{...defaultControlSizingPolicy,defaultSize:'inherit'},{...defaultControlSizingPolicy,presets:{...defaultControlSizingPolicy.presets,small:{...defaultControlSizingPolicy.presets.small,height:Infinity}}}]){
+  assert.throws(()=>validateDesignSettings({...old,controlSizing}),/design.settings/);
+  assert.throws(()=>validatePublishedDesignSystem({...publication,settings:{...old,controlSizing}}),/design.settings/);
+ }
+});
 test('thumbnail-select geometry round trips through ZIP as shared select settings, not option content',async()=>{
  const fields={...defaultFieldPolicy,elements:{select:{dropdown:{...defaultDropdownSettings,search:true,thumbnail:{lines:3 as const,shape:'circle' as const}}}}};
  const settings=validateDesignSettings({...fixture(),fields}),restored=await readDesignBundle(await writeDesignBundle({settings,fonts:[],files:{}}));

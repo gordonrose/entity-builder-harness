@@ -5,7 +5,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-16"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.delivery-chain
 #   disciplines: [architecture, security, sre]
@@ -532,6 +532,26 @@ class DeclaredTemplateTests(unittest.TestCase):
 
 
 class RuntimeConfigurationTests(unittest.TestCase):
+    def test_safe_document_loader_preserves_types_and_rejects_unsafe_yaml_with_fallback(self):
+        spec = importlib.util.spec_from_file_location('coverage_safe_document_test', COMMAND)
+        coverage = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(coverage)
+        cases = [
+            ('value: {enabled: true, count: 0, text: "true"}\n', {'value': {'enabled': True, 'count': 0, 'text': 'true'}}),
+            ('first: &item {version: 1}\nsecond: *item\n', {'first': {'version': 1}, 'second': {'version': 1}}),
+            ('[]\n', {}), ('null\n', {}), ('value: [1\n', {}),
+            ('value: !!python/tuple [1, 2]\n', {}), ('value: !unknown input\n', {}),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'document.yml'
+            for fallback in (False, True):
+                with self.subTest(fallback=fallback), patch.dict(yaml.__dict__):
+                    if fallback:
+                        yaml.__dict__.pop('CSafeLoader', None)
+                    for body, expected in cases:
+                        path.write_text(body)
+                        self.assertEqual(json.dumps(coverage.document(path), sort_keys=True), json.dumps(expected, sort_keys=True))
+
     def test_b10_rejected_reference_projection(self):
         spec=importlib.util.spec_from_file_location('b10_coverage', COMMAND)
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)

@@ -4,7 +4,7 @@ id: product.design.review.font-personality.readme
 version: 8
 status: active
 created_on: "2026-11-05"
-updated_on: "2026-11-07"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -17,6 +17,9 @@ used_by:
 -->
 
 # Individual-font assessments
+
+Application status (2026-11-22): preview routes and inspectors mentioned below
+are historical. The app has been retired; assessment data and reports remain.
 
 The same banner can feel playful, historical or deliberately quiet depending
 on its lettering. All 240 bundled families now have actual specimen reviews,
@@ -117,7 +120,7 @@ No active build, public export or assessment gate consumes them. Do not restore
 model inference or automatic support-status classification as prerequisites.
 
 The anonymous-comparison page has been removed; its
-[legacy data helpers](../../../../apps/design-system-preview/src/calibration/README.md)
+legacy data helpers (retired with the preview app)
 and browser-local data are preserved, not evidence of newly collected independent
 responses. The original 39 coordinated treatments
 and 625 legacy profiles retain their selection IDs and surviving role settings;

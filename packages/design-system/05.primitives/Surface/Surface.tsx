@@ -1,9 +1,15 @@
-import type {CSSProperties,HTMLAttributes} from 'react';
+import {useEffect,useRef,type CSSProperties,type HTMLAttributes} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
-import {surfaceTones,surfaceToneRoles,dividerEffects,dividerVariants,type SurfaceTone,type DividerWeight,type DividerEffect} from '../../surfaces.js';
+import {surfaceTones,surfaceToneRoles,dividerEffects,dividerVariants,defaultScrollbars,defaultCardHeightSettings,type SurfaceTone,type DividerWeight,type DividerEffect} from '../../surfaces.js';
+import {validateHeightLimits,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
+import {useHeightLimits} from '../../06.patterns/layout/useHeightLimits.js';
 import {shadowClass} from '../../shadows.js';
 import {LayoutInputError} from '../../validation.js';
-export interface SurfaceProps extends Omit<HTMLAttributes<HTMLElement>,'style'>{as?:'div'|'article'|'section'|'nav';variant?:'card'|'menu';tone?:SurfaceTone;/** Outer member of a directly nested pair with the same policy. */nested?:boolean}
+import type {ColourRole} from '../../01.tokens/colour-roles.js';
+import {resolveMenuSurfaceStyle} from '@kanbien/design-system-contracts';
+import {defaultSurfaceMenuSpacing} from '../../surfaces.js';
+import {resolveSurfaceStyle,surfaceStyleVariables,type SurfaceStyle} from '@kanbien/design-system-contracts/foundations';
+export interface SurfaceProps extends Omit<HTMLAttributes<HTMLElement>,'style'>{as?:'div'|'article'|'section'|'nav';variant?:'card'|'menu';tone?:SurfaceTone;colour?:ColourRole;toneSteps?:number;/** Validated design-owned style for a Menu-derived surface, not CSS. */appearance?:SurfaceStyle;/** Outer member of a directly nested pair with the same policy. */nested?:boolean;/** Size the painted surface itself using the shared height foundation. Requires a scrollbar choice and accessible name. */heightLimits?:HeightLimits;scrollbar?:keyof typeof defaultScrollbars;onMeasure?:(value:HeightMeasurements)=>void}
 export type PageBackgroundProps=Omit<HTMLAttributes<HTMLDivElement>,'style'>;
 /** Decoration only. Consumers put reading content on solid paired Surfaces. */
 export function PageBackground({className,children,...props}:PageBackgroundProps){
@@ -13,15 +19,25 @@ export function PageBackground({className,children,...props}:PageBackgroundProps
  if(Object.hasOwn(props,'style'))throw new LayoutInputError('surfaces.policy');
  return <div {...props} className={['ds-page-background',className].filter(Boolean).join(' ')} data-background-kind={policy.pageBackground?.kind??'solid'} data-contrast-background={solid?'solid':'decorated-needs-review'} style={useSurfaceVariables(policy) as CSSProperties}><SurfacePaintContext.Provider value={solid?resolved?.paint.hex:null}>{children}</SurfacePaintContext.Provider></div>;
 }
-export function Surface({as:Tag='div',variant='card',tone,nested=false,className,children,...props}:SurfaceProps){
- const p=useSurfacesPolicy(),paint=tone??(variant==='menu'?'section':p.card.tone),pair=surfaceToneRoles[paint];
+export function Surface({as:Tag='div',variant='card',tone,colour,toneSteps,appearance,nested=false,className,children,heightLimits,scrollbar,onMeasure,...props}:SurfaceProps){
+ const p=useSurfacesPolicy(),selectedLimits=heightLimits===undefined?(variant==='card'?p.card.heightLimits:undefined):heightLimits;
+ const root=useRef<HTMLElement>(null),content=useRef<HTMLDivElement>(null),checked=selectedLimits===undefined?undefined:validateHeightLimits(selectedLimits),height=useHeightLimits(root,content,checked);
+ const selectedScrollbar=scrollbar===undefined&&checked&&variant==='card'?(p.card.scrollbar??defaultCardHeightSettings.scrollbar):scrollbar;
+ const named=!!(props['aria-label']?.trim()||props['aria-labelledby']?.trim());
+ useEffect(()=>{if(checked&&height.measurement)onMeasure?.(height.measurement);},[checked?.minimum,checked?.maximum,height.measurement,onMeasure]);
+ if(checked?(!selectedScrollbar||!Object.hasOwn(defaultScrollbars,selectedScrollbar)||heightLimits!==undefined&&!named):scrollbar!==undefined||onMeasure!==undefined)throw new LayoutInputError('layout.region');
+ const paint=tone??(variant==='menu'?'section':p.card.tone),pair=surfaceToneRoles[paint];
  if(!['div','article','section','nav'].includes(Tag)||!['card','menu'].includes(variant)||!surfaceTones.includes(paint)||!pair||typeof nested!=='boolean'||Object.hasOwn(props,'style'))throw new LayoutInputError('surfaces.policy');
- const followsInner=nested&&!!p.nestedRadius;
- const colours=useSurfacePaint(variant==='card'&&!tone?p.card:{},pair);
- const resolved=useResolvedSurface(variant==='card'&&!tone?p.card:{},pair);
+ if(appearance!==undefined&&variant!=='menu')throw new LayoutInputError('surfaces.policy');
+ const selectedStyle=variant==='menu'?resolveSurfaceStyle(appearance??resolveMenuSurfaceStyle(p.menu??defaultSurfaceMenuSpacing)):undefined;
+ const followsInner=nested&&!!p.nestedRadius&&(!selectedStyle||selectedStyle.radius==='shared');
+ const source={...(selectedStyle?{colour:selectedStyle.colour,toneSteps:selectedStyle.toneSteps}:variant==='card'&&!tone?p.card:{}),...(tone?{colour:pair[0]}:{}),...(colour===undefined?{}:{colour}),...(toneSteps===undefined?{}:{toneSteps})};
+ const colours=useSurfacePaint(source,pair);
+ const resolved=useResolvedSurface(source,pair);
  const padding=variant==='card'?'var(--ds-card-padding)':'var(--ds-menu-padding)';
- const variables={...useSurfaceVariables(p),'--ds-surface-padding':padding,'--ds-surface-effective-radius':followsInner?`calc(var(--ds-surface-radius) + ${padding} + var(--ds-surface-border-width))`:'var(--ds-surface-radius)','--ds-surface-paint':colours.paint,'--ds-surface-ink':colours.ink,'--ds-surface-link':colours.link,'--ds-surface-focus':colours.focus};
- return <Tag {...props} data-ds-surface={variant} data-surface-tone={paint} data-nested-radius={followsInner||undefined} className={['ds-surface',`ds-surface--${variant}`,variant==='card'?shadowClass(p.card.shadow):'',className].filter(Boolean).join(' ')} style={variables as CSSProperties}><SurfacePaintContext.Provider value={resolved?.paint.hex}><div className="ds-surface-content">{children}</div></SurfacePaintContext.Provider></Tag>;
+ const styleVariables=selectedStyle?surfaceStyleVariables(selectedStyle,colours.paint):undefined;
+ const variables={...useSurfaceVariables(p),...height.variables,'--ds-surface-padding':styleVariables?.['--ds-surface-padding-inline']??padding,'--ds-surface-effective-radius':'var(--ds-surface-radius)','--ds-surface-paint':colours.paint,'--ds-surface-ink':colours.ink,'--ds-surface-link':colours.link,'--ds-surface-focus':colours.focus,...styleVariables,...(followsInner?{'--ds-surface-effective-radius':`calc(var(--ds-surface-radius) + var(--ds-surface-padding) + var(--ds-surface-border-width))`}:{})};
+ return <Tag {...props} ref={node=>{root.current=node;}} role={props.role??(checked&&named?'region':undefined)} tabIndex={props.tabIndex??(checked?0:undefined)} data-ds-surface={variant} data-surface-tone={paint} data-contrast-background={selectedStyle?.transparency?'decorated-needs-review':undefined} data-nested-radius={followsInner||undefined} data-height-minimum={checked?.minimum} data-height-maximum={checked?.maximum} className={['ds-surface',`ds-surface--${variant}`,variant==='card'?shadowClass(p.card.shadow):selectedStyle?shadowClass(selectedStyle.shadow):'',checked?'ds-height-region ds-scrollbar--'+selectedScrollbar:'',className].filter(Boolean).join(' ')} style={variables as CSSProperties}><SurfacePaintContext.Provider value={selectedStyle?.transparency?null:resolved?.paint.hex}><div ref={content} className="ds-surface-content">{children}</div></SurfacePaintContext.Provider></Tag>;
 }
 export type DividerProps=Omit<HTMLAttributes<HTMLElement>,'style'|'children'>&{weight?:DividerWeight;effect?:DividerEffect}&({variant?:'surface';label?:string|undefined}|{variant:'container'|'menu';label?:never});
 export function Divider({className,variant='surface',weight='subtle',effect,label,...props}:DividerProps){

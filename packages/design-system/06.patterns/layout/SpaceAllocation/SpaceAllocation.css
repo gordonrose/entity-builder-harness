@@ -1,0 +1,14 @@
+.ds-space-allocation{display:var(--ds-allocation-display);flex-direction:var(--ds-allocation-direction);flex-wrap:var(--ds-allocation-wrap);align-items:var(--ds-allocation-align);justify-content:var(--ds-allocation-justify);gap:var(--ds-allocation-gap);position:var(--ds-allocation-position);box-sizing:var(--ds-allocation-box-sizing);min-inline-size:var(--ds-allocation-minimum);min-block-size:var(--ds-allocation-minimum);max-inline-size:var(--ds-allocation-full);overflow:var(--ds-allocation-overflow);overscroll-behavior:var(--ds-allocation-overscroll);}
+.ds-space-allocation[data-allocation-axis=block]{block-size:var(--ds-allocation-full);}
+.ds-space-allocation{padding-inline:var(--ds-allocation-padding-inline);padding-block-start:var(--ds-allocation-padding-block-start);padding-block-end:var(--ds-allocation-padding-block-end);}
+.ds-space-allocation__slot{flex:var(--ds-allocation-item-flex);box-sizing:var(--ds-allocation-box-sizing);min-inline-size:var(--ds-allocation-minimum);min-block-size:var(--ds-allocation-minimum);}
+.ds-space-allocation[data-allocation-axis=inline]>.ds-space-allocation__slot{inline-size:var(--ds-allocation-slot-size);}
+.ds-space-allocation[data-allocation-axis=block]>.ds-space-allocation__slot{block-size:var(--ds-allocation-slot-size);}
+.ds-space-allocation[data-allocation-axis=inline]>.ds-space-allocation__slot[data-allocation-control]{block-size:var(--ds-allocation-control-size);}
+.ds-space-allocation[data-allocation-axis=block]>.ds-space-allocation__slot[data-allocation-control]{inline-size:var(--ds-allocation-control-size);}
+.ds-space-allocation__slot[data-allocation-control]>.ds-action{inline-size:var(--ds-allocation-full);block-size:var(--ds-allocation-full);}
+.ds-space-allocation__slot[data-allocation-control]>.ds-action>.ds-action-label{white-space:var(--ds-allocation-control-whitespace);}
+.ds-space-allocation__slot>.ds-type{margin:var(--ds-allocation-content-margin);}
+.ds-space-allocation__probe{position:var(--ds-allocation-probe-position);block-size:var(--ds-allocation-probe-size);visibility:var(--ds-allocation-probe-visibility);pointer-events:var(--ds-allocation-probe-events);}
+.ds-space-allocation__probe[data-allocation-probe=unit]{inline-size:var(--ds-allocation-source-unit);}
+.ds-space-allocation__probe[data-allocation-probe=gap]{inline-size:var(--ds-allocation-gap);}

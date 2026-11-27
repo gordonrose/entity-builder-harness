@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.repository-contracts
-#   version: 17
+#   version: 18
 #   status: active
 #   created_on: "2026-10-29"
-#   updated_on: "2026-11-21"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -27,8 +27,6 @@ class RepositoryContractTests(unittest.TestCase):
         checks = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())['checks']
         cases = (
             ('design-bundles-contract', 'check-package', 'design:bundles:check', ['read-only'], []),
-            ('design-bundles-browser', 'check-browser', 'design:bundles:browser', ['writes-files'],
-             ['--', '--output', '.cache/design-bundles-browser']),
         )
         with tempfile.TemporaryDirectory(prefix='design-bundle-wrapper-') as directory:
             root = Path(directory)

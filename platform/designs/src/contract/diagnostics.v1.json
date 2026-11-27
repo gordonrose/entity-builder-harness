@@ -1,0 +1,127 @@
+{
+  "schema": "core/diagnostic-catalog-export/v1",
+  "delivery": {
+    "maxRelatedRecords": 8
+  },
+  "catalog": {
+    "owner": "published-designs",
+    "definitions": [
+      {
+        "code": "published-designs.selection-invalid",
+        "version": 1,
+        "classification": {
+          "failureKind": "validation",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "selection-invalid"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-applied"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "published-designs.missing",
+        "version": 1,
+        "classification": {
+          "failureKind": "data_integrity",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "missing"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-applied"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "published-designs.incompatible",
+        "version": 1,
+        "classification": {
+          "failureKind": "data_integrity",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "incompatible"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-applied"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "published-designs.source-failed",
+        "version": 1,
+        "classification": {
+          "failureKind": "unknown",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "enum",
+              "values": [
+                "source-failed"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "not-applied"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

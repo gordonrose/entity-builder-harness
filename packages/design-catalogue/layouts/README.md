@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.layout-profiles.readme
-version: 1
+version: 2
 status: active
 created_on: "2026-11-09"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: direction-layout
 disciplines: [frontend, architecture]
@@ -16,6 +16,10 @@ used_by:
   path: packages/design-catalogue/README.md
 -->
 # Direction-led page layouts
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 Selecting Minimalist should change spatial rhythm, not just the font. This folder
 provides19 registered reference directions with two proposed treatments each:
@@ -83,7 +87,7 @@ Compilation emits selected layouts.ts plus scope CSS and manifest provenance,
 not this catalogue's allowed lists, rationales or other profiles. Earlier product
 versions and Kanbien's existing selected output remain unchanged.
 
-The [showcase](../../../apps/design-system-preview/src/pages/ShowcasePage.tsx)
+The showcase (retired app example)
 uses the same selector in the browser, then constructs a matching shared runtime
 definition. It preserves content while changing typography, colour and space.
 This first slice does not synthesize all mixed/leaning spectrum combinations,

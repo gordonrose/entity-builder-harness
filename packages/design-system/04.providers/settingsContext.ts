@@ -3,6 +3,8 @@ import type {DesignSettings} from '../settings.js';
 
 // Keep consumers independent of validation, registries and archive machinery.
 export const SettingsContext=createContext<{settings:DesignSettings;fonts:Readonly<Record<string,string>>;revision:number;origin:'product'|'preset'}|null>(null);
+/** Identity exists even for a null settings boundary, so inherited controls cannot leak across it. */
+export const SettingsBoundaryContext=createContext<object|undefined>(undefined);
 export const useDesignSettings=()=>useContext(SettingsContext);
 
 /** Explicit local policy changes win after the initial imported baseline. */

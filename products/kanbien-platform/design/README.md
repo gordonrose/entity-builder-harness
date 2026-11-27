@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.kanbien-selection.readme
-version: 1
+version: 2
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-22"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -17,6 +17,10 @@ used_by:
 -->
 
 # Kanbien design selection
+
+Application status (2026-11-22): the brochure and preview apps were removed.
+Their rendered examples below are historical; product design values and shared
+compilation remain available.
 
 ## Selected region sizing
 
@@ -59,17 +63,11 @@ design:product:tokens:check detects stale output without writing it.
 The [compiler guide](../../../packages/design-catalogue/02.resolvers/README.md)
 describes accepted inputs, strict bounds and safe failures.
 
-[frontend/product.manifest.ts](../frontend/product.manifest.ts) registers the
-brochure through `@kanbien/product-kanbien-platform-frontend`. Its public
-`./brochure` entry starts the browser app. The parent
-`@kanbien/product-kanbien-platform` keeps only its Node root export; server
-callers do not acquire React, design or font dependencies.
-
-[frontend/brochure/main.tsx](../frontend/brochure/main.tsx) imports these artifacts
-and passes the registry to the public brochure app. This explicit composition is
-the current inheritance mechanism—folder nesting and product registration alone
-do not inject CSS. A later Kanbien app can receive the same product registry and
-select a supported ID without depending on the authoring catalogue.
+The old brochure app and its frontend registration have been retired. The
+selected design sources, generated assets and pinned font dependencies remain
+available to future apps through this package. Consumers must explicitly supply
+the registry and CSS; folder nesting does not apply a design automatically.
+The parent server product remains independent of browser/design dependencies.
 
 Default-only sources use `kanbien.product-design/v2`: `typographyRecipe`, `layout`,
 `typography`, and `colour` containing recipe/version/primary/nullable secondary/

@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.standard.surfaces-v1
-version: 18
+version: 27
 status: active
 created_on: "2026-11-18"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: design-surfaces
 disciplines: [frontend, architecture]
@@ -16,6 +16,69 @@ used_by:
   path: .agentic/03.product/design/workflows/implement-design-system.md
 -->
 # Spacing and surfaces v1
+
+## Navigation surface
+
+Native page scrollbar allocation follows the owning shell's scrollBoundary
+setting in application-shell.v1.md. Navigation reports actual animated bounds
+and attachment, not a requested full-width label. Inset/floating navigation
+does not shorten the scrollbar. Attached full-width navigation can exclude its
+top/bottom band. Content reservation remains an independent existing selection.
+
+NavigationSurface is the top/bottom bar surface, not its menu content. The
+optional surfaces.navigation document family contains independent primary and
+bottom policies. Contracts own defaults and all admitted settings; components
+consume those settings or the existing colour, width, border, radius, shadow
+and spacing foundations. No local presentation defaults in renderer CSS.
+Initial appearance is complete. After-scroll appearance is a partial override;
+omitted fields follow initial appearance. Transparency is an integer percentage
+of background paint only, never opacity on contents. Unknown backgrounds require
+contrast review rather than an opaque-background guarantee.
+
+Each appearance may additionally select widthReference container or viewport.
+Omission retains container-relative width and stays omitted during validation;
+older publication meaning and existing trigger choices are not rewritten.
+Exterior horizontal spacing and reading/wide maximum widths constrain that
+reference. Viewport reference plus full available width and zero exterior
+spacing permits an edge-to-edge attached bar. Shared layout measures width caps
+and resolves both states to dimensions before animation, rather than transitioning
+from a capped width to an un-animatable none value. Physical geometry must not
+reverse app-owned content direction in RTL.
+
+Selecting scroll-then-attach in the authoring editor uses the shared policy
+operation to choose sticky placement and the viewport-edge trigger. The existing
+second stored appearance is labelled Edge for that trigger. One edge calculation
+selects both attachment and appearance; no independent timer or distance is
+needed. Scrolling back restores Initial. A stable flow anchor and captured
+initial height define the trigger; the animated surface does not measure itself
+into and out of attachment. Preceding content changes update anchor position.
+Placement switches at the edge while a separate owned surface node animates
+width/offset and existing paint/padding settings. Initial/current reservation
+continues to follow the chosen policy, not an implicit component rule.
+
+The authoring viewport includes optional introductory content above an inset
+navigation allocation. That toggle and viewport dimensions are inspection-only
+controls in the side panel, never published design settings. The read-only
+entity-smoke example uses the same component with preceding app content.
+
+Shared bar-layout owns flow/sticky/pinned placement and measured none/initial/
+current space reservation. Flow requires current; sticky requires initial or
+current. Original geometry drives spacing-distance, bar-passed and viewport-edge
+triggers independently of subsequent visible resizing. Top bars compare the
+original top edge; bottom bars compare the original bottom edge. Layout declares
+its scrolling area through ScrollLayoutScope, with owner-document viewport and
+reduced-motion measurements. No discovered ancestor mutation or global polling.
+The optional shared motion settings own duration values. Existing unrelated
+animation implementations are not automatically migrated by adding this field.
+
+Spacing & Surfaces hosts the editor in its properties panel and the example in
+an independent viewport. Existing whole-document Save/Publish and published
+consumption carry the settings without another persistence path. Existing
+documents may omit navigation/motion and retain explicit version-one defaults;
+opening the editor does not rewrite published rows. Entity-smoke remains a
+read-only consumer and identifies absent saved navigation settings honestly.
+Menu content, destinations, interaction, a Navigation authoring page and moving
+existing menu logic remain outside this surface implementation.
 
 The existing side-panel settings have the first discoverable contract under
 [capability authoring v1](capability-authoring.v1.md). That additive pilot reuses
@@ -84,6 +147,30 @@ Tones pair existing background/foreground roles. Logical spacing and natural
 height/reflow are invariant. Authoring controls sit outside application
 primitives. Grid overlays are decorative. Follow accessibility.v1.md;
 configuration validity is not an AA certificate.
+
+MenuSurface/MenuHeader/MenuSection add shared navigation structure above the
+decorative menu Surface; they do not add popup or application routing behaviour.
+The selected surfaces.menu policy retains padding/gap and optionally adds
+header {visible, sticky, typography} and sections {visible, sticky, typography,
+collapsible}. Typography selects existing heading roles, not new font values;
+defaults are heading-3 for the menu and heading-4 for sections. Menu headers are
+shown/pinned by default; section headers are shown, unpinned and not collapsible
+by default. Older spacing-only menu policies remain valid without being rewritten.
+The optional menu border flag defaults to off, including for older documents
+that omit it. When enabled, menu surfaces and side menu panels use the shared
+surface border width, style and colour, not a separate border recipe. A side
+menu's border belongs to its panel, not the surrounding page or a second inner
+menu skin.
+
+A pinned menu header is outside the bounded scrolling body. An unpinned title
+scrolls with its items; pinned section headings are constrained to their own
+sections. Native details/summary owns optional section disclosure and its keyboard
+behaviour. Hidden section headers always expose every item, regardless of stored
+disclosure preference. A hidden menu title retains accessible naming and does
+not remove a side menu overlay's Close action. App-owned labels, destinations and
+expanded state do not enter the saved design policy. Side menu panels consume
+these menu rules rather than storing a second set. Editor placement follows
+[the authoring UI rule](capability-authoring.v1.md#catalogue-navigation-and-settings-placement).
 
 Divider has surface/container/menu variants and independently editable
 before/after spacing steps per variant. In shared stacks those distances replace
@@ -292,16 +379,33 @@ cross-browser scrollbar widget remain unimplemented.
 
 ## Responsive panel additions
 
-Optional panel height chooses content, parent or viewport independently of its
-desktop mode. Omission preserves the existing parent-docked/viewport-modal
-behaviour. Reuse region sizing variables for content/parent geometry; viewport
-uses dynamic viewport height, with a scrollable body and reachable close header.
+Panel and side menu heightLimits select minimum/maximum from the shared
+content / viewport / available-viewport / available-layout / available-container
+foundation in region-sizing.v1.md. Available layout ends above reserved shell
+bars; available container also preserves surrounding top/bottom padding. Both
+consume the shared allocated-boundary measurement, not component-specific
+subtraction. Content cards use these same optional saved height selections and
+major/minor scrollbar choice. Omission retains natural content height; existing
+selections and published rows are not rewritten.
+Defaults are content minimum and available-viewport maximum. Each component
+stores its own selections; its layout allocation is measured once by shared
+machinery in the owning document. The maximum wins if bounds conflict, and the
+body scrolls inside it while the header/Close remain separately allocated.
+No implicit stacked-row minimum is permitted. The old 12rem floor is removed.
+
+Concrete stored height content/parent/viewport and mobile.height values retain
+their legacy reader until heightLimits are authored. Editors visibly indicate
+that compatibility state and show only new minimum/maximum controls. New limits
+take precedence and admission omits replaced legacy height fields. Never rewrite
+published rows or store measured pixels. Missing unspecified height modes inherit
+the declared new defaults; old explicit modes are not silently reinterpreted.
 
 Optional mobile settings apply at the existing xs breakpoint in the owning
 document. Top-push renders a non-modal aside before main content and reserves
 its height. Side-overlay is a native modal side sheet; fullscreen-overlay is a
-native modal occupying the viewport. Mobile height can be content or viewport;
-fullscreen is always viewport and contradictory settings reject. Content-sized
+native modal occupying the viewport. Shared height limits apply in mobile modes;
+fullscreen always resolves viewport minimum/maximum and viewport origin. A
+supplied legacy mobile.height must be viewport for fullscreen. Content-sized
 native modals cap at the viewport, scrolling their bodies. Mode transitions retain
 caller content and drafts, switch native focus/scroll ownership cleanly, and
 preserve a visible close control. Omission keeps the existing responsive rules,
@@ -309,9 +413,10 @@ so older presets remain compatible. Save/Reset/session/ZIP carry optional policy
 not current viewport, open state or resized specimen size.
 
 Optional mobile.widthPercent is an integer50–100, admitted only for
-side-overlay. It overrides the fractional/readability-floor width with that
-exact percentage of the owning viewport (dvw); the border is inside that width.
-Omission preserves existing responsive geometry. Desktop width is independent,
+side-overlay. It selects that preferred percentage of the owning viewport (dvw),
+subject only to the component's declared width minimum and viewport cap; the
+border is inside that width. Omission uses the named fraction and declared width
+limits. Desktop width is independent,
 top-push remains full allocation and fullscreen remains full viewport.100% side
 width does not override content/viewport height. The editor discloses this option
 only for mobile side-overlay and removes it when changing presentation mode.
@@ -329,10 +434,10 @@ and automated checks do not establish WCAG conformance.
 Optional panel settings own logical start/end, existing shell panel-width names,
 docked/overlay defaults, spacing steps and paired tone. Omission
 uses the shared default. The shell remains the owner of docked track allocation,
-reading order, readable minima and narrow stacking; reuse its renderer and
+reading order, explicitly selected minima and narrow stacking; reuse its renderer and
 resolver, not a second grid engine. Docked fractions use the containing workspace.
-Modal overlays use the same fractional choices against the viewport and a
-readable minimum bounded by that viewport. Without an explicit mobile
+Modal overlays use the same fractional choices against the viewport, bounded
+only by the declared component minimum and that viewport. Without an explicit mobile
 presentation they use full width below the existing xs breakpoint; explicit
 mobile presentation follows the responsive additions above.
 
@@ -341,8 +446,11 @@ zero exterior gap/margin and no elevation, independent of the card radius/shadow
 The shared composition frames the workspace and panel once and draws a single
 joining edge. Docked panels fill their allocation at top/bottom; on narrow
 stacking that joining edge moves to the block axis in resolved DOM order. Keep
-existing shell tracks and readable thresholds. A definite parent controls height;
+existing shell tracks and governed threshold resolution. A definite parent controls height;
 main and panel content remain scrollable without losing the header/close control.
+The panel body uses the minor scrollbar treatment and a labelled focusable native
+scroll region. Its shell side wrapper must not add a competing scroll area;
+preserve the shell's combined workspace scrolling when narrow content stacks.
 Modal panels attach squarely to the viewport edge. Do not add a parallel floating
 variant or new positioning engine. Retire the panel elevation editor/public field.
 For concrete existing session/ZIP compatibility only, accept the previously valid
@@ -354,9 +462,21 @@ Panel modes are docked (squeeze), overlay-nonmodal and overlay (modal). Preserve
 the existing serialized overlay meaning for saved session/ZIP compatibility.
 Non-modal overlay reuses the shell's overlay allocation: main retains its width,
 the panel covers its start/end edge within the same frame, and the page remains
-interactive. Use a parent-bounded 18rem readability floor, no backdrop, inertness,
+interactive. Apply only its declared width minimum, bounded by the parent, with no backdrop, inertness,
 focus trap or scroll lock; it is a labelled aside with the same close/inside-Escape
 and focus-return contract as docked. Do not create a second allocation engine.
+
+Panel and side menu panel each optionally store widthLimits {minimum,
+mainMinimum}, whole rem values admitted by the shared width contract. Minimum
+defaults to zero (no floor); mainMinimum defaults to 24rem. Each selected surface
+owns its own values: changing ordinary panel limits must not change side menu
+limits. Missing fields inherit the declared contract defaults without rewriting
+stored documents. No 16rem docked or 18rem overlay floor remains in a renderer.
+Docked layouts use these explicit minima through the shared shell resolver;
+overlays use the selected floor capped by their parent/viewport. Fullscreen
+mobile remains viewport-wide. Editors disclose both limits and use existing
+whole-design validation/Save/Publish. The menu surface has no independent
+viewport/container width; it continues to consume its allocated container.
 
 SidePanel is controlled by the app. Open state, titles/content, triggers and
 callbacks never save. Docked panels are nonmodal labelled asides: move focus on

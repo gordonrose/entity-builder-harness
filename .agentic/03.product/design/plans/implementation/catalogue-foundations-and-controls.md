@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.plan.catalogue-foundations-controls
-version: 2
+version: 5
 status: active
 created_on: "2026-11-18"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: design-catalogue-foundations
 disciplines: [frontend, architecture]
@@ -17,6 +17,49 @@ used_by:
 -->
 # Catalogue foundations and controls
 
+## Approved execution — persisted panel and published consumer (2026-11-22)
+
+User approved implementation of the modular browser-independent contracts under
+packages/design-system/contracts, one authoring app preserving the current
+frontend, real local PostgreSQL revisions/publication, a shared Platform design
+selection/loading/application module, and an entity-smoke read-only consumer.
+This approval supersedes planning-only statements and the proposed fresh editor
+below. Font extraction and catalogue/recipe redistribution are excluded.
+
+Consumer inventory: panel policy/validator/descriptor and their shared vocabulary;
+existing surfaces validation and renderer; restored frontend source/tests and
+catalogue product bootstrap; new app feature/mount/repository/migration; public
+published-design reader; Platform server/browser entries; entity-smoke frontend
+registration and product composition; dependency/build/check declarations.
+Move the frontend without discarding its uncommitted edits; keep server/browser
+workspaces separate. Product/Platform composition uses public app exports only.
+
+Identity is a bounded design ID plus an explicit catalogue-default or app-design
+target. Authored overrides retain omission/inheritance against a versioned panel
+baseline; publication is an immutable versioned snapshot, separate from saving.
+Conditional saves and revision insertion share one database transaction. No
+delete/archive/purge operations are added; existing entity lifecycle is unchanged.
+App identity/permissions use existing Platform auth contracts; the local proof
+uses a declared test principal, not a production authentication bypass.
+
+Diagnostic predicate inventory: shared panel attributes (missing/wrong type,
+unknown field/value, numeric bounds and mobile cross-field constraints); invalid
+authoring envelopes, unauthorized targets, absent records, stale revisions,
+validation failure before write, storage failure/uncertain result, rollback;
+published read missing/wrong identity/version/schema/capability; browser load
+failure and publication/draft isolation. Use existing Core messages/validation
+and safe diagnostic construction; omit submitted values and provider exceptions.
+Preserve original adapter failures internally without retries; expose only safe
+feature errors. Tests must reject each material counterexample at its consumer.
+
+Proof is local only: isolated PostgreSQL fixture/migration, server mount,
+real browser authoring and entity-smoke consumption, persistence after restart,
+version pinning, stale saves and rollback. Existing package/target/live promotion
+remains separately governed. Source review and focused preparation precede final
+proof; record elapsed work and budget overruns rather than weakening checks.
+
+The catalogue editing UI and its browser bootstrap were restored at the user’s request on 2026-11-22. The brochure remains removed. Preserve the restored UI while implementing the app-owned authoring feature; do not build a second competing catalogue frontend. See the [recovery record](../migration/retire-brochure-and-preview-apps.md).
+
 ## Outcome and ownership
 
 One catalogue authors named configurations of shared components. Products select
@@ -27,16 +70,19 @@ semantics, application data or accessibility guarantees.
 | Owner | Responsibility |
 | --- | --- |
 | packages/design-system | Closed contracts, pure resolution, generated CSS, providers, accessible primitives/components. |
-| packages/design-catalogue | Starting recipes, allowed combinations and suggested variants. |
+| packages/design-catalogue | Catalogue defaults, starting recipes, allowed combinations and editor guidance; display through shared renderers. |
 | products/design-system-catalogue | Catalogue bootstrap and its selected design templates. |
-| apps/design-system-preview | Authoring pages and inspection tools; no alternative component engine. |
+| apps/design-system-authoring/frontend | Restored catalogue editing/preview frontend; future authoring feature integration follows the reviewed app boundary. |
 | products/kanbien-platform/design | Selected product inputs and compiled outputs. |
-| apps/design-system-brochure | Independent production-style consumer proving composition/portability. |
+| Product consumers | Continue to use shared rendering and selected product designs; the former brochure consumer is retired. |
 | .agentic/03.product/design | Standards, workflow routing and this execution record. |
 
 Session Save is per product/design/preset within a browser tab; ZIP transports
 validated settings. Neither operation automatically publishes to other apps or
 rewrites repository product sources. Product publication remains explicit.
+
+That paragraph describes the existing browser save path. The panel feature below
+now uses durable PostgreSQL saves; the local implementation record below supersedes its earlier planning-only status.
 
 ## Capability contract — side-panel pilot (2026-11-21)
 
@@ -84,6 +130,209 @@ triggered. No new browser/AT proof: renderer/CSS/lifecycle remain unchanged.
 Evidence /tmp/panel-capability-{build,baseline,initial-tests,preparation,
 preparation-corrected,final-surfaces,final-types,final-boundaries,final-ownership,
 metadata,taxonomy}.log. README skill guided actual API/ownership explanations.
+
+## Panel authoring feature — plan for review (2026-11-22)
+
+The agreed next outcome is one app-owned authoring feature, proved first with
+the existing panel. The frontend and future MCP/A2UI adapters use its public
+operations. The panel's existing allowed settings and fixed behaviours remain
+the source of truth; this slice exposes and applies them.
+
+This entry authorizes planning only. Implementation resumes after review.
+The design-system branch now points to `a32b3c69`, containing the prepared
+PostgreSQL/main refresh. The user explicitly overrode the remaining merge
+verification; promotion does not establish those unrun results.
+
+### Ownership and proposed location
+
+| Owner | Responsibility |
+| --- | --- |
+| `packages/design-system` | Shared tokens, foundations, components, renderers, capability descriptions, policy validators and appearance/contrast resolution. |
+| `packages/design-catalogue` | Definitions of catalogue defaults, recipes, combinations and editor guidance, rendered through the design system. |
+| App-owned `design-authoring` feature | Authoring requests, target identity and access, drafts, review, saved configurations, revisions and repository mapping. |
+| Authoring frontend | Controls, selection, focus and live preview through the existing shared renderer. |
+| HTTP and future protocol adapters | Translate requests/results to the same feature operations. |
+| Core and Platform persistence | Existing validation/message primitives, concurrency, lineage, transactions and provider-neutral persistence facilities. |
+| Product/runtime composition | Selects the baseline design, mounts the app and supplies persistence/security dependencies. |
+
+Proposed fresh owner for review: `apps/design-system-authoring/features/design-authoring/`,
+following the existing [feature boundary](../../../feature/standards/feature-boundary.md).
+Its `contract/` owns public requests/results, schemas, errors and diagnostics;
+`domain/services/` owns use cases; `persistence/` owns repository contracts and
+mapping; `transport/` owns request adaptation; `index.ts` owns public feature
+exports. The app owns its migration stream and server mount.
+
+The catalogue preview and browser manifest are restored. Before authoring-feature implementation,
+confirm separate server/browser package boundaries for the new authoring app without importing browser bootstrap, React rendering or the broad
+catalogue barrel into the server. Product composition consumes public app
+exports. Feature internals receive baseline and infrastructure dependencies;
+they do not import a concrete product or AWS adapter. If an existing package or
+mount contract prevents this arrangement, resolve that specific boundary in
+review before creating a second app or modifying platform contracts.
+
+### Public operations and panel request flow
+
+The following HTTP routes are proposals, not existing endpoints. The feature
+contract is independent of HTTP so later adapters can use the same use cases.
+
+| Operation | Proposed HTTP surface | Result |
+| --- | --- | --- |
+| Discover | `GET /authoring/capabilities/surface.side-panel` | Existing capability descriptor, defaults, setting choices/bounds, constraints and fixed behaviours. |
+| Load | `GET /authoring/configurations/{id}` | Saved target, baseline reference, capability version, settings and saved revision. |
+| Create | `POST /authoring/configurations` | New configuration for an explicit catalogue-default or app-design target. |
+| Edit/validate/review | `POST /authoring/configurations/{id}/validate` | Complete validated candidate or field issues, plus applicable contrast/review findings; no saved write. |
+| Save | `PUT /authoring/configurations/{id}` | Accepted next revision or a validation, permission, conflict or storage failure. |
+| Reset draft | Reload through Load | Explicitly replace the caller's draft with the latest saved configuration; no database write. |
+
+Load and discovery supply the editor with current settings and permitted choices.
+Edits create a draft; the existing panel renders its admitted policy. Validation
+uses `validatePanelSettings` and its existing owner, with the same checks repeated
+on the server before Save. Requests cannot set fixed accessibility behaviour,
+introduce arbitrary CSS or turn application inputs into design settings.
+The app still supplies title, children and open state to the rendered panel.
+
+Save identifies the configuration, expected saved revision, capability version
+and proposed settings. Catalogue-default targets and app-specific targets must
+be distinguishable and checked against the caller's actual authority. A target
+field supplied by a client does not grant permission. A new app configuration
+must not accidentally edit catalogue defaults or another app's configuration.
+
+### Validation and messages: reuse the existing repository contracts
+
+Use [Core validation](../../../../../packages/core/src/validation/index.ts),
+existing message descriptors and the feature boundary standard. Rule-owning code
+defines stable codes, declared field paths and readable default messages, with
+translation keys/parameters where appropriate. Feature-specific errors and safe
+diagnostic definitions live in its `contract/`; UI and adapters consume them.
+
+The panel currently throws the general `surfaces.policy` error. Extend its owning
+validation path to explain the actual rejected field and reason while preserving
+current admission/legacy behaviour. For example: `mobile.widthPercent` must be
+an integer from 50 to 100 and applies only to `side-overlay`; fullscreen requires
+viewport height. Do not copy these predicates into a parallel feature validator.
+Public validation messages stay distinct from internal operational diagnostics;
+neither echoes rejected values or raw exceptions. Existing Core shapes replace
+the earlier illustrative ad-hoc API error objects.
+
+### Saved state, review and concurrency
+
+Persist authoring configurations and actual revision history in PostgreSQL using
+the existing Core/Platform contracts. Browser state holds the live draft and
+inspection state. The saved record identifies the configuration, target,
+capability ID/version, baseline reference, authored settings and saved revision.
+Record change/actor information through the existing lineage facilities.
+
+Before freezing the request and database schemas, explicitly settle how authored
+overrides and inherited defaults are represented: omission must retain its
+declared inheritance meaning. A fully resolved preview policy must not silently
+become a named variant containing copies of all defaults. Named-variant
+application remains separate until its storage/resolution contract is agreed.
+
+An atomic conditional save must reject an outdated expected revision and commit
+the configuration and revision history together. Keep the caller's failed draft
+and prior save. Reuse concurrency/transaction facilities rather than introducing
+a second revision framework; a read followed by an unconditional write does not
+provide this guarantee. The smoke feature's repository demonstrates wiring, not
+the required authoring concurrency behaviour.
+
+Contrast review reuses shared resolvers for the actual baseline, supported themes
+and adjacent surfaces. Distinguish invalid/failing, adjusted/pass and needs-review
+results. Bind any retained review/approval to the exact candidate and context;
+editing that candidate invalidates the corresponding review. Save and publication
+remain distinct; this slice creates no automatic product-source write or deploy.
+
+### Implementation sequence and acceptance
+
+1. Review the owning app/mount, public request/results, target access policy,
+   baseline/inheritance representation and revision record together.
+2. Preserve the restored catalogue UI, including its existing browser-session
+   helper needed to run the saved source. It is not PostgreSQL persistence.
+   Build durable authoring use cases in the app feature; replace that session
+   integration through the same operations rather than creating a second editor.
+3. Add field explanations at the shared panel validator, then the app feature's
+   contract/use cases and PostgreSQL repository through public persistence ports.
+4. Add the app mount/product composition and connect the restored panel editor using
+   those same operations, with live draft, explicit Save and Reset.
+5. Prove frontend and direct callers produce the same admitted policy/issues;
+   invalid and forbidden settings, unauthorized targets, stale concurrent saves,
+   database rollback, draft preservation and PostgreSQL reload are covered.
+   Then challenge the pattern with one existing form control before wider rollout.
+
+Future runtime work follows the existing feature workflow and diagnostic coverage
+workflow, including public package boundaries, migration/mount composition and
+focused panel/browser tests. Reuse existing check owners; name each tested risk
+and budget verification before executing. Sketch composition, actual MCP/A2UI/
+AG-UI adapters and publication follow later approved slices.
+
+Documentation review scope: this plan and the capability standard's conflicting
+catalogue-operation ownership. Reuse existing files and controls; add no scripts,
+runtime dependencies or verification framework. Check scoped metadata, local
+links and whitespace within a five-minute documentation-check budget. Existing
+runtime experiments and their incomplete verification are outside that evidence.
+
+## Planned sketch-preview layout — prerequisite to agent-facing UI (2026-11-22)
+
+The next design-system foundation after the side-panel authoring path is a
+deliberately sketch-like preview layer. It lets a person or a future agent quickly
+arrange proposed UI as boxes before selecting final published components. The
+visual treatment must remain recognisably provisional (for example, a Balsamiq-
+like sketch), so it cannot be mistaken for a released product screen.
+
+Each preview box has a stable identity plus user-authored title, description,
+prompt and instructions. It has bounded move/resize inputs and participates in
+an explicit layout allocation: resizing one box may reallocate neighbouring boxes
+only through declared layout rules. The implementation must not mutate ancestor
+presentation through discovered DOM nodes or let arbitrary pixels, CSS or agent
+output bypass the shared layout owners. Before code, define the closed placement,
+minimum/maximum-size, collision/reflow, nesting and responsive behaviour; the
+existing 24-track and logical-layout contracts are the first candidates for that
+allocation, not an automatic decision.
+
+The preview is a draft-composition contract, not a renderer for final UI and not
+a publishing path. It may record a proposed component capability and its requested
+settings, but unknown components/settings reject and no accepted sketch may write
+product design sources, named variants or application data directly. Acceptance
+must resolve each box through the same capability discovery, whole-policy
+validation, contrast/review reporting, revision/conflict handling and explicit
+Save/Reset operations required by the panel authoring follow-on. Only that
+accepted, governed result may become a final preview or a publish candidate.
+
+### Delivery order and ownership
+
+1. Main-refresh candidate promoted to `a32b3c69` under the user's explicit
+   verification override; see the panel feature entry above for proof limits.
+2. Review and then complete the app-owned panel authoring feature above and make
+   the catalogue frontend use it. This remains the first proof that human and
+   agent requests meet the same policy boundary.
+3. Define and build the shared sketch-preview primitives, draft model and
+   deterministic layout resolution. `packages/design-system` owns the bounded
+   layout/interaction primitives; `packages/design-catalogue` owns recipes and
+   authoring guidance; the app-owned feature owns draft editing and acceptance;
+   the preview frontend owns its specimen and inspection chrome.
+4. Prove one end-to-end path: create a sketch box, edit its bounded content and
+   allocation, move/resize it through pointer and keyboard-accessible controls,
+   observe declared reflow at responsive/RTL sizes, accept it into a known
+   component capability, then Save/Reset/reload without losing revision history.
+5. Establish agent-collaboration states (review by default; explicitly scoped
+   live collaboration; ready, conflict, pause, cancel, recovery and audit
+   semantics) around that proven draft/acceptance boundary.
+6. Only then test an A2UI adapter that produces/consumes the closed sketch and
+   capability contracts, followed by AG-UI for conversation, state and
+   interaction transport. Neither protocol becomes a second source of component
+   rules or permission to publish. MCP exposure remains a later, separately
+   authorized interface.
+
+### Required proof and limits
+
+Prove closed box/content schemas; rejected unknown or invariant overrides;
+deterministic move/resize/reflow; pointer-free keyboard alternatives for dragging;
+focus, selection and scroll retention; narrow, large and RTL layout; draft versus
+saved isolation; stale-revision conflict preservation; and the explicit
+sketch-to-governed-component acceptance handoff. Browser evidence can prove the
+implemented states but does not certify visual acceptance, assistive technology,
+forced colours, zoom or other-browser behaviour. No A2UI, AG-UI, MCP endpoint,
+free-form component generator, publish operation or final product renderer is
+implemented by this planning entry.
 
 ## Multi-select and responsive menu overlays (2026-11-21)
 
@@ -484,6 +733,31 @@ Inspection overlays, viewport simulations and specimen content never save.
 - [ ] Prove validation/types, real responsive geometry, RTL, keyboard, themes, narrow reflow and saved-only capture.
 
 ### P2 — Spacing & Surfaces
+
+Panel header implementation (2026-11-25): `surfaces.panelHeader` owns the shared
+background/text palette roles, content/shared-spacing minimum height, heading
+typography, horizontal/vertical padding and title/control gap. The policy and
+capability live under contracts/src/surfaces-and-spaces/panel-header; one public
+PanelHeader renderer replaces panel/dialog header markup and the side menu's
+former MenuHeader use. Side panel, side menu panel and modal each admit optional
+showHeader (omission shows it). Hiding removes the entire visible header, its button and row; an off-screen
+title preserves accessible naming. Headerless modal overlays provide a footer
+Close action; nonmodal panels retain external controls and Escape. Header border
+selects existing none/top/bottom/both/all edges with shared width/style/colour,
+default none. Body sizing, menu pinning and overlay lifecycle remain owned by
+their existing consumers. Standalone menu/section headings are unchanged.
+Spacing & Surfaces has a Panel header destination, grouped colour/contrast
+editing, governed selects, a standalone specimen and measured CSS reference.
+Whole-document admission carries the optional fields through existing Save,
+Publish and platform consumption; no new database table or endpoint is required.
+No saved/published document was mutated during implementation. Runtime emission
+completed with noCheck (not a typecheck). Browser rendering observed three
+shared headers and no page errors. The initial interaction pass encountered
+readiness timeouts. The follow-up correction's short browser observation proved
+zero hidden-header rows/buttons, shared border edges and the working headerless
+modal footer Close action, using browser-response settings only. No backend
+writes or page errors occurred. Existing surface regression cases were extended
+but not run; full Save/Publish and manual AT review remain unperformed.
 
 Spacing adoption/accessibility follow-up2026-11-20 — user asks to complete the
 two follow-ups before Controls, and chooses a reviewer handoff for unavailable
@@ -1890,3 +2164,40 @@ References reviewed 2026-11-18:
 [hover/focus content](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
 Radix is inspiration, not an installed replacement, a source of arbitrary CSS
 escapes or automatic accessibility certification.
+
+## Persisted panel implementation — consolidated source review (2026-11-22)
+
+Reviewer: implementing agent (explicit self-review; no delegated work). Reviewed
+contracts, preserved frontend move, feature/mount, conditional SQL and migration,
+Platform loader/browser scope, entity-smoke/product bootstraps, shared fixture
+extraction, public declarations, generated catalogues and registered proofs.
+The approved consumer/predicate inventories near the top remain the task boundary.
+
+Closed corrections: one server/renderer validator (identity assertion, not copied
+bounds); moved frontend imports/tests; loading and draft retention; actor/target
+access before persistence; safe field messages; original failures retained privately
+without replay; separate truthful diagnostic classes/actions; conditional revision
+and history insertion in one transaction; immutable publication and identity/version
+admission; separate read-only credentials; no external image pulls in local proof.
+The existing fixture runner retains its explicitly authorized image-pull behavior.
+
+Material counterexamples and rejecting assertions: invalid panel field path and
+server write rejection; unauthorized actor/target produces no repository call; stale
+expected revision produces 409; forced history failure leaves head/history unchanged;
+unpublished edits cannot change consumer geometry; published version 2 cannot change
+a version-1 consumer; a changed/missing identity/version cannot fall back; API/pool
+restart preserves both current draft and pinned publications. Public emitted Node
+imports assert the exact browser-free workspace closure and generated JSON catalogues.
+
+Legacy ZIP transport remains for existing catalogue/session settings, not the new
+persisted panel. The editor and app guide state this explicitly. This slice publishes
+panel versions through the authoring API; it does not redesign the whole-design ZIP
+schema, move fonts, add sketch composition, build MCP/AG-UI/A2UI adapters or deploy.
+
+Verification budget: final focused local proof is budgeted at fifteen minutes.
+Do not run all release/cloud obligations as part of this local slice. The first
+read-only impact inventory took 125.209s and identified incorrect new argv/effect
+declarations; the owning validator now accepts the corrected Bash adapter. That
+failed inventory is retained, not described as a passing or executed check.
+Builds, browser interaction and real PostgreSQL assertions are separate evidence
+from release-wide integration/container/live acceptance, which remain unclaimed.

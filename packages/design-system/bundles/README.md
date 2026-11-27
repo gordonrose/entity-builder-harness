@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.bundles.readme
-version: 2
+version: 3
 status: active
 created_on: "2026-11-15"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: design-settings-portability
 disciplines: [frontend, architecture]
@@ -16,6 +16,10 @@ used_by:
   path: packages/design-system/README.md
 -->
 # Named design presets
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 Use a design ZIP to move an appearance from the catalogue preview to the brochure
 without making the brochure depend on the catalogue. Both apps expose **Design
@@ -51,9 +55,9 @@ of the visible screen. Save a green field border, preview a blue draft, then
 export: the ZIP contains green. Changing pages, opening properties or inspecting
 a narrow viewport does not change that saved snapshot.
 
-The catalogue's [PreviewExportSource](../../../apps/design-system-preview/src/inspection/PreviewExportSource.tsx)
+The catalogue's PreviewExportSource (retired app example)
 assembles existing successful session saves over imported/product defaults.
-The brochure's [BrochureExportSource](../../../apps/design-system-brochure/src/BrochureExportSource.tsx)
+The brochure's BrochureExportSource (retired app example)
 supplies its selected/imported configuration; its page-local primary/theme
 changes are not saves and are excluded. Both register their reader explicitly.
 Shared code does not search for app classes, inspect an arbitrary iframe or watch

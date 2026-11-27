@@ -1,0 +1,15 @@
+{
+  "name": "@kanbien/platform-designs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./diagnostics.v1.json": "./src/contract/diagnostics.v1.json"
+  },
+  "dependencies": {
+    "@kanbien/core": "0.0.0",
+    "@kanbien/design-system-contracts": "0.0.0",
+    "@kanbien/platform-contracts": "0.0.0"
+  }
+}

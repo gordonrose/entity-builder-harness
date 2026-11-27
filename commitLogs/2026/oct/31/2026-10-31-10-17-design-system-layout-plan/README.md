@@ -29,6 +29,2842 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov27 bounded regression correction self-review: the package native-fault
+  fixture now blocks the named core package, retaining exact safe phase/location/
+  export/effect assertions without depending on the first selected app. Its full
+  six-test owner passed. PostgreSQL static proof now honors TMPDIR; its real
+  smoke check passed while shared /tmp remained full. No shared temporary data
+  was removed. Declaration/runtime YAML reads use the existing C-safe-loader
+  pattern with the same SafeLoader fallback and unchanged error projection.
+  Added owner tests retain boolean/number/string/alias types and reject malformed,
+  unknown-tag and unsafe-native-tag YAML in both modes; the new test passed.
+  Inventory skips a reference regex only when its required literal prefix/suffix
+  cannot occur; source discovery, input hashing, exact matchers, registration,
+  returned findings and caller deadlines stay unchanged. Full inventory retained
+  covered/533 entrypoints/six scopes/zero gaps, measured 31.239 seconds concurrent
+  with native-fault tests; this is not a claimed steady-state timing pass. Actual
+  authorization-client smoke subsequently passed, including its existing recovery
+  fixture, in 33.200 seconds total without changing the per-call 30-second limit.
+  These corrections reopen affected preparation/reviews. No diagnostic code,
+  deployment authority, saved design or publication changed. Full final registered
+  proof, checkpoint and merge remain pending; earlier failed gate is retained.
+
+- Nov27 checkpoint gate completed failed, not checkpoint-ready: 33 checks passed,
+  four failed, one dependency-blocked, 127 deferred to later boundaries. Evidence:
+  checkpoint-after-review.log in the existing private preservation directory.
+  No commit/merge. Diagnostic adoption and registered design-panel-services/node
+  passed. Packaging's detailed rerun established one stale ordering-dependent
+  native-fault fixture: newly selected app-design-system-authoring sorts before
+  app-entity-smoke. Target the core package directory explicitly instead of
+  blocking all node_modules; retain exact code/phase/package/export/effect and
+  privacy assertions. PostgreSQL reference directly failed ENOSPC: its outer
+  mktemp hardcodes the already-full shared /tmp. Honor TMPDIR without deleting
+  other work. Both provisioning smoke checks terminate around 32 seconds because
+  response.inventory_covered has a 30-second deadline; independent inventory
+  returned covered, 533 entrypoints, six scopes and zero gaps. Profile:
+  inventory-profile.pstats, 58.959 seconds under profiling, 21.7 seconds YAML and
+  14.4 regex matching. Reuse existing CSafeLoader/SafeLoader fallback in declaration
+  and runtime-configuration readers; avoid local-filename regex only when none of
+  its literal suffixes occurs, preserving its exact matcher and coverage. No new
+  timeout, acceptance relaxation, provider operation or source-census exclusion.
+  Required proof: existing native-fault fixture, PostgreSQL reference smoke,
+  delivery inventory and declaration/runtime-configuration regressions, exact
+  safe-loader parity/rejection and real provisioning callers. Reopen preparation
+  and affected review fingerprints before final registered/checkpoint proof.
+  The checkpoint gate exceeded ten minutes; its failed outcome remains failed.
+  Reviewed-state recovery archive review-repaired-worktree.zip was verified before
+  these corrections; SHA256 7051ee95520da67d796395ec6f7f71a7d60da99c7591fc203e4f21ab2e15f3e0.
+
+- Nov27 diagnostic repair consolidated self-review: reconciled all 209 structural
+  findings with existing owners, preserving partial debt and compatibility. The
+  ledger now observes moved implementations and their forwarding public paths;
+  removed four deleted-source and six non-executable CSS source registrations
+  without removing stylesheet verification inputs/checks. Independent whole-system
+  runtime operations have a separate partial owner rather than a full-adoption
+  claim. Reuse of original error families, revision/SQL/HTTP/publication boundaries
+  and selected design settings remains unchanged. Five added tests in existing
+  service/reader owners reject missing actor/configuration/identity/authority,
+  malformed envelopes before effects, wrong publication identity/version/colour,
+  source failure replay/fallback and sensitive-value disclosure. Source review and
+  existing predicate inventory close this bounded ledger repair, not outstanding
+  full-adoption, browser/AT, package or provider acceptance debt.
+  Exploratory proof: diagnostic-adoption passed with zero findings; existing
+  design:panel:test passed 23/23 including the five new real-caller regressions.
+  No runtime implementation or saved/published design data changed in this repair.
+  Final preparation, registered proof, checkpoint and integration remain pending.
+
+- Nov27 resumed main refresh: user approved repairing accumulated diagnostic-review
+  coverage before the checkpoint. Original checkpoint/merge authority and all
+  restrictions remain; no workflow exception, published-data change or gate waiver.
+  Reuse the existing reviews.v1.json owners and registered proof. Inventory:
+  contract moves/forwarders preserve public identities and finite input errors;
+  layout/navigation renderers consume those checked policies without persistence;
+  catalogue editors validate whole-document updates before workspace mutation;
+  system access/load/save/publish own identity, authorization, revision conflict,
+  stored-document and operation-failed outcomes through existing error projection;
+  published-system readers distinguish invalid selection, source failure, missing
+  version and incompatible content without fallback or replay. Repository adapters
+  retain parameterized SQL and transaction/history/publication boundaries. Existing
+  partial adoption, browser attribution and native/provider uncertainty debt stays
+  explicit; no full-adoption or live-qualification claim is introduced.
+  Consolidated review will reconcile moved/deleted paths, equivalent source bytes,
+  actual predicates/callers and exact existing tests before changing fingerprints.
+  Initial proof: structural diagnostic-adoption; then affected registered design,
+  services, reader and tooling checks through the existing preparation/selector.
+  Budget: aim for a ten-minute focused review/check batch, report overruns and keep
+  broader checkpoint/integration proof pending until their gates actually pass.
+
+- Main-refresh blocked before checkpoint2026-11-27: preparation succeeded after
+  bounded metadata/human-rule review;45 headers, process drift and command drift
+  passed. Exact preparation report retained in preparation-after-review.log under
+  /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/.
+  The plan recorded165 obligations. Staged all741 approved changed/new paths;
+  rename detection represents603 index paths, zero unstaged/untracked source.
+  Ran the owning staged checkpoint gate. It executed and failed diagnostic-adoption:
+ 209 structural findings overall,207 on task paths (89 stale reviews,110 missing
+  reviews,4 invalid/deleted sources and6 CSS entries outside executable discovery).
+  Full failure report is diagnostic-adoption.initial.json; none was relabelled a
+  pass or refreshed mechanically. Forty-three stale files are pure forwarding
+  facades;25 missing records match older reviewed bytes exactly. Other missing
+  records include actual system save/publish/access/SQL and new layout contracts.
+  Read those operational/layout callers and existing tests to establish substantive
+  review is required, not just automatic hash updates. Incoming main contains no
+  matching corrections. No review-ledger/source code changes were made for it.
+  The gate passed5 checks, deferred95 and was running package-custody-regression
+  when the known mandatory failure made a checkpoint impossible. Stopped only
+  its verified process group14168 (runner25249) with TERM; session90365 exited143.
+  package-custody-regression and subsequent checks are interrupted/pending, not
+  failed or passed. Retained checkpoint-gate.log contains the executed failure
+  event at72/165. No required operation remains running. Staged whitespace also
+  found three existing extra EOF blank lines; no source cleanup was improvised.
+  No checkpoint/merge commit, preflight branch/worktree, stash, restore, reset,
+  discarded work, push or main update occurred; HEAD remains
+  a32b3c6902b0d962f407e2665e9512ef12eeaa7e and fetched main2220763a974580eb37d3c14f7e38075a4a9e47c7.
+  Preview5194 still returnsHTTP200; saved/published design data is untouched.
+  Further main refresh is blocked by the checkpoint gate. Existing preserved-replay
+  recovery applies only before the first task commit with HEAD an ancestor of
+  accepted main; neither condition fits this five-commit diverged branch. Need a
+  user scope/governance decision: complete accumulated review coverage before
+  checkpoint, or govern preservation/replay for an already-diverged chat without
+  waiving task gates. Goal remains incomplete; blocked audit turn1. Verification
+  exceeded the ten-minute checkpoint budget; no passing budget claim is made.
+  Preserve the prepared state separately as prepared-worktree.zip in the same
+  private directory; initial pre-preparation archive remains unchanged and verified.
+
+- Main-refresh preservation verified: private archive
+  /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/before-checkpoint.zip
+  SHA25629ebba6c83b8fe370858e73f0b6fc1baef43252a7fc0045b4c947a6b09efa8e6.
+  ZIP integrity passed;558 included files matched working bytes,183 deletion
+  records remained absent,401 untracked files were covered, and manifest path
+  union exactly matched741 changed/new paths. Archive excludes ignored data.
+  Initial lifecycle invocation rejected183 deleted paths without writes; corrected
+  metadata selection to558 extant files, keeping deletions for staged checks.
+  Preparation then updated existing lifecycle dates and passed45 artifact headers,
+  but deterministic process review flagged the human component-suitability rule.
+  Applied the existing checklist's allow-marker route with a specific human design/
+  scope judgment reason, preserving ownership enforcement and unchanged rule text.
+  Evidence: preparation-existing-files.log alongside the archive. Checkpoint,
+  rehearsal and integration remain pending. No gate bypass or Git history change.
+
+- Main-refresh goal authorized2026-11-27: user explicitly approves necessary
+  checkpoint/merge commits, latest-main fetch, governed rehearsal/conflict handling,
+  required verification and application to this recorded chat worktree. No rebase,
+  push, promotion to main, discarded work or saved/published design-data changes.
+  Confirmed branch/worktree metadata and write-location/prerequisite checks.
+  Readiness=repo-work/checkpoint-required. Initial inventory340 tracked changes,
+  401 untracked files; all are the accumulated design-authoring/component/runtime
+  and supporting governance/verification work recorded here. Nothing was staged.
+  Fetched origin successfully; main and origin/main both2220763a974580eb37d3c14f7e38075a4a9e47c7,
+  relationship60 incoming commits/5 branch-only commits. Twelve uncommitted paths
+  overlap incoming dependencies, PostgreSQL, deployment smoke and check machinery.
+  Preserve working bytes before staging and run the existing checkpoint gate;
+  no special checkpoint bypass. Use existing rehearsal/audit/apply owners once
+  clean. Existing baseline failures remain failures and may block the checkpoint.
+  Tempfs /tmp is full; use available disk-backed /var/tmp for governed tooling,
+  without deleting other chats' processes or data. No architecture decision is
+  introduced by this maintenance; existing design decisions retain their owners.
+  Time budget: inspect checkpoint readiness within ten minutes, then report exact
+  gate failures or continue the authorized rehearsal; do not turn time limits
+  into passing verification. Durable preservation references will be recorded.
+
+- Navigation clearance handoff: final23 action/layout unit tests passed6.904s;
+  all21 existing ownership negative fixtures passed5.233s. Changed tracked and
+  untracked sources are whitespace-clean. All required focused commands ended.
+  Both focused browser cases passed: interaction-clearance32.5s and existing
+  coordinated-sizing/overflow/dropdown regression41.7s (1.5m total). These prove
+  stable dimensions without false scrollbars across pointer/keyboard states,
+  disabled/loading, stronger governed movement/shadows, RTL, horizontal and
+  vertical shortages, and the real catalogue's dark Unsaved changes state.
+  Screenshot navigation-dark-unsaved-clearance.png under
+  /var/tmp/field-label-proof.pI5eqx/results/controls-navigation-alloca-322c1--jitter-or-false-scrollbars/
+  visually inspected: complete Publish button and no horizontal track. Matching
+  pressed-state image also retained there. Tests intercepted all authoring writes;
+  none occurred. Preview5194 remains running with synchronized runtime/CSS.
+  Four changed executable review hashes match. Diagnostic structural check now
+  reports207 existing findings/123 legacy entries, none for those four changed
+  sources; unchanged allocation index/resolve files still have prior review debt.
+  The check-selector development plan produced no result within45s and exited124;
+  no broad execution or integration receipt is claimed. Full integration remains
+  pending (design-layout-package, design-layout-primitives-contract,
+  design-layout-browser and complete impact selection). Normal package build is
+  still blocked by the pre-existing NavigationSurface exact-optional id/className
+  error; noCheck was only preview preparation. Ownership on changed native action,
+  hook and allocator CSS is clean;196 existing action-CSS value findings remain.
+  Focused verification started05:03:04UTC and browser/structural/planning outcomes
+  were read by05:04:55UTC, inside the ten-minute budget. No Save, Publish, server
+  restart, user-draft reset, dependency change, Git commit or push was performed.
+
+- Navigation clearance consolidated self-review: actionFocusGeometry is the
+  sole unchanged3px width/3px offset owner; NativeButton/NativeLink provide its
+  variables even outside ActionsScope. Allocation derives reserved top/bottom
+  space from inherited signed movement, hard-shadow depth and that focus edge.
+  The layout measures only its content box, preserving24-slice assignments and
+  both-axis overflow. Safe end alignment makes the first item reachable when
+  content genuinely cannot fit. Controls never mutate ancestor presentation.
+  Reviewed contract, native renderer, CSS, hook and existing shared fixture.
+  No schema, persistence, new validation predicate or module rewrite. Existing
+  guards and family errors remain; new pure constants fit the current named
+  contract, with existing public forwarding exports retained for consumers.
+  Updated two existing partial review owners with four source hashes; removed
+  the changed allocation CSS entry from executable-source reviews because CSS
+  is owned by presentation checking, not runtime diagnostic adoption.
+  Exploratory23 action/layout units and the new browser case passed. Browser
+  asserts exact stable client/scroll geometry, visible focus, inherited extreme
+  movement, disabled/loading, RTL and reachable real overflow on both axes.
+  Strengthened the final case for dark theme plus Unsaved changes and state
+  geometry; no actual backend writes. Existing matching sizing regression will
+  run alongside it. Scoped ownership reports zero for native actions/hook/layout
+  CSS;196 unrelated legacy action CSS findings remain, not suppressed.
+  Build hit the already recorded NavigationSurface optional id/className type
+  error, preventing JS output while live CSS had updated. User observed resulting
+  horizontal overflow. Confirmed old dist lacked content-box subtraction; emitted
+  using the established noCheck preview-only path. Live measurement now stays
+  1782x50 client/scroll pixels through rest/hover/press and five settled samples,
+  Publish right edge1785 within1800 viewport. This is runtime proof, not a type
+  pass. No saved design, user working draft or server was reset. Final focused
+  proof starts now with a ten-minute budget; registered whole-package/browser
+  integration units are broader than this development correction and remain
+  pending rather than being represented as passing targeted checks.
+
+- Approved navigation interaction-clearance correction: browser diagnosis showed
+  a36px allocation scrollport and a36px Publish button translated down1px on press,
+  yielding37px scrollHeight and a15px native scrollbar. Removing the transform
+  in an isolated browser removed the overflow; no publish operation ran.
+  Reuse the existing action contract for mandatory focus geometry and action
+  movement/shadow variables for reserved interaction space. Native action nodes
+  consume the same focus owner, replacing the duplicate CSS literals without
+  changing their appearance. SpaceAllocation owns its own padding and deducts it
+  from available inline/block space before its unchanged24-slice calculation.
+  Preserve actual narrow overflow and focus reachability; no Publish-specific
+  padding, clipping, new setting/schema, persistence operation or app layout fork.
+  Consumers: action-policy contract -> NativeButton/NativeLink/CSS; allocation
+  policy -> SpaceAllocation CSS/useSpaceAllocation -> SecondaryNav and other
+  allocation users. Existing action/layout unit tests and controls browser owner
+  will assert invariant geometry across rest/hover/press/focus/disabled/loading,
+  inherited effects, RTL and real overflow. Move the existing focus literals to
+  their contract owner; retain unrelated legacy action CSS debt. No module move,
+  dependency, generated artifact format or diagnostic predicate changes: existing
+  policy/slot/measurement admission and safe family errors remain authoritative.
+  Counterexamples: extra pixel scrollbar, clipped focus, width feedback from
+  padding counted as content, inaccessible overflow start or real writes in proof.
+  Review changed sources and refresh their existing partial diagnostic owners.
+  Focused development proof budget: ten minutes after consolidated review;
+  broader integration/type failures already recorded remain separate obligations.
+
+- Immediate CSS editing handoff: all three focused field-session unit cases passed
+  (1.542s); all three existing focused browser cases passed (12.0s,8.4s,34.8s;
+  59.2s total). Assertions require immediate rendered padding/corner changes,
+  inherited reset, working-policy/motion/state preservation, keyboard focus,
+  immediate label-column alignment and unchanged invalid-selection rejection.
+  Tooltip browsing alone does not mutate settings. No automatic backend writes
+  occur; an intercepted explicit Save includes the selected padding. No actual
+  saved/published design was changed. Inspected the new css-only-editor.png under
+  /var/tmp/field-label-proof.pI5eqx/results: group selector and property rows, no
+  Apply/Discard controls. Existing local preview on5194 serves the change.
+  Scoped app ownership guards, two source hashes and tracked whitespace pass.
+  Diagnostic structural validation retains210 existing findings/123 legacy entries,
+  none for these sources. Prior full-frontend type failures remain open; unchanged
+  broader checks were not rerun and full integration is not claimed. Registered
+  design-layout-preview/design-layout-browser and broader owner proof remain an
+  integration-stage obligation. Focused verification started23:34:34UTC and
+  completed inside the ten-minute budget; no required command remains running.
+  Shared tokens, allowed presets, Save/Publish, other editors, dependencies and
+  Git history remain unchanged. Superseded editor-draft code was removed.
+
+- Immediate CSS editing consolidated self-review: traced onValueChange through
+  updateTextFieldDeclaration -> shared validateFields -> ControlsPage edit ->
+  workspace.update, and the resulting policy into the real TextInput preview.
+  Only successful checked policies reach change; no server Save/Publish call was
+  added. The inherited-option calculation is read-only. Superseded draft-only
+  helper and storage are removed; state/group/motion disclosure keep stable keys
+  and error alerts remain accessible. Other properties, states and controls are
+  preserved by formatting the complete selected scope before atomic admission.
+  Existing units reject unsupported and injected values and prove immutable,
+  sequential policy updates. Browser tests assert computed CSS without Apply,
+  focus retention, inheritance, no old buttons, no spontaneous writes and
+  explicit Save payload preservation. Reviewed all changed source/tests and
+  refreshed the two source hashes at their existing partial owner. No shared or
+  generated input changed. Focused ten-minute proof starts with the following
+  unit/browser runs; prior full-type/diagnostic failures remain outside this slice.
+
+- Approved immediate CSS editing increment: TextFieldSettings selections now
+  update the working design through the existing validated edit callback; remove
+  the separate editor draft/Apply/Discard flow. Reuse the declaration operation
+  in text-field-declarations.ts, returning the checked FieldPolicy for one property
+  instead of a second draft string. Its only consumers are TextFieldSettings and
+  field-session units; update both plus controls.spec.ts. No shared policy,
+  allowed-value list, appearance default, new module or persistence operation.
+  Existing ControlsPage edit -> usePreviewFields -> workspace.update owns working
+  state; backend Save/Publish remain explicit. Invalid/out-of-section selections
+  retain the last valid working policy and existing safe error message; accepted
+  values clear the local alert. Inherited option readouts use the same checked
+  operation without calling change. No other field/group/state may be reset.
+  Counterexamples: changed dropdown without changed specimen, queued Apply state,
+  accepted forged value, lost earlier selection or an automatic backend write.
+  Existing unit/browser tests will assert actual CSS measurements, sequential
+  edits, inheritance and no writes; preserve keyboard, tooltip and motion controls.
+  Public-module migration does not apply to this bounded app-editor correction.
+  Value ownership and accessible labels stay with existing governed components;
+  no new CSS. Diagnostic whole-app debt remains partial. Ten-minute focused proof
+  budget after consolidated source review; broad integration is not this task.
+
+- CSS-only Text Field cleanup handoff: three focused field-session unit cases
+  passed (1.977s total), including exact replacement error messages and unchanged
+  atomic rejection. Both existing tooltip browser cases passed (12.1s and9.5s;
+  25.7s total run). Updated the existing temporary filter for the renamed CSS-only
+  case; its full regression passed (28.3s;31.7s run), proving removed sections,
+  draft-only changes, Apply/Discard, rejected forged values, inheritance, group/state
+  retention, placeholder styling, other-field sample controls, label alignment,
+  popup sizing, RTL/narrow layout and theme backgrounds. Browser fixtures intercepted
+  writes; no real saved/published design changed. Inspected css-only-editor.png in
+  /var/tmp/field-label-proof.pI5eqx/results: group selector, aligned property rows,
+  Apply/Discard only inside the properties editor. The collapsed Design and
+  inspection controls remain outside that editor. Preview5194 is responding.
+  App ownership guards and three source hashes pass; tracked whitespace is clean.
+  Full diagnostic structural check still reports210 existing findings/123 legacy
+  entries, none for the changed sources. Full frontend type-check exits2 with
+  pre-existing theme/selection, tooltip-capture exact-optional, state-description
+  completeness and fixture typing errors; TextFieldSettings and ControlsPage have
+  no reported errors. The unchanged FieldState description map in the declaration
+  file is missing checked; this cleanup neither adds nor exposes checked states.
+  This is focused development proof, not a clean full-project/integration pass.
+  Registered design-layout-preview/design-layout-browser and broader owner checks
+  remain pending; the prior impact-planning timeout is not relabelled a pass or
+  rerun as part of this inspection-only cleanup. No required command remains
+  running. Verification began23:21:30UTC and finished within its ten-minute budget.
+  Shared foundations, saved policies, Save/Publish, other editors and Git history
+  remain untouched; no new runner, dependency, module or CSS rule was introduced.
+
+- CSS-only cleanup consolidated self-review: only the Text Field authoring view
+  changes; shared policies, style ownership, safe atomic declaration admission,
+  working/saved revisions and other form editors are preserved. Removed Form-only
+  helpers/imports, redundant class notes and obsolete explanatory sections rather
+  than leaving hidden parallel controls. Group/state selectors remain labelled;
+  property tooltips, keyboard dropdown interaction, scoped drafts/errors and
+  Apply/Discard are unchanged. Placeholder font/colour declarations stay available.
+  Two old browser consumers now use retained sample defaults or the Text Area
+  sample editor, preserving long-error inspection without resurrecting deleted UI.
+  Reviewed all three source files and updated their existing partial review hashes.
+  Existing source/unit/browser owners are reused; no generated dependency changed.
+  Focused cases assert both absence of removed UI and unchanged draft/validation
+  effects, plus other-field controls and state selection. Full registered browser
+  and preview units are broader than this cleanup; use the existing focused cases
+  directly for development feedback and leave integration units pending, not passed.
+  Ten-minute focused verification window starts with the following unit/browser
+  invocations; no real backend write is permitted by their route fixtures.
+
+- Approved Text Field editor cleanup: keep one CSS editor with the existing
+  group/state selectors, governed value controls, tooltips and Apply/Discard.
+  Remove the duplicate Form mode/helpers, explanatory headings/copy, effective
+  readouts, allowed-value/source sections and Text Field sample wording controls.
+  Owners/consumers: TextFieldSettings.tsx, ControlsPage.tsx, declaration messages,
+  controls.spec.ts and field-session.test.ts. FieldPolicy, shared component
+  presentation, inheritance, placeholder styling and persistence are unchanged;
+  no contract, dependency, generated package, provider or deployment change.
+  Existing description/value resolution stays for inherited dropdown options.
+  Invalid property/preset errors still reach the editor before any workspace
+  update; only references to removed UI change. Existing atomic validation,
+  rejected-draft retention and safe fixed messages remain the diagnostic owners.
+  No runtime diagnostic catalogue is added; whole-app partial review debt remains.
+  Counterexamples: obsolete sections still rendered, automatic draft application,
+  invalid values accepted, other groups lost, hidden placeholder styling or
+  unrelated controls removed. Extend the existing browser/unit cases to reject
+  those outcomes, retaining keyboard, tooltip, layout and theme checks. Inspection
+  chrome only: no new public module or value owner. Reuse existing selected-design
+  controls and spacing; no app CSS or hardcoded presentation. Focused verification
+  budget is ten minutes after consolidated review, using existing tests rather
+  than new runners; broad integration remains a separate boundary.
+
+- Tooltip interaction handoff: nine focused contract/metadata/bundle cases passed
+  (12.189s). Both new browser cases passed (44.1s and45.4s): default/warm/reset
+  timing, one bubble, readable bounded scrolling, keyboard focus/End/Escape,
+  unchanged working policy until Apply, authored timing restored after navigation,
+  and an intercepted PUT carrying the validated policy. No actual backend write.
+  The existing full Form/CSS regression exhausted90s after substantial progress;
+  its single retry with180s and unchanged assertions passed in2.8m. Three browser
+  cases therefore have passing evidence; no second implementation correction
+  was needed. Shared renderer/CSS and app consumer ownership guards are clean;
+  README links resolve, scoped review hashes match, tracked whitespace is clean.
+  Package type checking retains only the known NavigationSurface exact-optional
+  id/className error. Authoring's broader pre-existing theme/test type errors
+  remain open. Diagnostic structural review has210 unrelated findings and123
+  legacy-debt entries, none for the tooltip/editor changes. Removed the existing
+  styles.css entry from the executable-source review ledger because that owner
+  excludes CSS; its import and CSS remain covered by design ownership review.
+  Focused verification began22:54:37UTC; the final browser retry was complete by
+  23:04:15UTC. Remaining planning was stopped as the ten-minute budget was reached.
+  Read-only impact planning produced no result within its allocation and was
+  terminated (PID49399); no selected local/integration checks were executed.
+  Full integration is therefore not claimed. No required test remains running.
+  Preview session17791 remains live on5194/5196. Saved design-one revision42 was
+  unchanged by restart; no selected settings, published rows, dependencies or Git
+  history were modified. Tooltip is available on Forms → Text Field → CSS names;
+  timing and appearance are under Spacing & Surfaces → Tooltip.
+
+- Tooltip interaction consolidated self-review: policy/defaults/discovery,
+  document validation, cache/capture and published/archive consumers agree.
+  The shared surface remains the sole paint/type/spacing/scrollbar owner.
+  Geometry is split into pure shared calculation and DOM measurement, avoiding
+  editor-local settings or a second overlay engine. Native manual top layer
+  preserves providers and never takes focus. Timers cancel before opening;
+  document sessions release on close/unmount; an old tooltip cannot release its
+  successor. Escape retains trigger focus. Focused scroll follows the anchor,
+  pointer-only page scrolling dismisses; inner tooltip scrolling is retained.
+  No button/input wrapping or rich interactive content is claimed by this first
+  Tooltip API. Existing root controlSizing capture/cache gap is outside scope.
+  Counterexamples: early first open, a delay between warm tooltips, lack of reset,
+  two simultaneous bubbles, clipped geometry, stolen focus, missing descriptions,
+  malformed timing accepted, dropped archive/publication settings, or applied CSS
+  draft before Apply. Tests assert those actual outcomes. Exploratory eight unit
+  cases passed. First browser run hit Vite's cached missing-new-CSS error; preview
+  restart fixed that. Second run passed tooltip behavior and authoring timing,
+  but one unchanged-settings assertion compared absent versus empty style text.
+  Replaced it with the actual FieldPolicy comparison, not weaker timing/visual
+  assertions. Saved design-one stayed revision42, hash
+  fa0b0a9144954f259056aeacad410265765b01664d76e577e9ec1417d285441a.
+  Preview session17791 now serves5194/5196 with current backend contracts.
+  README skill documented direct files, exports, reusable non-interactive-label
+  scope and accessibility limits; corrected stale surface-only future wording.
+  Final focused proof budget is ten minutes from preparation below; no new
+  test runner, dependency, migration, real save/publication or Git operation.
+
+- Approved CSS-name tooltip increment: reuse TooltipSurface for appearance and
+  add one shared Tooltip interaction for hover/focus, automatic placement,
+  Escape and cross-trigger browsing. Contract-owned timing defaults and choices
+  are stored as optional DesignSettings.tooltip; absent older documents retain
+  their shape and use shared defaults. Consumers: settings admission, capability
+  discovery, public exports, workspace cache/capture, surface authoring controls,
+  shared renderer and TextFieldSettings declaration metadata. No migration,
+  auto-save, publication, dependency or new check runner. Invalid timing shape,
+  unknown keys, wrong types and unsupported presets use existing safe
+  presentation rejection and whole-document design.settings projection. Empty
+  descriptions reject at the component boundary; hidden/disconnected anchors,
+  hover cancellation and Escape are normal lifecycle outcomes, not failures.
+  Native manual popovers stay in the owning document and do not take focus or
+  close menu popovers. Pure timing/geometry, metadata, bundle and focused browser
+  cases will cover these alternatives. Proof budget: ten minutes after source
+  review; existing unrelated type/diagnostic debt remains explicitly separate.
+
+- Tooltip/status correction handoff: read-only impact planning completed with
+  verdict planned/exit0; its broader selected checks were not executed. Scoped
+  verification ran22:05:31–22:09:12UTC (3m41s), within the five-minute budget.
+  No required task check remains running. The approved three corrections are
+  implemented; full integration/deployment and the interactive tooltip remain
+  outside this increment. No Git commit or publication was performed.
+
+- Tooltip/status correction proof: four focused tooltip contract/render/bundle
+  cases passed (1.703s); both browser cases passed (33.3s), including balanced
+  short content, unchanged bounded native scrolling and intercepted save
+  rejection with retained draft and full-width detail outside a stable nav row.
+  Inspected tooltip-short.png under /var/tmp/field-label-proof.pI5eqx/results.
+  Scoped tooltip CSS and the app's applicable palette/component-consumer guard
+  reported no observations. The renderer-only inline-value scanner was initially
+  called on app composition; its literals are governed component choices, and
+  the actual checker limits that scanner to shared package renderers. No guard
+  rule was changed. Removed the TooltipSurface.css source entry mistakenly added
+  to the executable diagnostic ledger in the previous increment: that collector
+  does not discover CSS; CSS remains covered by the design ownership guard.
+  Structural diagnostic rerun reports213 unrelated findings, none for affected
+  sources; broader prior type failures remain unverified, not hidden. No selected
+  design was saved/published and no DB row changed during the preview restart.
+  Live preview session66441 serves5194/5196 using the retained local database.
+  Backend now loads current contract code; the user's failed Save was not retried.
+
+- Tooltip/status correction self-review: changed contract CSS variable is only
+  consumed by TooltipSurface content; its later composition layer overrides
+  typography margin without changing its font or line-height. Native overflow,
+  max height and arrow sibling remain intact. Detailed notices remain safely
+  generated by the existing workspace/client and now render outside SecondaryNav
+  in a shared Box/Text alert; ordinary status and allocation stay unchanged.
+  Counterexamples rejected by the updated browser assertions: a nonzero trailing
+  margin, lost scrollable overflow, a detail message still in the compact slot,
+  nav height expanding, hidden/truncated detail, or cleared working draft. The
+  simulated PUT is fulfilled by Playwright and cannot reach the database.
+  Contract exports point directly to TS source; CSS is directly imported, so no
+  changed emitted JS consumer exists for this correction. Prior unrelated
+  package/authoring type failures remain open, not reclassified as passes.
+  Preview restart completed on5194/5196 using existing fixture. Saved design-one
+  remained revision41 and its settings hash matched before/after restart.
+
+- Approved tooltip/status correction: retain typography font/leading but remove
+  its trailing paragraph margin from the tooltip content through the existing
+  tooltip construction owner and shared zero spacing. Consumers are
+  contracts/surfaces-and-spaces/tooltip/policy.ts and TooltipSurface.css; no
+  saved-policy fields or defaults change. DesignSystemControls.tsx retains the
+  compact revision/dirty status and presents existing safe detail notices outside
+  the allocated row using shared Box/Text. Error mappings, draft retention,
+  validation, saving and publishing semantics stay unchanged. No new runtime
+  diagnostic predicates: the existing noticeKind detail/status branch is moved,
+  not reclassified; preserve its message and do not retry a rejected operation.
+  Extend the existing surface browser case for equal padding/no trailing margin
+  and long-content scrolling, plus a controlled 422 response case proving the
+  detailed message reaches a full-width alert, nav height stays fixed and the
+  retained draft is unchanged. No real Save/Publish requests. Scoped proof budget
+  five minutes after review. Restart only the identified preview launcher so the
+  API reloads current rules; retain the existing PostgreSQL fixture and rows.
+  No new module, dependency, runner, token field, public API or hover behaviour.
+
+- Tooltip surface handoff: live catalogue `/surfaces?section=tooltip` and
+  `/surfaces?section=scrollbar-tooltip` use the shared implementation and selected
+  design. Four focused surface/bundle/publication/theme-contrast cases passed
+  in1.403s; final browser case passed19.2s (runner23.0s), including native shape
+  editing, independent profiles, caps, keyboard scrolling and four arrow sides.
+  No page errors or non-GET authoring attempts. Old side-panel test interactions
+  were mechanically updated from native sliders/selects to governed choices;
+  their broader historical Save/sidebar flows were not rerun or claimed current.
+  Final changed JSX/test syntax and tracked whitespace checks passed. New surface
+  TSX/CSS and updated ScrollArea have zero scoped value-ownership findings;
+  all eight new Tooltip-related reviewed source hashes matched. Guide links
+  resolve; the README skill kept the surface/interaction distinction explicit.
+  Package typecheck remains blocked by one existing NavigationSurface optional
+  id/className error; full authoring types retain18 pre-existing errors. Repository
+  diagnostic adoption check reports214 findings and123 legacy-debt entries,
+  including stale colour-strategy/typography/conversion reviews. No hashes or
+  tests outside this task were weakened to hide those findings. Read-only impact
+  planning was inspected; selected integration/deployment checks were not run.
+  Verification began21:44:04UTC and finished within the ten-minute budget.
+  Scope is complete for the surface increment, not for the interactive Tooltip:
+  1.5-second shared hover/reset timing, keyboard/Escape lifecycle, automatic
+  positioning, preview-aware top-layer handling and app adoption remain next.
+  No selected design save/publication, DB migration, dependency, new check script,
+  Git operation or deployment was performed. Preview remains on5194.
+
+- Tooltip consolidated self-review: contracts, capability exports, surface and
+  ScrollArea consumers, native scrollbar profiles, catalogue settings/reference,
+  preview and whole-document bundle/publication paths reconciled. New renderer
+  and CSS have no ownership observations; ScrollArea's pre-existing local default
+  now follows the shared scrollbar owner. Existing interaction CSS retains111
+  unrelated ownership findings. Older documents retain absent tooltip/profile;
+  the third profile falls back only while resolving, and still uses existing
+  scrollbar validation/contrast/CSS. No new library, runner or storage path.
+  Counterexamples: rejected unknown/range/reference settings; exact saved recipe
+  retained through ZIP/publication; renderer ignores wrong local values only by
+  rejecting style; native arrow-sibling and geometry assertions reject clipping
+  or moving it with content; edited size/type/profile changes reach real preview.
+  Browser exploratory pass14.2s/runner17.5s; screenshot inspected. Earlier unit
+  assertion wrongly omitted the shared spacing helper's documented fallback;
+  corrected to compare the helper output. Earlier browser assertion treated a
+  0.5px authored border as an exact device width; corrected to assert shared
+  reference and visible native border. One attempt overlapped build/HMR and is
+  not stable-input evidence. Source review includes all corrections and the
+  theme-contrast case added afterward. Final focused proof has a ten-minute cap;
+  registered surface unit is coarser than the tooltip slice, so direct existing
+  test-name selection supplies local slice evidence, not trusted aggregate reuse.
+  Full app typecheck reports18 existing colour-selection/optional-value/fixture
+  errors, including unchanged colour expressions on SpacingSurfacesPage; no
+  tooltip-specific error. Package check and final focused tests remain pending
+  until their commands complete. Skill-guided README section records the exact
+  implemented surface and explicitly unimplemented interaction behaviour.
+
+- Tooltip surface increment authorised by “proceed”: shared surface only, with
+  catalogue settings/preview and a third native scrollbar profile. Hover delay,
+  shared warm/reset timing, automatic placement and tooltip semantics follow in
+  the next increment; no app-wide tooltip adoption or selected-system save.
+  Value owners: new surfaces-and-spaces/tooltip contract owns defaults, bounded
+  rem maxima and arrow construction; existing colour/contrast, typography,
+  spacing, radius/border and shadow foundations supply appearance. Third
+  scrollbar extends existing surfaces admission/variables/native CSS, not another
+  scrolling engine. Omitted tooltip/profile remains omitted in old documents;
+  explicit settings pass through existing validateDesignSettings, bundle and
+  authoring Save/Publish boundaries. No DB schema or backend adapter change.
+  Consumers: contracts public exports/capabilities, SurfacesScope, new shared
+  TooltipSurface, ScrollArea, existing surface catalogue registration/settings,
+  reference and preview. Renderer owns only its own nodes. Arrow stays outside
+  native overflow; preview labels the scroll region for keyboard access.
+  Diagnostic predicates: missing optional settings use contract defaults;
+  present null/wrong type, unknown keys, non-finite/out-of-bounds maxima, invalid
+  palette/typography/spacing/border/scrollbar choices reject before workspace
+  update; retain existing surfaces.policy/design.settings error projection.
+  Planned proof: existing surfaces and bundles tests for default preservation,
+  invalid settings, detached immutability, publication/export roundtrip and
+  actual renderer consumption; existing browser surface suite for appearance,
+  bounded overflow, arrow and catalogue edits. Ten-minute focused verification
+  budget after source review. Existing unrelated type/ownership debt remains
+  reported separately; no new check scripts, dependency or deployment needed.
+
+- Navigation sizing final result (19:51:42UTC): after final owner correction,
+  navigation unit passed173ms/runner1.470s; navigation browser passed8.8s/runner
+  11.8s, including all sizes/custom preset, independent navs, exact outer heights/
+  fonts/squares, retained native node/value/focus, real overflow destination and
+  both real catalogue size menus. Earlier unchanged four shared-family/foundation
+  unit results remain valid. All14 reviewed source hashes match and guide links
+  resolve. Final proof completed167s after19:48:55UTC, within five-minute budget.
+  The allocator consumes inherited sizing without a renderer-local selection;
+  missing shared sizing resolves at the foundation helper. Reconstructed prior
+  and current allocator now both have four unchanged ownership observations;
+  other changed runtime/CSS inspection has none. Full ownership guard remains
+  failed on existing debt;21 negative fixtures passed. Scoped type check remains
+  failed on the four recorded prior issues; no clean type/integration/accessibility
+  claim. No new scripts/dependencies, selected design save/publication, backend
+  write, Git action or deployment. Guide and live Navigation settings describe
+  current implementation, not a future connection. Preview remains at5194.
+
+- Final navigation proof update: all five focused units passed2.257s; navigation
+  browser including real top/secondary settings menus passed9.7s/runner14.2s,
+  with zero page errors/non-GET authoring attempts. Ownership guard failed on
+  widespread existing unowned declarations and therefore never reached its
+  bundled negatives; the existing21 negative fixtures passed separately1.071s.
+  Scoped inspection identified one new renderer-local unit decision; moved it
+  into existing spaceAllocationVariables with a checked optional sizing argument.
+  Reopened review and refreshed the two affected bindings before affected reproof;
+  same five-minute window, not reset. Reconstructed pre-connection allocator and
+  current source yield the same four remaining existing guard observations
+  (gap-ref initializer, initial slot mode/size and zero-span hidden condition).
+  No exemptions, suppression, baseline acceptance or full ownership pass claimed.
+  Other changed runtime sources/CSS have no ownership observations. New helper
+  assertion rejects dropped custom sizing. Unchanged generic family tests and
+  negative fixture evidence remain reusable; only navigation unit/browser rerun.
+
+- Navigation sizing consolidated self-review completed against bounded inventory.
+  Contract choices reuse the foundation validator; renderer scopes carry selected
+  metrics and contain no new presentation constants. Existing slice assignments,
+  surfaces, placement/scroll rules and stored rows are unchanged. Legacy action
+  units map to shared presets only for secondary navigation; generic allocation
+  retains old action units. New control measurement is reusable, not an app engine.
+  Counterexamples: ignored per-nav choice -> size/font assertions; coupled navs ->
+  top-small/secondary-large assertion; copied preset -> changed height/font proof;
+  column-label inflation -> source-unit/control-height separation and exact square
+  button measurements; remount -> native node identity/value/focus; invalid choice
+  -> exact safe issue path/code and whole-document rejection; lost persistence ->
+  capture/ZIP/publication roundtrip; broken overflow -> narrow dropdown, expanded
+  links and keyboard/navigation checks. Both actual settings menus inspected with
+  backend writes blocked; no Save/Publish is part of proof. New files assigned to
+  existing partial/support diagnostic reviews, not new owners or adopted claims.
+  Exploratory browser caught 40px allocated button height vs36px selected height;
+  owner now separates column width from control height. Second exploratory test
+  timed out on a mistaken combobox trigger locator (search-mode trigger is a
+  button); corrected test to its actual accessible button, retaining typography,
+  keyboard and overflow assertions. Corrected case passed3.9s/runner7.8s before
+  adding real-editor read-only checks. An ad-hoc live-read command initially had
+  a syntax error before execution; corrected read observed dropdown/menu/save/
+  publish at36px/14px and top settings at44px/16px, zero page errors. Scoped type
+  inspection found four existing unrelated issues: three themed colour-selection
+  union mismatches (AuthoringPageLayout, PreviewNavigation, usePreviewSurfaces)
+  and NavigationSurface optional id/className forwarding. No suppressions or
+  unrelated fixes; no typecheck pass claimed. TopNav now omits absent optional id
+  while its return is changed. Runtime emitted with noCheck, not type proof.
+  Bounded guide revised using README skill and checked against implementation.
+  Final focused pass budget five minutes: navigation/shared-control units, the
+  existing ownership guard/negative fixtures, and the navigation browser case.
+  This remains development proof; full integration/AT/physical-device acceptance
+  is not claimed. Source and test inputs frozen for the final pass.
+
+- Navigation control-sizing connection approved. Bounded inventory: top/secondary
+  navigation contracts and validators (optional shared controlSize selection),
+  public exports, both components, existing allocation unit/measurement owner,
+  catalogue navigation editors, live authoring buttons and secondary specimen.
+  Reuse ControlSizingScope and foundations/control-sizing; no second metrics or
+  validation owner. A new shared-control allocation source replaces legacy action
+  height measurements at navigation resolution; old action-unit selections remain
+  readable and choose their corresponding size when no new selection is present.
+  Spacing-based column sources stay explicit. Catalogue buttons cease overriding
+  their containing nav size. Saved capture/publication already carry validated
+  navigation settings; no backend/schema/table/selected document write required.
+  Diagnostic predicates: malformed/unknown/null navigation size uses existing
+  presentation choice failure at navigation.top/secondary.controlSize; allocator
+  uses existing measurement/slot failures. No new network or diagnostic transport.
+  Public-module structure applies at existing navigation/foundation owners and
+  export-only indexes. Unit tests will reject ignored inheritance, per-nav leakage,
+  copied metrics, invalid admission and lost saved settings; one bounded browser
+  case covers real nav heights/fonts/square controls, overflow and retained fields.
+  Final focused proof budget five minutes, no broad regression/new check scripts.
+  Width slice assignments, surfaces, scroll behavior, unrelated work and retained
+  saved/published rows stay unchanged. README skill limited to this record and the
+  shared-sizing guide. Development evidence is not commit/integration acceptance.
+
+- Shared control-family final result: four focused unit cases passed in1.876s
+  runner (foundation/admission19.3ms, saved document/isolated scopes71.6ms,
+  all-family/override/unsafe props479.6ms, field mapping9.9ms). Independent browser
+  case passed4.4s/runner7.5s, then after the necessary character-width refresh
+  correction passed4.3s/runner7.4s with retained assertions and increasing
+  character-minimum bounds. Matching outer heights/fonts for button/icon/text/
+  native/custom/thumbnail/multi/panel at small, medium, large and custom preset,
+  square icons, choice marks/hit areas, explicit/numeric/nested overrides, stable
+  node/value/focus, textarea growth, keyboard selection, disabled options, native
+  repeated form values and modal focus restoration all passed. Zero page errors
+  or non-GET authoring attempts. After the width correction, unchanged pure unit
+  evidence was reused; only the affected browser case reran. Focused TypeScript
+  follow-up still reports three prior issues: NavigationSurface optional id/
+  className, TopNav optional id and old aria-checked negative fixture. No typecheck
+  pass, suppression or unrelated repair claimed. Package emitted with tsc
+  --noCheck solely for current browser runtime, not type proof. Eighteen source
+  hashes match existing partial/support reviews and guide links resolve. An
+  apply_patch deletion of the two newly generated forwarding-wrapper artifacts
+  failed without effect. Exact inspected JS/declaration files were instead moved
+  recoverably out of dist to /var/tmp/field-label-proof.pI5eqx/retired-FieldControlSizing.js
+  and retired-FieldControlSizing.d.ts; no other generated or user data removed.
+  Source forwarding wrapper was removed earlier; runtime consumers use the shared
+  scope directly. Focused proof finished inside the five-minute window starting
+  19:26:46UTC. README skill limited documentation to API/limits and continuity.
+  Preview still served at5194; no actual sub-nav opt-in, selected saved/published
+  document change, backend operation, Git action, deployment, browser-only setting
+  or new verification script. Next smallest step: apply this scope to SecondaryNav
+  through its governed size settings, not instance CSS or a silent design save.
+
+- Final consumer review reopened only the browser/textarea boundary: character-
+  based textarea width limits were cached in pixels and did not depend on the
+  new font/padding metrics. Existing FieldSizing effect now remeasures when those
+  metrics or authored text/inline padding change, retaining the native field,
+  user width and existing cleanup. No new measurement engine, observer or design
+  constant. Same browser fixture/case gains a character-width textarea and asserts
+  increasing minimum bounds across small/medium/large; this rejects stale caches.
+  Source/owner review refreshed for FieldSizing only. Prior four unit cases have
+  unchanged input and remain reusable; only affected browser case is rerun after
+  fresh emission. Five-minute final window remains active, not reset.
+
+- Shared-family consolidated self-review: context-only scope and per-control
+  override share one implementation; removed the newly introduced forwarding-only
+  field wrapper before handoff. No new registry/dependency/validator or painted
+  wrapper. All public control families consume the same owner; legacy action size
+  is respected only as a fallback to the common explicit controlSize choice.
+  Outside active scope/saved foundation, root markup and legacy sizing remain.
+  Optional saved default and custom presets reach button/field consumers; null
+  or different DesignSettingsScope boundaries reset inheritance through a stable
+  private identity, including null settings. Field overrides use a stable Provider
+  rather than swapping wrapper types, so native fields do not remount when an
+  own choice is added/removed. Invalid null policy is rejected, not defaulted;
+  raw style remains rejected before internally generated variables are applied.
+  Fields helper maps only omitted physical sizes; default inline padding follows
+  preset and authored nondefault padding/numeric overrides remain. Border/inset
+  budgets affect inner minimum/padding, not the specified outer single-row size;
+  explicit oversize content can grow instead of being clipped. TextArea retains
+  row/resize/grow rules and updates after font/line/padding changes. A pre-existing
+  inferred dynamic anatomy-property type was made explicit without changing the
+  emitted attributes. All new CSS lengths/line height/box sizing come from owner
+  variables, imported after existing field constructions in the same layer.
+  Counterexample review: all-family size/font assertions reject select-only or
+  height-only adoption; inset outer-box assertions reject additive shell chrome;
+  custom changed foundation rejects copied literal metrics; own/legacy/nested
+  fixtures reject ignored overrides; null/other design boundaries reject leaked
+  context; native identity/focus/value assertions reject remounting; numeric and
+  multiline assertions reject forced-height clipping. Keyboard, choice, disabled,
+  form-value and restoration checks exercise actual consumers. Source review
+  closes runtime corrections before final scoped proof; no sub-nav composition
+  or persisted selected-system change. README skill used for bounded contract
+  usage and current/next-step distinctions; reviewed source and local links.
+  Exploratory evidence retained: unit initially overgeneralized panel Close size
+  (it explicitly chooses small), then exposed null being defaulted; corrected the
+  assertion to target the outer control and fixed the null admission. Both tests
+  preserve rejection and override requirements. First focused type run found
+  eight issues, five resolved in affected code/tests (dynamic anatomy property,
+  four synthetic negative spreads); three pre-existing unrelated observations
+  remain: NavigationSurface optional id/className, TopNav optional id, and an old
+  aria-checked @ts-expect-error fixture. No errors are suppressed or unrelated
+  navigation files modified. Focused type check is not a pass. Existing suite
+  context/AT/full integration remains partial; final proof uses only four named
+  unit cases and one independent browser case, budget five minutes.
+
+- Shared control-family consumption increment approved by proceed. Owner remains
+  foundations/control-sizing.ts; new ControlSizingScope is context-only (no layout
+  or painted wrapper), selects explicit/inherited/default presets and isolates
+  nested DesignSettingsScope boundaries. Optional saved controlSizing activates
+  the default; omission outside an explicit scope/choice preserves legacy output.
+  Common controlSize prop is stripped before native DOM forwarding. Existing
+  Button/Link size remains a fallback explicit choice in an active scope, with
+  controlSize taking precedence if both supplied. No numeric browser-only token.
+  Bounded consumers: NativeButton/NativeLink/Actions, public fields and shared
+  FieldFrame/fieldContext, NativeChoice glyph calculation, SimpleSelect including
+  thumbnails, both MultiSelect variants and their nested shared checkboxes.
+  Existing numeric field sizes remain overrides; default inline padding follows
+  the preset, nondefault padding remains explicit. Field glyph/padding/minimum
+  mapping lives at the fields contract owner, not JSX/CSS. Internal shell border
+  and inset are deducted from the outer height; text never clipped to force a fit.
+  TextArea retains rows/resize/grow behavior and refreshes sizing on font/padding
+  changes. Existing action choices reuse the same foundation choice array.
+  Shared CSS consumes owner variables, including typography/indicator dimensions
+  and structural sizing recipe; raw style remains rejected by public controls.
+  Public index only exports new APIs. No unrelated hardcoded-style cleanup, new
+  authoring editor or selected-system save/publication. Sub-nav composition adopts
+  the scope in a later smallest increment unless necessary wiring is agreed.
+  Diagnostic inventory: unsupported scope props -> design.settings; size/policy
+  admission reuses safe PresentationPolicyError; existing native/field props and
+  labels retain their owners. No new storage/network/error transport operation.
+  Tests planned: existing fields/bundle unit cases for all controls, own/nested
+  inheritance, saved policy/custom metrics, numeric overrides, boundary isolation,
+  raw style rejection and unchanged unconfigured output; reusable independent
+  browser fixture exercises actual heights/fonts/inset, choices, multiline grow,
+  keyboard/focus and reactive scope changes. Final proof budget five minutes,
+  scoped units plus one browser case; no broad suites or new checker scripts.
+
+- Shared-control foundation focused result: both new cases in the existing
+  bundles.test.tsx passed (preset/inheritance/admission19.7ms; whole-document
+  capture/ZIP/publication48.8ms; runner1.985s). Command: TMPDIR=/var/tmp tsx
+  --tsconfig tsconfig.design.json --test --test-name-pattern='shared control sizing'
+  packages/design-system/tests/bundles.test.tsx. No source/test corrections were
+  needed after the final source review. Three changed runtime/export source
+  hashes match their existing partial/support review owners; bounded package-guide
+  local links resolve. Two earlier apply_patch attempts failed without modifying
+  targets (README context and ledger final comma); corrected their patch contexts,
+  no runtime failure or discarded work. /tmp remains full, so shell and patch
+  operations used the existing escalated path and TMPDIR=/var/tmp; no temp data
+  removed. No broad selector execution, full typecheck, browser run, emitted
+  renderer change, live publication/database operation or saved-system mutation.
+  This finishes only the approved first increment: public foundation plus optional
+  document admission and portable preservation. Controls still use their existing
+  action/field sizing. Next smallest increment is shared provider/control-family
+  consumption; no claim that the sub-nav dropdown height is fixed yet.
+
+- Shared-control foundation consolidated self-review: exact task remains contract
+  only. Existing action/field renderers, their legacy density settings and the
+  selected design document were not modified. New optional controlSizing owns
+  full small/medium/large presets and a concrete default. Complete closed records,
+  detached/frozen output and explicit/parent/default resolution were reviewed with
+  the safe generic presentation helpers; no raw input is reported. Range values
+  are code-owned once and the validator reads them. Fit guard covers text line,
+  icon/choice and vertical padding, not future borders/insets or enlarged text.
+  New definitions are in a named file and public index is export-only. Settings
+  imports its owner directly, avoiding a reverse import; no new dependency,
+  generator or runtime CSS. Archive validation, snapshot capture and published
+  admission preserve the admitted whole object. No backend table change needed.
+  Counterexamples rejected by exact tests: constant/ignored selection fails all
+  precedence combinations; copied defaults fail edited small.height=2.5 reuse;
+  shallow freeze fails source mutation/frozen-child assertions; unchecked bounds
+  fail every metric's malformed/outside-range cases; simplistic height checks
+  fail independent text/icon/choice fit cases; stripping the optional field fails
+  whole-document capture/ZIP/publication equality; materializing legacy defaults
+  fails own-property checks. Existing bundles.test.tsx is extended, not a new
+  script/checker. Self-review corrected one test expectation: explicit undefined
+  arguments to optional resolver parameters intentionally behave as omission,
+  while validators reject supplied undefined data. README source/example review
+  completed, limited to the new contract; older unrelated guide coverage deferred.
+  Existing source-review owners retain partial/support and receive only reviewed
+  source hashes/new paths. Suitable registered units are broad integration units,
+  not the two named contract cases; direct focused execution is development proof
+  only and does not seed trusted integration reuse. Final focused budget three
+  minutes; broader integration, browser, server restart and AT remain unevaluated.
+
+- Nov26 shared-control sizing foundation increment approved. Bounded scope: new
+  browser-independent foundations/control-sizing.ts owns small/medium/large,
+  inherit selection, frozen rem metrics (height, font, padding, icon/choice size)
+  and unitless line height, admission and explicit/parent/default resolution.
+  Optional DesignSettings.controlSizing delegates to that owner without adding
+  defaults to historical documents. Public foundations index remains export-only.
+  Existing button heights/fonts/inline padding inform baseline presets; active
+  actionVariables/actions.css and field sizing remain unchanged until the next
+  explicitly agreed renderer increment. This deliberately dormant foundation is
+  not claimed as adopted by controls. No new catalogue form or browser-only path.
+  Consumers reviewed: settings appearance -> complete settings validator -> ZIP,
+  saved snapshot capture and published design-system admission all preserve the
+  checked whole document; they need no second field list/validator. New metrics
+  describe coordinated control presets, not aliases for legacy per-field numeric
+  overrides. Shared presentationRecord/Choice/Number perform checking; safe
+  PresentationPolicyError issues expose owner field paths, never submitted data;
+  whole-document boundary preserves design.settings failure. Predicate inventory:
+  missing/wrong-object/unknown policy, preset or metric keys; unsupported default,
+  explicit or inherited size; nonnumeric/nonfinite/out-of-range metrics; content
+  plus padding exceeding height. Admission detaches/freezes every preset.
+  Proving checks planned in existing bundles.test.tsx: exact baseline metrics and
+  all inheritance combinations, custom metric reuse, malformed inputs/safe paths,
+  old omission, saved-capture/ZIP/publication preservation and rejection. No I/O,
+  retries, migration or new diagnostics transport in the foundation. Accessibility
+  scope is scalable rem values and balanced metrics only; keyboard, focus, target
+  geometry, zoom and AT remain untouched/unproved until renderer adoption.
+  Source review/ledger will retain partial/support statuses. Focused verification
+  budget three minutes after implementation/review; no browser/broad suite, saved
+  database edits, publication, deployment, Git action or new checker script.
+  README skill is used only for this bounded continuity entry and a source-backed
+  explanation in the existing contract package README.
+
+- Label-column/background final proof: field-layout unit passed153ms (runner1.45s)
+  and generic declaration/editor unit passed413ms (runner1.71s). Final existing
+  browser regression passed22.6s (runner26.5s). Observed half default, quarter
+  global native-field ratio and aligned property rows, kind-specific half override
+  only after Apply while global quarter remained, long-label wrapping without
+  overflow, RTL alignment,300px embedded stacking and restored wide alignment.
+  Light and dark settings contain no nested ColourScope or intermediate opaque
+  backgrounds; the owning panel remains opaque. Existing Form/CSS draft, invalid
+  input, keyboard/focus, motion, inherited readouts and popup-width assertions
+  remain passing. Zero page errors or attempted non-GET authoring writes.
+  Retained failed fixture observations: initial8.8s run correctly stacked at the
+  original third-width panel, so fixture uses governed half width to exercise
+  columns; second90s run used getByLabel on an old native select whose accessible
+  role/name is valid but label lookup differs, corrected to role/name; third20.9s
+  run's sample label fit without wrapping, corrected by test-only long content
+  at400px; fourth27s run reached all alignment/stacking/dark assertions but found
+  two Default options, corrected to the named open listbox. No runtime changes
+  or weakened product assertions were needed after source freeze. Final rerun
+  completed366s after focused start: exceeded five-minute estimate by66s due to
+  those fixture corrections; overrun disclosed, no further checks or broad suites.
+  Thirteen affected runtime/export/generated asset review hashes match and retain
+  partial/support status. No full typecheck/integration/AT/device or actual
+  Save/Publish roundtrip claimed. Shared runtime and generator output are current;
+  local preview remains live in session96112 with retained database. Try
+  localhost5194/forms?section=labels for shared Label column width and Text Field
+  Labels Form/CSS for an inherited or own value. Existing saved/published rows,
+  backend operations, preview page paint and unrelated work were not changed.
+  README skill used for bounded continuity only; no new check script, dependency,
+  registry, Git action or resumed goal. No existing temporary files were deleted.
+
+- Label-column consolidated self-review: selected one contract owner for frozen
+  choices/default/fraction mapping and a generated24rem containing-width stack
+  rule. Whole-fields root/per-kind admission uses existing fields.policy; absent
+  does not become an explicit value. Native beside and construction fallback
+  consume the same variables as FieldRow. Above/inset/choice labels keep their
+  structures; removed both obsolete fixed beside CSS implementations. Container
+  host supplies only inline-size containment, not imposed height or scroll state.
+  Row uses complete resolved field variables for a valid standalone default;
+  raw style rejected with fields.props. Generated rules exclude checkbox/radio
+  and inline select removes both placement attributes. Label/control/message
+  association, text wrapping, RTL and dropdown machinery are retained. Label
+  column UI and Form/CSS mapping use existing operations, preserving draft-only
+  changes until Apply, global and kind inheritance, and unrelated settings.
+  Settings scope removal was checked through AuthoringPageLayout: selected design,
+  theme, surfaces, typography and actions already exist there. Main preview keeps
+  its local inspection providers; settings no longer paints page colour over the
+  panel. No palette or transparent-colour workaround. Counterexamples: ignored
+  token/fixed ratio fails exact native/grid fraction and code alignment assertions;
+  independent labels fail common control-start checks; unclipped long labels must
+  visibly wrap; viewport-only adaptation fails300px embedded-group stack test;
+  draft applying early fails quarter-before-Apply; nested page paint fails light/
+  dark ancestor-paint assertions. Generic declaration unit covers new choice,
+  default readout and rejection; existing field-layout unit covers all modes,
+  immutable roundtrips, inheritance, preserved choices and unsupported inputs.
+  Updated only existing partial/support source-review owners; no new checker or
+  registry. Existing generator regenerated owned CSS and shared tsc --noCheck
+  emitted successfully, not typecheck evidence. Local preview restarted via same
+  launcher with retained database/TMPDIR=/var/tmp, process session96112. Final
+  focused pass is direct development proof (no registered exact-name equivalent),
+  not full integration/adoption/device acceptance. Five-minute limit starts after
+  final emission; no broad suite, Save/Publish or database mutation requested.
+
+- Nov26 label-column/background increment approved: add labelColumnWidth to
+  FieldAppearance, surfaced under Forms/Label behaviour, not surfaces. Allowed
+  content/quarter/third/half values and shared half default live in field-layout;
+  fractions reuse the24-track allocation. Explicit content retains natural label
+  sizing within a half-row safety cap. Whole-fields admission accepts root and
+  per-kind values, omission inherits default without rewriting stored documents.
+  New default replaces the formerly fixed quarter ratio for beside labels; above,
+  inside and choice labels retain their structure. FieldFrame beside placement
+  and construction fallback share generated columns and a containing-width stack
+  rule; a reusable FieldRow adopts the same owner for code/property rows. Shared
+  minimum row width24rem is declared at contract owner, not CSS/runtime literals.
+  Existing layout generator emits those rules; remove competing beside rules in
+  fields.css/text-field.css, including viewport-only fallback. Public index stays
+  export-only. Extend text-field declaration/readout mapping so this setting uses
+  the same Form/CSS draft/Apply and override inheritance, not a second edit path.
+  Global picker uses public SimpleSelect. Consumers: field-layout/fields contracts,
+  generated layout stylesheet, FieldFrame/new FieldRow/public exports, global and
+  text-field editors/declarations/readouts. Checkbox/radio label/indicator layout,
+  above/inset labels, dropdown width and backend operations remain unchanged.
+  Background correction: ControlsPage settings currently nests a second ColourScope
+  and controls-workbench page paint inside SidePanel. Remove that redundant scope
+  only for settings; AuthoringPageLayout already supplies selected theme/design,
+  actions and receiving panel surface. Main preview keeps its existing scope.
+  No transparent-colour exception, palette change or shared colour API needed.
+  Diagnostics: absent is supported default, present undefined/null/unknown type
+  or choice rejects fields.policy at direct/whole-fields boundaries before change;
+  raw style on FieldRow rejects fields.props. Existing safe feedback/diagnostic
+  owners retained, partial ledgers refreshed after source review. Extend existing
+  field-layout unit, generic text-field declaration unit and one Form/CSS browser
+  regression for fractions/alignment, inheritance, wrapping/stacking, RTL and dark
+  panel paint. Five-minute focused window after consolidated review/emission;
+  no full suites/typechecks, Save/Publish, new verification script or Git action.
+  Tempfs is full; default sandbox launch fails before command. Escalated commands
+  and TMPDIR=/var/tmp use disk-backed temporary storage without deleting anything.
+  README skill scoped to source-backed session continuity. No goal resumed.
+
+- Popup-width final focused results: amended contract test passed180ms
+  (runner1.22s); the existing Form/CSS browser regression passed35.7s
+  (runner39.1s). Total focused/correction window172s, within five minutes.
+  Observed default growth beyond the button, unchanged button width, 24rem cap,
+  viewport-edge containment, wide-trigger minimum, catalogue12rem override,
+  exact Match button geometry, return to content growth and root-RTL containment.
+  Existing draft/Apply, source copying, invalid native-mirror rejection,
+  keyboard focus/selection, inheritance and state/motion assertions still passed.
+  Zero page errors or attempted non-GET authoring writes. Unit covers omitted
+  legacy settings, valid modes/endpoints, detached/frozen roundtrips, every named
+  invalid width alternative, root/per-kind admission and all four select renderer
+  variable consumers. Six touched runtime/export review hashes match their
+  reviewed sources; ledger statuses remain support/partial. README continuity
+  prose source-reviewed; unrelated notes retained. Broader suites, typechecks,
+  actual Save/Publish/persistence roundtrip, complete diagnostic/AT/device
+  acceptance remain unclaimed. Local preview restarted successfully with the
+  retained database and shared emitted runtime; current process session50378.
+  Ready at localhost5194/forms?section=simpleSelect (Dropdown width controls)
+  and forms?section=textField (Editor CSS uses the same settings). No Git action,
+  dependency, new check script or saved/published design mutation requested.
+
+- Popup-width focused pass retained: contract test passed168ms (runner1.37s),
+  browser20.6s caught match-mode width192px rather than trigger101px. Default
+  growth, cap, unchanged trigger, existing draft/Apply and selection paths had
+  passed before that assertion. Cause established at CSS computed-value time:
+  inherited --width referenced --anchor-width defined only on its descendant.
+  Corrected at width-recipe owner: intrinsic width for both modes, contract-owned
+  zero growth limit for trigger mode. Existing max(trigger,growth-limit) now
+  enforces matching without a premature inherited reference. Saved maximum is
+  preserved; no extra JS width branch or renderer literal. Same browser matching
+  assertion retained; unit expectations now test the actual numerical recipe.
+  Two affected sources reviewed/refreshed and package emitted again before
+  rerunning affected proof within the original budget. No backend admission or
+  API source changed in this correction, so no second server restart needed.
+
+- Popup-width consolidated self-review: reviewed contract/default/validator,
+  public export, inherited variables, CSS min/max composition, top-layer timing,
+  actual-width positioning and owning-viewport/RTL measurements together. Single,
+  thumbnail and multi controls need no new props: existing dropdownVariables is
+  already their single consumer. Modal/panel rules override intrinsic geometry;
+  no change to selection, keyboard, form values, field draft/Apply or backend
+  save machinery. ResizeObserver covers trigger/menu changes without React
+  geometry state; existing search/initial focus remains after placement. Closed
+  popupWidth shape rejects each named invalid alternative at direct and whole
+  fields boundaries. Counterexamples: forced trigger width fails browser growth;
+  ignored max fails 12rem assertion; ignored trigger minimum fails wide-editor
+  assertion; ignored mode fails matching assertion; missing policy wiring fails
+  catalogue-to-CSS observation; viewport/RTL overflow fails rendered-edge checks.
+  Unit proves detached/frozen valid settings, omitted legacy non-materialization,
+  actual variables and all four select renderers. Existing max-height behavior
+  retained; unowned 256px fallback replaced by observed intrinsic height when a
+  numeric computed maximum is unavailable. Removed unused width variable and
+  froze mode choices before final proof. Partial/support review statuses retained
+  and touched sources hashed. No suitable registered unit selects just these two
+  named regressions: bounded direct execution is development proof only, not a
+  full integration receipt. Emitted shared JS with tsc --noCheck successfully
+  for live consumption, not typecheck evidence; restart uses the same launcher
+  and retained local database. Five-minute focused pass starts after preparation.
+
+- Nov26 popup-width increment approved: add optional DropdownSettings.popupWidth
+  with trigger/content modes and an adjustable maximum in rem (8–80 whole rem,
+  default content/24rem). Omission resolves to this approved default without
+  rewriting saved/published documents. The trigger remains a minimum, even when
+  wider than the growth cap; owning viewport space takes final precedence.
+  Contract owner field-elements.ts supplies choices, bounds, defaults and existing
+  anchor clearance values; dropdownVariables emits width tokens, fields.css
+  composes intrinsic width/min/max, MenuOverlay positions the measured result.
+  Single/thumbnail/multi dropdowns already share those consumers; no duplicated
+  widget, text-field exception, per-instance CSS or extra save path. Catalogue
+  FieldElementSettings uses public SimpleSelect and FoundationNumberField with
+  the same owner bounds, in the existing settings panel. Mobile/fullscreen and
+  selection-panel geometry, trigger width, text-field draft/Apply and backend
+  operations remain unchanged. New code stays in named owners; index export-only.
+  Diagnostics: absent width is supported inheritance; present null/undefined,
+  malformed shape, unknown key/mode, nonnumber/nonfinite/fractional/out-of-range
+  max reject via existing fields.policy at whole-fields/design admission before
+  mutation. Runtime consumes admitted settings; no new diagnostic vocabulary or
+  raw-input logging. Existing partial rendering/foundation/catalogue reviews
+  need source-matched refresh, not full adoption claims. Extend the existing
+  dropdown contract test and one existing Form/CSS browser regression for growth,
+  cap/viewport/RTL, matching mode, editor propagation and unchanged trigger/focus.
+  Consolidated self-review before one focused unit and one browser pass within
+  five minutes; package emission only for live serving, not typecheck evidence.
+  No broad suite/build/typecheck, new checking script, dependency, Save/Publish,
+  database write, Git operation or deployment. README skill scoped to continuity.
+
+- Clickable CSS final affected browser proof passed13.3s (runner16.3s), within
+  the five-minute focused budget. Original unit proof remains source-matched;
+  no repeated unchanged parser tests or full suites. The browser exercised
+  shared inline values, selected marker, actual inherited0.875rem description,
+  Arrow/End/Enter selection and focus return, multiple pending edits and section
+  navigation/discard. Working policy/paint stayed unchanged until Apply, then
+  matched the selected values. Native-mirror100rem forgery was rejected before
+  draft mutation; a subsequent valid choice cleared feedback. Motion expansion
+  copied inherited150ms only into a draft, accepted200ms and applied on command.
+  Literal role/tone choices retained disabled-state settings and matched the
+  field's resolved paint token. Read-only source supported copying; all code
+  labels now use shared typography. Zero page errors or attempted backend writes.
+  Local preview remains localhost5194/forms?section=textField. No package source
+  change/emission, Save/Publish/database mutation, broad build/typecheck, physical
+  device/AT acceptance or full diagnostic adoption claimed. Session note uses
+  README skill only; no new scripts/check framework or persistent editor store.
+
+- Clickable CSS initial focused pass: named unit test passed225ms (runner1.4s),
+  one browser test passed17.4s (runner21s), including draft-only keyboard/mouse,
+  inherited/current choices, forged native value rejection, section retention,
+  Apply/Discard, motion and themed readouts with zero page errors/backend writes.
+  Final visual ownership correction adopts existing Code for syntax, punctuation,
+  configured-value and allowed-value code text rather than browser-default code
+  typography. Existing string-child contract is satisfied, no styling literals
+  added. Reviewed the bounded Code substitution and refreshed catalogue hash;
+  only affected browser proof is rerun, unchanged parser evidence reused.
+
+- Clickable CSS consolidated source review: existing inline SimpleSelect owns
+  each literal value control; semantic code labels/punctuation and governed Flex
+  compose declaration rows, with no new CSS/widget/runtime values. Choices use
+  original-policy metadata; a pure helper validates the current draft, replaces
+  one scoped value, then validates the candidate against original admission.
+  Prior draft edits and unsupported-scope rejection survive. No workspace write
+  occurs until existing Apply. Inherit descriptions resolve after clearing only
+  that property from draft policy, preserving other draft decisions (e.g.
+  density or colour tone). Already-inherited readouts reuse one cached projection;
+  override readouts are recomputed only when relevant memoized inputs change.
+  Motion uses the existing controls with draft policy and the same callback;
+  no new partial-motion inheritance. Current-working readouts remain distinct.
+  Historical invalid drafts disable structured value selection and require
+  explicit discard; the read-only source disclosure permits copying, not an
+  ungoverned text escape. Group/state drafts, Apply/Discard and Form stay intact.
+  Existing parser tests retain malformed/unknown/invalid-value negative cases;
+  browser free-typing assertions are superseded because that UI no longer exists.
+  Browser test instead checks allowed/current/inherited choices, keyboard focus,
+  native-mirror forged-value rejection, staged motion, retained section drafts,
+  source readonly, preview unchanged before Apply, actual post-Apply paint and
+  no backend writes. Unit extension rejects accumulated-edit loss, original
+  document mutation and invalid/out-of-scope draft updates. Source/consumer and
+  fixed-feedback review complete, partial catalogue binding refreshed before
+  bounded final observation. No broad diagnostics/adoption or device claims.
+
+- Nov26 clickable CSS trial approved: replace free-text CSS entry with structured
+  declaration rows using existing SimpleSelect inline presentation. Literal value
+  choices come from the same field declaration metadata/validator. Inherit offers
+  resolved shared value/source, current selection uses the shared select marker.
+  Motion value opens existing MotionSetting controls against draft policy only.
+  Keep group/state draft strings, Apply/Discard, current-working readouts and
+  unchanged Form mode; a read-only source disclosure preserves copying. No raw
+  editor or second save path needed. Consumers: TextFieldSettings, existing
+  declaration helper (pure checked draft replacement), field-session unit and
+  controls browser regression, partial catalogue review. Shared controls/contract,
+  renderer, styles, backend and defaults unchanged; no dependency, new capability
+  registry or checker. App owns syntax/layout; shared inline select owns popup,
+  keyboard, focus, colours, motion and mobile behavior. Literal role selection is
+  code editing from admitted identifiers, not another palette/contrast engine;
+  Form still uses existing RoleTonePicker. Diagnostics: unknown/out-of-scope
+  property, invalid prior draft or unsupported selected value must reject before
+  mutation with existing fixed feedback; whole-policy fields.policy unchanged.
+  Inspectors never save inherited values merely by viewing them. Pure helper
+  must preserve previous draft edits and untouched fields, without workspace
+  effects. Consolidated source review then one focused unit/browser observation
+  within five minutes; no broad suites/typecheck/Save/Publish or database writes.
+  README skill used only for bounded source-backed session continuity.
+
+- Readable field inspection focused proof passed: the existing named unit test
+  passed in330ms (runner2.19s); exactly one browser regression passed in12.3s
+  (runner15.9s), within the five-minute execution budget. Unit proof distinguished
+  compact/default/inherited/override values, state fallback provenance and
+  contrast-adjusted colour from unadjusted requested paint, with input unchanged.
+  It also rejected cross-section/state writes and preserved unrelated settings.
+  Browser proof showed effective value/source in Form and CSS; section switching
+  and reading created no policy changes. Border-only CSS preserved padding,
+  labels, text sizes, disabled colours and motion; invalid foreign-section CSS
+  was rejected atomically. Unapplied invalid drafts/errors survived section and
+  mode navigation and discard restored the section's current declarations.
+  Removing a corner override showed inherited0.375rem without copying it into
+  the document. Hover readout matched the actual field's resolved paint token;
+  editing it preserved disabled-state data. Motion summary retained its150ms
+  component override. Zero page errors or attempted backend writes. Local preview
+  remains available at localhost5194/forms?section=textField. No shared package
+  source changed or emission needed. No full suite/typecheck, Save/Publish/database
+  mutation, physical-device or assistive-technology acceptance claimed. README
+  skill used only for this source-backed session record, not a docs overhaul.
+
+- Readable field editor consolidated self-review: six groups partition all
+  existing descriptors; default resting colours live with their content, while
+  interaction colours narrow to one state. One optional scope is consumed by
+  formatting and admission; declarations outside it are rejected and omissions
+  remove overrides only within it. Legacy full-document helper calls retain their
+  original behavior. Per-group/state drafts survive navigation/mode changes;
+  stale draft bases are disclosed, not silently applied. Form edits intentionally
+  replace the current section draft; other section drafts remain pending.
+  Readouts reuse actual field variables, named text defaults, colour requests and
+  contrast reports. Source tracing distinguishes explicit false/zero, global
+  values, component state fallbacks and shared defaults. Component-default border
+  box/boolean observations describe existing renderer behavior, not new choices.
+  Motion readouts disclose no effects; colour roles/tones show current themed paint.
+  Shared variable values are settings, not element geometry measurements; this is
+  visible in editor guidance. Readouts never feed the write operation. Inherit
+  option shows resolved value only when it is currently inherited, avoiding the
+  misleading suggestion that an active override is the shared value. Both modes
+  consume governed controls; readout content is semantic text, no app styles.
+  Existing unit regression now rejects cross-section/state writes, lost unrelated
+  settings, copied inheritance, doubled units, incorrect compact/default/fallback
+  values and raw instead of contrast-adjusted colour. Updated browser regression
+  rejects view mutations, lost section drafts, invalid partial writes, mismatched
+  Form/CSS summaries and loss of other-state settings. Scope is private authoring
+  files only; public package/renderer/data transport unchanged. No new diagnostic
+  vocabulary/sink; partial catalogue debt remains. Source bindings refreshed before
+  one focused parser and browser pass. No broad integration/AT proof claimed.
+
+- Nov26 readable fields inspection approved: reorganize the existing text-field
+  Form/CSS editor into Size and spacing, Background and borders, Text, Labels,
+  Interaction states and Motion. Show configured inheritance/override separately
+  from effective shared values in both modes. Group/state-scoped CSS operations
+  must reject declarations from other sections and preserve their settings;
+  omissions inherit only inside the selected scope. Retain drafts across section
+  and mode switches without applying them. Consumer inventory: private declaration
+  mapping and TextFieldSettings, new read-only text-field-values helper, existing
+  field-session unit/controls browser regressions and partial catalogue review.
+  Reuse fieldVariables, resolveFieldAppearance, fieldColourRequest and contrast
+  resolver; never materialize resolved values into saved overrides. Distinguish
+  shared defaults, global form settings, direct component overrides and inherited
+  state fallbacks. Default render outcomes are observations, not new appearance
+  choices. Colour readouts include semantic request and current themed paint.
+  Diagnostics remain fixed safe local feedback and existing fields.policy; no new
+  log/transport or raw-input disclosure. No shared component/schema/style/storage
+  changes or dependency. Existing package emission remains current. Review before
+  bounded proof: one focused unit and browser test, five-minute execution budget,
+  no broad suites/typecheck/Save/Publish or database writes. Module remains private
+  named implementation, no public index change. README skill governs this note.
+
+- Expanded text-field proof complete: corrected named parser test passed (295ms,
+  runner1.56s); exactly one browser test passed (15.3s, runner18.8s). It exercised
+  real corner/border/padding paint and size variables, CSS/Form synchronization,
+  shared focus/label settings, floating/disappearing attributes, motion editing,
+  state-colour inheritance without dropping sibling colour requests, invalid
+  atomic no-op, unpublished-draft preservation/discard and clearing omissions.
+  Unrelated text legacy settings and checkbox/global fields survived; zero page
+  errors and zero attempted backend writes. The earlier doubled-unit failure is
+  retained above with its correction; no assertion was weakened. Runtime serving
+  emission (--noCheck) succeeded for additive package exports, not type evidence.
+  Localhost5194 remains available; no shared CSS renderer, database schema,
+  Save/Publish transport or stored design was changed by verification. Tests used
+  controlled GET fixtures and browser-local working state. Full suite/build/type,
+  all-theme/device/AT conformance and backend Save/Publish acceptance remain
+  unclaimed. Session note follows README skill; no new checker/scripts introduced.
+
+- Expanded editor first focused results: named parser test passed all setting
+  set/clear/roundtrip/bound predicates (187ms; runner1.6s). Browser test caught
+  actual rem string double-suffix serialization, which the roundtrip alone had
+  not distinguished because unchanged saved values were preserved. Corrected
+  formatting to append units only to numeric settings, including Form helper
+  wording; added exact emitted radius/no-remrem assertions. No assertion was
+  loosened. Reopened/reviewed just the two editor sources and affected unit;
+  refresh partial source bindings before rerunning those affected focused checks.
+
+- Expanded text-field self-review: the existing declaration reader/writer now
+  describes all applicable settings once, with nested immutable path updates.
+  Form group controls and CSS both call the same atomic operation. Motion grammar
+  serializes effects, required duration/easing and optional lift/scale/rotate;
+  unchanged legacy singular records and optional inactive values survive. The
+  inheriting source permits the shared current precision when explicitly copied.
+  Shared scalar/motion bounds and choices were extracted without widening or
+  narrowing admission; renderer motion fallbacks consume the named same defaults.
+  State colours reuse RoleTonePicker and field request/contrast resolution with
+  actual roles/receiving paint passed from ControlsPage. No raw colours, custom
+  CSS injection, generated style engine, new save transport or input semantics.
+  Grouped Form avoids rendering every state/part simultaneously. CSS intentionally
+  lists the full editable set; omitted declarations inherit, so a partial CSS
+  replacement removes supported omissions (unlike the historical three-value
+  subset). Unrelated legacy text fields, other kinds/global settings remain.
+  Public root stays export-only; new implementation remains named private files.
+  Source-review corrections: preserve inherited motion precision, narrow colour
+  report indexing and update the old three-property regression's scope/assertions.
+  Existing field-session unit regression now covers every declaration's set/clear,
+  unchanged inputs, legacy motion, shared bounds/frozen tuples, invalid semantics
+  and whole-policy rejection. Browser regression exercises actual paint/tokens,
+  grouped Form/CSS labels/motion/colours, invalid no-op, inheritance, retained
+  unrelated settings and no backend writes. Remaining diagnostic debt stays
+  partial; no full-suite/persistence/device/accessibility-conformance claims.
+
+- Nov26 expanded text-field editor approved: extend both modes beyond the first
+  three values to supported text geometry/borders, labels, text sizes, focus,
+  state roles/tones and control/label/helper/error motion. Existing construction,
+  width/alignment/fallback-label choices also come from text-field.ts. Omit
+  checkbox/radio/select-only indicators, checked states, dropdown and textarea
+  settings; global field-grid allocation and application content remain unchanged.
+  Owners: existing fields.ts validator/ranges, text-field.ts vocabulary and shared
+  colourToneStepRange. Expose inline validator bounds/choices at that same owner
+  and use them in validation and both editors; no new accepted values/schema.
+  Consumers: fields contract/root facade, TextFieldSettings, declaration helper,
+  ControlsPage (roles/receiving paint), existing fields/controls tests and partial
+  reviews. No new renderer, storage path, dependency, script or check framework.
+  Motion inherits per part as the existing schema requires, not fictitious
+  per-attribute inheritance. CSS custom-property notation represents governed
+  settings; never execute/inject it. Keep existing singular motion records when
+  unchanged. Syntax/choice/conditional/whole-policy failures must preserve working
+  data; display fixed safe feedback, never rejected input/logged exceptions.
+  Consolidated source review then bounded parser/browser proof (five minutes),
+  no broad suites/typechecks/Save/Publish/database mutation. Runtime emission
+  allowed only to serve new facade exports. Full integration/device/AT proof
+  remains outside this authoring slice. README skill used for this session note.
+
+- Text-field first-draft focused proof passed: the single new controls.spec.ts
+  browser test ran against localhost5194 through a temporary config, no full
+  suite/build/typecheck. Playwright initial anchored title filter selected no
+  tests; correcting only the temporary runner filter selected exactly one test,
+  which passed in 8.5s (11.4s runner total), within the three-minute budget.
+  Form radius updated rendered corners; CSS applied corners/border/inline padding
+  together. Existing off-step radius was selectable; unrelated checkbox/global
+  and text border-width settings survived. Unsupported/out-of-range, duplicate,
+  incomplete and expression drafts retained previous policy/paint and visible
+  invalid text. Mode switching retained unapplied text; discard restored the
+  current declarations. Omitted/inherit values removed overrides and restored
+  actual inherited paint; subsequent Form changes appeared in CSS. Zero attempted
+  backend writes. GET settings were controlled fixtures, so this is editor/local
+  rendering proof, not live database Save/Publish or general integration proof.
+  The previous preview was not responding; existing exact launcher was restarted
+  against the retained database and remains running in session 79147, authoring
+  http://127.0.0.1:5194/forms?section=textField and consumer localhost5196.
+  No shared package source changed, so no package runtime emission was needed.
+  Manual usability/device/screen-reader and broad release proof remain unclaimed.
+
+- Text-field first-draft self-review: implemented only private authoring files,
+  wired to existing fields.elements.text and edit/validateFields/workspace path.
+  One declaration map supplies both modes; allowed lengths derive from existing
+  shared ranges/increments and preserve current admitted precision. Missing or
+  inherit removes only the three supported properties; other text settings,
+  checkbox/global settings and document subsets survive. No DOM CSS assignment,
+  stylesheet generation/injection, new contract or control-specific save path.
+  Source change refreshes CSS; switching modes alone retains uncommitted draft
+  and errors. Design identity keys the editor to prevent cross-design drafts.
+  Shared governed SimpleSelect/TextArea/Button/Flex render the editor, with native
+  labels, associated error text and status notices. No new app styling/dependency.
+  Consolidated corrections: keep success notice after source refresh; select
+  first workspace policy attribute in regression to avoid nested FieldsScope
+  ambiguity. New controls.spec.ts regression rejects stale Form/CSS values,
+  ignored preview tokens, premature/partial/invalid application, lost unrelated
+  overrides, inheritance copied instead of removed and backend writes. Covers
+  off-step existing radius preservation and unsupported/duplicate/incomplete/CSS
+  expression rejection. Full suite, narrow-type proof, Save/Publish persistence,
+  screen-reader/device conformance and comprehensive diagnostics are not claimed.
+  Existing partial catalogue review updated before focused browser observation.
+
+- Approved text-field editor first draft (Nov26): add Form / CSS modes in the
+  existing Forms properties panel for radius, border style and inline padding.
+  Owners are fields.ts fieldLengthRanges/fieldBorderStyles and validateFields;
+  absent fields.elements.text entries inherit global fields. App-only declaration
+  syntax maps to that same document, never to element.style or CSS injection.
+  Consumer inventory: ControlsPage, private TextFieldSettings and declaration
+  reader/writer, shared FieldsScope/TextInput (unchanged), existing workspace
+  update/Save/Publish (unchanged), controls.spec.ts and partial catalogue review.
+  New named private files, no public package surface, dependency or schema change.
+  Syntax/unsupported property/duplicate/value rejection is local editor feedback;
+  do not echo arbitrary input or log it. Reuse fields.policy on whole-policy
+  admission; failed/incomplete drafts must leave working settings unchanged.
+  Missing declarations and inherit remove only these three overrides, preserving
+  all other component/global fields. Existing admitted off-step precision is
+  retained as a current choice, not silently rounded. Mode/draft remain app state,
+  reset on design identity change; unsaved CSS never applies on switching modes.
+  Proof budget: one three-minute focused browser observation of Form/CSS/preview
+  agreement, invalid no-op, inheritance and unrelated-field preservation; no
+  suites, builds/typechecks, new checker, backend writes or publication. Extend
+  existing browser regression source. No registered narrow editor-only unit;
+  development observation is not broad integration or accessibility acceptance.
+
+- Selection-panel consolidated source review complete. New internal
+  design/selection-panel.ts reuses panel validation/overrides and publishes via
+  field-elements/root exports; component admission rejects mode/legacy height,
+  legacy shadow and non-modal mobile settings. Existing panel issues survive at
+  their owner; whole-document admission retains design.settings projection.
+  Missing overrides inherit shared values; modal presentation is a named shared
+  contract recipe, not a renderer literal. Field editor controls write only
+  dropdown.selectionPanel. Reused width/height/colour/spacing controls and shared
+  header; MenuOverlay.css must consume panel padding rather than force zero.
+  Responsive LayoutViewport is opt-in; only Forms multi-selects adopt it and
+  cross-document aria-controls was removed from their Edit buttons. Existing
+  affected multi-select tests now target their preview frame. Regression source
+  covers panel admission/roundtrip/inheritance/invalid inputs and browser owning
+  document/width/header/reset/selection behavior. Review sources refreshed without
+  changing partial statuses. Runtime emission (--noCheck, not type proof) and
+  exact local preview restart completed against retained database. Initial
+  post-restart browser navigation timed out during startup; retry reached the
+  iframe modal (935px viewport, 312px panel) with zero host modals. Final focused
+  browser/contract observation completed without suites or backend writes.
+  Admission rejects invalid modes/mobile/legacy fields; inherited values and
+  JSON/whole-document roundtrip passed. Desktop preview contained the only modal;
+  half-width and header hiding worked, selection survived closure and the host
+  settings-panel widths were unchanged. At a 480×720 owning viewport, configured
+  mobile side-sheet measured 384px (80%) and fullscreen measured 480×720. Escape
+  restored focus; switching to simple retained selection and Space toggled it.
+  Runtime remained running in session 36823. Zero page errors or backend writes
+  in the completed browser observation; no Save/Publish/database proof claimed.
+  The original three-minute proof target overran: two selectors needed correction
+  (described height-option names and native label text), a baseline was sampled
+  before loading, and scaled mobile interaction required a tall inspection host.
+  No assertions were weakened/forced; geometry was inspected independently.
+  Existing tests were updated/extended but not suite-run; physical-device,
+  smaller-host scaled automation and broad release proof remain unclaimed.
+  Source review also removed ineffective dropdown-height controls from the panel
+  editor, hid docked remaining-page minimum there, and exposed the existing
+  mobile width-percentage bounds. No shared setting values were deleted.
+  Background diagnosis: Dark Menu padding control is transparent, its field body
+  and surrounding panel both measured rgb(24,34,30) / #18221E, and FieldsScope is
+  transparent. The screenshot's blue content wash is DevTools highlighting; no
+  colour/default/background change was made for that question.
+
+- Approved multi-select panel work: always render multi-select specimens in the
+  existing LayoutViewport document, adding responsive-width inspection without
+  changing other consumers. LayoutViewport owns document/style copying; native
+  overlays already use ownerDocument. Add optional dropdown.selectionPanel
+  overrides using the existing panelOverrides/validatePanelPolicy owner, not
+  copied panel schemas or global panel edits. Selection panels remain modal;
+  mobile choices are side/fullscreen overlays, not docked/top-push layouts.
+  Reuse width/height/header/spacing/colour editors and expose inheritance per
+  setting. MenuOverlay and MultiSelect consume the validated recipe. Existing
+  documents omit it and keep shared defaults; whole-document fields validation,
+  Save/Publish and PostgreSQL JSON storage carry it without a migration. Reuse
+  fields.policy for selection-specific constraints and preserve panel issues;
+  no new diagnostic vocabulary/transport. Consumer inventory: field-elements,
+  selection-panel contract and public exports; MenuOverlay/MultiSelect; Forms
+  and LayoutViewport; field editor and existing fields/controls regressions.
+  Field background question is diagnosis only: no colour selections/CSS theme
+  fixes authorized. Source review precedes one focused browser pass (three-minute
+  budget) for owning-document containment, overrides, keyboard, retention and
+  no backend writes. Runtime emission/restart is serving work, not type proof;
+  no broad suites, deployment, Save/Publish or database mutation requested.
+
+- Multi-select isolation self-review: FormSamplesState extends the existing
+  private checkbox state boundary; MultiSelectSample consumes selected values
+  and uses a functional update to replace only its own index. ControlsWorkbench
+  no longer consumes this state. Values remain controlled, shared across simple
+  and panel variants and retained when samples/sections unmount, matching prior
+  behavior. Static galleries keep fixed selection, policy/context providers are
+  reused and no public component/diagnostic contract changes. Existing browser
+  test now distinguishes stale selection, keyboard/double-toggle regressions,
+  lost reopen/variant selection and accidental selection sharing between samples.
+  Reviewed source/test and refreshed source-bound partial catalogue review before
+  the bounded timing/interaction pass. Final local pass completed within three
+  minutes: Simple click-to-paint 31/33.5/34.3ms; Panel 30.3/37.1/38.7ms, down
+  from prior 220–380ms. Pointer-down-to-paint 36–49ms across both variants.
+  Selection, deselection, Space, disabled choice, Done/Escape focus restoration,
+  reopen retention, cross-variant retention and independent sample indexes
+  passed; zero page errors or attempted backend writes. Added regression source
+  was not suite-run; no broad build/typecheck, physical-device or release proof
+  claimed. Shared control contracts and persisted settings remain unchanged.
+
+- Multi-select sample latency correction approved: ControlsPage.tsx still owns
+  multipleValues in ControlsWorkbench, causing full catalogue rerenders on each
+  selection (measured 220–380ms). Extend the existing private sample-state boundary
+  rather than adding another state engine: sample consumers alone update while
+  simple/panel variants keep their shared selections and independent sample
+  indexes. Fixed gallery samples retain their existing behavior. Shared
+  MultiSelect/Checkbox, contracts, colour/height rules and backend are unchanged;
+  no new exported module, failure boundary or diagnostic vocabulary. Existing
+  fields.props admission remains at the shared controls. Extend controls.spec.ts
+  for selection, deselection, keyboard, reopen and section retention. Final local
+  proof budget: three minutes of read-only browser interaction/timing for both
+  variants; block backend writes, no suites/build/typecheck/new checker scripts.
+
+- Hover correction self-review complete: only the selected base selector changes
+  from :is to :where; base checked paint still overrides rest by source order,
+  while later hover/focus/active/disabled indicator rules regain their intended
+  priority. Selected-state token mapping and mark visibility selectors remain
+  unchanged. Shared radio consumers retain the same native selection behavior;
+  their state rules follow the same base/interaction priority. Existing browser
+  regression asserts actual mark paint equals the governed compound-state token
+  and contrasts at least 3:1; it also rejects a visible unchecked mark. No error
+  predicates change. CSS source bound in the existing partial rendering review;
+  focused local browser proof completed within three minutes. Checked and mixed
+  marks now match their resolved hover token (#808080 on #F0F0FF, 3.50:1), and
+  focused/engaged token (#FFFFFF on #208468, 4.60:1). Unchecked marks stay hidden;
+  a disposable selected-disabled probe retained disabled paint and semantics.
+  Reintroducing the old selector in that disposable page reproduced 1.13:1
+  contrast and failed token equality, proving the assertions reject the bug;
+  removing it restored the correct paint. Zero page errors or attempted backend
+  writes. Existing regression source extended, not executed as a full suite;
+  radio behavior source-reviewed only. No all-platform/full-suite claim.
+
+- Checkbox hover correction approved: fields.css selected base rule outranks
+  hover indicator paint, leaving a white tick on the selected pale hover surface.
+  Reuse governed checked-hover variables already produced by fields.ts; lower
+  only the selected base selector's priority via :where. Review checked/mixed,
+  focus and disabled consumers of the shared choice rule (including radios).
+  Existing field contracts, colours, motion, saved documents and diagnostics
+  remain unchanged; no new public module or runtime checking boundary. Extend
+  controls.spec.ts with computed indicator/token and contrast assertions; an old
+  white-on-pale result must fail. Budget one three-minute read-only preview pass,
+  blocking backend writes. No broad suites/build/typecheck or new checker.
+
+- Checkbox correction self-review: previewPolicy is memoized by the actual
+  policy; a private local provider keeps CheckboxSample and Sample selection
+  synchronized without rerendering ControlsWorkbench. Fixed gallery samples
+  retain their previous read-only demonstration behavior. Selection remains
+  outside saved design data and persists across section navigation. First-click
+  profiling also exposed page-wide focus-modality state; ControlsColourScope now
+  owns the same pointer/Tab/blur rules locally, including iframe inspection.
+  Reused ColourScope and Checkbox; no shared component or contract changed.
+  Existing controls.spec.ts now asserts mixed/checked synchronization, independent
+  samples, section retention, wording updates and Space toggling. No suitable
+  registered isolated latency unit exists; use the approved bounded browser
+  observation, not a new checker. Prior repeated clicks measured 360–410ms;
+  intermediate isolation measured ~21ms, with a remaining first-pointer delay
+  addressed before the final pass. Reviewed app source/test; diagnostics and
+  source-structure compatibility are unchanged. Final bounded browser pass
+  completed: click-to-paint 14.7/23/21.5ms; pointer-down-to-paint 19.5/24/23.1ms,
+  compared with prior 360–410ms click updates. Mixed-state synchronization,
+  independent sample selection, section retention, wording changes, Space and
+  pointer/Tab/explicit click-focus behavior passed; zero page errors and zero
+  attempted backend writes. One exploratory pass stopped on an ambiguous test
+  locator (trigger/listbox share a label); corrected the locator to the trigger,
+  reviewed the assertion and completed the pass without product-code changes.
+  Added regression source was not run as a suite. No build/typecheck, full-suite,
+  physical Windows/trackpad or release verification claimed. Only the Forms
+  app-state correction and its evidence changed; preview remains running.
+
+- Checkbox response-time correction approved: reuse ControlsPage.tsx as the
+  owner of inspection-only selection state. Keep previewPolicy stable and move
+  checkbox values into a private React state boundary consumed only by samples
+  and Sample selection. Preserve selection synchronization, mixed state and
+  section-switch retention. Shared Checkbox, field validators/colour resolution,
+  height measurement, schemas, backend and publication stay unchanged; no new
+  capability, module/public export, diagnostics, checker or delivery step.
+  Existing controlled-input predicates and fields.props remain at their owners;
+  this refactor adds no external/configuration/failure boundary. Extend existing
+  controls.spec.ts for local interaction compatibility. Proof budget: three
+  minutes of read-only preview interaction/timing, blocking backend writes;
+  compare prior 360–410ms click-to-paint with unchanged current settings.
+  Broader tests/build/type checks and release proof are outside this increment.
+
+- Multi-select/Checkbox composition completed. Focused proof exposed parent inset
+  and bottom-border CSS reaching nested Checkbox inputs (radius incorrectly 0).
+  Narrowed those rules to each field's own controls/body, preserving own checkbox
+  and radio bottom-border paths while preventing parent-select leakage. Also
+  fixed label mousedown blur: keep focus for non-input row targets until native
+  label/input activation, so nonmodal popovers do not close before selection.
+  Source review updated accordingly; no new settings, masks or control copy.
+  Browser instrumentation corrections: relative option-row locator must not be
+  anchored to the popup inside a has filter; visible duplicate focus is tested
+  by outline-style, not outline-width (Chrome reports none 3px with no ring).
+  These were not accepted as product passes. Runtime emitted with --noCheck,
+  not a type suite; existing field/Controls regressions extended, not executed.
+  Final focused Chromium pass with browser-only selected-document fixtures passed
+  BOTH dropdown and panel: inherited 28px checkbox/2px radius/1px border survived
+  an inset bottom-line parent select, requested label/helper colours were used,
+  and checked dark-row text/helper contrast reached at least 4.5:1. Row has no
+  extra visible outline. Padding click, label click, direct input click and Space
+  each toggled once; picker stayed open, unavailable option stayed disabled,
+  Escape closed and restored trigger focus. Zero page errors/backend writes;
+  all non-GET authoring requests blocked. Catalogue inheritance link observed.
+  Saved designs/publications were not modified; preview remains running.
+  Broad/type suites, manual AT/Windows trackpad, touch and full state/theme
+  matrices remain unproved. No new check/script/dependency or Git operation.
+
+- Multi-select composition self-review: one dropdownOptionColours resolver now
+  feeds both existing dropdown variables and each option row's paint/context.
+  Contract-owned precedence is disabled, pressed fill, selected, hover fill, rest.
+  Checkbox reads the row receiver through existing SurfacePaintContext; its saved
+  size/radius/marks/label/helper/focus remain unchanged. Removed row overrides of
+  Checkbox colour/gap and the duplicate row focus ring, and excluded checkbox
+  messages from generic option paragraph margins. Row state decorations remain
+  governed by existing dropdown hover/disabled choices. No copied checkbox policy
+  or new public option-row component. Row padding/helper activation calls the
+  native input once; associated label/input events retain native default action.
+  Padding mousedown preserves focus until that activation, avoiding blur closing
+  the nonmodal popup prematurely. Touch pointer scrolling is not cancelled.
+  Shared existing admission and props errors remain, with no mutation/transport
+  diagnostic changes. Runtime/type API consumers and both presentations reviewed;
+  existing field and Controls browser assertions extended, not yet executed.
+  Catalogue exposes an inheritance link and preserves single-select text data;
+  touched editor boolean controls use Checkbox. Numeric/other legacy editor
+  controls and broader browser-only migration are outside this slice. No backend
+  values/publications changed. Runtime emission then bounded browser proof follows.
+
+- 2026-11-25 approved multi-select/Checkbox composition. Keep one public Checkbox
+  implementation and both existing multi-select engines. Existing field-elements
+  owns option background/state policy; fields.elements.checkbox owns geometry,
+  marks, text/helper/focus. Extract one row-colour resolver from dropdownVariables
+  for actual paint and CSS variables, with explicit disabled/pressed/selected/hover
+  precedence at the existing dropdown contract owner. Internal option-row context
+  supplies its actual themed paint to Checkbox contrast. Remove competing label,
+  helper, gap and extra focus-ring overrides; preserve row decorations/settings.
+  Whole-row activation delegates to native input.click, never adds a second
+  keyboard target or handles an already-associated label/input click twice.
+  Native selection, search, form values, ordering and close/focus behavior remain.
+  Catalogue multi-select editors explain Checkbox inheritance and link to its
+  destination, rather than offering conflicting Option text controls; saved
+  dropdown text remains for simple-select consumers. Reuse existing governed
+  Checkbox for supported boolean controls in the touched editor.
+  Consumers: field-elements contract/facade/root, dropdown resolver, MultiSelect,
+  fields CSS, FieldElementSettings and existing field/browser regressions. No
+  new storage/schema field, duplicate defaults, endpoint, component framework or
+  backend mutation. Existing fields.policy/fields.props rejection paths remain;
+  contrast resolver retains saved requests. No new diagnostic vocabulary.
+  Public-module rule: bounded extensions of existing owners; option row stays
+  private to the shared multi-select implementation. Proof risks: Checkbox
+  settings must reach both variants; row state must supply matching receiver
+  colours; clicking padding/label/input toggles once and Space remains native.
+  Short browser pass budget three minutes; no broad/type suites or new scripts.
+
+- Forms scroll correction completed. Self-review: one shared rendered-descendant
+  traversal feeds extent measurement and ResizeObserver registration; no caller,
+  contract, token, stored setting, scroll handler or scroll offset was replaced.
+  Existing hidden/unmounted cleanup and ancestor-scroll filtering are retained.
+  The existing Forms regression checks stable card/page geometry during upward
+  wheel movement, then removes the trailing Edit box and grows content inside
+  the boxless scope, rejecting an implementation that merely skips that scope.
+  Runtime emitted with tsc --noCheck (not typechecking). Short live Chromium
+  observation with native scrollbars and DPR1.25 passed three upward-scroll
+  rounds: card stayed 249px, page extent stayed 1401px, each negative wheel step
+  decreased scrollTop. With trailing Edit removed, added boxless-scope content
+  grew the card from 181px to 605px. Zero page errors/backend writes; non-GET
+  authoring requests blocked. Existing preview remains running. No saved design,
+  publication, database migration, new script/check or Git operation. Browser
+  observation passed; registered suites/typecheck/manual Windows trackpad proof
+  remain unexecuted and are not claimed by the added regression source.
+
+- 2026-11-25 approved Forms scroll correction. Reproduced in the middle examples,
+  not the settings panel: content/content card grew from 249px to over 3000px
+  while scrolling its ancestor. useHeightLimits counted a display:contents
+  FieldsScope's empty rectangle (bottom=0) relative to a negative body top as
+  actual content. Browser-only real-box counterfactual kept card=249px and page
+  extent=1401px while upward scrolling stayed upward. Fix the existing shared
+  measurer: descend through boxless wrappers, omit non-rendered boxes, and observe
+  those same real descendants so size changes still trigger measurement.
+  Consumers: Surface, HeightRegion, SidePanel/SideMenuPanel and their shared
+  allocation callers; public props/tokens/height semantics and invalid-measurement
+  diagnostics unchanged. No new policy, hardcoded size, scrollTop restoration,
+  scrolling suppression, app CSS exception, storage/API/dependency change.
+  Existing controls.spec.ts gets a deterministic selected-document fixture and
+  assertions for stable card/page height, upward movement and dynamic content
+  growth through the boxless wrapper. Source self-review plus one short browser
+  observation (three-minute budget); no broad/type suite or backend writes.
+
+- Checkbox preview result: package runtime emission completed (no typecheck).
+  Existing preview restarted at authoring5194/consumer5196 with database retained.
+  Focused Chromium observation passed label activation, keyboard Space, native
+  mixed property, distinct visible dash/check masks, disabled and invalid states,
+  2rem override producing a 32px box, selected working-document update, and
+  inherited-choice removal of that override. Zero page errors and zero backend
+  writes (all non-GET authoring requests blocked). The first instrumentation
+  attempt matched both trigger/list by label; narrowed to the combobox role and
+  completed within the bounded pass. Screenshot /tmp/forms-checkbox-preview.png
+  visually reviewed. No saved/publication mutation, suite, typecheck, AT or full
+  cross-theme/mobile proof. Existing runtime/type assertions were added, not run.
+  Final source correction restricts newly added drawn-mark contrast rules to
+  scopes with resolved colour variables; roleless scopes retain the old fallbacks.
+  The observed default mask path is unaffected; drawn/roleless runtime remains
+  source-reviewed only. No new verification script, dependency or second widget.
+
+- Checkbox consolidated self-review: existing field policy remains the owner,
+  including extracted/reused length bounds and colour-request resolution (no
+  copied picker fallback rules). Optional checkboxMixed defaults to dash only
+  at variable resolution, never inserts a new field into old saved documents.
+  Selected/mixed marks share colour/focus/disabled/invalid handling and native
+  forced-colour fallback. Drawn marks and CSS masks use the same private glyph
+  vocabulary; mixed DOM property/ref support does not replace the input. Renderer
+  references now consume owner size defaults and glyph construction geometry.
+  Checkbox settings inherit the caller's selected policy without an inner
+  default-policy reset. Scoped app CSS no longer resizes shared checkboxes or
+  select native mirrors. Restoring inherited values deletes overrides, not a
+  snapshot of current defaults. Other element overrides are preserved.
+  New contracts are additive; existing document validation/persistence readers
+  already use this owner, so no backend branch/migration is needed. Existing
+  fields tests/type cases extended for mixed symbols, wrong-type props, detached
+  round-trip, inheritance and unchanged radio size; not executed. Review records
+  remain partial; known legacy page-wide browser typography/colour overrides
+  and full diagnostic/AT proof are not certified by this slice. Runtime emitted
+  with tsc --noCheck; bounded preview observation follows with no backend writes.
+
+- 2026-11-25 approved Checkbox slice: extend existing shared Checkbox, not a
+  second Atlassian runtime/dependency. Add Forms destination, state specimens and
+  CheckboxSettings using existing selected-document fields.update/save pipeline.
+  Value owners: fields contract owns choice size/indicator/gap/text ranges,
+  inherited colours/border/radius/focus/motion and optional checkbox overrides;
+  field-symbols owns tick/dash geometry. Add optional mixed indicator vocabulary
+  with dash default, preserving omitted old documents and existing state colours.
+  NativeChoice owns native indeterminate property/ref/label/Space semantics;
+  Checkbox checked/mixed values and labels remain application data, never settings.
+  Reuse fields.props for wrong-type mixed values, radio misuse and managed ARIA
+  overrides; fields.policy for invalid/unknown mixed symbols/settings. No new
+  diagnostic vocabulary, transport, endpoint, persistence table or platform branch.
+  Consumers: field contract/facade/public root, native primitive, field CSS and
+  constructions, field variable provider, Forms/CheckboxSettings, scoped app CSS
+  and existing fields runtime/type tests. Existing editor inspection checkboxes
+  on Forms adopt the shared control. Other pages/control recipes remain untouched.
+  Public module applicability: bounded extension of existing Fields owner; the
+  new editor is app-private, not another public module. Accessibility: native
+  checkbox/mixed semantics, label click/Space, helper/error association, disabled,
+  focus/contrast, reduced motion and forced colours; manual AT remains unproved.
+  Counterexamples: dash must differ from check and disappear after selection;
+  persisted checkbox size override must reach actual geometry without changing
+  the base field policy or another design. A short browser pass (3-minute budget)
+  observes these boundaries without Save/Publish/backend writes. No suites/new
+  verification scripts; emit consumed package runtime only. No Git operations.
+
+- Header correction completed: one runtime emission (tsc --noCheck; not a type
+  suite), existing preview/validator restarted with retained database. Bounded
+  browser response fixture exercised two hidden attached panels: header/button
+  counts zero and body-top offsets zero, retaining accessible names. Shared
+  border fixture emitted 3px dashed on all edges; selecting Bottom through the
+  real governed selector removed the top edge and retained 3px at the bottom.
+  Headerless modal rendered no header and closed through its footer action.
+  Zero page errors and zero mutating authoring requests. Screenshot retained at
+  /tmp/panel-header-border-and-hidden.png; no saved design/publication changed.
+  Suites/typechecking/full Save-Publish/AT not performed. Source review confirmed
+  modal-panel footer allocation uses body spacing and the existing scroll owner.
+  README-writing skill used only for narrow SidePanel/Dialog corrections:
+  supersede always-visible-header claims and explain shared header appearance,
+  border inheritance and footer dismissal. Reviewed these statements against
+  the changed callers; unrelated legacy sizing/documentation remains untouched.
+
+- Header correction source review: remove retained hidden-row recipe, render only
+  out-of-flow accessible title for hidden headers, derive one-row/two-row modal
+  frame from the actual footer, remove competing modal header divider. Shared
+  border resolver is extracted unchanged from existing surfaceStyleVariables and
+  reused by header; the header reinstates shared border variables so a menu's
+  border-off container cannot suppress a requested header border. Border omission
+  remains valid; null/undefined/unknown values reject through existing safe
+  presentation errors. No new error vocabulary/transport or diagnostic wrapper.
+  Existing surface assertions reject retained hidden header/button and cover
+  border admission/consumption plus headerless modal footer. Tests not yet run;
+  planned bounded browser observation is the only executed UI proof for this
+  increment. No user/saved settings or publication changes.
+
+- 2026-11-25 approved header correction: showHeader=false removes the visible
+  header, its Close button and its allocated row. An out-of-flow accessible h2
+  retains existing aria-labelledby/focus references. Headerless modal Dialogs
+  and modal panel presentations get a footer Close action, using shared Button
+  and existing body-spacing settings; nonmodal panels retain external toggles
+  and Escape. Header border admits existing none/top/bottom/both/all references,
+  default none, inheriting shared border width/style/colour independently of
+  container border suppression. Reuse one foundation edge resolver rather than
+  copying navigation/menu edge logic. Existing header documents may omit border;
+  present invalid/null/unknown border rejects at shared presentation admission.
+  Consumers: header policy/capability/renderer/CSS, panel/dialog, editor/reference,
+  existing surface assertions and old header instructions. No width/height/scroll
+  policy, database, publication or endpoint change. Preserve dirty unrelated work.
+  One short local preview observation (three-minute budget) after runtime emit;
+  no suites/new verification scripts, saved-value mutation or Git operations.
+
+- Panel-header handoff: runtime package emitted with tsc --noCheck, not a type
+  suite. Local preview process restarted using its existing database, retaining
+  saved designs and publications; authoring5194/consumer5196 remain running.
+  Browser displayed the new Panel header destination, grouped colour pickers,
+  CSS reference and three shared headers without page errors. Screenshot:
+  /tmp/panel-header-initial.png; final focused specimen also observed at
+  /tmp/panel-header-diagnostic.png. The attempt at interaction assertions hit
+  page-load/UI-readiness timeouts before those assertions; do not treat it as a
+  pass. No Save/Publish click or design-system backend write was performed.
+  Browser budget ended; no more checks, suites or verification scripts added.
+  Existing surface tests were extended and old header selectors updated, but
+  tests/typechecking, mutated publication readback and manual AT remain unproved.
+  Scope/source review is recorded below. New header owns construction and shared
+  colour/spacing/typography references, not container geometry or app state.
+
+- Panel-header consolidated self-review: shared policy/metadata, surfaces
+  admission, public exports and capability discovery feed the renderer and all
+  three container consumers. Existing whole-document Save/Publish and platform
+  publication admission delegate to that same surfaces validator. No separate
+  repository, database table, endpoint or consumer stylesheet is introduced.
+  Shared header owns its construction recipe and close-icon geometry; spacing,
+  text and colour remain references to existing foundations. Container-owned
+  placement, heights, overlay focus/Escape and menu pinning remain in place.
+  Replaced panel/dialog title CSS and markup are removed; standalone MenuHeader
+  and section headings remain. The existing grouped colour picker now supports
+  role-only editing for contracts without tonal offsets, avoiding a copied
+  picker or ignored adjustment controls. Hidden header uses the actual receiving
+  paint context for its retained Close control. Shared visibility editor avoids
+  three copies of the checkbox/help wiring. Existing surface regression cases
+  cover detached round-trip, omitted defaults, malformed/unknown settings,
+  independently rejected visibility types, shared height/typography and hidden
+  accessible name/Close; existing header selectors updated, suites not run.
+  Browser counterexamples: edits must affect all visible shared headers (not
+  only the specimen); selected minimum must produce measurable whitespace;
+  per-container hiding must not remove Close or its accessible title. Published
+  consumer proof may use an intercepted document, never alter stored versions.
+  Saved/publication mutation proof remains deliberately outside this pass.
+
+- 2026-11-25 approved shared Panel header under Spacing & Surfaces. Owners:
+  panel-header policy/capability, shared renderer, surfaces admission and editor.
+  Consumers: SidePanel, SideMenuPanel and Dialog, each with optional showHeader.
+  Background/text use palette roles and existing contrast resolution; height
+  minimum/padding/gap use shared spacing; title uses heading typography roles.
+  Hidden treatment retains accessible name and reachable Close. Container size,
+  sticky behavior, menu contents/sections and overlay lifecycle stay unchanged.
+  Existing whole-document validation/save/publication carries the new field; no
+  new backend endpoint or table. Old omitted settings use declared defaults; no
+  published-row rewrite. Predicate inventory: unknown/null/wrong-type policy
+  fields reject through existing presentation, panel and surfaces safe errors
+  before workspace update/save. No new diagnostic vocabulary or check scripts.
+  Public API: grouped header contract and renderer through existing barrels.
+  Runtime emission only as needed by current preview; one bounded five-minute
+  browser pass plus settings-to-consumer source review. No suites, Save/Publish
+  clicks, backend writes or Git operations; manual AT remains unperformed.
+
+- 2026-11-24 approved global preview-theme selection: add a governed inline
+  SimpleSelect beside the menu in SecondaryNav, six preferred/minimum columns;
+  reduce empty allocation from twelve to six, retaining 24 total. Theme choices
+  and validation come from colourwayThemes; selected-design colour definitions
+  retain ownership of palettes, treatments and default selection. App-owned
+  PreviewTheme supplies display-only state, remembered per tab and synchronized
+  with same-origin fixture frames; no working-patch/update/save mutation.
+  Keep usePreviewColours and PreviewExportSource raw so Save cannot capture an
+  inspection theme. A separate themed display hook feeds the page/nav/surface
+  scopes. Remove competing theme state/selectors in Forms, Surfaces, Composer,
+  Layout primitives and Showcase. Existing UI CSS colours inherit shared roles;
+  literal reference swatches retain their represented colours. Panel-header work
+  remains deferred. No public contracts, server/persistence or diagnostic
+  vocabulary changes. UI input admission uses the existing theme enum; missing,
+  malformed and inaccessible session preference reads retain the saved default,
+  with safe UI notice; failed preference writes keep in-memory selection and
+  explain cross-page persistence limits. No suites/new check scripts. One bounded
+  browser pass, five-minute ceiling, checks global theme propagation, six-column
+  placement, navigation/reload, iframe updates and unchanged dirty/working cache.
+  Implemented PreviewThemeProvider inside DesignSystemWorkspace; display hooks
+  alone adjust selection.theme. Raw usePreviewColours/PreviewExportSource remain
+  unchanged, and Composer constructs edits with the saved default theme rather
+  than the inspection selection. Both the real secondary row and its specimen
+  reuse PreviewThemeSelector. Existing colour scopes in navigation/height previews
+  now paint their region instead of losing their background to display:contents;
+  this corrects transparent preview content showing white behind themed text.
+  UI colour literals in affected editor/inspection styles were replaced with
+  existing palette-role references; dimensions, reference swatches and shared
+  design-system implementations were not changed. Self-review covered import
+  paths, theme-state conflicts, raw capture isolation, enum admission and safe
+  preference failure notices. No new diagnostic registry, test or checker.
+  Bounded browser evidence: Default-to-Dark left the working-cache snapshot
+  identical; all nine sampled routes reported only dark colour scopes and no
+  page errors, with a single main theme selector. Theme geometry immediately
+  follows the menu and matches the six-column design-system selector allocation.
+  Corrected preview computed paint is rgb(10,14,13), not transparent/white.
+  An already-mounted independent region iframe changed live to Desert; its
+  surface/text resolved to rgb(254,248,237)/rgb(17,17,17). Desert survived reload.
+  Browser request observation recorded no non-read HTTP requests. No suites,
+  save/publish clicks, backend writes, commit or push. Panel headers remain on hold.
+
+- 2026-11-24 user approved autonomous full authoring-page layout adoption after
+  the proposed extraction. App-owned AuthoringPageLayout composes existing
+  governed TopNav, SecondaryNav/SpaceAllocation, SideMenuPanelLayout and
+  SidePanelLayout, with selected design/colour/action/spacing/surface/shadow
+  scopes. Pages retain menu contents, route/selection handlers, inspection
+  state, previews and editor callbacks. Migrate Navigation first, then Layout,
+  Typography, Colour composer, Named colours, Surfaces, Forms and Showcase;
+  leave dedicated internal fixture/specimen contents and retired routes intact.
+  Existing contracts own all appearance/height/width/mobile/scroll defaults;
+  app frame adds no CSS geometry or component-value overrides. Remove replaced
+  manual header/sidebar shells and conflicting styles in affected consumers.
+  Public package APIs, persistence, validation and diagnostics are unchanged;
+  existing typed props, validators and error propagation remain the consumers.
+  Preserve draft/save/publish and selection behavior; no saved-value writes.
+  No new tests/checkers/scripts, no suites or type checks. One consolidated
+  route/interaction browser pass after migration, ten-minute ceiling, using
+  existing runtime. Source review tracks retained preview-only layout and
+  legitimate app navigation/column assignments separately from shared values.
+
+- 2026-11-24 user approved the diagnosed preview flicker correction. With visible
+  native scrollbars at 1800x940, authoring main alternated between 984/999px
+  widths and the preview between scale .71875/.730469, changing 44 times in
+  45 animation frames. JS-written canvas height caused asynchronous scrollbar
+  appearance/removal feedback. LayoutViewport.tsx now uses native width=100%
+  and the selected inspection width/height aspect ratio for width-fit canvas
+  height. ResizeObserver still supplies iframe display scale and contain-mode
+  measurements, but skips identical state updates. Existing contain behavior,
+  iframe viewport dimensions, shared component settings and scroll ownership
+  remain unchanged. No new design token, validator, diagnostic, persistence
+  change or reserved gutter. No scripts/tests/checkers or test/type suites.
+  Bounded live observation at the reproduced boundary, two-minute budget.
+  Separately confirmed top-nav gaps=0 but initial maxWidth=wide (1280px), edge
+  maxWidth=full with scroll appearance disabled. User asked where to change it;
+  directed to Surfaces > Navigation surface > Initial > Maximum width. Leave
+  all saved/published settings untouched; user will control that editor value.
+  After correction, the same visible-scrollbar 1800x940 case stayed identical
+  for 90 animation frames: zero geometry changes (previously 44 in 45 frames),
+  width 984px, scale .71875 and canvas height 574.78125px. Native aspect ratio
+  is 1280/800; inspection stage has zero scroll range. At this precise boundary
+  the authoring main also has zero scroll range, so no positive scroll movement
+  is claimed. No page errors, saved-setting changes, test suites or runtime
+  compilation. Screenshot /tmp/navigation-preview-flicker-fixed.png retained.
+
+- 2026-11-24 user approved six-column secondary selector, then shared TopNav
+  adoption on NavigationPage with middle 16/24 navigation and measured overflow.
+  Source selector was three columns; set preferred/minimum six, spare twelve,
+  retaining total 24 and updating the shared-allocation embedded example copy.
+  TopNav contract owns 4/16/4 Grid composition, inherited control-gap spacing
+  and closed single-line/measurement presentation recipe; CSS only consumes it.
+  New private useInlineFit reuses owning-document ResizeObserver/font events
+  and compares CSS layout widths, not scaled iframe rectangles. Hidden link
+  row remains measurable but inert/aria-hidden; overflow uses shared inline
+  SimpleSelect and dispatches through existing safe anchors/onNavigate behavior.
+  Field context is inherited or supplied by existing FieldsScope when absent.
+  End is an optional app-content slot, not built-in actions. PreviewNavigation
+  opts into TopNav only on NavigationPage; current dropdown and manual header
+  are removed there, other-page legacy compositions remain unchanged. Both real
+  header and TopNavSpecimen consume shared machinery; no route-specific CSS.
+  Existing URL/props validators and error propagation remain owners; no new
+  diagnostics/persistence schema/settings. No hardcoded responsive breakpoint,
+  new checkers/tests/scripts or suites. Runtime noCheck emission then one bounded
+  wide/narrow browser observation (three-minute budget), no Save/Publish. Keep
+  preview sizing, side-menu placement and selected surface appearance unchanged.
+  Completed runtime noCheck emission and live wide/narrow observation: selector
+  allocation is six; wide TopNav link region measures 890.65625 of 1335.984375px
+  (16/24), starting after 222.65625px (4/24). At 720px viewport it collapses to
+  the shared inline select with all six destinations and current Navigation
+  selection; widening restores the links. Screenshots
+  /tmp/governed-top-nav-wide.png and /tmp/governed-top-nav-narrow.png inspected.
+  Real dropdown selection of Forms navigated to /forms through the retained
+  anchor handler. The affected embedded example exposed its existing srcDoc
+  fragment-navigation reload: corrected only TopNavSpecimen's app-owned
+  callback to prevent ordinary default navigation and scroll its own document.
+  Projects now reports Current page: Projects and aria-current=page while host
+  route stays /navigation. No page errors. No Save/Publish, design edits,
+  database writes, test/type suites, new verification scripts, commit or push.
+  Other authoring pages retain their existing header compositions; this adoption
+  is scoped to NavigationPage, while all TopNav consumers share the new layout.
+
+- 2026-11-24 user approved moving the navigation page's navbars above the
+  side-menu composition. NavigationPage.tsx is the sole runtime owner changed:
+  header and DesignSystemControls precede SideMenuPanelLayout; settings and
+  preview remain inside its main region. Reuse existing menu/panel allocation,
+  selected heightLimits, triggers, focus handling and responsive behavior.
+  No new geometry, hardcoded offsets, shared defaults, saved settings, API,
+  validator or diagnostic changes. No new tests/checkers/scripts or suites.
+  One read-only live observation, two-minute budget, will compare menu top and
+  bottom with secondary-nav bottom and viewport, and observe the existing menu
+  toggle. No Save/Publish, database mutation, compilation or Git operation.
+  Implemented and observed at 1800x900: secondary-nav bottom and menu top both
+  equal 239.296875px; menu bottom equals viewport bottom at 900px, height
+  660.703125px. Settings also remain below the nav; document height is 900px.
+  Menu closes/reopens through its existing icon and retains the same bounds.
+  No page errors. Screenshot /tmp/navigation-menu-under-subnav.png inspected.
+  Saved height choices and shared sizing machinery remain unchanged. Broader
+  suites and mobile interaction proof were not run. Top-nav 16/24 overflow work
+  remains the next separate, previously discussed increment.
+
+- 2026-11-24 user approved width-filling, content-height navigation previews.
+  LayoutViewport adds an explicit inspection-only fit selection, retaining
+  contain as the default for existing consumers. NavigationSpecimenViewport
+  chooses width fit and natural, nonshrinking height rather than remaining-space
+  allocation. Its canvas retains the selected iframe width/height and scales
+  uniformly; only the authoring content area handles outer overflow. The
+  inspection stage clips transformed iframe paint instead of introducing an
+  extra scrollbar. Example-page scrolling remains inside its owning document.
+  No design setting, token, validator/diagnostic, persistence or publication
+  change, no new scripts/tests/checks. One bounded live visual observation,
+  budget two minutes; no suites or Save/Publish. Separately investigate the
+  NavigationPage side-menu allocation under its secondary navigation before
+  proposing the next code change. Top-nav 16/24 overflow work is still pending.
+  Live preview at 1800x900: width-fit stage/canvas/iframe all approximately
+  920px wide; canvas/iframe 575px high for the retained 1280x800 viewport.
+  Stage has no scroll range and no extra inspection scrollbar; the preview
+  extends below the visible authoring area as intended. Existing authoring
+  main-region overflow:auto remains the outer scrolling owner by source review.
+  A follow-up scroll-position observation timed out navigating to the server;
+  do not claim an observed scroll interaction or keep retrying beyond budget.
+  No test/type suites, runtime emission, saved-state mutations or Git operations.
+  Side-menu finding: actual menu/frame start at y=0 and occupy 900px; secondary
+  nav ends near y=239. NavigationPage places header and secondary nav inside
+  SideMenuPanelLayout's main slot. The shared height resolver therefore sees
+  a whole-page allocation; available-layout does not relocate a surface.
+  Proposed next increment: move the two navbars above that menu composition in
+  NavigationPage, keeping settings/preview beside the menu below them, and
+  retain all selected height settings. Await user agreement before this change.
+
+- 2026-11-24 approved navigation increment: move the design-system selector
+  into three secondary-nav columns between status and Save; move menu toggle
+  to its first square column. App owns slot allocation and action meaning.
+  Shared SimpleSelect gains explicit field/inline presentation, with its closed
+  domain and single-line recipe in contracts/design/field-elements. FieldFrame
+  omits only the inline visible label; the trigger retains its accessible name.
+  Existing field colours, sizes, edge appearance, popup, keyboard/form handling
+  and error/helper propagation remain shared. Invalid presentation reuses
+  fields.props; no new diagnostic or saved-document setting. FieldsScope reads
+  selected settings in the new slot. PreviewNavigation suppresses the duplicate
+  selector on NavigationPage only; other pages retain their current composition.
+  No scrolling changes, new checks/scripts/tests, persistence writes or top-nav
+  16/24 overflow work in this increment. Runtime emission uses tsc --noCheck;
+  acceptance is a bounded read-only browser observation (two-minute budget),
+  never Save/Publish. Broader suites/type checks remain explicitly deferred.
+  Initial live observation exposed an affected consumer missed in the inventory:
+  SecondaryNavSpecimen imports the real row allocation, so its missing menu and
+  selector slot contents triggered SpaceAllocation's existing slot diagnostic.
+  Extend that consumer with inert example controls; no separate allocator,
+  diagnostic bypass or live authoring actions inside the iframe. This exceeded
+  the initial observation budget; only the identified render correction and
+  final row observation are continued, not broader verification.
+  Completed: noCheck runtime emission exited successfully; final live preview
+  showed slots menu=1, spare=15, revision=2, selector=3, Save=1, Publish=2,
+  exactly one real Design system selector and computed single-line text.
+  Menu and Save measured 38.5px square; Publish measured 77px by 38.5px,
+  following the selected secondary-nav column source. Menu toggle closed and
+  reopened the existing side menu; selector opened the existing popup and
+  Escape closed it. No page errors after the example-consumer correction.
+  Screenshot /tmp/secondary-nav-inline-select.png inspected. Three columns
+  can truncate long selected labels; the full value remains in the popup and
+  trigger title. Normal field labels remain unchanged. No Save/Publish,
+  settings changes, database writes, test/type suites, commits or pushes.
+  The next separate increment remains middle 16/24 top-nav links and their
+  single-line overflow selector. Scrolling and Hide/Show settings are untouched.
+
+- 2026-11-24 clarified correction: user meant the far-right document gutter,
+  not the preview's dark scrollbar addressed in the previous increment. Existing
+  major/minor CSS unconditionally uses scrollbar-gutter:stable, so html reserves
+  15px on a non-scrolling page. Bounded owners/consumers: surfaces.ts shared
+  foundation recipe and surfacesVariables emit major/minor gutter values;
+  surface-interactions.css consumes them; existing PreviewDocumentScrollbar's
+  major-variable forwarding automatically applies/restores the document value.
+  Use shared automatic gutter allocation (only reserve when needed), not an
+  app-specific html style, hidden overflow, new editor setting or database write.
+  Explicit navigation scroll-boundary recipes retain their own geometry choice.
+  Preserve selected scrollbar colours/width/shape and actual native scrolling.
+  No validator, diagnostic predicate, public API, saved document or package
+  dependency changes. Source review and one approved live read-only observation
+  (two-minute budget) will check document width reaches the viewport, gutter is
+  auto, page has no overflow and panel remains scrollable. No test/type suite.
+  Separately: user confirms panel thumb-drag is stable, trackpad release jumps.
+  This is unresolved; do not infer a proven cause from that distinction or claim
+  the previous artificial-overflow correction fixed it. Further diagnosis must
+  examine wheel/momentum/ancestor scrolling, not thumb dragging alone.
+  Implemented the shared recipe and CSS consumption. Source self-review traced
+  surfacesVariables through SurfacesScope and PreviewDocumentScrollbar's
+  existing prefix-based forwarding/cleanup, with no duplicate html override.
+  Vite consumed the source changes without restart or runtime emission. Live
+  Chromium with native scrollbars visible confirmed viewport width, html right
+  and outer app-frame right all equal 1440px, computed document gutter=auto,
+  and document scrollHeight=viewportHeight=1000px. The settings panel retains
+  overflow:auto with 1854px of scroll range. Screenshot inspected for the actual
+  far-right edge, not the adjacent preview scrollbar. No suite/type checks,
+  saved values or database mutations. A separate diagonal fractional wheel
+  observation at Corners reached only the panel body, but did not reproduce
+  the user's release-time jump; this does not establish its cause or resolution.
+  No panel behavior change, new checker/test/script, commit or push.
+
+- 2026-11-24 user narrowed the next correction to the unnecessary preview
+  scrollbar and clarified that the panel jump occurs with the trackpad, not
+  dragging its thumb. Do not claim the trackpad-release jump is fixed. Live
+  inspection with native scrollbars visible found the preview main region was
+  779px high but had 1243px of content: NavigationSpecimenViewport reserved
+  100dvh underneath headings and padding. This is real artificial overflow,
+  not a reason to hide scrollbars. A temporary remaining-space layout removed
+  that overflow while preserving all content and the independent iframe.
+  Bounded consumer inventory: NavigationPage's preview composition and shared
+  authoring NavigationSpecimenViewport (used by both TopNavSpecimen and
+  SecondaryNavSpecimen). Use existing LayoutProps blockSize=full, grow=1,
+  basis=0px, minBlockSize=0px and wrap=nowrap; no new height/spacing values or
+  component defaults. App arrangement owns these selections; shared Flex/Box
+  implement the closed layout foundation. Replace the redundant main/Box/Flex
+  nesting with a full-height Flex main landmark, retaining its accessible name,
+  shared padding and gap. The preview fills only its remaining allocation.
+  The iframe still owns its selected viewport size and its own page scroll.
+  No shared panel sizing, scrollbars, document gutter, saved design settings,
+  validation/error contract, API/database/publication or diagnostic predicates
+  change. Existing overflow:auto owners remain; genuinely overflowing content
+  must still scroll. No new CSS, scripts, checks or tests. Focused live proof
+  only, budget two minutes: main scrollHeight equals clientHeight and native
+  track disappears while panel/iframe scrolling remain enabled. All broader
+  checks remain explicitly deferred.
+  Implemented only the two named app files. Source self-review: one named main
+  landmark remains, padding/gap still use shared roles, remainder sizing uses
+  existing closed layout props, and the iframe's own 100dvh stays unchanged.
+  Vite picked up the edits without package emission or server restart. Focused
+  live Chromium observation with native scrollbars visible at 1440x1000 found
+  Top nav and Secondary nav preview scrollHeight=clientHeight=779px; the
+  inspection stage likewise has no overflow (520px). The settings panels retain
+  overflow:auto with content greater than their 679px allocation, and both
+  iframe viewports remain 1280x800. Screenshot inspected: unwanted dark track
+  beside the settings panel is gone; the needed green panel scrollbar remains.
+  No tests/check scripts, typechecks, Save/Publish requests, data changes or
+  commits. Trackpad-release jumping remains unresolved and was not changed.
+
+- 2026-11-24 user approved live inspection followed by correction of persistent
+  navigation-settings scroll jumps and oversized form gaps. Reproduced on the
+  running Secondary nav page: first FieldGrid host 799.156px while its rendered
+  grid was 73.297px; second host 548.563px for the same 73.297px grid. The owning
+  vertical Flex stacks inherited wrap=wrap. Temporary browser-only nowrap on
+  the settings stacks removed both gaps without changing field values or spacing.
+  A wheel movement from scrollTop 600 advanced to 1050 then unexpectedly to 1091;
+  with nowrap the same movement stopped at 1050. This establishes a concrete
+  layout cause, unlike the earlier source-only scroll hypothesis.
+  Consumer inventory/change: authoring NavigationPage's panel-content stack,
+  SecondaryNavSettings, NavigationComponentSurfaceSettings and the reusable
+  SurfaceStyleSettings editor use the existing closed LayoutProps.wrap=nowrap.
+  App composition owns this arrangement; shared Flex/LayoutProps remain the
+  implementation/validation owners. No new token, hardcoded size, CSS override,
+  alternate control, scroll-position restoration or shared default change.
+  The shared surface editor also serves Menu appearance and retains all existing
+  setting resolution/validation and save/publication paths. Pure composition
+  correction: no new runtime failure predicates, diagnostics or public API.
+  Preserve the prior shared scroll filtering/scroll-owner correction; no further
+  speculative height-hook changes. No database, API, saved/published document,
+  dependency, generated package, test or script changes. Verification is limited
+  to the expressly approved live DOM/scroll observation (five-minute budget);
+  automated/type suites and Save/Publish mutation proof remain deferred.
+  Manual visual acceptance: rows hug their controls with shared gaps and the
+  settings content remains at the position reached after scrolling stops.
+  Implemented the four explicit nowrap selections; source self-review confirms
+  only app-owned vertical arrangement changed and all controls still consume
+  the shared Flex/FieldGrid and selected settings. The running Vite preview
+  picked up the source edits without a restart or package emission. Focused
+  post-change Chromium observation at 1440x1000 confirmed both Secondary nav
+  rows are 73.297px, matching their grids; the settings content reduced from
+  4416px to 2533px. In both Secondary and Top nav, a +450 wheel movement took
+  scrollTop 600 to 1050 with no subsequent extra jump during observation; -250
+  reached 800 and remained 800 after settling. Inspected the resulting Secondary
+  nav screenshot: controls, help text and appearance editor have normal shared
+  spacing. No broad/browser suite, typecheck, Save/Publish or database-mutation
+  check ran. Proof covers the reproduced desktop flow, not every browser,
+  viewport or unsaved local state. No script/test/check added; no commit/push.
+
+- 2026-11-24 approved focused correction for settings-panel scroll position
+  jumping after ordinary scrolling. Source identified document-wide captured
+  scroll measurement and an additional scrolling panel-shell wrapper as plausible
+  causes; live root cause remains unconfirmed. Shared useHeightLimits now ignores
+  own/descendant and unrelated scroll events while retaining document scroll and
+  ancestors that move the surface, anchor or explicit allocation. Existing resize,
+  content/mutation/font and visual-viewport observation remains intact; listener
+  cleanup uses the same filtered handler. Shared SidePanel composition wrapper
+  no longer owns scrolling (overflow:clip); main content remains overflow:auto
+  and the settings body retains its existing native scrolling. Removed the
+  obsolete legacy-height-only main-scroll selector rather than adding competing
+  rules. No saved scrollTop, forced offsets, page-specific patch, token/settings
+  changes, database writes, new scripts or tests. Main/panel/menu callers reuse
+  these existing owners. Invalid height diagnostics and stored values unchanged.
+  Automated/type/browser checks are explicitly deferred. Manual acceptance still
+  needed: scroll to mid-panel and stop, retain position, then resize/change
+  content/scroll an ancestor and confirm height adaptation remains correct.
+  Source self-review completed for handler filtering/cleanup and direct-child
+  scroll ownership; runtime emission with tsc --noCheck exited 0. No automated,
+  type or browser checks ran. Preview API/database were not restarted or changed;
+  this is shared browser code/CSS only. The user should reload the Navigation
+  page and repeat the reported scroll; no live stability proof is claimed.
+
+- 2026-11-24 approved renderer/editor adoption of navigation surface inheritance.
+  Reuse Surface styling and NavigationSurface/BarLayout, not another painting,
+  scrolling or allocation engine. A shared versioned navigation compatibility
+  owner derives explicit legacy appearance overrides for existing documents;
+  new defaults inherit Menu. Validation preserves old document shapes and no
+  published rows are rewritten. Authoring capture pins the upgraded policy on
+  the next user Save. Source changes cover shared style variables/menu painting,
+  Top nav initial/edge policy, Secondary nav surface, reusable governed override
+  editor, Menu appearance editor and Navigation page/capture. Existing border
+  and padding controls remain Menu's sole owners. App actions/slots, menu
+  content, placement/width, scroll triggers and motion remain unchanged.
+  Shared safe validators own rejected style values and schema versions;
+  existing design.settings error mapping and Save/Publish effects stay intact.
+  No new DB tables, migrations, scripts, tests or checks. Automated/type/browser
+  and mutation proof is explicitly deferred; runtime emission and preview
+  restart only. Manual acceptance remains inherited-value propagation, reset,
+  initial/edge appearance, transparency, save/reload/publish, legacy appearance
+  preservation and focus/keyboard use of governed controls.
+  Compatibility stores only differences from Menu/initial token references,
+  not complete inherited snapshots. A navigation schema marker distinguishes
+  adopted policies from existing unversioned documents; old documents retain
+  their original validation shape and are upgraded only for rendering/capture.
+  Top nav geometry and BarLayout are reused, not copied; only style fields are
+  composed into initial/edge states. Secondary nav drops its obsolete raised
+  tone override. Surface/Menu share one validated paint/edge/padding recipe;
+  card height behavior and shared nested-radius behavior remain intact.
+  One SurfaceStyleSettings editor serves both navigation components and Menu;
+  Menu keeps padding and border outside the appearance group. Dropdown input
+  capacity moves to the shared field contract and rises from 100 to 256 so the
+  full 0–100 transparency domain fits, not a browser-only alternative control.
+  Generic Navigation surface guidance now distinguishes its preview appearance
+  from Top nav's component appearance, avoiding competing control claims.
+  Implementation/source self-review complete for this increment: closed shared
+  style/schema admission, legacy differences, Menu fallback consistency, shared
+  painting, Top nav state composition, Secondary nav allocation separation,
+  reset/sibling preservation, selected-design editors and ordinary whole-document
+  capture/publication consumers were traced. Menu specimen no longer imposes
+  an unrelated raised tone. New controls use governed SimpleSelect/Button/Field
+  components and explicitly warn that transparent backgrounds require review.
+  Existing geometry/scroll, action callbacks and published rows were not changed.
+  Shared runtime/declaration emission with tsc --noCheck exited 0. Restarted the
+  existing local launcher; it reported authoring 5194 and consumer 5196 listening,
+  retaining PostgreSQL/data. Active preview terminal: 44942. No automated/type,
+  browser, Save/Publish or database-mutation proof was run. Listed manual
+  acceptance remains unverified; startup/emission are not renderer proof.
+  No commit/push, new script, test, checker or parallel execution mechanism.
+
+- 2026-11-24 approved first increment for component-owned navigation appearance:
+  shared inheritance contract/document shape only, not renderer/editor changes.
+  Reuse SurfaceAppearance value readers for closed SurfaceStyle overrides;
+  omission is inheritance, not a copied snapshot or an arbitrary CSS value.
+  Menu keeps sole ownership of its existing padding/border controls; its new
+  optional appearance group owns only missing paint/corner/shadow values.
+  Effective Menu style combines those values with current menu padding/border.
+  Top nav and Secondary nav may each store optional style overrides; Top nav
+  also admits edge overrides layered on its initial style. Allocation unit/gap
+  remain independent of surface style. NavigationPolicy moves to a named family
+  owner rather than expanding the Secondary nav file with Top nav rules.
+  Consumer inventory: foundation readers, Menu policy/validation/capability,
+  navigation family/per-component contracts and public exports, DesignSettings
+  admission, existing whole-document capture/storage/publication/consumer scope.
+  No DB migration, data writes, publication rewrite, new endpoint, scripts or
+  checks. Existing navigation documents keep their exact absent-field shape;
+  existing initial/edge appearance and renderer behavior stay unchanged until
+  the next approved increment reconciles and consumes these rules. Existing
+  shared PresentationPolicyError paths/approved choices reject null, undefined,
+  unknown keys, wrong types and unapproved values without echoing supplied data;
+  API design.settings mapping stays unchanged. Source review only; automated,
+  type/browser and data-mutation proof remain explicitly deferred by the user.
+  Existing Secondary nav reset now preserves sibling Top nav settings rather
+  than replacing the whole navigation family. This is data-preservation wiring,
+  not an additional editor/control. Public indexes remain export-only. Full
+  SurfaceAppearance validation keeps its original required fields, choices,
+  ranges, optional width reference, safe diagnostics and normalized field order.
+  First increment implemented and self-reviewed against the consumer inventory.
+  Shared declaration/runtime emission with tsc --noCheck exited 0; no type,
+  automated, browser, save/publication or database-mutation proof was run.
+  Existing preview launcher restarted and reported ports 5194/5196 listening;
+  retained PostgreSQL/data. Active preview terminal: 66918. No renderer or new
+  appearance-editor adoption is claimed: these optional values are admitted and
+  resolved by the shared contract but are not yet applied to visible surfaces.
+  Next approval boundary: connect both renderers/editors, preserve existing
+  initial/edge authored appearance explicitly, and remove competing ownership.
+  No commit/push, data rewrite, new script or additional verification machinery.
+
+- 2026-11-23 approved Navigation side menu and Secondary nav settings/preview.
+  Reuse SideMenuPanelLayout/MenuSection for page selection and SidePanelLayout
+  for the settings editor; no new shell or positioning engine. Shared navigation
+  contract owns secondary column-size source and gap, delegating admission to
+  the existing allocation/spacing owner. Menu surface appearance is inherited;
+  app-owned slots, labels, destinations and save/publish semantics are not saved
+  as design values. Add optional navigation settings to the existing document,
+  closed validator, authoring capture and working-copy reader. Old documents
+  retain explicit shared defaults; existing publications are not rewritten.
+  Runtime SecondaryNav reads the same settings scope as published consumers.
+  PostgreSQL already stores the whole validated settings document; no table or
+  migration is needed. New preview has example actions only, no persistence
+  side effects. Exact invalid setting keys/types/choices are rejected at the
+  shared owner and retain existing safe design.settings API error delivery;
+  save/publication error behavior is unchanged. Selection/viewport/menu-open
+  state is inspection-only. Runtime emission is allowed; automated/type/browser
+  checks and mutation probes are explicitly deferred by the user. Manual proof
+  remaining: selected-menu state, panel focus/dismissal, size/gap live response,
+  Save/Publish/reload and published-consumer rendering. No scripts/checks added.
+  Implementation complete: /navigation?component=secondary-nav selects the new
+  preview/editor. Both live controls and example consume NavigationPolicy from
+  DesignSettingsScope; app allocation excludes design-owned unit/gap values.
+  Top nav and Secondary nav reuse one NavigationSpecimenViewport rather than
+  duplicate preview-provider/scroll-shell wiring. Existing Top nav content and
+  default viewport are preserved. Source self-review traced shared admission,
+  appearance validation, working-copy whitelist, capture, whole-document JSONB
+  storage, publication envelope and consumer scope; no schema migration or API
+  permission/diagnostic mapping changes. Detailed status errors stay intact.
+  Runtime emission (tsc --noCheck) exited 0. Restarted the existing local preview
+  launcher; it reported authoring 5194 and consumer 5196 listening. Retained
+  PostgreSQL and existing data. Active preview terminal: 1059. No automated,
+  type, browser, Save/Publish or data-mutation checks were run; acceptance above
+  remains unverified. No commit/push or new execution/check machinery.
+
+- 2026-11-23 approved live space-allocation proof on Navigation only. Shared
+  contracts/foundations/space-allocation owns the closed 24-slice policy, safe
+  admission errors, empty-first/content-second reduction and construction values.
+  Layout runtime measures its own allocation, shared action-height/gap probes and
+  declared action-control minima; it never discovers/mutates arbitrary ancestors.
+  Inline and block axes share one pure resolver. Slot IDs/content are supplied by
+  the consumer; compact mode is a request to the app, never invented wording.
+  Below all admitted minima native overflow preserves controls, not a new hidden
+  mobile rearrangement. Stable keyed slots retain mounted controls/focus.
+  SecondaryNav composes shared menu-surface appearance and this allocation only;
+  no independent pinning, copied Top nav values or combined-header mechanics.
+  Authoring recipe selects 19 empty / 2 status (min1) / 1 square Save / 2 Publish,
+  using shared medium action height, controlGap and existing small action styles.
+  Existing controls remain on other catalogue pages; Navigation removes its old
+  header actions and mounts one live secondary row below the header. Ordinary
+  app messages use the requested short Version N / Unsaved changes wording,
+  with the full normal message available as a title. App status
+  severity distinguishes ordinary revision/dirty messages from details which
+  must not be abbreviated, including save/publication failures and local recovery
+  warnings. Native action URL/input diagnostics stay unchanged. New allocation
+  failures use fixed layout.primitives issues without supplied strings in output.
+  Policy, resolver, runtime, public exports, SecondaryNav, shared controls, preview
+  selector option, Navigation consumer and existing session record are in scope.
+  No new saved settings, capability-discovery format, database/API migration,
+  scripts, checks, breadcrumbs, search or changes to other page compositions.
+  User explicitly defers automated/type/browser checks; package emission only.
+  Implemented this increment; shared package emission with tsc --noCheck exited
+  successfully. No automated/type/browser checks or Save/Publish test requests
+  were run. Visual sizing, resizing and keyboard acceptance remain unverified;
+  the user can inspect /navigation in the existing preview. No commit or push.
+
+- 2026-11-23 user removed actions from the current Top nav scope, deferring
+  profile/core actions. Removed the actions prop/render slot and structural
+  recipe entry, example Button/notice state and obsolete page descriptions.
+  Brand, primary links, selected action policy for governed Link styling and
+  navigation-surface behavior remain unchanged. Existing NativeLink/input
+  diagnostics are unchanged; removed actions input is no longer supported.
+  No saved design or publication migration; no tests/type/browser checks run.
+
+- 2026-11-23 approved first Top nav component: brand/home, primary links and
+  optional app actions. Named contract owner contracts/src/navigation/top-nav.ts
+  supplies the immutable structural recipe, inherited contentGap/controlGap roles
+  and closed app-input admission. Existing NativeLink owns URL safety; safe
+  actions.props/actions.label/actions.href errors are reused without raw inputs.
+  07.components/TopNav/TopNav.tsx renders NavigationSurface primary, governed
+  Link/Flex/Box and caller-provided actions. Native list/link semantics, unique
+  item IDs and app-owned aria-current replace any need for an ARIA menu engine.
+  Wrapping keeps content reachable without a new breakpoint or hiding links.
+  Public package indices export the new named files; no mixed index logic.
+  TopNavSpecimen supplies sample fragment destinations, selection and an honest
+  example action in the existing independent LayoutViewport/ApplicationShell.
+  It reuses the saved scrollable-page policy, with the shared example default
+  when absent. All sample content and viewport dimensions remain app inspection
+  data. No saved Top nav settings, controls, migrations, routing engine, custom
+  CSS, runtime browser storage, new check runners or protocol work are added.
+  Existing Navigation surface editors and publication machinery stay unchanged.
+  Automated/type/browser checks remain deferred by user override; package runtime
+  emission only is authorized. Planned visual acceptance: brand/links/actions
+  appear in order, links reach sample sections, selection/action is app-owned,
+  narrow content wraps and the surface retains its selected scroll behavior.
+  Implementation connected and runtime emission with --noCheck completed.
+  The portal's nested ActionsScope receives the explicit selected action policy
+  so it cannot fall back to defaults through the parent-applied flag. Brand
+  navigation also delegates to the app, keeping example current-page state in
+  sync without intercepting native fragment navigation or modified clicks.
+  No tests, type checks, browser checks, Save/Publish, commits or deployments
+  were run. Actual visual, keyboard, narrow-width and scroll behavior remains
+  unverified under the standing user override.
+
+- 2026-11-23 user approved Navigation page shell as the first small increment,
+  explicitly excluding implementation of Top nav and new settings. Added
+  pages/NavigationPage.tsx, lazy /navigation route in App.tsx and a Navigation
+  option in the existing PreviewNavigation section dropdown. The page reuses
+  selected design/colour/spacing/surface/action scopes, shared layout/typography
+  and existing design selector/Save/Publish controls. Presentation values come
+  from existing shared spacing roles and selected policies, with no new CSS or
+  component defaults. Top nav is clearly labelled as not yet implemented.
+  Existing menus, surface contracts, persistence and diagnostics are unchanged;
+  no new runtime input or failure boundary. No package emission/restart is needed
+  for these Vite-served source changes. Per user override, no automated or browser
+  checks were run; route/dropdown visual acceptance remains unverified.
+
+- 2026-11-23 approved scroll-boundary gutter correction. The opted-in shell
+  body and hidden main wrapper both inherit stable gutters from the existing
+  major-scrollbar class, reserving empty strips outside the actual native scroll
+  element. Extend the existing scroll-boundary construction recipe with an auto
+  outer gutter; ApplicationShell supplies it to both wrappers through its root.
+  Keep stable gutters on the actual native scroll area and preserve legacy shells,
+  saved settings and navigation behavior. Reuse the existing shared owner; no new
+  public settings, error cases, scripts or diagnostic vocabulary. Visual acceptance
+  is a track flush with its allocation edge; execution is deferred by user order.
+  Applied the shared auto-gutter variable to the opted-in shell body and hidden
+  main wrapper; the actual scroll region retains its stable gutter. Package
+  emission with --noCheck completed. No automated or browser checks were run.
+  User subsequently reported the gap remained. Source diagnosis found that
+  surface-interactions.css is imported in ds-composition, which outranks the
+  ds-layout import containing the wrapper correction, regardless of specificity.
+  User approved correcting that ownership. Moved only the two wrapper gutter
+  selectors alongside scrollbar styling in surface-interactions.css and removed
+  the superseded declarations from ApplicationShell.css. The existing foundation
+  still supplies auto for wrappers; actual scrolling retains stable. No new
+  literals, controls, padding/offset workarounds or layer-order changes. Both the
+  authoring preview and entity-smoke consume the same shared CSS. No JavaScript
+  or publication changes, restart, package emission or verification required for
+  this source-CSS edit; automated and browser acceptance remain deferred.
+
+- 2026-11-23 approved scroll-boundary implementation. Add a shared
+  available-layout / viewport choice to shell policies, preserving omission in
+  old documents. Only attached bars covering the complete allocation width
+  participate; floating/inset bars leave the native scrollbar full-height.
+  Shared foundation owns validation, measured coverage, reserved-prefix/suffix
+  compensation and construction variables. Shell owns its scrolling/content
+  nodes; ScrollLayoutScope carries explicit reports and logical-offset mapping.
+  Consumer inventory: shell admission/exports/discovery; BarLayout reports and
+  trigger coordinates; shared layout hook; ApplicationShell/HeightLayoutScope;
+  shell editor/navigation preview; entity-smoke published example. Stable DOM
+  and coordinated offsets preserve reading position. Only reserved or already
+  consumed content is trimmed. Legacy shells retain their old rendering until
+  opted in. The reusable scrollable-page shell lives in existing settings.shells,
+  not navigation appearance or browser-specific persistence. Safe fixed
+  layout.shell rejection precedes existing save/publication writes. No database
+  or API migration. Automated verification remains deferred by user override;
+  package emission/preview startup only, no new check runners or scripts.
+  Implementation connected: optional shell admission, shared capability and
+  field guide, explicit bar reports, stable native main scroll region, safe
+  content compensation and normalized trigger coordinates. Navigation settings
+  expose the saved scrollable-page boundary in the properties side panel; shell
+  controls expose it for other selected layouts. The navigation reference now
+  identifies layout ownership. Authoring viewport and entity-smoke both use
+  ApplicationShell; absent published layouts are explicitly labelled as shared
+  example defaults. No publication was changed. Runtime emission with --noCheck
+  completed. Exact preview child PID 21399 was terminated; first restart failed
+  without exposing a cause. The existing temporary launcher received safe
+  error-name/code/stack-frame reporting and its next startup reported authoring
+  5194 and consumer 5196 ready in terminal 1891. Database retained. No automated
+  tests, type checks, browser checks, save/publication requests, new repository
+  scripts, commits or deployments were performed. Scroll/animation/reversal,
+  focus retention, nested/RTL allocation and publication round-trip behavior
+  remain explicitly unverified.
+
+- 2026-11-23 approved full navigation edge-state extension. Add optional
+  widthReference (container/viewport) to the existing shared appearance contract;
+  omitted values preserve container-relative meaning and remain omitted during
+  admission. Existing initial/scrolled storage is reused: the editor calls its
+  second state Edge for the viewport-edge trigger. One shared edge result owns
+  attachment and appearance selection. Original anchor/initial height, not the
+  animated surface, owns the trigger. BarLayout separates immediate placement
+  from animated measured width/offset so expanding to viewport width does not
+  introduce a second renderer or local CSS defaults. Affected consumers: shared
+  foundations, navigation policy/validation/discovery, public exports, BarLayout,
+  NavigationSurface, side-panel editor/reference, independent authoring viewport
+  and existing published entity-smoke example. Existing Save/Publish/read admission
+  delegates the added setting without API/table migrations. Old distance/passed
+  triggers and existing publications retain their meaning. Input rejection stays
+  under safe presentation issues/surfaces.policy; width references are closed
+  choices and runtime coordinates are finite local measurements, never saved.
+  Preview introductory content is inspection-only. No menu content changes,
+  new checks/scripts, publication mutations or automated verification authorized.
+  Connected implementation is in place. Shared admission preserves absent
+  widthReference; new explicit values pass through existing whole-document
+  save/publication/read validators. Capability discovery is version 2. A shared
+  movement operation selects sticky placement and edge response, and the editor
+  uses shared reservation choices instead of copying the validation rule.
+  BarLayout measures maximum-width references and animates a separate surface's
+  numeric width/offset; placement itself switches exactly at the edge. Physical
+  positioning retains app-owned RTL content direction. The stable anchor follows
+  preceding-content changes; container-width changes recapture initial layout,
+  while animated surface size never changes its own trigger. Editor overrides
+  matching effective initial values restore inheritance, including omitted
+  container-relative width. Preview/consumer have introductory content and an
+  inset allocation; all authoring inspection controls remain in the side panel.
+  Package emission with --noCheck completed. Only exact existing preview PID
+  16408 was terminated; terminal 59513 reports refreshed authoring 5194 and
+  consumer 5196 ready. Existing PostgreSQL database retained. No automated tests,
+  type checks, browser checks, save/publication requests, commits or deployments
+  were performed. Actual scrolling, width animation, resize/reversal, reduced
+  motion and publication round-trip acceptance remain explicitly unverified.
+
+- 2026-11-23 approved navigation-surface implementation: surface only, with
+  independent primary/bottom settings, initial appearance plus inherited
+  after-scroll overrides, background-only transparency, floating/full-width
+  geometry and measured initial/current/no space reservation. Shared owners are
+  contracts/foundations/{surface-appearance,bar-layout,scroll-response,motion},
+  surfaces-and-spaces/navigation-surface, BarLayout and NavigationSurface.
+  ScrollLayoutScope declares the scrolling area; owning-document measurement
+  preserves original trigger geometry while the visible bar shrinks. Triggers
+  include spacing distance, original bar passed and original surface edge reaches
+  the matching viewport edge. Appearance references existing spacing, colour,
+  radius, border, width and shadow foundations. Motion durations are an optional
+  shared DesignSettings field; reduced motion suppresses transitions.
+  Consumer inventory: contracts/public exports/capability catalogue; authoring
+  capture and cached patch allowlist; Spacing & Surfaces preview/side-panel editor;
+  existing save/publication/read validators; entity-smoke published consumer.
+  New settings reuse existing PostgreSQL document storage, with no table/API
+  changes or old-row rewrites. Legacy omission uses explicit code-owned defaults.
+  Validation uses safe Core issues and existing surfaces.policy rejection,
+  identifying declared field paths without raw input; existing transport remains
+  responsible for reporting rejected settings. Transparency explicitly carries
+  no opaque-background contrast guarantee. Runtime measurement stays local and
+  is never stored. Menu contents/routing, a Navigation page and migration of
+  existing menu/toolbar logic are not part of this change. Existing unrelated
+  motion/layer consumers are not silently migrated. Automated verification,
+  browser checks and save/publication mutations are deferred by user override;
+  only package emission and preview startup are authorized runtime preparation.
+  No new verification scripts, dependencies or parallel execution machinery.
+  Implementation now connects the capability catalogue and public component to
+  the Spacing & Surfaces navigation-surface section, governed inspector and
+  independent scrolling iframe. Entity-smoke has a read-only published example.
+  The iframe recreates selected spacing and shadow scopes; measurements ignore
+  host-document scroll scopes. Edge travel differs from content scroll distance
+  when a bar sits outside the scrolling body. Package emitted with --noCheck;
+  no automated tests, type checks or browser checks executed. Preview restart
+  first encountered the existing process occupying both ports; only identified
+  preview PID 93227 was terminated, not PostgreSQL. Refreshed preview terminal
+  41102 reports authoring 5194 and consumer 5196 ready against the existing
+  database. No save, publication, commit or deployment performed. Functional
+  scroll/resize/accessibility/publication acceptance remains unverified.
+
+- 2026-11-23 approved layout/container height extension: add available-layout
+  and available-container to the existing token contract, preserving content,
+  viewport and available-viewport semantics and existing component defaults.
+  Shared labels/definitions drive all existing min/max editors and discovery.
+  HeightLayoutScope registers a definite allocation without a DOM wrapper;
+  ShellLayoutView registers the body between its bars. Other layouts may use the
+  same public scope for their definite allocation. Shared useHeightLimits reads
+  those bounds in the owning document, intersects nested layouts and accumulates
+  actual surrounding padding/borders only inside the nearest allocation. It never
+  uses content-grown ancestor bottoms or adds component-specific gaps. Iframe
+  portals discard host-document scopes. Element start includes existing top
+  padding; fixed overlays use their stable anchor to avoid self-position loops.
+  Panel page frames consume shared heightAllocationLimits for explicitly selected
+  new maximum choices; legacy/old selections retain their independent allocation.
+  Existing card, panel and side-menu settings, validators and Save/Publish/read
+  machinery consume the extended foundation without database/API changes.
+  HeightLimitsLab now uses a real ApplicationShell with a natural-height header,
+  toggleable/taller bottom navigation and governed surfaceInset padding in its
+  independent iframe. Inspection values remain separate from persisted designs.
+  Consumer inventory: height contract/exports, public boundary scope, shell body,
+  shared measurement, panel frame, shared height editors, card/panel reference,
+  existing region-sizing fixtures and the owning region/surfaces standards.
+  Source review corrected nested allocation padding double-counting and preserves
+  fullscreen viewport behavior, keyboard scrolling and existing error families.
+  Added assertions in the existing region-sizing fixture for navigation, padding,
+  old-token stability, offscreen clamping and malformed geometry; NOT EXECUTED.
+  Automated/browser/Save/Publish proof remains deferred by the user's standing
+  override. No new verification scripts or machinery. Package emission and preview
+  restart are runtime preparation only; database and publication rows untouched.
+
+- 2026-11-23 approved Content card height integration: add optional card.heightLimits
+  and card.scrollbar to the existing shared surfaces contract. The existing
+  height validator owns the three choices and maximum-wins resolution; shared
+  defaultCardHeightSettings owns opt-in defaults (content / available-viewport,
+  minor scrollbar). Omission preserves old natural-height cards without rewriting
+  defaults or saved/publication rows. Surface inherits card sizing only for its
+  card variant, with existing explicit inspection selections taking precedence;
+  menus and panel height policies remain independent. Inherited sizing keeps
+  existing native semantics and adds keyboard focus; only named containers gain
+  a region role. Explicit inspection sizing retains the accessible-name check.
+  The Content card properties panel reuses HeightLimitsSettings and governed
+  Checkbox/SimpleSelect controls; Use height limits controls optional document
+  fields, not browser-specific state. Existing card caption/reference updated.
+  Connected owners: validateSurfaces -> validateDesignSettings -> existing save /
+  publication / published-document reader -> DesignSettingsScope / SurfacesScope
+  -> Surface -> shared useHeightLimits and CSS. No API, database schema or new
+  execution machinery. Height fields retain field-specific HeightLimitsError;
+  orphan/invalid scrollbar uses existing surfaces.policy rejection. No diagnostic
+  vocabulary or error transport changes. Source review covers inheritance,
+  normalization, legacy omission and menu isolation. Save/publish/browser proof
+  remains unexecuted per the standing user override; package emit/restart only
+  prepares the local preview, not verification or publication.
+
+- 2026-11-23 approved visible height-surface correction: Surface consumes optional
+  heightLimits through the existing validator, useHeightLimits hook and shared
+  ds-height-region CSS. Its painted/bordered element owns the resolved height,
+  accessible scrolling region and explicit major/minor scrollbar. Existing
+  appearance stays owned by SurfacesScope. HeightLimitsLab removes the invisible
+  HeightRegion wrapper and applies its existing selections to Surface directly.
+  Existing unsized Surface consumers, HeightRegion, panel/side-menu resolution,
+  foundation defaults and saved documents remain unchanged. No new calculator,
+  CSS defaults or execution machinery. Invalid limits keep HeightLimitsError;
+  missing scrollbar/name or unbound inspection props reject via layout.region.
+  Source review traces one measurement of natural content plus existing surface
+  padding/border into the same visible root. Runtime/browser verification remains
+  deferred per user instruction; package emit is preview runtime preparation only.
+
+- 2026-11-23 approved preview correction: move the Layout specimen selector
+  from the header into the active side settings panel. Affected consumers are
+  LayoutFoundationsPage and HeightLimitsLab; reuse one governed SimpleSelect
+  element in the ordinary sidebar or the height lab's existing SidePanelLayout.
+  No CSS sizing overrides, shared contracts, height rules, diagnostics,
+  persistence, publication or deployment behavior change. No new machinery.
+  Source review: header no longer contains the field scope; both mutually
+  exclusive settings panels receive the same selector and existing change handler.
+  Runtime/browser checks not run per the user's standing verification override;
+  visual acceptance remains pending. Existing Vite preview serves these sources.
+
+- 2026-11-23 approved height-limit foundation and visual inspection: implement
+  content / viewport / available-viewport once under the existing region-sizing
+  public boundary. Defaults content minimum / available-viewport maximum; maximum
+  wins conflicting bounds. Pure contract validation/resolution/construction data
+  is separate from one shared owning-document measurement hook, used by panels,
+  side menus and HeightRegion. Each surface selects independently. Pixel values
+  and inspector content/viewport state never enter persistence. Inventory:
+  height-limits contract, region-sizing forwarding/API, public HeightRegion and
+  CSS; panel/side-menu policy, validation, descriptor and renderer mapping; shared
+  layout measurement, allocation context, existing height editors/reference;
+  Layout foundations specimen navigation and governed inspection properties
+  panel with real iframe viewport; existing capability catalogue and owner tests.
+  Normalise new selections by removing replaced legacy height/mobile.height
+  fields; preserve concrete old stored-mode readers and rows without rewriting
+  publications. Side-menu validation now borrows only admission placeholders,
+  not ordinary-panel defaults that could overwrite its independent selections.
+  Remove the hidden 12rem stacked-height floor. Shared width work, backdrop,
+  radius/shadow/header foundation migrations and unrelated UI remain outside
+  this increment. New foundation errors retain safe field paths and stable
+  reasons; panel admission maps their issues through PanelPolicyError. Existing
+  whole-document Save/Publish/server validation carry the additional fields;
+  no new table/API/protocol engine, per-component checker or check command.
+  Source review caught/closed: intrinsic measurement must exclude allocated
+  blank space, margins count, fullscreen must use viewport origin rather than
+  a self-referential fixed top, mode changes reattach observers, header/sibling
+  position changes are observed, strict select options omit inspection geometry,
+  and the specimen uses supported Surface tags and the shared resolver for its
+  readout. No tests/checks/browser assertions are authorised to execute; budget
+  zero. Package emission and preview restart only; real visual proof is pending.
+  Allocation review additionally separated workspace height from surface height:
+  the layout frame inherits the shared default available-viewport allocation;
+  the actual panel applies its own limits. Hiding a content-sized properties
+  panel must not collapse the inspection canvas. The shared hook also releases
+  removed observed elements. Foundation measurement checking requires every
+  declared finite field; it does not accept missing geometry or arbitrary extras.
+  Completed source changes: Layout foundations has a direct
+  /?layout=height-limits specimen with governed min/max choices, viewport presets,
+  long-content/header-growth toggles, explicit major/minor scrollbar selection
+  and shared-resolution readout. Navigation is separate from its governed
+  properties panel. The iframe example has no bottom padding after the capped
+  region, so that inspection chrome does not itself create extra page overflow.
+  Existing owner fixtures now cover all token pairs, maximum precedence,
+  container/visual-viewport offsets, closed inputs, public region API and legacy
+  migration; legacy fixtures explicitly distinguish old modes from new defaults.
+  Fixtures were not executed. Package emit with --noCheck completed (exit 0);
+  preview restarted successfully in terminal session 4193, authoring 5194 and
+  consumer 5196, existing database retained. No browser/automated proof, saves,
+  publication writes, database migrations or commits performed. No claim that
+  remaining hardcoded component appearance or the full ownership guard passes.
+
+- 2026-11-23 approved width increment under mandatory value ownership: panel
+  and side menu each gain optional widthLimits {minimum, mainMinimum}; shared
+  pure width contract owns bounds, inheritance and parent/viewport recipes.
+  Defaults are no surface floor and explicit 24rem main-content minimum. Values
+  are selected independently; SideMenuPanel forwards only its own limits.
+  Reuse panel admission for both surfaces, shared shell resolver/tracks and
+  existing whole-design document, Save/Publish and consumer validation. V4 shell
+  admission supports explicit zero minima; v1-v3 retain their original bounds.
+  Inventory: grouped policy/validation/capabilities/index; new pure width-limits
+  module; shell contract; shared SidePanel frame/CSS and SideMenuPanel mapping;
+  reusable governed PanelWidthSettings controls mounted in both existing editors;
+  current surface reference and owning standards. Remove both hidden floors,
+  not replace them with another renderer constant. Menu surface settings, other
+  appearance literals, app state and existing database rows remain untouched.
+  New errors reuse PanelPolicyError field issues for unknown/missing/wrong-type/
+  out-of-range width limits; detached nested values are frozen. No new API,
+  migration/table, check command, test machinery or module public implementation
+  in index.ts. Verification execution remains explicitly deferred; package emit
+  with --noCheck and database-preserving preview restart are runtime preparation,
+  not proof. Counterexamples cover sixth/eighth docked thresholds, both overlay
+  widths, explicit floor widening, independent side-menu values and invalid
+  nested settings in the existing owner tests. No Save/Publish submitted.
+  Implementation source review: both wrapper mappings pass their selected
+  limits, CSS non-modal allocation receives the same recipe as native modal
+  width, and admission retains omission for older rows. New minimum controls
+  and the touched ordinary-panel width selector use governed SimpleSelect.
+  Existing native controls outside this width increment remain untouched.
+  Owner examples added to existing contracts/panel.test.ts and side-panel.test.tsx;
+  not executed. Shared package emit with --noCheck completed successfully.
+  Other hardcoded presentation values remain known migration work; this does
+  not claim all panels/menu components pass the new ownership guard.
+
+- 2026-11-23 approved ironclad component value ownership in the harness:
+  owner is capability-authoring.v1.md, required by implement-design-system.md;
+  replace the legacy rule pack's narrower brand-only wording with that owner.
+  Extend existing ownership/policy.mjs, check.mjs and policy.test.mjs; no new
+  command, registry, exception list or per-component checker. Inventory covers
+  shared runtime TS/TSX/CSS, their literal/alias/import/fallback/clamp sinks and
+  source-located failure strings consumed by check.mjs (nonzero) and script.sh
+  (set -e), already selected through the design ownership registration. Preserve
+  old checks and fixtures. Add the already-installed/locked PostCSS version as
+  an explicit root tooling dependency, not a new package installation or parser.
+  Predicate categories: CSS parse failure/unowned declaration/condition value,
+  inline TS presentation setting, dimensional literal and local/imported alias.
+  Caller fixtures will assert the actual rejected conditions and valid owner
+  references, including nested CSS fallbacks, numeric aliases and lexical scope.
+  No product diagnostic/runtime vocabulary changes, deployment, new public
+  module or frontend edits. Runtime repair of existing panel/menu values remains
+  outside this increment. Verification execution budget: zero, per user override;
+  fixtures are implementation, not claimed passing proof. Existing violations
+  must fail, not be hidden behind a legacy baseline. Static analysis is bounded;
+  dynamic helper and final value provenance remain mandatory source review.
+  Implemented in-place: mandatory owner standard and workflow link; legacy
+  brand-only wording now points to it. Ownership policy now parses renderer CSS
+  with the existing locked PostCSS and TS/TSX with TypeScript, rejects raw
+  declarations/conditions, literals, local fallbacks/clamps, aliased values and
+  imported constants outside contract/token owners; unknown constant imports
+  fail closed. Runtime scan covers the shared package rather than a list of
+  selected components; declarative owners, generators and test fixtures are not
+  renderer inputs. The existing selector registration now binds PostCSS along
+  with TypeScript. Five fixture groups were added to policy.test.mjs, without
+  removing prior fixtures or adding any command/check entry. Consolidated source
+  review: corrected directory handling for constant imports, TS-versus-TSX
+  parsing, imported object members, assigned aliases and prefixed style fields.
+  Diagnostic strings contain source positions and fixed advice, not source
+  values; the existing failure aggregation and shell exit propagation remain.
+  Execution deferred: no tests, checks, builds, browser assertions, install or
+  restart run. No passing-gate claim; current hardcoded panel/menu values and
+  any further existing violations remain unrepaired and subject to the rule.
+
+- 2026-11-23 approved menu border and live side menu adoption: added optional
+  surfaces.menu.border (boolean, omitted/false means off) in its shared contract,
+  admission, capability, governed checkbox and settings reference. Generic menu
+  Surface and SideMenuPanel use that single value and the existing surface
+  border recipe; ordinary panels/cards retain their existing border behaviour.
+  The side menu applies one border at its outer edge, not around the workspace
+  or twice around its inner menu. The Surfaces page now wraps its workspace in
+  SideMenuPanelLayout using the selected sideMenuPanel settings; removed the
+  fixed sixth-width navigation slot. Menu trigger/dismissal and existing links
+  remain app-owned; modal link selection closes the menu, docked links do not.
+  Settings remain in the independent properties panel and top-nav selection,
+  Save and Publish are unchanged. Scope the shared frame's mobile context to
+  its panel so embedded viewport specimens determine their own presentation.
+  No automated verification/tests/check scripts requested or added; compile
+  output and preview restart only. No Save/Publish or database changes submitted.
+
+- 2026-11-23 approved menu headers and editor relocation: implement in two ordered
+  parts. First move Spacing & Surfaces editor/inspection JSX intact into the
+  governed ApplicationShell primary-panel (same approach as Forms), retaining
+  section links in navigation-start, preview in main, top selection/Save/Publish,
+  and all working changes. Remove superseded combined-sidebar CSS/breakpoints;
+  application-shell owns standard widths, scrolling and responsive allocation.
+  Then add menu header/section policy, typography roles, sticky/collapse behaviour
+  and governed editor choices, with legacy spacing-only menu documents admitted.
+  Inventory: menu contract/validator/capability and public exports; shared menu
+  header/section/surface renderer/CSS; side menu frame integration; authoring
+  MenuSurfaceSettings, specimen grouping, navigation, reference and page mounts.
+  Existing settings capture, server admission, publication and platform reader
+  carry the same surfaces.menu object; no new API/storage/table/consumer app.
+  Predicate owners reject unknown/wrong-type header choices/flags and preserve
+  existing layout errors. Hidden section headers force expanded presentation;
+  a hidden menu title retains accessible naming and Close. Collapse/open and
+  inspection state are not saved. No automated checks, tests or scripts added;
+  shared compilation only, with interactive acceptance left to the user.
+  Implemented: navigation-start now contains the shared MenuSurface/MenuSection
+  only; primary-panel owns settings/inspection controls and its Close action.
+  Superseded combined-sidebar CSS/breakpoints and duplicate appearance editors
+  inside panel/modal specimens are removed. Preview modal/panel documents are
+  isolated so the properties panel stays reachable. New MenuSurfaceSettings uses
+  governed Checkbox/SimpleSelect/field allocation, owner roles/steps and shared
+  validateMenuPolicy; edits preserve sibling surfaces and use existing capture.
+  Both the menu specimen and side-menu specimen share grouped sample content.
+  MenuHeader/MenuSection/side-menu frame consume one menu policy; hidden titles
+  retain names/Close and hidden section headings expose all items. Capability
+  discovery admits boolean choices as actual booleans, not string substitutes.
+  Existing surface standard/reference describe the new fields and ownership.
+  Shared package compilation with --noCheck completed; no browser assertions,
+  type pass, tests, repository checks or new verification scripts were run/added.
+  No Save/Publish was submitted and no consumer application/database reset made.
+
+- 2026-11-23 catalogue layout rule: user requested settings in a separate side
+  panel rather than under navigation. Added the durable placement rule at
+  .agentic/03.product/design/standards/capability-authoring.v1.md under Catalogue
+  navigation and settings placement, already routed by the design workflow.
+  Preserve existing top-nav design selection/Save/Publish and editor working
+  state; historical combined-sidebar notes are not the future pattern. This
+  increment changes instructions only, not the current UI, runtime settings,
+  checks or scripts. Next UI increment is the governed properties-panel layout.
+  Menu header specification is agreed but not yet implemented: optional menu
+  and section headers, independent sticky options, optional section collapse,
+  approved typography-role selection defaulting to heading-3/heading-4. Hidden
+  section headers leave sections expanded; hidden menu titles retain accessible
+  naming and overlay dismissal. These belong to the shared menu settings, not
+  a second set of side-menu-panel rules.
+
+- 2026-11-23 side menu colour correction: user requested configurable paint with
+  raised-surface default. Remove the hardcoded section paint from the frame and
+  inner menu. Extend sideMenuPanel with optional colour/toneSteps admitted by
+  the existing panel validator; omission resolves to surface.raised without
+  rewriting saved documents. Shared Surface gets palette-role/step instance
+  support using its existing paint/ink/link/focus resolver; consumers without
+  those props retain their previous appearance. SideMenuPanel supplies the same
+  role/offset to header and inner menu. Editor reuses the approved
+  SurfaceColourSettings/PaletteTonePicker and existing Save/Publish path.
+  No new storage, scripts, tests or checks; only shared compilation is needed
+  for updated public Surface/SideMenuPanel browser output. Other surfaces,
+  side-panel settings, apps and PostgreSQL rows remain untouched.
+
+- 2026-11-23 side menu panel, increment 2: user approved catalogue editing and
+  preview using the existing whole-design Save/Publish flow; entity-smoke stays
+  untouched. Inventory: new SideMenuPanelSettings and SideMenuPanelSpecimen;
+  SpacingSurfacesPage mounting/update; surface section/reference registration;
+  inspection-only preview allocation CSS. Reuse SimpleSelect, FieldsScope,
+  FieldGrid/FieldBox and panel-owned choices/ranges, not native editor widgets.
+  Edit only surfaces.sideMenuPanel while preserving all sibling values; existing
+  PreviewExportSource, validateDesignSettings, authoring services/repository and
+  platform published-system provider already carry the surfaces object.
+  No new backend endpoint, table, migration, browser storage or failure path.
+  Shared validation retains attribute errors; current whole-design Save/Publish
+  conflict/access/storage messages remain unchanged. Preview selection, open
+  state and viewport dimensions are inspection-only. Mobile modal behaviour is
+  confined to the existing independent LayoutViewport document. No automated
+  verification runs or new verification scripts/checks are authorised.
+  Implemented: /surfaces?section=side-menu-panel registers alongside Menu surface
+  and Side panel. Editor choices use shared fields and owner enums/ranges;
+  changes merge only sideMenuPanel into the current surfaces object. Legacy
+  sidebar CSS excludes governed field labels/native proxies/messages rather
+  than restyling the new controls. The real SideMenuPanelLayout renders sample
+  links and a content page inside LayoutViewport with desktop/mobile buttons;
+  outer catalogue controls remain outside modal blocking. Existing CSS reference
+  now describes this surface and the current top-nav Save/Publish behaviour.
+  No backend/schema/persistence/platform/entity-smoke changes were needed.
+  Source review followed update -> existing capture -> shared settings admission
+  -> existing repository/publication and kept preview-only state outside that
+  document. No Save/Publish was submitted, browser assertions or checks run.
+  Restarted only the existing preview owner to load current contract source;
+  server session86331 is serving author5194/consumer5196 against retained
+  PostgreSQL65503. The launcher confirmed startup, not browser/save acceptance.
+
+- 2026-11-23 side menu panel, increment 1: user approved the shared definition
+  and renderer only, after explicitly deferring checks. Reuse the existing menu
+  Surface, panel shell/mobile/overlay lifecycle and shared scrollbar recipes.
+  New ownership: side-menu-panel contract folder and SideMenuPanel pattern;
+  extend surfaces admission, public exports/CSS and capability discovery.
+  Keep independent surfaces.sideMenuPanel values; do not remap surfaces.panel
+  or change existing panel defaults, app navigation, catalogue controls,
+  PostgreSQL rows, publication services or the paused wider goal.
+  Placement/width/height/mobile reuse panel admission and errors; new scrolling
+  (auto/always) and scrollbar (major/minor) choices use Core validation issues
+  with safe fixed messages. Unknown/missing/wrong-type settings reject before
+  rendering. Existing panel lifecycle/prop errors remain unchanged; no external
+  call or storage failure predicates are added. Consumers: shared renderer,
+  surfaces/settings admission and public capability exports; app/editor mounts
+  intentionally await the next approved increment. Existing surfaces/side-panel
+  tests are the future proof owners; no test scripts, checks or test runs are
+  added in this increment. Source and existing dirty changes are preserved.
+  Implemented: SideMenuPanel/SideMenuPanelLayout compose Surface variant menu
+  inside the shared PanelFrame/PanelLayoutFrame. They read sideMenuPanel without
+  replacing the surrounding panel policy. Defaults: start, third, docked,
+  viewport; mobile modal side-overlay/viewport; automatic independent scrolling
+  with the minor scrollbar. Auto/always scroll allocation and major/minor
+  appearance remain distinct. Menu padding/gap and paired paint retain their
+  existing owner; the attached frame removes only the inner menu's outer border
+  and radius. Public instance props cannot inject private frame policy options.
+  Capability discovery includes the new pilot; its public index is export-only.
+  Source review retained the prior panel's minor scrollbar, focus/close/mobile
+  lifecycle and shell allocation guards. Old documents can omit sideMenuPanel
+  without being rewritten. Compilation only completed with
+  `tsc -p packages/design-system/tsconfig.json --noCheck`; this is emitted browser
+  output, not type/runtime proof. No tests, checks, verification scripts, new
+  app routes, browser demonstration or database operations were run/added.
+  Next smallest increment: catalogue editor/preview using governed controls.
+
+- 2026-11-22 navigation correction: user requests one section dropdown without
+  Showcase and requires both top-menu dropdowns to use the selected system's
+  Simple Select settings and minimum span. Bounded inventory: PreviewNavigation
+  owns section destinations; DesignSystemControls owns system selection and
+  existing Save/Publish actions; the public DesignProvider, FieldsScope,
+  FieldGrid and FieldBox own tokens, select appearance and allocation. Replace
+  raw select CSS rather than copy shared styling or add a new field policy.
+  Preserve fixture destinations and the direct Showcase route. No API,
+  persistence, validation vocabulary or error projection changes: existing
+  shared input validation remains responsible. Proof budget: ten minutes for
+  frontend types and focused browser assertions covering shared appearance,
+  configured spans, switching, keyboard use and narrow-screen reflow. Database
+  evidence is not invalidated by this navigation-only correction.
+  Parent self-review: both selects use the existing select-kind appearance and
+  global field layout; no copied widget settings. Header-only typography,
+  border, paint and focus overrides now exclude governed controls. Navigation
+  owns the two field boxes; the app-owned Save/Publish group is outside that
+  field allocation and keeps its buttons together, with status underneath.
+  Fixture destinations and direct /showcase remain. Existing partial browser
+  diagnostic coverage is retained, not upgraded to adopted. No new error
+  predicates, schemas, generated settings or database mutations. The focused
+  browser test belongs to existing fields.spec.ts (parent registered owner:
+  design-layout-browser); there is no standalone registered menu unit, so this
+  direct focused run is not a full integration or trusted aggregate receipt.
+  The ten-minute feedback budget was exceeded by assertion corrections, lazy
+  compilation and concurrent frontend type-check memory pressure. Final proof
+  runs serially; retained failed logs explain each attempt. Both frontend type
+  checks returned zero; the later run finished before the attempted stop and
+  was not killed. No preview or database owner process was stopped.
+
+- 2026-11-22 catalogue recovery: user explicitly requested putting the catalogue
+  UI back after clarifying that the removed preview app hosted its screens.
+  Restored apps/design-system-preview, its catalogue product bootstrap/manifest,
+  workspace links, launch/build commands and preview-only check wiring from
+  /tmp/design-app-retirement.Qv9czf/source-before-removal.tar.gz. The 160 recovered
+  app/bootstrap files match the archive except an explicit number-type narrowing
+  needed by the saved revision reader. Restored that UI's existing catalogue
+  revision helper as compatibility, not PostgreSQL persistence or a new feature.
+  Brochure and Kanbien brochure frontend stay removed; other shared runtime and
+  PostgreSQL implementations are untouched. External dependency versions did not
+  change. README guidance kept the restored launch instructions source-backed;
+  current ownership/retirement notes now distinguish the restored catalogue UI
+  from the retired brochure.
+  Parent self-review reconciled restored imports, manifests, wrappers, browser
+  checks and existing partial diagnostic records. Final catalogue/package build
+  and catalogue production build pass; six saved-session/helper tests, ownership
+  guard plus15 negative fixtures,203 check definitions/134 impact rules and the
+  diagnostic structural gate pass. git diff --check passes. Two existing Chromium
+  product-composition tests pass (41.6s), covering selected product rendering,
+  font readiness, font-next/previous interaction and assessment availability.
+  Initial missing Chromium libraries were resolved with the existing isolated
+  /tmp/select-thumbnail-libs.aSKvEy process-local LD_LIBRARY_PATH; early browser
+  attempts encountered missing compiled helper exports/timeouts while compiling.
+  Final browser proof ran after the corrected build with a bounded90s timeout;
+  assertions are unchanged. The proposed five-minute proof allowance was exceeded;
+  no full affected integration, publication, database or deployment proof claimed.
+  Live restored-source server: http://127.0.0.1:5190/ (design:dev, session11387).
+  The temporary recovery-build server on5189 is stopped; original recovery files
+  remain intact. No commit, push, replacement app or further authoring work.
+
+- 2026-11-22: User explicitly requested removal of the brochure and preview apps
+  for a clean authoring-app start. Removed both apps, their browser bootstraps,
+  app-only commands/checks/dependencies and the premature catalogue revision
+  helper. Shared design/colour/catalogue code, selected design data and PostgreSQL
+  work remain. Recovery copy: /tmp/design-app-retirement.Qv9czf, including original
+  app folders and source-before-removal.tar.gz with the uncommitted preview edits.
+  The owning migration record is
+  [.agentic/03.product/design/plans/migration/retire-brochure-and-preview-apps.md](../../../../../.agentic/03.product/design/plans/migration/retire-brochure-and-preview-apps.md).
+  Focused build/contracts/ownership/guard checks and diagnostic adoption pass;
+  192 check definitions and 126 impact rules validate. Broad impact planning was
+  interrupted without a complete result; raw path scan still matches historical
+  plans/source archives. No full integration, commit, push, provider operation or
+  replacement application. The README skill guided bounded guide corrections.
+
 - 2026-11-22 integration handoff: all5 registered focused checks passed, findings[]:
   design-ownership24.545s, design-product-configuration123.414s,
   module-index-structure-regression26.030s, module-index-structure15.188s,
@@ -103,6 +2939,15 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
   inventory extends to selector package identities, generated artifact ownership
   and public guide links. Budget30minutes for diagnosis/focused proof, then
   assess complete integration cost; no provider calls, push, bypass or discard.
+- 2026-11-22: Updated the active design-system plan before agent-facing UI
+  work. After the existing side-panel authoring path, introduce a sketch-like
+  preview layout layer: bounded boxes carry title, description, prompt and
+  instructions; declared allocation rules govern move/resize/reflow. The layer
+  is a draft-only composition contract. Acceptance must pass through the same
+  capability validation, review, revision and explicit Save/Reset path before
+  it can form a governed final preview or publish candidate. A2UI then AG-UI are
+  deferred until that foundation and agent-collaboration states are proven; no
+  protocol may supply alternate component rules or publishing authority.
 
 - 2026-11-21: User explicitly approved a local checkpoint of this chat's work,
   followed by rehearsed main refresh and application if safe. Inspected all523
@@ -2134,6 +4979,10 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 - Summary: Approved design checkpoint before main refresh; preservation scope is the 523 reviewed paths.
   Durable evidence: Fetch pins main/origin-main at bd8e81db29262a0dbaea2c56301870790c34a639. Initial checkpoint preparation correctly stopped on three uncovered historical source manifests. Existing ownership guard now checks manifest source hashes/paths and negative fixtures; archives untouched. Added required reference README metadata and trimmed only AGENTS trailing whitespace. Initial evidence /tmp/design-main-refresh-checkpoint-preparation.log; corrected gate still pending. No stash, reset, push or source discard.
 
+
+- Summary: Nov27: final registered regression repair passed all eight checks with no findings; the original failed checkpoint result remains failed. No checkpoint or merge yet. Proceed through the mandatory staged gate, preserving the original merge authority and data restrictions.
+  Durable evidence: Private evidence: /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/final-regression-checks.log. Passed: diagnostic-adoption, design-panel-node, design-panel-services, delivery-inventory-regression, package-custody-regression, shell-negative-authz-client-check, shell-persistence-write-client-check, shell-postgresql-reference-regression. Fresh regression-repaired-worktree.zip independently verified readable and byte-equal for 563 included files plus 45 recorded deletions; SHA256 d9eac3f344191144e335f809ab1dbeeb9970d79276b617072deb3c5ccb5012bf. Archive predates only this bookkeeping evidence entry. No saved/published design data changed.
+
 ## Activity Log
 
 ### 2026-11-03 - Stable integration proof and typography handoff
@@ -2796,6 +5645,13 @@ Type: `normal-repo-conflict`
 Mode: manual
 
 Action: Retained main compatibility facade and split suite ownership; migrated font-bound regression to mechanics_test.py with exact typed error/code assertion. Reused main five registered owner units and aggregate-membership proof instead of duplicating nested owner execution. Full integration remains blocked by the incoming diagnostics-adoption gate; no refresh promotion performed.
+
+
+### 2026-11-27T06:38:44Z - Context hygiene
+
+Summary: Nov27: final registered regression repair passed all eight checks with no findings; the original failed checkpoint result remains failed. No checkpoint or merge yet. Proceed through the mandatory staged gate, preserving the original merge authority and data restrictions.
+
+Durable evidence: Private evidence: /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/final-regression-checks.log. Passed: diagnostic-adoption, design-panel-node, design-panel-services, delivery-inventory-regression, package-custody-regression, shell-negative-authz-client-check, shell-persistence-write-client-check, shell-postgresql-reference-regression. Fresh regression-repaired-worktree.zip independently verified readable and byte-equal for 563 included files plus 45 recorded deletions; SHA256 d9eac3f344191144e335f809ab1dbeeb9970d79276b617072deb3c5ccb5012bf. Archive predates only this bookkeeping evidence entry. No saved/published design data changed.
 
 ## Sub-Agent Activity
 
@@ -6545,3 +9401,232 @@ stopped before application. Resolving the product's browser-versus-Node build
 ownership and completing affected integration are separate remaining merge work.
 No merge commit, active-branch fast-forward, push, deployment, system installation,
 discard or history rewrite occurred during this goal.
+
+
+## 2026-11-22 — Persisted panel authoring and independent consumer
+
+User approved implementation of the panel slice, not another merge, deployment,
+font split or replacement frontend. Work continued in this recorded worktree at
+HEAD a32b3c6902b0d962f407e2665e9512ef12eeaa7e. Existing unrelated dirty changes
+were preserved; no commit, push, branch rewrite or production operation was made.
+
+Implemented ownership:
+
+- The existing catalogue UI/source/tests moved from apps/design-system-preview
+  to apps/design-system-authoring/frontend. This is the preserved interface,
+  with its panel editor connected to durable app-owned operations. Other editors
+  retain their existing session behavior; legacy ZIP transport does not include
+  this new persisted panel and the UI/guide say so.
+- packages/design-system/contracts is a nested browser-free workspace, grouped
+  into foundations and surfaces-and-spaces/panel. The renderer and discovery
+  entry forward to the same validator and vocabulary. Field messages use Core
+  validation issues; existing LayoutInputError handling remains compatible.
+- apps/design-system-authoring/features/design-authoring owns discovery, target
+  access, load/validate/save/publish, safe messages, a relational repository and
+  the app's ordered migration. Conditional configuration/history writes are one
+  transaction. Immutable publications use saved revision numbers as versions.
+- platform/designs owns selected-version loading, admission and the public read
+  route; its separate browser workspace supplies the shared rendering scope.
+  apps/entity-smoke/frontend is a read-only consumer, not an editor or draft reader.
+- Product composition uses public app/platform exports. Server/browser workspaces
+  remain separate. The strict emitted Node fixture asserts the exact five-package
+  closure, actual public JSON assets and diagnostic-builder failure isolation.
+- Existing PostgreSQL fixture lifecycle moved to platform/testing's public fixture
+  entry rather than creating another engine launcher. The old runner now consumes
+  its compiled public entry. Its fixed-source recovery reader follows/binds the
+  shared fixture and manifest; 47 controlled cases pass without real Docker calls.
+  Local panel mode cannot pull images; the prior integration runner retains its
+  explicitly authorized image-pull setting.
+
+Consolidated self-review is recorded in the active design implementation plan.
+Corrections included actual draft/loaded-state handling, preserving explicit
+baseline-equal overrides, current inspection values, field accessibility labels,
+truthful diagnostic reason/action mappings, private original causes, safe HTTP
+projection and Core processing safeguards, atomic history writes, checked immutable
+publication identity, and narrow read-only consumer permissions. Unknown operation
+failures do not imply a known database cause or authorize automatic replay.
+
+The structure gate caught development-only imports under the proposed product
+local/ folder. Those proof files now live under
+products/kanbien-platform/tests/test-infrastructure/local-design-proof, using the
+existing development dependency boundary. No production dependency was widened.
+The AST dependency is explicit in the design-system package's devDependencies.
+
+The former design-brochure-consumer check identity remains a YAML alias to the
+actual entity-smoke panel proof solely because the review-diff reader selects its
+previous HEAD identity. No brochure app was restored. Retire the alias when the
+comparison baseline no longer references it. Retained old renderer import paths
+have concrete existing consumers and forward to the shared contract owner.
+
+Local use: npm run design:local. The editor is running at
+http://127.0.0.1:5190/surfaces?section=panel and the independent consumer at
+http://127.0.0.1:5192/. Choose app.entity-smoke / design-one, Save, then Publish.
+The consumer pins version 1; ?version=2 selects a later publication explicitly.
+This is a disposable local proof database: it survives API/pool restarts during
+its lifetime but is removed when the local command stops. Existing PostgreSQL
+services/databases were not used or modified. The previous owned preview process
+was replaced; no unrelated long-running job was interrupted.
+
+Verification evidence before the final declaration/placement refresh:
+
+- All four registered panel checks passed, no findings, no reused/invalidated
+  checks: services, strict emitted Node, real PostgreSQL and actual two-page
+  Chromium proof. Report /tmp/panel-registered-final.json; elapsed 269.539s,
+  actual command execution 149.270s. These prove the local slice, not full impact.
+- 37 shared panel/surface tests, 8 package-boundary checks and 15 ownership
+  fixtures pass. Existing product/testing/PostgreSQL adapter boundaries pass.
+- The original PostgreSQL integration proof passes after fixture reuse, including
+  its original semantic assertions. /tmp/panel-existing-postgresql-retry.log.
+- Generated diagnostic exports and 46 existing catalog/reader tests pass
+  (198.938s). Their definitions/readers are unchanged by the later proof-file
+  placement correction. New module public assets are also checked by Node proof.
+- Both frontend production builds pass; latest observed build times 57.35s and
+  5.20s. Type checks and whitespace checks pass. Source-matched diagnostic review
+  and public module/dependency structure report zero findings.
+- Four new source-backed ownership/API/local-use guides were added. The README
+  skill guided the concrete examples and explicit limits; new local links were
+  checked. Existing catalogue/font modules were not redistributed.
+
+Retained failures were investigated, not relabelled: the new browser fixture
+initially used overly exact labels; the validator-wiring fixture initially omitted
+its required outer surface fields; plain Node initially could not load the moved
+TypeScript fixture; structural checks found undeclared development imports; an
+initial impact inventory selected the removed brochure proof identity. Each has
+an owned correction and subsequent passing proof above or in the final refresh.
+
+The fifteen-minute final-verification budget was exceeded. Read-only impact
+planning alone took 125.209s, 161.656s and 114.784s in recorded passes; reader
+fixtures and the packaging correction added work. This is a budget miss, not an
+assertion that normal delivery meets its target. Complete release-wide integration,
+container/package/live qualification, production identity provisioning, sketch
+composition and actual MCP/AG-UI/A2UI adapters remain outside this local slice.
+No cloud acceptance, whole-repository pass or permanent local database is claimed.
+
+Final source/declaration refresh in progress: the four registered panel checks
+are rerunning after moving proof composition to its proper test-only location.
+The normal application remains available; no source changes are planned during
+that proof. Final results will be recorded immediately below.
+
+User-reported panel scrolling follow-up: Chromium measured the docked editor at
+2383px high, with its body also fully expanded. The catalogue supplied no definite
+height, so scrolling belonged to the surrounding page rather than the panel.
+The panel body also explicitly selected the major scrollbar while the enclosing
+shell side could scroll separately. Correct at those owners: give the catalogue
+preview an explicit allocation; use the minor treatment and a keyboard-focusable
+body region; let that body, not its shell side wrapper, own panel overflow.
+Retain narrow shell stacking, content-height/mobile policies, native modality and
+stored settings. Remove accidental native fieldset chrome and style the target
+selector consistently. No new validation predicates or diagnostics are needed.
+Proof will exercise wheel and keyboard scrolling in actual docked/nonmodal/modal
+presentations, fixed heading/close, and the independent publication consumer.
+
+Source review also corrected a missing consumer foundation: Platform now applies
+the product's existing selected registry/tokens/palette before published panel
+settings. Colour-aware browser assertions reject transparent paint and prove
+that a newer published tone changes only the explicitly selected version.
+The superseded preparation planner was stopped after 9m47; it did not execute
+product mutations. Cold browser attempts retained their original target-load
+and navigation timeouts; navigation now waits for DOM plus explicit app readiness
+rather than every unrelated asset finishing. No business assertion was removed.
+
+Scrolling correction evidence: the first complete real-browser/publication run
+passed in 225.841s, including all three modes, keyboard/wheel input and fixed
+headings, private drafts, version pinning/paint, failed-save draft retention and
+API/pool restart. A further exploratory narrow check showed the shell's automatic
+stacked rows still grew to form content; a maximum-height-only probe did not fix
+that and was not adopted. Reusing the shell's bounded fractional rows/readable
+minimum for parent-height panels fixes the actual allocation. Content-height and
+mobile top-push policies still grow naturally. The final connected browser proof
+now also checks 960px and 480px stacking against the corrected shared CSS.
+
+The latest 41 shared panel/capability/surface tests passed, source-matched
+diagnostic review passed with no findings, and module structure passed with no
+findings. Shared renderer compilation and both frontend builds passed. The final
+CSS-only bundle refresh and connected narrow/browser proof are running; their
+terminal outcomes will be recorded below. No running user preview or its private
+database was stopped, and no commit, push or deployment was performed.
+
+Final scrolling/publication proof passed: /tmp/panel-scroll-browser-final.log,
+113.854s total (95.069s test). Actual wheel/keyboard input reaches the body bottom
+in docked, non-modal overlay and modal modes, plus 960px/480px stacked layouts;
+headings/close stay reachable and the panel uses the minor treatment without a
+second shell-side scrollbar. The same run passed the independent consumer's real
+geometry/paint, private-draft and saved-but-unpublished isolation, failed-save
+draft retention, immutable versions, explicit selection, invalid/missing-version
+rejection, restart durability and explicit baseline-equal override retention.
+
+Final CSS-matched browser bundles passed: authoring 19.15s and consumer 2.65s;
+the existing non-blocking bundle-size warning remains. Earlier TypeScript and
+41-test renderer proof remain applicable: only CSS/test/docs changed afterward.
+Diagnostic/source review and module structure have zero findings; final whitespace
+check passes. The live editor API returned 200. Branch/HEAD remain unchanged at
+the recorded chat branch / a32b3c69. The panel guide now describes the restored
+authoring app and PostgreSQL saves rather than the retired preview/session flow.
+Full release-wide integration, package/cloud/live qualification and human/AT
+accessibility acceptance remain outside this local proof; no such pass is claimed.
+
+## Design-system-wide authoring correction
+
+User requires a top-navigation design-system dropdown and adjacent Save, replacing
+the presets interface. Save must persist all changed governed settings for that
+system, not an app-scoped panel. Reuse the existing DesignSettings snapshot and
+its modular validators, the authoring app/relational transaction and diagnostics,
+and the catalogue's existing capture/defaults. Consolidate browser working state
+per system; inspection state and specimen content remain excluded. Remove the
+presets workspace/controls from the authoring app, per-element target selector
+and duplicate system selectors. Keep legacy archive readers and immutable older
+publications only for concrete existing stored-data compatibility. No data wipe,
+cloud work, commit, app-specific design ownership or new execution engine.
+
+Shared validation remains in design-system contracts; move the existing pure
+settings dependency graph there with forwarding exports, not copied predicates.
+New system identity is independent of app identity; list/load/save use the same
+authoring permissions, whole-snapshot checking and optimistic revision guards.
+Unknown errors remain outcome-uncertain and safe; invalid input/stale revision
+cannot alter storage. Working drafts survive navigation/system switching; failed
+saves preserve drafts. PostgreSQL migration adds system-owned rows without
+rewriting legacy rows/publications. Archive/delete/purge/new-system creation are
+not requested. Local proof budget: 15 minutes after the implementation freeze;
+check actual top-nav behavior, multiple changed families, switching, reload,
+validation, concurrency and isolation, then report release proof separately.
+
+## 2026-11-24 — Shared authoring-page navigation
+
+User approved migrating every ordinary authoring page to the governed navigation
+components and explicitly approved completing the migration without pausing
+between pages. Active worktree and branch remain those recorded for this session.
+
+Added app-owned `authoring/AuthoringPageLayout.tsx`, composing existing TopNav,
+SecondaryNav, SideMenuPanelLayout and SidePanelLayout with selected colour,
+spacing, surface, action and shadow scopes. Navigation, Layout foundations,
+Typography, Colour composer, Named colours, Surfaces, Forms and Showcase now use
+the composition. Editors and specimen/fixture machinery retain their owners;
+the height lab exposes its tools/preview through a composition callback.
+
+Removed superseded per-page header/sidebar geometry and the duplicate
+`pages/colour-workbench.css`; Showcase uses the existing colour stylesheet.
+Colour relationship editing is embedded in the governed settings panel rather
+than a second app-built floating sidebar. Menu entries use governed MenuSection
+and Link components. Page choices/content remain application-owned.
+
+Proof is limited to one consolidated browser route/interaction pass with a
+10-minute ceiling: named risks are route/import failures, inaccessible editors,
+broken menu/settings toggles, misplaced panels and document horizontal overflow.
+No suites, new checker scripts, Save/Publish clicks or database writes. No shared
+contract, publication, persistence or selected-design-setting changes are in scope.
+
+Browser outcome: all eight ordinary routes loaded without page errors or
+document horizontal overflow. Settings/menu close-and-reopen worked on each
+migrated editor, including Height-limit foundations. Forms properties,
+Typography selection and Colour primary editing remained accessible. Colour
+Back-to-settings restores focus after its controls remount. At 800px the top
+navigation used its governed single-line dropdown. Named-colour filters remain
+vertically arranged through governed Flex spacing. Shared secondary actions
+remain present with one Save and one Publish button. No save, publish, backend,
+contract or full-suite verification was performed; those paths were not changed.
+The consolidated local browser work stayed within its 10-minute ceiling.
+
+All requested ordinary authoring pages now consume the same app composition.
+Existing low-level fixture routes and specimen/editor internals were not
+redesigned; this completion is not a claim that every historical native editor
+input or specimen-specific style has been migrated. No commit or push made.

@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.workflow.implementation
-version: 7
+version: 10
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -18,6 +18,8 @@ used_by:
 
 # Implement the design system
 
+Current application status (2026-11-22): the catalogue UI in `apps/design-system-authoring/frontend` and its `products/design-system-catalogue/frontend` bootstrap have been restored at the user’s request. The brochure remains retired. Preview-only routes and checks apply again; brochure transfer/deployment claims remain historical. See the [recovery record](../plans/migration/retire-brochure-and-preview-apps.md).
+
 For catalogue extraction, product-owned designs or browser product composition,
 use [implement-product-designs](implement-product-designs.md) alongside this
 workflow. Its standard supersedes the earlier global package registry and owns
@@ -30,6 +32,13 @@ this workflow or its standards. The user's task defines write and execution
 authority; this workflow does not grant Git or deployment approval.
 
 ## Required context and boundaries
+
+For every component addition or change, apply
+[mandatory value ownership](../standards/capability-authoring.v1.md#mandatory-ownership-of-component-values).
+Record each affected value's contract/token owner and inheritance before coding;
+review actual resolution and consumption before completion. Extend the existing
+design ownership guard for new detectable forms; do not invent a parallel guard
+or treat existing violations as exemptions. Deferred execution is not a pass.
 
 For configurable building blocks and named-variant boundaries follow
 [capability authoring v1](../standards/capability-authoring.v1.md). Its panel
@@ -142,6 +151,8 @@ review contract does not replace existing typography recipes or approve their fi
    deterministic generation, public React/CSS API, then its actual consumer.
    Browser code consumes generated artifacts; design identity is selected at
    the boundary rather than inside individual components.
+   For authoring UI changes and shared-component adoption, apply
+   [governed authoring UI components](../standards/capability-authoring.v1.md#governed-components-in-the-authoring-ui).
 5. During the authorized initial bootstrap, choose supported tool versions from
    current official documentation and installed runtime evidence. Record exact
    versions; add workspace dependencies using the package manager. Do not
@@ -168,9 +179,6 @@ package/preview READMEs. Token updates remain an explicit developer action.
 | `npm run design:tokens` | Explicitly regenerate owned CSS/types/docs. |
 | `npm run design:tokens:check` | Fail when committed generated artifacts differ; no output rewrite. |
 | `npm run design:check` | Package build/types, configuration tests and package boundaries. |
-| `npm run design:preview:build` | Type-check and build the actual preview consumer. |
-| `npm run design:browser` | Rendered behaviour and visual evidence in the preview app. |
-| `npm run design:dev` | Start a local-only preview server and print its actual URL. |
 
 ## Supported correction and recovery
 

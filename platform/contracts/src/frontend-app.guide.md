@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.frontend-contract.readme
-version: 1
+version: 2
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-22"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -37,11 +37,10 @@ allows a browser workspace to remain separate from the Node product package.
 FrontendCompositionError exposes the fixed frontend.registration error without
 rejected values. frontendFieldGuide is the structured explanation of both shapes.
 
-The [catalogue manifest](../../../products/design-system-catalogue/src/product.manifest.ts)
-registers its authoring app. [Kanbien's frontend manifest](../../../products/kanbien-platform/frontend/product.manifest.ts)
-registers the brochure through @kanbien/product-kanbien-platform-frontend. The server
-manifest and its apps array remain unchanged and never import browser metadata.
-Product browser entry points import public app modules and supply configuration.
+The previous catalogue and brochure registrations were removed with those apps.
+The contract remains available for future product browser entry points, which
+import public app modules and supply configuration. Server manifests remain
+separate and do not import browser metadata.
 Registration alone does not mount a DOM root, inject CSS, declare a deployed
 route or establish hosting. Public-export/file existence and dependency direction
 are checked by npm run design:ownership; contract rejection cases run through

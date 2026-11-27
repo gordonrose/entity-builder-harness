@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.adr.product-owned-designs
-version: 1
+version: 2
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-07"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture]
@@ -20,6 +20,12 @@ used_by:
 ## Status
 
 Accepted for the user-authorized local migration; no hosting/deployment decision.
+
+2026-11-22 recovery: the catalogue preview app, its product browser bootstrap
+and public registration have been restored at the user’s request. The brochure
+and Kanbien frontend workspace remain removed. Shared packages, selected designs
+and the server/PostgreSQL work are unchanged. See the
+[recovery record](../../../.agentic/03.product/design/plans/migration/retire-brochure-and-preview-apps.md).
 
 ## Context
 

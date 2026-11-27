@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.typography.readme
-version: 2
+version: 3
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -17,6 +17,10 @@ used_by:
 -->
 
 # Typography consumers
+
+Application retirement (2026-11-22): brochure/preview consumer examples and their
+browser results below are historical. Those apps have been removed; the shared
+APIs, catalogue data and package-level tests remain.
 
 A page can look like a different design without changing its heading hierarchy,
 paragraph content or list structure. These components keep that distinction:
@@ -103,12 +107,12 @@ resolving title size to 3.5rem and heading/body families to a system serif stack
 The eyebrow also changes from uppercase to authored case; CSS-transformed
 visible text can differ even though DOM text is unchanged. No component checks
 which design ID is active or reads JSON in the browser. See the
-[token guide](../../01.tokens/schema/README.md) for source fields and bounds.
+[token guide](../../../design-catalogue/01.tokens/schema/README.md) for source fields and bounds.
 
 Typography v2 now gives every role its own family, style, weight, tracking and
 kerning settings, as well as size/leading/spacing. Shared family defaults still
 supply the existing designs. The schema guide's
-[font-profile example](../../01.tokens/schema/README.md#font-profiles-and-role-configuration)
+[font-profile example](../../../design-catalogue/01.tokens/schema/README.md#font-profiles-and-role-configuration)
 shows how to change those values without adding arbitrary visual props.
 Profiles and fallbacks are configuration, not font downloads. Lists use the
 paragraph role's family/style/weight/tracking/kerning. The native APIs above,
@@ -161,9 +165,9 @@ get safe LayoutInputError codes: typography.level, typography.variant,
 typography.code, typography.list or typography.start. Raw content is not included
 in those errors; the application owns error presentation.
 
-[Unit/render tests](../../tests/typography.test.tsx),
-[type fixtures](../../tests/typography-types.test.tsx) and the
-[real browser consumer tests](../../../../apps/design-system-preview/tests/typography-behaviour.spec.ts)
+[Unit/render tests](../../../design-catalogue/tests/typography.test.tsx),
+[type fixtures](../../../design-catalogue/tests/typography-types.test.tsx) and the
+real browser consumer tests (retired app example)
 exercise those contracts. The first consumer is a specimen, not an exclusive
 application API. Colours are inherited, system fonts require no downloads, and
 theme modes, Markdown, rich text and production preference persistence remain

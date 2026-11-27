@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.readme
-version: 8
+version: 9
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-21"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -30,12 +30,12 @@ The [capability standard](standards/capability-authoring.v1.md) and
 the first side-panel description, organised by catalogue family. It describes
 existing settings and boundaries; editor/authoring-engine migration is pending.
 
-Independent colour sources, classifications and palette experiments belong to
-[colour-catalogue](../../../packages/colour-catalogue/README.md). The composer and
-named-colour browser now live in [the design preview](../../../apps/design-system-preview/README.md),
-sharing its validated tab-session palette with the combined Showcase. Direction/theme recipes
-remain design-catalogue integrations. The [migration record](plans/migration/product-design-catalogue.md#colour-tool-extraction--2026-11-11)
-defines the compatibility boundary and focused proof.
+Independent colour sources, classifications and palette engines remain in
+[colour-catalogue](../../../packages/colour-catalogue/README.md). The previous
+catalogue preview UI has been restored; the brochure remains removed.
+Start the catalogue with `npm run design:dev`. See the
+[recovery record](plans/migration/retire-brochure-and-preview-apps.md).
+Shared rendering, catalogue data and PostgreSQL work are unchanged.
 
 Reusable height templates follow [region sizing](standards/region-sizing.v1.md)
 and its [implementation tracker](plans/implementation/region-sizing-v1.md).
@@ -43,9 +43,8 @@ and its [implementation tracker](plans/implementation/region-sizing-v1.md).
 A page should be able to change its spacing and proportions by selecting a
 design configuration while continuing to use the same React layout components.
 This area governs that separation. Runtime code belongs in
-`packages/design-system/`; authoring belongs in `packages/design-catalogue/`.
-The catalogue product hosts `apps/design-system-preview/`; Kanbien hosts
-`apps/design-system-brochure/` using its own compiled design selection.
+`packages/design-system/`; catalogue values and recipes belong in
+`packages/design-catalogue/`; authoring operations belong in an app feature.
 The first layout implementation is present; its
 automated verification and human review status are recorded in the tracker.
 
@@ -174,7 +173,7 @@ Reusable application-shell composition is governed by the
 | `standards/` | Define the durable layout and configuration promises. |
 | `plans/implementation/` | Coordinate bounded work and preserve its evidence. |
 | `packages/design-system/` | Implement tokens, generation and public React/CSS APIs. |
-| `apps/design-system-preview/` | Demonstrate the package and own inspection controls. |
+| Future authoring app under `apps/` | Edit catalogue values through the authoring feature and render them through the shared package. |
 
 For example, design one can use a 24px page gutter and design two a 40px gutter.
 Both select the same layout contract. A shared container reads the generated
@@ -188,8 +187,7 @@ remain the architectural authority. They are not migrated by this slice.
 ## Current implementation boundary
 
 Use the [package guide](../../../packages/design-catalogue/README.md) for public
-exports and token generation, the [preview guide](../../../apps/design-system-preview/README.md)
-for local start/stop and browser commands, and the
+exports and token generation, and the
 [verification wrappers](../../../scripts/03.product/design/README.md) for registered checks.
 
 The user approved a diagnostic-adoption exception for this chat session. Closed
@@ -214,8 +212,5 @@ retains the earlier audits, frozen source facts and failed model result. FontCLI
 execution, automatic intent-status rules and their commands/checks are retired.
 Those findings are history, not assessment prerequisites.
 
-The anonymous-comparison page has been removed. Its
-[frozen data helpers](../../../apps/design-system-preview/src/calibration/README.md)
-remain for legacy exports; existing browser-local responses are untouched.
-Neither those responses nor the retired page are required recommendation inputs
-or evidence of independent accuracy.
+The catalogue preview pages are restored from the saved source. Previous
+browser evidence remains historical until its relevant tests are rerun.

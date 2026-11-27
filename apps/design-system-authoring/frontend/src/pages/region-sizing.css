@@ -1,0 +1,32 @@
+.region-lab-controls {display:grid;gap:1.1rem;min-inline-size:0;margin:0;padding:.75rem;border:1px solid var(--ds-colour-border-control);}
+.region-lab-controls label {display:grid;gap:.4rem;font-size:.85rem;min-inline-size:0;}
+.region-lab-controls input[type=range] {inline-size:100%;}
+.region-lab-controls .region-check {display:flex;align-items:center;gap:.5rem;}
+.region-lab-controls output {font-size:.8rem;color:var(--ds-colour-text-secondary);}
+.region-lab-frame {display:block;border:0;background:var(--ds-colour-surface-raised);inline-size:100%;block-size:100%;margin:0;padding:0;}
+.region-lab-frame--simulated {inline-size:min(100%,var(--region-lab-width));block-size:var(--region-lab-height);}
+.region-lab-metrics {display:block;margin-block:1rem;font-size:.8rem;line-height:1.6;color:var(--ds-colour-text-primary);overflow-wrap:anywhere;}
+.region-frame {min-block-size:100svh;color:var(--ds-colour-text-primary);background:var(--ds-colour-surface-raised);font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere;}
+.region-frame * {box-sizing:border-box;}
+.region-frame--fill {block-size:100svh;min-block-size:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;}
+.region-frame>header,.region-frame>footer {padding:.5rem 1rem;background:var(--ds-colour-surface-section);font-size:.8rem;}
+.region-frame .ds-region {display:flex;flex-direction:column;background:var(--ds-colour-surface-page);outline:1px dashed var(--ds-colour-border-control);outline-offset:-1px;}
+.region-content {display:flex;flex-direction:column;flex:1;padding-inline:0;min-inline-size:0;}
+.region-grid {display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-inline-size:0;}
+.region-grid .specimen-assembly {position:relative;display:flex;flex-direction:column;}
+.region-grid .specimen-frame,
+.region-grid .specimen-frame>.ds-design,
+.region-grid .specimen-frame>.ds-design>.ds-page-shell,
+.region-grid .specimen-frame>.ds-design>.ds-page-shell>.ds-page-content,
+.region-grid .specimen-frame>.ds-design>.ds-page-shell>.ds-page-content>.ds-grid-frame {display:flex;flex-direction:column;flex:1;}
+.region-grid .ds-grid {flex:1;grid-auto-rows:minmax(min-content,1fr);}
+.region-frame .specimen-frame {inline-size:min(100%,var(--preview-width));padding-block:0;outline:none;}
+.region-grid .specimen-measurements {position:absolute;inset-inline-end:0;inset-block-end:0;margin:0;pointer-events:none;background:var(--ds-colour-surface-raised);}
+.region-frame .specimen-measurements,.region-nested {font-size:.8rem;overflow-wrap:anywhere;}
+.region-frame .specimen-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.region-content .region-sr-only {position:absolute;inset:0 auto auto 0;inline-size:1px;block-size:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.region-content h1 {font-size:1.25rem;line-height:1.3;margin:0 0 .5rem;}
+.region-content p {margin-block:.5rem 1rem;}
+.region-content a {color:var(--ds-colour-text-link);}
+.region-frame--enlarged .region-content {font-size:2em;}
+.layout-view-control {display:grid;gap:.4rem;font-size:.85rem;margin-block:1rem 1.5rem;}
