@@ -29,6 +29,34 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov27 protected wrap state: source correction checkpoint
+  5045a86711089c868b1f0b52fa16f4a5eec09983 and bookkeeping47520b35462c8bb8cfd9b857cf1116a7ede71017
+  are durable on the existing rehearsal branch. Normal exact-task staged gate
+  passed. Latest package check passed; colour browser failed four of eleven
+  cases: two timeouts and two remaining landmark scans. This is not a passing
+  full preflight, qualified correction, applied merge or completed goal. Broader
+  pre-existing legacy UI proof migration awaits the user's explicit scope
+  choice; no additional legacy suite migration has started. No check is waived.
+  Source-only export outside temporary storage:
+  /home/owner/projects/.chat-preservation/design-system-main-refresh-source-proof.UKRXeK/rehearsal-corrections-source-only-v3.zip.
+  SHA2560a87ce85b35d1f280808283cb8a994f2e078910c05eab5001b8cab19ce1735a1,
+  29,663,800bytes. CRC and all31 exact file bytes/modes matched the clean47520b35
+  rehearsal tree relative to b889fef4 before adding this receipt. It is a source
+  preservation copy, not a database backup. Prior archives remain untouched.
+  Final safe package/browser/gate reports are copied beside it as
+  wrap-package-5045a867.json, wrap-colour-browser-5045a867-failed.json and
+  wrap-staged-gate-5045a867.log. These reports retain failure, not success claims.
+  Source scripts added/removed/moved in this correction batch:0/0/0; two existing
+  final-handoff consumers extended, no new registered check/scheduler. Existing
+  package and maintenance/readiness proof passed; total verification has greatly
+  exceeded the intended bounded budget and no delivery-speed claim is made.
+  Active branch remains clean ebb32d13, Design One source settings keep their
+  recorded6cabba94 hash, and preview5194 remains running. No merge application,
+  push, main promotion, saved/published design write, replacement preview DB,
+  rehearsal cleanup or archive deletion occurred. No verification process remains
+  running. Resume from this checkpoint and the pending scope decision, not a
+  fresh rehearsal or another open-ended harness cleanup.
+
 - Nov27 scope decision requested: git diff confirms typography-session.spec.ts
   and showcase.spec.ts are identical on active ebb32d13 and rehearsal ca83bdaa.
   Active source already lacked the old local colour Save button those retained
