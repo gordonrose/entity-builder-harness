@@ -70,12 +70,12 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
   const base=composerToneBase(treatments[theme][role]),next={...treatments[theme]};
   if(steps===0){if(base==='default')delete next[role];else next[role]=base;}
   else next[role]={kind:'tone',base,steps} satisfies ComposerToneTreatment;
-  try{resolveComposerPreview(primary,secondary,accent,theme,next,neutral);setTreatments(previous=>({...previous,[theme]:next}));setNotice(`${role}: ${steps===0?'original tone restored':`${Math.abs(steps)} step${Math.abs(steps)===1?'':'s'} ${steps>0?'lighter':'darker'}`}. Live preview updated; Save colours to retain it.`);}
+  try{resolveComposerPreview(primary,secondary,accent,theme,next,neutral);changed.current=true;setTreatments(previous=>({...previous,[theme]:next}));setNotice(`${role}: ${steps===0?'original tone restored':`${Math.abs(steps)} step${Math.abs(steps)===1?'':'s'} ${steps>0?'lighter':'darker'}`}. Live preview updated; Save colours to retain it.`);}
   catch{setNotice('That tone cannot be applied with the current contrast and theme limits. Your colours are unchanged.');}
  };
  const validateAnchors=(p:string,s:string,a:string,n:HexColour|undefined=neutral)=>{for(const selectedTheme of ['light','dark','desert'] as const)resolveComposerPreview(p,s,a,selectedTheme,treatments[selectedTheme],n);};
  const applyNeutral=()=>{changed.current=true;try{const value=neutralDraft.trim(),next=hexColour(value.startsWith('#')?value:'#'+value);try{validateAnchors(primary,secondary,accent,next);}catch{setError('This Neutral conflicts with a tone adjustment. Restore the affected original tone first.');return;}setNeutral(next);setNeutralDraft(next);setError('');setNotice('Neutral applied to page/raised surfaces, reading text and control edges. Save colours to retain it.');}catch{setError('Enter a six-digit HEX colour, for example #808080.');}};
- const clearNeutral=()=>{try{for(const selectedTheme of ['light','dark','desert'] as const)resolveComposerPreview(primary,secondary,accent,selectedTheme,treatments[selectedTheme]);setNeutral(undefined);setNeutralDraft('#808080');setError('');setNotice('Theme Neutral defaults restored.');}catch{setError('Restore the affected tone adjustments before returning to theme Neutral defaults.');}};
+ const clearNeutral=()=>{try{for(const selectedTheme of ['light','dark','desert'] as const)resolveComposerPreview(primary,secondary,accent,selectedTheme,treatments[selectedTheme]);changed.current=true;setNeutral(undefined);setNeutralDraft('#808080');setError('');setNotice('Theme Neutral defaults restored.');}catch{setError('Restore the affected tone adjustments before returning to theme Neutral defaults.');}};
  const applyPrimary=()=>{changed.current=true;try{
   const next=hexColour(draft.trim().startsWith('#')?draft.trim():'#'+draft.trim());
   try{validateAnchors(next,secondary,accent);}catch{setError('This colour conflicts with a saved tone adjustment. Restore the affected role’s original tone before changing the source.');return;}
@@ -91,7 +91,7 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
  const sourceName=recipeRole?(neutral&&(recipeRole==='surface.page'||recipeRole==='surface.raised')?'neutral':composerRoleSources[recipeRole]):null;
  return <AuthoringPageLayout id="colour" title="Colour composer" settingsOpen={open} onSettingsOpenChange={value=>{if(!value)setPanel(null);setOpen(value);}}
   settingsTitle={activeRole??(panel?panel[0]!.toUpperCase()+panel.slice(1)+' settings':'Colour settings')}
-  menu={<><ColourViewNavigation/><MenuSection title="Applied colours">{composerGroups.map(group=><Link key={group.id} className="ds-menu-link" href={'#composer-group-'+group.id}>{group.title}</Link>)}</MenuSection></>}
+  menu={<><ColourViewNavigation/><MenuSection title="Browse applied colours">{composerGroups.map(group=><Link key={group.id} className="ds-menu-link" href={'#composer-group-'+group.id}>{group.title}</Link>)}</MenuSection></>}
   settings={<div className="colour-composer"><div className="colour-settings-content">{panel?activeRole?<section id="composer-relationship-panel" className="composer-panel-content" aria-labelledby="composer-role-title" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();closePanel();}}}>
    <div className="composer-panel-heading"><h2 id="composer-role-title" ref={roleHeading} tabIndex={-1}>{activeRole}</h2><button type="button" onClick={closePanel} aria-label="Back to colour settings">Back to colour settings</button></div>
    <p>Source: <strong>{sourceName??'Resolved theme assignment'}</strong> <code>{sourceName?anchorValues[sourceName]:toneScales[activeRole].original}</code></p>

@@ -60,8 +60,8 @@ export function ColourRelationshipPanel({stage,primary,secondary,selected,option
     const adjustment=candidate.gamutReduced||candidate.bounded?'Adjusted to sRGB':'';
     return <button type="button" key={candidate.hex} aria-label={`Use ${stage} ${candidate.hex} ${contrastLabel}${adjustment?' '+adjustment:''}`} aria-pressed={selected===candidate.hex} onClick={()=>onSelect(candidate.hex)}>
     <span className="composer-candidate-colour" style={{backgroundColor:candidate.hex}} aria-hidden="true"/>
-    <strong>{candidate.hex}</strong><small>{contrastLabel}</small>
-    {adjustment&&<small>{adjustment}</small>}
+    <strong>{candidate.hex}</strong>{' '}<small>{contrastLabel}</small>
+    {adjustment&&<>{' '}<small>{adjustment}</small></>}
    </button>;})}
   </div>
   <details><summary>How relationships work</summary><p>Named relationships use the OKLCH hue wheel, not a paint-mixing wheel. Clockwise and anticlockwise offer the two alternatives for nearby, split-complementary and triadic relationships. Flexibility determines how closely candidates follow those relationships; Any hue removes the hue restriction. Lightness is 0–1. Chroma samples 65%, 100% and 135% of the requested multiplier; colours outside sRGB lose chroma. Filters use the final HEX values.</p><p>Accent candidates must satisfy both relationships, both contrast filters and separation from both anchors. These rules may produce no results. Near-neutral candidates are excluded because their hue is not meaningful.</p><p>Contrast here compares swatches, not proposed text roles. The specimen validates text roles separately. Geometric compatibility is not a guarantee of visual harmony.</p></details>

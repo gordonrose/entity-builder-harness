@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.main-refresh.classify-refresh-readiness
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-06-17"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: main-refresh
 #   disciplines:
@@ -83,8 +83,12 @@ fi
 
 SESSION_ID=""
 LOG_FILE=""
+SESSION_BRANCH="$BRANCH"
+case "$BRANCH" in
+  agentic/preflight/*) SESSION_BRANCH="$(chat_commit_owner_branch "$BRANCH")" || blocked "refresh-rehearsal-owner-unverified" ;;
+esac
 
-if SESSION_ID="$(chat_session_id_from_branch "$BRANCH")"; then
+if SESSION_ID="$(chat_session_id_from_branch "$SESSION_BRANCH")"; then
   if ! LOG_FILE="$(chat_log_file_for_session "$SESSION_ID" 2>/dev/null)"; then
     blocked "refresh-session-lookup-failed"
   fi

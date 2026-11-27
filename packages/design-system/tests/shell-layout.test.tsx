@@ -7,6 +7,7 @@ const slots=Object.fromEntries(["title-bar","navigation-start","primary-panel","
 test('shell scroll allocations consume major content and minor navigation treatments',()=>{
  const html=renderToStaticMarkup(<DesignProvider registry={registry}><ApplicationShell shell="workspace" slots={slots}/></DesignProvider>);
  assert.match(html,/class="ds-shell-body ds-scrollbar--major"/);
+ assert.match(html,/role="region" aria-label="Shell content"/);
  assert.match(html,/data-shell-slot="main"[^>]*class="ds-shell-region ds-scrollbar--major"/);
  for(const slot of ['navigation-start','primary-panel'])assert.match(html,new RegExp('data-shell-slot="'+slot+'"[^>]*class="ds-shell-region ds-scrollbar--minor"'));
  assert.match(html,/data-shell-slot="title-bar" class="ds-shell-bar ds-scrollbar--minor"/);

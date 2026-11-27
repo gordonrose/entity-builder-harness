@@ -4,6 +4,14 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {SidePanel,SidePanelLayout,SurfacesScope,defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,shellPanelWidths,resolveShellLayout,shadowPresets} from '../index.js';
 import {sidePanelShell,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
 import {sidePanelShell as contractPanelShell,panelPresentation as contractPanelPresentation,panelBorderVariables,panelFrameBorderVariables} from '@kanbien/design-system-contracts/panel';
+test('nested panel layouts leave content landmarks to their supplied content',()=>{
+ const html=renderToStaticMarkup(<SidePanelLayout open title="Menu" onOpenChange={()=>{}} panel={<nav aria-label="Page menu"/>}><SidePanelLayout open title="Settings" onOpenChange={()=>{}} panel={<p>Settings fields</p>}><main>Page content</main></SidePanelLayout></SidePanelLayout>);
+ assert.equal((html.match(/role="group" aria-label="Shell content"/g)??[]).length,2);
+ assert.doesNotMatch(html,/role="region" aria-label="Shell content"/);
+ assert.doesNotMatch(html,/role="group" aria-label="Shell content" tabindex="0"/);
+ assert.doesNotMatch(html,/<section[^>]*data-shell-slot="main"/);
+ assert.match(html,/<main>Page content<\/main>/);
+});
 test('panel rendering forwards contract presentation without copying defaults',()=>{
  assert.equal(sidePanelShell,contractPanelShell);assert.equal(panelPresentation,contractPanelPresentation);
  assert.deepEqual(panelBorderVariables(false),{'--ds-surface-border-width':'0px'});

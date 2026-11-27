@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-27T06:51:07Z
-latest_commit_sha: 978214dd772850096309c5f669ad213ba46e7809
-chat_duration: 2320408s (26:20:33:28)
+latest_commit_at_utc: 2026-11-27T17:04:48Z
+latest_commit_sha: ca83bdaa
+chat_duration: 2357229s (27:06:47:09)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -28,6 +28,79 @@ estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICI
 Analyse the Kanbien design system and plan scalable CSS and JavaScript design-system harness work
 
 ## Session Log
+
+- Nov27 scope decision requested: git diff confirms typography-session.spec.ts
+  and showcase.spec.ts are identical on active ebb32d13 and rehearsal ca83bdaa.
+  Active source already lacked the old local colour Save button those retained
+  scenarios require. This is pre-existing UI proof debt, not a main-merge
+  regression. User was asked whether to stop at a protected unapplied checkpoint
+  or explicitly continue the broader legacy browser-test migration. Do not
+  silently broaden that work or apply a failing preflight while awaiting choice.
+  Finish the bounded current colour/panel correction independently. Its final
+  caller review additionally corrects Showcase's template-versus-working-settings
+  reference; proof reads actual painted heading variables rather than multiple
+  navigation scope markers. Content-owned wrapper groups retain no redundant
+  focus stop outside the supplied landmarks. Existing layout-package and three
+  maintenance/readiness/refresh registered checks passed before those last
+  bounded changes; final affected proof remains pending, not called preflight.
+  Latest remote-main inspection still identifies2220763a974580eb37d3c14f7e38075a4a9e47c7.
+
+- Nov27 approved rehearsal-owner repair final consumer reconciliation: the
+  existing readiness classifier and bookkeeping checkpoint also use the same
+  verified commit owner, rather than failing after the correction commit has
+  been recorded. Ordinary non-rehearsal classification is unchanged; checkpoint
+  still refuses every other staged/dirty path and retains its dry-run/effect
+  checks. These are existing library consumers, roles and execution lanes,
+  not new admissions, permissions, registries or checks. Existing owner and
+  maintenance regressions plus actual rehearsal dry-run/refusal establish the
+  connected final handoff. No source-helper predicate or authority is widened.
+
+- Nov27 final colour correction source review: reused canonical colour resolver,
+  public authoring HTTP shapes, existing dirty-state update and content-owned
+  panel rendering. No new runtime definition, token, API, check or script file.
+  Eleven browser cases remain, using current controls rather than removed local
+  Save/reset/navigation controls; working-draft retention explicitly replaces
+  the removed reset interaction. Existing selected treatments, not raw anchor
+  HEX equality, govern painted roles; source selection is separately asserted.
+  Scoped Showcase queries distinguish its content from the navigation scopes.
+  Missing-dirty flags are rejected by actual Save/reload and cleared-draft
+  reload assertions. Panel regression rejects wrapper regions around supplied
+  main content, while the ordinary-shell assertion preserves its region. The
+  browser's Axe scans remain unfiltered. Reviewed runtime paths are both colour
+  page/panel components and existing ApplicationShell/SidePanel renderers;
+  existing diagnostic review hashes/status/debt and proving check references
+  are reconciled, not marked fully adopted. No actual DB/API was initialized or
+  written; all tested PUTs terminate in per-test in-memory routes. Final focused
+  order: package compilation/tests before browser execution to keep generated
+  inputs stable, then complete affected integration with matching receipt reuse.
+
+- Nov27 colour browser evidence: the first attempt failed before UI execution
+  because Chromium libraries were absent. Reused the recorded process-local
+  approach, unpacking three verified distro packages under
+  /var/tmp/design-refresh-browser-libs.f4w6au, without system installation.
+  The second run exercised all eleven cases and found actual missing change
+  flags for tone edits/Neutral clearing, nested/duplicate landmarks in panel
+  composition, and stale raw-source-equals-painted-role expectations. Correct
+  only those owners: mark validated edits dirty; apply the existing internal
+  contentOwnsSemantics option consistently to shell/body/main and mobile
+  top-push containers; give menu/content landmarks distinct names. Ordinary
+  ApplicationShell semantics remain unchanged. Existing panel/shell tests
+  assert default preservation and reject nested wrapper landmarks; full Axe
+  checks remain enabled. Tests compare treated paint with the existing canonical
+  resolver and separately assert the selected source HEX, rather than bypassing
+  the design system's selected treatments. No schema/token/permission changes.
+
+- Nov27 bounded colour browser correction inventory: existing colour composer
+  and colour-session browser tests still drive removed native navigation and
+  local Save/reset controls. Update those consumers to the governed dropdowns,
+  actual global Save and page navigation; retain palette persistence, theme
+  isolation, invalid-input, focus, candidate/filter and accessibility assertions.
+  Reuse the existing authoring HTTP contract in a per-test in-memory fixture
+  shared by these two files; do not contact a real authoring backend. The only
+  runtime edit is explicit spacing between candidate HEX/contrast/adjustment
+  text in ColourRelationshipPanel, matching its accessible name. Existing
+  design-colour-browser is the proving check; no new check or product feature.
+  Public diagnostic meanings and saved/published design data are unchanged.
 
 - Nov27 narrow repair self-review: inspected all five changed runtime shell
   consumers, existing worktree helper and public preparation/refresh owners.
@@ -6701,6 +6774,17 @@ Mode: deterministic
 
 Action: Preserved every activity entry and context/retention marker from both sides. Earlier stopped audit history precedes later manual resolutions. Product source is unchanged. Incorporates active bookkeeping ebb32d13 after verified main/ownership merge 489057e2.
 
+
+### 2026-11-27T17:04:48Z - Commit recorded
+
+Commit: `ca83bdaa`
+
+Message: Repair rehearsed refresh ownership and merged design verification
+
+Summary: Approved rehearsal-only correction batch; registered focused checks 7/7 passed in 417.966s and full staged preparation passed. Active branch and saved/published design data untouched. Browser proof and final integration/application remain pending.
+
+ADR impact: Covered by existing refresh and source-ownership decisions; no new product contract.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -6733,6 +6817,13 @@ Action: Preserved every activity entry and context/retention marker from both si
   Message: Checkpoint governed design-system catalogue and runtime work
   Summary: Preserved the approved 608-path accumulated design-system work plus reviewed diagnostic coverage and bounded verification corrections. Final registered focused proof: 8/8 passed. Mandatory staged gate: preparation matched, 40 passed, 128 correctly deferred to later boundaries; 29 exact results reused and 11 executed in 199.920 seconds. Narrow log-only preparation had replaced the full preparation record; corrected by complete explicit-path preparation before the successful gate. No check waived, no saved/published design data changed; main refresh still pending.
   ADR impact: Existing design decisions retain their recorded ADR disposition; this checkpoint adds no new architecture decision.
+
+
+- Commit: `ca83bdaa`
+  Time UTC: 2026-11-27T17:04:48Z
+  Message: Repair rehearsed refresh ownership and merged design verification
+  Summary: Approved rehearsal-only correction batch; registered focused checks 7/7 passed in 417.966s and full staged preparation passed. Active branch and saved/published design data untouched. Browser proof and final integration/application remain pending.
+  ADR impact: Covered by existing refresh and source-ownership decisions; no new product contract.
 
 ## Main Refresh Conflicts
 
@@ -7547,9 +7638,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-27T06:51:07Z
-Latest commit SHA: 978214dd772850096309c5f669ad213ba46e7809
-Chat duration: 2320408s (26:20:33:28)
+Latest commit at UTC: 2026-11-27T17:04:48Z
+Latest commit SHA: ca83bdaa
+Chat duration: 2357229s (27:06:47:09)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE

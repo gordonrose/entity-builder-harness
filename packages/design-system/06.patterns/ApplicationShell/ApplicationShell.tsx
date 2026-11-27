@@ -38,13 +38,13 @@ export function ShellLayoutView({policy:raw,shell,slots,className,contentOwnsSem
   }
   return <ScrollLayoutScope roots={scrollRoots}><div {...props} data-ds-shell={shell} data-shell-layout-version={v4?4:scale===4?3:scale===2?2:1} data-shell-scroll-boundary={policy.scrollBoundary} style={policy.scrollBoundary!==undefined?scrollBoundaryVariables(null) as CSSProperties:undefined} className={["ds-shell",className].filter(Boolean).join(" ")}>
     <div className="ds-shell-top">{bar("title-bar")}{bar("sub-navigation")}</div>
-    <HeightLayoutScope root={body}><div ref={body} className="ds-shell-body ds-scrollbar--major" role="region" aria-label="Shell content" tabIndex={0} data-shell-breakpoint={breakpoint}>
+    <HeightLayoutScope root={body}><div ref={body} className="ds-shell-body ds-scrollbar--major" role={contentOwnsSemantics?'group':'region'} aria-label="Shell content" tabIndex={contentOwnsSemantics?undefined:0} data-shell-breakpoint={breakpoint}>
       {order.map(slot=>{
         const side=slot==="main"?null:policy.sides[slot as ShellSideSlot]!,place=placements[slot]!;
-        const ownsSide=contentOwnsSemantics&&slot!=="main";
-        const Tag=slot==="main"?"section":ownsSide?"div":slot.startsWith("navigation-")||slot.startsWith("toolbar-")?"nav":"aside";
+        const ownsContent=contentOwnsSemantics;
+        const Tag=ownsContent?"div":slot==="main"?"section":slot.startsWith("navigation-")||slot.startsWith("toolbar-")?"nav":"aside";
         return <Tag key={slot} ref={slot==='main'?node=>{main.current=node;}:undefined} data-shell-slot={slot} data-shell-mode={side?.mode??shellMainMode} data-shell-side={side?.side} data-shell-placement={side?.overlayPlacement}
-          className={'ds-shell-region ds-scrollbar--'+(slot==='main'?'major':'minor')} aria-label={ownsSide?undefined:slots[slot]!.label} tabIndex={ownsSide||slot==='main'&&policy.scrollBoundary!==undefined?undefined:0} data-scroll-boundary-owner={slot==='main'&&policy.scrollBoundary!==undefined?'true':undefined}
+          className={'ds-shell-region ds-scrollbar--'+(slot==='main'?'major':'minor')} aria-label={ownsContent?undefined:slots[slot]!.label} tabIndex={ownsContent||slot==='main'&&policy.scrollBoundary!==undefined?undefined:0} data-scroll-boundary-owner={slot==='main'&&policy.scrollBoundary!==undefined?'true':undefined}
           style={placementVariables[slot] as CSSProperties}>
           {slot==='main'&&policy.scrollBoundary!==undefined?<ShellMainScrollRegion boundary={policy.scrollBoundary} label={slots[slot]!.label}>{slots[slot]!.content}</ShellMainScrollRegion>:slots[slot]!.content}
         </Tag>;

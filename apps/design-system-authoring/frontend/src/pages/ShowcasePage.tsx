@@ -24,17 +24,17 @@ import {usePreviewFields} from '../inspection/usePreviewFields';
 import {ProjectForm} from '../specimens/ProjectForm';
 import './fields.css';
 export function ShowcasePage(){
- const {registry,design,selectDesign,notice:designNotice,template}=usePreviewDesign();
- const imported=useDesignSettings(),productTemplate=!!template&&imported?.origin==='product';
+ const {registry,design,selectDesign,notice:designNotice}=usePreviewDesign();
+ const imported=useDesignSettings(),productTemplate=imported?.origin==='product';
  const saveScope=previewSaveScope(imported);
  const actions=usePreviewActions(registry.productId,design),shadows=usePreviewShadows(registry.productId,design);
  const fields=usePreviewFields();
  const notes=useRef<HTMLTextAreaElement>(null),[noteMessage,setNoteMessage]=useState('');
  const [open,setOpen]=useState(true),[directionId,setDirection]=useState("neutral"),[variant,setVariant]=useState("campaign"),[pairingChoice,setPairing]=useState("neutral"),[recipeId,setRecipe]=useState("neutral--slate-copper"),[primary,setPrimary]=useState<HexColour>("#2563EB"),[secondary,setSecondary]=useState<HexColour|null>(null);
  const saved=useMemo(()=>{
-  const session=loadSessionColours(browserSession(),registry.productId,design,saveScope),source=productTemplate?template.authoring.colours:null;
-  return {...session,value:session.value??(source?validateSessionColours({schema:'kanbien.preview-colours/v1',productId:registry.productId,designId:design,...source,theme:template!.colours?.selection.theme??'light'},registry.productId,design):null),template:!session.value&&!!source};
- },[registry.productId,design,productTemplate,template,saveScope]);
+  const session=loadSessionColours(browserSession(),registry.productId,design,saveScope),source=productTemplate?imported.settings.authoring.colours:null;
+  return {...session,value:session.value??(source?validateSessionColours({schema:'kanbien.preview-colours/v1',productId:registry.productId,designId:design,...source,theme:imported!.settings.colours?.selection.theme??'light'},registry.productId,design):null),template:!session.value&&!!source};
+ },[registry.productId,design,productTemplate,imported?.settings,saveScope]);
  useEffect(()=>{setPairing(imported?.settings.authoring.calibration??'neutral');},[design,imported?.settings.id]);
  const [catalogueOverride,setCatalogueOverride]=useState(false),[localPrimary,setLocalPrimary]=useState<HexColour|null>(null);
  const sessionActive=!!saved.value&&!catalogueOverride;
