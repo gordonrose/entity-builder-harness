@@ -1,4 +1,5 @@
-import {test, expect} from "@playwright/test";
+import {openDesign,selectChoice} from './fixtures/design-authoring';
+import {test, expect} from "./fixtures/design-authoring";
 import AxeBuilder from "@axe-core/playwright";
 import {readFileSync, writeFileSync} from "node:fs";
 import {contrastRatio} from "@kanbien/design-system/colour";
@@ -9,12 +10,12 @@ const index = JSON.parse(readFileSync(new URL("../../../../packages/colour-catal
 
 test("complete collection: cumulative scrolling, category/search and sidebar retention", async ({page}) => {
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/colour/named-colours");
-  await expect(page.getByRole("heading", {name: "Named colours", exact: true})).toBeVisible();
+  await openDesign(page,"/colour/named-colours");
+  await expect(page.getByRole("heading", {name: "Named colours", exact: true, level: 1})).toBeVisible();
   const cards = page.locator(".named-colour-card");
   await expect(cards).toHaveCount(96);
   await expect(page.getByRole("status", {name:"Colour results"})).toContainText("32,004 colours");
-  await expect(page.getByRole("combobox",{name:"Preview page",exact:true})).toHaveValue("/colour/named-colours");
+  await expect(page.getByRole('link',{name:'Named colours',exact:true})).toHaveAttribute('aria-current','page');
   const first = await cards.first().textContent();
   await page.locator(".named-colour-load-more").scrollIntoViewIfNeeded();
   await expect(cards).toHaveCount(192);
@@ -35,13 +36,13 @@ test("complete collection: cumulative scrolling, category/search and sidebar ret
   await expect(search).toHaveValue("#ff0000");
   await search.fill("not-a-real-colour-12345"); await expect(cards).toHaveCount(0); await expect(page.getByText("No colours match these filters.", {exact: false})).toBeVisible();
   await expect(page.getByRole("button", {name: "Load more colours", exact: true})).toBeDisabled();
-  await page.getByRole("combobox", {name: "Preview page", exact: true}).selectOption('/colour');
+  await page.getByRole('link',{name:'Colour composer',exact:true}).click();
   await expect(page.getByRole("heading", {name: "Build a colour relationship", exact: true})).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test("tone filters use stored scores, combine with category/search and sort by perceptual lightness", async ({page}) => {
-  await page.goto("/colour/named-colours");
+  await openDesign(page,"/colour/named-colours");
   const cards=page.locator(".named-colour-card"),tone=page.getByRole("combobox",{name:"Colour tone",exact:true});
   await expect(cards).toHaveCount(96);
   for(const id of ['pastel','neon','jewel','earth']){
@@ -51,7 +52,7 @@ test("tone filters use stored scores, combine with category/search and sort by p
     await expect(cards.locator('h2')).toHaveText(expected.slice(0,96).map(c=>c.name));
   }
   await tone.selectOption('pastel');
-  await page.getByRole('combobox',{name:'Colour category',exact:true}).selectOption('pink');
+  await selectChoice(page,'Colour category','pink');
   await page.getByRole('searchbox',{name:'Search name or HEX',exact:true}).fill('pink');
   const expected=index.colours.filter(c=>c.tone.pastel!>=.5&&c.category==='pink'&&c.name.toLowerCase().includes('pink'));
   for(const order of ['darkest','lightest','catalogue']){
@@ -61,7 +62,7 @@ test("tone filters use stored scores, combine with category/search and sort by p
     await expect(cards.locator('h2')).toHaveText(sorted.slice(0,96).map(c=>c.name));
   }
   await tone.selectOption('all');
-  await page.getByRole('combobox',{name:'Colour category',exact:true}).selectOption('all');
+  await selectChoice(page,'Colour category','all');
   await page.getByRole('searchbox',{name:'Search name or HEX',exact:true}).fill('');
   for(const order of ['darkest','lightest']){
     await page.getByRole('combobox',{name:'Sort colours',exact:true}).selectOption(order);
@@ -72,13 +73,13 @@ test("tone filters use stored scores, combine with category/search and sort by p
 
 test("keyboard Load more works without IntersectionObserver and stops at the final partial batch", async ({page}) => {
   await page.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:undefined});});
-  await page.goto('/colour/named-colours');
+  await openDesign(page,'/colour/named-colours');
   const cards=page.locator('.named-colour-card'),button=page.getByRole('button',{name:'Load more colours',exact:true});
   await expect(cards).toHaveCount(96);
   await button.focus();await page.keyboard.press('Enter');
   await expect(cards).toHaveCount(192);await expect(button).toBeFocused();
   // Black has147 entries: exercise the short final batch and reset after loading.
-  await page.getByRole('combobox',{name:'Colour category',exact:true}).selectOption('black');
+  await selectChoice(page,'Colour category','black');
   await expect(cards).toHaveCount(96);
   await button.focus();await page.keyboard.press('Enter');
   await expect(cards).toHaveCount(index.colours.filter(c=>c.category==='black').length);
@@ -86,7 +87,7 @@ test("keyboard Load more works without IntersectionObserver and stops at the fin
 });
 
 test("complete enriched JSON download remains separate from the compact card index", async ({page}) => {
-  await page.goto("/colour/named-colours");
+  await openDesign(page,"/colour/named-colours");
   const url = await page.getByRole("link", {name: "Download complete JSON"}).getAttribute("href");
   expect(url).not.toContain('named-colours-index');
   const response = await page.request.get(url!); expect(response.ok()).toBe(true);
@@ -98,7 +99,7 @@ test("complete enriched JSON download remains separate from the compact card ind
 
 test("HEX copy supports click and keyboard, and explains denied or unavailable clipboard access", async ({page, context}) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
-  await page.goto('/colour/named-colours');
+  await openDesign(page,'/colour/named-colours');
   await page.getByRole('searchbox',{name:'Search name or HEX'}).fill('#ff0000');
   const copy=page.getByRole('button',{name:'Copy #ff0000 for Red',exact:true});
   await copy.click();
@@ -117,7 +118,7 @@ test("HEX copy supports click and keyboard, and explains denied or unavailable c
 });
 
 test("HEX sits on each swatch with the higher WCAG black or white contrast through hover and focus", async ({page}, info) => {
-  await page.goto('/colour/named-colours');
+  await openDesign(page,'/colour/named-colours');
   const search = page.getByRole('searchbox', {name: 'Search name or HEX', exact: true});
   const fixtures = [
     {hex: '#ffffff', ink: '#000000'}, {hex: '#000000', ink: '#ffffff'},
@@ -169,12 +170,12 @@ test("HEX sits on each swatch with the higher WCAG black or white contrast throu
 test("failed asset request can retry without losing filters; source remains local", async ({page}) => {
   let requests = 0, unavailable = true;
   await page.route("**/*named-colours-index.json*", async route => {
-    if (route.request().resourceType() !== "fetch") return route.continue();
+    if (route.request().resourceType() !== "fetch") return route.fallback();
     requests++;
     if (unavailable) return route.fulfill({status: 503, body: "Unavailable"});
-    return route.continue();
+    return route.fallback();
   });
-  await page.goto("/colour/named-colours");
+  await openDesign(page,"/colour/named-colours");
   await expect(page.getByRole("alert")).toContainText("could not be loaded");
   await page.getByRole("searchbox", {name: "Search name or HEX"}).fill("#ffffff");
   const failedRequests = requests; expect(failedRequests).toBeGreaterThanOrEqual(1); unavailable = false;
@@ -185,15 +186,13 @@ test("failed asset request can retry without losing filters; source remains loca
 });
 
 test("keyboard, swatch-independent text and narrow enlarged reflow remain usable", async ({page}, info) => {
-  await page.goto("/colour/named-colours"); await expect(page.locator(".named-colour-card")).toHaveCount(96);
-  await page.keyboard.press("Tab"); await expect(page.getByRole("link", {name: "Skip to named colours"})).toBeFocused();
-  await page.keyboard.press("Enter"); await expect(page.getByRole("main")).toBeFocused();
+  await openDesign(page,"/colour/named-colours"); await expect(page.locator(".named-colour-card")).toHaveCount(96);
+  await page.getByRole('main').focus();await expect(page.getByRole('main')).toBeFocused();await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:/^Copy /}).first()).toBeFocused();
   await page.screenshot({path: info.outputPath("desktop.png"), fullPage: false});
-  await page.getByRole("searchbox", {name: "Search name or HEX"}).fill("white");
+  await page.getByRole("searchbox", {name: "Search name or HEX"}).fill("white");await page.getByRole('button',{name:'Hide menu',exact:true}).click();await page.getByRole('button',{name:'Hide settings',exact:true}).click();
   await page.setViewportSize({width: 320, height: 1000});
   await page.addStyleTag({content: "html{font-size:200%!important}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-block-end:2em!important}"});
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
-  await page.getByRole("button", {name: "Hide settings", exact: true}).click();
   await page.screenshot({path: info.outputPath("mobile.png"), fullPage: false});
   const scan = await new AxeBuilder({page}).analyze(); writeFileSync(info.outputPath("axe.json"), JSON.stringify(scan, null, 2));
   expect(scan.violations).toEqual([]);

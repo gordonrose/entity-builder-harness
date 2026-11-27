@@ -29,6 +29,259 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov27 23:06 UTC, remaining browser feedback and next bounded correction:
+  51-case sequential run completed40 passed/11 failed in11.1m. Migrated native
+  disclosure/view controls, real mobile menu dismissal, current H1/action
+  selectors and oversized-element screenshot capture. Focused follow-up passed
+  eight cases; five remain. Colourway paint expectations must preserve explicit
+  saved Actions role overrides, rather than assume retired raw-colour links.
+  All raw palette-variable assertions remain required. Two Showcase failures
+  establish real2px main overflow: 192px enlarged card padding in a190px grid
+  allocation, not document overflow. Next change owns this in existing
+  contracts/src/design/styles/page-layout.ts, its generated PageLayout.css and
+  existing page-layout.test.tsx. Reuse shared xs breakpoint and content-gap
+  spacing to bound narrow-container padding; preserve wide layout and stored
+  PageLayout policy. No new foundation, runner, check or setting is admitted.
+  Diagnostic predicates/consumers: PageLayout validation and its safe
+  layout.page rejection stay unchanged; only checked policy paint construction
+  changes. Existing direction contract/Showcase reflow scans must prove it.
+  LayoutFoundations now explicitly consumes responsive Box height and restores
+  dismissal focus through the settings control ref. Column sizing uses the
+  existing simulated viewport; the separate live case proves allocation edges
+  and resizing, including the real frame border. Existing validators, trusted
+  iframe message checks and unknown/rejected operation handling remain intact.
+  Merge remains unapplied; no developer database operation has occurred.
+
+- Nov27 final source self-review before registered verification: the existing
+  three diagnostic review owners retain partial status/debt. Reconciled13
+  changed runtime/config identities only after examining their consumers and
+  existing validator/error paths; added actual PageLayout/Showcase/region/shell
+  proof references, not new diagnostic vocabulary or an adoption claim.
+  The last six exact colour/reflow cases pass in59.7s, retaining all palette
+  tokens, explicit Actions overrides, <=1px overflow limits and full scans.
+  The PageLayout contract command passed, including compilation, generated
+  profile freshness and nine package-boundary tests. Earlier library/font/
+  Forms/panel feedback remains exploratory until registered source-matched
+  commands finish. No remaining known browser migration failure.
+  Consumer inventory: existing catalogue commands own their suites; the shared
+  context fixture now appears in every relevant check's invalidation inputs.
+  No runner, script, check, scheduler or new workflow is introduced in this
+  correction batch. Reuse unchanged identities rather than archive-based proof.
+  Diagnostic predicates remain checked configuration/field/viewport rejection,
+  trusted frame source/message validation, selection read-only/required state,
+  loading readiness and rejected HTTP-save working-copy preservation. Existing
+  codes and public projections are unchanged. This is primary-agent review,
+  not independent assurance. No ADR is required: corrections restore existing
+  component contracts, rather than establish a new architecture.
+  Final integration wall-clock budget:90min, one browser worker, hard1600MiB
+  memory/256MiB swap/two-CPU cap. Finish normal generated builds before input
+  freeze; reuse valid earlier receipts. A budget overrun remains incomplete,
+  never permission to weaken gates. Total refresh duration has already far
+  exceeded ordinary feedback targets; no speedup or delivery-budget success
+  is claimed. Necessary checkpoint/merge authority and matching rehearsal
+  cleanup authority remain; no push, rebase or design-data mutation is allowed.
+  First final preparation rejected a duplicate surfaces fixture declaration
+  (check-input-contract-missing); no check ran. Removed the duplicate/redundant
+  Showcase reference and added the omitted layout-primitives/colourway fixture
+  inputs. All browser suites now bind the shared fixture and canonical template
+  through existing inputs. The same catalogue validator must accept the fix.
+
+- Nov27 22:36 UTC: active/rehearsal refs remain ebb32d13/cb1bf193; no commit or
+  merge application yet. The shared renderer builds passed after the responsive
+  TopNav and popup corrections. Narrow Forms/selector proof passed2/2, including
+  full accessibility scans. TopNav now reuses existing responsive span values:
+  desktop4/16/4, stacked full-width rows below xs. Single selects retain their
+  combobox semantics when their popup becomes a dialog; collapsed controls do
+  not point to hidden popups, and open controls reference the actual native
+  dialog root. Existing multi-select mobile/focus proof now asserts that exact
+  relationship. No changed saved setting, foundation admission or native form
+  value semantics. The W3C APG combobox pattern explicitly supports dialog
+  popups and separate names/values; no accessibility-rule suppression added.
+  Surface intros now stay outside an embedded preview, retaining a real host
+  page heading while an iframe modal makes its own background inert. Ordinary
+  inline specimens keep their existing intro. Existing spacing roles retain
+  the surrounding gap. Source-only recovery archive v6 preserves35 paths at
+  cb1bf193 (SHA256 c318cfbdfed826dc7cea85fc5fe1c2658676f966b73fdc14247070ce99cad1f1);
+  later popup/intro/test changes remain in the rehearsal and need the next
+  checkpoint. This archive is not a database backup.
+  Exploratory surface/panel run:14 passed,10 failed,31 unrun in7.5m. Its
+  correction batch passed9/11 in5.8m; two remaining panel cases then passed.
+  The subsequent33-case tail completed28 passes/five failures in10.9m. All
+  surface cases have now executed; five targeted corrections are running.
+  Most failures were stale selectors, unexpanded remounted disclosures, native
+  mobile-menu inertness or confusing live working attributes with saved data.
+  The inspection width minimum is480: the modal test now verifies320 rejection
+  and retained480 dimensions before the200% font stress, rather than bypassing
+  admission. All19 panel cases have passed across exploratory batches; this is
+  not one frozen-input registered integration pass. Reports are
+  /var/tmp/refresh-select-reflow.log,
+  /var/tmp/refresh-surface-panel-migration.log,
+  /var/tmp/refresh-panel-corrections.log,
+  /var/tmp/refresh-surfaces-tail.log and
+  /var/tmp/refresh-surface-final-corrections.log.
+  Corrected an initial focus diagnosis before editing: surfaces.css already
+  consumes the protected surface focus token. The panel contrast test instead
+  needs real keyboard navigation inside its iframe, not keyboard modality in
+  the outer page followed by programmatic focus. No focus CSS repair was made.
+  Remaining work: finish those five cases, migrate/verify region/shell and other
+  registered browser groups, consolidate source review, freeze/build, prepare,
+  collect complete affected registered proof with cache reuse, commit, verify
+  main freshness, apply and inspect. Existing read-only preview probe returns
+  HTTP200 at5194; its authoring URL currently serves HTML, not an API snapshot.
+  No saved configuration backup/recovery or live Save/Publish proof is claimed.
+  User data, other processes and the user preview have not been changed.
+
+- Nov27 22:00 UTC: continuation is still inside the authorized merge rehearsal;
+  active ebb32d13 and rehearsal cb1bf193 are unchanged and merge is unapplied.
+  Fresh remote main probe still returns2220763a. Resource probes established
+  that a1200MiB scope is insufficient for a modal batch: its cgroup stopped the
+  test process without crashing WSL. Subsequent browser runs use one worker,
+ 1600MiB maximum/1300MiB pressure threshold,256MiB swap and two CPUs, serially.
+  Do not reuse the earlier1200MiB setting or claim that run produced proof.
+  Exploratory modal lifecycle/backdrop/appearance/fullscreen-three-theme-Axe
+  and docked-panel cases now pass. The Forms full run passed19, found six
+  failures and left seven unrun. All six corrected cases passed together:
+  embedded footers needed the host preview scrolled into view (their own
+  geometry was correct); the wheel-stability test needed the current scrolling
+  ancestor; the mobile palette test needed to dismiss the actual menu; the
+  editor's duplicate Global form settings region was renamed Global form
+  properties. The remaining Forms cases passed four, then two corrected cases
+  passed. Their old assumptions were a480px reflow threshold despite removed
+  mobile padding, an always-present field-body wrapper, and inspection CSS
+  suppressing governed input focus rings. No focus-policy bypass was added.
+  The final narrow/enlarged case found an actual viewport-tall TopNav accessory:
+  the fixed desktop4/16/4 spans squeeze end-button text at320px/200% font.
+  Correct the shared navigation layout recipe using existing responsive spans:
+  full-width rows initially,4/16/4 from the existing xs breakpoint. Its SSR
+  assertions and the existing whole-page reflow/Axe case reject regression.
+  No saved schema or instance styling changes. Renderer build and focused
+  reflow verification follow before broader browser batches. Existing helper
+  fixture dependencies are now explicit inputs of their browser check owners;
+  no new checks or execution engine. All recorded browser runs are exploratory
+  until the complete input set is frozen and registered proof is collected.
+  Current reports: /var/tmp/refresh-modal-corrections-bounded.log,
+  /var/tmp/refresh-forms-migration-bounded.log,
+  /var/tmp/refresh-forms-corrections.log,
+  /var/tmp/refresh-forms-tail.log,
+  /var/tmp/refresh-forms-tail-fixes.log and
+  /var/tmp/refresh-narrow-bar.log. No database operation, Save/Publish against
+  the user's server, preview restart, branch application or commit occurred.
+
+- Nov27 21:09 UTC: continued the four authorized completion steps; active
+  ebb32d13 and rehearsal cb1bf193 remain unchanged (merge still unapplied).
+  User-level systemd scopes work with the explicit existing user-bus address.
+  Browser probes now run serially with 1200MiB memory,128MiB swap and two CPUs
+  maximum, one Playwright worker, and routine tracing off. The initial
+  512MiB-heap build failed through V8 heap exhaustion, not a compiler finding;
+  it must be retried with a sufficient heap inside the bounded process scope.
+  No browser/build command is currently running. The existing user preview
+  returned HTTP200 at5194; it was not restarted and no saved/published data was
+  written. No database recovery or backup is claimed.
+  Exploratory evidence (not registered integration proof): Showcase lazy-load
+  guard passed with no errors/pending requests; cross-page palette Save,
+  drafts and design restoration passed; live CSS-only editor and tooltip timing
+  passed. Typography restoration and both product-composition cases passed
+  after fixing starting-font feedback with an editor-local loaded-settings
+  snapshot. Corrupt working-copy fallback passed. Navigation inheritance,
+  coordinated sizing, four-column selectors and mobile navigation passed.
+  Exact viewport geometry/keyboard/Axe checks passed after switching the
+  primitive preview to the existing width-fit mode. Earlier bounded nine-case
+  navigation/layout/lighting run passed six; its navigation and viewport
+  failures are now corrected. Its remaining theme case still had a stale
+  opaque-wrapper expectation; the current shell wrapper is correctly
+  transparent while inheriting the page role. Corrected that expectation;
+  final rerun pending. Reports: /var/tmp/refresh-showcase-loading-diagnosis-2.json,
+  /var/tmp/refresh-editor-restore-bounded.json,
+  /var/tmp/refresh-modern-editor-bounded.json,
+  /var/tmp/refresh-product-navigation-bounded.json,
+  /var/tmp/refresh-navigation-layout-bounded.json and
+  /var/tmp/refresh-layout-preview-fixes-bounded.json.
+  Migrated browser consumers onto the existing per-context mock authoring
+  fixture, including fresh tabs; second design starts independently. Retired
+  page selectors use current menus, and Save assertions use the shared Save.
+  Removed Forms' misleading no-op local Save/reset controls and restored its
+  main landmark. Older surface/panel suites still need migration for retained
+  working copies, saved-baseline reads and preview-document ownership; their
+  old export/reset UI assertions are not current behaviour. Do not call the
+  full preflight passed. Finish those migrations, reconcile review hashes,
+  freeze/build inputs, collect required registered proof with cache reuse,
+  checkpoint, refresh main freshness, apply and inspect the preview.
+
+- Nov27 20:32 UTC: user reauthorized finishing the browser migration, Showcase
+  loading investigation, remaining integration, verified merge and preview,
+  aiming for 09:00 Dublin on Nov28. This supersedes the test-stop instruction,
+  not the no-bypass/no-data-write restrictions. Existing active/rehearsal refs
+  remain ebb32d13/cb1bf193 with the same12 preserved correction paths. The
+  environment has3710MiB total RAM and1306MiB available, with swap already used.
+  Reuse the existing Playwright configuration; turn routine full tracing off
+  before a single bounded browser scenario. The earlier89MB event trace is an
+  avoidable recording cost, not proof of peak RAM or the WSL crash cause.
+  Assertions, suite membership, native semantics and single local worker stay
+  unchanged. README skill used for this bounded operational guidance only.
+  First verification budget: ten minutes for configuration and one scenario;
+  inspect available memory before any broader run, serialize browser/build
+  commands and stop expansion if resource pressure returns. No new execution
+  engine, checks, script source or persistence operation is introduced.
+
+- Nov27 user instructed stopping test work and deferring test repairs for
+  incremental follow-up. No further tests or browser migrations are authorized
+  by this continuation. All diagnostic runs have terminated; only the user
+  preview remains intentionally running. The merge remains unapplied: conflicts
+  are resolved, but required browser qualification has not passed. Latest
+  single-case diagnostic is a failed Showcase loading wait, retained at
+  /var/tmp/refresh-design-switch-race-2.log. Do not raise deadlines again or
+  report successful proof. Current approved corrections remain uncommitted
+  over rehearsal cb1bf1931eebf6bb2331a6098759f8c4dfee6489. Preserve them in a
+  new source-only archive; do not discard them, alter saved data or silently
+  bypass the governed apply command's enforced verification. Applying with
+  tests deferred needs an explicit exception to that merge procedure; its
+  normal command does not currently provide such a route.
+
+- Nov27 migration follow-through: the colour and typography editors now defer
+  imported-value restoration until the workspace is ready. Previously a design
+  switch could first restore the immutable template at the cached revision,
+  then miss the server snapshot arriving with that same revision. The existing
+  ready flag, validation, saved-state API and error outcomes are reused; no
+  storage/data migration or new diagnostic definition is involved. Both editor
+  owners and nested-shell rendering were source-reviewed; review status/debt
+  remain unchanged and exact source hashes reconciled. The colour scenario's
+  switch-away/switch-back assertion rejects the observed stale-template result.
+  Typography's new global Save/reload/draft/design-isolation scenario replaces
+  removed local Save/reset interactions. Its corruption case tests the current
+  working-copy key; legacy archive validation remains in its existing unit
+  tests. Showcase tests scope queries to specimen content and retain supported
+  local layout/pairing controls. Full browser proof remains pending.
+  The first colour rerun passed all three theme landmark scans but exposed
+  mobile menu interception and the switching race; its receipt was uncertain
+  after other test inputs changed, so it is not reused as a pass. Mobile tests
+  now close obstructing navigation through the UI before testing page content.
+  Five exploratory cases then produced one pass/four loading or case-deadline
+  failures; a further one-case probe still had an overlooked five-second
+  initial loading assertion. These failures are retained, not passed proof.
+  Reused the existing HTTP fixture for explicit editor readiness (30 seconds),
+  DOM-ready navigation and a bounded 15-second Save response. The two long
+  cross-page cases have a 180-second total ceiling. No further deadline-only
+  changes are planned. The fixture's two synthetic systems pass the real
+  settings validator; no request reaches the developer's saved data. Existing
+  colour and Showcase check inputs now include that helper. Source-script and
+  check counts are unchanged. The ten-minute correction budget was exceeded;
+  no speedup or full-preflight success is claimed.
+
+- Nov27 user explicitly approved continuing the pre-existing browser-test
+  migration. Resume the existing rehearsal; do not create another merge or
+  change saved design data. The first bounded correction removes accessible
+  names from content-owned layout-only shell wrappers (actual main/nav/aside
+  retain ownership). Axe region traversal treats named groups as content and
+  stops before their nested landmarks. Existing nested-panel assertions now
+  reject these names. Two multi-navigation colour scenarios receive a 90-second
+  whole-case budget: traces showed multiple successful 2–5-second loads and
+  an exhausted 30-second deadline, not a stalled 30-second Save request.
+  Assertions, per-action waits and all accessibility rules remain intact.
+  Reuse the existing authoring fixture and registered colour/package checks;
+  migrate only genuinely obsolete controls in the subsequent browser suites.
+  No script/check/registry is added, removed or rescheduled. Verification budget
+  for this increment: ten minutes; full affected integration remains required.
+
 - Nov27 protected wrap state: source correction checkpoint
   5045a86711089c868b1f0b52fa16f4a5eec09983 and bookkeeping47520b35462c8bb8cfd9b857cf1116a7ede71017
   are durable on the existing rehearsal branch. Normal exact-task staged gate

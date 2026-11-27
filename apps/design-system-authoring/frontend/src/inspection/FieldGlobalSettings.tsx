@@ -23,7 +23,7 @@ export function FieldGlobalSettings({section,policy,change,roles,receiver}:{sect
   const [min,max,fallback]=fieldSizeRanges[key],value=policy.sizes?.[key]??(key==='minHeight'&&policy.density==='compact'?2.5:key==='paddingBlock'&&policy.density==='compact'?.5:fallback);
   return <label key={key}>{label}<output>{value} {['insetGap','insetWidth','minHeight','paddingBlock'].includes(key)?'rem':'× field text size'}</output><input aria-label={label} type="range" min={min} max={max} step={step} value={value} onChange={e=>change({...policy,sizes:{...policy.sizes,[key]:Number(e.target.value)}})}/></label>;
  };
- return <section aria-label="Global form settings">
+ return <section aria-label="Global form properties">
   <p>{section==='geometry'?'Shared box sizing for text inputs, text areas and select triggers. Buttons and choice indicators stay separate.':'Shared by all form fields. Buttons stay separate.'} Changes preview live; Save to design makes them available to other pages.</p>
   {section==='width'&&<>
    <label>Minimum span<output>{layout.minSpan??1} / 24</output><input aria-label="Minimum span" type="range" min="1" max="24" value={layout.minSpan??1} onChange={e=>{const minSpan=Number(e.target.value) as LayoutColumns;setLayout({minSpan,maxSpan:Math.max(minSpan,layout.maxSpan??layout.span) as LayoutColumns});}}/></label>

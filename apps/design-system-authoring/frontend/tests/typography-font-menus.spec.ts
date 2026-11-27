@@ -1,9 +1,10 @@
-import {test,expect,type Page,type Locator} from "@playwright/test";
+import {openDesign,waitForDesign,closeCatalogueMenu} from './fixtures/design-authoring';
+import {test,expect,type Page,type Locator} from "./fixtures/design-authoring";
 import {fontAssets,fontPersonality,selectFontCandidates,typographyCalibrations,type PersonalityRole,type PersonalityEndpoint} from "@kanbien/design-catalogue";
 
 const row=(page:Page,label:string)=>page.getByRole("region",{name:label+" specimen",exact:true});
 test('title and subtitle sit with the heading hierarchy rather than beside the banner',async({page})=>{
- await page.goto('/typography');
+ await openDesign(page,'/typography?direction=neutral');
  const hierarchy=page.getByRole('region',{name:'Heading hierarchy',exact:true});
  await expect(hierarchy.getByRole('region',{name:'Title specimen',exact:true})).toHaveCount(1);
  await expect(hierarchy.getByRole('region',{name:'Subtitle specimen',exact:true})).toHaveCount(1);
@@ -51,7 +52,7 @@ async function rationale(page:Page) {
 }
 
 test("spectra disclosure starts closed and preserves keyboard values across collapse and sidebar hide",async({page})=>{
- await page.goto("/typography");
+ await openDesign(page,"/typography?direction=neutral");
  const panel=page.getByTestId("spectra-panel"),summary=panel.locator("summary");
  await expect(panel).not.toHaveAttribute("open","");await expect(page.getByRole("slider")).toHaveCount(0);
  await summary.focus();await summary.press("Enter");await expect(page.getByRole("slider")).toHaveCount(9);
@@ -60,11 +61,11 @@ test("spectra disclosure starts closed and preserves keyboard values across coll
  await summary.click();await expect(page.getByRole("slider")).toHaveCount(0);await summary.press("Enter");
  await expect(slider).toHaveValue("2");
  await page.getByRole("button",{name:"Hide settings",exact:true}).click();await page.getByRole("button",{name:"Show settings",exact:true}).click();
- await expect(slider).toHaveValue("2");await expect(page.getByLabel("Reference direction",{exact:true})).toHaveValue(direction);
+ if(await panel.getAttribute("open")===null)await summary.click();await expect(slider).toHaveValue("2");await expect(page.getByLabel("Reference direction",{exact:true})).toHaveValue(direction);
 });
 
 test("compact previous-next buttons share the category line, with no Brand, dropdown or inline Details",async({page})=>{
- await page.goto("/typography");
+ await openDesign(page,"/typography?direction=neutral");
  for(const label of ["Banner","Title","Eyebrow","Subtitle","Paragraph","Quote","Caption","Helper text","Heading 1","Inline styling"]) {
   const group=await controls(page,label);await expect(group.getByRole("button")).toHaveCount(2);await expect(group).toHaveText("");
   await expect(row(page,label).getByRole("combobox")).toHaveCount(0);await expect(row(page,label).locator("details")).toHaveCount(0);
@@ -81,7 +82,7 @@ test("compact previous-next buttons share the category line, with no Brand, drop
 });
 
 test("arrow cycles use exact neutral registered alternatives and strong direction-role matches without broadening",async({page})=>{
- await page.goto("/typography");
+ await openDesign(page,"/typography?direction=neutral");
  for(const [label,role]of [["Banner","banner"],["Title","heading"],["Eyebrow","interface"],["Paragraph","reading"]] as const) {
   const group=await controls(page,label),expected=candidates(role);
   for(const font of expected){await group.getByRole("button",{name:"Next "+label+" font",exact:true}).click();await expect(group).toHaveAttribute("data-selected-font",font.id);}
@@ -102,7 +103,7 @@ test("arrow cycles use exact neutral registered alternatives and strong directio
 });
 
 test("combined changes isolate roles and Heading 1 inherits to all levels without changing sizes or spacing",async({page})=>{
- await page.goto("/typography");
+ await openDesign(page,"/typography?direction=neutral");
  const original:Record<string,Awaited<ReturnType<typeof metrics>>>={};
  for(const role of ["banner","title","eyebrow","paragraph","heading-1","heading-2","heading-3","heading-4","heading-5","heading-6","subtitle","quote","caption","code"])
   original[role]=await metrics(specimen(page,role));
@@ -126,47 +127,47 @@ test("combined changes isolate roles and Heading 1 inherits to all levels withou
 });
 
 test("restricted Banner remains opt-in behind sidebar rationale and is removed when disabled",async({page})=>{
- await page.goto("/typography?direction=romantic");const original=await metrics(specimen(page,"banner"));
+ await openDesign(page,"/typography?direction=romantic");const original=await metrics(specimen(page,"banner"));
  const checkbox=page.getByRole("checkbox",{name:"Include restricted short-large display fonts",includeHidden:true});await expect(checkbox).toBeHidden();
  expect(candidates("banner","romantic").some(font=>font.id==="alex-brush")).toBe(false);
  const panel=await rationale(page);await checkbox.check();await cycleTo(page,"Banner","alex-brush");
  await expect(panel).toContainText("restricted display");await expect(panel).toContainText("Alex Brush");
  expect((await metrics(specimen(page,"banner"))).family).toBe("Alex Brush");
- await page.getByLabel("Typography view",{exact:true}).selectOption("candidates");await page.getByLabel("Typography view",{exact:true}).selectOption("pairings");
- await expect(await controls(page,"Banner")).toHaveAttribute("data-selected-font","alex-brush");await expect(checkbox).toBeChecked();
+ await page.getByRole("link",{name:"Font candidates",exact:true}).click();await page.getByRole("link",{name:"Coordinated pairings",exact:true}).click();
+ await expect(await controls(page,"Banner")).toHaveAttribute("data-selected-font","alex-brush");await rationale(page);await expect(checkbox).toBeChecked();
  await checkbox.uncheck();await expect(await controls(page,"Banner")).toHaveAttribute("data-selected-font","");expect(await metrics(specimen(page,"banner"))).toEqual(original);
  await expect(page.getByTestId("font-experiment-notice")).toHaveCount(0);
 });
 
 test("all restore, view retention, pairing/direction and reload resets remain explicit",async({page})=>{
- await page.goto("/typography");const reading=candidates("reading")[0]!.id;
+ await openDesign(page,"/typography?direction=neutral");const reading=candidates("reading")[0]!.id;
  await cycleTo(page,"Banner",candidates("banner")[0]!.id);await cycleTo(page,"Paragraph",reading);
  await cycleTo(page,"Banner","");await expect(await controls(page,"Paragraph")).toHaveAttribute("data-selected-font",reading);
- await page.getByLabel("Typography view",{exact:true}).selectOption("candidates");await page.getByLabel("Typography view",{exact:true}).selectOption("pairings");
+ await page.getByRole("link",{name:"Font candidates",exact:true}).click();await page.getByRole("link",{name:"Coordinated pairings",exact:true}).click();
  await expect(await controls(page,"Paragraph")).toHaveAttribute("data-selected-font",reading);
  await page.getByRole("button",{name:"Restore starting pairing",exact:true}).click();await expect(page.getByTestId("font-experiment-notice")).toHaveCount(0);
  await row(page,"Paragraph").getByRole("button",{name:"Next Paragraph font",exact:true}).click();await page.getByLabel("Font pairing",{exact:true}).selectOption("1");
  await expect(await controls(page,"Paragraph")).toHaveAttribute("data-selected-font","");
  await row(page,"Paragraph").getByRole("button",{name:"Next Paragraph font",exact:true}).click();await page.getByLabel("Reference direction",{exact:true}).selectOption("historical");
  await expect(await controls(page,"Paragraph")).toHaveAttribute("data-selected-font","");await expect(page.getByTestId("font-experiment-notice")).toHaveCount(0);
- await page.getByLabel("Reference direction",{exact:true}).selectOption("neutral");await cycleTo(page,"Paragraph",reading);await page.reload();
+ await page.getByLabel("Reference direction",{exact:true}).selectOption("neutral");await cycleTo(page,"Paragraph",reading);await page.reload();await waitForDesign(page);
  await expect(page.getByTestId("font-experiment-notice")).toHaveCount(0);await expect(await controls(page,"Paragraph")).toHaveAttribute("data-selected-font","");
 });
 
 test("arrow controls do not eagerly load catalogue faces; failed chosen faces recover on restoration",async({page})=>{
  const delivered:string[]=[];page.on("response",response=>{if(/\.woff2(?:\?|$)/.test(response.url()))delivered.push(response.url());});
- await page.goto("/typography");await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","ready");await controls(page,"Paragraph");
+ await openDesign(page,"/typography?direction=neutral");await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","ready");await controls(page,"Paragraph");
  expect(delivered.length).toBeLessThan(10);expect(delivered.some(url=>url.includes("source-serif-4"))).toBe(false);
  await page.route("**/*source-serif-4*.woff2",route=>route.abort());await cycleTo(page,"Paragraph","source-serif-4");
  await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","failed");
  await expect(specimen(page,"paragraph")).toContainText("Bring your ideas together");
  await cycleTo(page,"Paragraph","");await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","ready");
- await page.unroute("**/*source-serif-4*.woff2");await page.reload();await cycleTo(page,"Paragraph","source-serif-4");
+ await page.unroute("**/*source-serif-4*.woff2");await page.reload();await waitForDesign(page);await cycleTo(page,"Paragraph","source-serif-4");
  await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","ready");
 });
 
 for(const width of [320,1440])test("same-line arrows remain contained with enlarged RTL text at "+width,async({page},info)=>{
- await page.setViewportSize({width,height:1000});await page.goto("/typography");await cycleTo(page,"Banner","onest");
+ await page.setViewportSize({width,height:1000});await openDesign(page,"/typography?direction=neutral");await closeCatalogueMenu(page);await cycleTo(page,"Banner","onest");
  await expect(page.getByTestId("workbench-font-status")).toHaveAttribute("data-font-load-state","ready");
  await row(page,"Banner").scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("font-arrows-"+width+".png")});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);

@@ -1,4 +1,4 @@
-import {createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction} from 'react';
+import {createContext, useContext, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction} from 'react';
 import {DesignProvider, Surface, Button, ActionsScope, FieldsScope, Checkbox, Flex, TextInput, TextArea, SimpleSelect, SimpleSelectThumbnail, MultiSelectSimple, MultiSelectPanel, defaultTextAreaSettings, FieldGrid, FieldBox, Heading, validateFields, useDesignSettings, type FieldPolicy} from '@kanbien/design-system';
 import {ColourScope} from '@kanbien/design-system/colour/react';
 import {browserSession, loadSessionColours, sessionColourDefinition, validateSessionColours} from '../colour-session';
@@ -90,11 +90,9 @@ function ControlsWorkbench() {
       treatments:{light:{},dark:{},desert:{}},
     },registry.productId,design)),
   [settings,savedColours.value,registry.productId,design,template]);
-  const [draft,setDraft]=useState<{identity:string;policy:FieldPolicy}|null>(null);
-  const policy=draft?.identity===fields.identity?draft.policy:fields.policy;
+  const policy=fields.policy;
   const previewPolicy=useMemo<FieldPolicy>(()=>({...policy,elements:{...policy.elements,textarea:{...policy.elements?.textarea,textarea:policy.elements?.textarea?.textarea??policy.textarea??defaultTextAreaSettings}}}),[policy]);
-  const edit=(value:FieldPolicy)=>{const policy=validateFields(value);setDraft({identity:fields.identity,policy});fields.save(policy);};
-  useEffect(()=>setDraft(null),[fields.identity]);
+  const edit=(value:FieldPolicy)=>{fields.save(validateFields(value));};
   const [sampleCount,setSampleCount]=useState(1),[outlines,setOutlines]=useState(false),[override,setOverride]=useState(false);
   const [state,setState]=useState('default'),[label,setLabel]=useState('Text'),[placeholder,setPlaceholder]=useState('A considered beginning');
   const [helper,setHelper]=useState('Choose a clear and recognisable name.'),[error,setError]=useState('Enter a name before continuing.');
@@ -112,7 +110,6 @@ function ControlsWorkbench() {
   const typography=useMemo(()=>loadSessionTypography(browserSession(),registry.productId,design,saveScope).value,[registry.productId,design,saveScope]);
   const applySessionType=!!typography;
   const typeStyles=useMemo(()=>typographyExperimentStyles(applySessionType?resolveTypographyFonts(typography!):{}),[applySessionType,typography]);
-  const save=()=>{if(fields.save(previewPolicy))setDraft(null);};
   const specimen=(i:number,appearance=state,gallery=false)=>{
     const common={label:(label.trim()||'Text')+(!gallery&&i?' '+(i+1):''),helperText:helper.trim()?helper:undefined,error:appearance==='error'||appearance==='invalid'?(error.trim()||'Check this value before continuing.'):undefined,disabled:appearance==='disabled',readOnly:appearance==='readOnly'};
     const key=gallery?'controls-state-'+appearance:section==='textArea'?'controls-textarea'+(i?'-'+i:''):isSelect?'controls-select'+(i?'-'+i:''):i?'controls-input-'+i:'controls-input';
@@ -154,8 +151,6 @@ function ControlsWorkbench() {
               {section!=='textField'&&<p>Element class <code>ds-field__control</code><br/>Container class <code>ds-field-box</code></p>}
               {section==='textField'&&<TextFieldSettings key={fields.identity} policy={policy} change={edit} roles={roles} receiver={receiver}/>}
               {section!=='textField'&&<>
-                <div className="controls-save-actions"><Button variant="secondary" onClick={save}>Save to design</Button><Button variant="quiet" onClick={()=>setDraft(null)}>Reset draft</Button></div>
-                <p role="status" aria-label="Field save status">{fields.notice}</p>
                 {isCheckbox?<CheckboxSettings policy={policy} change={edit} roles={roles} receiver={receiver}/>:globalSection?<FieldGlobalSettings section={section as FieldGlobalSection} policy={policy} change={edit} roles={roles} receiver={receiver}/>:<FieldElementSettings kind={section as 'textArea'|'simpleSelect'|'simpleSelectThumbnail'|'multiSelectSimple'|'multiSelectPanel'} policy={policy} change={edit} roles={roles}/>}
               </>}
               {!globalSection&&section!=='textField'&&<section aria-label={sectionTitle+' content'}>
@@ -175,7 +170,7 @@ function ControlsWorkbench() {
                 <p>Labels, instructions and errors wrap; they are never truncated. Use Design and inspection to try native states.</p>
               </section>}
             </div></FieldsScope>}>
-    {scope(<div id="controls-content" className="controls-main" tabIndex={-1} data-ds-shells={JSON.stringify(savedShells)}>
+    {scope(<main id="controls-content" className="controls-main" tabIndex={-1} data-ds-shells={JSON.stringify(savedShells)}>
             <Heading level={1}>Forms</Heading>
             {inspect(<><Surface as="section" className="controls-card" aria-labelledby="text-field-heading">
               <Heading level={2} id="text-field-heading">{sectionTitle}</Heading>
@@ -199,6 +194,6 @@ function ControlsWorkbench() {
               </details>
             </Surface></>)}
             {savedColours.notice&&<p role="status">{savedColours.notice}</p>}
-          </div>)}
+          </main>)}
   </AuthoringPageLayout>;
 }

@@ -38,7 +38,7 @@ export function ShellLayoutView({policy:raw,shell,slots,className,contentOwnsSem
   }
   return <ScrollLayoutScope roots={scrollRoots}><div {...props} data-ds-shell={shell} data-shell-layout-version={v4?4:scale===4?3:scale===2?2:1} data-shell-scroll-boundary={policy.scrollBoundary} style={policy.scrollBoundary!==undefined?scrollBoundaryVariables(null) as CSSProperties:undefined} className={["ds-shell",className].filter(Boolean).join(" ")}>
     <div className="ds-shell-top">{bar("title-bar")}{bar("sub-navigation")}</div>
-    <HeightLayoutScope root={body}><div ref={body} className="ds-shell-body ds-scrollbar--major" role={contentOwnsSemantics?'group':'region'} aria-label="Shell content" tabIndex={contentOwnsSemantics?undefined:0} data-shell-breakpoint={breakpoint}>
+    <HeightLayoutScope root={body}><div ref={body} className="ds-shell-body ds-scrollbar--major" role={contentOwnsSemantics?undefined:'region'} aria-label={contentOwnsSemantics?undefined:'Shell content'} tabIndex={contentOwnsSemantics?undefined:0} data-shell-breakpoint={breakpoint}>
       {order.map(slot=>{
         const side=slot==="main"?null:policy.sides[slot as ShellSideSlot]!,place=placements[slot]!;
         const ownsContent=contentOwnsSemantics;

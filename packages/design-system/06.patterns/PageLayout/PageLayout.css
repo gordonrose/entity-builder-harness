@@ -8,6 +8,11 @@
 .ds-page-card :is(input,textarea) {inline-size:100%;max-inline-size:100%;min-inline-size:0;box-sizing:border-box;font:inherit;}
 .ds-page-layout :focus-visible {outline:3px solid currentColor;outline-offset:3px;}
 
+/* Enlarged rem padding must leave room for content in a narrow allocation. */
+@container ds-grid (max-width:40rem) {
+ .ds-page-card {padding:min(var(--ds-page-card-padding),var(--ds-spacing-content-gap));}
+}
+
 .ds-page-section[data-page-text-align=start] {text-align:start;}
 .ds-page-section[data-page-text-align=end] {text-align:end;}
 .ds-page-section[data-page-text-align=left] {text-align:left;}

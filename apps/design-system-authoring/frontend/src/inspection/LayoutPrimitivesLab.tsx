@@ -90,5 +90,5 @@ export function LayoutPrimitivesSpecimen({lab}:{lab:Lab}){
    </ColourScope>
   </DesignProvider>
  </LayoutPrimitivesScope>;
- return lab.viewport.enabled?<LayoutViewport width={lab.viewport.width} height={lab.viewport.height}>{specimen}</LayoutViewport>:specimen;
+ return lab.viewport.enabled?<LayoutViewport width={lab.viewport.width} height={lab.viewport.height} fit="width">{specimen}</LayoutViewport>:specimen;
 }

@@ -9,7 +9,11 @@ export interface TopNavBrand{readonly label:string;readonly href:string}
 export const topNavLayout=Object.freeze({
  surfaceProfile:'primary' as const,
  row:Object.freeze({columns:24,align:'center',columnGap:0,rowGap:0} as const satisfies LayoutProps),
- brandSpan:4 as const,itemsSpan:16 as const,endSpan:4 as const,
+ // A desktop accessory must not become a letter-wide, viewport-tall control.
+ // Reuse the shared responsive tracks; desktop retains the middle 16 of 24.
+ brandSpan:Object.freeze({initial:24,xs:4} as const),
+ itemsSpan:Object.freeze({initial:24,xs:16} as const),
+ endSpan:Object.freeze({initial:24,xs:4} as const),
  items:Object.freeze({display:'flex',align:'center',justify:'center',position:'relative',minInlineSize:'0px'} as const satisfies LayoutProps),
  links:Object.freeze({direction:'row',align:'center',justify:'center',wrap:'nowrap',gap:'controlGap'} as const satisfies LayoutProps),
  end:Object.freeze({direction:'row',align:'center',justify:'end',wrap:'nowrap'} as const satisfies LayoutProps),

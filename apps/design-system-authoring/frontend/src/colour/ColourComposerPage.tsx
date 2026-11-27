@@ -37,6 +37,7 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
  const [families,setFamilies]=useState<Record<Stage,HueFamily|null>>({secondary:null,accent:null});
  const importedBaseline=useRef('');
  useEffect(()=>{
+  if(!system.ready)return;
   changed.current=false;setSaved(initialSaved);
   if(preferSaved&&initialSaved){
    importedBaseline.current='';setPrimary(initialSaved.primary);setDraft(initialSaved.primary);setSecondary(initialSaved.secondary);setAccent(initialSaved.accent);setNeutral(initialSaved.neutral);setNeutralDraft(initialSaved.neutral??'#808080');setTreatments(initialSaved.treatments);setPanel(null);return;
@@ -45,7 +46,7 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
   const theme=definition.selection.theme,roles=resolveRuntimeColours(definition,theme).roles;
   const source:NonNullable<DesignSettings['authoring']['colours']>=imported.settings.authoring.colours??{primary:roles['action.primary.background'],secondary:roles['action.secondary.background'],accent:roles['accent.background'],treatments:{light:{},dark:{},desert:{}}};
   importedBaseline.current=JSON.stringify(source);setPrimary(source.primary);setDraft(source.primary);setSecondary(source.secondary);setAccent(source.accent);setNeutral(source.neutral);setNeutralDraft(source.neutral??'#808080');setTreatments(source.treatments);setPanel(null);
- },[imported?.settings.id,imported?.revision,imported?.origin]);
+ },[imported?.settings.id,imported?.revision,imported?.origin,system.ready]);
  const authoring={primary,secondary,accent,...(neutral?{neutral}:{}),treatments};
  const draftSettings:SessionColours={schema:initial.schema,productId:initial.productId,designId:initial.designId,...authoring,theme:savedTheme};
  const changed=useRef(false);
@@ -123,7 +124,7 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
    <div className="colour-page-heading"><div><p className="colour-kicker">Colour / compose</p><h1>Build a colour relationship</h1></div></div>
    <p role="status" className="composer-notice">{notice||'Set a primary, explore secondary relationships, then choose an accent against both colours.'}</p>
    <ColourSpecimen result={result} accentEmphasis/>
-   <section id="colour-families" className="colour-families" aria-labelledby="composer-surfaces"><h2 id="composer-surfaces">Applied colours</h2><p>Source families first, then the backgrounds, surfaces, statuses and text that use them. Choose a tone to preview an adjustment for this theme, then Save colours to retain it.</p><p className="colour-note">One step changes OKLCH lightness by 0.04. ● marks Original; ✓ marks the applied tone. × tones are unavailable because of contrast or theme limits. Lightness is capped at black and white; some tones need reduced chroma to fit sRGB.</p>
+   <section id="colour-families" className="colour-families" aria-labelledby="composer-surfaces"><h2 id="composer-surfaces">Applied colours</h2><p>Source families first, then the backgrounds, surfaces, statuses and text that use them. Choose a tone to preview an adjustment for this theme, then use Save design system to retain it.</p><p className="colour-note">One step changes OKLCH lightness by 0.04. ● marks Original; ✓ marks the applied tone. × tones are unavailable because of contrast or theme limits. Lightness is capped at black and white; some tones need reduced chroma to fit sRGB.</p>
    <nav className="composer-group-links" aria-label="Applied colour groups">{composerGroups.map(group=><a key={group.id} href={`#composer-group-${group.id}`}>{group.title}</a>)}</nav>
    {composerGroups.map(group=><section key={group.id} id={`composer-group-${group.id}`} className="composer-colour-group" aria-labelledby={`composer-group-title-${group.id}`}>
     <h3 id={`composer-group-title-${group.id}`}>{group.title}</h3>

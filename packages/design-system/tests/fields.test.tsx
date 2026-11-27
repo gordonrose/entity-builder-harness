@@ -211,9 +211,10 @@ test('dropdown appearance is closed, detached, inherited and round trips without
 test('custom single select preserves native Select and exposes labelled form and listbox semantics',()=>{
  const choices=[{label:'One',value:'one'},{label:'Unavailable',value:'two',disabled:true}];
  const html=renderToStaticMarkup(<SimpleSelect id="plan" label="Plan" options={choices} defaultValue="one" required name="plan" helperText="Choose a plan."/>);
- assert.match(html,/role="combobox"/);assert.match(html,/aria-controls="plan-list"/);assert.match(html,/role="listbox"/);assert.match(html,/popover="auto"/);assert.match(html,/aria-disabled="true"/);assert.match(html,/aria-describedby="plan-help"/);assert.match(html,/<select[^>]+aria-hidden="true"[^>]+name="plan"/);assert.match(html,/<option value="one" selected=""/);
+ assert.match(html,/role="combobox"/);assert.match(html,/id="plan-list"/);assert.doesNotMatch(html,/<button[^>]+aria-controls=/);assert.match(html,/role="listbox"/);assert.match(html,/popover="auto"/);assert.match(html,/aria-disabled="true"/);assert.match(html,/aria-describedby="plan-help"/);assert.match(html,/<select[^>]+aria-hidden="true"[^>]+name="plan"/);assert.match(html,/<option value="one" selected=""/);
  const native=renderToStaticMarkup(<Select label="Native" options={choices}/>);assert.match(native,/<select/);assert.doesNotMatch(native,/role="combobox"|popover/);
  const searchable=renderToStaticMarkup(<FieldsScope policy={{...defaultFieldPolicy,dropdown:{...defaultDropdownSettings,search:true}}}><SimpleSelect id="search-plan" label="Plan" options={choices}/></FieldsScope>);
+ assert.match(searchable,/<button[^>]+role="combobox"[^>]+aria-haspopup="dialog"/);
  assert.match(searchable,/class="ds-dropdown-surface__header" data-ds-surface="dropdown-header"><input/);
  assert.match(searchable,/class="ds-dropdown-surface__body ds-scrollbar--minor"><div role="listbox"/);
  assert.doesNotMatch(searchable,/class="ds-field__control ds-simple-select__search"/);

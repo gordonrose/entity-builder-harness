@@ -40,12 +40,12 @@ export function LayoutFoundationsPage({legacyDesignControls=false}:{legacyDesign
     setRegion(current=>{const policy=imported?.settings.regions[current.template];return {...current,percent:policy&&'percent' in policy?policy.percent:null,sizeRem:policy&&'size' in policy?Number.parseFloat(policy.size):null};});
     setShell(current=>({...current,policy:imported?.settings.shells[current.template]??registry.designs.find(d=>d.id===defaultDesign)!.shells![current.template]!}));
   },[presetVersion]);
-  const shellRef=useRef<HTMLElement>(null),settingsTrigger=useRef<HTMLButtonElement>(null);
+  const controlsRef=useRef<HTMLDivElement>(null),settingsTrigger=useRef<HTMLButtonElement>(null);
   const menu=<MenuSection title="Layout foundations">{specimenOptions.map(option=><Link key={option.value} className="ds-menu-link" href={'/?layout='+option.value} aria-current={specimen===option.value?'page':undefined} onClick={event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();chooseSpecimen(option.value);setOpen(true);}}>{option.label}</Link>)}</MenuSection>;
   if(heightLab)return <HeightLimitsLab open={open} onOpenChange={setOpen} triggerRef={settingsTrigger} theme={primitives.theme} specimenSelector={null}
     renderLayout={(tools,preview)=><AuthoringPageLayout id="layout" title="Layout foundations" menu={menu} settingsTitle="Height limit inspection" settings={tools} settingsOpen={open} onSettingsOpenChange={setOpen} settingsTriggerRef={settingsTrigger}><Box blockSize="full">{preview}</Box></AuthoringPageLayout>}/>;
   return <AuthoringPageLayout id="layout" title="Layout foundations" menu={menu} settingsOpen={open} onSettingsOpenChange={setOpen} settingsTriggerRef={settingsTrigger}
-    settings={<div className="layout-settings-content">
+    settings={<div ref={controlsRef} className="layout-settings-content">
       {specimen==="primitives"?<LayoutPrimitivesSettings lab={primitives}/>:specimen==="shell"?<ShellControls settings={shell} design={settings.design} direction={settings.direction} longContent={settings.longContent} viewport={region} change={changeShell} changeLayout={patch=>setSettings(s=>({...s,...patch}))} changeViewport={patch=>setRegion(s=>({...s,...patch}))}/>:<>
       <p className="layout-kicker">Columns and height</p>
       <PreviewControls settings={settings} showDesignSelection={legacyDesignControls} change={patch=>setSettings(s=>({...s,...patch}))}>
@@ -56,9 +56,9 @@ export function LayoutFoundationsPage({legacyDesignControls=false}:{legacyDesign
       <details className="layout-details"><summary>About this canvas</summary><p>The canvas fills the space beside the tools and below the header. Its iframe is the real viewport used by the height rules. Design-container gutters and template padding are intentional design values, not a margin around the lab.</p><p>Nested scopes are available inside the specimen. Controls are authoring experiments; product configuration still owns saved selections.</p></details>
     </div>}>
     <ColourScope definition={labColours} settings="local" theme={primitives.theme} className="foundation-viewport-scope">
-    <main ref={shellRef} id="layout-content" aria-label="Layout specimen" tabIndex={0} className="layout-main" {...(specimen==='primitives'?{'data-ds-layout-primitives':JSON.stringify(primitives.saved.policy)}:{})}>
-      {specimen==="primitives"?<LayoutPrimitivesSpecimen lab={primitives}/>:specimen==="shell"?<ShellSpecimen key={presetVersion} settings={shell} design={settings.design} direction={settings.direction} longContent={settings.longContent} viewport={region} onDismiss={slot=>{setShell(s=>{const sides={...s.policy.sides,[slot]:null};if(s.policy.schema!=="kanbien.shell-layout/v4"&&slot==="primary-panel"&&sides["secondary-panel"]?.overlayPlacement){const {overlayPlacement,...rest}=sides["secondary-panel"];sides["secondary-panel"]=rest;}return {...s,policy:validateShellLayout(normaliseShellEdit({...s.policy,sides}))};});const target=shellRef.current?.querySelector<HTMLInputElement>(`[data-shell-toggle="${slot}"]`);if(target?.offsetParent)target.focus();else settingsTrigger.current?.focus();}}/>:<RegionSizingSpecimen key={presetVersion} settings={region} layout={settings} onMeasure={setMetrics}/>}
-    </main>
+    <Box role="main" blockSize={{initial:'auto',xs:'full'}} id="layout-content" aria-label="Layout specimen" tabIndex={0} className="layout-main" {...(specimen==='primitives'?{'data-ds-layout-primitives':JSON.stringify(primitives.saved.policy)}:{})}>
+      {specimen==="primitives"?<LayoutPrimitivesSpecimen lab={primitives}/>:specimen==="shell"?<ShellSpecimen key={presetVersion} settings={shell} design={settings.design} direction={settings.direction} longContent={settings.longContent} viewport={region} onDismiss={slot=>{setShell(s=>{const sides={...s.policy.sides,[slot]:null};if(s.policy.schema!=="kanbien.shell-layout/v4"&&slot==="primary-panel"&&sides["secondary-panel"]?.overlayPlacement){const {overlayPlacement,...rest}=sides["secondary-panel"];sides["secondary-panel"]=rest;}return {...s,policy:validateShellLayout(normaliseShellEdit({...s.policy,sides}))};});const target=controlsRef.current?.querySelector<HTMLInputElement>(`[data-shell-toggle="${slot}"]`);if(target?.offsetParent)target.focus();else settingsTrigger.current?.focus();}}/>:<RegionSizingSpecimen key={presetVersion} settings={region} layout={settings} onMeasure={setMetrics}/>}
+    </Box>
     </ColourScope>
   </AuthoringPageLayout>;
 }

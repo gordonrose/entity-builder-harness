@@ -98,7 +98,9 @@ export function SpacingSurfacesPage(){
  const setDividerSpace=(side:'before'|'after',value:SpaceValue)=>edit({surface:{...draft.surface,divider:{...draft.surface.divider,spacing:{...dividerSpacing,[dividerVariant]:{...dividerSpacing[dividerVariant],[side]:value}}}}});
  const dividerPreview=(variant:DividerVariant)=>variant==='surface'?<Divider weight={dividerWeight} label={labelled?dividerLabel:undefined}/>:<Divider variant={variant} weight={dividerWeight}/>;
  const pair=surfaceToneRoles[receiverPaint.tone],receiverColours=surfaceColourVariables(receiverPaint,pair,roles);
- const inspect=(content:ReactNode,fullPage=false)=>!viewport.enabled&&!fullPage&&section!=='modal'&&section!=='panel'?content:<LayoutViewport width={viewport.width} height={viewport.height}>
+ const framed=viewport.enabled||section==='modal'||section==='panel';
+ const intro=<header className="surfaces-intro"><Text variant="eyebrow">Foundations / Edges / Depth</Text><Heading level={1}>{section==='background'?'Page background':'Spacing & surfaces'}</Heading><Text>{section==='background'?'A little atmosphere, with a clear place for the content. Try a solid colour, a subtle gradient or a repeating pattern.':'A common material language. Change a foundation, then see the same shared card and menu respond.'}</Text></header>;
+ const inspect=(content:ReactNode,fullPage=false)=>!framed&&!fullPage?content:<LayoutViewport width={viewport.width} height={viewport.height}>
   <DesignProvider registry={registry} design={design} settingsTypography={!applySessionType} className="surface-viewport-scope">
    <div style={typeStyles as CSSProperties} className="surface-viewport-scope"><ColourScope definition={colours} theme={theme} settings="local" className="surface-viewport-scope">
     <LayoutPrimitivesScope policy={draft.spacing} className="surface-viewport-scope"><SurfacesScope policy={previewSurface} className="surface-viewport-scope"><ShadowScope policy={draft.shadow} settings="local" className="surface-viewport-scope"><ActionsScope policy={actions.policy} settings="local" className="surface-viewport-scope">
@@ -190,8 +192,8 @@ export function SpacingSurfacesPage(){
      </Box>
      <Text variant="helper">This preview always has its own viewport, so full-height menus and mobile overlays stay inside it. Open state, selected links and preview dimensions are not design settings.</Text>
      <div className="side-menu-preview-allocation">{inspect(<SideMenuPanelSpecimen/>,true)}</div>
-    </div>:inspect(<div className="surface-specimens">
-    <header className="surfaces-intro"><Text variant="eyebrow">Foundations / Edges / Depth</Text><Heading level={1}>{section==='background'?'Page background':'Spacing & surfaces'}</Heading><Text>{section==='background'?'A little atmosphere, with a clear place for the content. Try a solid colour, a subtle gradient or a repeating pattern.':'A common material language. Change a foundation, then see the same shared card and menu respond.'}</Text></header>
+    </div>:<>{framed&&<Box marginBlockEnd="sectionGap">{intro}</Box>}{inspect(<div className="surface-specimens">
+    {!framed&&intro}
     {section==='panel-header'&&<section aria-label="Panel header preview">
      <Heading level={2}>One header, shared by three containers</Heading>
      <Text>Change the settings beside this preview. The catalogue’s own side panel and side menu also inherit the same header immediately.</Text>
@@ -229,7 +231,7 @@ export function SpacingSurfacesPage(){
      <Surface as="article" className="surface-card-demo" aria-labelledby="content-card-title"><Text variant="eyebrow">A place for what comes next</Text><Heading level={2} id="content-card-title">Good ideas need a little room.</Heading><Text>Bring the useful details together. A clear edge, a comfortable rhythm and the right amount of depth give content a place without competing with it.</Text>{dividerPreview(dividerVariant)}<Grid gap={4}><GridItem span={{initial:24,md:12}}><Text variant="helper">One shared structure</Text><Text>Spacing follows the selected scale. Colours and readable typography come from your design.</Text></GridItem><GridItem span={{initial:24,md:12}}><Text variant="helper">Room to adapt</Text><Text>The same content reflows on mobile and follows the reading direction without changing its order.</Text></GridItem></Grid><Text variant="caption">{draft.surface.card.heightLimits?'This card follows the selected design system’s height limits.':'This card grows with its content; it has no fixed height.'}</Text></Surface>
     </section>
     {section==='shadow'&&<section className="surface-elevations" aria-label="Shadow classes">{shadowPresets.map(preset=><Button key={preset} variant="secondary" aria-pressed={draft.surface.card.shadow===preset} onClick={()=>edit({surface:{...draft.surface,card:{...draft.surface.card,shadow:preset}}})}><span className={'surface-elevation-chip '+shadowClass(preset)}>{preset}</span></Button>)}</section>}</section>}
-    </div>)}
+    </div>)}</>}
     <SurfaceReference input={{section,surfaces:previewSurface,spacing:draft.spacing,shadow:draft.shadow,dividerVariant,dividerWeight,labelled,navigationProfile,navigationBoundary:navigationShell.scrollBoundary??legacyScrollBoundary}} root={specimenRoot} revision={JSON.stringify({viewport,theme,direction,panelOpen,modalDemo,receiverPaint,design,navigationProfile})} roles={roles}/>
    </main></ActionsScope></ShadowScope></SurfacesScope></LayoutPrimitivesScope></ColourScope></div></DesignProvider></AuthoringPageLayout>;
 }

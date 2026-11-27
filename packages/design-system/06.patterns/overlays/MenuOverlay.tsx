@@ -26,7 +26,7 @@ export interface MenuOverlayProps extends Omit<DropdownSurfaceProps,'ref'|'popov
  position?:'anchor'|'custom';
 }
 /** Shared popup presentation, not an option or selection engine. */
-export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRef,initialFocusRef,presentation='dropdown',panel,position=dropdownPlacementRecipe.position,children,...surface}:MenuOverlayProps){
+export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRef,initialFocusRef,presentation='dropdown',panel,position=dropdownPlacementRecipe.position,id,children,...surface}:MenuOverlayProps){
  const policy=useSurfacesPolicy(),modal=mobile||presentation==='panel';
  const panelScope=useMemo(()=>({...policy,panel:resolveSelectionPanel(policy.panel??defaultSidePanelPolicy,panel)}),[policy,panel]);
  if(typeof mobile!=='boolean'||typeof open!=='boolean'||typeof onOpenChange!=='function'||!['dropdown','panel'].includes(presentation)||!['anchor','custom'].includes(position))throw new LayoutInputError('surfaces.policy');
@@ -59,8 +59,8 @@ export function MenuOverlay({open,onOpenChange,title,mobile,triggerRef,surfaceRe
   return()=>{observer.disconnect();view.removeEventListener('resize',update);view.removeEventListener('scroll',update,true);};
  },[open,modal,position,triggerRef,surfaceRef]);
  useEffect(()=>{if(open&&!modal)initialFocusRef?.current?.focus();},[open,modal,initialFocusRef]);
- const content=<DropdownSurface {...surface} ref={surfaceRef} {...(!modal?{popover:'auto' as const,onToggle:(event:ToggleEvent<HTMLDivElement>)=>{if(event.target===event.currentTarget&&event.currentTarget.isConnected)onOpenChange(event.newState==='open');}}:{})}>{children}</DropdownSurface>;
+ const content=<DropdownSurface {...surface} id={modal?undefined:id} ref={surfaceRef} {...(!modal?{popover:'auto' as const,onToggle:(event:ToggleEvent<HTMLDivElement>)=>{if(event.target===event.currentTarget&&event.currentTarget.isConnected)onOpenChange(event.newState==='open');}}:{})}>{children}</DropdownSurface>;
  if(!modal)return content;
- if(presentation==='panel')return <SurfacesScope policy={panelScope}><SidePanel open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</SidePanel></SurfacesScope>;
- return <SurfacesScope policy={{...policy,modal:{...(policy.modal??defaultModalPolicy),...selectionModalPresentation}}}><Dialog open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</Dialog></SurfacesScope>;
+ if(presentation==='panel')return <SurfacesScope policy={panelScope}><SidePanel open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(id===undefined?{}:{id})} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</SidePanel></SurfacesScope>;
+ return <SurfacesScope policy={{...policy,modal:{...(policy.modal??defaultModalPolicy),...selectionModalPresentation}}}><Dialog open={open} onOpenChange={onOpenChange} title={title} triggerRef={triggerRef} {...(id===undefined?{}:{id})} {...(initialFocusRef?{initialFocusRef}:{})} className="ds-menu-overlay">{content}</Dialog></SurfacesScope>;
 }

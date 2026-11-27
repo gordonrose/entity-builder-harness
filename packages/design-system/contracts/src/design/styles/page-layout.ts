@@ -1,3 +1,5 @@
+import {layoutBreakpoints} from '../layout-breakpoints';
+
 /** Fixed page-layout construction v1. Editable appearance continues to consume
  * its existing policy tokens; standalone and accessibility requirements remain fixed. */
 export function pageLayoutStyles():string{
@@ -9,6 +11,11 @@ export function pageLayoutStyles():string{
 .ds-page-section-content .ds-type--banner {font-size:min(var(--ds-type-size),clamp(2.5rem,8cqi,12rem));}
 .ds-page-card :is(input,textarea) {inline-size:100%;max-inline-size:100%;min-inline-size:0;box-sizing:border-box;font:inherit;}
 .ds-page-layout :focus-visible {outline:3px solid currentColor;outline-offset:3px;}
+
+/* Enlarged rem padding must leave room for content in a narrow allocation. */
+@container ds-grid (max-width:${layoutBreakpoints.xs}rem) {
+ .ds-page-card {padding:min(var(--ds-page-card-padding),var(--ds-spacing-content-gap));}
+}
 
 .ds-page-section[data-page-text-align=start] {text-align:start;}
 .ds-page-section[data-page-text-align=end] {text-align:end;}

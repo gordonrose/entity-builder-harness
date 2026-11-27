@@ -6,9 +6,9 @@ import {sidePanelShell,panelPresentation} from '../06.patterns/SidePanel/SidePan
 import {sidePanelShell as contractPanelShell,panelPresentation as contractPanelPresentation,panelBorderVariables,panelFrameBorderVariables} from '@kanbien/design-system-contracts/panel';
 test('nested panel layouts leave content landmarks to their supplied content',()=>{
  const html=renderToStaticMarkup(<SidePanelLayout open title="Menu" onOpenChange={()=>{}} panel={<nav aria-label="Page menu"/>}><SidePanelLayout open title="Settings" onOpenChange={()=>{}} panel={<p>Settings fields</p>}><main>Page content</main></SidePanelLayout></SidePanelLayout>);
- assert.equal((html.match(/role="group" aria-label="Shell content"/g)??[]).length,2);
- assert.doesNotMatch(html,/role="region" aria-label="Shell content"/);
- assert.doesNotMatch(html,/role="group" aria-label="Shell content" tabindex="0"/);
+ assert.equal((html.match(/class="ds-shell-body ds-scrollbar--major"/g)??[]).length,2);
+ assert.doesNotMatch(html,/aria-label="Shell content"/);
+ assert.doesNotMatch(html,/class="ds-shell-body ds-scrollbar--major"[^>]*tabindex/);
  assert.doesNotMatch(html,/<section[^>]*data-shell-slot="main"/);
  assert.match(html,/<main>Page content<\/main>/);
 });

@@ -7,7 +7,7 @@
 .surfaces-editor .surfaces-check input{inline-size:auto;}
 .surfaces-editor p:not(.ds-field__helper,.ds-field__error){font-size:.85rem;line-height:1.6;}
 .surfaces-design,.surfaces-properties{border-block-start:1px solid var(--ds-colour-border-control);margin-block-start:var(--ds-spacing-section-gap);padding-block-start:var(--ds-spacing-content-gap);}
-.surfaces-editor summary,.surface-contract summary{cursor:pointer;font-weight:650;}
+.surfaces-editor summary,.surface-contract summary{cursor:pointer;font-weight:650;min-block-size:var(--ds-action-height-small);}
 .surfaces-properties h2{font-size:1.25rem;}
 .surface-cursor-specimen{display:flex;flex-direction:column;gap:var(--ds-space-5,1.5rem);margin-block-end:var(--ds-space-6,2rem);}
 .surface-cursor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--ds-space-4,1rem);}
@@ -33,7 +33,6 @@
 .surface-demo-toolbar{display:flex;flex-wrap:wrap;gap:var(--ds-spacing-control-gap,var(--ds-space-3,.75rem));align-items:center;justify-content:space-between;}
 .surface-demo-toolbar>p{margin-block:0;}
 .spacing-role-caption>p{margin-block:0;}
-.spacing-settings summary{min-block-size:24px;}
 .spacing-role-setting{margin-block:var(--ds-space-3,.75rem);padding-block:var(--ds-space-2,.5rem);border-block-start:1px solid var(--ds-colour-border-control);}
 .surface-specimens>:is(.surface-cursor-specimen,.surface-nesting-demo,.surface-divider-menu-demo,.ds-side-panel-frame){margin-block-end:0;}
 .surface-receiver{padding:var(--ds-spacing-surface-inset);min-inline-size:0;border:1px solid var(--ds-colour-border-control);border-radius:var(--ds-surface-radius);}

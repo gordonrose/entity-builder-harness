@@ -1,7 +1,12 @@
 import test from "node:test";import assert from "node:assert/strict";import {renderToStaticMarkup} from "react-dom/server";
 import {validatePageLayout,pageLayoutVariables,defineRuntimePageLayout,PageLayoutScope,PageSection,PageCard,DesignProvider,defineDesignRegistry,LayoutInputError,type PageLayoutPolicy} from "../index.js";
+import {pageLayoutStyles} from '@kanbien/design-system-contracts/construction-styles';
+import {layoutBreakpoints} from '../layout-primitives.js';
 const policy:PageLayoutPolicy={schema:"kanbien.page-layout/v1",gutter:"2rem",columnGap:"2rem",rowGap:"1.5rem",readingMax:"40rem",wideMax:"88rem",sectionSpace:"4rem",cardPadding:"2rem",placement:"center",hero:{mode:"viewport-minimum",viewport:"small",percent:55,floor:"16rem",cap:"64rem",padding:"0rem"}};
 const registry=defineDesignRegistry({schema:"kanbien.runtime-design-registry/v1",productId:"example",defaultDesign:"one",designs:[{id:"one",label:"One"}]}),definition=defineRuntimePageLayout({schema:"kanbien.runtime-page-layout/v1",productId:"example",designId:"one",direction:"neutral",variant:"campaign",policy});
+test('narrow page cards cap selected padding with shared spacing at the shared breakpoint',()=>{
+ const css=pageLayoutStyles();assert.ok(css.includes('@container ds-grid (max-width:'+layoutBreakpoints.xs+'rem)'));assert.ok(css.includes('padding:min(var(--ds-page-card-padding),var(--ds-spacing-content-gap))'));
+});
 test("page literal maps closed dimensions to existing layout variables and content-growing hero",()=>{
  const raw=JSON.parse(JSON.stringify(policy)),checked=validatePageLayout(raw);raw.hero.percent=10;assert.equal(checked.hero.percent,55);assert.ok(Object.isFrozen(checked.hero));
  const vars=pageLayoutVariables(checked);assert.equal(vars["--ds-container-padding-inline"],"2rem");assert.equal(vars["--ds-container-maximum-reading"],"40rem");assert.equal(vars["--ds-page-hero-minimum"],"clamp(16rem, 55svh, 64rem)");

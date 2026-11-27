@@ -28,10 +28,10 @@ Open [the primitive lab](http://localhost:5189/?layout=primitives), or choose
 Box, Flex, Grid, Section, Container under Layout specimen. The original Columns
 and height and Application shell choices remain available. Primitive, theme,
 LTR/RTL, columns, padding/gap steps and optional box outlines are inspection
-choices. Shared spacing/scaling previews live; Save to design stores that policy
-for this selected design/tab session. Reset draft restores its saved baseline.
-Saved policies apply to shared layout primitives on other pages; legacy hardcoded
-page spacing is not silently replaced. Its migration belongs to the next phase.
+choices. Shared spacing/scaling previews live in the selected design's working
+copy. Save in the secondary navigation persists that copy, together with other
+changed settings. Shared layout primitives on other pages consume the same
+working settings; inspection controls are not saved.
 
 Box (with explicit grid display), Flex and Grid show enough regions for complete
 desktop rows, including8,12 and24 columns; narrow viewports use their documented
@@ -70,55 +70,38 @@ Use a fresh tab/session to review repository defaults without earlier saves.
 
 ## Shared controls
 
-[Controls](http://localhost:5189/controls) contains one native text input in a
-raised card with an h2, Text Field, and a left menu. Edit below the input opens a right
-Properties panel; its top-right × closes it and returns focus to Edit. The panel
-starts closed. There is no template picker, property form or save action yet. The previous
-`/fields` and `/__fixtures/controls` URLs open this same starting point; the
-navigation now has one Controls entry.
+[Forms](http://localhost:5189/forms) previews the shared text field, text area,
+checkbox and single/multi-select components. `/controls` and `/fields` remain
+aliases for the text-field starting point. Edit opens the selected component's
+settings; an explicit `section` URL opens them immediately. Closing settings
+returns focus to the common Show settings control.
 
-[ControlsPage](src/pages/ControlsPage.tsx) uses Layout Foundations'
-[ApplicationShell](../../../packages/design-system/06.patterns/ApplicationShell/README.md):
-navigation-start is the left menu and primary-panel is the right supporting
-panel. The menu uses sixth-width reflow; the panel uses quarter-width reflow,
-leaving fourteen of the24 parent tracks for main when open, twenty when closed.
-A detached, preview-local shell policy selects this framing without saving
-it into product designs. The shared shell owns heights, scrolling and narrow
-stacking; [controls.css](src/pages/controls.css) arranges the card and panel chrome.
-The input is rendered directly without field/action scopes; only its semantic
-surface, text and border colours are applied. The Properties panel has no property
-form yet.
-This is a deliberate restart of the demo, not a new shared field implementation.
+[ControlsPage](src/pages/ControlsPage.tsx) composes the common
+[authoring layout](src/authoring/AuthoringPageLayout.tsx): governed TopNav,
+SecondaryNav, SideMenuPanelLayout and SidePanelLayout. Selected design settings
+supply their appearance, spacing and control sizing. Shared FieldsScope and
+ActionsScope supply the specimen controls, not copied page-specific styles.
+The text-field editor uses grouped CSS-property preset dropdowns with immediate
+validated preview updates; global form settings and other component editors
+remain available in the left menu.
 
-The page's ColourScope reads the selected design's validated colour settings.
-An imported preset takes precedence; otherwise this tab's saved composer palette
-overrides the product template. Designs without either use the composer's existing
-default palette. The saved selection supplies Default, Dark or Desert. Page and
-workspace use surface.page; the menu, header and Properties panel use
-surface.section; the card uses surface.raised. Text, links, input, buttons,
-borders and keyboard focus use their matching semantic roles, not page-specific
-HEX values. Change the selected design or save colours on Colour, then return to
-Controls to see them applied. This page does not save or alter those settings.
+The selected design's whole working copy is shared across pages. The Theme
+selector applies a page-wide inspection override without saving that override.
+Use the secondary navigation's Save control to persist all changed design
+settings; Publish remains a separate action. Entered sample text, selections,
+viewport dimensions and click-focus inspection are not saved design settings.
+Failures retain the working copy and leave the saved server baseline unchanged.
 
-Show focus rings on click in the left menu is off by default. Enable it to
-inspect click/programmatic focus rings; turning it off does not remove borders
-or keyboard focus. Keyboard interaction restores visible focus automatically.
-This is a page-local preview preference, not saved or exported design styling.
+Show focus rings on click is a page-local inspection option. Governed fields
+retain their own focus policy; the option does not suppress their rings or
+keyboard focus. Multi-select examples use their own preview document, so their
+modal sheets block that preview rather than the catalogue's settings panel.
 
-The earlier action/field components, validators, editor modules, catalogue
-recipes and saved/imported design settings remain in the repository. They are
-not loaded by this page. Showcase still consumes its existing shared components
-and saved settings. See the [action guide](../../../packages/design-system/07.components/Actions/README.md),
-[field guide](../../../packages/design-system/07.components/Fields/README.md) and
-[tracker](../../.agentic/03.product/design/plans/migration/product-design-catalogue.md)
-for their API boundaries and historical work. The structural-template experiment
-was stopped when this reset was requested; it is not a completed new demo.
-
-Use **Design presets** in the common navigation to name/export or import a ZIP.
-The plain input's entered value is not a design setting and is never saved or
-exported. Existing saved settings are not cleared by this reset. See the
-[bundle guide](../../../packages/design-system/bundles/README.md) for the archive
-boundary.
+Archive readers and validators remain shared package capabilities, but the
+retired Design presets ZIP interface is not mounted in this authoring app.
+See the [field guide](../../../packages/design-system/07.components/Fields/README.md)
+and [bundle guide](../../../packages/design-system/bundles/README.md) for those
+public boundaries.
 
 [Spacing & Surfaces](http://localhost:5189/surfaces) replaces the standalone
 Shadows page; /shadows redirects to its lighting section and existing session
@@ -132,16 +115,17 @@ Subtle gradient and Repeating pattern to the same left menu/editor. Its
 [authoring/specimen module](src/inspection/PageBackgroundLab.tsx) consumes the
 shared PageBackground renderer: the base stays surface.page, while a palette
 role supplies a bounded decorative mix. Gradient angle, strength, pattern style
-(dots/grid/diagonal) and tile size preview live; Save/Reset use the surfaces
-subset. Patterns/gradients follow the selected theme and work in real viewport
+(dots/grid/diagonal) and tile size preview live; the shared Save persists them
+with the rest of the working design. Patterns/gradients follow the selected theme and work in real viewport
 inspection/RTL. Reading text remains on paired solid cards. Uploaded images,
 asset storage and image ZIPs are not implemented. Saving a recipe does not
 automatically repaint other pages or the brochure; those consumers opt into
 PageBackground explicitly. See the shared Surface guide above for its public
 policy, bounds and illustrative consumer example.
 
-Edits preview locally. Save to design saves the active subset: spacing, surfaces
-or lighting, independently; Reset draft returns to that subset's saved baseline.
+Edits preview locally across pages. The shared Save persists spacing, surfaces,
+lighting and other changed families together; it does not save only the active
+section.
 Surface edits include border/divider colours with visible palette swatches,
 container radius and card spacing/tone/elevation. Divider class switches
 surface/container/menu appearances. Before/after
@@ -382,9 +366,9 @@ font/colour values and product selections are unchanged by these lab controls.
 
 On [/typography](http://localhost:5189/typography), choose **Design system**, a
 reference direction and a pairing. The arrows can replace eligible role fonts;
-Heading 1 still controls H1–H6. Select **Save typography to this design** to retain
-that direction, pairing, role alternatives and restricted-Banner opt-in in this
-tab session. Pairing size/leading/tracking defaults remain part of the registered
+Heading 1 still controls H1–H6. Select **Save design system** in the secondary
+navigation to persist the resolved typography and authoring choices together
+with the other changed settings. Pairing size/leading/tracking defaults remain part of the registered
 pairing; there is no new arbitrary font-size editor or font upload.
 
 For example, cycle Banner and Heading 1, save, then open
@@ -443,7 +427,8 @@ role treatments per theme, including link colour. Named colours at
 [/colour/named-colours](http://localhost:5189/colour/named-colours) provides search,
 filters, 96-card loading batches and HEX copying without changing catalogue data.
 
-For example, set primary to `#224466` and select **Save colours to this design**.
+For example, set primary to `#224466` and select **Save design system** in the
+secondary navigation.
 Open [/showcase](http://localhost:5189/showcase): the selected design's saved palette
 is applied through the shared ColourScope alongside its typography and layout.
 Change Reference direction, Font pairing or Layout variant: those change without
@@ -829,7 +814,7 @@ demonstrates roles rather than prescribing a product page's outline.
 | `tsconfig.json` | Strict no-emit checking for app, configuration and browser tests. |
 | `../../../products/design-system-catalogue/frontend/index.html` | Product-owned document and mount point. |
 | `../../../products/design-system-catalogue/frontend/vite.config.ts` | Product-owned React development/build setup. |
-| `playwright.config.ts` | Isolated browser test server on 5178, Chromium, one local worker/two CI workers, retained failure traces and output directory. It refuses to reuse another server silently; test timeouts are unchanged. |
+| `playwright.config.ts` | Isolated browser test server on 5178, Chromium, one local worker/two CI workers and ignored output directory. Full traces are opt-in. It refuses to reuse another server silently. |
 | `../../../products/design-system-catalogue/frontend/main.tsx` | Product bootstrap imports public app/CSS and supplies its registry. |
 | `src/App.tsx` | Native navigation/pathname selection; typography lazy-loads as its own route bundle. |
 | `src/pages/LayoutFoundationsPage.tsx` | Own inspection state and compose the primary, comparison and nested specimens. |
@@ -853,7 +838,7 @@ demonstrates roles rather than prescribing a product page's outline.
 | `tests/typography-controls.ts` | Explicitly open collapsed settings for contract/geometry cases, or drive the four actual native spectrum inputs and return every visited profile for exact font-request proof. No hidden app-state setter. |
 | `tests/font-loading.spec.ts` | Same-origin WOFF2 bytes, all registered loaded families in bounded groups, no eager downloads, delayed/failing/obsolete loads, unsupported/empty APIs, per-profile web-font stress in both designs and a real Vite production-preview process with licence asset resolution. |
 | `tests/layout-visual.spec.ts` | Capture deterministic screenshots for review. No unapproved golden baseline is treated as accepted. |
-| `.cache/test-results/` (ignored) | Browser artifacts, screenshots and retained failure traces. Keeping disposable output under `.cache` prevents browser runs from changing their own source-verification inputs. |
+| `.cache/test-results/` (ignored) | Browser artifacts, screenshots and explicitly requested traces. Keeping disposable output under `.cache` prevents browser runs from changing their own source-verification inputs. |
 
 ## Verify and capture
 
@@ -875,6 +860,25 @@ Browser tests cover both designs and all named compositions at 320/768/1440px,
 container transitions at 639/640/1023/1024px of content width, long/enlarged content,
 adjacent/nested scopes, preserved content on switching and labelled controls.
 The tests use the installed browser; downloaded binaries alone are not proof.
+
+Routine runs do not record full DOM/network traces: recording every action in
+the large catalogue can produce substantial memory and disk overhead even when
+tests pass. For a targeted diagnosis, pass `--trace=retain-on-failure` to the
+existing Playwright command. Assertions, accessibility scans and check membership
+are unchanged. On memory-limited machines, run one browser command at a time;
+one Playwright worker still launches several Chromium processes. Trace-off is
+not a hard memory limit or proof that a broad run is safe.
+
+Current authoring browser cases use `tests/fixtures/design-authoring.ts` to
+provide per-test HTTP design records, including fresh tabs and preview frames.
+They exercise the shared Save button, revision checks, retained working copies
+and the saved server baseline separately. They never save into the developer's
+database. Removed per-page Save/reset and preset-ZIP UI are not alternative
+paths in this app; archive validation remains covered by the shared bundle
+contract tests. Helpers choose visible governed options rather than dispatching
+changes on the controls' hidden native mirrors. Embedded interactions also
+scroll the host preview into view when its width-fit canvas extends below the
+catalogue's visible content area.
 
 Screenshot candidates remain in ignored test artifacts for user review.
 Before governed check selection, run `npm run build --workspace @kanbien/design-system`

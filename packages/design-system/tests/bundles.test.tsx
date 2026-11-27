@@ -141,6 +141,9 @@ test('navigation control sizing shares presets, retains legacy choices and rejec
   assert.deepEqual(captureDesignSettings(snapshot,settings).navigation,navigation);
   const controls=<><TopNav label="Top" brand={{label:'Home',href:'/'}} items={[{id:'one',label:'One',href:'/one'}]} end={<Button>Accessory</Button>}/><SecondaryNav label="Secondary" allocation={allocation} slots={{select:<FieldsScope><SimpleSelect label="Choice" options={options}/></FieldsScope>,save:<Button>Save</Button>}}/></>;
   const html=renderToStaticMarkup(<DesignSettingsScope settings={settings}>{controls}</DesignSettingsScope>);
+  assert.equal((html.match(/--ds-l-span-initial:span 24/g)??[]).length,3);
+  assert.equal((html.match(/--ds-l-span-xs:span 4/g)??[]).length,2);
+  assert.equal((html.match(/--ds-l-span-xs:span 16/g)??[]).length,1);
   assert.equal((html.match(new RegExp('data-ds-control-size="'+size+'"','g'))??[]).length,5);
   assert.match(html,/--ds-allocation-source-unit:var\(--ds-control-height\)/);
   assert.match(html,new RegExp('--ds-control-height:'+defaultControlSizingPolicy.presets[size].height+'rem'));

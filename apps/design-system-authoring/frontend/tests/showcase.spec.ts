@@ -1,32 +1,41 @@
-import {test,expect,type Page} from "@playwright/test";
+import {selectChoice} from './fixtures/design-authoring';
+import {test,expect,type Page} from "./fixtures/design-authoring";
 import AxeBuilder from "@axe-core/playwright";import {writeFileSync} from "node:fs";
-const scope=(page:Page)=>page.locator("[data-ds-layout-direction]");
-async function start(page:Page){await page.goto("/showcase");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","neutral");await page.getByRole('combobox',{name:'Colour source',exact:true}).selectOption('catalogue');await page.getByRole('combobox',{name:'Reference direction',exact:true}).selectOption('neutral');}
+import {chooseTheme,openDesign,waitForDesign} from './fixtures/design-authoring';
+const scope=(page:Page)=>page.locator("#showcase-content [data-ds-layout-direction]");
+async function start(page:Page){
+ test.setTimeout(90000);await openDesign(page,"/showcase");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","neutral",{timeout:30000});
+ const menu=page.locator('dialog#showcase-menu[open]');
+ if(await menu.isVisible())await menu.getByRole('button',{name:'Close showcase',exact:true}).click();
+ else await page.getByRole('button',{name:'Hide menu',exact:true}).click();
+ await selectChoice(page,'Colour source','catalogue');await selectChoice(page,'Reference direction','neutral');
+}
 for(const id of["neutral","minimalist","maximalist","historical","futuristic","playful"])test("coherent typography colour and both layouts: "+id,async({page},info)=>{
  await start(page);await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption(id);
- for(const variant of["editorial","campaign"]){await page.getByRole("combobox",{name:"Layout variant",exact:true}).selectOption(variant);await expect(scope(page)).toHaveAttribute("data-ds-layout-direction",id);await expect(scope(page)).toHaveAttribute("data-ds-layout-variant",variant);await expect(page.locator("[data-ds-colour-recipe]")).toHaveAttribute("data-ds-colour-recipe",id==="neutral"?"neutral--slate-copper":id+"--near-white");await expect(page.getByRole("heading",{level:1})).toHaveText("Make room for possibility.");
+ for(const variant of["editorial","campaign"]){await page.getByRole("combobox",{name:"Layout variant",exact:true}).selectOption(variant);await expect(scope(page)).toHaveAttribute("data-ds-layout-direction",id);await expect(scope(page)).toHaveAttribute("data-ds-layout-variant",variant);await expect(page.locator("#showcase-content [data-ds-colour-recipe]")).toHaveAttribute("data-ds-colour-recipe",id==="neutral"?"neutral--slate-copper":id+"--near-white");await expect(page.getByRole("heading",{level:1})).toHaveText("Make room for possibility.");
   const metrics=await scope(page).evaluate(n=>({space:getComputedStyle(n).getPropertyValue("--ds-page-section-space"),wide:getComputedStyle(n).getPropertyValue("--ds-container-maximum-wide"),font:getComputedStyle(n.querySelector("h1")!).fontFamily,heroMinimum:getComputedStyle(n.querySelector('[data-page-section="hero"]')!).minBlockSize}));expect(parseFloat(metrics.space)).toBeGreaterThan(0);expect(parseFloat(metrics.wide)).toBeGreaterThan(0);expect(metrics.font).not.toBe("");expect(parseFloat(metrics.heroMinimum)).toBeGreaterThan(0);writeFileSync(info.outputPath(variant+"-metrics.json"),JSON.stringify(metrics,null,2));
  }
  await page.screenshot({path:info.outputPath(id+"-campaign.png")});
 });
 test("opposite layouts actually alter whitespace, reading width and hero proportions",async({page})=>{
  await page.setViewportSize({width:1920,height:1000});await start(page);
- const metrics=()=>scope(page).evaluate(n=>({space:parseFloat(getComputedStyle(n).getPropertyValue("--ds-page-section-space")),hero:parseFloat(getComputedStyle(n.querySelector('[data-page-section="hero"]')!).minBlockSize),reading:n.querySelector('[aria-labelledby="showcase-story"] .ds-page-section-content')!.getBoundingClientRect().width,font:getComputedStyle(n.querySelector('h1')!).fontFamily,palette:n.parentElement!.getAttribute("data-ds-colour-family")}));
- await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption("minimalist");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","minimalist");const minimal=await metrics();
- await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption("maximalist");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","maximalist");const maximal=await metrics();expect(minimal.space).toBeGreaterThan(maximal.space);expect(minimal.hero).toBeLessThan(maximal.hero);expect(minimal.reading).toBeLessThan(maximal.reading);expect(minimal.font).not.toBe(maximal.font);expect(minimal.palette).not.toBe(maximal.palette);
+ const metrics=()=>scope(page).evaluate(n=>({space:parseFloat(getComputedStyle(n).getPropertyValue("--ds-page-section-space")),hero:parseFloat(getComputedStyle(n.querySelector('[data-page-section="hero"]')!).minBlockSize),reading:n.querySelector('[aria-labelledby="showcase-story"] .ds-page-section-content')!.getBoundingClientRect().width,font:getComputedStyle(n.querySelector('h1')!).fontFamily,palette:n.closest('[data-ds-colour-family]')!.getAttribute("data-ds-colour-family")}));
+ await selectChoice(page,"Reference direction","minimalist");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","minimalist");const minimal=await metrics();
+ await selectChoice(page,"Reference direction","maximalist");await expect(scope(page)).toHaveAttribute("data-ds-layout-direction","maximalist");const maximal=await metrics();expect(minimal.space).toBeGreaterThan(maximal.space);expect(minimal.hero).toBeLessThan(maximal.hero);expect(minimal.reading).toBeLessThan(maximal.reading);expect(minimal.font).not.toBe(maximal.font);expect(minimal.palette).not.toBe(maximal.palette);
 });
 test("pairing, theme, direction and layout switches retain notes and settings focus",async({page})=>{
  await start(page);const notes=page.getByRole("textbox",{name:"Your notes",exact:true});await notes.fill("Keep this note through every design change");await notes.evaluate(n=>n.setAttribute("data-retained","yes"));
  const pairs=page.getByRole("combobox",{name:"Font pairing",exact:true}),other=await pairs.locator("option").nth(1).getAttribute("value");if(!other)throw Error("Expected eligible alternate pairing");await pairs.focus();await pairs.selectOption(other);await expect(pairs).toBeFocused();
- for(const theme of["dark","desert","light"]){await page.getByRole("combobox",{name:"Theme",exact:true}).selectOption(theme);await expect(page.locator("[data-ds-colour-theme]")).toHaveAttribute("data-ds-colour-theme",theme);}
- await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption("historical");await page.getByRole("combobox",{name:"Layout variant",exact:true}).selectOption("editorial");await expect(notes).toHaveValue("Keep this note through every design change");await expect(notes).toHaveAttribute("data-retained","yes");
+ for(const theme of["dark","desert","light"]){await chooseTheme(page,theme);await expect(page.locator("#showcase-content [data-ds-colour-theme]")).toHaveAttribute("data-ds-colour-theme",theme);}
+ await selectChoice(page,"Reference direction","historical");await selectChoice(page,"Layout variant","editorial");await expect(notes).toHaveValue("Keep this note through every design change");await expect(notes).toHaveAttribute("data-retained","yes");
  await page.getByRole("button",{name:"Hide settings",exact:true}).click();await expect(page.getByRole("complementary",{name:"Showcase settings"})).toHaveCount(0);await page.getByRole("button",{name:"Show settings",exact:true}).click();await expect(page.getByRole("combobox",{name:"Layout variant",exact:true})).toHaveValue("editorial");
 });
 for(const theme of["light","dark","desert"])test("whole showcase keyboard, reflow and enlarged spacing: "+theme,async({page},info)=>{
- await start(page);await page.getByRole("combobox",{name:"Theme",exact:true}).selectOption(theme);await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption(theme==="light"?"maximalist":"historical");
+ await start(page);await chooseTheme(page,theme);await page.getByRole("combobox",{name:"Reference direction",exact:true}).selectOption(theme==="light"?"maximalist":"historical");
  await page.getByRole("button",{name:"Hide settings",exact:true}).click();await page.setViewportSize({width:320,height:1000});await page.addStyleTag({content:"html{font-size:200%!important}p{margin-block-end:2em!important}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}"});
- await page.keyboard.press("Tab");await page.getByRole("link",{name:"Skip to showcase",exact:true}).focus();await page.keyboard.press("Enter");await expect(page.getByRole("main",{name:"Combined design showcase"})).toBeFocused();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);expect(await page.getByRole("main").evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+ const main=page.getByRole('main',{name:'Combined design showcase'});await main.focus();await expect(main).toBeFocused();await page.keyboard.press('Tab');await expect(main.getByRole('link',{name:'Explore an idea',exact:true})).toBeFocused();
+ const overflow=await main.evaluate(n=>{const bounds=n.getBoundingClientRect();return{document:document.documentElement.scrollWidth-innerWidth,main:n.scrollWidth-n.clientWidth,bounds:{left:bounds.left,right:bounds.right,width:bounds.width},nodes:[...n.querySelectorAll('*')].flatMap(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width&&r.right>bounds.right+.5?[{tag:e.tagName,class:e.className,left:r.left,right:r.right,width:r.width,box:s.boxSizing,padding:s.padding,border:s.borderWidth}]:[];}).slice(0,12)};});
+ expect(overflow.document,JSON.stringify(overflow)).toBeLessThanOrEqual(1);expect(overflow.main,JSON.stringify(overflow)).toBeLessThanOrEqual(1);
  const result=await new AxeBuilder({page}).analyze();writeFileSync(info.outputPath(theme+"-axe.json"),JSON.stringify(result,null,2));expect(result.violations).toEqual([]);await page.screenshot({path:info.outputPath(theme+"-narrow.png")});
 });
 

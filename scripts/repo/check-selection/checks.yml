@@ -7909,6 +7909,7 @@ checks:
       - '@fontsource-variable/unbounded'
       - '@fontsource-variable/jetbrains-mono'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - package.json
     - package-lock.json
     - packages/design-system
@@ -7959,6 +7960,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - package.json
     - package-lock.json
     - packages/design-system/package.json
@@ -8026,6 +8028,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - package.json
     - package-lock.json
     - packages/design-system/package.json
@@ -8085,6 +8088,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - package.json
     - package-lock.json
     - packages/design-system/package.json
@@ -8155,6 +8159,7 @@ checks:
     - products/design-system-catalogue/design
     - apps/design-system-authoring/frontend/tests/colour-session.spec.ts
     - apps/design-system-authoring/frontend/tests/colour-composer.spec.ts
+    - apps/design-system-authoring/frontend/tests/fixtures/design-authoring.ts
     - packages/colour-catalogue/colour/composer.ts
     - packages/colour-catalogue/dist/colour/
     - apps/design-system-authoring/frontend/src/colour/ColourViewNavigation.tsx
@@ -8815,6 +8820,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - package.json
     - package-lock.json
     - packages/design-system/package.json
@@ -8891,6 +8897,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - apps/design-system-authoring/frontend/src/
     - apps/design-system-authoring/frontend/tests/colour-session.spec.ts
     - products/design-system-catalogue/frontend/
@@ -8968,6 +8975,7 @@ checks:
       - '@playwright/test'
       - '@axe-core/playwright'
     inputs:
+    - apps/design-system-authoring/frontend/tests/fixtures
     - apps/design-system-authoring/frontend/src/
     - apps/design-system-authoring/frontend/tests/named-colours.spec.ts
     - products/design-system-catalogue/frontend/

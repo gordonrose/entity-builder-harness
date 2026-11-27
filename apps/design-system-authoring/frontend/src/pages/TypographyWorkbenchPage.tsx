@@ -2,7 +2,7 @@ import {useDesignSystem} from '../authoring/DesignSystemWorkspace';
 import {readDesignTokens} from '@kanbien/design-system/bundles';
 import {previewSaveScope} from '../saved-design-events';
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
-import {PageContainer,Grid,GridItem,Heading,Text,List,ListItem,Quote,Code,useDesignSettings,type HeadingLevel,type TypographyRole} from "@kanbien/design-system";
+import {PageContainer,Grid,GridItem,Heading,Text,List,ListItem,Quote,Code,DesignSettingsScope,useDesignSettings,type HeadingLevel,type TypographyRole} from "@kanbien/design-system";
 import {artDirection,typographyCalibrations,fontCurations,bundledFontFamilies,DesignProvider,type DesignId,type TypographyCalibrationId} from "@kanbien/design-catalogue";
 
 import { FontLoadingStatus } from "../inspection/FontLoadingStatus";
@@ -132,8 +132,13 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
   const [pairingIndex, setPairingIndex] = useState(() => Math.max(0,initialAnchor.pairings.findIndex(pairing=>pairing.id===(requested.get("pairing")??(!explicit?saved?.pairing:undefined)))));
   const [menuOpen, setMenuOpen] = useState(true);
   const [experiments,setExperiments]=useState<Experiments>(()=>saved&&!explicit?resolveTypographyFonts(saved):{});
+  // Local experiments must not become their own starting typography through
+  // the page-wide working copy. Reload/selection/Save establishes a new base.
+  const [editingBase,setEditingBase]=useState(imported?.settings??null);
   const [conditioned,setConditioned]=useState(!explicit&&!!saved?.conditioned);
   useEffect(()=>{
+    if(!system.ready)return;
+    setEditingBase(imported?.settings??null);
     changed.current=false;setSaved(loaded.value);
     if(loaded.value&&!explicit){
       const restored=loaded.value,anchor=typographyCalibrations.find(d=>d.id===restored.direction)!;
@@ -143,7 +148,7 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
     const id=imported.settings.authoring.calibration,anchor=typographyCalibrations.find(d=>d.pairings.some(p=>p.id===id));
     if(anchor){setSelected(anchor.id);setPairingIndex(anchor.pairings.findIndex(p=>p.id===id));}
     setExperiments({});setConditioned(false);setNotice(loaded.notice||(imported.origin==='product'?'Design template typography applied. Selecting another pairing or role font creates a local override.':'Imported resolved typography applied. Selecting another pairing or role font creates a local override.'));
-  },[imported?.settings.id,imported?.revision,imported?.origin]);
+  },[imported?.settings.id,imported?.revision,imported?.origin,system.ready]);
   const calibration = typographyCalibrations.find(item => item.id === selected)!;
   const pairing = calibration.pairings[pairingIndex]!;
   function saveTypography(){
@@ -245,6 +250,7 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
         </details>
         <p className="type-workbench-note">{typographyCalibrations.length} proposed directions—not all mixed or leaning combinations. Saving retains a session baseline, not approval or product source changes.</p>
         </div></div>}>
+   <DesignSettingsScope settings={editingBase} fonts={imported?.fonts??{}} revision={imported?.revision??0} origin={imported?.origin??'product'}>
    <DesignProvider design={design} calibration={pairing.id} hidden><span style={typographyExperimentStyles(experiments) as CSSProperties} ref={tokenProbe}/></DesignProvider>
    <main id="typography-content" className="type-workbench type-workbench-main">
         {view === "candidates" ? <Suspense fallback={<p role="status">Loading font candidates…</p>}><FontCandidatesView /></Suspense> : view === "fonts" ? <Suspense fallback={<p role="status">Loading font assessments…</p>}><FontPersonalityInspector /></Suspense> : <>
@@ -263,5 +269,6 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
         </footer>
         </>}
       </main>
+   </DesignSettingsScope>
   </AuthoringPageLayout>;
 }
