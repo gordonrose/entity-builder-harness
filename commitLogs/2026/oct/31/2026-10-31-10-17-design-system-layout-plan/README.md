@@ -5374,6 +5374,10 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 - Summary: Nov27: final registered regression repair passed all eight checks with no findings; the original failed checkpoint result remains failed. No checkpoint or merge yet. Proceed through the mandatory staged gate, preserving the original merge authority and data restrictions.
   Durable evidence: Private evidence: /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9/final-regression-checks.log. Passed: diagnostic-adoption, design-panel-node, design-panel-services, delivery-inventory-regression, package-custody-regression, shell-negative-authz-client-check, shell-persistence-write-client-check, shell-postgresql-reference-regression. Fresh regression-repaired-worktree.zip independently verified readable and byte-equal for 563 included files plus 45 recorded deletions; SHA256 d9eac3f344191144e335f809ab1dbeeb9970d79276b617072deb3c5ccb5012bf. Archive predates only this bookkeeping evidence entry. No saved/published design data changed.
 
+
+- Summary: Nov27 refresh checkpoint and rehearsal handoff: approved task checkpoint 978214dd772850096309c5f669ad213ba46e7809 and bookkeeping e693c44eec7bf79fc58a83c33c430d391d766e53 are durable. Fetched origin/main is 2220763a974580eb37d3c14f7e38075a4a9e47c7. Rehearsal reached 19 conflicts; no conflict was resolved and the active branch has not absorbed main.
+  Durable evidence: Resume the existing preflight agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202 at /var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202. All 19 paths have stopped conflict audit entries. Governing conflict standard requires approval for 18 normal-repo-conflict paths and a decision for unsupported AGENTS.md; ask bounded manual-resolution approval rather than silently broadening policy. Preserve the preflight, do not abort/discard/restart it. Mandatory pre-merge gate passed: 40 passed, 128 integration/later-boundary deferred, preparation matched, 29 reused/11 executed. Private logs: checkpoint-complete-preparation.log and main-refresh-rehearsal.log under /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9. No merged-candidate proof, preview qualification, push, rebase or saved/published-data change. Original autonomous merge authority remains, subject to this explicit governance stop.
+
 ## Activity Log
 
 ### 2026-11-03 - Stable integration proof and typography handoff
@@ -6055,6 +6059,220 @@ Summary: Preserved the approved 608-path accumulated design-system work plus rev
 
 ADR impact: Existing design decisions retain their recorded ADR disposition; this checkpoint adds no new architecture decision.
 
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `AGENTS.md`
+
+Type: `unsupported-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-postgresql-reference/script.sh`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/lifecycle/40-package/build-core-server-image/runtime-preparation-diagnostic-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/local-public-recovery-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/qualify-local-public-images.sh`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:28Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/check-inputs-test.mjs`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/check-inputs.mjs`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/checks.yml`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/local_cache.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/mechanics_test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/repository_contracts_test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/check-selection/smoke-test.py`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/diagnostic-coverage/reviews.v1.json`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:29Z - Main refresh conflict recorded
+
+Path: `scripts/repo/module-structure/README.md`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:30Z - Main refresh conflict recorded
+
+Path: `scripts/repo/module-structure/dependencies-test.mjs`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:30Z - Main refresh conflict recorded
+
+Path: `scripts/repo/module-structure/dependencies.mjs`
+
+Type: `normal-repo-conflict`
+
+Mode: stopped
+
+Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+
+
+### 2026-11-27T06:53:30Z - Context hygiene
+
+Summary: Nov27 refresh checkpoint and rehearsal handoff: approved task checkpoint 978214dd772850096309c5f669ad213ba46e7809 and bookkeeping e693c44eec7bf79fc58a83c33c430d391d766e53 are durable. Fetched origin/main is 2220763a974580eb37d3c14f7e38075a4a9e47c7. Rehearsal reached 19 conflicts; no conflict was resolved and the active branch has not absorbed main.
+
+Durable evidence: Resume the existing preflight agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202 at /var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202. All 19 paths have stopped conflict audit entries. Governing conflict standard requires approval for 18 normal-repo-conflict paths and a decision for unsupported AGENTS.md; ask bounded manual-resolution approval rather than silently broadening policy. Preserve the preflight, do not abort/discard/restart it. Mandatory pre-merge gate passed: 40 passed, 128 integration/later-boundary deferred, preparation matched, 29 reused/11 executed. Private logs: checkpoint-complete-preparation.log and main-refresh-rehearsal.log under /home/owner/projects/.chat-preservation/design-system-main-refresh-20261127.QMPIc9. No merged-candidate proof, preview qualification, push, rebase or saved/published-data change. Original autonomous merge authority remains, subject to this explicit governance stop.
 
 ### 2026-11-27T09:40:13Z - Main refresh conflict recorded
 
@@ -6263,6 +6481,17 @@ Type: `normal-repo-conflict`
 Mode: manual
 
 Action: Preserved canonical main relocation and metadata; retained branch frontend observation, exact recovery fixture/owner pins, TMPDIR support, all new design checks/impact rules and both regression sets. Ledger preserves both owner sets, concrete partial debt and reviewed source bindings. AGENTS retains incoming teaching instructions and the user-specified 100-line limit.
+
+
+### 2026-11-27T12:07:19Z - Main refresh conflict recorded
+
+Path: `commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/README.md`
+
+Type: `session-bookkeeping-conflict`
+
+Mode: deterministic
+
+Action: Preserved every activity entry and context/retention marker from both sides. Earlier stopped audit history precedes later manual resolutions. Product source is unchanged. Incorporates active bookkeeping ebb32d13 after verified main/ownership merge 489057e2.
 
 ## Sub-Agent Activity
 
@@ -6674,6 +6903,213 @@ Action: Preserved canonical main relocation and metadata; retained branch fronte
   Files changed by resolution: scripts/repo/check-selection/smoke-test.py and scripts/repo/check-selection/mechanics_test.py
   Checks: 13 focused reconciliation tests passed (3 facade/bound/aggregate, 4 runtime cache, 6 census/build guards). Manifests/lock parse; npm lock reconciliation passed; whitespace check clean. Structural diagnostic gate failed: separate design-system adoption review is required; no checks waived.
 
+- Path: `AGENTS.md`
+  Type: `unsupported-conflict`
+  Mode: stopped
+  Reason: Instruction-root conflict is not covered by a deterministic classifier rule; incoming hunk adds the teaching instructions already supplied by the user.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/inventory-deploy-control/delivery-smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-postgresql-reference/script.sh`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/lifecycle/40-package/build-core-server-image/runtime-preparation-diagnostic-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/local-public-recovery-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/qualify-local-public-images.sh`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/check-inputs-test.mjs`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/check-inputs.mjs`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/checks.yml`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/local_cache.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/mechanics_test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/repository_contracts_test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/check-selection/smoke-test.py`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/diagnostic-coverage/reviews.v1.json`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/module-structure/README.md`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/module-structure/dependencies-test.mjs`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
+
+
+- Path: `scripts/repo/module-structure/dependencies.mjs`
+  Type: `normal-repo-conflict`
+  Mode: stopped
+  Reason: Authored verification code, tests, catalogue or documentation differs across both branches; classifier found no more specific deterministic type.
+  Action: Stopped before resolution as required by main-refresh-conflict-types.md; request bounded manual-resolution approval or a governed harness extension. Preserve both branch intents and required checks.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: No conflict resolution edits; rehearsal index and worktree retained.
+  Checks: Classifier completed; pre-merge checkpoint gate passed 40 required checks and focused regressions passed 8/8. Candidate integration and preview verification pending.
 
 - Path: `AGENTS.md`
   Type: `unsupported-conflict`
@@ -6882,6 +7318,17 @@ Action: Preserved canonical main relocation and metadata; retained branch fronte
   Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
   Files changed by resolution: scripts/repo/module-structure/dependencies.mjs
   Checks: Exploratory moved-module proof 23/23 and helper regression 1/1 passed; diagnostic structural review passed with zero findings. Registered focused and complete integration proof remain pending.
+
+
+- Path: `commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/README.md`
+  Type: `session-bookkeeping-conflict`
+  Mode: deterministic
+  Reason: Only the current session log differs; both branches have identical session identity and commit metadata, and independent dated stopped/resolved audit additions.
+  Action: Preserved every activity entry and context/retention marker from both sides. Earlier stopped audit history precedes later manual resolutions. Product source is unchanged. Incorporates active bookkeeping ebb32d13 after verified main/ownership merge 489057e2.
+  Preflight branch: `agentic/preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b/20261127065202`
+  Preflight worktree: `/var/tmp/agentic-main-refresh-preflight/chat-2026-10-31-10-17-analyse-the-kanbien-design-e693c44eec7b-20261127065202`
+  Files changed by resolution: Current session README only
+  Checks: Three-way section/metadata comparison and all activity-block preservation assertions passed; final candidate integration remains pending.
 
 ## ADR Disposition
 
