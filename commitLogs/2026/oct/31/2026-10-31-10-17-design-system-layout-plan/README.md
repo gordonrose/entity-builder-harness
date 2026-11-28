@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T01:24:09Z
-latest_commit_sha: 127ae36c3b17ca2236b8a7d503c2f63b16ad0428
-chat_duration: 2387190s (27:15:06:30)
+latest_commit_at_utc: 2026-11-28T02:37:28Z
+latest_commit_sha: cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef
+chat_duration: 2391589s (27:16:19:49)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -7228,6 +7228,17 @@ Summary: Current real-database panel and cold named-colour navigation proof; foc
 
 ADR impact: No ADR: test-only correction to existing contracts.
 
+
+### 2026-11-28T02:37:28Z - Commit recorded
+
+Commit: `cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef`
+
+Message: fix(build): keep product runtime tests on declared backend roots
+
+Summary: Keep product runtime tests on existing backend project-root selection; preserve all runner rejection/ordering contracts and renderer/font exclusion. Correct stale surface/header/discovery assertions. Registered corrected six-check batch passed with no findings: surfaces, payload, product/server runtime, assembly and source aggregate. Compiler-mode12/defaultCore1 focused tests passed. Commit preparation matched and staged gate passed. Final browser/full impact integration and active application remain pending; saved/published developer data unchanged.
+
+ADR impact: No ADR: reuse existing project-root producer and backend/UI boundary, no new compiler admission or workflow.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -7295,6 +7306,13 @@ ADR impact: No ADR: test-only correction to existing contracts.
   Message: test(design): align real panel proof and final editor interactions
   Summary: Current real-database panel and cold named-colour navigation proof; focused click-focus case passed1/1 in18.2s after bounded test-data correction. Staged preparation matched and commit gate passed. Full owner requalification and integration remain pending. Runtime and saved/published developer data unchanged.
   ADR impact: No ADR: test-only correction to existing contracts.
+
+
+- Commit: `cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef`
+  Time UTC: 2026-11-28T02:37:28Z
+  Message: fix(build): keep product runtime tests on declared backend roots
+  Summary: Keep product runtime tests on existing backend project-root selection; preserve all runner rejection/ordering contracts and renderer/font exclusion. Correct stale surface/header/discovery assertions. Registered corrected six-check batch passed with no findings: surfaces, payload, product/server runtime, assembly and source aggregate. Compiler-mode12/defaultCore1 focused tests passed. Commit preparation matched and staged gate passed. Final browser/full impact integration and active application remain pending; saved/published developer data unchanged.
+  ADR impact: No ADR: reuse existing project-root producer and backend/UI boundary, no new compiler admission or workflow.
 
 ## Main Refresh Conflicts
 
@@ -8109,9 +8127,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-28T01:24:09Z
-Latest commit SHA: 127ae36c3b17ca2236b8a7d503c2f63b16ad0428
-Chat duration: 2387190s (27:15:06:30)
+Latest commit at UTC: 2026-11-28T02:37:28Z
+Latest commit SHA: cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef
+Chat duration: 2391589s (27:16:19:49)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
