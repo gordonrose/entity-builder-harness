@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T14:59:52Z
-latest_commit_sha: 5ca1f0dc623e9084c1cc0c2808f3f69f0deda009
-chat_duration: 512360s (05:22:19:20)
+latest_commit_at_utc: 2026-11-28T21:09:13Z
+latest_commit_sha: 67a6b7300c8672e206226dbd64ce563c5fa32bf4
+chat_duration: 534521s (06:04:28:41)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -937,6 +937,17 @@ Summary: Planned approved local checkpoint of the existing 30-path diff: native 
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-28T21:09:13Z - Commit recorded
+
+Commit: `67a6b7300c8672e206226dbd64ce563c5fa32bf4`
+
+Message: refactor(deploy): decouple database operations from scheduler costs
+
+Summary: Approved 30-file local checkpoint. Native execution/ownership-based cleanup and retained reporting facts; scoped acceptance/shared financial limits; read-only overrun worksheet. Complete declared affected local integration: 29 passed (21 executed/8 reused), zero findings, report .cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json. Staged commit gate passed with matching preparation. No push, merge, package, publication or AWS action; live scheduler proof remains unproved.
+
+ADR impact: No new ADR; corrects existing A2 ownership and realization policy.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -1045,6 +1056,13 @@ ADR impact: covered by session ADR disposition
   Summary: Planned approved local checkpoint of the existing 30-path diff: native execution and ownership-based cleanup, retained reporting facts and legacy readers, scoped acceptance/shared limits, read-only overrun worksheet and their existing tests/reviews/governance. Full local declared impact passed; staged gate pending. No external delivery authorized.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `67a6b7300c8672e206226dbd64ce563c5fa32bf4`
+  Time UTC: 2026-11-28T21:09:13Z
+  Message: refactor(deploy): decouple database operations from scheduler costs
+  Summary: Approved 30-file local checkpoint. Native execution/ownership-based cleanup and retained reporting facts; scoped acceptance/shared financial limits; read-only overrun worksheet. Complete declared affected local integration: 29 passed (21 executed/8 reused), zero findings, report .cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json. Staged commit gate passed with matching preparation. No push, merge, package, publication or AWS action; live scheduler proof remains unproved.
+  ADR impact: No new ADR; corrects existing A2 ownership and realization policy.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -1058,9 +1076,9 @@ Reason: This checkpoint corrects existing native-operation/reporting ownership a
 ## Session Metrics
 
 Raised at UTC: 2026-11-22T16:40:32Z
-Latest commit at UTC: 2026-11-28T14:59:52Z
-Latest commit SHA: 5ca1f0dc623e9084c1cc0c2808f3f69f0deda009
-Chat duration: 512360s (05:22:19:20)
+Latest commit at UTC: 2026-11-28T21:09:13Z
+Latest commit SHA: 67a6b7300c8672e206226dbd64ce563c5fa32bf4
+Chat duration: 534521s (06:04:28:41)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
