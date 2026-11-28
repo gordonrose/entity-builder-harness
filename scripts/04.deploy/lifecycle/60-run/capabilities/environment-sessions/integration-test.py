@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 3
+#   version: 4
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -870,6 +870,18 @@ class NativeControlTests(unittest.TestCase):
         ASSEMBLY.NativeCleanup(operations=operations, owner=None, provider=None, version_arn=prefix + names[0]["Expiry"] + ":1")
         with self.assertRaises(ASSEMBLY.TaskAssemblyFailure):
             ASSEMBLY.NativeCleanup(operations=operations, owner=None, provider=None, version_arn=prefix + names[1]["Expiry"] + ":1")
+
+    def test_expiry_choice_guards_optional_cleanup_flag_before_boolean_read(self):
+        root = HERE.parents[5]
+        documents = load("expiry_choice_documents", root / "scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py")
+        source = documents.template((root / "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/environment-sessions.yml").read_text())
+        states = source["Resources"]["Expiry"]["Properties"]["Definition"]["States"]
+        self.assertEqual(states["SelectCleanupTime"], {"Type": "Choice", "Choices": [{
+            "And": [{"Variable": "$.cleanup_now", "IsPresent": True},
+                {"Variable": "$.cleanup_now", "BooleanEquals": True}], "Next": "Cleanup"}],
+            "Default": "WaitUntilExpiry"})
+        self.assertEqual(states["WaitUntilExpiry"], {"Type": "Wait",
+            "Timestamp": {"Ref": "ExpiresAt"}, "Next": "Cleanup"})
 
     def test_workload_image_fence_matches_actual_publication_repositories(self):
         root = HERE.parents[5]

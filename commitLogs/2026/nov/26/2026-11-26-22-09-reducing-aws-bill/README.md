@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T18:57:00Z
-latest_commit_sha: 317f0de37a3fed31d6663398ff153fefb6e1f412
-chat_duration: 161255s (01:20:47:35)
+latest_commit_at_utc: 2026-11-28T19:05:19Z
+latest_commit_sha: bceac9bf3c043df21f90b6c88e0a5aa8186811cb
+chat_duration: 161754s (01:20:55:54)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2158,6 +2158,17 @@ Summary: Approved original unused-controller recovery reuses source qualificatio
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-28T19:05:19Z - Commit recorded
+
+Commit: `bceac9bf3c043df21f90b6c88e0a5aa8186811cb`
+
+Message: fix(deploy): reconcile original controller deletion evidence
+
+Summary: Exact live reads confirm unused controller stack/state machine/project absent after one gated deletion. Correct missing-read classification and validate historical completion against original admission/source. Focused3methods pass0.311s; registered controller/package pass40.405s with package reuse; mandatory seven-path gate passes52.979s. Final record reconciliation and application rehearsal remain pending.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2271,6 +2282,13 @@ ADR impact: covered by session ADR disposition
   Summary: Approved original unused-controller recovery reuses source qualification and existing one-send deletion gates. Focused tests pass; registered controller and package pass43.46s total; mandatory nine-path gate passes63.224s. Full integration, live removal, application rehearsal, legacy retirement and billing proof remain pending.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `bceac9bf3c043df21f90b6c88e0a5aa8186811cb`
+  Time UTC: 2026-11-28T19:05:19Z
+  Message: fix(deploy): reconcile original controller deletion evidence
+  Summary: Exact live reads confirm unused controller stack/state machine/project absent after one gated deletion. Correct missing-read classification and validate historical completion against original admission/source. Focused3methods pass0.311s; registered controller/package pass40.405s with package reuse; mandatory seven-path gate passes52.979s. Final record reconciliation and application rehearsal remain pending.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2284,15 +2302,20 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T18:57:00Z
-Latest commit SHA: 317f0de37a3fed31d6663398ff153fefb6e1f412
-Chat duration: 161255s (01:20:47:35)
+Latest commit at UTC: 2026-11-28T19:05:19Z
+Latest commit SHA: bceac9bf3c043df21f90b6c88e0a5aa8186811cb
+Chat duration: 161754s (01:20:55:54)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 preserved original failed-control native qualification before local expiry-definition correction: exact stack arn:aws:cloudformation:eu-west-1:337159794548:stack/s-5ad0f6c91d484602969-session-control/a8ada9d0-eb5f-11f1-81fe-06ffe5b41dcb; fingerprint53445287d0c0ff297d0bad2de8ef2f07b1f41d4584836fe7ef0e2d3e1cc704fb; original published source bceac9bf3c043df21f90b6c88e0a5aa8186811cb. Bounded read-only Startup/NativeControl proof passed; no advance/launch/delete called. Its unchanged original template is recoverable from that Git revision and independently bound by original control-prepare/execute template_sha256. Preserve this historical context, not current changed-source adoption. Cleanup of the failed-before-app expiry remains awaiting explicit approval. Local correction uses AWS documented IsPresent-first And guard (https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html); existing controller test pins the actual source guard/order and unchanged default/wait. No interpreter, new check/folder, image publication or AWS mutation.
+- Nov28 same-session resume advances expiry, then safely stops before application assembly: exact expiry execution arn:aws:states:eu-west-1:337159794548:execution:s-5ad0f6c91d484602969-expiry:expiry-5ad0f6c91d484602969e06b6084d3b9d is FAILED, States.Runtime, SelectCleanupTime invalid path $.cleanup_now. Normal expiry input is {}, but Choice directly evaluates the missing boolean. Only execution-preflight runtime evidence exists, no controlled-execution completion. Do not retry this consumed expiry intent, create another session, assume automatic cleanup or claim application success. Correct the existing ASL Choice with an IsPresent guard and focused native-semantics prevention. Current unarmed recovery explicitly rejects any expiry reservation/execution; extending recovery to this original terminal failed-before-application execution is a governance gap requiring explicit approval, not a fabricated cleanup receipt. Preserve controller/input/source bceac9bf and original setup/arm records. Current control s-5ad0f6c91d484602969-session-control remains CREATE_COMPLETE; original54c controller removal remains completed. Legacy resources and billing are unchanged.
+- Nov28 active entity session5ad0f6c91d484602969e06b6084d3b9d: first start created its exact controller (s-5ad0f6c91d484602969-session-control CREATE_COMPLETE), then stopped with generic construction-unconfirmed before any local expiry-arm record. Read-only actual Startup/NativeControl diagnostic subsequently passes native-control qualification; it did not call advance or mutate AWS. Resume the exact same input/publications/session through original reservations, without code changes, image rebuild or a second environment. Underlying first failure is not yet attributed; do not falsely call it fixed or application success. Expiry1795900300; retain this identity until full cleanup.
+- Nov28 corrected controller publication46179357579/job141085184370 succeeds on bceac9bf3c043df21f90b6c88e0a5aa8186811cb, including actual image qualification, strict scan, signing and custody upload. After confirmed original unused-controller recovery, prepare one entity-smoke session 5ad0f6c91d484602969e06b6084d3b9d (starts 1795893100, expires 1795900300) using unchanged private-network choices and previously qualified application publications. Input .cache/environment-session-inputs/5ad0f6c91d484602969e06b6084d3b9d.json. Entity route includes its persistence dependency. No application creation is claimed until actual controller results; retain this identity on interruption and do not start another until reconciled/removed.
+- Nov28 recovery COMPLETED after bceac9bf3c043df21f90b6c88e0a5aa8186811cb: original recovery invocation returned {status:completed,stage:unarmed-setup-recovery}. It reconciled retained original deletion, exact stack/state machine/cleanup project and five owned roles absent, no root record/application stacks and original-admission controlled-execution evidence. No second DeleteStack was submitted. Permanent evidence store and all unrelated/legacy resources remain untouched. Corrected controller-only publication has been requested on the approved task branch; application images remain46164184957/persistence and46159476163/entity. First complete live application rehearsal, repeat/failure/expiry proofs, legacy retirement and reduced-charge confirmation remain outstanding.
 - Nov28 live bounded recovery after317f0de3: registered controller/package passed43.460s total and exact nine-path mandatory gate passed63.224s. Recovery sent its one gated exact DeleteStack, observed DELETE_IN_PROGRESS, then stopped at terminal observation with finite aws-command-failed. Independent exact reads confirm controller stack missing (CloudFormation ValidationError), expiry state machine missing (StateMachineDoesNotExist), cleanup project missing (ResourceNotFoundException). No second delete is needed. Correct the existing response classifier for only those two reads, preserving mutation/unknown/permission failure behavior. Original-admission completion reuses its retained immutable source rather than current corrected source and validates that historical evidence through the existing owner; changed-source recovery test plus exact absence matrix pass3methods/0.311s. Final registered qualification/record reconciliation remain pending. Preserve original delete intent, evidence bucket and all unrelated resources. This is unused-controller removal, not application rehearsal, legacy retirement or bill savings.
 - Nov28 bounded setup recovery is explicitly approved: remove only s-54c945debe914ac1bac-session-control after original setup custody and fresh proof no application resources, expiry executions or cleanup builds. Existing operator source qualification, NativeControl, GateBook and one-send deletion are reused. No fake application record/completion, new framework or packaging path. Recovery objects cannot create/arm; retained deletion intent also closes ordinary setup. Final focused recovery tests pass2cases/0.600s, including original identity, started-work refusals and lost-response no-replay. Registered controller/package qualification and live deletion remain pending. The aws-environment-sessions600s run ended incomplete599.917s/exit124, not a pass; do not repeat it unchanged. A malformed local ledger patch was stopped and repaired from its unchanged HEAD source plus the intended two review/hash updates; no user changes were replaced. The earlier30-minute checkpoint elapsed without AWS removal; no application deployed, legacy removal or savings claimed.
 - Nov28 session-cost measurement and bounded correction:180s diagnostic ended incomplete after ten captured passing case lines, not full suite proof. First two timing samples are reliable: absent-prerequisites0.253s; allocated-native-lineage113.639s. Later per-case values are unreliable because stderr can deliver completion and next start together; discard those timings rather than claim near-zero cases or unknown current test identity. Snapshot metadata observed662 fake-provider calls/history31 and roughly1.2MB state. The identical lineage case/all assertions with existing in_process_aws passes in22.608s total including class setup (diagnostic only). Reuse that exact helper at native_cleanup_fixture, which inspection shows has five cleanup-decision callers and no dedicated transport callers. No assertions, production operation, simulated provider program, source plan, gate policy or check scheduling changes; transport tests retain real subprocesses. Avoid nested context if a connected fixture already entered it. Source correction is four body lines plus version bump, no new helper/review/scheduler/check. Prepared registered aws-environment-sessions run budget600s now measures the changed owner, not an unchanged broad retry; complete integration remains pending regardless of this own-check result. No AWS writes; setup recovery approval remains absent.
