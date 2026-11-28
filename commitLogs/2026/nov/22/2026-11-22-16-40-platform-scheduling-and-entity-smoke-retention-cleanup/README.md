@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T10:31:35Z
-latest_commit_sha: 1adeba0117992879980714196fbda179739bad87
-chat_duration: 496263s (05:17:51:03)
+latest_commit_at_utc: 2026-11-28T14:59:52Z
+latest_commit_sha: 5ca1f0dc623e9084c1cc0c2808f3f69f0deda009
+chat_duration: 512360s (05:22:19:20)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -878,6 +878,17 @@ Summary: Approved network-turnover correction: original intent and access checks
 
 Durable evidence: Complete affected local integration passed9/deferred18/zero findings in220.573s, report .cache/test-runs/20261128T145345Z-3cb859df61fa40e3a06521307dd8118b/report.json. Original network intent fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2 unchanged. Shared network retains its own source; per-scope packages/runtime/database stay exact-source. Preparation changed test-header dates only; reviewed executable hashes remain current. Next normal commit/promotion, fresh protected publication, then original network preparation. No scheduler resources or live automatic proof yet; preserve prior75970019 packages and completed maintenance update. No new files/scripts/checks/AGENTS or staging/data changes. No ADR: correction of existing shared-network isolation.
 
+
+### 2026-11-28T14:59:52Z - Commit recorded
+
+Commit: `5ca1f0dc623e9084c1cc0c2808f3f69f0deda009`
+
+Message: fix(deploy): preserve network access checks across task turnover
+
+Summary: Approved existing-owner correction; original network intent preserved; actual task turnover, retained access drift and independent network source covered; full affected integration passed9/deferred18, final all-nine evidence reused. No new files, commands, checks, AGENTS edits or live scheduler proof.
+
+ADR impact: none: bounded correction to existing shared-network isolation
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -974,6 +985,13 @@ Durable evidence: Complete affected local integration passed9/deferred18/zero fi
   Summary: Approved bounded quota route and actual one-time Lambda request; support case pending, no runtime deployment or data effects.
   ADR impact: No ADR: operational prerequisite only.
 
+
+- Commit: `5ca1f0dc623e9084c1cc0c2808f3f69f0deda009`
+  Time UTC: 2026-11-28T14:59:52Z
+  Message: fix(deploy): preserve network access checks across task turnover
+  Summary: Approved existing-owner correction; original network intent preserved; actual task turnover, retained access drift and independent network source covered; full affected integration passed9/deferred18, final all-nine evidence reused. No new files, commands, checks, AGENTS edits or live scheduler proof.
+  ADR impact: none: bounded correction to existing shared-network isolation
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -987,9 +1005,9 @@ Reason: A2 selects durable database reminders with bounded short-lived job execu
 ## Session Metrics
 
 Raised at UTC: 2026-11-22T16:40:32Z
-Latest commit at UTC: 2026-11-28T10:31:35Z
-Latest commit SHA: 1adeba0117992879980714196fbda179739bad87
-Chat duration: 496263s (05:17:51:03)
+Latest commit at UTC: 2026-11-28T14:59:52Z
+Latest commit SHA: 5ca1f0dc623e9084c1cc0c2808f3f69f0deda009
+Chat duration: 512360s (05:22:19:20)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
