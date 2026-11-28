@@ -5,7 +5,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-11-14"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -39,12 +39,14 @@ class CliFailure(Exception):
 
 
 def invoke_json(arguments, *, timeout, empty_body, object_only, environment=None,
-                cwd=None, timeout_endpoint=None, classify_errors=True, check=None):
+                cwd=None, timeout_endpoint=None, classify_errors=True, check=None, classify_timeouts=False):
     """Exactly one process, with explicit caller response/environment policies.
 
     Empty-body policy is 'empty-string', 'whitespace', or 'reject'. None for
     environment/cwd/check preserves the omitted subprocess option. No default
     credential, endpoint, operation allowlist or retry capability is introduced.
+    Transport-timeout labels are opt-in; existing callers retain their codes
+    and exact selected-endpoint timeout flag.
     """
     if empty_body not in {"empty-string", "whitespace", "reject"}:
         raise ValueError("unsupported AWS CLI empty-body policy")
@@ -65,6 +67,8 @@ def invoke_json(arguments, *, timeout, empty_body, object_only, environment=None
             r'aws: \[ERROR\]: (?:Connect|Read) timeout on endpoint URL: "' +
             re.escape(timeout_endpoint) + r'/?"', result.stderr.strip()) is not None
         code = _RESPONSE.classify_error(arguments[1], arguments[2], result.stderr) if classify_errors else "aws-command-failed"
+        if classify_errors and classify_timeouts and _RESPONSE.transport_timeout(result.stderr):
+            code = "aws-command-timeout"
         raise CliFailure(code, "service", transport_timeout=exact_timeout)
     output = result.stdout
     if empty_body == "empty-string": output = output or "{}"

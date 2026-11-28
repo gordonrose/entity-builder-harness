@@ -1945,6 +1945,56 @@ def test_disabled_admission():
     rejects(observed, "admission-deployed-template-mismatch")
 
 
+def test_provider_read_retry_policy():
+    binding = M.load_binding("kanbien-core-platform", "core-server-persistence")
+    for service, operation, attempts in (("iam", "get-role-policy", "3"), ("ec2", "describe-security-groups", "3"),
+            ("cloudformation", "create-change-set", "1"), ("cloudformation", "execute-change-set", "1"),
+            ("sts", "get-session-token", "1"), ("iam", "get-private-canary", "1")):
+        provider, calls = M.Provider(binding), []
+        def cli(argv, **options):
+            calls.append((argv, options))
+            return {"Account": binding["provider"]["account_id"]} if argv[1:3] == ["sts", "get-caller-identity"] else {}
+        with patch.object(M.RESPONSE, "inventory_covered", return_value=True), patch.object(M.CLI, "invoke_json", side_effect=cli), \
+                patch.dict(M.os.environ, {"AWS_MAX_ATTEMPTS": "100", "AWS_RETRY_MODE": "adaptive"}):
+            assert provider(service, operation) == {}
+        assert len(calls) == 2
+        assert calls[0][1]["environment"]["AWS_MAX_ATTEMPTS"] == "3"
+        assert calls[1][1]["environment"]["AWS_MAX_ATTEMPTS"] == attempts
+        assert calls[1][1]["environment"]["AWS_RETRY_MODE"] == "standard"
+        assert calls[1][1]["timeout"] == (90 if attempts == "3" else 30)
+        assert calls[1][0][calls[1][0].index("--cli-connect-timeout") + 1] == "5"
+        provider.identity_checked = provider.coverage_checked = True
+        with patch.object(M.CLI, "invoke_json", side_effect=M.CLI.CliFailure("aws-command-timeout", "process")) as transport:
+            rejects(lambda: provider(service, operation), "aws-command-timeout")
+        assert transport.call_count == 1  # no caller retry loop, including mutations
+
+
+def test_provider_timeout_report():
+    binding = M.load_binding("kanbien-core-platform", "core-server-persistence")
+    for error, expected in (
+            ('aws: [ERROR]: Connect timeout on endpoint URL: "https://private-canary.amazonaws.com/"', "aws-command-timeout"),
+            ('An error occurred (AccessDenied) when calling the GetRolePolicy operation: private-canary', "aws-access-denied"),
+            ('An error occurred (NoSuchEntity) when calling the GetRolePolicy operation: private-canary', "aws-resource-missing"),
+            ('private-canary Connect timeout unknown text', "aws-command-failed")):
+        calls, output = [], io.StringIO()
+        def run(argv, **options):
+            calls.append(argv[1:3])
+            assert options["env"]["AWS_MAX_ATTEMPTS"] == "3" and options["timeout"] == 90
+            if argv[1:3] == ["sts", "get-caller-identity"]:
+                return SimpleNamespace(returncode=0, stdout=json.dumps({"Account": binding["provider"]["account_id"]}), stderr="")
+            return SimpleNamespace(returncode=255, stdout="", stderr=error)
+        def inspect(provider, *_args):
+            return provider("iam", "get-role-policy", RoleName="private-canary", PolicyName="private-canary")
+        with patch.object(M.RESPONSE, "inventory_covered", return_value=True), patch.object(M, "network_parameters", return_value={}), \
+                patch.object(M.ADMISSION, "network_facts", side_effect=inspect), patch.object(M.CLI.subprocess, "run", side_effect=run), redirect_stdout(output):
+            assert M.main(["--target", binding["target"], "--scope", binding["scope"], "--operation", "inspect-network"]) == 1
+        result = json.loads(output.getvalue())
+        assert result == {"schema": "deploy/scheduling-control-report/v1", "verdict": "unknown", "code": expected,
+            "provider_operation": "iam/get-role-policy"}
+        assert "private-canary" not in output.getvalue()
+        assert calls == [["sts", "get-caller-identity"], ["iam", "get-role-policy"]]
+
+
 def test_preflight_custody():
     binding = M.load_binding("kanbien-core-platform", "core-server-persistence")
     expected = {"purpose": "worker", "function_arn": "arn:aws:lambda:eu-west-1:337159794548:function:kc-core-server-persistence-schedule-worker:7",
@@ -2070,7 +2120,7 @@ def test_preflight_custody():
     calls = []
     def cli(argv, **options):
         calls.append((argv, options))
-        assert options["environment"]["AWS_MAX_ATTEMPTS"] == "1"
+        assert options["environment"]["AWS_MAX_ATTEMPTS"] == ("3" if argv[1:3] == ["sts", "get-caller-identity"] else "1")
         if argv[1:3] == ["sts", "get-caller-identity"]:
             return {"Account": binding["provider"]["account_id"]}
         assert argv[1:3] == ["lambda", "invoke"]
@@ -2262,6 +2312,8 @@ def main():
     test_network_preservation()
     test_resource_policy_and_private_paths()
     test_disabled_admission()
+    test_provider_read_retry_policy()
+    test_provider_timeout_report()
     test_preflight_custody()
     test_proof_effect_custody()
     test_expired_cleanup_reservation()

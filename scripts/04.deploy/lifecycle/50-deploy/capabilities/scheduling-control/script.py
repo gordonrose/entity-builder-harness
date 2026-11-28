@@ -63,8 +63,9 @@ REALIZATION = module("scheduling_realization", "scripts/04.deploy/operational-re
 
 
 class Failure(Exception):
-    def __init__(self, code, verdict="blocked"):
+    def __init__(self, code, verdict="blocked", *, provider_operation=None):
         self.code, self.verdict = code, verdict
+        self.provider_operation = provider_operation
         super().__init__(code)
 
 
@@ -134,15 +135,18 @@ class Provider:
             require(RESPONSE.inventory_covered(ROOT), "delivery-inventory-not-covered")
             self.coverage_checked = True
         provider = self.binding["provider"]
+        read_only = RESPONSE.read_only_operation(service, operation)
         argv = ["aws", service, operation, "--region", provider["region"], "--output", "json", "--no-paginate", "--cli-connect-timeout", "5", "--cli-read-timeout", "20"]
         if provider.get("profile"):
             argv.extend(["--profile", provider["profile"]])
         if arguments:
             argv.extend(["--cli-input-json", json.dumps(arguments, separators=(",", ":"))])
         try:
-            return CLI.invoke_json(argv, timeout=30, empty_body="whitespace", object_only=True, environment={**os.environ, "AWS_MAX_ATTEMPTS": "1", "AWS_PAGER": ""})
+            return CLI.invoke_json(argv, timeout=90 if read_only else 30, empty_body="whitespace", object_only=True, classify_timeouts=True,
+                environment={**os.environ, "AWS_RETRY_MODE": "standard", "AWS_MAX_ATTEMPTS": "3" if read_only else "1", "AWS_PAGER": ""})
         except CLI.CliFailure as failure:
-            raise Failure(failure.code, "unknown") from None
+            raise Failure(failure.code, "unknown",
+                provider_operation=service + "/" + operation if read_only else None) from None
 
     def invoke_preflight(self, function_arn, operation_id):
         return self._invoke_owned(function_arn, operation_id, "preflight")
@@ -2815,6 +2819,8 @@ def main(argv=None):
                 action=args.operation, build_inputs=trusted_admission_required, admit=lambda _intent: trusted_admission_required())
     except Failure as failure:
         result = {"verdict": failure.verdict, "code": failure.code}
+        if failure.provider_operation is not None:
+            result["provider_operation"] = failure.provider_operation
     except ADMISSION.AdmissionFailure as failure:
         result = {"verdict": "blocked", "code": failure.code}
     except (CHANGES.ChangeSetFailure, RESERVATIONS.ReservationFailure) as failure:

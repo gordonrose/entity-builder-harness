@@ -5,7 +5,7 @@
 #   version: 3
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -41,6 +41,39 @@ MISSING = {
     ("logs", "filter-log-events"): {"ResourceNotFoundException"},
     ("logs", "get-log-events"): {"ResourceNotFoundException"},
 }
+
+
+# Explicit observations only: a name beginning with get/list/describe is not
+# sufficient (for example, STS get-session-token creates credentials).
+READ_ONLY = {
+    "sts": {"get-caller-identity"},
+    "iam": {"get-role", "get-role-policy", "get-policy", "get-policy-version",
+        "list-role-policies", "list-attached-role-policies"},
+    "ec2": {"describe-vpcs", "describe-subnets", "describe-security-groups",
+        "describe-vpc-endpoints", "describe-network-interfaces", "describe-route-tables",
+        "describe-network-acls", "describe-managed-prefix-lists", "get-managed-prefix-list-entries"},
+    "ecs": {"list-clusters", "list-tasks", "describe-tasks", "describe-task-definition"},
+    "cloudformation": {"describe-stacks", "describe-stack-events", "describe-stack-resource",
+        "describe-change-set", "list-stack-resources", "get-template"},
+    "lambda": {"list-functions", "get-function", "get-event-source-mapping", "get-function-event-invoke-config"},
+    "sqs": {"list-queues", "get-queue-url", "get-queue-attributes"},
+    "scheduler": {"get-schedule", "list-schedules"},
+    "rds": {"describe-db-instances", "describe-db-snapshots"},
+    "ecr": {"describe-images"},
+    "logs": {"filter-log-events", "get-log-events"},
+    "cloudwatch": {"get-metric-statistics", "describe-alarms"},
+    "sns": {"get-topic-attributes", "get-subscription-attributes", "list-subscriptions-by-topic"},
+}
+
+
+def read_only_operation(service: str, operation: str) -> bool:
+    """Classify an observation, never grant permission or choose retry policy."""
+    return operation in READ_ONLY.get(service, ())
+
+
+def transport_timeout(stderr: str) -> bool:
+    """Recognize only the CLI's whole transport-timeout message, not its URL."""
+    return re.fullmatch(r'(?:aws: \[ERROR\]: )?(?:Connect|Read) timeout on endpoint URL: "https://[A-Za-z0-9.-]+(?::[0-9]+)?/?"', stderr.strip()) is not None
 
 
 def classify_error(service: str, operation: str, stderr: str) -> str:

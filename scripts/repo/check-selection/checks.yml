@@ -1274,6 +1274,7 @@ checks:
     - infra/04.deploy/03.product/targets/kanbien-core-platform/10-foundation/budget-control.yml
     - scripts/04.deploy/shared/provider-adapters/aws/recovery-test.py
     - scripts/04.deploy/shared/provider-adapters/aws/response.py
+    - scripts/04.deploy/shared/provider-adapters/aws/cli.py
     - scripts/04.deploy/legacy/kanbien-staging/shared/provider-adapters/aws/cognito-provisioning.py
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/foundation.yml
     runtime: *alignment_fixture_runtime
