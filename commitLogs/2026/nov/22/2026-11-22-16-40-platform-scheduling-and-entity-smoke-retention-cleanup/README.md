@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T22:13:09Z
-latest_commit_sha: df49b9e33400be7fbd49d0eb9813b267627986cf
-chat_duration: 538357s (06:05:32:37)
+latest_commit_at_utc: 2026-11-28T23:27:33Z
+latest_commit_sha: 1721e976
+chat_duration: 542821s (06:06:47:01)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -992,6 +992,17 @@ Summary: Approved four-file correction; route Associations sorted for comparison
 
 ADR impact: No new ADR: comparison of equivalent provider observations, unchanged access policy.
 
+
+### 2026-11-28T23:27:33Z - Commit recorded
+
+Commit: `1721e976`
+
+Message: fix(deploy): retry bounded scheduler AWS observations
+
+Summary: Eight existing paths; no added, removed or moved scripts, new checks/reviews, permissions or AGENTS changes. Opt-in shared timeout classification preserves old callers; known scheduler reads use standard max3/process90seconds, mutations and Lambda invocations remain one attempt. Full affected local proof passed46,41 executed5 reused,22 deferred,zero findings in1960.212seconds: .cache/test-runs/20261128T232409Z-cc14cb77928c49fdbb8465e6aade95be/report.json. Exact installed-CLI loopback tests proved read recovery/exhaustion and mutation nonretry. Staged gate232646Z passed. No AWS mutation or new publication; first live execution remains unproved. Next governed promotion/publication and resume original native network intent.
+
+ADR impact: No new architecture decision; bounded correction of existing provider owners.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -1114,6 +1125,13 @@ ADR impact: No new ADR: comparison of equivalent provider observations, unchange
   Summary: Approved four-file correction; route Associations sorted for comparison only, original snapshots unchanged. Actual caller tests admit reordered members and reject altered, missing and duplicate connections. Focused registered checks passed; complete affected integration9 passed,18 deferred,zero findings, report .cache/test-runs/20261128T221233Z-b981ae2c0f40473ba0e546f174a5402e/report.json. Staged gate passed. No new files, permissions, AGENTS edits, original-intent reset or AWS scheduler activation. First runtime proof remains pending.
   ADR impact: No new ADR: comparison of equivalent provider observations, unchanged access policy.
 
+
+- Commit: `1721e976`
+  Time UTC: 2026-11-28T23:27:33Z
+  Message: fix(deploy): retry bounded scheduler AWS observations
+  Summary: Eight existing paths; no added, removed or moved scripts, new checks/reviews, permissions or AGENTS changes. Opt-in shared timeout classification preserves old callers; known scheduler reads use standard max3/process90seconds, mutations and Lambda invocations remain one attempt. Full affected local proof passed46,41 executed5 reused,22 deferred,zero findings in1960.212seconds: .cache/test-runs/20261128T232409Z-cc14cb77928c49fdbb8465e6aade95be/report.json. Exact installed-CLI loopback tests proved read recovery/exhaustion and mutation nonretry. Staged gate232646Z passed. No AWS mutation or new publication; first live execution remains unproved. Next governed promotion/publication and resume original native network intent.
+  ADR impact: No new architecture decision; bounded correction of existing provider owners.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -1127,9 +1145,9 @@ Reason: This checkpoint corrects existing native-operation/reporting ownership a
 ## Session Metrics
 
 Raised at UTC: 2026-11-22T16:40:32Z
-Latest commit at UTC: 2026-11-28T22:13:09Z
-Latest commit SHA: df49b9e33400be7fbd49d0eb9813b267627986cf
-Chat duration: 538357s (06:05:32:37)
+Latest commit at UTC: 2026-11-28T23:27:33Z
+Latest commit SHA: 1721e976
+Chat duration: 542821s (06:06:47:01)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
