@@ -29,6 +29,33 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov28 00:05 UTC: checkpoint a51d634f and bookkeeping f205d5d6 preserve the
+  finalized42-path migration. Source archive v8 SHA256 is recorded below.
+  Registered full-CI source-matched execution completed42 passes (21 executed,
+  21 reused) and2 policy-deferred entries before the combined planner/browser
+  process hit its cgroup resource cap. Both resource-limited full attempts are
+  incomplete, never passed; no source or developer database mutation resulted.
+  Hard1600MiB RAM/two-CPU limits protected WSL; measured pressure justified
+  removing the soft throttle and bounded swap headroom. Existing named-check
+  execution now qualifies fixed-input nonaggregate browser checks separately;
+  complete CI must still validate their exact receipts before apply. No runner,
+  assertion suppression or scheduling-policy change was added. Main was freshly
+  observed at2220763a at23:51UTC; ebb32d13 is an ancestor of f205d5d6, so the
+  recorded active branch can fast-forward after successful integration proof.
+  Registered design-colour-browser passed. Registered design-layout-browser
+  returned failed after584s; its retained browser contexts identify two old
+  controls.spec.ts assumptions: a button role for the now-select-only combobox,
+  and aria-controls on a closed thumbnail/plain select. Next correction changes
+  tests only, asserting each open popup's unique ID and restored keyboard focus
+  while retaining closed-control semantics, sizing and complete scans. Runtime
+  contracts/review identities and saved/published data remain unchanged. The
+  sequential browser qualification stopped on that failure; no other check is
+  running. Original broad-run time target remains unachieved; continuing through
+  existing bounded check owners within the user's09:00 completion request.
+  Focused follow-up passed2/2 in29.0s: coordinated navigation sizing/overflow
+  and thumbnail keyboard/narrow RTL themes, including complete scans and each
+  open popup's unique ID/focus restoration. Tests only; runtime is unchanged.
+
 - Nov27 23:06 UTC, remaining browser feedback and next bounded correction:
   51-case sequential run completed40 passed/11 failed in11.1m. Migrated native
   disclosure/view controls, real mobile menu dismissal, current H1/action

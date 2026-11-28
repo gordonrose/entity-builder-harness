@@ -175,7 +175,7 @@ test('navigation components inherit coordinated sizing and retain overflow and d
  await page.setViewportSize({width:600,height:1000});
  const overflow=page.locator('#sizing-top .ds-top-nav-selector');await expect(overflow).toBeVisible();
  expect(await overflow.locator('.ds-field').getAttribute('data-ds-control-size')).toBe('large');
- const overflowTrigger=overflow.getByRole('button',{name:'Sizing top navigation',exact:true});
+ const overflowTrigger=overflow.getByRole('combobox',{name:'Sizing top navigation',exact:true});
  expect(await overflowTrigger.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeCloseTo(1.2*root,1);
  await overflowTrigger.focus();await overflowTrigger.press('ArrowDown');await page.keyboard.press('Escape');await expect(overflowTrigger).toBeFocused();
  await overflowTrigger.press('ArrowDown');await page.getByRole('option',{name:'Destination 2',exact:true}).click();
@@ -724,8 +724,12 @@ test('thumbnail select is square at each line height with shared-only CSS, keybo
   const scan=await new AxeBuilder({page}).analyze();await info.attach('thumbnail-'+theme+'-axe.json',{body:JSON.stringify(scan),contentType:'application/json'});expect(scan.violations).toEqual([]);
   // Native top-layer/overlap results need explicit review, not a conformance pass.
   if(scan.incomplete.length)info.annotations.push({type:'accessibility-needs-review',description:theme+': '+scan.incomplete.map(r=>r.id+':'+r.nodes.length).join(',')});
-  for(const id of ['independent-thumbnail','independent-plain']){const controls=await page.locator('#'+id).getAttribute('aria-controls');expect(controls).toBeTruthy();await expect(page.locator('[id="'+controls+'"]')).toHaveCount(1);}
   await page.screenshot({path:info.outputPath('thumbnail-'+theme+'-rtl.png'),fullPage:true});await trigger.press('Escape');
+  for(const id of ['independent-thumbnail','independent-plain']){
+   const control=page.locator('#'+id);await expect(control).not.toHaveAttribute('aria-controls');await control.press('ArrowDown');
+   const controls=await control.getAttribute('aria-controls');expect(controls).toBeTruthy();await expect(page.locator('[id="'+controls+'"]')).toHaveCount(1);
+   await control.press('Escape');await expect(control).toBeFocused();
+  }
  }
  expect(await page.locator('style[data-vite-dev-id]').evaluateAll(nodes=>nodes.some(n=>n.getAttribute('data-vite-dev-id')?.includes('/apps/design-system-authoring/frontend/src/')))).toBe(false);
 });
