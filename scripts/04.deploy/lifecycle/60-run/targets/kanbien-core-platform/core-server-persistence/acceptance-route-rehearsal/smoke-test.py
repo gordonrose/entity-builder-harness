@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.persistence-acceptance-route.impl
-#   version: 7
+#   version: 8
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-server-persistence
 #   disciplines: [security, sre]
@@ -227,6 +227,13 @@ def full_route():
         image_contracts={Path(yaml.safe_load(path.read_text())['program']['image_contract']) for path in (root/TARGET/'20-scopes').glob('*/00-declaration/declaration-contract.yml')}
         for image_contract in sorted(image_contracts):
             (root/image_contract).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/image_contract,root/image_contract)
+        route_api=load(Path('scripts/04.deploy/lifecycle/60-run/validate-acceptance-route/script.py'),'rehearsal_initial_sources')
+        route,_=route_api.load_route(root/CONTRACT,root)
+        # Route validation must inspect the same declared sources in the
+        # disposable root; copying declarations alone is not a complete fixture.
+        for source in route_api.initial_task_sources(route):
+            (root/source).parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(ROOT/source,root/source)
         evidence_root=root/SCOPE/'30-release-evidence'
         # Construct a simulated predecessor in this disposable tree. Copied
         # live archives cannot be relabelled as simulated history.

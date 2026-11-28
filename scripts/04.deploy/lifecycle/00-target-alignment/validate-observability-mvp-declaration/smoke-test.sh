@@ -3,10 +3,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.validate-core-server-persistence-observability-mvp
-#   version: 2
+#   version: 3
 #   status: draft
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-server-persistence.observability
 #   disciplines: [security, sre]
@@ -100,7 +100,7 @@ printf '\377' > "$unreadable_template/30-provider-realization/aws/cloudformation
 fail observability-provider-realization-unreadable "$unreadable_template"
 
 # Exercise the real validator against altered source without replacing its
-# existing raw security checks or introducing a second template interpreter.
+# remaining raw security checks or introducing a second template interpreter.
 python3 - "$ROOT" "$SOURCE" "$TEMPORARY_DIRECTORY" <<'PY'
 import contextlib, importlib.machinery, importlib.util, io, json, runpy, shutil, sys
 from pathlib import Path
@@ -115,13 +115,21 @@ shutil.copytree(root / 'infra/04.deploy/03.product/image', destination.parent.pa
 template_path = destination / '30-provider-realization/aws/cloudformation/core-server-persistence.yml'
 original = template_path.read_text()
 changes = [
-    ('    Default: kanbien-core-platform', '    Default: different-target'),
-    ('    Default: kanbien-core-platform', '    Default: private-canary\n    Default: kanbien-core-platform'),
-    ('    MaxLength: 21', '    MaxLength: 1'),
+    ('Default: kanbien-core-platform', 'Default: different-target'),
+    ('Default: kanbien-core-platform', 'Default: private-canary,Default: kanbien-core-platform'),
+    ('MaxLength: 21', 'MaxLength: 1'),
     ('http://observability-collector.${ResourceNamePrefix}.internal:4318/v1/metrics', 'http://private-canary.invalid'),
-    ('Name: PLATFORM_OBSERVABILITY_TARGET, Value: !Ref ResourceNamePrefix', 'Name: PLATFORM_OBSERVABILITY_TARGET, Value: private-canary'),
-    ('Name: PLATFORM_OBSERVABILITY_DEPLOYMENT_ENVIRONMENT, Value: !Ref ResourceNamePrefix', 'Name: PLATFORM_OBSERVABILITY_DEPLOYMENT_ENVIRONMENT, Value: private-canary'),
-    ('Name: target, Value: !Ref ResourceNamePrefix', 'Name: target, Value: private-canary'),
+    ('Name: PLATFORM_OBSERVABILITY_TARGET,Value: !Ref ResourceNamePrefix', 'Name: PLATFORM_OBSERVABILITY_TARGET,Value: private-canary'),
+    ('Name: PLATFORM_OBSERVABILITY_DEPLOYMENT_ENVIRONMENT,Value: !Ref ResourceNamePrefix', 'Name: PLATFORM_OBSERVABILITY_DEPLOYMENT_ENVIRONMENT,Value: private-canary'),
+    ('Name: target,Value: !Ref ResourceNamePrefix', 'Name: target,Value: private-canary'),
+    ("EnableObservability: {Type: String,Default: 'false'", "EnableObservability: {Type: String,Default: 'true'"),
+    ("EnableObservability: {Type: String,Default: 'false',AllowedValues: ['false','true']}", "EnableObservability: {Type: String,Default: 'false',AllowedValues: ['false','private-canary']}"),
+    ("ObservabilityEnabled: !Equals [!Ref EnableObservability,'true']", "ObservabilityEnabled: !Equals [!Ref EnableObservability,'false']"),
+    ('Name: PLATFORM_OBSERVABILITY_DELIVERY_BOUNDARY,Value: private-collector-service', 'Name: PLATFORM_OBSERVABILITY_DELIVERY_BOUNDARY,Value: private-canary'),
+    ("Name: PLATFORM_OBSERVABILITY_READINESS_CADENCE_MS,Value: '30000'", "Name: PLATFORM_OBSERVABILITY_READINESS_CADENCE_MS,Value: '1'"),
+    ("Name: PLATFORM_OBSERVABILITY_READINESS_TIMEOUT_MS,Value: '5000'", "Name: PLATFORM_OBSERVABILITY_READINESS_TIMEOUT_MS,Value: '1'"),
+    ("Name: PLATFORM_OBSERVABILITY_READINESS_STALE_AFTER_MS,Value: '180000'", "Name: PLATFORM_OBSERVABILITY_READINESS_STALE_AFTER_MS,Value: '1'"),
+    ('ServiceRegistries: [{RegistryArn: !GetAtt ObservabilityCollectorServiceDiscovery.Arn}]', 'ServiceRegistries: [{RegistryArn: !GetAtt PersistenceServiceDiscovery.Arn}]'),
 ]
 for old, new in changes:
     assert old in original, old
@@ -134,6 +142,18 @@ for old, new in changes:
         raise AssertionError('unsafe identity accepted')
 template_path.write_text(original)
 owner.check(destination)
+formatted = original.replace(
+    "EnableObservability: {Type: String,Default: 'false',AllowedValues: ['false','true']}",
+    "EnableObservability: { Type: String, Default: 'false', AllowedValues: ['false', 'true'] }")
+formatted = formatted.replace("ObservabilityEnabled: !Equals [!Ref EnableObservability,'true']",
+    "ObservabilityEnabled: !Equals [!Ref EnableObservability, 'true']")
+formatted = formatted.replace(',Value:', ', Value:')
+spec = importlib.util.spec_from_file_location('formatting_cf', root / 'scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py')
+cf = importlib.util.module_from_spec(spec); spec.loader.exec_module(cf)
+assert formatted != original and cf.templates_equal(original, formatted)
+template_path.write_text(formatted)
+owner.check(destination)
+template_path.write_text(original)
 execute = importlib.machinery.SourceFileLoader.exec_module
 for kind in (FileNotFoundError, SyntaxError, ImportError, RuntimeError):
     def injected(loader, module):
