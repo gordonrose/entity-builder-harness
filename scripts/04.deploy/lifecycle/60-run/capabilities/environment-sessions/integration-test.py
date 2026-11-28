@@ -753,6 +753,12 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(completion[0].read_bytes(), retained)
 
     def test_empty_review_recovery_proves_original_record_and_never_replays_delete(self):
+        self._assert_empty_review_recovery(False)
+
+    def test_empty_review_recovery_resumes_only_known_pre_provider_rejection(self):
+        self._assert_empty_review_recovery(True)
+
+    def _assert_empty_review_recovery(self, pre_provider):
         ConnectedRecordsTests.setUpClass()
         native = ConnectedRecordsTests.native
         fixture = native.SessionHandoffTests(methodName="runTest")
@@ -848,18 +854,45 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(request["stack_id"], arn)
             self.assertEqual(request["record_sha256"], native.OWNER._digest(document))
             self.assertEqual(recovery.records.observe_existing()["document"], document)
-            qualified = SimpleNamespace(fingerprint="f" * 64, actor="requester", parameters={"SetupOperatorArn": recovery.operator})
+            activated = []
+            qualified = SimpleNamespace(fingerprint="f" * 64, actor=None, parameters={"SetupOperatorArn": recovery.operator})
+            def activate(actor):
+                self.assertEqual(actor, "requester")
+                activated.append(actor)
+                qualified.actor = actor
+            qualified.activate = activate
+            witness_path = recovery.store.root / "empty-review-delete-not-submitted.json"
+            if pre_provider:
+                with patch.object(recovery, "_setup_gate", side_effect=helper.SetupFailure("retirement-operation-prohibited")), \
+                        patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json") as never:
+                    with self.assertRaises(helper.SetupFailure):
+                        recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True)
+                    never.assert_not_called()
+                self.assertFalse(recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True))
+                reserved = recovery.store.read("delete", request)
+                witness = {"schema": "deploy/environment-session-setup-non-submission/v1", "effect": "not-submitted",
+                    "operation_id": reserved["operation_id"], "request_sha256": reserved["request_sha256"],
+                    "source_artifact": recovery.source_artifact, "source_revision": "a" * 40,
+                    "reason": "environment-session-setup-retirement-operation-prohibited",
+                    "observed_at": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
+                    "origin": "operator-witnessed-command-result"}
+                self.assertTrue(helper.OWNER.RESERVATIONS.write_exclusive(witness_path, witness))
             def lose_response(command, **options):
                 self.assertEqual(command[:5], ["aws", "cloudformation", "delete-stack", "--stack-name", arn])
                 self.assertNotIn("--role-arn", command)
+                self.assertEqual(command[command.index("--client-request-token") + 1],
+                    recovery.store.read("delete", request)["operation_id"])
                 self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "1")
                 sent.append(command)
                 raise helper.OWNER.SESSION_CLI.CLI.CliFailure("aws-command-timeout", "process")
             with patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=lose_response):
-                with self.assertRaises(helper.OWNER.CHANGE_SETS.ChangeSetFailure):
+                expected_failure = helper.OWNER.SESSION_CLI.CLI.CliFailure if pre_provider else helper.OWNER.CHANGE_SETS.ChangeSetFailure
+                with self.assertRaises(expected_failure):
                     recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True)
                 self.assertFalse(recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True))
             self.assertEqual(len(sent), 1)
+            self.assertEqual(activated, ["requester"])
+            self.assertEqual((recovery.store.root / "empty-review-delete-dispatch.json").exists(), pre_provider)
             reserved = recovery.store.read("delete", request)
             state = fixture.read()
             state["stacks"].pop(arn)

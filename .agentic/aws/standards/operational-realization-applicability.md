@@ -706,6 +706,13 @@ After uncertainty, observe only. Require same-token native terminal deletion
 before linking the original gate completion and deleting the controller. Keep
 the failed session record and all children unchanged; this is metadata recovery,
 not application-cleanup success, replay authority or legacy-resource retirement.
+For an exactly witnessed pre-provider retirement rejection, retain the original
+operation/request/source and finite result through the existing non-submission
+witness protocol. Absence of execution evidence alone is never that proof.
+A corrected source-qualified operator may dispatch that original token once,
+only after fresh eligibility and all normal gates, with an exclusive dispatch
+marker written before the call. Existing preflight or dispatch evidence without
+that exact no-send proof, uncertainty, or another failure cannot authorize replay.
 
 ## Existing-resource retirement
 

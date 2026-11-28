@@ -937,12 +937,45 @@ class Startup:
 
     def _delete_setup(self, records, request, qualified, store, *, unused):
         """One original gated sender for the exact owned setup metadata ARN."""
+        if qualified.actor != "requester":
+            qualified.activate("requester")
+        witness_path = store.root / (request["stage"] + "-delete-not-submitted.json")
+        dispatch_path = store.root / (request["stage"] + "-delete-dispatch.json")
+        OWNER.RESERVATIONS.no_symlinks(witness_path)
+        OWNER.RESERVATIONS.no_symlinks(dispatch_path)
+        witness = None
+        if witness_path.exists():
+            retained = store.read("delete", request)
+            witness = json.loads(witness_path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
+            require(unused and getattr(self, "empty_review", False) and request["stage"] == "empty-review"
+                and retained is not None and witness.get("schema") == "deploy/environment-session-setup-non-submission/v1"
+                and witness.get("effect") == "not-submitted" and witness.get("operation_id") == retained["operation_id"]
+                and witness.get("request_sha256") == retained["request_sha256"]
+                and witness.get("origin") == "operator-witnessed-command-result"
+                and witness.get("reason") == "environment-session-setup-retirement-operation-prohibited"
+                and isinstance(witness.get("source_artifact"), str)
+                and re.fullmatch(r"sha256:[a-f0-9]{64}", witness["source_artifact"])
+                and isinstance(witness.get("source_revision"), str)
+                and re.fullmatch(r"[a-f0-9]{40}", witness["source_revision"]), "predecessor-non-submission-unconfirmed")
+            OWNER.RECORDS.checked_time(witness.get("observed_at"))
+            if dispatch_path.exists():
+                dispatched = json.loads(dispatch_path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
+                require(dispatched.get("operation_id") == retained["operation_id"]
+                    and dispatched.get("request_sha256") == retained["request_sha256"]
+                    and dispatched.get("not_submitted_sha256") == OWNER._digest(witness), "execution-custody-unconfirmed")
+                return False
+            cache = store.root / "realization" / OWNER._digest(request)
+            require(not list(cache.glob("execution-preflight-*.json")), "predecessor-non-submission-unconfirmed")
         def send(service, operation, **arguments):
             retained = store.read("delete", request)
             require(service == "cloudformation" and operation == "delete-stack" and retained is not None
                 and arguments == {"StackName": request["stack_id"], "ClientRequestToken": retained["operation_id"]}
                 and self.operator == qualified.parameters["SetupOperatorArn"], "retirement-operation-prohibited")
             self._setup_gate(request, retained, deleting=qualified, store=store)
+            if witness is not None:
+                require(OWNER.RESERVATIONS.write_exclusive(dispatch_path, {"operation_id": retained["operation_id"],
+                    "request_sha256": retained["request_sha256"], "source_artifact": self.source_artifact,
+                    "not_submitted_sha256": OWNER._digest(witness)}), "execution-custody-unconfirmed")
             return OWNER.SESSION_CLI.CLI.invoke_json(["aws", "cloudformation", "delete-stack", "--stack-name", request["stack_id"],
                 "--client-request-token", retained["operation_id"], "--profile", self.configuration["profile"],
                 "--region", records.region, "--output", "json", "--no-cli-pager", "--no-cli-auto-prompt",
@@ -950,6 +983,11 @@ class Startup:
                 empty_body="empty-string", object_only=True,
                 environment={**self.environment, "AWS_MAX_ATTEMPTS": "1", "AWS_PAGER": "",
                     "AWS_CLI_AUTO_PROMPT": "off", "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS": "true"})
+        if witness is not None:
+            self._unarmed(records)
+            retained = store.read("delete", request)
+            send("cloudformation", "delete-stack", StackName=request["stack_id"], ClientRequestToken=retained["operation_id"])
+            return False
         OWNER.CHANGE_SETS.delete(send, store, phase="delete", request=request,
             arguments={"StackName": request["stack_id"]},
             precondition=lambda _: self._unarmed(records) if unused else require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
