@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.realization-service-graph
-#   version: 4
+#   version: 5
 #   status: active
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.realization
 #   disciplines: [architecture, security, sre]
@@ -80,17 +80,13 @@ def without_edge(contract, source, destination):
     contract["edges"] = [edge for edge in contract["edges"] if (edge["from"], edge["to"]) != (source, destination)]
 
 
-def temporary_session_cleanup_cases(root, schema, existing_variants):
-    requirements = {"explicit_temporary_discard_policy_required", "exact_session_binding_required",
-                    "durable_positive_ownership_required", "creation_admission_closed_required",
-                    "inflight_operations_reconciled_required", "explicit_execution_approval_required",
-                    "protected_resources_excluded", "owned_teardown_changes_only"}
-    definition = schema["bounded_temporary_session_cleanup"]
+def bounded_teardown_cases(root, schema, selection, requirements, phases, existing_variants):
+    definition = schema["bounded_" + selection]
     assert set(definition["required_true_fields"]) == requirements
-    assert definition["selection"] == "change_shape.temporary_session_cleanup"
-    phases = {"prepare-discard": {"update"}, "delete": {"delete"}}
+    assert definition["selection"] == "change_shape." + selection
     operations = {"create", "update", "delete", "replace", "broaden-permission"}
     assert set(definition["phases"]) == set(phases)
+    accepted = []
     for phase, allowed in phases.items():
         forbidden = operations - allowed
         assert set(definition["phases"][phase]["allowed_operation_classes"]) == allowed
@@ -100,23 +96,24 @@ def temporary_session_cleanup_cases(root, schema, existing_variants):
             "reviewed_change_summary_required": True,
             "allowed_operation_classes": sorted(allowed),
             "forbidden_operation_classes": sorted(forbidden),
-            "temporary_session_cleanup": {"phase": phase, **{key: True for key in requirements}}}
+            selection: {"phase": phase, **{key: True for key in requirements}}}
+        accepted.append(copy.deepcopy(contract))
         run(root, contract)
         for invalid in (None, False, True, [], CANARY, {}):
-            changed = copy.deepcopy(contract); changed["change_shape"]["temporary_session_cleanup"] = invalid
+            changed = copy.deepcopy(contract); changed["change_shape"][selection] = invalid
             run(root, changed, "change-shape-invalid")
         for field in requirements | {"phase"}:
-            changed = copy.deepcopy(contract); changed["change_shape"]["temporary_session_cleanup"].pop(field)
+            changed = copy.deepcopy(contract); changed["change_shape"][selection].pop(field)
             run(root, changed, "change-shape-invalid")
             for invalid in (None, False, 1, CANARY, [], {}):
-                changed = copy.deepcopy(contract); changed["change_shape"]["temporary_session_cleanup"][field] = invalid
+                changed = copy.deepcopy(contract); changed["change_shape"][selection][field] = invalid
                 run(root, changed, "change-shape-invalid")
-        changed = copy.deepcopy(contract); changed["change_shape"]["temporary_session_cleanup"]["extra"] = True
+        changed = copy.deepcopy(contract); changed["change_shape"][selection]["extra"] = True
         run(root, changed, "change-shape-invalid")
         changed = copy.deepcopy(LEGACY); changed["change_shape"] = copy.deepcopy(contract["change_shape"])
         run(root, changed, "change-shape-invalid")
         changed = copy.deepcopy(contract)
-        changed["change_shape"]["temporary_session_cleanup"]["phase"] = "delete" if phase == "prepare-discard" else "prepare-discard"
+        changed["change_shape"][selection]["phase"] = next(other for other in phases if other != phase)
         run(root, changed, "change-shape-invalid")
         for field in ("allowed_operation_classes", "forbidden_operation_classes"):
             changed = copy.deepcopy(contract); changed["change_shape"][field].pop()
@@ -128,14 +125,14 @@ def temporary_session_cleanup_cases(root, schema, existing_variants):
             run(root, changed, "change-shape-invalid")
         for variant in existing_variants:
             changed = copy.deepcopy(variant)
-            changed["change_shape"]["temporary_session_cleanup"] = copy.deepcopy(contract["change_shape"]["temporary_session_cleanup"])
+            changed["change_shape"][selection] = copy.deepcopy(contract["change_shape"][selection])
             run(root, changed, "change-shape-invalid")
             changed = copy.deepcopy(contract)
-            selected = next(key for key in ("disposable_restore_cleanup", "immutable_definition_refresh") if key in variant["change_shape"])
+            selected = next(key for key in ("disposable_restore_cleanup", "immutable_definition_refresh", "temporary_session_cleanup", "existing_resource_retirement") if key in variant["change_shape"])
             changed["change_shape"][selected] = copy.deepcopy(variant["change_shape"][selected])
             run(root, changed, "change-shape-invalid")
-        # Plain update remains an ordinary shape, never implicit session cleanup.
-        changed = copy.deepcopy(contract); changed["change_shape"].pop("temporary_session_cleanup")
+        # Plain update remains ordinary, never implicit teardown authority.
+        changed = copy.deepcopy(contract); changed["change_shape"].pop(selection)
         run(root, changed, "change-shape-invalid" if phase == "delete" else None)
         facts, summary = observations(contract)
         summary["operation_counts"] = {operation: int(operation in allowed) for operation in operations}
@@ -164,6 +161,8 @@ def temporary_session_cleanup_cases(root, schema, existing_variants):
             run(root, changed, "unsafe-lifecycle-transition")
         changed = copy.deepcopy(contract); changed["lifecycle"]["retry"]["mode"] = "automatic"
         run(root, changed, "unsafe-retry-policy")
+
+    return tuple(accepted)
 
 
 def main():
@@ -280,7 +279,18 @@ def main():
             run(root, cleanup, "normalized-change-summary-forbidden-operation", cleanup_facts, changed_summary)
         missing_gate = copy.deepcopy(cleanup_facts); missing_gate["gate_evidence"].pop(0)
         run(root, cleanup, "normalized-facts-evidence-sequence-invalid", missing_gate, cleanup_summary)
-        temporary_session_cleanup_cases(root, schema, (cleanup, refresh, successor))
+        sessions = bounded_teardown_cases(root, schema, "temporary_session_cleanup", {
+            "explicit_temporary_discard_policy_required", "exact_session_binding_required",
+            "durable_positive_ownership_required", "creation_admission_closed_required",
+            "inflight_operations_reconciled_required", "explicit_execution_approval_required",
+            "protected_resources_excluded", "owned_teardown_changes_only"},
+            {"prepare-discard": {"update"}, "delete": {"delete"}}, (cleanup, refresh, successor))
+        bounded_teardown_cases(root, schema, "existing_resource_retirement", {
+            "exact_approved_inventory_required", "positive_ownership_required", "fresh_dependency_checks_required",
+            "active_work_and_launch_sources_reconciled_required", "applicable_replacement_proof_required",
+            "original_operations_reconciled_required", "explicit_execution_approval_required",
+            "protected_resources_excluded", "owned_retirement_changes_only"},
+            {"prepare-retirement": {"update"}, "delete": {"delete"}}, (cleanup, refresh, successor, *sessions))
         old = copy.deepcopy(CONTRACT); old["schema"] = OWNER.CONTRACT_SCHEMA
         run(root, old, "connection-destination-type-invalid")
         old = copy.deepcopy(LEGACY); old["execution_units"][0]["state_stores"] = []

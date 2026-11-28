@@ -4,10 +4,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.script.operational-realization-gate
-#   version: 7
+#   version: 8
 #   status: active
 #   created_on: "2026-09-27"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.realization
 #   disciplines:
@@ -436,18 +436,28 @@ def validate_change_shape(contract: dict[str, Any]) -> None:
         raise ContractFailure("change-summary-not-required")
     allowed = set(listed_ids(shape.get("allowed_operation_classes"), "change-shape-allowed-missing"))
     forbidden = set(listed_ids(shape.get("forbidden_operation_classes"), "change-shape-forbidden-missing"))
-    opt_ins = {"immutable_definition_refresh", "disposable_restore_cleanup", "temporary_session_cleanup"}
+    phased = {
+        "temporary_session_cleanup": ({"explicit_temporary_discard_policy_required", "exact_session_binding_required",
+            "durable_positive_ownership_required", "creation_admission_closed_required",
+            "inflight_operations_reconciled_required", "explicit_execution_approval_required",
+            "protected_resources_excluded", "owned_teardown_changes_only"},
+            {"prepare-discard": {"update"}, "delete": {"delete"}}),
+        "existing_resource_retirement": ({"exact_approved_inventory_required", "positive_ownership_required",
+            "fresh_dependency_checks_required", "active_work_and_launch_sources_reconciled_required",
+            "applicable_replacement_proof_required", "original_operations_reconciled_required",
+            "explicit_execution_approval_required", "protected_resources_excluded", "owned_retirement_changes_only"},
+            {"prepare-retirement": {"update"}, "delete": {"delete"}}),
+    }
+    opt_ins = {"immutable_definition_refresh", "disposable_restore_cleanup"} | set(phased)
     if len(opt_ins & set(shape)) > 1:
         raise ContractFailure("change-shape-invalid")
-    if "temporary_session_cleanup" in shape:
-        # The provider controller, not these declarations, establishes session
-        # custody, ownership, sealed admission and each exact teardown change.
-        cleanup = shape["temporary_session_cleanup"]
-        requirements = {"explicit_temporary_discard_policy_required", "exact_session_binding_required",
-                        "durable_positive_ownership_required", "creation_admission_closed_required",
-                        "inflight_operations_reconciled_required", "explicit_execution_approval_required",
-                        "protected_resources_excluded", "owned_teardown_changes_only"}
-        phases = {"prepare-discard": {"update"}, "delete": {"delete"}}
+    selected = set(phased) & set(shape)
+    if selected:
+        # Declarations require provider-owned custody, exact reviewed changes
+        # and execution authority; true flags are not evidence of those facts.
+        name = next(iter(selected))
+        cleanup = shape[name]
+        requirements, phases = phased[name]
         operations = {"create", "update", "delete", "replace", "broaden-permission"}
         if (contract["schema"] != SERVICE_CONTRACT_SCHEMA or not isinstance(cleanup, dict)
                 or set(cleanup) != requirements | {"phase"}

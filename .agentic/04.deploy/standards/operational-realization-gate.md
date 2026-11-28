@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: deploy.standard.operational-realization-gate
-  version: 7
+  version: 8
   status: active
   created_on: "2026-09-27"
-  updated_on: "2026-11-27"
+  updated_on: "2026-11-28"
   layer: 04.deploy
   domain: deployment.realization
   disciplines:
@@ -198,6 +198,23 @@ The [AWS applicability owner](../../aws/standards/operational-realization-applic
 defines concrete custody and operation checks. This contract addition does not
 implement that controller, its durable store or independent worker; execution
 remains blocked until they satisfy their own source, package and provider gates.
+
+## Bounded existing-resource retirement
+
+For separately approved retirement, v2 may declare
+`change_shape.existing_resource_retirement` using the closed fields in the
+[schema](../schemas/operational-realization-contract.v2.schema.yml).
+`prepare-retirement` permits only update; `delete` permits only delete.
+Other classes and mixed bounded opt-ins reject; ordinary and v1 rules remain
+unchanged. This does not adopt existing resources into a temporary session.
+
+The provider controller must bind the exact approved inventory and current
+physical owners, fresh dependencies, reconciled active work and launch sources,
+applicable replacement proof, reconciled original operations, explicit authority
+and protected-resource exclusions. Preparation may change only reviewed owned
+retirement controls, preserving unnamed properties. All gates, exact counts,
+freshness, retained evidence and no-replay rules still apply. A declaration
+neither proves these prerequisites nor authorizes deletion or another recovery.
 
 ## Proof Levels
 

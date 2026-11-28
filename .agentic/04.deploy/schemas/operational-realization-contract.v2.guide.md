@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: deploy.guide.operational-realization-contract.v2
-version: 4
+version: 5
 status: active
 created_on: "2026-11-08"
-updated_on: "2026-11-27"
+updated_on: "2026-11-28"
 layer: 04.deploy
 domain: deployment.realization
 disciplines: [architecture, security, sre]
@@ -98,6 +98,17 @@ Cleanup is a separately labelled operation, never a transition out of that
 terminal attempt or proof of functional success. A changed cleanup declaration
 invalidates its existing input-bound gate evidence; it does not alter the
 normalized evidence format or waive qualification/freshness.
+
+For separately approved retirement of existing resources, use
+`existing_resource_retirement`, not either cleanup declaration. Its nine
+true fields and exact phases are listed in the schema: `prepare-retirement`
+is update-only and `delete` is delete-only. Other operation classes and mixed
+opt-ins reject. Ordinary and v1 deletion remain forbidden. The provider must
+prove the exact approved inventory, ownership, fresh dependencies, work and
+launch-source reconciliation, applicable replacement prerequisites, original
+operation reconciliation, explicit authority and protected-resource exclusion.
+These flags are obligations, not proof or execution authority. They do not
+recover a failed temporary session or waive its own recovery requirements.
 
 Declare independent expiry execution and its real invocation, identity and
 durable-store relationships using the existing graph fields. Every direct store

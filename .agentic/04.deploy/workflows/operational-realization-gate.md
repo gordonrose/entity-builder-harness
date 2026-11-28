@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: deploy.workflow.operational-realization-gate
-  version: 6
+  version: 7
   status: active
   created_on: "2026-09-27"
-  updated_on: "2026-11-27"
+  updated_on: "2026-11-28"
   layer: 04.deploy
   domain: deployment.realization
   disciplines:
@@ -72,6 +72,11 @@ provider exceptions or grant mutation authority.
    reconciliation and protected-resource checks before collecting its gate facts.
    Declare actual independent-expiry and durable-record dependencies; a graph
    or contract pass alone cannot establish that those controls exist.
+   For separately approved existing-resource retirement, use its separate
+   [retirement declaration](../standards/operational-realization-gate.md#bounded-existing-resource-retirement),
+   never a temporary-session or restore label. Resolve the exact inventory,
+   owners, dependencies/work/launch sources, applicable replacement proof, prior
+   operations and protected exclusions before producing its gate facts.
 2. Use `npm run deployment:realization:validate -- --contract <path>
    --validate-contract` to
    reject missing graph edges, unsafe lifecycle/retry paths, insufficient proof

@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T19:05:19Z
-latest_commit_sha: bceac9bf3c043df21f90b6c88e0a5aa8186811cb
-chat_duration: 161754s (01:20:55:54)
+latest_commit_at_utc: 2026-11-28T19:30:38Z
+latest_commit_sha: 4c73a10847851916763dbab8b80fe99c621a957f
+chat_duration: 163273s (01:21:21:13)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2169,6 +2169,17 @@ Summary: Exact live reads confirm unused controller stack/state machine/project 
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-28T19:30:38Z - Commit recorded
+
+Commit: `4c73a10847851916763dbab8b80fe99c621a957f`
+
+Message: fix(deploy): guard absent expiry cleanup flag
+
+Summary: Fix the exact live expiry States.Runtime cause with IsPresent-before-BooleanEquals; preserve unchanged default wait and cleanup task. Focused regression rejects old source0.021s and passes fixed source0.024s. Registered controller/package pass95.431s; mandatory three-path gate passes112.233s. Local only, not published/deployed. Preserve original native fingerprint53445287d0c0ff297d0bad2de8ef2f07b1f41d4584836fe7ef0e2d3e1cc704fb and failed session5ad0f6c91d484602969e06b6084d3b9d; its failed-before-application recovery awaits explicit approval. Remaining rehearsal, retirement and billing proof are incomplete.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2289,6 +2300,13 @@ ADR impact: covered by session ADR disposition
   Summary: Exact live reads confirm unused controller stack/state machine/project absent after one gated deletion. Correct missing-read classification and validate historical completion against original admission/source. Focused3methods pass0.311s; registered controller/package pass40.405s with package reuse; mandatory seven-path gate passes52.979s. Final record reconciliation and application rehearsal remain pending.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `4c73a10847851916763dbab8b80fe99c621a957f`
+  Time UTC: 2026-11-28T19:30:38Z
+  Message: fix(deploy): guard absent expiry cleanup flag
+  Summary: Fix the exact live expiry States.Runtime cause with IsPresent-before-BooleanEquals; preserve unchanged default wait and cleanup task. Focused regression rejects old source0.021s and passes fixed source0.024s. Registered controller/package pass95.431s; mandatory three-path gate passes112.233s. Local only, not published/deployed. Preserve original native fingerprint53445287d0c0ff297d0bad2de8ef2f07b1f41d4584836fe7ef0e2d3e1cc704fb and failed session5ad0f6c91d484602969e06b6084d3b9d; its failed-before-application recovery awaits explicit approval. Remaining rehearsal, retirement and billing proof are incomplete.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2302,15 +2320,18 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T19:05:19Z
-Latest commit SHA: bceac9bf3c043df21f90b6c88e0a5aa8186811cb
-Chat duration: 161754s (01:20:55:54)
+Latest commit at UTC: 2026-11-28T19:30:38Z
+Latest commit SHA: 4c73a10847851916763dbab8b80fe99c621a957f
+Chat duration: 163273s (01:21:21:13)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 final retirement checkpoint gate stopped after58.154s with verification-preparation-inputs-changed for operational-realization-regression. Source test passed; the subsequent review-note update changed prepared context. This is an agent sequencing mistake, not a compiler/test pass or cloud blocker. Freeze review notes before renewed preparation; refresh existing context and let the trusted runner determine reuse. Do not rerun unchanged test commands manually or bypass the gate. Update the stale main plan status in this same candidate to reflect original controller removal, current failed expiry, local guard fix and observe-only retirement. No AWS mutation or publishing while recovery approval is pending.
+- Nov28 retirement compiler result: prepared eight-path batch passes47.997s. Existing registered operational-realization-regression passes92.935534s check/99.313s wall (300s cap), covering v1/ordinary shapes, restore/refresh/session alternatives plus new approved-inventory retirement flag/phase/mixing/count/evidence/lifecycle negatives via actual CLI. Generic phased validator and teardown fixture are shared; AST confirms only validate_change_shape changes among compiler definitions. No new files/checks/executor/authority; resource-retirement command remains observe-only. Final mandatory staged gate and source checkpoint pending; broader integration, provider handoff, rehearsal acceptance, any legacy deletion and billing proof remain incomplete. Failed-expiry session5ad0f6c91d484602969e06b6084d3b9d remains untouched pending its separately requested recovery approval.
+- Nov28 independent approved retirement increment, before implementation: existing resource-retirement/script.py and aws.py remain read-only observers. Existing validate_change_shape admits deletion only through disposable-restore or temporary-session opt-ins; legacy inventory must not masquerade as either. User already approved adding governed retirement support and its capability folder. Extend only existing provider-neutral compiler, v2 schema/guide, owning standard/workflow and service-graph fixture with closed existing_resource_retirement prepare-retirement(update-only)/delete(delete-only) declarations; no new files/folders, executor, registry or check. Reuse one parameterized teardown fixture and shared phased validator, retaining v1/ordinary/restore/session/refresh behavior. Required true fields cover exact approved inventory, positive ownership, fresh dependencies, reconciled work/launch sources, applicable replacement proof, original operations, explicit execution authority, protected exclusions and owned changes. Actual provider enforcement remains unimplemented/closed, and this declaration cannot recover the current failed temporary session or waive pending approval. Diagnostic predicate inventory: current change-shape-invalid represents malformed/null/false/nonboolean/missing/extra flags, wrong phase/classes, v1 and mixed opt-ins; existing summary/facts diagnostics cover forbidden/invalid counts, missing/stale/input-mismatched evidence, lifecycle and retry. Exact CLI fixture asserts codes/verdict/exit/empty-stderr/canary safety; no new vocabulary/report/permissions. Final existing operational-realization-regression budget300s once on prepared source; mandatory staged gate separate. Broader integration, actual controller handoff, rehearsal, deletion and savings remain pending.
 - Nov28 preserved original failed-control native qualification before local expiry-definition correction: exact stack arn:aws:cloudformation:eu-west-1:337159794548:stack/s-5ad0f6c91d484602969-session-control/a8ada9d0-eb5f-11f1-81fe-06ffe5b41dcb; fingerprint53445287d0c0ff297d0bad2de8ef2f07b1f41d4584836fe7ef0e2d3e1cc704fb; original published source bceac9bf3c043df21f90b6c88e0a5aa8186811cb. Bounded read-only Startup/NativeControl proof passed; no advance/launch/delete called. Its unchanged original template is recoverable from that Git revision and independently bound by original control-prepare/execute template_sha256. Preserve this historical context, not current changed-source adoption. Cleanup of the failed-before-app expiry remains awaiting explicit approval. Local correction uses AWS documented IsPresent-first And guard (https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html); existing controller test pins the actual source guard/order and unchanged default/wait. No interpreter, new check/folder, image publication or AWS mutation.
 - Nov28 same-session resume advances expiry, then safely stops before application assembly: exact expiry execution arn:aws:states:eu-west-1:337159794548:execution:s-5ad0f6c91d484602969-expiry:expiry-5ad0f6c91d484602969e06b6084d3b9d is FAILED, States.Runtime, SelectCleanupTime invalid path $.cleanup_now. Normal expiry input is {}, but Choice directly evaluates the missing boolean. Only execution-preflight runtime evidence exists, no controlled-execution completion. Do not retry this consumed expiry intent, create another session, assume automatic cleanup or claim application success. Correct the existing ASL Choice with an IsPresent guard and focused native-semantics prevention. Current unarmed recovery explicitly rejects any expiry reservation/execution; extending recovery to this original terminal failed-before-application execution is a governance gap requiring explicit approval, not a fabricated cleanup receipt. Preserve controller/input/source bceac9bf and original setup/arm records. Current control s-5ad0f6c91d484602969-session-control remains CREATE_COMPLETE; original54c controller removal remains completed. Legacy resources and billing are unchanged.
 - Nov28 active entity session5ad0f6c91d484602969e06b6084d3b9d: first start created its exact controller (s-5ad0f6c91d484602969-session-control CREATE_COMPLETE), then stopped with generic construction-unconfirmed before any local expiry-arm record. Read-only actual Startup/NativeControl diagnostic subsequently passes native-control qualification; it did not call advance or mutate AWS. Resume the exact same input/publications/session through original reservations, without code changes, image rebuild or a second environment. Underlying first failure is not yet attributed; do not falsely call it fixed or application success. Expiry1795900300; retain this identity until full cleanup.
