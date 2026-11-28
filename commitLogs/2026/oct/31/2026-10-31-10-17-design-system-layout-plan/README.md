@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T00:11:02Z
-latest_commit_sha: 5016972b093dfcca471eef07f9fa2eed7ac92a67
-chat_duration: 2382803s (27:13:53:23)
+latest_commit_at_utc: 2026-11-28T01:24:09Z
+latest_commit_sha: 127ae36c3b17ca2236b8a7d503c2f63b16ad0428
+chat_duration: 2387190s (27:15:06:30)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -7174,6 +7174,17 @@ Summary: Tests only: use combobox role for navigation overflow and assert popup 
 
 ADR impact: No ADR: test consumers follow the existing accessible select contract.
 
+
+### 2026-11-28T01:24:09Z - Commit recorded
+
+Commit: `127ae36c3b17ca2236b8a7d503c2f63b16ad0428`
+
+Message: test(design): align real panel proof and final editor interactions
+
+Summary: Current real-database panel and cold named-colour navigation proof; focused click-focus case passed1/1 in18.2s after bounded test-data correction. Staged preparation matched and commit gate passed. Full owner requalification and integration remain pending. Runtime and saved/published developer data unchanged.
+
+ADR impact: No ADR: test-only correction to existing contracts.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -7234,6 +7245,13 @@ ADR impact: No ADR: test consumers follow the existing accessible select contrac
   Message: Align remaining navigation and thumbnail select browser assertions
   Summary: Tests only: use combobox role for navigation overflow and assert popup IDs only while open, with closed-state semantics and restored keyboard focus. Focused2/2 passed29s; matched preparation/staged gate passed. Independent registered colour browser proof passed. Complete catalogue/browser and full integration proof remain required; merge unapplied; no saved-data mutation.
   ADR impact: No ADR: test consumers follow the existing accessible select contract.
+
+
+- Commit: `127ae36c3b17ca2236b8a7d503c2f63b16ad0428`
+  Time UTC: 2026-11-28T01:24:09Z
+  Message: test(design): align real panel proof and final editor interactions
+  Summary: Current real-database panel and cold named-colour navigation proof; focused click-focus case passed1/1 in18.2s after bounded test-data correction. Staged preparation matched and commit gate passed. Full owner requalification and integration remain pending. Runtime and saved/published developer data unchanged.
+  ADR impact: No ADR: test-only correction to existing contracts.
 
 ## Main Refresh Conflicts
 
@@ -8048,9 +8066,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-28T00:11:02Z
-Latest commit SHA: 5016972b093dfcca471eef07f9fa2eed7ac92a67
-Chat duration: 2382803s (27:13:53:23)
+Latest commit at UTC: 2026-11-28T01:24:09Z
+Latest commit SHA: 127ae36c3b17ca2236b8a7d503c2f63b16ad0428
+Chat duration: 2387190s (27:15:06:30)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
