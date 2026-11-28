@@ -310,6 +310,7 @@ if operation=='create-change-set':
  changes[name]={'ChangeSetName':name,'ChangeSetId':'arn:aws:cloudformation:'+state['region']+':'+state['account']+':changeSet/'+name+'/11111111-2222-3333-4444-555555555555',
                 'StackId':stack_id,'StackName':stack,'Description':submitted['Description'],'Parameters':parameters,
                 'Status':'CREATE_COMPLETE','ExecutionStatus':'AVAILABLE','fixture_type':submitted['ChangeSetType'],
+                'ImportExistingResources':None,'OnStackFailure':None,
                 'Capabilities':submitted['Capabilities'],'fixture_template':submitted['TemplateBody'],'fixture_role':submitted['RoleARN'],
                 'Changes':[{'ResourceChange':{'LogicalResourceId':key,'ResourceType':row['Type'],
                  'Action':'Add' if submitted['ChangeSetType']=='CREATE' else 'Modify'}} for key,row in json.loads(submitted['TemplateBody'])['Resources'].items()]}

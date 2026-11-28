@@ -177,7 +177,11 @@ single-submission deletion gates; absent application work is not a fabricated
 application cleanup result. A separately approved unused-expiry stop must use
 its reserved exact-execution update gate, permission preflight and original-cause
 terminal readback before deletion; never infer stop completion from its intent.
-Keep the original failed setup outcome distinct.
+Keep the original failed setup outcome distinct. An independently approved
+empty-review extension may select only its original sealed failed record and
+unexecuted resource-free review placeholder under that same boundary. Retain
+all original records, stop the owned expiry first, and reconcile each separately
+reserved exact-ARN metadata deletion before controller removal.
 
 Use the provider-owned [retirement boundary](../standards/operational-realization-applicability.md#existing-resource-retirement)
 only within recorded explicit retirement authority. Match each exact phase plan

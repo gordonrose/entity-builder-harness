@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T21:14:03Z
-latest_commit_sha: 7b5800e495dda57f0026effa9d0971b594185f09
-chat_duration: 169478s (01:23:04:38)
+latest_commit_at_utc: 2026-11-28T21:37:41Z
+latest_commit_sha: 593f61efa8b8710bf164d48ec967fb4e3b85598d
+chat_duration: 170896s (01:23:28:16)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2224,6 +2224,17 @@ Summary: Fix actual first-root S3 missing-object403 using exact-prefix bounded l
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-28T21:37:41Z - Commit recorded
+
+Commit: `593f61efa8b8710bf164d48ec967fb4e3b85598d`
+
+Message: fix(deploy): bound observation retries without replaying mutations
+
+Summary: Reused native standard SDK maximum3 attempts for closed session reads only within existing35s child deadline; mutations/CAS writes remain1 and no outer replay. Original expiry-stop intent closes normal setup admission. Two exact integration cases pass0.441s, four existing native transport cases pass2.124s; final registered controller/retirement plus unchanged package reuse pass39.685s, preparation6.064s and mandatory staged gate50.098s. Seven reviewed paths match staged bytes. No new script files/checks/reviews/schedules; common CLI unchanged. Original120bd controller recovery completed with matching native delete token21:24:12.442UTC; no app/legacy deletion. Full live application cycle, recreate/failure acceptance, retirement executor and savings remain incomplete. Next publish one corrected controller only and run one fresh bounded session using unchanged app publications.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2379,6 +2390,13 @@ ADR impact: covered by session ADR disposition
   Summary: Fix actual first-root S3 missing-object403 using exact-prefix bounded listing and matching unique IAM prefix grant; preserve existing/historical/unknown denials. Approved goal-bounded pre-application stop uses original setup/arm/native fingerprint, fresh no-root/no-app/no-build proof, reserved one-update/permission gate, exact original-cause ABORTED completion, then existing one-delete gate. Four focused cases plus final exact caller/root pair pass; registered package1.386s/controller34.016s/retirement0.205s pass41.293s total; gate56.994s and eight index identities pass. No new script files/checks/reviews/schedules. Wider integration/live application cycle and legacy retirement remain incomplete. Next recover only unused120bd99d09724ffb90e5dac3f9c2d849 with original cf26efe02f05a323c4667b65fc8802eb4b0dc7790b2061c5d0298d80743ec41c fingerprint and normal gated stop/delete; publish one corrected controller, no app rebuild. No savings claimed.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `593f61efa8b8710bf164d48ec967fb4e3b85598d`
+  Time UTC: 2026-11-28T21:37:41Z
+  Message: fix(deploy): bound observation retries without replaying mutations
+  Summary: Reused native standard SDK maximum3 attempts for closed session reads only within existing35s child deadline; mutations/CAS writes remain1 and no outer replay. Original expiry-stop intent closes normal setup admission. Two exact integration cases pass0.441s, four existing native transport cases pass2.124s; final registered controller/retirement plus unchanged package reuse pass39.685s, preparation6.064s and mandatory staged gate50.098s. Seven reviewed paths match staged bytes. No new script files/checks/reviews/schedules; common CLI unchanged. Original120bd controller recovery completed with matching native delete token21:24:12.442UTC; no app/legacy deletion. Full live application cycle, recreate/failure acceptance, retirement executor and savings remain incomplete. Next publish one corrected controller only and run one fresh bounded session using unchanged app publications.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2392,14 +2410,26 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T21:14:03Z
-Latest commit SHA: 7b5800e495dda57f0026effa9d0971b594185f09
-Chat duration: 169478s (01:23:04:38)
+Latest commit at UTC: 2026-11-28T21:37:41Z
+Latest commit SHA: 593f61efa8b8710bf164d48ec967fb4e3b85598d
+Chat duration: 170896s (01:23:28:16)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
+
+- Nov28 consolidated parent review complete before final preparation: selected empty-review mode reuses SessionOperations original source/base/prepare/template/parameters/physical/events inspection without writes, original SetupStore/delete engine/GateBook. Extracted sender is the one owner for controller and metadata targets; ordinary controller equality remains mandatory and selected placeholder ARN is freshly rechecked. Request binds exact failed root bytes/version and original prepare; root-only own-token native deletion proves completion, not absence alone. Original expiry stop and no-build/no-other-stack checks precede send; root/children remain unchanged and failure distinct. Null correction accepts only absent/null failure policy and absent/null/exact-false import; explicit policy/import assertions remain. Controller template/IAM unchanged to preserve original plan. New Startup fixture passes2.776s, unchanged stop fixture passed, two existing custody/failure-policy methods pass11.519s. Fixture corrections preserved real validators and missing-resource classifications. All material refusal/no-replay/original-token assertions reviewed; eight existing paths, no new source files/checks/review requirements/schedules. Generic/unsupported diagnostic debt remains partial. Final registered controller/package/retirement budget180s and staged gate pending; live recovery unproved.
+
+- Nov28 user explicitly approved exact c39c33faa0d44e51a9269a1f5ec8bafb empty-review recovery: original sealed failed record, original prepared change, fresh no-execute/no-physical-resource/no-build proof, owned expiry stop, then only its empty review placeholder and controller; retain failed records and shared/legacy resources. Foreground observer39809/PID165887 was exact-command matched and interrupted with SIGINT, terminal130; no AWS mutation or record discard. Implement in existing setup.py/StartupTests, reuse SessionOperations original-source/base/change/physical/event checks and existing setup GateBook/single-submission deletion store/sender; no second executor, folder or check. Correct actual optional null ImportExistingResources/OnStackFailure in environment_sessions.py and its existing fixtures to make that positive original-custody inspection usable; explicit imports/failure policies still reject. Preserve normal no-root recovery defaults. Add selected empty-review mode, original record version/hash and prepared-operation binding, closed sealed failure, fresh all-events/no-members evidence and original-token deletion reconciliation. Source qualification precedes any provider mutation; existing operator authority only, no worker/IAM policy change in this increment. Files: setup.py, integration-test.py, environment_sessions.py, environment-sessions-test.py, AWS applicability/workflow, diagnostic ledger and log. Existing role/consumers/effects/lanes unchanged; source-qualified failed-session recovery remains owner, no new admission. Focused feedback budget120s, final existing registered controller/package/retirement budget180s; mandatory commit gate and exact live recovery. Later fix StartExecution authorization in a separate increment after owned recovery, avoiding changed source-plan/controller-template identity during current recovery.
+
+- Nov28 blocked audit21:58:22UTC: the same exact-session recovery governance approval remains unanswered across three consecutive goal turns, including the original failure turn and two automatic continuations. Last turn was a verified wait on39809; this turn again confirms39809 live with no terminal output. HEAD593f61ef unchanged; only canonical log dirty. No independent meaningful source change is safe while this controller/source custody remains active, no duplicate session/mutation is permitted, and the no-root pre-application approval cannot cover the sealed root plus REVIEW stack. Required decision remains the already displayed bounded c39c33faa0d44e51a9269a1f5ec8bafb empty-review recovery. Blocked threshold is satisfied; mark goal blocked rather than generate unchanged continuations. This is not completion or user pause, and does not terminate existing process39809 or AWS execution. Expiry23:42:32UTC is running but cleanup has known faults, not a removal guarantee; controller/review placeholder remain. Retained records/input/source/publication and exact failure details above are the resume point. Resume with explicit approval, fresh native no-execute/no-resource/no-build checks and existing governed recovery extension, not a new session or replay.
+
+- Nov28 live c39c33faa0d44e51a9269a1f5ec8bafb failed before first network execution: original versioned functional report says environment-session-operation-output-creation-mismatch; root sealed/functional failed, only creation:private-network:prepare exists, no incarnations/outcomes/execute. Exact DescribeChangeSet is CREATE_COMPLETE/AVAILABLE, original description and parameters match, but native ImportExistingResources and OnStackFailure keys are explicitly null; current _change_identity rejects null ImportExistingResources and later forbids present OnStackFailure. RoleARN is absent in DescribeChangeSet and is NOT the failed predicate. Exact private-network list-stack-resources is empty; stack remains REVIEW_IN_PROGRESS. Cleanup handoff is not working: CloudTrail21:48:53UTC reports AccessDenied for StartExecution from this exact foreground role, while original operator expiry start21:46:36UTC succeeded. Official https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.html requires unqualified state-machine IAM resource even for version calls, scoped with states:StateMachineQualifier; current foreground policy grants only version-suffix wildcard. Read-only simulation returned implicitDeny but missing unrelated context, so is not accepted as complete permission proof. Exact expiry remains RUNNING with absolute deadline1795909352/2026-11-28T23:42:32Z; do NOT claim automatic cleanup is qualified. Normal start process39809 remains running in cleanup observation (maximum3300s), no mutation replay or kill. No source changes after593f61ef; source frozen while owned controller exists. Existing unused/pre-application recovery requires no root and no application stack, so does not cover sealed root plus unexecuted review stub. Async exact-session approval requested to extend existing recovery for original sealed failure/original prepare, fresh no execute/events/physical resources/builds proof, then owned expiry stop and only empty review stub plus controller deletion; retain all failed evidence, never legacy/shared deletion. Await this governance decision before implementing recovery or source fixes; no second session. Goal remains incomplete and active, not paused or complete. Controller publication46192568945 succeeded; application cycle/recreate/retirement/savings remain unproved.
+
+- Nov28 active live c39c33faa0d44e51a9269a1f5ec8bafb normal start39809 remains running at593f61ef; input starts1795902152/expires1795909352. Native controller CREATE_COMPLETE21:45:26.111UTC and exact expiry execution is RUNNING/version1 after original arm session-setup-082af144f7864277a4fee5926cc85daf. First application root now exists: metadata9619bytes, modified21:48:37UTC, observed version lOvMmnB2gFhyvV2MLxwygOGA2ygTy6F_; this is intermediate admission evidence, NOT final successful rehearsal proof. Exact private-network stack is REVIEW_IN_PROGRESS, no application test success yet. The earlier S3 first-root failure boundary has been passed live. Application admission is now consumed, so unused/pre-application recovery no longer applies: retain current normal cleanup/expiry ownership and do not edit deployment source or start another session. No old-resource retirement/savings.
+
+- Nov28 controller46192568945/job141126486573 at593f61ef succeeded3m49s with actual image tests, strict scan, SBOM, signatures and safe receipt. New one-at-a-time entity rehearsal c39c33faa0d44e51a9269a1f5ec8bafb input .cache/environment-session-inputs/c39c33faa0d44e51a9269a1f5ec8bafb.json, starts_at1795902152, expires_at1795909352; source frozen for normal start and cleanup. Reuse persistence46164184957/b890 and entity46159476163/59c. Prior120bd exact controller is removed with completed original recovery; no application resources existed. Input creation is not deployment evidence, no legacy deletion/savings claim.
 
 - Nov28 consolidated parent source/delta review complete: SDK policy belongs only to the existing closed session transports; common cli.py default unchanged. Closed read selection follows input validation; writes/assume-role/stop/tag/create/delete remain1 despite hostile settings. Existing35s deadline retained, no live retry success claim. Root absence/IAM, CAS/children/history and realization gates unchanged. Setup stop marker closes ordinary admission before application work with existing finite reason. Actual subprocess env/deadline/count/timeout and existing credential/preflight/private serialization assertions reviewed. Two integration cases pass0.441s, four native-transport cases pass2.124s. Invalid synthetic RoleARN correctly rejected initially; fixture corrected without weakening validation. StartupTests is already selected locally and inside finished container. Seven existing paths, zero source files added/removed/moved, zero checks/review requirements/schedules added. Diagnostic rows remain partial with unsupported/generic/reporting/live debt explicit. Freeze final inputs then registered controller/package/retirement budget180s and mandatory staged gate.
 

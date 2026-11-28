@@ -752,6 +752,131 @@ class StartupTests(unittest.TestCase):
             self.assertTrue(startup.retire(records, document))
             self.assertEqual(completion[0].read_bytes(), retained)
 
+    def test_empty_review_recovery_proves_original_record_and_never_replays_delete(self):
+        ConnectedRecordsTests.setUpClass()
+        native = ConnectedRecordsTests.native
+        fixture = native.SessionHandoffTests(methodName="runTest")
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        with fixture.in_process_aws():
+            fixture.adapter._qualified_facts = {"qualified-session-control/v1": "f" * 64}
+            fixture.initialize()
+            fixture.fault("lost-create-change-set")
+            with self.assertRaises(native.OWNER.SessionOperationFailure): fixture.adapter.prepare("creation", **fixture.inputs)
+            fixture.records.retain_functional({"status": "failed"})
+            fixture.adapter.seal()
+            state = fixture.read()
+            document = json.loads(state["raw"])
+            name = fixture.stack
+            arn = state["changes"][name + "-session-create"]["StackId"]
+            root_event = {"StackId": arn, "PhysicalResourceId": arn, "LogicalResourceId": name,
+                "ResourceType": "AWS::CloudFormation::Stack", "ResourceStatus": "REVIEW_IN_PROGRESS"}
+            state["events"] = {arn: [root_event]}
+            fixture.write(state)
+            recovery, _, _ = self.fixture()
+            helper = self.setup
+            recovery.binding, recovery.plan, recovery.records = fixture.binding, fixture.plan, fixture.records
+            recovery.empty_review = recovery.stop_unused_expiry = recovery.recovery_only = True
+            recovery.failed_expiry_fingerprint = "f" * 64
+            recovery.original_creation = {"request_sha256": "e" * 64}
+            recovery.source_qualification, recovery.custody = recovery.source_artifact, None
+            session = recovery.binding["session_id"]
+            prefix = "s-" + session[:19]
+            version = "arn:aws:states:eu-west-1:337159794548:stateMachine:" + prefix + "-expiry:1"
+            execution = version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":expiry-" + session
+            recovery.store.reserve("arm", {"stage": "expiry", "stateMachineArn": version, "name": "expiry-" + session, "input": "{}"})
+            stopped, _ = recovery.store.reserve("stop", {"stage": "expiry", "execution": execution, "version": version})
+            builds, sent = [], []
+            def provider(service, operation, **arguments):
+                if (service, operation) == ("stepfunctions", "list-executions"):
+                    return {"executions": [{"executionArn": execution, "status": "ABORTED"}]}
+                if (service, operation) == ("stepfunctions", "describe-execution"):
+                    return {"executionArn": execution, "stateMachineVersionArn": version, "input": "{}", "status": "ABORTED",
+                        "error": "UnusedSetupRecovery", "cause": stopped["operation_id"]}
+                if (service, operation) == ("codebuild", "list-builds-for-project"): return {"ids": builds}
+                if (service, operation) == ("sts", "get-caller-identity"):
+                    return {"Account": fixture.records.account, "Arn": recovery.operator, "UserId": "operator"}
+                if (service, operation) == ("iam", "simulate-principal-policy"):
+                    return {"EvaluationResults": [{"EvalActionName": "cloudformation:DeleteStack",
+                        "EvalResourceName": arn, "EvalDecision": "allowed", "MissingContextValues": []}]}
+                if (service, operation) == ("cloudformation", "describe-stacks") and arguments["StackName"] in recovery.plan["stack_order"]:
+                    state = fixture.read()
+                    rows = [row for row in state["stacks"].values() if row["StackName"] == arguments["StackName"]]
+                    if not rows: raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+                    return {"Stacks": rows}
+                try: return fixture.provider(service, operation, **arguments)
+                except native.OWNER.SESSION_CLI.SessionProviderFailure as failure:
+                    raise helper.OWNER.SESSION_CLI.SessionProviderFailure(failure.code) from None
+            recovery.provider = provider
+            valid = deepcopy(fixture.read())
+            for mutate in (
+                    lambda s: s["changes"][name + "-session-create"].update(Description="foreign"),
+                    lambda s: s["events"][arn].append({**root_event, "ResourceStatus": "CREATE_IN_PROGRESS"}),
+                    lambda s: s.update(events_next_token="unread"),
+                    lambda s: s["stacks"][arn].update(StackStatus="CREATE_COMPLETE")):
+                changed = deepcopy(valid); mutate(changed); fixture.write(changed)
+                with self.assertRaises((helper.SetupFailure, helper.OWNER.SessionOperationFailure,
+                        helper.OWNER.SESSION_CLI.SessionProviderFailure)): recovery._unarmed(recovery.records)
+                self.assertEqual(sent, [])
+            fixture.write(valid)
+            for field, value in (("state", "open"), ("functional_result", {"status": "succeeded"})):
+                changed = deepcopy(valid); altered = json.loads(changed["raw"]); altered[field] = value
+                changed["raw"] = json.dumps(altered); fixture.write(changed)
+                with self.assertRaises(helper.SetupFailure) as failure: recovery._unarmed(recovery.records)
+                self.assertEqual(failure.exception.code, "environment-session-setup-recovery-review-unconfirmed")
+                self.assertEqual(sent, [])
+            changed = deepcopy(valid)
+            altered = json.loads(changed["raw"])
+            attempted = deepcopy(next(iter(altered["operations"].values())))
+            attempted.update(phase="execute", operation_id="es-" + "9" * 32)
+            altered["operations"]["creation:" + name + ":execute"] = attempted
+            changed["raw"] = json.dumps(altered); fixture.write(changed)
+            with self.assertRaises(helper.SetupFailure): recovery._unarmed(recovery.records)
+            self.assertEqual(sent, [])
+            changed = deepcopy(valid)
+            resource, definition = next(iter(json.loads(dict(fixture.plan["projected_templates"])[fixture.reference])["Resources"].items()))
+            changed["resources"] = {arn: [{"LogicalResourceId": resource, "ResourceType": definition["Type"],
+                "PhysicalResourceId": "allocated-resource"}]}
+            fixture.write(changed)
+            with self.assertRaises(helper.OWNER.SessionOperationFailure): recovery._unarmed(recovery.records)
+            fixture.write(valid)
+            builds.append(prefix + "-cleanup:started")
+            with self.assertRaises(helper.SetupFailure): recovery._unarmed(recovery.records)
+            builds.clear()
+            recovery._unarmed(recovery.records)
+            request = deepcopy(recovery.review_request)
+            self.assertEqual(request["stack_id"], arn)
+            self.assertEqual(request["record_sha256"], native.OWNER._digest(document))
+            self.assertEqual(recovery.records.observe_existing()["document"], document)
+            qualified = SimpleNamespace(fingerprint="f" * 64, actor="requester", parameters={"SetupOperatorArn": recovery.operator})
+            def lose_response(command, **options):
+                self.assertEqual(command[:5], ["aws", "cloudformation", "delete-stack", "--stack-name", arn])
+                self.assertNotIn("--role-arn", command)
+                self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "1")
+                sent.append(command)
+                raise helper.OWNER.SESSION_CLI.CLI.CliFailure("aws-command-timeout", "process")
+            with patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=lose_response):
+                with self.assertRaises(helper.OWNER.CHANGE_SETS.ChangeSetFailure):
+                    recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True)
+                self.assertFalse(recovery._delete_setup(recovery.records, request, qualified, recovery.store, unused=True))
+            self.assertEqual(len(sent), 1)
+            reserved = recovery.store.read("delete", request)
+            state = fixture.read()
+            state["stacks"].pop(arn)
+            state["events"][arn].append({**root_event, "ResourceStatus": "DELETE_COMPLETE", "ClientRequestToken": "foreign"})
+            fixture.write(state)
+            with self.assertRaises(helper.SetupFailure): recovery._review_state(recovery.records)
+            state["events"][arn][-1]["ClientRequestToken"] = reserved["operation_id"]
+            fixture.write(state)
+            recovery._review_state(recovery.records)
+            self.assertIsNone(recovery.review_stack)
+            recovery._review_state(recovery.records)
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(recovery.records.observe_existing()["document"], document)
+            proofs = list(recovery.store.root.glob("realization/*/controlled-execution-*.json"))
+            self.assertEqual(len(proofs), 1)
+            self.assertEqual(json.loads(proofs[0].read_text())["change_summary"]["operation_counts"]["delete"], 1)
+
     def test_unarmed_setup_uses_original_custody_and_never_replays_delete(self):
         self._assert_unused_setup_recovery(False)
 

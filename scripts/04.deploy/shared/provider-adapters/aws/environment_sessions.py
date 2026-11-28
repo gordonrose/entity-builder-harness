@@ -745,10 +745,11 @@ class SessionOperations:
                                               "DELETE_PENDING", "DELETE_IN_PROGRESS", "DELETE_COMPLETE", "DELETE_FAILED")
                  and change.get("ExecutionStatus") in ("AVAILABLE", "EXECUTE_IN_PROGRESS", "EXECUTE_COMPLETE", "EXECUTE_FAILED", "UNAVAILABLE", "OBSOLETE")
                  and ("Capabilities" not in change or change["Capabilities"] == ["CAPABILITY_NAMED_IAM"])
-                 and change.get("IncludeNestedStacks", False) is False and change.get("ImportExistingResources", False) is False
+                 and change.get("IncludeNestedStacks", False) is False
+                 and (change.get("ImportExistingResources") is None or change.get("ImportExistingResources") is False)
                  and not change.get("RoleARN") and not change.get("NotificationARNs") and not change.get("NextToken")
                  and ("Parameters" not in change or CHANGE_SETS.parameter_values(change["Parameters"]) == expected), "output-creation-mismatch")
-        _require("OnStackFailure" not in change, "operation-failure-policy-unconfirmed")
+        _require(change.get("OnStackFailure") is None, "operation-failure-policy-unconfirmed")
         return change, request, arguments, expected
 
     def _reviewed_change(self, kind, stack, document, *, stack_id=None, before_execute=False):

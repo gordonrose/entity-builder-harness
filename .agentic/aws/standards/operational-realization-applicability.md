@@ -687,8 +687,25 @@ Then reconcile its original gate completion before normal exact controller
 deletion. Unrelated aborts, cleanup admission, builds or application state reject.
 Original intent survives uncertainty, selecting observation only. Preserve the
 permanent evidence store and all unnamed resources; prove physical absence
-separately. Apart from those separately approved pre-application states, this route
-cannot adopt armed or application-bearing sessions.
+separately. Apart from those separately approved states and the empty-review
+case below, this route cannot adopt armed or application-bearing sessions.
+
+A separately approved empty-review recovery may additionally remove only the
+first dependency's unexecuted REVIEW_IN_PROGRESS stack placeholder, then its
+original controller. Require a positive original sealed failed session record,
+exact binding/source/base and record version/hash, exactly its one original
+creation-prepare reservation, and no execute intent, incarnations, outcomes,
+physical resources or cleanup completion. Reuse original change/template/input
+custody and complete stack-resource/event observations: no allocated member or
+historical creation/execution/resource event may be present. All other session
+stacks, cleanup executions and builds must be absent. Stop the original expiry
+through the same reserved update gate and original-cause ABORTED proof first.
+Reserve each exact-ARN deletion independently through the existing source,
+permission and single-submission setup gates; recheck eligibility before send.
+After uncertainty, observe only. Require same-token native terminal deletion
+before linking the original gate completion and deleting the controller. Keep
+the failed session record and all children unchanged; this is metadata recovery,
+not application-cleanup success, replay authority or legacy-resource retirement.
 
 ## Existing-resource retirement
 

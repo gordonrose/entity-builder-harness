@@ -66,7 +66,7 @@ class SetupStore(OWNER.RESERVATIONS.ImmutableReservationStore):
 
     def path_for(self, phase, request):
         require(phase in ("prepare", "execute", "upload", "arm", "stop", "delete")
-            and isinstance(request, dict) and request.get("stage") in ("records", "control", "source", "expiry", "cleanup", "retire")
+            and isinstance(request, dict) and request.get("stage") in ("records", "control", "source", "expiry", "cleanup", "retire", "empty-review")
             and len(OWNER.RESERVATIONS.canonical(request)) <= OWNER.RECORDS.LIMIT, "reservation-invalid")
         return self.root / (request["stage"] + "-" + phase + ".json")
 
@@ -159,7 +159,7 @@ class Startup:
             raise SetupFailure(failure.code.removeprefix("realization-evidence-")) from None
 
     @classmethod
-    def recovery(cls, *, root, document, environment, failed_expiry_fingerprint=None, stop_unused_expiry=False):
+    def recovery(cls, *, root, document, environment, failed_expiry_fingerprint=None, stop_unused_expiry=False, empty_review=False):
         """Recover only original setup; backdated plan reading never admits work."""
         self = cls.__new__(cls)
         self.root, self.environment = Path(root), dict(environment)
@@ -175,6 +175,8 @@ class Startup:
         require(type(stop_unused_expiry) is bool and (not stop_unused_expiry or failed_expiry_fingerprint is not None),
             "recovery-expiry-unconfirmed")
         self.stop_unused_expiry = stop_unused_expiry
+        require(type(empty_review) is bool and (not empty_review or stop_unused_expiry), "recovery-review-unconfirmed")
+        self.empty_review = empty_review
         self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
         self.preparation = module("session_recovery_preparation", self.root /
             "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
@@ -212,8 +214,13 @@ class Startup:
             path = self.store.root / name
             OWNER.RESERVATIONS.no_symlinks(path)
             require(not path.exists(), "recovery-admission-consumed")
-        require(records._read() is None, "recovery-application-record-present")
+        if getattr(self, "empty_review", False):
+            self._review_state(records)
+        else:
+            require(records._read() is None, "recovery-application-record-present")
         for stack in self.plan["stack_order"]:
+            if getattr(self, "empty_review", False) and stack == self.plan["stack_order"][0]:
+                continue
             require(self._missing("describe-stacks", StackName=stack) is None, "recovery-application-stack-present")
         prefix = "s-" + self.binding["session_id"][:19]
         def read(service, operation, **arguments):
@@ -262,6 +269,67 @@ class Startup:
         else:
             require(executions.get("executions") == [], "recovery-work-started-or-unknown")
         return True
+
+    def _review_state(self, records):
+        """Prove original sealed failure and entirely unexecuted stack metadata."""
+        observed = records.observe_existing()
+        document, name = observed["document"], self.plan["stack_order"][0]
+        key = "creation:" + name + ":prepare"
+        require(document["binding"] == self.binding and document["state"] == "sealed"
+            and document["functional_result"] == {"status": "failed"}
+            and set(document["operations"]) == {key} and set(document["resolved"]) == {"creation:" + name}
+            and not any(document[field] for field in ("incarnations", "creation_evidence", "creation_custody",
+                "operation_outcomes", "physical_resources", "cleanup_completion"))
+            and document["base"]["provider_facts"].get("qualified-session-control/v1") == self.failed_expiry_fingerprint,
+            "recovery-review-unconfirmed")
+        def read(service, operation, **arguments):
+            require(operation.startswith(("describe-", "get-", "list-")), "recovery-operation-prohibited")
+            return self.provider(service, operation, **arguments)
+        operations = OWNER.SessionOperations(self.plan, records, provider=read,
+            preflight=lambda _: require(False, "recovery-operation-prohibited"), source_root=self.root,
+            approved_max_duration_seconds=7200,
+            qualified_facts={"qualified-session-control/v1": self.failed_expiry_fingerprint})
+        operations._base(document)
+        base = {"stage": "empty-review", "control_fingerprint": self.failed_expiry_fingerprint,
+            "original_setup_sha256": self.original_creation["request_sha256"],
+            "record_version": observed["version_id"], "record_sha256": OWNER._digest(document),
+            "application_prepare_sha256": document["operations"][key]["request_sha256"],
+            "application_prepare_operation_id": document["operations"][key]["operation_id"]}
+        current = self._missing("describe-stacks", StackName=name)
+        rows = None if current is None else current.get("Stacks")
+        require(current is None or isinstance(rows, list) and len(rows) == 1
+            and rows[0].get("StackName") == name and not current.get("NextToken"), "recovery-review-unconfirmed")
+        status = None if current is None else rows[0].get("StackStatus")
+        if status == "REVIEW_IN_PROGRESS":
+            stack_id, _, _, events, _, physical = operations._inspect_stack(name, document)
+            require(all(value == "never-allocated" for value in physical["slots"]), "recovery-review-unconfirmed")
+            request = {**base, "stack_id": stack_id}
+        else:
+            path = self.store.root / "empty-review-delete.json"
+            OWNER.RESERVATIONS.no_symlinks(path)
+            require(path.is_file(), "recovery-review-unconfirmed")
+            retained = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+            stack_id = retained.get("stack_id")
+            request = {**base, "stack_id": stack_id}
+            require(retained == request and self.store.read("delete", request) is not None
+                and operations._stack_id(name, stack_id) and status in (None, "DELETE_IN_PROGRESS", "DELETE_COMPLETE")
+                and (current is None or rows[0].get("StackId") == stack_id), "recovery-review-unconfirmed")
+            members = read("cloudformation", "list-stack-resources", StackName=stack_id)
+            require(members.get("StackResourceSummaries") == [] and not members.get("NextToken"), "recovery-review-unconfirmed")
+            events = read("cloudformation", "describe-stack-events", StackName=stack_id)
+        rows, reserved = events.get("StackEvents"), self.store.read("delete", request)
+        require(isinstance(rows, list) and bool(rows) and not events.get("NextToken")
+            and all(isinstance(row, dict) and row.get("StackId") == stack_id and row.get("PhysicalResourceId") == stack_id
+                and row.get("ResourceType") == "AWS::CloudFormation::Stack" and row.get("LogicalResourceId") == name
+                and (row.get("ResourceStatus") == "REVIEW_IN_PROGRESS" or reserved is not None
+                    and row.get("ResourceStatus") in ("DELETE_IN_PROGRESS", "DELETE_COMPLETE")
+                    and row.get("ClientRequestToken") == reserved["operation_id"]) for row in rows), "recovery-review-unconfirmed")
+        self.review_request, self.review_stack = request, status
+        if status in (None, "DELETE_COMPLETE"):
+            require(any(row.get("ResourceStatus") == "DELETE_COMPLETE" for row in
+                OWNER.CHANGE_SETS.execution_events(events, reserved["operation_id"], stack_id)), "recovery-review-unconfirmed")
+            self._completed_gate(request, reserved, 1)
+            self.review_stack = None
 
     def recover_unarmed(self):
         original = self.original_creation
@@ -322,6 +390,10 @@ class Startup:
                 return False
             self._completed_gate(stop_request, self.store.read("stop", stop_request), 1)
         document = {"binding": self.binding, "base": {"provider_facts": {"qualified-session-control/v1": qualified.fingerprint}}}
+        if getattr(self, "empty_review", False) and self.review_stack is not None:
+            if self.review_stack == "REVIEW_IN_PROGRESS":
+                self._delete_setup(self.records, self.review_request, qualified, self.store, unused=True)
+            return False
         return self.retire(self.records, document, unarmed=True)
 
     def _qualify_operator_source(self):
@@ -394,10 +466,18 @@ class Startup:
             self._unarmed(self.records)
             require(self.unused_expiry_status == "RUNNING", "recovery-expiry-unconfirmed")
         if deleting is not None:
-            require(request["stage"] == "retire" and reservation["phase"] == "delete"
-                and deleting.stack_id == request["stack_id"] and deleting.fingerprint == request["control_fingerprint"]
+            require(request["stage"] in ("retire", "empty-review") and reservation["phase"] == "delete"
+                and (request["stage"] == "empty-review" or deleting.stack_id == request["stack_id"])
+                and deleting.fingerprint == request["control_fingerprint"]
                 and deleting.actor == "requester" and deleting.parameters["SetupOperatorArn"] == self.operator,
                 "retirement-operation-prohibited")
+            if getattr(self, "empty_review", False):
+                self._unarmed(self.records)
+                require(self.unused_expiry_status == "ABORTED"
+                    and (request == self.review_request and self.review_stack == "REVIEW_IN_PROGRESS"
+                        if request["stage"] == "empty-review" else self.review_stack is None), "recovery-review-unconfirmed")
+            else:
+                require(request["stage"] == "retire", "retirement-operation-prohibited")
         try:
             book = self.realization.GateBook(contract,
                 {"infrastructure-controller-source": self.source_artifact},
@@ -438,9 +518,9 @@ class Startup:
                 book.validate("execution-preflight", len(changes), operation_class="create")
             if deleting is not None:
                 book.gate("change-set")
-                self._permission_preflight(["cloudformation:DeleteStack"], deleting.stack_id)
+                self._permission_preflight(["cloudformation:DeleteStack"], request["stack_id"])
                 book.gate("execution-preflight")
-                book.validate("execution-preflight", len(deleting.resources), operation_class="delete")
+                book.validate("execution-preflight", 1 if request["stage"] == "empty-review" else len(deleting.resources), operation_class="delete")
             if stopping is not None:
                 book.gate("change-set")
                 self._permission_preflight(["states:StopExecution"], request["execution"])
@@ -518,7 +598,7 @@ class Startup:
             artifacts = {"infrastructure-controller-source": source}
             plan = "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({"request": request,
                 "operation_id": reservation["operation_id"], "source": source, "operator": self.operator})).hexdigest()
-            self.realization.validate_retained(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
+            self.realization.validate_retained(self._setup_contract(request["stage"] in ("retire", "empty-review"), reservation["phase"] == "stop"),
                 admission, plan, artifacts, through="execution-preflight")
             complete = cache / "completed.json"
             OWNER.RESERVATIONS.no_symlinks(complete)
@@ -532,11 +612,11 @@ class Startup:
                 OWNER.RESERVATIONS.no_symlinks(retained)
                 require(hashlib.sha256(retained.read_bytes()).hexdigest() == value.get("evidence_sha256"),
                     "execution-custody-unconfirmed")
-                self.realization.validate_retained(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
+                self.realization.validate_retained(self._setup_contract(request["stage"] in ("retire", "empty-review"), reservation["phase"] == "stop"),
                     json.loads(retained.read_text()), plan, artifacts)
                 return
 
-            book = self.realization.GateBook(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
+            book = self.realization.GateBook(self._setup_contract(request["stage"] in ("retire", "empty-review"), reservation["phase"] == "stop"),
                 artifacts, cache,
                 writer=OWNER.RESERVATIONS.write_exclusive,
                 clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -853,13 +933,17 @@ class Startup:
                 and all(row.get("projectName") == qualified.project["name"] for row in builds), "builds-unconfirmed")
             if not all(row.get("buildComplete") is True for row in builds):
                 return False
+        return self._delete_setup(records, request, qualified, store, unused=unarmed)
+
+    def _delete_setup(self, records, request, qualified, store, *, unused):
+        """One original gated sender for the exact owned setup metadata ARN."""
         def send(service, operation, **arguments):
             retained = store.read("delete", request)
             require(service == "cloudformation" and operation == "delete-stack" and retained is not None
-                and arguments == {"StackName": qualified.stack_id, "ClientRequestToken": retained["operation_id"]}
+                and arguments == {"StackName": request["stack_id"], "ClientRequestToken": retained["operation_id"]}
                 and self.operator == qualified.parameters["SetupOperatorArn"], "retirement-operation-prohibited")
             self._setup_gate(request, retained, deleting=qualified, store=store)
-            return OWNER.SESSION_CLI.CLI.invoke_json(["aws", "cloudformation", "delete-stack", "--stack-name", qualified.stack_id,
+            return OWNER.SESSION_CLI.CLI.invoke_json(["aws", "cloudformation", "delete-stack", "--stack-name", request["stack_id"],
                 "--client-request-token", retained["operation_id"], "--profile", self.configuration["profile"],
                 "--region", records.region, "--output", "json", "--no-cli-pager", "--no-cli-auto-prompt",
                 "--cli-connect-timeout", "10", "--cli-read-timeout", "20"], timeout=35,
@@ -867,8 +951,8 @@ class Startup:
                 environment={**self.environment, "AWS_MAX_ATTEMPTS": "1", "AWS_PAGER": "",
                     "AWS_CLI_AUTO_PROMPT": "off", "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS": "true"})
         OWNER.CHANGE_SETS.delete(send, store, phase="delete", request=request,
-            arguments={"StackName": qualified.stack_id},
-            precondition=lambda _: self._unarmed(records) if unarmed else require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
+            arguments={"StackName": request["stack_id"]},
+            precondition=lambda _: self._unarmed(records) if unused else require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
             observe=lambda _: None, passthrough=(SetupFailure,))
         return False
 
@@ -937,17 +1021,18 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path)
     parser.add_argument("--failed-expiry-control-fingerprint")
     parser.add_argument("--stop-unused-expiry", action="store_true")
+    parser.add_argument("--empty-review", action="store_true")
     args = parser.parse_args()
     try:
         if args.operation == "publication":
-            require(args.failed_expiry_control_fingerprint is None and not args.stop_unused_expiry, "input-invalid")
+            require(args.failed_expiry_control_fingerprint is None and not args.stop_unused_expiry and not args.empty_review, "input-invalid")
             startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
             advance = startup.advance
         else:
             require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
             document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
             startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ),
-                failed_expiry_fingerprint=args.failed_expiry_control_fingerprint, stop_unused_expiry=args.stop_unused_expiry)
+                failed_expiry_fingerprint=args.failed_expiry_control_fingerprint, stop_unused_expiry=args.stop_unused_expiry, empty_review=args.empty_review)
             advance = lambda: True if startup.recover_unarmed() else None
         deadline = time.monotonic() + 600
         while advance() is None:
@@ -957,6 +1042,7 @@ if __name__ == "__main__":
                 raise SystemExit(2)
             time.sleep(5)
         print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication"
+            else "empty-review-setup-recovery" if args.empty_review
             else "pre-application-setup-recovery" if args.stop_unused_expiry else "unarmed-setup-recovery"}))
     except Exception as failure:
         fallback = "environment-session-" + ("publication-unconfirmed" if args.operation == "publication" else "setup-recovery-unconfirmed")
