@@ -5,7 +5,7 @@
 #   version: 4
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-server-persistence
 #   disciplines: [security, sre]
@@ -48,12 +48,14 @@ with contextlib.chdir(ROOT):
         assert not module.qualification_route_valid(text.replace(selected_input, '')), 'omitted assembly/context input must invalidate future qualification binding'
     for malformed in ('[]', '{jobs: []}', '{jobs: {qualify-and-publish: {steps: [null]}}}'):
         assert not module.qualification_route_valid(malformed)
-    for change in ('missing-build', 'duplicate-build', 'ignored-failure', 'late-qualification'):
+    for change in ('missing-build', 'missing-preparation', 'duplicate-build', 'ignored-failure', 'late-qualification'):
         broken = copy.deepcopy(workflow)
         entries = broken['jobs']['qualify-and-publish']['steps']
         qualification = next(item for item in entries if item.get('name') == step['name'])
         if change == 'missing-build':
             qualification['run'] = '\n'.join(line for line in qualification['run'].splitlines() if module.BUILD not in line)
+        elif change == 'missing-preparation':
+            qualification['run'] = '\n'.join(line for line in qualification['run'].splitlines() if 'scripts/repo/check-selection/script.sh' not in line)
         elif change == 'duplicate-build':
             qualification['run'] += '\nbash ' + module.BUILD + ' --tag kanbien-core-server-persistence:qualification\n'
         elif change == 'ignored-failure':
@@ -121,6 +123,8 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
     boundary = fixture / 'qualification-complete'
     head_count, docker_args = fixture / 'head-count', fixture / 'docker-args'
     environment = {**os.environ, 'PATH': str(binaries) + os.pathsep + os.environ['PATH'], 'QUAL_ROOT': str(fixture), 'QUAL_CALLS': str(calls), 'QUAL_BUILDER': module.BUILD, 'QUAL_HEAD_COUNT': str(head_count), 'QUAL_DOCKER_ARGS': str(docker_args)}
+    persistence_preparation_args = fixture / 'persistence-preparation-args'
+    environment['QUAL_PREPARATION_ARGS'] = str(persistence_preparation_args)
     required = [command[1] for command in module.QUALIFICATION] + [
         'scripts/04.deploy/inventory-deploy-control/script.py',
         'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh',
@@ -140,6 +144,10 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
             assert result.returncode == 0 and boundary.exists(), result.stderr
             assert all(executed.count(path) == 1 for path in required), executed
             assert executed.count('docker:build') == 1
+            assert persistence_preparation_args.read_bytes().decode().split('\0')[:-1] == [
+                '--checks', 'persistence-composition', '--task-paths',
+                'infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/declaration-contract.yml',
+                '--record-preparation', '--json']
             assert docker_args.read_bytes().decode().split('\0')[:-1] == [
                 'build', '--file', 'infra/04.deploy/03.product/image/core-server-persistence/Dockerfile',
                 '--tag', 'kanbien-core-server-persistence:qualification', '--label', 'org.opencontainers.image.revision=' + '1'.zfill(40),

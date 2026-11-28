@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T14:50:52Z
-latest_commit_sha: c3e445ea6e5b8c442ef752242eafbc95dfc79633
-chat_duration: 146487s (01:16:41:27)
+latest_commit_at_utc: 2026-11-28T15:19:06Z
+latest_commit_sha: 59c875503b103c8941579b2a18aa41d510f6cd1b
+chat_duration: 148181s (01:17:09:41)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -100,6 +100,16 @@ reducing aws bill
   mutation or savings has occurred.
 
 ## Activity Log
+
+### 2026-11-28 - Corrected publications and test-only container mount
+
+- Source correction59c875503b103c8941579b2a18aa41d510f6cd1b is committed/pushed after registered composition-base125.845348s and controller-package1.965757s passed, wall151.707s. Actual disposable PostgreSQL integration19257 passed all phases and engine/directory cleanup. Required staged gate passed60.563s with preparation matched and eight exact index/worktree byte checks. No new script files/checks/reviews; product implementation untouched.
+- Replacement publications at59c: controller46159295929 and persistence46159299229 dispatched. Entity workflow lookup timed out before dispatch; fresh authoritative list proved only the other two existed, then entity46159476163 was dispatched once. User explicitly approved these runs and in-scope corrected image-publication replacements on the exact task branch, retaining reviewers/protections and AWS bounds. Approvals11407 cover persistence/entity; the known-failing controller candidate remains unreleased pending its correction.
+- The actual local Docker image now builds with the corrected archive. First network-disabled/read-only container suite passed27 cases but its real connected fixture could not launch synthetic gh. A harmless executable probe independently observes /tmp mount rw,nosuid,nodev,noexec and PermissionError13. Correction is limited to explicit exec on the two test-only tmpfs mounts in the existing image builder; CLI-version probe and deployed runtime configuration remain unchanged. Existing workflow fixture will assert both test mounts preserve no-network/read-only and allow their synthetic executables. Actual same-image/same-container tests with the corrected mount prove the boundary; no diagnostic rejection, signature check or runtime permission is weakened.
+- Retirement-governance increment: extend the existing AWS applicability standard and execution workflow with a separate existing-resource retirement boundary, not a temporary-session exception. Consumers are the future explicit retirement operation and operator plan review; keep compiler/defaults and all current cleanup controls unchanged. Require saved exact inventory, successful live rehearsal/recreation, fresh ownership/consumers and protected exclusions, normal truthful gate/count evidence, existing immutable reservations/no replay, physical/pending/retained accounting and later billing confirmation. This is source governance only and cannot authorize execution before its connected implementation exists. Existing structural header/drift checks cover these instruction edits; implementation/behavior proof is still pending. No new execution engine, folder, recurring check or standalone registry.
+- Mount correction feedback: existing WorkflowTests8 pass7.399s. Actual immutable59c image with the corrected test mount passes all28 controller cases11.411s and both coupled actual compiler/store/sender tests35.337s. This is real container behavior proof of the test mount, not final new-source image qualification or hosted publication. Explicit parent self-review confirms test-only exec is paired with network none and read-only, version probe/runtime unchanged; the fake-process regression rejects removing exec, network isolation or read-only. Existing script responsibilities/effects/lanes unchanged; no admission reopening. Retirement rules retain ordinary compiler controls and explicitly block until implementation; no exception/role broadening and no ADR change. Source freeze before preparation below; future image build must use its actual committed correction.
+- Terminal persistence46159299229 passed its real PostgreSQL integration and failed later on verification-task-context-required/stale at the existing composition aggregate. Fresh hosted checkout had no matching prepared task. Correct its existing workflow to record the exact persistence-composition/declaration context before invoking the unchanged builder; exact workflow verifier requires that call. Existing qualification-route test covers omitted preparation, full original shell execution and failure before Docker plus exact preparation arguments. Do not alter the selector, skip any check, weaken task-context gates or change the pinned/public-recovery builder. This ordinary required-call wiring correction has the same responsibilities/effects/timing; parent self-review and current diagnostic-verifier hash cover its consumer. Earlier five-path preparation78437 passed, but these added source inputs require fresh preparation before final proof. Controller46159295929 cancellation was requested once because its unstarted59c candidate has the proved test-only mount defect; confirm original terminal state, do not redispatch it.
+- The actual persistence qualification-route fixture passes with omitted-preparation rejection, required-call fail-stop before Docker and exact prepared-task argv; no engine/provider invoked. The real selector then proved the generated handoff: exact new preparation call22.157s records parent+three existing children with no findings, and the unchanged aggregate-member plan7.792s consumes that context with no missing/stale findings. It did not execute/repeat those unchanged child tests. Controller46159295929 is authoritatively completed/cancelled; entity46159476163 is still in its original qualification step. Next frozen final registered owners are controller-package and persistence-payload-regression (the latter owns the changed actual workflow fixture), budget five minutes excluding required preparation. Unchanged application logic, template defaults and task-route proof are not rerun for this correction.
 
 ### 2026-11-28 - User resumes publication and authorizes retirement support
 
@@ -2049,6 +2059,17 @@ ADR impact: ADR0044 retained; production defaults and application code unchanged
 - Current increment adds/removes/moves zero script files and adds one declarative runtime graph; no new checks, schedules or recurring review requirement. Existing owners/fixtures are extended. The canonical post-commit record is intentionally local bookkeeping; published source is c3e445ea and all other task files are clean.
 - Resume after the review decision: approve only those exact deployments if authorized (or observe the user's direct approvals), monitor each normal hosted build to terminal results, acquire real signed custody, then perform one bounded two-hour-session rehearsal before exact inventoried legacy retirement. Do not claim all five milestones or billing proof at this source checkpoint.
 
+
+### 2026-11-28T15:19:06Z - Commit recorded
+
+Commit: `59c875503b103c8941579b2a18aa41d510f6cd1b`
+
+Message: fix(deploy): repair controller payload and qualification fixtures
+
+Summary: Correct committed controller archive membership and pinned historical/local fixture assumptions. Registered composition-base125.845348s and controller-package1.965757s pass; real disposable PostgreSQL integration passes with cleanup. Full nonexecuting impact preview and required staged gate pass60.563s; eight exact index/worktree identities confirmed. No new scripts/checks/reviews, no application implementation or AWS resource changes. Retrying hosted package qualification precedes live rehearsal and approved retirement support.
+
+ADR impact: none: existing behavior and fixture corrections
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2099,6 +2120,13 @@ ADR impact: ADR0044 retained; production defaults and application code unchanged
   Summary: All five affected registered checks passed: infrastructure16.270263s, task-route1043.195366s, controller90.055179s; unchanged package and command-drift evidence reused. Staged gate and exact twenty-file index identities passed. Fixed publication infrastructure exists; no temporary app, legacy retirement or savings yet. Next: hosted task-branch controller/application publication and live rehearsal.
   ADR impact: ADR0044 retained; production defaults and application code unchanged.
 
+
+- Commit: `59c875503b103c8941579b2a18aa41d510f6cd1b`
+  Time UTC: 2026-11-28T15:19:06Z
+  Message: fix(deploy): repair controller payload and qualification fixtures
+  Summary: Correct committed controller archive membership and pinned historical/local fixture assumptions. Registered composition-base125.845348s and controller-package1.965757s pass; real disposable PostgreSQL integration passes with cleanup. Full nonexecuting impact preview and required staged gate pass60.563s; eight exact index/worktree identities confirmed. No new scripts/checks/reviews, no application implementation or AWS resource changes. Retrying hosted package qualification precedes live rehearsal and approved retirement support.
+  ADR impact: none: existing behavior and fixture corrections
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2112,9 +2140,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T14:50:52Z
-Latest commit SHA: c3e445ea6e5b8c442ef752242eafbc95dfc79633
-Chat duration: 146487s (01:16:41:27)
+Latest commit at UTC: 2026-11-28T15:19:06Z
+Latest commit SHA: 59c875503b103c8941579b2a18aa41d510f6cd1b
+Chat duration: 148181s (01:17:09:41)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

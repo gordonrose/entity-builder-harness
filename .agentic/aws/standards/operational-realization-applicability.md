@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.standard.operational-realization-applicability
-version: 21
+version: 22
 status: active
 created_on: "2026-10-24"
-updated_on: "2026-11-27"
+updated_on: "2026-11-28"
 layer: 04.deploy
 domain: deployment.realization
 disciplines: [agentic, architecture, sre]
@@ -659,6 +659,40 @@ runner or disposable network. Normal completion and expiry use the same cleanup
 controller/store; duplicate invocation does not grant duplicate effects. Failure
 to reconcile or finish records remaining resources and a bounded failure alert,
 not successful cleanup. These requirements add no scheduled job by themselves.
+
+## Existing-resource retirement
+
+This separate boundary governs explicitly approved retirement of an existing
+environment. It does not adopt legacy resources into a temporary session, revive
+retired incident executors or exempt an operation from the normal realization
+compiler. Execution remains closed until the connected retirement implementation
+supports the truthful phase shape and passes its source, semantic and live gates.
+
+Bind the exact saved resource inventory and its approved account/region/scope.
+Fresh ownership, physical incarnations, consumers, stack importers, active work
+and automatic launch sources may narrow that inventory, never expand it.
+Unknown ownership or an unresolved consumer blocks that resource and dependants.
+Exclude production, unrelated/shared networking, historical proof and secrets
+outside explicit retirement authority from selection and actual provider sends.
+
+Where replacement is a prerequisite, independently validate the retained
+successful create/test/remove/recreate evidence before any retirement mutation.
+Use the existing source-qualified AWS/CloudFormation senders, gate evidence and
+exclusive operation reservations, not a second executor or journal. Review
+preparation updates separately from deletion; preserve all unnamed live template
+properties and reject replacement, new resources or broader permissions.
+Count every affected physical resource, including retention/protection changes.
+
+Reconcile original operations before dependent effects. Uncertain submissions
+remain observation-only; absence alone never authorizes replay or proves an
+owned deletion. Remove resources through their actual owner, including managed
+network interfaces, stack-owned databases and managed secrets. Recovery after
+explicit disposable-data removal recreates reviewed resources and fixtures;
+it is not a promise to recover discarded data. Retain original evidence outside
+the retired environment and distinguish removed, pending, retained, unknown and
+blocked resources. Confirm underlying charges separately after billing catches
+up; a successful removal is not yet verified savings. Existing production,
+temporary-session and isolated-restore safeguards remain unchanged.
 
 ## Bounded PostgreSQL Stage 6 Applicability
 

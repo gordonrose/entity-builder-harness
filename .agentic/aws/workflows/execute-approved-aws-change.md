@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: aws.workflows.execute-approved-aws-change
-  version: 7
+  version: 8
   status: active
   created_on: "2026-06-19"
-  updated_on: "2026-11-27"
+  updated_on: "2026-11-28"
   layer: 04.deploy
   domain: infra.ci-cd
   disciplines:
@@ -166,6 +166,18 @@ Retain original reservations after uncertainty; do not resubmit a deletion or
 replace failed observations with assumed absence. Report the original test result,
 cleanup outcome and remaining owned resources separately. This workflow addition
 does not itself provision or qualify the controller, worker or ownership store.
+
+## Existing-resource retirement
+
+Use the provider-owned [retirement boundary](../standards/operational-realization-applicability.md#existing-resource-retirement)
+only within recorded explicit retirement authority. Match each exact phase plan
+to the saved inventory, freshly proved ownership/dependencies and protected
+exclusions; independently validate required replacement rehearsal first. Normal
+realization/compiler, source, provider and no-replay gates remain mandatory.
+The connected retirement implementation must exist and be qualified before use;
+this procedure is not an executable deletion route or a temporary-session opt-in.
+Use the existing approved AWS tools and retained operation records. Report
+physical removal, pending/retained leftovers and later billing proof separately.
 
 ## Bounded PostgreSQL Repair and Resume
 

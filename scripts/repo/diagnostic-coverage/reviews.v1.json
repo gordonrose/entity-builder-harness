@@ -7032,7 +7032,7 @@
         },
         {
           "path": "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/verify-workflow.py",
-          "sha256": "90d3e9c4e0dccf85d04adee30de961d1a092410541a7501d6f25fe89eb747718"
+          "sha256": "ab87ace2a228a5b1559b18804bad0a73c4d7045381e74779bc44a1923b55f002"
         },
         {
           "path": "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/validate-delivery-access/script.sh",

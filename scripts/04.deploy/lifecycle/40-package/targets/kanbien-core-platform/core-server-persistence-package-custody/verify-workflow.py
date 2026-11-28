@@ -15,6 +15,7 @@ SMOKE = "scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persisten
 QUALIFICATION = [
  ["bash", "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/script.sh", "--json"],
  ["bash", "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/validate-delivery-access/script.sh", "--json"],
+ ["bash", "scripts/repo/check-selection/script.sh", "--checks", "persistence-composition", "--task-paths", "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/declaration-contract.yml", "--record-preparation", "--json"],
  ["bash", BUILD, "--tag", "kanbien-core-server-persistence:qualification"],
  ["bash", SMOKE, "--tag", "kanbien-core-server-persistence:qualification", "--port", "39455"],
  ["python3", "scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/capability-negative-test.py", "--image", "kanbien-core-server-persistence:qualification"],

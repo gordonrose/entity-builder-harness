@@ -190,6 +190,13 @@ elif args[0]=='run' and os.environ.get('SMOKE_FAIL')=='1':raise SystemExit(9)
             receipt = json.loads(qualified.read_text())
             self.assertEqual(receipt["image_id"], "sha256:" + "a" * 64)
             self.assertNotIn("scripts/04.deploy/ignored-secret.txt", receipt["inputs"])
+            test_runs = [row for row in map(json.loads, calls.read_text().splitlines())
+                if row[0] == "run" and "/usr/local/bin/python3" in row]
+            self.assertEqual(len(test_runs), 3)  # failed first smoke, then both successful suites
+            for row in test_runs:
+                self.assertEqual(row[row.index("--tmpfs") + 1], "/tmp:rw,exec,nosuid,nodev,size=256m")
+                self.assertEqual(row[row.index("--network") + 1], "none")
+                self.assertIn("--read-only", row)
             before = calls.read_bytes()
             (root / "untracked.txt").write_text("uncommitted")
             rejected = build(directory / "not-qualified.json")
