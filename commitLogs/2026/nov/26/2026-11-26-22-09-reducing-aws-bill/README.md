@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T16:14:47Z
-latest_commit_sha: b890f8adcc50a6c3d383e2ff6c17c7244315f4d3
-chat_duration: 151522s (01:18:05:22)
+latest_commit_at_utc: 2026-11-28T16:30:20Z
+latest_commit_sha: dfac86d0ac4b98a202fafdc0eb56af110c07f4be
+chat_duration: 152455s (01:18:20:55)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2092,6 +2092,17 @@ Summary: Checkpoint strict-scan controller replacement using pinned supported Al
 
 ADR impact: none: existing behavior and fixture corrections
 
+
+### 2026-11-28T16:30:20Z - Commit recorded
+
+Commit: `dfac86d0ac4b98a202fafdc0eb56af110c07f4be`
+
+Message: fix(deploy): read startup identity from bound session intent
+
+Summary: Correct startup session identity and reservation path to use the real nested SessionBinding.intent; repair matching invalid-input fixture and add actual source-plan provider-boundary regression. Two direct cases pass1.057s, registered controller81.664906s and mandatory staged gate119.815s pass; four exact index/worktree identities match. All three prior image publications succeeded, but this corrected controller payload needs replacement publication before live start. No app resources or existing-resource deletion; no new scripts/checks/reviews or production changes.
+
+ADR impact: none: existing behavior and fixture corrections
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2163,6 +2174,13 @@ ADR impact: none: existing behavior and fixture corrections
   Summary: Checkpoint strict-scan controller replacement using pinned supported Alpine and official AWS CLI/fixed SQLite sources; repair fixture template copying, exact historical metadata projection and ownership-fence composition. Registered controller-package2.065962s and staged gate140.602s pass; eight exact reviewed index/worktree identities match. Earlier runtime registered pass359.040382s retained historically; preparation full suite remains pending after targeted correction and must pass hosted publication. Fixed toolchain build22349 is still pending; no complete image qualification, live session, legacy retirement or savings claim. No new scripts/checks/review schedules or production application changes.
   ADR impact: none: existing behavior and fixture corrections
 
+
+- Commit: `dfac86d0ac4b98a202fafdc0eb56af110c07f4be`
+  Time UTC: 2026-11-28T16:30:20Z
+  Message: fix(deploy): read startup identity from bound session intent
+  Summary: Correct startup session identity and reservation path to use the real nested SessionBinding.intent; repair matching invalid-input fixture and add actual source-plan provider-boundary regression. Two direct cases pass1.057s, registered controller81.664906s and mandatory staged gate119.815s pass; four exact index/worktree identities match. All three prior image publications succeeded, but this corrected controller payload needs replacement publication before live start. No app resources or existing-resource deletion; no new scripts/checks/reviews or production changes.
+  ADR impact: none: existing behavior and fixture corrections
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2176,15 +2194,19 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T16:14:47Z
-Latest commit SHA: b890f8adcc50a6c3d383e2ff6c17c7244315f4d3
-Chat duration: 151522s (01:18:05:22)
+Latest commit at UTC: 2026-11-28T16:30:20Z
+Latest commit SHA: dfac86d0ac4b98a202fafdc0eb56af110c07f4be
+Chat duration: 152455s (01:18:20:55)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 storage correction final focused proof: preparation recorded with no findings; registered environment-session-controller passed141.289801s (selector171.8848s/wall172.674s), within3min budget. Actual read-only complete storage proof and independent API-response negatives are recorded above. No extra full integration aggregate or application image rebuild. Mandatory checkpoint gate and replacement controller publication follow; the existing fixed store is retained, no per-session control or application exists.
+- Nov28 consolidated parent review/storage proof: actual S3 response and AWS reference establish API ApplyServerSideEncryptionByDefault, not the template member. Verifier correction preserves exact AES256 and one-rule requirement; explicit row-type guard turns malformed rows into the existing finite storage-unprotected reason rather than AttributeError. Fixture independently uses actual API shape, including harmless returned bucket-key/SSE-C metadata, and rejects None/empty/non-object/missing/CloudFormation-shaped/wrong-algorithm rules. Existing complete native-control/expiry/identity case passes6.459s. A strictly read-only actual storage_snapshot pass now qualifies the real fixed store, including stack/template/physical ownership, versioning, all public-access blocks, ownership, encryption and exact bucket policy; fingerprint0555eb1f316ee7c630d1a01cf5aa7a6763af9008afbb1513fe225a53fc20bd98. No further storage correction is required. Whole affected code path reviewed; partial diagnostic hash updated without claiming generic reporter debt resolved. No new scripts/checks/reviews; normal controls/image source stay unchanged except that API read. Preparation, registered controller proof and changed-payload publication remain pending.
+- Nov28 live rehearsal0bb2a5ea64bd4eca843d4a8fd14a92cc: corrected controller46165524197 succeeded and actual signed acquisition selected digestsha256:8dda3d1e2a774ab80e9a7b5b62c7f5564e33ff208827deb65cbf90c86d1ca833. Startup created fixed evidence stack kanbien-environment-session-records; AWS CREATE_COMPLETE and exact original admission/completion evidence are retained under this session's setup cache. No per-session control, expiry, application stacks or tasks were created. Command then returned its coarse construction fallback. Auto-review rejected an unrestricted diagnostic advance after that failure; use of a strictly read-only provider, reservation/upload stops and actual original state safely isolated environment-session-task-control-storage-unprotected at aws.py98. Actual S3 AES256 response uses ApplyServerSideEncryptionByDefault, whereas verifier/fixture wrongly copied CloudFormation's ServerSideEncryptionByDefault field. Official get-bucket-encryption reference confirms API spelling. Smallest correction affects aws.py and existing NativeControlTests fixture; explicit independent API fixture and missing/wrong/CloudFormation-shaped encryption negatives must reject through storage_snapshot. Preserve AES256, private/versioned evidence, exact ownership/policy and no-send protection. Existing generic caller fallback remains partial debt; no vocabulary/gate bypass. Reuse existing package/fixture/registered controller owners, no new scripts/checks/reviews. Parent self-review and affected proof budget3min, then required corrected image publication. Keep original fixed-store source/records; no uncertain send is replayed, no session lifetime extended and no active application resources are abandoned.
+- Nov28 startup fix checkpoint dfac86d0ac4b98a202fafdc0eb56af110c07f4be pushed normally; mandatory gate passed119.815s and all four exact staged/worktree identities matched. Replacement controller46165524197/job141042097259 was dispatched once and exact head/workflow/protected environment24801436210 checked before approval under existing corrected-publishing-run authority. It is in actual candidate qualification; no additional app publication. Reuse persistence46164184957 at b890f8adcc50a6c3d383e2ff6c17c7244315f4d3 and entity46159476163 at59c875503b103c8941579b2a18aa41d510f6cd1b. Earlier intent9b37c76717b642089e677ee0002739c8 never reached provider construction and created no AWS resources; retain its input as a non-started attempt, do not extend its lifetime. Source payload is frozen during corrected publication/rehearsal; new retirement implementation waits until live cleanup completes.
 - Nov28 corrected startup registered proof: required preparation recorded with no findings; environment-session-controller passed81.664906s (selector90.524247s/wall91.211s). No new scripts/checks/reviews; both application publications remain reusable. Mandatory stage gate, exact four-path checkpoint and corrected controller publication follow; no application AWS mutation or old-resource deletion yet.
 - Nov28 consolidated parent self-review of startup correction: preparation returns the immutable SessionBinding dataclass with nested SessionIntent; runtime assembly and existing environment-sessions fixtures already use intent fields. Startup now matches that owner for all five identity/lifetime fields and local reservation path, preserving the separate source digest. Existing invalid-settings cases now use the correct nested fixture and retain exact no-provider/no-upload and privacy assertions. New actual-source-plan regression asserts exact identity/digest before the first provider call; it rejects the prior AttributeError rather than merely checking shape. Both focused methods pass1.057s. No mutation occurred, no new vocabulary or broad public-module change; existing generic command fallback remains partial diagnostic debt. Partial source review hash is updated after whole-file inspection. Existing controller package selection already includes all StartupTests, so the regression will also run in the finished image. Required preparation, registered controller proof and publication remain pending; unchanged image base/security proof is not a waiver of changed-payload qualification.
 - Nov28 live-start correction inventory: controller46164177140 and persistence46164184957 both completed successfully, including actual payload qualification, strict ECR HIGH/CRITICAL scan, SBOM, attestations and safe receipt upload; entity46159476163 is reused. Fresh STS confirmed account337159794548/operator. First start intent9b37c76717b642089e677ee0002739c8 stopped during construction before provider creation or AWS writes: Startup incorrectly expects SessionBinding target/scope/session fields directly, whereas the real preparation owner nests these under binding.intent. Existing invalid-settings fixture duplicated that incorrect flat shape. Smallest correction reuses binding.intent like the ordinary runtime assembly, keeps source digest on binding, and updates only setup.py plus its existing integration fixture and partial diagnostic source binding. Add a real-source-plan constructor regression stopping at the provider boundary, proving exact identity/digest extraction and no upload; preserve finite invalid-settings reasons and canary/no-send assertions. No new runtime reasons, scripts, checks, reviews, permissions or production changes. Existing generic command fallback remains explicitly partial debt. Source review is parent-owned; primary focused check environment-session-controller (budget3min), unchanged package mechanics reused but changed controller payload requires one corrected publication. No app resources exist; current intent must not be treated as a created session or silently extended.

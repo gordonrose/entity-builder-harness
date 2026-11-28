@@ -826,6 +826,9 @@ class NativeControlTests(unittest.TestCase):
         build = {**deepcopy(project), "arn": build_arn, "projectName": selected["Name"], "buildStatus": "IN_PROGRESS", "artifacts": {}}
         stack_id = "arn:aws:cloudformation:" + region + ":" + account + ":stack/" + control["stack"] + "/fixture"
         calls = []
+        encryption = {"ServerSideEncryptionConfiguration": {"Rules": [
+            {"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"},
+                "BucketKeyEnabled": False, "BlockedEncryptionTypes": {"EncryptionType": ["SSE-C"]}}]}}
         def provider(service, operation, **arguments):
             calls.append((service, operation))
             if service == "cloudformation":
@@ -851,11 +854,22 @@ class NativeControlTests(unittest.TestCase):
             if service == "s3api":
                 return {"get-bucket-versioning": {"Status": "Enabled"}, "get-public-access-block": {"PublicAccessBlockConfiguration": records_source["Resources"]["Records"]["Properties"]["PublicAccessBlockConfiguration"]},
                     "get-bucket-ownership-controls": {"OwnershipControls": records_source["Resources"]["Records"]["Properties"]["OwnershipControls"]},
-                    "get-bucket-encryption": {"ServerSideEncryptionConfiguration": {"Rules": records_source["Resources"]["Records"]["Properties"]["BucketEncryption"]["ServerSideEncryptionConfiguration"]}},
+                    "get-bucket-encryption": deepcopy(encryption),
                     "get-bucket-policy": {"Policy": json.dumps(records_resolve(records_source["Resources"]["RecordsPolicy"]["Properties"]["PolicyDocument"]))}}[operation]
             if service == "codebuild": return {"projects": [project]} if operation == "batch-get-projects" else {"builds": [build]}
             if service == "sts": return {"Account": account, "Arn": "arn:aws:sts::" + account + ":assumed-role/" + physical["WorkerRole"] + "/fixture", "UserId": "AROAWorkerRole:fixture"}
             self.fail((service, operation))
+        valid_encryption = deepcopy(encryption)
+        for invalid in (None, [], [None], [{}],
+                [{"ServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}],
+                [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "aws:kms"}}]):
+            encryption["ServerSideEncryptionConfiguration"]["Rules"] = invalid
+            with self.assertRaises(ASSEMBLY.TaskAssemblyFailure) as rejected:
+                ASSEMBLY.storage_snapshot(root=root, control=control, owner=owner, provider=provider,
+                    configuration={"account": account, "region": region},
+                    setup_operator=parameters["SetupOperatorArn"])
+            self.assertEqual(rejected.exception.code, "environment-session-task-control-storage-unprotected")
+        encryption = valid_encryption
         qualified = ASSEMBLY.NativeControl(root=root, configuration={"account": account, "region": region}, binding=binding, control=control, owner=owner, provider=provider)
         self.assertEqual(len(qualified.fingerprint), 64)
         original = ASSEMBLY.NativeControl(root=root, configuration={"account": account, "region": region}, binding=binding,

@@ -54,7 +54,7 @@
         },
         {
           "path": "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py",
-          "sha256": "09287acb3bb91f81694cc3b153ffcdbe014f48857a2d24133d458ef0cc45f93b"
+          "sha256": "c896aa4945d5d3e83c3e46a4c125e6dbe5c6391c4b84c38b1f110661502fb882"
         },
         {
           "path": "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/setup.py",

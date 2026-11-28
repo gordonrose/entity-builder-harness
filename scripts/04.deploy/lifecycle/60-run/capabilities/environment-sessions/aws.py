@@ -95,7 +95,8 @@ def storage_snapshot(*, root, control, owner, provider, configuration, setup_ope
         "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True}, "control-storage-unprotected")
     require(get("get-bucket-ownership-controls").get("OwnershipControls", {}).get("Rules") == [{"ObjectOwnership": "BucketOwnerEnforced"}], "control-storage-unprotected")
     rules = get("get-bucket-encryption").get("ServerSideEncryptionConfiguration", {}).get("Rules")
-    require(isinstance(rules, list) and len(rules) == 1 and rules[0].get("ServerSideEncryptionByDefault") == {"SSEAlgorithm": "AES256"}, "control-storage-unprotected")
+    require(isinstance(rules, list) and len(rules) == 1 and isinstance(rules[0], dict)
+        and rules[0].get("ApplyServerSideEncryptionByDefault") == {"SSEAlgorithm": "AES256"}, "control-storage-unprotected")
     require(runtime.same(runtime.policy(get("get-bucket-policy").get("Policy"), "session-control"),
         runtime.policy(expected, "session-control")), "control-storage-policy-changed")
     fingerprint = hashlib.sha256(owner.RESERVATIONS.canonical({"stack": stack_id, "template": source,
