@@ -161,20 +161,30 @@ class SessionRecords:
     the caller's effective AWS deadline, which this software clock cannot replace.
     """
     def __init__(self, *, bucket, key, account, region, profile, environment,
-                 binding, guard, clock, successor=None):
+                 binding, guard, clock, successor=None, predecessor_access=None):
+        accesses = [(profile, environment)]
+        if predecessor_access is not None:
+            if not (callable(successor) and isinstance(predecessor_access, dict)
+                    and set(predecessor_access) == {"profile", "environment"}):
+                raise SessionRecordFailure("session-context-invalid")
+            accesses.append((predecessor_access["profile"], predecessor_access["environment"]))
         if not (isinstance(bucket, str) and re.fullmatch(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]", bucket)
                 and isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9/._=-]{0,1023}", key)
                 and ".." not in key.split("/") and "//" not in key
                 and isinstance(account, str) and re.fullmatch(r"[0-9]{12}", account)
                 and isinstance(region, str) and re.fullmatch(r"[a-z]{2}(?:-[a-z]+)+-[0-9]+", region)
-                and (profile is None or isinstance(profile, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@+=,-]{0,127}", profile))
-                and isinstance(environment, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in environment.items())
+                and all((selected_profile is None or isinstance(selected_profile, str)
+                        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@+=,-]{0,127}", selected_profile))
+                    and isinstance(selected_environment, dict)
+                    and all(isinstance(k, str) and isinstance(v, str) for k, v in selected_environment.items())
+                    for selected_profile, selected_environment in accesses)
                 and callable(guard) and callable(clock) and (successor is None or callable(successor))):
             raise SessionRecordFailure("session-context-invalid")
         binding = checked_binding(binding)
         self.bucket, self.key, self.account, self.region, self.profile = bucket, key, account, region, profile
         self._binding, self._guard, self._clock = binding, guard, clock
         self._successor = successor
+        self._predecessor_access = copy.deepcopy(predecessor_access)
         self._environment = {**environment, "AWS_MAX_ATTEMPTS": "1", "AWS_PAGER": "",
                              "AWS_CLI_AUTO_PROMPT": "off", "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS": "true"}
         if profile is None:
@@ -592,8 +602,9 @@ class SessionRecords:
                 if action not in {"read", "read-child"}:
                     raise SessionRecordFailure("session-predecessor-read-only")
                 return self._guard(action, self.binding)
+            access = self._predecessor_access or {"profile": self.profile, "environment": self._environment}
             old = SessionRecords(bucket=self.bucket, key=self.key, account=self.account, region=self.region,
-                profile=self.profile, environment=self._environment, binding=document["binding"], guard=readonly, clock=self._clock)
+                profile=access["profile"], environment=access["environment"], binding=document["binding"], guard=readonly, clock=self._clock)
             document = old._validate(document)
             if (document["binding"] == self.binding or document["binding"]["target"] != self.binding["target"]
                     or document["state"] not in {"sealed", "deleting"}

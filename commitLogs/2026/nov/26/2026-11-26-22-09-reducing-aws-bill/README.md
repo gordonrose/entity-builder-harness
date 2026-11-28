@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T22:40:17Z
-latest_commit_sha: a92a6c0661bf4b951f525b085edc6ba178e94422
-chat_duration: 174652s (02:00:30:52)
+latest_commit_at_utc: 2026-11-28T23:06:45Z
+latest_commit_sha: 7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7
+chat_duration: 176240s (02:00:57:20)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -106,6 +106,10 @@ reducing aws bill
 
 - Summary: Recovery receipt checkpoint; native foreground access correction remains pending
   Durable evidence: Corrected list-executions lookup uses existing classified not-found behavior. Refreshed preparation87.465s and final registered trio76.746s passed; controller and retirement executed67.532s, unchanged package evidence reused. Earlier69.129s/gate96.196s apply only to earlier bytes. No receipt emitted yet. Source checkpoint qualifies the operator closure publisher only, not successful foreground succession: actual SessionReads allows own-session children, so the newly assumed foreground credentials cannot read previous-session child evidence. This pre-existing normal-recreation defect also affects the new recovery path. After original receipt retention, fix credential routing at existing record/native assembly boundary using only the already-authorized operator read-only predecessor observer; keep foreground root CAS and current writes on its restricted role, no IAM/S3 write expansion and no persisted credentials. Combine that needed access correction with the known StartExecution base-ARN/qualified-only policy fix before any image publication/new controller. Full affected integration, actual image and live cycle remain pending. Eight current task paths remain frozen for mandatory gate and checkpoint; no new files/checks/reviews/schedules.
+
+
+- Summary: Native access fixes and container consumer closure ready for checkpoint
+  Durable evidence: Four focused regressions passed9.598s; native readonly IAM statement cases all matched allowed/implicitDeny expectations. First registered access trio97.982s passed. Existing image command now includes both changed ConnectedRecords methods; prepared24.280s and final trio14.687s passed with controller/retirement trusted evidence reused and only package check2.088s executed. No new files/check IDs/reviews/schedules or permission scope; three current Python owners/fixture plus existing builder modified, YAML/ledger/log distinct. Exact seven-path candidate; preserve original receipt/root/history. Broader preparation integration remains pending, and actual new container/publishing/live cycle are not yet proved. Required gate/commit then one corrected controller publication; app publications remain reusable.
 
 ## Activity Log
 
@@ -2279,6 +2283,24 @@ Summary: Recovery receipt checkpoint; native foreground access correction remain
 
 Durable evidence: Corrected list-executions lookup uses existing classified not-found behavior. Refreshed preparation87.465s and final registered trio76.746s passed; controller and retirement executed67.532s, unchanged package evidence reused. Earlier69.129s/gate96.196s apply only to earlier bytes. No receipt emitted yet. Source checkpoint qualifies the operator closure publisher only, not successful foreground succession: actual SessionReads allows own-session children, so the newly assumed foreground credentials cannot read previous-session child evidence. This pre-existing normal-recreation defect also affects the new recovery path. After original receipt retention, fix credential routing at existing record/native assembly boundary using only the already-authorized operator read-only predecessor observer; keep foreground root CAS and current writes on its restricted role, no IAM/S3 write expansion and no persisted credentials. Combine that needed access correction with the known StartExecution base-ARN/qualified-only policy fix before any image publication/new controller. Full affected integration, actual image and live cycle remain pending. Eight current task paths remain frozen for mandatory gate and checkpoint; no new files/checks/reviews/schedules.
 
+
+### 2026-11-28T23:06:45Z - Commit recorded
+
+Commit: `7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7`
+
+Message: fix(deploy): retain recovered-setup successor evidence
+
+Summary: Approved additive operation-evidence recovery receipt preserves failed root/version/history and binds original native review/controller deletions. Shared native checker connects startup and foreground; original ETag/version CAS unchanged. Final controller/retirement proof plus unchanged package reuse76.746s; gate93.608s. No new files/checks/reviews/schedules. Source checkpoint qualifies operator receipt closure, not yet foreground succession: existing own-session S3 child scope requires the operator-only read predecessor routing correction before new image/rehearsal. Known StartExecution policy also pending. Next reconcile original c39c33faa0d44e51a9269a1f5ec8bafb deletion records and append receipt only; no deletion replay or new session. Full goal, functional cycle, retirement and savings incomplete.
+
+ADR impact: covered by session ADR disposition
+
+
+### 2026-11-28T23:18:53Z - Context hygiene
+
+Summary: Native access fixes and container consumer closure ready for checkpoint
+
+Durable evidence: Four focused regressions passed9.598s; native readonly IAM statement cases all matched allowed/implicitDeny expectations. First registered access trio97.982s passed. Existing image command now includes both changed ConnectedRecords methods; prepared24.280s and final trio14.687s passed with controller/retirement trusted evidence reused and only package check2.088s executed. No new files/check IDs/reviews/schedules or permission scope; three current Python owners/fixture plus existing builder modified, YAML/ledger/log distinct. Exact seven-path candidate; preserve original receipt/root/history. Broader preparation integration remains pending, and actual new container/publishing/live cycle are not yet proved. Required gate/commit then one corrected controller publication; app publications remain reusable.
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2455,6 +2477,13 @@ Durable evidence: Corrected list-executions lookup uses existing classified not-
   Summary: Fix actual fresh NativeControl actor=None at common metadata/controller sender, proved by test starting inactive. Preserve original deletion0aff5f9a1f5e45ae96745a04f0a7d243 after actual36892 pre-provider retirement-operation-prohibited: exact existing-schema operator-witnessed no-send/source evidence and no previous preflight permit only one fresh-gated original-token dispatch, exclusively fenced before call. Unknown/no-witness/submitted calls stay observation-only, no generic retry or token replacement. Two coupled modes pass2.632s; final registered controller with package/retirement reuse passes42.469s, preparation34.191s and mandatory gate51.197s. Five exact staged paths; zero new source files/checks/reviews/schedules. Original expiry ABORTED cause981a1df01714453e84b10027ef9b4751, original sealed failed root unchanged, placeholder/controller removal still pending. Next reconcile only approved c39c33faa0d44e51a9269a1f5ec8bafb through normal recover-setup with original2ccc59ee fingerprint. Full application cycle/recreation, retirement and savings unproved.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7`
+  Time UTC: 2026-11-28T23:06:45Z
+  Message: fix(deploy): retain recovered-setup successor evidence
+  Summary: Approved additive operation-evidence recovery receipt preserves failed root/version/history and binds original native review/controller deletions. Shared native checker connects startup and foreground; original ETag/version CAS unchanged. Final controller/retirement proof plus unchanged package reuse76.746s; gate93.608s. No new files/checks/reviews/schedules. Source checkpoint qualifies operator receipt closure, not yet foreground succession: existing own-session S3 child scope requires the operator-only read predecessor routing correction before new image/rehearsal. Known StartExecution policy also pending. Next reconcile original c39c33faa0d44e51a9269a1f5ec8bafb deletion records and append receipt only; no deletion replay or new session. Full goal, functional cycle, retirement and savings incomplete.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2468,14 +2497,20 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T22:40:17Z
-Latest commit SHA: a92a6c0661bf4b951f525b085edc6ba178e94422
-Chat duration: 174652s (02:00:30:52)
+Latest commit at UTC: 2026-11-28T23:06:45Z
+Latest commit SHA: 7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7
+Chat duration: 176240s (02:00:57:20)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
+
+- Nov28 native-access prepared source passed existing controller/package/retirement units97.982s wall/87.891s commands; preparation17.280s. Container consumer closure adds only the two new handoff/actual-assembly test selectors to the existing image builder command (same no-network/read-only isolation and180s limit), so published payload also exercises those readers. No new source file, pipeline, check ID, role, review requirement or schedule; two additional fixture methods execute per existing controller image qualification. Existing package verifier/wrapper is the sole consumer; original test membership and commands remain. Builder diagnostic owner reviewed and hash updated; script role/effects/cadence/consumers unchanged, no admission review reopening. Earlier controller/retirement evidence is reusable only if trusted identities remain matching; repeat preparation for this changed package owner and final focused selection with reuse before required gate. Actual image proof/live succession still pending, no new session or old-resource deletion.
+
+- Nov28 native-access consolidated parent review complete before preparation: one original constructor predicate validates both profile/environment selections; only the guarded readonly predecessor receives copied operator access. Current root reads/CAS and child writes remain on foreground credentials; worker mode has no predecessor access and source command schema admits no override. Actual assembly fixture intercepts only after real record construction and source-plan validation, asserting requester/foreground order, both in-memory identities and copy isolation; native authorization remains covered separately. Coupled real-store fixture reproduces old child denial, operator reader success, historical write refusal and restricted current writes; normal completed-CAS route stays compatible. Four focused methods pass9.598s. Initial expected readonly diagnosis was corrected to the existing _authorize wrapper projection session-protection-unconfirmed rather than changing global diagnostics; initial trio7.632s was failed exploratory feedback, not proof. Native readonly AWS IAM simulation of the actual rendered StartExecution statement returns allowed for own qualified version, implicitDeny for own unqualified and foreign qualified; no IAM/resource mutation, full-role/effective/live qualification not claimed. Source policy is exact own base ARN with required qualifier; runtime still selects numeric immutable version, expiration and all other statements unchanged. Existing image/package readers/retirement retain their owners and stricter successful-rehearsal prerequisites. No new source files/checks/review requirements/schedules, three existing Python files modified plus YAML/ledger/log. Source payload is frozen for one registered controller/package/retirement pass180s and mandatory gate before combined corrected publication. Source metadata/review identities must match final bytes. Full application cycle, recreation, legacy retirement and savings remain pending.
+
+- Nov28 checkpoint7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7 recorded; observation-only original recovery75195 completed terminal0/status completed/stage empty-review-setup-recovery. This invocation appended the approved immutable setup-recovery receipt after original gates and fresh native deletion/absence checks, validating unchanged failed parent/version. No deletion replay/new session/legacy mutation. Next connected access increment: preserve original operator profile/environment in memory solely for the readonly predecessor observer; keep current CAS/child writes on assumed foreground credentials and historical guard restricted to read/read-child. Reuse setup_provider authority already used for native predecessor checks; no new IAM/S3 grant or serialized credentials. Validate both access selections through the same constructor constraints. Tests must simulate foreground historical-read denial/operator read success, historical write refusal and unchanged foreground writes/CAS, including actual assembly wiring. Correct only ForegroundRole StartExecution to its base ARN with Null=false qualifier condition, retaining exact native version selection. Official AWS auth-version-alias docs confirm authorization semantics; native readonly IAM simulation must show qualified-own allow, missing-qualifier and foreign-ARN denial. Existing source fixture asserts exact policy. Files: session_records.py, aws.py, integration-test.py, environment-sessions.yml, ledger/log. No new source files/checks/reviews/schedules/owners/effects or recovery states. Final focus180s plus required gate, then one corrected combined publication before any new environment. Full app cycle/recreation/retirement/savings remain pending.
 
 - Nov28 pre-commit integration review caught a native compatibility omission before any live receipt emission: new describe-state-machine absence is not in the existing finite not-found classifier. Reuse the already classified list-executions state-machine absence observation instead; do not add another classifier/owner or treat generic failures as absence. New fixture asserts that exact existing read selection. First final registered trio69.129s passed, and mandatory gate96.196s passed for the earlier bytes, but those receipts do not qualify the corrected input. Reopen only affected source/review/preparation and one registered trio under the same180s bound; no broad AWS regression or live replay. Exact recovery/failed root remains untouched while correcting this source. This is a real caught adapter omission, not a new feature or weakened assertion.
 

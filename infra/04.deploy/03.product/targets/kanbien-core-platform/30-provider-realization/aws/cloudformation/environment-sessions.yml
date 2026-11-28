@@ -103,7 +103,8 @@ Resources:
                 Condition: {StringEquals: {'iam:PassedToService': ecs-tasks.amazonaws.com}}
               - Effect: Allow
                 Action: states:StartExecution
-                Resource: !Sub 'arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${ResourceNamePrefix}-expiry:*'
+                Resource: !Sub 'arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${ResourceNamePrefix}-expiry'
+                Condition: {'Null': {'states:StateMachineQualifier': 'false'}}
   WorkerRole:
     Type: AWS::IAM::Role
     Properties:

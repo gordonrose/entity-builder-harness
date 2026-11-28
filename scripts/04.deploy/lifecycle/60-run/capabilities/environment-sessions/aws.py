@@ -570,6 +570,8 @@ def _command_assembly(*, root, document, environment, operation):
     if worker and operation != "cleanup":
         raise TaskAssemblyFailure("command-worker-creation-prohibited")
     profile_name = None if worker else configuration["profile"]
+    # Keep operator access in memory for readonly predecessor evidence only.
+    predecessor_access = {"profile": profile_name, "environment": dict(environment)} if operation == "run" else None
     provider = owner.SESSION_CLI.SessionProvider(profile=profile_name, region=configuration["region"], environment=environment)
     qualified = NativeControl(root=root, configuration=configuration, binding=binding, control=control, owner=owner, provider=provider)
     qualified.activate("worker" if worker else "requester", environment=environment)
@@ -598,7 +600,7 @@ def _command_assembly(*, root, document, environment, operation):
     records = owner.RECORDS.SessionRecords(bucket=qualified.bucket, key=control["record_key"], account=configuration["account"],
         region=configuration["region"], profile=profile_name, environment=environment,
         binding=binding, guard=qualified.guard, clock=clock,
-        successor=successor if operation == "run" else None)
+        successor=successor if operation == "run" else None, predecessor_access=predecessor_access)
     observed = records.observe_existing() if operation == "cleanup" else None
     plan = (preparation.recover_session_plan(root, observed["document"], observed["observed_at"], 7200) if observed is not None
             else preparation.load_session_plan(root, intent.target, intent.scope, raw, clock(), 7200))

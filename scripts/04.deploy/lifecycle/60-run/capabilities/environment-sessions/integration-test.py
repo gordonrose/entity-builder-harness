@@ -1108,6 +1108,21 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(json.loads(output.getvalue())["stage"], "setup")
 
 class NativeControlTests(unittest.TestCase):
+    def test_cleanup_launch_policy_requires_own_base_arn_and_a_qualifier(self):
+        root = HERE.parents[5]
+        preparation = load("cleanup_launch_policy_source", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
+        runtime = load("cleanup_launch_policy_runtime", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py")
+        source = preparation.read_document(root,
+            "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/environment-sessions.yml")
+        statements = [row for policy in source["Resources"]["ForegroundRole"]["Properties"]["Policies"]
+            for row in policy["PolicyDocument"]["Statement"] if row.get("Action") == "states:StartExecution"]
+        self.assertEqual(len(statements), 1)
+        self.assertEqual(statements[0]["Effect"], "Allow")
+        self.assertEqual(runtime.runtime_resolve(statements[0]["Resource"], {"ResourceNamePrefix": "s-" + "a" * 19}, {},
+            "fixture", account="337159794548", region="eu-west-1"),
+            "arn:aws:states:eu-west-1:337159794548:stateMachine:s-" + "a" * 19 + "-expiry")
+        self.assertEqual(statements[0]["Condition"], {"Null": {"states:StateMachineQualifier": "false"}})
+
     def test_distinct_sessions_cannot_retarget_each_others_control_or_cleanup_version(self):
         root = HERE.parents[5]
         preparation = load("isolated_control_source", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
@@ -1648,13 +1663,42 @@ class ConnectedRecordsTests(unittest.TestCase):
         startup.binding, startup.provider, startup.environment = fixture.binding, provider, fixture.environment
         startup.clock = lambda: fixture.now
         def admit(old, selected):
+            with self.assertRaises(owner.RECORDS.SessionRecordFailure) as readonly: old._authorize("retain-child")
+            self.assertEqual(readonly.exception.code, "session-protection-unconfirmed")
             try: return control.admit_successor(old, selected)
             except ASSEMBLY.TaskAssemblyFailure as error:
                 raise owner.RECORDS.SessionRecordFailure(error.code) from None
-        successor = fixture.make_records(successor=admit)
+        restricted = {**fixture.environment, "AWS_SESSION_TOKEN": "restricted-canary"}
+        old_sid = document["binding"]["session_id"]
+        read = owner.RECORDS.SessionRecords._read_bytes
+        historical_profiles = []
+        def limited_read(selected, *args, **kwargs):
+            if selected.binding["session_id"] == old_sid and kwargs.get("child"):
+                if selected._environment.get("AWS_SESSION_TOKEN") == "restricted-canary":
+                    raise owner.RECORDS.CLI.CliFailure("aws-access-denied", "service")
+                historical_profiles.append(selected.profile)
+            return read(selected, *args, **kwargs)
+        self.enterContext(patch.object(owner.RECORDS.SessionRecords, "_read_bytes", new=limited_read))
+        denied = fixture.make_records(successor=admit, profile=None, environment=restricted)
+        with self.assertRaises(owner.RECORDS.SessionRecordFailure) as denied_read: denied.observe_initialization()
+        self.assertEqual(denied_read.exception.code, "session-operation-evidence-unavailable")
+        for wrong in ([], {}, {"profile": "bad\nprofile", "environment": {}},
+                {"profile": None, "environment": {"value": None}}):
+            with self.assertRaises(owner.RECORDS.SessionRecordFailure) as context:
+                fixture.make_records(successor=admit, predecessor_access=wrong)
+            self.assertEqual(context.exception.code, "session-context-invalid")
+        successor = fixture.make_records(successor=admit, profile=None, environment=restricted,
+            predecessor_access={"profile": "fixture", "environment": fixture.environment})
+        write_current = owner.RECORDS.SessionRecords._write_bytes
+        def restricted_write(selected, *args, **kwargs):
+            self.assertEqual(selected.binding, fixture.binding)
+            self.assertIsNone(selected.profile)
+            self.assertEqual(selected._environment["AWS_SESSION_TOKEN"], "restricted-canary")
+            return write_current(selected, *args, **kwargs)
+        self.enterContext(patch.object(owner.RECORDS.SessionRecords, "_write_bytes", new=restricted_write))
         # Startup and foreground both consume the same receipt/native checker.
         with patch.object(StartupTests.setup, "OWNER", owner):
-            self.assertTrue(startup.retire_predecessor(successor))
+            self.assertTrue(startup.retire_predecessor(fixture.make_records()))
         operations = fixture.make_adapter(plan, successor, provider=fixture.provider, preflight=fixture.preflight)
         failure = "authority"
         with self.assertRaises(owner.RECORDS.SessionRecordFailure) as rejected: fixture.initialize(operations)
@@ -1667,8 +1711,45 @@ class ConnectedRecordsTests(unittest.TestCase):
         self.assertEqual(json.loads(original["raw"])["functional_result"], {"status": "failed"})
         self.assertIsNone(json.loads(original["raw"])["cleanup_completion"])
         self.assertEqual(fixture.read()["submissions"], original["submissions"])
+        self.assertTrue(historical_profiles)
+        self.assertEqual(set(historical_profiles), {"fixture"})
         self.assertIn(("stepfunctions", "list-executions"), calls)
         self.assertTrue(all(operation.startswith(("describe-", "get-", "list-", "batch-get-")) for _, operation in calls))
+
+    def test_actual_foreground_assembly_keeps_operator_access_only_for_readonly_predecessor(self):
+        fixture = self.fixture()
+        owner, preparation = self.native.OWNER, fixture.preparation
+        initial = {**fixture.environment, "AWS_SESSION_TOKEN": "operator-canary"}
+        command = {"schema": "deploy/environment-session-command/v1", "intent": fixture.session_document,
+            "source_inputs_sha256": fixture.binding["source_inputs_sha256"],
+            "choices": fixture.choices, "publications": fixture.publications}
+        captured, activated = [], []
+        qualified = SimpleNamespace(roles={"ForegroundRole": "arn:aws:iam::337159794548:role/foreground"},
+            bucket="session-fixture", activate=lambda actor, **_: activated.append(actor),
+            guard=lambda *_: None, preflight=lambda *_: None, complete_operation=lambda *_: None, fingerprint="f" * 64)
+        def provider(service, operation, **arguments):
+            self.assertEqual((service, operation), ("sts", "assume-role"))
+            return {"Credentials": {"AccessKeyId": "foreground-access-canary", "SecretAccessKey": "foreground-secret-canary",
+                "SessionToken": "foreground-token-canary"}}
+        class ReachedRecords(Exception): pass
+        def stop(plan, records, **arguments):
+            captured.append(records)
+            raise ReachedRecords()
+        module = ASSEMBLY.module
+        def selected(name, path):
+            return {"session_command_operations": owner, "session_command_preparation": preparation}.get(name) or module(name, path)
+        with patch.object(ASSEMBLY, "module", side_effect=selected), patch.object(ASSEMBLY, "NativeControl", return_value=qualified), \
+                patch.object(owner.SESSION_CLI, "SessionProvider", return_value=provider), \
+                patch.object(owner, "SessionOperations", side_effect=stop), \
+                patch.object(ASSEMBLY, "datetime", SimpleNamespace(now=lambda _: datetime.fromtimestamp(1000, timezone.utc))):
+            with self.assertRaises(ReachedRecords): ASSEMBLY.new_assembly(root=HERE.parents[5], document=command, environment=initial)
+        self.assertEqual(activated, ["requester", "foreground"])
+        self.assertEqual(len(captured), 1)
+        self.assertIsNone(captured[0].profile)
+        self.assertEqual(captured[0]._environment["AWS_SESSION_TOKEN"], "foreground-token-canary")
+        self.assertEqual(captured[0]._predecessor_access, {"profile": fixture.plan["source_configuration"]["profile"], "environment": initial})
+        initial["AWS_SESSION_TOKEN"] = "changed-canary"
+        self.assertEqual(captured[0]._predecessor_access["environment"]["AWS_SESSION_TOKEN"], "operator-canary")
 
     def test_native_successor_rejects_live_or_unknown_previous_authority(self):
         owner = self.native.OWNER
