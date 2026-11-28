@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: aws.workflows.execute-approved-aws-change
-  version: 9
+  version: 10
   status: active
   created_on: "2026-06-19"
   updated_on: "2026-11-28"
@@ -169,7 +169,8 @@ does not itself provision or qualify the controller, worker or ownership store.
 
 ## Existing-resource retirement
 
-For an explicitly approved unarmed setup recovery, select the provider-owned
+For an explicitly approved unarmed setup recovery or its separately approved
+failed-before-application expiry extension, select the provider-owned
 [setup recovery boundary](../standards/operational-realization-applicability.md#explicitly-approved-unarmed-setup-recovery).
 Use the existing source qualification, original setup records and normal
 single-submission deletion gates; absent application work is not a fabricated

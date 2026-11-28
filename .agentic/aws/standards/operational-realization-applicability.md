@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.standard.operational-realization-applicability
-version: 23
+version: 24
 status: active
 created_on: "2026-10-24"
 updated_on: "2026-11-28"
@@ -671,9 +671,16 @@ expiry/cleanup admission, application record, application stacks, executions or
 builds. Unknown, partial or failed observations block deletion. Reserve the
 normal exact deletion once before effect; that durable intent closes setup and
 expiry admission. Recheck unused state immediately before the gated send.
+An explicitly approved failed-expiry setup extension may instead admit the
+original expiry reservation only when its exact single execution is terminal
+FAILED, with matching name, immutable state-machine version and input. Require
+fresh absence of cleanup admission, application records/stacks and builds.
+Requalify the original source and native fingerprint; unknown, active, extra or
+foreign executions reject. This is not authority to clean up an application.
 Original intent survives uncertainty, selecting observation only. Preserve the
 permanent evidence store and all unnamed resources; prove physical absence
-separately. This route cannot adopt armed or application-bearing sessions.
+separately. Apart from that separately approved failed-expiry state, this route
+cannot adopt armed or application-bearing sessions.
 
 ## Existing-resource retirement
 

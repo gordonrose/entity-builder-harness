@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 5
+#   version: 6
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -711,6 +711,12 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(completion[0].read_bytes(), retained)
 
     def test_unarmed_setup_uses_original_custody_and_never_replays_delete(self):
+        self._assert_unused_setup_recovery(False)
+
+    def test_failed_expiry_setup_requires_exact_terminal_execution_before_one_delete(self):
+        self._assert_unused_setup_recovery(True)
+
+    def _assert_unused_setup_recovery(self, failed_expiry):
         helper = self.setup
         fixture, _, _ = self.fixture()
         store = fixture.store
@@ -726,6 +732,12 @@ class StartupTests(unittest.TestCase):
         store.reserve("prepare", request)
         original, _ = store.reserve("execute", request)
         state = {"record": None, "app": False, "executions": [], "ids": [], "missing": False, "token": original["operation_id"]}
+        version = "arn:aws:states:eu-west-1:337159794548:stateMachine:s-" + session[:19] + "-expiry:1"
+        execution = version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":expiry-" + session
+        if failed_expiry:
+            store.reserve("arm", {"stage": "expiry", "stateMachineArn": version, "name": "expiry-" + session, "input": "{}"})
+            state["executions"] = [{"executionArn": execution, "status": "FAILED"}]
+            state["expiry"] = {"executionArn": execution, "stateMachineVersionArn": version, "input": "{}", "status": "FAILED"}
         sent = []
         def provider(service, operation, **arguments):
             if (service, operation) == ("sts", "get-caller-identity"):
@@ -744,6 +756,9 @@ class StartupTests(unittest.TestCase):
             if service in ("stepfunctions", "codebuild") and state["missing"]:
                 raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
             if service == "stepfunctions" and operation == "list-executions": return {"executions": state["executions"]}
+            if service == "stepfunctions" and operation == "describe-execution":
+                self.assertEqual(arguments, {"executionArn": execution})
+                return state["expiry"]
             if service == "codebuild" and operation == "list-builds-for-project": return {"ids": state["ids"]}
             if service == "iam" and operation == "get-role":
                 raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
@@ -761,8 +776,9 @@ class StartupTests(unittest.TestCase):
             "environment_lifecycle": {"mode": "temporary", "data_retention": "discard", "max_duration_seconds": 7200}}
         with patch.object(helper.Startup, "_qualify_operator_source", qualify), patch.object(helper, "SetupStore", return_value=store):
             recovery = helper.Startup.recovery(root=fixture.root,
-                document={"schema": "deploy/environment-session-start/v1", "intent": intent}, environment={})
-        qualified = SimpleNamespace(stack_id=arn, fingerprint="f" * 64, actor="requester",
+                document={"schema": "deploy/environment-session-start/v1", "intent": intent}, environment={},
+                failed_expiry_fingerprint="f" * 64 if failed_expiry else None)
+        qualified = SimpleNamespace(stack_id=arn, fingerprint="f" * 64, version=version, actor="requester",
             resources={"Fixture": {"type": "AWS::IAM::Role"}}, project={"name": "s-" + session[:19] + "-cleanup"},
             parameters={"SetupOperatorArn": fixture.operator}, activate=lambda actor: self.assertEqual(actor, "requester"))
         def delete(command, **options):
@@ -771,11 +787,11 @@ class StartupTests(unittest.TestCase):
             sent.append(command)
             raise helper.OWNER.SESSION_CLI.CLI.CliFailure("aws-command-timeout")
         with patch.object(recovery.records, "_read", side_effect=lambda: state["record"]), \
-                patch.object(helper.NATIVE, "NativeControl", return_value=qualified), \
+                patch.object(helper.NATIVE, "NativeControl", return_value=qualified) as native, \
                 patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=delete):
             for key, value, reason in (("record", {}, "recovery-application-record-present"),
                     ("app", True, "recovery-application-stack-present"),
-                    ("executions", [{}], "recovery-work-started-or-unknown"),
+                    ("executions", [{}], "recovery-expiry-unconfirmed" if failed_expiry else "recovery-work-started-or-unknown"),
                     ("ids", ["fixture:build"], "recovery-work-started-or-unknown"),
                     ("token", "foreign", "recovery-original-execution-unconfirmed")):
                 previous = state[key]; state[key] = value
@@ -783,9 +799,33 @@ class StartupTests(unittest.TestCase):
                 self.assertEqual(failure.exception.code, "environment-session-setup-" + reason)
                 self.assertEqual(sent, [])
                 state[key] = previous
+            if failed_expiry:
+                recovery.failed_expiry_fingerprint = None
+                with self.assertRaises(helper.SetupFailure) as failure: recovery.recover_unarmed()
+                self.assertEqual(failure.exception.code, "environment-session-setup-recovery-admission-consumed")
+                recovery.failed_expiry_fingerprint = "f" * 64
+                qualified.version = version[:-1] + "2"
+                with self.assertRaises(helper.SetupFailure): recovery.recover_unarmed()
+                qualified.version = version
+                for field, value in (("status", "RUNNING"), ("status", "SUCCEEDED"), ("executionArn", "foreign"),
+                        ("stateMachineVersionArn", version[:-1] + "2"), ("input", '{"cleanup_now":true}')):
+                    previous = state["expiry"][field]; state["expiry"][field] = value
+                    with self.assertRaises(helper.SetupFailure) as failure: recovery.recover_unarmed()
+                    self.assertEqual(failure.exception.code, "environment-session-setup-recovery-expiry-unconfirmed")
+                    self.assertEqual(sent, [])
+                    state["expiry"][field] = previous
+                previous = state["executions"]
+                for rows in ([], previous * 2, [{"executionArn": execution, "status": "RUNNING"}]):
+                    state["executions"] = rows
+                    with self.assertRaises(helper.SetupFailure): recovery.recover_unarmed()
+                    self.assertEqual(sent, [])
+                state["executions"] = previous
             with self.assertRaises(helper.SetupFailure): recovery._arm_expiry(qualified, {})
             with self.assertRaises(helper.SetupFailure): recovery._stack("control", name, fixture.control["template"], parameters)
             with self.assertRaises(helper.OWNER.CHANGE_SETS.ChangeSetFailure): recovery.recover_unarmed()
+            if failed_expiry:
+                self.assertEqual(native.call_args.kwargs["_original_fingerprint"], "f" * 64)
+                self.assertEqual(native.call_args.kwargs["_source"], source)
             self.assertFalse(recovery.recover_unarmed())
             self.assertEqual(len(sent), 1)
             state["missing"] = True

@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.environment-sessions.setup
-#   version: 3
+#   version: 4
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -159,7 +159,7 @@ class Startup:
             raise SetupFailure(failure.code.removeprefix("realization-evidence-")) from None
 
     @classmethod
-    def recovery(cls, *, root, document, environment):
+    def recovery(cls, *, root, document, environment, failed_expiry_fingerprint=None):
         """Recover only original setup; backdated plan reading never admits work."""
         self = cls.__new__(cls)
         self.root, self.environment = Path(root), dict(environment)
@@ -169,6 +169,9 @@ class Startup:
         require(intent.get("target") == "kanbien-core-platform"
             and intent.get("scope") in ("entity-smoke", "core-server-persistence"), "target-invalid")
         self.recovery_only = True
+        require(failed_expiry_fingerprint is None or isinstance(failed_expiry_fingerprint, str)
+            and re.fullmatch(r"[a-f0-9]{64}", failed_expiry_fingerprint), "recovery-expiry-unconfirmed")
+        self.failed_expiry_fingerprint = failed_expiry_fingerprint
         self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
         self.preparation = module("session_recovery_preparation", self.root /
             "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
@@ -201,7 +204,8 @@ class Startup:
 
     def _unarmed(self, records):
         require(getattr(self, "recovery_only", False), "recovery-not-selected")
-        for name in ("expiry-arm.json", "cleanup-arm.json"):
+        failed_expiry = getattr(self, "failed_expiry_fingerprint", None) is not None
+        for name in (("cleanup-arm.json",) if failed_expiry else ("expiry-arm.json", "cleanup-arm.json")):
             path = self.store.root / name
             OWNER.RESERVATIONS.no_symlinks(path)
             require(not path.exists(), "recovery-admission-consumed")
@@ -221,7 +225,31 @@ class Startup:
         executions = read("stepfunctions", "list-executions", stateMachineArn=
             "arn:aws:states:" + records.region + ":" + records.account + ":stateMachine:" + prefix + "-expiry")
         builds = read("codebuild", "list-builds-for-project", projectName=prefix + "-cleanup", sortOrder="ASCENDING")
-        require(executions.get("executions") == [] and builds.get("ids") == [], "recovery-work-started-or-unknown")
+        require(builds.get("ids") == [], "recovery-work-started-or-unknown")
+        if failed_expiry and not getattr(self, "recovery_deleted", False):
+            path = self.store.root / "expiry-arm.json"
+            OWNER.RESERVATIONS.no_symlinks(path)
+            require(path.is_file(), "recovery-expiry-unconfirmed")
+            request = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+            expected = "arn:aws:states:" + records.region + ":" + records.account + ":stateMachine:" + prefix + "-expiry:"
+            version = request.get("stateMachineArn")
+            require(set(request) == {"stage", "stateMachineArn", "name", "input"}
+                and request.get("stage") == "expiry" and request.get("input") == "{}"
+                and request.get("name") == "expiry-" + self.binding["session_id"]
+                and isinstance(version, str) and version.startswith(expected)
+                and re.fullmatch(r"[1-9][0-9]*", version[len(expected):])
+                and self.store.read("arm", request) is not None, "recovery-expiry-unconfirmed")
+            execution = version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":" + request["name"]
+            rows = executions.get("executions")
+            require(isinstance(rows, list) and len(rows) == 1 and isinstance(rows[0], dict)
+                and rows[0].get("executionArn") == execution and rows[0].get("status") == "FAILED",
+                "recovery-expiry-unconfirmed")
+            observed = self.provider("stepfunctions", "describe-execution", executionArn=execution)
+            require(observed.get("executionArn") == execution and observed.get("stateMachineVersionArn") == version
+                and observed.get("input") == "{}" and observed.get("status") == "FAILED", "recovery-expiry-unconfirmed")
+            self.failed_expiry_version = version
+        else:
+            require(executions.get("executions") == [], "recovery-work-started-or-unknown")
         return True
 
     def recover_unarmed(self):
@@ -261,8 +289,11 @@ class Startup:
         require(any(row.get("ResourceStatus") == "CREATE_COMPLETE" and row.get("ResourceType") == "AWS::CloudFormation::Stack"
             for row in OWNER.CHANGE_SETS.execution_events(events, original["operation_id"], stack["StackId"])),
             "recovery-original-execution-unconfirmed")
+        historical = ({"_source": OWNER.CF.template(source), "_original_fingerprint": self.failed_expiry_fingerprint}
+            if getattr(self, "failed_expiry_fingerprint", None) is not None else {})
         qualified = NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=self.binding,
-            control=self.control, owner=OWNER, provider=self.provider)
+            control=self.control, owner=OWNER, provider=self.provider, **historical)
+        require(not historical or qualified.version == self.failed_expiry_version, "recovery-expiry-unconfirmed")
         self.recovery_qualified = qualified
         document = {"binding": self.binding, "base": {"provider_facts": {"qualified-session-control/v1": qualified.fingerprint}}}
         return self.retire(self.records, document, unarmed=True)
@@ -857,15 +888,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Set up controller publication or recover an explicitly approved unused setup.")
     parser.add_argument("operation", choices=("publication", "recover-setup"))
     parser.add_argument("--input", type=Path)
+    parser.add_argument("--failed-expiry-control-fingerprint")
     args = parser.parse_args()
     try:
         if args.operation == "publication":
+            require(args.failed_expiry_control_fingerprint is None, "input-invalid")
             startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
             advance = startup.advance
         else:
             require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
             document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
-            startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ))
+            startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ),
+                failed_expiry_fingerprint=args.failed_expiry_control_fingerprint)
             advance = lambda: True if startup.recover_unarmed() else None
         deadline = time.monotonic() + 600
         while advance() is None:
