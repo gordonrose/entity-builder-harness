@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.command.resource-retirement
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -10,13 +10,13 @@
 #   domain: deployment.resource-retirement
 #   disciplines: [security, sre]
 #   kind: script
-#   purpose: Observe exact legacy stack inventory without exposing any retirement mutation.
+#   purpose: Observe exact legacy inventory and immutable replacement proof without exposing retirement mutations.
 #   portability: {class: reusable, targets: [entity-builder]}
-#   effects: [read-only, network]
+#   effects: [read-only, network, writes-files]
 #   used_by:
 #   - id: deploy.plan.disposable-test-environments
 #     path: docs/04.deploy/plans/disposable-test-environments.md
-"""First retirement phase only. A matching snapshot is not deletion authority."""
+"""Read-only retirement prerequisites; neither report grants deletion authority."""
 import argparse
 import importlib.util
 import json
@@ -39,29 +39,39 @@ def pairs(rows):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Compare saved stack identity; never delete resources.")
-    parser.add_argument("operation", choices=("observe",))
+    parser = argparse.ArgumentParser(description="Observe exact inventory or verify original rehearsal versions; never delete resources.")
+    parser.add_argument("operation", choices=("observe", "verify-rehearsal"))
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--profile", required=True)
     args = parser.parse_args(argv)
+    schema = "deploy/resource-retirement-observation/v1" if args.operation == "observe" else "deploy/resource-retirement-rehearsal-result/v1"
     fallback = "resource-retirement-input-unconfirmed"
     try:
         with args.input.open("rb") as stream:
             raw = stream.read(131073)
         OWNER.require(len(raw) <= 131072, "inventory-too-large")
         document = json.loads(raw, object_pairs_hook=pairs)
-        OWNER.inventory(document)
-        fallback = "resource-retirement-observation-unconfirmed"
-        read = OWNER.reader(profile=args.profile, region=document["region"], environment=dict(os.environ))
-        result = OWNER.observe(document, read)
+        if args.operation == "observe":
+            OWNER.inventory(document)
+            fallback = "resource-retirement-observation-unconfirmed"
+            read = OWNER.reader(profile=args.profile, region=document["region"], environment=dict(os.environ))
+            result = OWNER.observe(document, read)
+        else:
+            OWNER.rehearsal_request(document)
+            fallback = "resource-retirement-rehearsal-observation-unconfirmed"
+            records = OWNER.rehearsal_reader(document, profile=args.profile, environment=dict(os.environ))
+            result = OWNER.verify_rehearsal(document, records)
     except OWNER.RetirementFailure as failure:
-        result = {"schema": "deploy/resource-retirement-observation/v1", "status": "blocked",
+        result = {"schema": schema, "status": "blocked",
             "reason": failure.code, "deletion_admitted": False}
+    except OWNER.SESSIONS.SessionRecordFailure as failure:
+        result = {"schema": schema, "status": "blocked",
+            "reason": "resource-retirement-" + OWNER.record_failure(failure), "deletion_admitted": False}
     except Exception:
-        result = {"schema": "deploy/resource-retirement-observation/v1", "status": "blocked",
+        result = {"schema": schema, "status": "blocked",
             "reason": fallback, "deletion_admitted": False}
     print(json.dumps(result, sort_keys=True))
-    return 0 if result["status"] == "snapshot-matched" else 1
+    return 0 if result["status"] in ("snapshot-matched", "verified") else 1
 
 
 if __name__ == "__main__":

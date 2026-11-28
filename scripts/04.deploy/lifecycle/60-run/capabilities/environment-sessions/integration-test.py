@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 4
+#   version: 5
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -1155,6 +1155,12 @@ class ConnectedRecordsTests(unittest.TestCase):
         fixture.adapter.seal()
         self.assertEqual(fixture.adapter.complete_cleanup()["status"], "completed")
         old = fixture.read()
+        old_binding = deepcopy(fixture.binding)
+        def historical_guard(action, binding):
+            self.assertIn(action, ("read", "read-child"))
+            self.assertEqual(binding, old_binding)
+        original_records = fixture.make_records(binding=old_binding, guard=historical_guard)
+        original_version = "version-" + str(old["version"])
         intent = {**fixture.session_document, "session_id": "b" * 32}
         plan = fixture.preparation.load_session_plan(HERE.parents[5], intent["target"], intent["scope"], intent, 1000, 7200)
         fixture.select_plan(plan)
@@ -1192,6 +1198,29 @@ class ConnectedRecordsTests(unittest.TestCase):
         self.assertIn(old["raw"], fixture.read()["history"])
         self.assertEqual(fixture.read()["submissions"], [])
         self.assertEqual(fixture.initialize(operations), document)
+        before = deepcopy(fixture.read())
+        with self.assertRaises(self.native.OWNER.RECORDS.SessionRecordFailure):
+            original_records.observe_existing()
+        selected = original_records.observe_existing(version_id=original_version)
+        self.assertEqual(selected["document"], json.loads(old["raw"]))
+        self.assertEqual(selected["version_id"], original_version)
+        self.assertEqual(original_records.observe_cleanup_completion(version_id=original_version)["status"], "completed")
+        for invalid in ("", "null", True, [], "v" * 1025, "private-canary\n",
+                "file://private-canary", "fileb://private-canary", "https://example.invalid/private-canary"):
+            count = len(fixture.read()["calls"])
+            with self.assertRaises(self.native.OWNER.RECORDS.SessionRecordFailure) as failure:
+                original_records.observe_existing(version_id=invalid)
+            self.assertEqual(failure.exception.code, "session-record-version-invalid")
+            self.assertEqual(len(fixture.read()["calls"]), count)
+        for unknown in ("unknown-version", "--endpoint-url=https://example.invalid/private-canary"):
+            with self.assertRaises(self.native.OWNER.RECORDS.SessionRecordFailure):
+                original_records.observe_existing(version_id=unknown)
+            arguments = fixture.read()["argv"][-1]
+            self.assertIn("--version-id=" + unknown, arguments)
+            self.assertNotIn("--endpoint-url", arguments)
+        self.assertEqual(fixture.read()["history"], before["history"])
+        self.assertEqual(fixture.read()["submissions"], before["submissions"])
+        self.assertTrue(all(call == ["s3api", "get-object"] for call in fixture.read()["calls"][len(before["calls"]):]))
 
     def test_native_successor_rejects_live_or_unknown_previous_authority(self):
         owner = self.native.OWNER

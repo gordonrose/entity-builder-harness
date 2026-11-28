@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: deploy.plan.disposable-test-environments
-version: 3
+version: 4
 status: draft
 created_on: "2026-11-26"
 updated_on: "2026-11-28"
@@ -64,6 +64,8 @@ All three required image publications have succeeded, including strict scans and
 The user approved the reusable retirement capability home and necessary cohesive files. Its command remains read-only observation of exact stack/source/resource/importer identity. A separate provider-neutral existing-resource retirement declaration now supports update-only preparation or delete-only removal through the existing compiler; its registered local regression passes, but no retirement executor is enabled. Native presence, consumers/quiescence, actual provider enforcement and successful replacement rehearsal remain prerequisites. No temporary application has been deployed, no legacy inventory resource has been retired and no savings are established. Exact results and identities belong to the canonical session record. GitHub retains main plus the approved task branch, with reviewers/protections unchanged.
 
 The initial command is `python3 -B scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py observe --profile <profile> --input <inventory.json>`. Its `deploy/resource-retirement-inventory/v1` input contains account/region, protected resource IDs and exact stack ARN/creation time/template, parameter and tag hashes/resource identity rows. It reads only those stacks and their exported-output importers. The input is a saved comparison baseline, not approval; a matched snapshot always reports `deletion_admitted: false`, native presence unproved and consumer/quiescence review required. No execute/delete command is available yet.
+
+A separate read-only prerequisite is `python3 -B scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py verify-rehearsal --profile <profile> --input <rehearsal.json>`. Its `deploy/resource-retirement-rehearsal/v1` input declares account, region, target, scope and exactly two `sessions` references, each containing its original six-field session `binding` and non-null S3 `version_id`. It qualifies the permanent store, reads those exact root/child versions and rejects failed, empty, partial, overlapping or changed-capability runs. A verified result still reports `deletion_admitted: false`; it is not an executable retirement approval or proof of every legacy dependency. No actual successful live rehearsal is claimed yet.
 
 | Milestone | What it delivers | Done when |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.resource-retirement.aws
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -10,19 +10,20 @@
 #   domain: deployment.resource-retirement
 #   disciplines: [security, sre]
 #   kind: script
-#   purpose: Compare exact saved CloudFormation identities with fresh read-only observations without admitting deletion.
+#   purpose: Observe exact retirement inventory and checked historical replacement proof without admitting deletion.
 #   portability: {class: reusable, targets: [entity-builder]}
-#   effects: [read-only, network]
+#   effects: [read-only, network, writes-files]
 #   used_by:
 #   - id: deploy.command.resource-retirement
 #     path: scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py
-"""Identity observation only: native consumers, quiescence and deletion are later gates."""
+"""Read-only inventory/rehearsal observations; consumers and deletion remain gated."""
 from datetime import datetime, timezone
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import re
+import time
 
 
 ROOT = Path(__file__).resolve().parents[6]
@@ -39,6 +40,7 @@ CLI = module("retirement_cli", "scripts/04.deploy/shared/provider-adapters/aws/c
 CF = module("retirement_templates", "scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py")
 CHANGES = module("retirement_parameters", "scripts/04.deploy/shared/provider-adapters/aws/change_sets.py")
 RECORDS = module("retirement_serialization", "scripts/04.deploy/shared/provider-adapters/aws/resource_reservation.py")
+SESSIONS = module("retirement_session_records", "scripts/04.deploy/shared/provider-adapters/aws/session_records.py")
 READS = {
     ("sts", "get-caller-identity"): set(),
     ("cloudformation", "describe-stacks"): {"StackName"},
@@ -194,3 +196,122 @@ def observe(document, read):
         "inventory_sha256": digest(document), "observed_at": datetime.now(timezone.utc).isoformat(),
         "stacks": snapshots, "deletion_admitted": False, "native_resource_presence": "not-checked",
         "consumer_and_quiescence_review": "required"}
+
+
+def rehearsal_request(document):
+    require(isinstance(document, dict) and set(document) ==
+        {"schema", "account", "region", "target", "scope", "sessions"}
+        and document["schema"] == "deploy/resource-retirement-rehearsal/v1", "rehearsal-input-invalid")
+    require(isinstance(document["account"], str) and re.fullmatch(r"[0-9]{12}", document["account"])
+        and isinstance(document["region"], str) and re.fullmatch(r"[a-z]{2}(?:-[a-z]+)+-[0-9]+", document["region"]),
+        "rehearsal-input-invalid")
+    references = document["sessions"]
+    require(isinstance(references, list) and len(references) == 2, "rehearsal-input-invalid")
+    for reference in references:
+        require(isinstance(reference, dict) and set(reference) == {"binding", "version_id"}, "rehearsal-input-invalid")
+        binding = SESSIONS.checked_binding(reference["binding"])
+        SESSIONS.checked_record_version(reference["version_id"])
+        require((binding["target"], binding["scope"]) == (document["target"], document["scope"]), "rehearsal-context-mismatch")
+    first, second = (row["binding"] for row in references)
+    require(first["session_id"][:19] != second["session_id"][:19]
+        and first["starts_at"] < second["starts_at"]
+        and first["source_inputs_sha256"] == second["source_inputs_sha256"], "rehearsal-recreation-unconfirmed")
+    return document
+
+
+def rehearsal_reader(document, *, profile, environment):
+    """Native permanent-store proof once; each child read keeps bound authority."""
+    preparation = module("retirement_rehearsal_preparation",
+        "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
+    native = module("retirement_rehearsal_native",
+        "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py")
+    owner = module("retirement_rehearsal_owner", "scripts/04.deploy/shared/provider-adapters/aws/environment_sessions.py")
+    require(isinstance(profile, str) and re.fullmatch(r"[A-Za-z0-9_-]+", profile), "profile-invalid")
+    configuration = preparation.load(ROOT, document["target"], document["scope"])
+    require((configuration["account"], configuration["region"]) == (document["account"], document["region"]),
+        "rehearsal-context-mismatch")
+    base = "infra/04.deploy/03.product/targets/" + document["target"]
+    target = preparation.read_document(ROOT, base + "/00-target/target-profile.yml")
+    control = preparation.session_control(ROOT, base, target, "s-" + document["sessions"][0]["binding"]["session_id"][:19])
+    provider = owner.SESSION_CLI.SessionProvider(profile=profile, region=configuration["region"], environment=environment)
+    try:
+        operator = native.operator_arn(provider, configuration["account"])
+        storage = native.storage_snapshot(root=ROOT, control=control, owner=owner, provider=provider,
+            configuration=configuration, setup_operator=operator)
+    except native.TaskAssemblyFailure as failure:
+        supported = {"environment-session-task-control-" + reason for reason in
+            ("actor-unconfirmed", "storage-stack-unconfirmed", "storage-source-changed",
+                "storage-resources-unconfirmed", "storage-unprotected", "storage-policy-changed")}
+        raise RetirementFailure("rehearsal-" + failure.code if failure.code in supported
+            else "rehearsal-storage-unconfirmed") from None
+    except owner.SESSION_CLI.SessionProviderFailure as failure:
+        raise RetirementFailure("rehearsal-" + failure.code if failure.code in SESSIONS.CLI_FAILURE_CODES or failure.code == "aws-resource-missing"
+            else "rehearsal-observation-unconfirmed") from None
+    gate = module("retirement_rehearsal_realization", "scripts/04.deploy/operational-realization-gate/evidence.py").GATE
+    deadline = time.monotonic() + gate.CURRENT_EVIDENCE_MAX_AGE_SECONDS
+    def records(binding):
+        def guard(action, selected):
+            require(action in ("read", "read-child") and selected == binding and time.monotonic() <= deadline,
+                "rehearsal-storage-unconfirmed")
+        return SESSIONS.SessionRecords(bucket=storage["bucket"], key=control["record_key"],
+            account=configuration["account"], region=configuration["region"], profile=profile,
+            environment=environment, binding=binding, guard=guard, clock=lambda: int(time.time()))
+    return records
+
+
+def verify_rehearsal(document, records_for_binding):
+    """Checked historical versions, not supplied success flags or current pointers."""
+    document = rehearsal_request(document)
+    roots, counts, completed = [], [], []
+    for reference in document["sessions"]:
+        records = records_for_binding(reference["binding"])
+        observed = records.observe_existing(version_id=reference["version_id"])
+        root = observed["document"]
+        require(observed["version_id"] == reference["version_id"] and root["binding"] == reference["binding"]
+            and (root["account"], root["region"]) == (document["account"], document["region"]), "rehearsal-record-mismatch")
+        require(root["state"] == "deleting" and root["functional_result"] == {"status": "succeeded"}, "rehearsal-functionality-unconfirmed")
+        shapes = root["base"]["cleanup_shapes"]
+        require(bool(shapes) and all(set(root[field]) == set(shapes) for field in
+            ("incarnations", "creation_evidence", "creation_custody", "physical_resources")), "rehearsal-creation-incomplete")
+        stamps = []
+        for stack in shapes:
+            outcomes = root["operation_outcomes"]
+            require(outcomes.get("creation:" + stack + ":execute", {}).get("status") == "CREATE_COMPLETE"
+                and outcomes.get("delete:" + stack + ":delete", {}).get("status") == "DELETE_COMPLETE", "rehearsal-operations-incomplete")
+            stamp = outcomes["delete:" + stack + ":delete"]["observed_at"]
+            SESSIONS.checked_time(stamp)
+            stamps.append(datetime.fromisoformat(stamp).timestamp())
+        require(min(stamps) >= root["binding"]["starts_at"], "rehearsal-time-unconfirmed")
+        require(SESSIONS.SessionRecords._child_reference(root["cleanup_completion"], SESSIONS.CHILD_LIMIT),
+            "rehearsal-removal-unconfirmed")
+        cleanup = records.observe_cleanup_completion(version_id=reference["version_id"])
+        require(isinstance(cleanup, dict) and cleanup.get("status") == "completed"
+            and cleanup.get("reference") == root["cleanup_completion"], "rehearsal-removal-unconfirmed")
+        roots.append(root)
+        counts.append(len(shapes))
+        completed.append(max(stamps))
+    require(completed[0] <= roots[1]["binding"]["starts_at"], "rehearsal-overlap-unconfirmed")
+    shapes = [sorted(({key: value for key, value in shape.items() if key != "bindings_sha256"}
+        for shape in root["base"]["cleanup_shapes"].values()), key=RECORDS.canonical) for root in roots]
+    require(shapes[0] == shapes[1] and all(roots[0]["base"][key] == roots[1]["base"][key] for key in
+        ("choices", "publications", "packages", "task_selections_sha256", "task_selection_count")), "rehearsal-capability-changed")
+    return {"schema": "deploy/resource-retirement-rehearsal-result/v1", "status": "verified",
+        "rehearsal_sha256": digest(document), "target": document["target"], "scope": document["scope"],
+        "created_removed_stack_counts": counts, "deletion_admitted": False}
+
+
+def record_failure(failure):
+    """Only selected read/validation reasons; never arbitrary dependency text."""
+    code = failure.code
+    supported = {"session-binding-invalid", "session-binding-mismatch", "session-context-invalid",
+        "session-record-version-invalid", "session-record-invalid", "session-record-shape-invalid",
+        "session-record-too-large", "session-record-unavailable", "session-record-unconfirmed",
+        "session-protection-unconfirmed", "session-clock-invalid", "session-child-limit-invalid",
+        "session-child-reference-invalid", "session-child-reference-mismatch", "session-child-unconfirmed",
+        "session-completion-evidence-invalid", "session-completion-unready", "session-reservation-time-invalid",
+        "session-execution-roles-invalid"}
+    compound = code.split(":") if isinstance(code, str) else []
+    if (isinstance(code, str) and (code in supported or len(compound) == 2 and compound[0] in
+            {"session-record-unavailable", "session-child-unavailable"} and compound[1] in SESSIONS.CLI_FAILURE_CODES)):
+        return "rehearsal-" + code
+    return "rehearsal-record-unconfirmed"

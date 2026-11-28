@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.aws.environment-sessions
-#   version: 8
+#   version: 9
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -73,6 +73,7 @@ if service=='s3api':
  assert os.environ['AWS_MAX_ATTEMPTS']=='1' and os.environ['AWS_PAGER']==''
  assert os.environ['AWS_IGNORE_CONFIGURED_ENDPOINT_URLS']=='true'
  key=option('--key')
+ selected_version=next((arg.split('=',1)[1] for arg in args if arg.startswith('--version-id=')),None)
  if key!=state.get('parent_key','targets/fixture.json'):
   assert key.startswith('session-children/')
   objects=state.setdefault('children',{});fault=state.get('child_fault')
@@ -95,7 +96,7 @@ if service=='s3api':
   if operation=='get-object':
    bound=int(option('--range').removeprefix('bytes=0-'));assert bound in (65536,1048576)
    if key not in objects:finish(error='NoSuchKey')
-   version=option('--version-id') if '--version-id' in args else objects[key]['latest']
+   version=selected_version if selected_version is not None else objects[key]['latest']
    if version not in objects[key]['versions']:finish(error='NoSuchVersion')
    record=objects[key]['versions'][version];raw=base64.b64decode(record['body'])
    meta={**record['metadata'],'ContentLength':len(raw),'ContentRange':'bytes 0-'+str(len(raw)-1)+'/'+str(len(raw))}
@@ -116,6 +117,11 @@ if service=='s3api':
   if fault in ('AccessDenied','ExpiredToken','NoSuchBucket','Unknown404'):finish(error=fault)
   if state['raw'] is None:finish(error='NoSuchKey')
   raw=state['raw'].encode(); meta=metadata(raw)
+  if selected_version is not None:
+   selected=selected_version;index=state.get('root_versions',{}).get(selected)
+   if index is None:finish(error='NoSuchVersion')
+   raw=state['history'][index].encode();meta=metadata(raw)
+   meta.update(ETag='"etag-'+selected.removeprefix('version-')+'"',VersionId=selected)
   if fault=='missing-version':meta.pop('VersionId')
   if fault=='null-version':meta['VersionId']='null'
   if fault=='missing-etag':meta.pop('ETag')
@@ -139,6 +145,7 @@ if service=='s3api':
    finish(error='PreconditionFailed')
   if fault in ('PreconditionFailed','ConditionalRequestConflict'):finish(error=fault)
   state['raw']=raw;state['version']+=1;state['history'].append(raw)
+  state.setdefault('root_versions',{})['version-'+str(state['version'])]=len(state['history'])-1
   if fault=='lost-put':state['fault']=None;lost()
   meta=metadata(raw.encode())
   if fault=='readback-version':meta['VersionId']='unconfirmed-version';state['fault']=None

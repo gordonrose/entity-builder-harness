@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.aws.session-records
-#   version: 6
+#   version: 7
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -18,6 +18,8 @@
 #     path: scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py
 #   - id: deploy.library.aws.environment-sessions
 #     path: scripts/04.deploy/shared/provider-adapters/aws/environment_sessions.py
+#   - id: deploy.library.resource-retirement.aws
+#     path: scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py
 """One conditional parent and versioned children, no retry or provider factory.
 
 The caller must check actual storage protection and operation authority in guard.
@@ -133,6 +135,23 @@ def operation_request(document, kind, stack, arguments_sha256, *, resolved_sha25
     return result
 
 
+def checked_record_version(version_id):
+    """Do not let an opaque version invoke CLI parameter-file/URL loading."""
+    if not _opaque(version_id, 1024) or version_id.lower().startswith(("file://", "fileb://", "http://", "https://")):
+        raise SessionRecordFailure("session-record-version-invalid")
+    return version_id
+
+
+def checked_binding(binding):
+    if not (isinstance(binding, dict) and set(binding) == {"target", "scope", "session_id", "source_inputs_sha256", "starts_at", "expires_at"}
+            and all(isinstance(binding[field], str) and re.fullmatch(_NAME, binding[field]) for field in ("target", "scope", "session_id"))
+            and isinstance(binding["source_inputs_sha256"], str) and re.fullmatch(r"[a-f0-9]{64}", binding["source_inputs_sha256"])
+            and all(type(binding[field]) is int and binding[field] >= 0 for field in ("starts_at", "expires_at"))
+            and binding["starts_at"] < binding["expires_at"]):
+        raise SessionRecordFailure("session-binding-invalid")
+    return copy.deepcopy(binding)
+
+
 class SessionRecords:
     """Checked caller context plus a single conditional versioned target record.
 
@@ -152,14 +171,9 @@ class SessionRecords:
                 and isinstance(environment, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in environment.items())
                 and callable(guard) and callable(clock) and (successor is None or callable(successor))):
             raise SessionRecordFailure("session-context-invalid")
-        if not (isinstance(binding, dict) and set(binding) == {"target", "scope", "session_id", "source_inputs_sha256", "starts_at", "expires_at"}
-                and all(isinstance(binding[field], str) and re.fullmatch(_NAME, binding[field]) for field in ("target", "scope", "session_id"))
-                and isinstance(binding["source_inputs_sha256"], str) and re.fullmatch(r"[a-f0-9]{64}", binding["source_inputs_sha256"])
-                and all(type(binding[field]) is int and binding[field] >= 0 for field in ("starts_at", "expires_at"))
-                and binding["starts_at"] < binding["expires_at"]):
-            raise SessionRecordFailure("session-binding-invalid")
+        binding = checked_binding(binding)
         self.bucket, self.key, self.account, self.region, self.profile = bucket, key, account, region, profile
-        self._binding, self._guard, self._clock = copy.deepcopy(binding), guard, clock
+        self._binding, self._guard, self._clock = binding, guard, clock
         self._successor = successor
         self._environment = {**environment, "AWS_MAX_ATTEMPTS": "1", "AWS_PAGER": "",
                              "AWS_CLI_AUTO_PROMPT": "off", "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS": "true"}
@@ -402,7 +416,9 @@ class SessionRecords:
             path = Path(directory) / "record.json"
             descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             os.close(descriptor)
-            selected = [] if version_id is None else ["--version-id", version_id]
+            if version_id is not None:
+                checked_record_version(version_id)
+            selected = [] if version_id is None else ["--version-id=" + version_id]
             metadata = self._invoke(self._arguments("get-object", key=key) + selected + ["--range", f"bytes=0-{limit}", str(path)])
             descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
             with os.fdopen(descriptor, "rb") as stream:
@@ -428,10 +444,12 @@ class SessionRecords:
             return self._invoke(self._arguments("put-object", key=key) + ["--body", str(path), "--content-type",
                 "application/octet-stream" if child else "application/json"] + condition)
 
-    def _read(self):
+    def _read(self, *, version_id=None):
+        if version_id is not None:
+            checked_record_version(version_id)
         self._authorize("read")
         try:
-            raw, metadata = self._read_bytes()
+            raw, metadata = self._read_bytes() if version_id is None else self._read_bytes(version_id=version_id)
             document = json.loads(raw.decode("utf-8"), object_pairs_hook=_duplicate_safe,
                                   parse_constant=lambda _: (_ for _ in ()).throw(SessionRecordFailure("session-record-invalid")))
             return self._validate(document), metadata["ETag"], metadata["VersionId"]
@@ -480,8 +498,8 @@ class SessionRecords:
     def _child_key(self, digest):
         return "session-children/" + hashlib.sha256(self.key.encode()).hexdigest() + "/" + self._binding["session_id"] + "/" + digest
 
-    def _child_observation(self, digest, size, max_bytes, *, version_id=None, missing=False):
-        self.observe_existing()
+    def _child_observation(self, digest, size, max_bytes, *, version_id=None, missing=False, root_version_id=None):
+        self.observe_existing() if root_version_id is None else self.observe_existing(version_id=root_version_id)
         self._authorize("read-child")
         try:
             raw, metadata = self._read_bytes(key=self._child_key(digest), limit=max_bytes, version_id=version_id, child=True)
@@ -507,7 +525,7 @@ class SessionRecords:
             raise SessionRecordFailure("session-child-unconfirmed")
         return observed[1]
 
-    def _read_child(self, reference, *, max_bytes=LIMIT):
+    def _read_child(self, reference, *, max_bytes=LIMIT, root_version_id=None):
         if type(max_bytes) is not int or max_bytes not in (LIMIT, CHILD_LIMIT):
             raise SessionRecordFailure("session-child-limit-invalid")
         if not (isinstance(reference, dict) and set(reference) == {"sha256", "version_id", "bytes"}
@@ -516,7 +534,7 @@ class SessionRecords:
                 and 0 < reference["bytes"] <= max_bytes):
             raise SessionRecordFailure("session-child-reference-invalid")
         return self._child_observation(reference["sha256"], reference["bytes"], max_bytes,
-                                       version_id=reference["version_id"])[0]
+            version_id=reference["version_id"], **({} if root_version_id is None else {"root_version_id": root_version_id}))[0]
 
     def _retain_child(self, raw, *, max_bytes=LIMIT):
         """Create one immutable object; only a later parent CAS can adopt it."""
@@ -634,9 +652,9 @@ class SessionRecords:
         document["resolved"][key] = row
         return copy.deepcopy(self._write(document, prior, "resolve-" + kind)["resolved"][key])
 
-    def observe_existing(self):
+    def observe_existing(self, *, version_id=None):
         """Read a positive versioned record and current clock without any write."""
-        prior = self._read()
+        prior = self._read() if version_id is None else self._read(version_id=version_id)
         if prior is None:
             raise SessionRecordFailure("session-record-unavailable")
         return {"document": copy.deepcopy(prior[0]), "version_id": prior[2], "observed_at": self._now()}
@@ -761,15 +779,16 @@ class SessionRecords:
                     raise SessionRecordFailure("session-completion-evidence-invalid")
         return RESERVATIONS.canonical(evidence)
 
-    def observe_cleanup_completion(self):
-        """Read the original checked completion without granting teardown authority."""
-        prior = self._read()
+    def observe_cleanup_completion(self, *, version_id=None):
+        """Read the selected original completion; never grant teardown authority."""
+        prior = self._read() if version_id is None else self._read(version_id=version_id)
         if prior is None:
             raise SessionRecordFailure("session-record-unavailable")
         reference = prior[0]["cleanup_completion"]
         if reference is None:
             return None
-        raw = self._read_child(reference, max_bytes=CHILD_LIMIT)
+        raw = self._read_child(reference, max_bytes=CHILD_LIMIT,
+            **({} if version_id is None else {"root_version_id": version_id}))
         try:
             evidence = json.loads(raw, object_pairs_hook=_duplicate_safe,
                 parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))

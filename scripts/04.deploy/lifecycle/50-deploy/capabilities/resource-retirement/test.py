@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.resource-retirement
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -10,7 +10,7 @@
 #   domain: deployment.resource-retirement
 #   disciplines: [security, sre]
 #   kind: script
-#   purpose: Prove exact retirement inventory observation and absence of deletion capability through the real command.
+#   purpose: Prove exact inventory and original replacement observation through the real read-only retirement command.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [read-only, writes-files]
 #   used_by:
@@ -22,6 +22,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -175,6 +176,169 @@ class InventoryTests(unittest.TestCase):
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as rejected:
                 COMMAND.main(["delete", "--input", str(path), "--profile", "fixture"])
             self.assertEqual(rejected.exception.code, 2)
+
+
+
+
+class RehearsalTests(unittest.TestCase):
+    def setUp(self):
+        self.document = {"schema": "deploy/resource-retirement-rehearsal/v1", "account": "337159794548",
+            "region": "eu-west-1", "target": "kanbien-core-platform", "scope": "entity-smoke", "sessions": []}
+        self.roots, self.calls, self.complete = {}, [], True
+        for index, session in enumerate(("a" * 32, "b" * 32)):
+            start = 1000 + index * 3000
+            binding = {"target": self.document["target"], "scope": self.document["scope"],
+                "session_id": session, "source_inputs_sha256": "f" * 64, "starts_at": start, "expires_at": start + 7200}
+            self.document["sessions"].append({"binding": binding, "version_id": "root-version-" + str(index)})
+            stack = "stack-" + str(index)
+            self.roots[session] = {"binding": binding, "account": self.document["account"], "region": self.document["region"],
+                "state": "deleting", "functional_result": {"status": "succeeded"},
+                "base": {"cleanup_shapes": {stack: {"resource_count": 1}}, "choices": {"fixture": "private-canary"},
+                    "publications": {}, "packages": {}, "task_selections_sha256": "e" * 64, "task_selection_count": 1},
+                "incarnations": {stack: "private-canary"}, "creation_evidence": {stack: {}},
+                "creation_custody": {stack: {}}, "physical_resources": {stack: {}},
+                "operation_outcomes": {"creation:" + stack + ":execute": {"status": "CREATE_COMPLETE"},
+                    "delete:" + stack + ":delete": {"status": "DELETE_COMPLETE", "observed_at":
+                        ("1970-01-01T00:50:00+00:00" if index == 0 else "1970-01-01T01:23:20+00:00")}},
+                "cleanup_completion": {"sha256": "c" * 64, "version_id": "child-version", "bytes": 100}}
+
+    def records(self, binding):
+        reference = next(row for row in self.document["sessions"] if row["binding"]["session_id"] == binding["session_id"])
+        root = self.roots[binding["session_id"]]
+        def observe(*, version_id):
+            self.assertEqual(version_id, reference["version_id"])
+            self.calls.append(("root", version_id))
+            return {"document": deepcopy(root), "version_id": version_id}
+        def completion(*, version_id):
+            self.assertEqual(version_id, reference["version_id"])
+            self.calls.append(("completion", version_id))
+            return {"status": "completed", "reference": deepcopy(root["cleanup_completion"])} if self.complete else None
+        return SimpleNamespace(observe_existing=observe, observe_cleanup_completion=completion)
+
+    def test_original_versions_successfully_recreate_without_granting_deletion(self):
+        result = OWNER.verify_rehearsal(self.document, self.records)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["created_removed_stack_counts"], [1, 1])
+        self.assertFalse(result["deletion_admitted"])
+        self.assertEqual(result["rehearsal_sha256"], OWNER.digest(self.document))
+        self.assertEqual(self.calls, [(kind, "root-version-" + str(i)) for i in range(2) for kind in ("root", "completion")])
+        self.assertNotIn("private-canary", json.dumps(result))
+
+    def test_failed_empty_partial_changed_or_overlapping_runs_reject(self):
+        first = self.roots["a" * 32]
+        second = self.roots["b" * 32]
+        cases = ((first, "functional_result", {"status": "failed"}, "rehearsal-functionality-unconfirmed"),
+            (first, "state", "open", "rehearsal-functionality-unconfirmed"),
+            (first, "incarnations", {}, "rehearsal-creation-incomplete"),
+            (first, "creation_evidence", {}, "rehearsal-creation-incomplete"),
+            (first, "creation_custody", {}, "rehearsal-creation-incomplete"),
+            (first, "physical_resources", {}, "rehearsal-creation-incomplete"),
+            (first, "operation_outcomes", {}, "rehearsal-operations-incomplete"),
+            (second["base"], "packages", {"different": True}, "rehearsal-capability-changed"),
+            (second["base"], "task_selection_count", 2, "rehearsal-capability-changed"))
+        for target, field, value, reason in cases:
+            previous = deepcopy(target[field]); target[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-" + reason + "$"):
+                OWNER.verify_rehearsal(self.document, self.records)
+            target[field] = previous
+        previous = deepcopy(first["base"]["cleanup_shapes"]); first["base"]["cleanup_shapes"] = {}
+        with self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-rehearsal-creation-incomplete$"):
+            OWNER.verify_rehearsal(self.document, self.records)
+        first["base"]["cleanup_shapes"] = previous
+        stamp = first["operation_outcomes"]["delete:stack-0:delete"]
+        stamp["observed_at"] = "1970-01-01T02:00:00+00:00"
+        with self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-rehearsal-overlap-unconfirmed$"):
+            OWNER.verify_rehearsal(self.document, self.records)
+        stamp["observed_at"] = "1970-01-01T00:50:00+00:00"
+        second["base"]["cleanup_shapes"]["stack-1"]["resource_count"] = 2
+        with self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-rehearsal-capability-changed$"):
+            OWNER.verify_rehearsal(self.document, self.records)
+        second["base"]["cleanup_shapes"]["stack-1"]["resource_count"] = 1
+        self.complete = False
+        with self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-rehearsal-removal-unconfirmed$"):
+            OWNER.verify_rehearsal(self.document, self.records)
+
+    def test_bad_reference_selection_rejects_before_any_reader(self):
+        for mutate in (lambda d: d["sessions"].pop(),
+                lambda d: d["sessions"][1]["binding"].update(session_id="a" * 32),
+                lambda d: d["sessions"][1]["binding"].update(source_inputs_sha256="0" * 64),
+                lambda d: d["sessions"][1]["binding"].update(scope="other")):
+            document = deepcopy(self.document); mutate(document)
+            with self.assertRaises(OWNER.RetirementFailure): OWNER.verify_rehearsal(document, self.records)
+            self.assertEqual(self.calls, [])
+        for version in (None, True, "", "null", "private-canary\n", "v" * 1025,
+                "file://private-canary", "http://example.invalid/private-canary"):
+            document = deepcopy(self.document); document["sessions"][0]["version_id"] = version
+            with self.assertRaises(OWNER.SESSIONS.SessionRecordFailure) as failure:
+                OWNER.verify_rehearsal(document, self.records)
+            self.assertEqual(failure.exception.code, "session-record-version-invalid")
+            self.assertEqual(self.calls, [])
+
+    def test_native_store_proof_precedes_bound_read_only_context(self):
+        account, region = self.document["account"], self.document["region"]
+        configuration = {"account": account, "region": region}
+        control = {"record_key": "sessions/kanbien-core-platform/current.json"}
+        preparation = SimpleNamespace(load=lambda *_: configuration, read_document=lambda *_: {}, session_control=lambda *_: control)
+        snapshots, providers = [], []
+        def provider(**arguments):
+            providers.append(arguments)
+            return object()
+        def qualify(**arguments):
+            snapshots.append(arguments)
+            return {"bucket": "kanbien-session-records-" + account + "-" + region}
+        class NativeFailure(Exception):
+            def __init__(self, code): self.code = code
+        class ProviderFailure(Exception):
+            def __init__(self, code): self.code = code
+        native = SimpleNamespace(operator_arn=lambda *_: "arn:aws:iam::" + account + ":role/setup",
+            storage_snapshot=qualify, TaskAssemblyFailure=NativeFailure)
+        owner = SimpleNamespace(SESSION_CLI=SimpleNamespace(SessionProvider=provider, SessionProviderFailure=ProviderFailure))
+        modules = {"retirement_rehearsal_preparation": preparation, "retirement_rehearsal_native": native,
+            "retirement_rehearsal_owner": owner,
+            "retirement_rehearsal_realization": SimpleNamespace(GATE=SimpleNamespace(CURRENT_EVIDENCE_MAX_AGE_SECONDS=900))}
+        with patch.object(OWNER, "module", side_effect=lambda name, _: modules[name]):
+            factory = OWNER.rehearsal_reader(self.document, profile="fixture", environment={})
+            self.assertEqual(len(snapshots), 1)
+            self.assertEqual(providers[0]["profile"], "fixture")
+            records = factory(self.document["sessions"][0]["binding"])
+            self.assertEqual(records.key, control["record_key"])
+            self.assertEqual(records.bucket, "kanbien-session-records-" + account + "-" + region)
+            for action in ("read", "read-child"):
+                self.assertIsNone(records._authorize(action))
+            with self.assertRaises(OWNER.SESSIONS.SessionRecordFailure): records._authorize("initialize")
+            with patch.object(OWNER.time, "monotonic", return_value=float("inf")):
+                with self.assertRaises(OWNER.SESSIONS.SessionRecordFailure): records._authorize("read")
+            with patch.object(native, "storage_snapshot", side_effect=NativeFailure("environment-session-task-control-storage-unprotected")):
+                with self.assertRaisesRegex(OWNER.RetirementFailure, "rehearsal-environment-session-task-control-storage-unprotected$"):
+                    OWNER.rehearsal_reader(self.document, profile="fixture", environment={})
+            for cause, expected in (("aws-access-denied", "rehearsal-aws-access-denied"),
+                    ("aws-resource-missing", "rehearsal-aws-resource-missing"),
+                    ("private-canary", "rehearsal-observation-unconfirmed")):
+                with patch.object(native, "operator_arn", side_effect=ProviderFailure(cause)):
+                    with self.assertRaisesRegex(OWNER.RetirementFailure, "^resource-retirement-" + expected + "$"):
+                        OWNER.rehearsal_reader(self.document, profile="fixture", environment={})
+            configuration["account"] = "other"
+            before = len(providers)
+            with self.assertRaisesRegex(OWNER.RetirementFailure, "rehearsal-context-mismatch$"):
+                OWNER.rehearsal_reader(self.document, profile="fixture", environment={})
+            self.assertEqual(len(providers), before)
+
+    def test_real_command_preserves_safe_record_failures_and_never_deletes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rehearsal.json"; path.write_text(json.dumps(self.document))
+            with patch.object(OWNER, "rehearsal_reader", return_value=self.records), contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(COMMAND.main(["verify-rehearsal", "--input", str(path), "--profile", "fixture"]), 0)
+            self.assertFalse(json.loads(output.getvalue())["deletion_admitted"])
+            self.assertNotIn("private-canary", output.getvalue())
+            for reason, expected in (("session-record-version-invalid", "rehearsal-session-record-version-invalid"),
+                    ("session-record-unavailable:aws-access-denied", "rehearsal-session-record-unavailable:aws-access-denied"),
+                    ("session-child-reference-mismatch", "rehearsal-session-child-reference-mismatch"),
+                    ("private-canary", "rehearsal-record-unconfirmed")):
+                with patch.object(OWNER, "rehearsal_reader", side_effect=OWNER.SESSIONS.SessionRecordFailure(reason)), \
+                        contextlib.redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(COMMAND.main(["verify-rehearsal", "--input", str(path), "--profile", "fixture"]), 1)
+                self.assertEqual(json.loads(output.getvalue())["reason"], "resource-retirement-" + expected)
+                self.assertNotIn("private-canary", output.getvalue())
 
 
 if __name__ == "__main__":

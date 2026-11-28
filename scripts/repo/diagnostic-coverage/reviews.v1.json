@@ -5,7 +5,7 @@
     {
       "owner": "resource-retirement-observation",
       "status": "partial",
-      "reason": "Reviewed first read-only retirement phase: closed inventory identities and five STS/CloudFormation read operations reuse existing CLI classification, template parsing, parameter and canonical serialization owners. Real command rejects duplicate/oversized/invalid input, wrong account/incarnation/source/parameters/tags/resources, protected overlap and incomplete observations; safe finite owner/AWS reasons and input-versus-observation processing fallbacks exclude raw values. Tests assert exact reasons, CLI no-write/no-replay restrictions, private canaries, importer counts and explicit absence of deletion/native-presence/consumer qualification. Matching metadata is never approval or owned physical-removal evidence.",
+      "reason": "Reviewed first read-only retirement phase: closed inventory identities and five STS/CloudFormation read operations reuse existing CLI classification, template parsing, parameter and canonical serialization owners. Real command rejects duplicate/oversized/invalid input, wrong account/incarnation/source/parameters/tags/resources, protected overlap and incomplete observations; safe finite owner/AWS reasons and input-versus-observation processing fallbacks exclude raw values. Tests assert exact reasons, CLI no-write/no-replay restrictions, private canaries, importer counts and explicit absence of deletion/native-presence/consumer qualification. Matching metadata is never approval or owned physical-removal evidence. Read-only replacement reader review (Nov28): verify-rehearsal selects two exact protected-store root versions, reuses native storage qualification and SessionRecords binding/schema/immutable-child checks, requires successful functionality plus complete creation/deletion and ordered distinct matching-capability sessions. No caller success boolean/current pointer/report is execution authority; deletion remains unavailable. Existing command tests exercise positive version selection, failed/empty/partial/changed/overlapping proof, safe selected record reasons and unknown-failure fallback, native-store/context-before-read wiring and rejection of write/expired contexts. This proves controlled reader/caller boundaries, not actual successful AWS replacement, coverage of every legacy resource, quiescence or retirement execution. Registered proof and admission decision are recorded in the session log.",
       "remaining_debt": [
         "Read-only snapshot comparison is not live resource presence, all-consumer/quiescence review, original approval authentication, rehearsal acceptance, deletion execution or billing proof; these later retirement boundaries remain closed.",
         "Finite Python projection is partial Core/context/reporter adoption; bootstrap/import and all malformed native dependency permutations are not fully qualified."
@@ -23,11 +23,11 @@
       "sources": [
         {
           "path": "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py",
-          "sha256": "416d8dd7aaefad4290fc3ab50b9eb13c86ec32014a2e7da1df5629c2fa0c3a8b"
+          "sha256": "b10c6a048bfe21d5e503654f3c4cf4bab50a758db5c522fa9359b725109e35c5"
         },
         {
           "path": "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py",
-          "sha256": "22c6780f9b1677bb4a63ad00b3b60f492a69c3652ed8675c1f5d3caaea9ac2ac"
+          "sha256": "35b343b263c9c8736db84a6a655a4cf439a93cb039f489d8f75b413845648fdf"
         }
       ]
     },
@@ -7939,7 +7939,7 @@
     {
       "owner": "aws-durable-environment-session-records",
       "status": "partial",
-      "reason": "Current v10 source review supersedes the obsolete draft capacity/API notes: original stack custody, physical cleanup/completion, v5 versioned task child, closed runtime selections, native-admitted successor CAS and per-task stop intent share the original conditional parent. A sealed unadmitted task is closed before send; admitted uncertainty is never absence or replay permission. Root capacity remains bounded, with no new root field. Controller fixtures exercise actual records, lost/cold handoff, changed bindings, foreign predecessor, CAS competition and stop uncertainty. Finite failures preserve no raw input/provider text; this remains partial Core diagnostic adoption and local—not live—proof. Operation evidence uses existing conditional versioned child transport and original reservation validation, exact request/source/session/phase bindings and canonical-byte immutability. Restart reads original proof; conflicting writes or missing original reservation reject. Existing immutable-record and coupled handoff fixtures exercise the actual protocol.",
+      "reason": "Current v10 source review supersedes the obsolete draft capacity/API notes: original stack custody, physical cleanup/completion, v5 versioned task child, closed runtime selections, native-admitted successor CAS and per-task stop intent share the original conditional parent. A sealed unadmitted task is closed before send; admitted uncertainty is never absence or replay permission. Root capacity remains bounded, with no new root field. Controller fixtures exercise actual records, lost/cold handoff, changed bindings, foreign predecessor, CAS competition and stop uncertainty. Finite failures preserve no raw input/provider text; this remains partial Core diagnostic adoption and local—not live—proof. Operation evidence uses existing conditional versioned child transport and original reservation validation, exact request/source/session/phase bindings and canonical-byte immutability. Restart reads original proof; conflicting writes or missing original reservation reject. Existing immutable-record and coupled handoff fixtures exercise the actual protocol. Historical observation extension (Nov28): optional original-root versions share existing binding/version constraints, bounded explicit-version GetObject transport, exact selected metadata and immutable cleanup-child validation. Root selection propagates to the child ownership observation, never current-pointer substitution. Default current reads and every write/CAS path stay unchanged. Actual connected predecessor/CAS fixture proves old root/child reads after a successor, no writes, invalid/unknown/foreign selection refusal URI-looking version values rejected before reads and option-looking values bound to the version option. New consumer is the read-only retirement prerequisite, not teardown authority. Current source input/clock/guard/child failures retain selected finite reasons; constructor/import/OS and unsupported upstream shape gaps remain partial adoption. Registered proof and admission decision are recorded in the session log.",
       "remaining_debt": [
         "Finite Python failures remain partial Core record/context/reporter adoption. Startup/import/OS and every malformed provider shape are not fully exercised at every receiving caller.",
         "Actual hosted image/custody, deployed effective IAM, independent expiry, physical cleanup and billing proof remain pending; controlled fixtures establish only their named local boundaries."
@@ -7956,7 +7956,7 @@
       "sources": [
         {
           "path": "scripts/04.deploy/shared/provider-adapters/aws/session_records.py",
-          "sha256": "2368993ae30112f9caf94b4edf8701430a0a66842fd5ea093e81b1495ef69792"
+          "sha256": "533c9c63d7c1bf8e4f5cdba5110111df56956f728a2bb6fe449fa1974f51480a"
         }
       ]
     },
@@ -7972,10 +7972,14 @@
         "scripts/04.deploy/shared/provider-adapters/aws/environment_sessions.py"
       ],
       "tests": [
-        "scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py"
+        "scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py",
+        "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/integration-test.py",
+        "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/test.py"
       ],
       "checks": [
-        "aws-environment-sessions"
+        "aws-environment-sessions",
+        "environment-session-controller",
+        "resource-retirement-observation"
       ],
       "sources": [
         {

@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T19:30:38Z
-latest_commit_sha: 4c73a10847851916763dbab8b80fe99c621a957f
-chat_duration: 163273s (01:21:21:13)
+latest_commit_at_utc: 2026-11-28T19:47:10Z
+latest_commit_sha: 79ee4877fa419442dd7c3987426fb6e22bf91d82
+chat_duration: 164265s (01:21:37:45)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2180,6 +2180,17 @@ Summary: Fix the exact live expiry States.Runtime cause with IsPresent-before-Bo
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-28T19:47:10Z - Commit recorded
+
+Commit: `79ee4877fa419442dd7c3987426fb6e22bf91d82`
+
+Message: feat(deploy): declare bounded existing resource retirement
+
+Summary: Add a distinct v2-only retirement phase declaration through the existing shared phased validator and fixture. No executor enabled; ordinary/v1 deletion stays forbidden. Registered realization regression passes99.313s; post-proof review-note edit invalidated preparation (gate failed58.154s), so frozen refreshed contract requalifies73.675s and final nine-path gate passes56.970s. No further review edits after proof. Source-only milestone5 prerequisite, accurate main-plan status and original failed session evidence retained. No AWS changes/publication, completed rehearsal, legacy retirement or savings; failed-expiry recovery approval remains pending.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2307,6 +2318,13 @@ ADR impact: covered by session ADR disposition
   Summary: Fix the exact live expiry States.Runtime cause with IsPresent-before-BooleanEquals; preserve unchanged default wait and cleanup task. Focused regression rejects old source0.021s and passes fixed source0.024s. Registered controller/package pass95.431s; mandatory three-path gate passes112.233s. Local only, not published/deployed. Preserve original native fingerprint53445287d0c0ff297d0bad2de8ef2f07b1f41d4584836fe7ef0e2d3e1cc704fb and failed session5ad0f6c91d484602969e06b6084d3b9d; its failed-before-application recovery awaits explicit approval. Remaining rehearsal, retirement and billing proof are incomplete.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `79ee4877fa419442dd7c3987426fb6e22bf91d82`
+  Time UTC: 2026-11-28T19:47:10Z
+  Message: feat(deploy): declare bounded existing resource retirement
+  Summary: Add a distinct v2-only retirement phase declaration through the existing shared phased validator and fixture. No executor enabled; ordinary/v1 deletion stays forbidden. Registered realization regression passes99.313s; post-proof review-note edit invalidated preparation (gate failed58.154s), so frozen refreshed contract requalifies73.675s and final nine-path gate passes56.970s. No further review edits after proof. Source-only milestone5 prerequisite, accurate main-plan status and original failed session evidence retained. No AWS changes/publication, completed rehearsal, legacy retirement or savings; failed-expiry recovery approval remains pending.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2320,15 +2338,18 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T19:30:38Z
-Latest commit SHA: 4c73a10847851916763dbab8b80fe99c621a957f
-Chat duration: 163273s (01:21:21:13)
+Latest commit at UTC: 2026-11-28T19:47:10Z
+Latest commit SHA: 79ee4877fa419442dd7c3987426fb6e22bf91d82
+Chat duration: 164265s (01:21:37:45)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 retirement reader consolidated handoff: Senior Prompt Engineer admission review pass_with_notes, no required findings/delegation; rubric26/30 (5,4,5,4,4,4). Reviewed script-admission v4, admission pilot v2, contracts/quality/rubric v1. Review exceeded its one-minute aim; no reliable wall start was captured, so exact elapsed is unmeasured, not inferred from command time. Existing readonly retirement consumer extends shared historical SessionRecords; no executor, journal, scheduler, new script files or recurring checks/review rules added. Default current-root/CAS behavior retained. Parent carries forward the earlier exact negative-case source review: explicit version and matching child, original binding, successful two-cycle creation/deletion and equal cleanup shapes required; malformed, unavailable, mismatched, incomplete or overlapping records fail with deletion_admitted:false. Focused ten retirement groups0.023s and connected historical/CAS1.877s passed; reused header/selector preview. Planned registered retirement/controller proof budget240s plus required staged gate; no full integration/native rehearsal/security acceptance claimed. Known partial diagnostic adoption remains explicit. Final reviewed pre-preparation identities: docs/04.deploy/plans/disposable-test-environments.md=5dbd7c3ccb988682e89f51b820143e57dcbd96ad54bdc0d7cede5600c9e31ee4; scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py=35b343b263c9c8736db84a6a655a4cf439a93cb039f489d8f75b413845648fdf; scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py=b10c6a048bfe21d5e503654f3c4cf4bab50a758db5c522fa9359b725109e35c5; scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/test.py=bc8d198467d0eb1e54921c91ed5285f1eaf8cbd8e4a74dbc49d3595f3117f34b; scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/integration-test.py=fc0e43506f2bda3e96b2c5825cc664d7611bea21ca1ccb6d8dc467b02ccf949f; scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py=da2b87779ab6080d9caa84462fcdd7083ffd940bb8a593709a4f3ffdb9189046; scripts/04.deploy/shared/provider-adapters/aws/session_records.py=533c9c63d7c1bf8e4f5cdba5110111df56956f728a2bb6fe449fa1974f51480a; scripts/repo/check-selection/checks.yml=f901c7db480c021bffeff42da9b466283d696e57225a7ea952c290ba370b8f58; scripts/repo/diagnostic-coverage/reviews.v1.json=061ca984e536e7e3890a682229967720f581ec4065fe4470f0c7eaa2ca89bdb7.
+- Nov28 connected retirement reader feedback: checked historical root reads exposed two real handoff issues, first the fixture guard following the successor binding (fixed by separate bound read-only context), then cleanup-child ownership falling back to current root (fixed by propagating selected original root version). The existing predecessor/CAS integration now passes1.877s with no writes, invalid/unknown selections and leading-option-value counterexample. Controlled fake retains root-version-to-history indices, not duplicate bodies. Retirement caller/factory tests cover protected-store qualification before reads, readonly/expired context, failed/empty/partial/changed/overlapping proof, resource-profile equality and known/unknown safe dependency reasons. Optional local CLI schema probes were invalid (missing required bucket/key, then get-object has no schema-generation option); no SDK schema pass is claimed. Official GetObject reference has no JSON-input route, so the speculative JSON transport was withdrawn before final qualification. Existing --version-id option is retained as one bound value; file/fileb/http/https URI-looking selections reject before provider calls. No AWS requests/mutations or new image runs were performed for this feedback. One bounded script-admission review and final registered proof remain pending; do not edit review outcomes after prepared verification.
+- Nov28 next approved retirement increment, before code: reuse SessionRecords existing private bounded version transport, schema/binding validation and immutable cleanup-child validation. Add optional selected root version to its checked observe_existing/observe_cleanup_completion APIs; defaults and every write/CAS path remain current-only. Extend the existing retirement command with a read-only verify-rehearsal route selecting exactly two original protected-store versions, requiring successful functionality, all planned stacks positively created/removed, distinct ordered sessions and matching capability inputs. No mutation command, extra evidence store/journal, new folder/file/check or current failed-session adoption. Relevant files are session_records.py, existing environment-sessions-test.py/provider fixture, controller integration-test.py, resource-retirement/script.py/aws.py/test.py, their existing check inputs/review rows and this log. Named risks: current-pointer substitution, root/child version mixing, invalid/foreign/unavailable versions, empty/failed/incomplete runs, changed target/scope/source/packages, unsafe supplied proof and false retirement authority. Preserve finite owner reasons and no-send/read-only behavior. Existing recorded folder/cohesive-size approval covers retirement files; new consumer/interface requires one bounded admission review before preparation. Focused test budget180s; registered retirement/controller proof budget240s, no unchanged broad aws-environment-sessions rerun. Live source/ownership/rehearsal acceptance, actual retirement executor and AWS deletion remain closed; failed-expiry recovery approval is still pending.
 - Nov28 final retirement checkpoint gate stopped after58.154s with verification-preparation-inputs-changed for operational-realization-regression. Source test passed; the subsequent review-note update changed prepared context. This is an agent sequencing mistake, not a compiler/test pass or cloud blocker. Freeze review notes before renewed preparation; refresh existing context and let the trusted runner determine reuse. Do not rerun unchanged test commands manually or bypass the gate. Update the stale main plan status in this same candidate to reflect original controller removal, current failed expiry, local guard fix and observe-only retirement. No AWS mutation or publishing while recovery approval is pending.
 - Nov28 retirement compiler result: prepared eight-path batch passes47.997s. Existing registered operational-realization-regression passes92.935534s check/99.313s wall (300s cap), covering v1/ordinary shapes, restore/refresh/session alternatives plus new approved-inventory retirement flag/phase/mixing/count/evidence/lifecycle negatives via actual CLI. Generic phased validator and teardown fixture are shared; AST confirms only validate_change_shape changes among compiler definitions. No new files/checks/executor/authority; resource-retirement command remains observe-only. Final mandatory staged gate and source checkpoint pending; broader integration, provider handoff, rehearsal acceptance, any legacy deletion and billing proof remain incomplete. Failed-expiry session5ad0f6c91d484602969e06b6084d3b9d remains untouched pending its separately requested recovery approval.
 - Nov28 independent approved retirement increment, before implementation: existing resource-retirement/script.py and aws.py remain read-only observers. Existing validate_change_shape admits deletion only through disposable-restore or temporary-session opt-ins; legacy inventory must not masquerade as either. User already approved adding governed retirement support and its capability folder. Extend only existing provider-neutral compiler, v2 schema/guide, owning standard/workflow and service-graph fixture with closed existing_resource_retirement prepare-retirement(update-only)/delete(delete-only) declarations; no new files/folders, executor, registry or check. Reuse one parameterized teardown fixture and shared phased validator, retaining v1/ordinary/restore/session/refresh behavior. Required true fields cover exact approved inventory, positive ownership, fresh dependencies, reconciled work/launch sources, applicable replacement proof, original operations, explicit execution authority, protected exclusions and owned changes. Actual provider enforcement remains unimplemented/closed, and this declaration cannot recover the current failed temporary session or waive pending approval. Diagnostic predicate inventory: current change-shape-invalid represents malformed/null/false/nonboolean/missing/extra flags, wrong phase/classes, v1 and mixed opt-ins; existing summary/facts diagnostics cover forbidden/invalid counts, missing/stale/input-mismatched evidence, lifecycle and retry. Exact CLI fixture asserts codes/verdict/exit/empty-stderr/canary safety; no new vocabulary/report/permissions. Final existing operational-realization-regression budget300s once on prepared source; mandatory staged gate separate. Broader integration, actual controller handoff, rehearsal, deletion and savings remain pending.
