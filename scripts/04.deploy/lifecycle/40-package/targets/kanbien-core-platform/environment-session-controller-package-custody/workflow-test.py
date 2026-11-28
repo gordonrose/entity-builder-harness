@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller.package-workflow
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -57,6 +57,25 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(CONTROL.check(), {"verdict": "passed", "publication_performed": False})
         declaration = CONTROL.module("package_target_catalogue", CONTROL.ROOT / "scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.py")
         declaration.check_pipeline(CONTROL.ROOT / CONTROL.TARGET)
+
+    def test_toolchain_requires_fixed_sources_pins_updates_and_strict_scanning(self):
+        contract = self.documents.template((CONTROL.ROOT / CONTROL.IMAGE / 'image-contract.yml').read_text())
+        docker = (CONTROL.ROOT / CONTROL.IMAGE / 'Dockerfile').read_text()
+        self.assertTrue(CONTROL.toolchain(contract, docker))
+        for name in ('aws_cli_source', 'sqlite_source'):
+            for field, value in (('version', '0.0.0'), ('sha256', 'unpinned'), ('url', 'https://foreign.invalid/source.tar.gz')):
+                changed = deepcopy(contract)
+                changed[name][field] = value
+                with self.subTest(source=name, field=field), self.assertRaises(ValueError):
+                    CONTROL.toolchain(changed, docker)
+        changed = deepcopy(contract)
+        changed['qualification']['blocked_scan_severities'] = ['CRITICAL']
+        with self.assertRaises(ValueError):
+            CONTROL.toolchain(changed, docker)
+        for fragment in ('--checksum=sha256:', 'apk upgrade --no-cache',
+                         'apk del --no-network .python-rundeps', 'assert sqlite3.sqlite_version == "3.54.1"'):
+            with self.subTest(fragment=fragment), self.assertRaises(ValueError):
+                CONTROL.toolchain(contract, docker.replace(fragment, 'omitted'))
 
     def test_omission_reordering_overrides_and_wrong_destination_reject(self):
         import yaml

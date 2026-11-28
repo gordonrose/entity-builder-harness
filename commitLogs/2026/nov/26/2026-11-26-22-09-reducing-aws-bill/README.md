@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T15:19:06Z
-latest_commit_sha: 59c875503b103c8941579b2a18aa41d510f6cd1b
-chat_duration: 148181s (01:17:09:41)
+latest_commit_at_utc: 2026-11-28T15:39:20Z
+latest_commit_sha: 99a8689260a98bcd4da8bb11b6e29d80322b57b5
+chat_duration: 149395s (01:17:29:55)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2070,6 +2070,17 @@ Summary: Correct committed controller archive membership and pinned historical/l
 
 ADR impact: none: existing behavior and fixture corrections
 
+
+### 2026-11-28T15:39:20Z - Commit recorded
+
+Commit: `99a8689260a98bcd4da8bb11b6e29d80322b57b5`
+
+Message: fix(deploy): bind package preparation and container test execution
+
+Summary: Correct package-only container fixture execution and persistence publication preparation; define approved retirement boundary without opening deletion. Actual controller container30cases pass, preparation handoff passes; registered controller-package1.74561s and persistence-payload64.810111s pass. Full nonexecuting impact preview and mandatory staged gate93.525s pass; nine exact index/worktree identities confirmed. No new scripts/checks/review schedules, no application runtime or AWS resource changes. Corrected controller/persistence publications precede live rehearsal; legacy retirement implementation and removal remain pending.
+
+ADR impact: none: existing behavior and fixture corrections
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2127,6 +2138,13 @@ ADR impact: none: existing behavior and fixture corrections
   Summary: Correct committed controller archive membership and pinned historical/local fixture assumptions. Registered composition-base125.845348s and controller-package1.965757s pass; real disposable PostgreSQL integration passes with cleanup. Full nonexecuting impact preview and required staged gate pass60.563s; eight exact index/worktree identities confirmed. No new scripts/checks/reviews, no application implementation or AWS resource changes. Retrying hosted package qualification precedes live rehearsal and approved retirement support.
   ADR impact: none: existing behavior and fixture corrections
 
+
+- Commit: `99a8689260a98bcd4da8bb11b6e29d80322b57b5`
+  Time UTC: 2026-11-28T15:39:20Z
+  Message: fix(deploy): bind package preparation and container test execution
+  Summary: Correct package-only container fixture execution and persistence publication preparation; define approved retirement boundary without opening deletion. Actual controller container30cases pass, preparation handoff passes; registered controller-package1.74561s and persistence-payload64.810111s pass. Full nonexecuting impact preview and mandatory staged gate93.525s pass; nine exact index/worktree identities confirmed. No new scripts/checks/review schedules, no application runtime or AWS resource changes. Corrected controller/persistence publications precede live rehearsal; legacy retirement implementation and removal remain pending.
+  ADR impact: none: existing behavior and fixture corrections
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2140,13 +2158,16 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T15:19:06Z
-Latest commit SHA: 59c875503b103c8941579b2a18aa41d510f6cd1b
-Chat duration: 148181s (01:17:09:41)
+Latest commit at UTC: 2026-11-28T15:39:20Z
+Latest commit SHA: 99a8689260a98bcd4da8bb11b6e29d80322b57b5
+Chat duration: 149395s (01:17:29:55)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
-- None recorded yet.
+- Nov28 next source increment (announced before image edits): user explicitly selected strict scanning and a different supported image, not vulnerability exceptions. Reuse the existing image/publisher/receipt/check owners; modify only controller Dockerfile/image contract/PyYAML wheel hash, its existing verifier/fixture/review binding, the existing preparation fixture and this log. AWS's official source-install guide documents Alpine system-sandbox builds. Verified official Python3.13-Alpine3.24 amd64 digest `d76f585fb0d5107dd47143da5e61554fd9cae656a30f3470f815cb8475769b6a`; official AWS CLI2.36.50 archive SHA256 `7bab93b285f73a1397fcbd9f2c1f19e93251891cad6f4b53e1e060039679b59f`; official SQLite3.54.1 archive SHA256 `926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e`; same PyYAML6.0.3 musllinux CPython313 wheel SHA256 `eda16858a3cab07b80edaf74336ece1f986ba330fdb8ee0d6c0d68fe82bc96be`. The Alpine3.23 diagnostic source build passed in435.550s and ran AWS CLI as nonroot/read-only/no-network. The chosen supported3.24 base still contains SQLite3.53.4 and the CLI imports it at startup, so a fixed official upstream library is built in the existing builder and replaces the old physical package via ordinary package-manager dependencies, without forced broken dependency state or scanner exceptions. The exact3.24/fixed-SQLite toolchain build is running as local process22349; no qualified full payload is claimed. Existing container tests, immutable publication and strict ECR scan remain required. No app code/images, permissions, workflow protections, new scripts/checks/review schedules or ADR changes. Diagnostic predicate review: verifier still projects one finite package-contract failure; direct fixture9cases passed3.466s, including bad versions/URLs/hashes, missing library/update handoff and strict-scan counterexamples. Actual image compatibility/scan remains pending.
+- Nov28 fixture follow-up: affected registered run34630 ended failed after711.292s (budget overrun, not a pass): persistence-composition-runtime passed359.040382s; preparation-inputs-regression failed253.043772s; runtime identity cost72.458297s. Stop-first direct feedback then isolated an older expected full-template comparison that omitted the later independently tested session fences. Its independent discard-only equality stays unchanged; expected final assembly now composes that existing fence helper, whose ownership/foreign-boundary cases remain in environment-sessions-test.py. Exact formerly failing test passes0.931s; earlier three targeted regressions pass3.243s. Full preparation-inputs-regression remains unproved after this correction, and broader affected integration remains pending. Under test-execution v7, checkpoint source may retain that explicit pending integration; required hosted persistence publication will execute the complete composition aggregate before any publication or deployment. Do not repeat this slow full local aggregate unchanged or claim it green. Parent consolidated self-review finds no source/operation/consumer/effect/lane change requiring script-admission reopening; actual runtime and destructive authority are unchanged by fixture edits. Source-matched package/static check and mandatory staged gate remain required before checkpoint.
+- Nov28 publication follow-up: 99a8689260a98bcd4da8bb11b6e29d80322b57b5 pushed; exact corrected runs 46161028581/controller and 46161033256/persistence dispatched and approved under the user's replacement-run authority. Entity46159476163 succeeded; actual signed acquisition verified its artifact/source/provenance and clean image digest `sha256:0de74d6f916a1eae037cfa30f69643d258365d2b5557eca722d1d0b48aac9349` without another build. Controller build and all container tests passed, publication pushed digest `sha256:92565104a3d7d98a7b11bf63b6a2fcceb81fb3889ea0ed3d581b41a354bd5108`, but mandatory scan blocked nine HIGH findings. No qualified receipt or deployment follows that failure. Current Bookworm tag resolves to the same Nov24 pinned amd64 image; actual package simulation fixes PAM but not the remaining library findings. Debian's official tracker confirms unfixed Bookworm zlib/util-linux/SQLite/glibc; user explicitly declined exceptions and selected a different supported image. Keep strict scanning; replacement controller package remains pending.
+- Nov28 bounded fixture correction inventory/review: persistence46161033256 stopped before image build because composition runtime/preparation fixtures failed. Direct exact reproduction isolates incomplete fixture source copying at `PreparationInputTests.setUp` (session-control and records templates absent), and a later BackupRetentionPeriod discard-metadata addition not projected out of the independently pinned historical log-addition comparison. Correct only `runtime-configuration-test.py`: reuse the existing read-only `session_control` reader to populate fixture references; independently assert/remove that exact later metadata entry before the unchanged hash comparison. Existing shared projection, preparation, diagnostic vocabulary and application/runtime code remain untouched. Consumer/checks: preparation-inputs-regression and persistence-composition-runtime through the existing composition aggregate. Source self-review: no new script/helper/check/review requirement; no runtime diagnostic producer changed. Historical hashes and negative behavior assertions remain fixed. One affected final aggregate pass is planned after direct diagnostic runs complete; controller base-image replacement is separate. No temporary application or legacy deletion has occurred; no savings established.

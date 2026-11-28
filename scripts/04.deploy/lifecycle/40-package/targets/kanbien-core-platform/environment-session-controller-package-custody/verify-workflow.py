@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.validation.environment-session-controller.package-workflow
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -42,6 +42,30 @@ def module(name, path):
 def require(value, reason):
     if not value:
         raise ValueError(reason)
+
+
+def toolchain(contract, docker):
+    cli, sqlite = contract['aws_cli_source'], contract['sqlite_source']
+    require(set(cli) == {'version', 'url', 'sha256', 'install_type'}
+        and cli['version'] == '2.36.50' and cli['install_type'] == 'system-sandbox'
+        and cli['url'] == 'https://awscli.amazonaws.com/awscli-' + cli['version'] + '.tar.gz'
+        and set(sqlite) == {'version', 'url', 'sha256'} and sqlite['version'] == '3.54.1'
+        and sqlite['url'] == 'https://sqlite.org/2026/sqlite-autoconf-3540100.tar.gz'
+        and all(re.fullmatch(r'[a-f0-9]{64}', value['sha256']) for value in (cli, sqlite))
+        and re.fullmatch(r'python:3[.]13-alpine3[.]24@sha256:[a-f0-9]{64}', contract['python_base'])
+        and 'FROM ' + contract['python_base'] + ' AS awscli\n' in docker
+        and 'FROM ' + contract['python_base'] + '\n' in docker
+        and all('ADD --checksum=sha256:' + value['sha256'] + ' ' + value['url'] + ' /tmp/' + name + '.tar.gz\n' in docker
+                for name, value in (('awscli', cli), ('sqlite', sqlite)))
+        and './configure --prefix=/opt/aws-cli --with-install-type=system-sandbox --with-download-deps' in docker
+        and './configure --prefix=/opt/sqlite --enable-shared --disable-static --disable-readline' in docker
+        and 'RUN apk upgrade --no-cache ' in docker
+        and 'apk del --no-network .python-rundeps' in docker
+        and 'COPY --from=awscli /opt/sqlite/lib/libsqlite3.so* /usr/local/lib/\n' in docker
+        and 'COPY --from=awscli /opt/aws-cli /opt/aws-cli\n' in docker
+        and 'assert sqlite3.sqlite_version == "3.54.1"' in docker
+        and contract['qualification']['blocked_scan_severities'] == ['CRITICAL', 'HIGH'], 'image-toolchain-invalid')
+    return True
 
 
 def policy(source, access):
@@ -141,9 +165,7 @@ def check(text=None):
         and contract["runtime_user"] == "65532:65532" and "USER 65532:65532\n" in docker
         and contract["source_paths"] == ["scripts/04.deploy", "scripts/repo/diagnostic-coverage/runtime_contract.py",
             "infra/04.deploy", ".github/workflows", "platform/*/contracts/*", "packages/core/contracts", "apps/platform-smoke/contracts"]
-        and "FROM " + contract["aws_cli_base"] + " AS awscli\n" in docker
-        and "FROM " + contract["python_base"] + "\n" in docker
-        and all(re.fullmatch(r"[A-Za-z0-9_./:-]+@sha256:[a-f0-9]{64}", contract[key]) for key in ("aws_cli_base", "python_base"))
+        and toolchain(contract, docker)
         and 'ENTRYPOINT ["/usr/local/bin/python3", "-I", "-B", "/opt/controller/' + contract["entrypoint"] + '"]' in docker,
         "image-contract-invalid")
     return {"verdict": "passed", "publication_performed": False}

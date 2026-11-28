@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.runtime-configuration
-#   version: 8
+#   version: 9
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.delivery-chain
 #   disciplines: [architecture, security, sre]
@@ -126,6 +126,8 @@ class PreparationInputTests(unittest.TestCase):
                  *('.github/workflows/publish-kanbien-core-platform-' + name + '.yml' for name in self.callers),
                  'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py',
                  *('scripts/04.deploy/shared/provider-adapters/aws/' + name for name in ('cloudformation-template.py', 'cli.py', 'response.py', 'ecr-scan.py', 'ecr_publication.py', 'foundation-checks.py', 'change_sets.py'))}
+        self.owner.session_control(ROOT, self.base,
+            self.owner.read_document(ROOT, self.profile_path), 's-' + 'a' * 19, references=paths)
         for scope in self.callers:
             paths.update(self.owner.load(ROOT, self.target, scope)['references'])
             declaration = self.base + '/20-scopes/' + scope + '/00-declaration/declaration-contract.yml'
@@ -1113,6 +1115,7 @@ class PreparationInputTests(unittest.TestCase):
                     expected['Resources'][name].update(DeletionPolicy='Delete', UpdateReplacePolicy='Delete')
                     if database: expected['Resources'][name]['Properties'].update(DeletionProtection=False, DeleteAutomatedBackups=True, BackupRetentionPeriod=0)
                 self.assertEqual(self.owner.discard_projection(original, phase), expected)
+                expected = self.owner.session_fences(expected, self.session_document(scope)['session_id'])
                 self.assertIn(json.dumps(expected, sort_keys=True, separators=(',', ':'), allow_nan=False),
                               [rendered for field in ('projected_templates', 'activation_templates') for _, rendered in plan[field]])
             self.assertEqual(set(discard), {reference for _, reference in plan['stack_templates']})
@@ -2575,7 +2578,11 @@ class DeclaredTemplateTests(unittest.TestCase):
                   'core-server-persistence': '4505746e1aa37e66d903e32bfc85a5dc2396d43a45969df23f2200b2761771a6'}
         for name, digest in before.items():
             with self.subTest(name=name):
-                self.assertEqual(self.digest(self.without_managed_logs(name, self.source(name))), digest)
+                earlier = self.without_managed_logs(name, self.source(name))
+                if name == 'core-server-persistence':
+                    self.assertEqual(earlier['Metadata']['DiscardControls']['PersistenceDatabase']['properties'].pop('BackupRetentionPeriod'),
+                                     {'expected': 7, 'discard': 0})
+                self.assertEqual(self.digest(earlier), digest)
                 path = ROOT / 'infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation' / (name + '.yml')
                 self.assertLessEqual(len(path.read_bytes()), 51200)
 

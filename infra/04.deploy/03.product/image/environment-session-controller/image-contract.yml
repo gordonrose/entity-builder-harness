@@ -1,7 +1,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: infra.image.environment-session-controller.contract
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -22,8 +22,16 @@ platform: linux/amd64
 entrypoint: scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/script.py
 source_root: /opt/controller
 runtime_user: "65532:65532"
-python_base: python:3.13-slim-bookworm@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
-aws_cli_base: public.ecr.aws/aws-cli/aws-cli:2.36.50@sha256:ff70588020463219cee72a7b44396c19ed73bcb10eabc62c4468e8df0f2ae241
+python_base: python:3.13-alpine3.24@sha256:d76f585fb0d5107dd47143da5e61554fd9cae656a30f3470f815cb8475769b6a
+aws_cli_source:
+  version: "2.36.50"
+  url: https://awscli.amazonaws.com/awscli-2.36.50.tar.gz
+  sha256: 7bab93b285f73a1397fcbd9f2c1f19e93251891cad6f4b53e1e060039679b59f
+  install_type: system-sandbox
+sqlite_source:
+  version: "3.54.1"
+  url: https://sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+  sha256: 926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e
 source_paths:
   - scripts/04.deploy
   - scripts/repo/diagnostic-coverage/runtime_contract.py

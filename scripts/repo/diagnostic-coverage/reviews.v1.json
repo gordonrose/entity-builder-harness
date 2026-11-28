@@ -88,7 +88,7 @@
     {
       "owner": "environment-session-controller-package-binding",
       "status": "partial",
-      "reason": "Reviewed fixed controller binding to existing immutable publisher, strict shared workflow loader and exact source/step/registry-only policy verifier. Existing reservation/no-replay, qualification inputs, protected route, scan/SBOM/provenance and receipts remain authoritative. Package and shared publication fixtures include this non-ECS binding.",
+      "reason": "Reviewed fixed controller binding to existing immutable publisher, strict shared workflow loader and exact source/step/registry-only policy verifier. Existing reservation/no-replay, qualification inputs, protected route, scan/SBOM/provenance and receipts remain authoritative. Package and shared publication fixtures include this non-ECS binding. Nov28 source-build correction retains the finite package-contract failure boundary and adds closed official AWS CLI/SQLite source identities, pinned Alpine base, checksum-bound Docker inputs, system-sandbox install, patched SQLite assertion and unchanged CRITICAL/HIGH block. The existing workflow fixture rejects changed versions, foreign URLs, missing pins, omitted update/library handoff and relaxed scan declarations. This source/fixture review is not evidence of an actual clean image scan or deployed worker.",
       "remaining_debt": [
         "Finite verification/publication failures remain partial Core reporting. Actual build/publication, deployed permissions and remote attestations remain unproved."
       ],
@@ -111,7 +111,7 @@
         },
         {
           "path": "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/environment-session-controller-package-custody/verify-workflow.py",
-          "sha256": "bfdacf5255698e86d0519ae39a21355272020717d9acae5c28667c6a0dc6773b"
+          "sha256": "60f8b989fde6985f662b2001dc13b9b060152a721dc4631c1dd658f51a446b82"
         }
       ]
     },
