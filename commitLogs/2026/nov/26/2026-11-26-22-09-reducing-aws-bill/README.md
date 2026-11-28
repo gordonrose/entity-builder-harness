@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T23:06:45Z
-latest_commit_sha: 7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7
-chat_duration: 176240s (02:00:57:20)
+latest_commit_at_utc: 2026-11-28T23:21:29Z
+latest_commit_sha: b93414c73c1a1ba4f8d9feb76e2e012038f27aa9
+chat_duration: 177124s (02:01:12:04)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -110,6 +110,10 @@ reducing aws bill
 
 - Summary: Native access fixes and container consumer closure ready for checkpoint
   Durable evidence: Four focused regressions passed9.598s; native readonly IAM statement cases all matched allowed/implicitDeny expectations. First registered access trio97.982s passed. Existing image command now includes both changed ConnectedRecords methods; prepared24.280s and final trio14.687s passed with controller/retirement trusted evidence reused and only package check2.088s executed. No new files/check IDs/reviews/schedules or permission scope; three current Python owners/fixture plus existing builder modified, YAML/ledger/log distinct. Exact seven-path candidate; preserve original receipt/root/history. Broader preparation integration remains pending, and actual new container/publishing/live cycle are not yet proved. Required gate/commit then one corrected controller publication; app publications remain reusable.
+
+
+- Summary: Corrected controller publication46201211454 approved and running
+  Durable evidence: Exact source b93414c73c1a1ba4f8d9feb76e2e012038f27aa9 pushed normally to chat/2026-11-26-22-09-reducing-aws-bill. One workflow_dispatch submitted; direct URL https://github.com/gordonrose/entity-builder-harness/actions/runs/46201211454 . Native run metadata confirms exact source/branch/workflow/event/attempt1 and protected environment24801436210/kanbien-core-platform/current_user_can_approve true before one approved review POST under standing replacements authority. No protection change. Mandatory commit gate117.592s passed before b934 commit. Frozen payload now includes recovered-failure receipt reader, readonly operator predecessor routing, qualified base-ARN cleanup policy and both finished-container handoff tests. Original session recovery receipt already retained; old failed root unchanged. Reuse persistence46164184957/b890f8ad and entity46159476163/59c87550; no app rebuild/new session yet. Next watch this exact run, acquire its signed successful receipt, then one bounded fresh entity session. No failed run may be treated as successful publication.
 
 ## Activity Log
 
@@ -2301,6 +2305,24 @@ Summary: Native access fixes and container consumer closure ready for checkpoint
 
 Durable evidence: Four focused regressions passed9.598s; native readonly IAM statement cases all matched allowed/implicitDeny expectations. First registered access trio97.982s passed. Existing image command now includes both changed ConnectedRecords methods; prepared24.280s and final trio14.687s passed with controller/retirement trusted evidence reused and only package check2.088s executed. No new files/check IDs/reviews/schedules or permission scope; three current Python owners/fixture plus existing builder modified, YAML/ledger/log distinct. Exact seven-path candidate; preserve original receipt/root/history. Broader preparation integration remains pending, and actual new container/publishing/live cycle are not yet proved. Required gate/commit then one corrected controller publication; app publications remain reusable.
 
+
+### 2026-11-28T23:21:29Z - Commit recorded
+
+Commit: `b93414c73c1a1ba4f8d9feb76e2e012038f27aa9`
+
+Message: fix(deploy): preserve readonly predecessor access and qualified cleanup launch
+
+Summary: Fix actual predecessor-child IAM gap using copied operator access only for historical read observer; current CAS/writes remain foreground and old writes reject. Actual assembly and real-store credential tests pass, constructor constraints shared. Correct exact StartExecution base ARN with required qualifier; native readonly IAM simulator proves own-qualified allow/unqualified and foreign denial. Add two affected methods to existing finished-container command without new checks or pipeline. Focused4 pass9.598s; registered access trio97.982s; final package closure14.687s with controller/retirement reuse; mandatory gate117.592s. Seven exact approved paths. Original c39 metadata receipt already retained; no new session or legacy retirement. Combined corrected controller publication/live cycle pending; app images reusable and full goal/savings unproved.
+
+ADR impact: covered by session ADR disposition
+
+
+### 2026-11-28T23:22:22Z - Context hygiene
+
+Summary: Corrected controller publication46201211454 approved and running
+
+Durable evidence: Exact source b93414c73c1a1ba4f8d9feb76e2e012038f27aa9 pushed normally to chat/2026-11-26-22-09-reducing-aws-bill. One workflow_dispatch submitted; direct URL https://github.com/gordonrose/entity-builder-harness/actions/runs/46201211454 . Native run metadata confirms exact source/branch/workflow/event/attempt1 and protected environment24801436210/kanbien-core-platform/current_user_can_approve true before one approved review POST under standing replacements authority. No protection change. Mandatory commit gate117.592s passed before b934 commit. Frozen payload now includes recovered-failure receipt reader, readonly operator predecessor routing, qualified base-ARN cleanup policy and both finished-container handoff tests. Original session recovery receipt already retained; old failed root unchanged. Reuse persistence46164184957/b890f8ad and entity46159476163/59c87550; no app rebuild/new session yet. Next watch this exact run, acquire its signed successful receipt, then one bounded fresh entity session. No failed run may be treated as successful publication.
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2484,6 +2506,13 @@ Durable evidence: Four focused regressions passed9.598s; native readonly IAM sta
   Summary: Approved additive operation-evidence recovery receipt preserves failed root/version/history and binds original native review/controller deletions. Shared native checker connects startup and foreground; original ETag/version CAS unchanged. Final controller/retirement proof plus unchanged package reuse76.746s; gate93.608s. No new files/checks/reviews/schedules. Source checkpoint qualifies operator receipt closure, not yet foreground succession: existing own-session S3 child scope requires the operator-only read predecessor routing correction before new image/rehearsal. Known StartExecution policy also pending. Next reconcile original c39c33faa0d44e51a9269a1f5ec8bafb deletion records and append receipt only; no deletion replay or new session. Full goal, functional cycle, retirement and savings incomplete.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `b93414c73c1a1ba4f8d9feb76e2e012038f27aa9`
+  Time UTC: 2026-11-28T23:21:29Z
+  Message: fix(deploy): preserve readonly predecessor access and qualified cleanup launch
+  Summary: Fix actual predecessor-child IAM gap using copied operator access only for historical read observer; current CAS/writes remain foreground and old writes reject. Actual assembly and real-store credential tests pass, constructor constraints shared. Correct exact StartExecution base ARN with required qualifier; native readonly IAM simulator proves own-qualified allow/unqualified and foreign denial. Add two affected methods to existing finished-container command without new checks or pipeline. Focused4 pass9.598s; registered access trio97.982s; final package closure14.687s with controller/retirement reuse; mandatory gate117.592s. Seven exact approved paths. Original c39 metadata receipt already retained; no new session or legacy retirement. Combined corrected controller publication/live cycle pending; app images reusable and full goal/savings unproved.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2497,14 +2526,20 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T23:06:45Z
-Latest commit SHA: 7bc7cc1336b4d26d1a1d3dc4aa2cfc6f1c0290a7
-Chat duration: 176240s (02:00:57:20)
+Latest commit at UTC: 2026-11-28T23:21:29Z
+Latest commit SHA: b93414c73c1a1ba4f8d9feb76e2e012038f27aa9
+Chat duration: 177124s (02:01:12:04)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
+
+- Nov28 first continuation after the new a0bb review-placeholder blocker: HEAD b934 unchanged, only canonical log initially dirty. Delayed23:41:36UTC audit lookup still returned0 ExecuteChangeSet events, not proof of no submission; no provider retry or new session. Source manifest includes all scripts/04.deploy, infra/04.deploy and .github/workflows, so retirement executable changes are not independent of frozen controller custody. Corrected only the plan current-status paragraphs, which still falsely identified an older qualified controller and pending created-controller failure; now distinguish b934/46201211454 actual package qualification, retained c39 recovery and current empty unexecuted a0bb placeholder/unknown request/pending retry approval. No runtime/image/schema/check changes or AWS writes. Exact executable source identity is checked against HEAD after this docs-only change. Original goal turn made source/publication/live-evidence progress; this continuation yields no new submission cause and cannot advance execution without the pending governance decision. This is the second consecutive turn with that same new blocker, not completion or a user pause.
+
+- Nov28 new rehearsal a0bb6449f3114a3b84ba317085a423d2/start91863 ended1 at23:31:52UTC with generic environment-session-construction-unconfirmed before expiry/application admission. Source remains frozen/pushed b93414c73c1a1ba4f8d9feb76e2e012038f27aa9; successful signed controller46201211454/job141153597165 is qualified. New original controller prepare session-setup-08500246fa8c428bbf747b6916c16eff and execution session-setup-a2c7c1d000174129a846a0eeeee553b8 share request3e7bc518031023fd7c11614de034ccad646848967a10457c10acdd0d8899bdcc; source upload953a7b49911e440fb7078f332cc21547 retained. Exact controller ARN arn:aws:cloudformation:eu-west-1:337159794548:stack/s-a0bb6449f3114a3b84b-session-control/a1ed1b70-eb83-11f1-aea2-02ffc1b6abbb is REVIEW_IN_PROGRESS, list-stack-resources empty. Original change set ARN arn:aws:cloudformation:eu-west-1:337159794548:changeSet/s-a0bb6449f3114a3b84b-session-control-create/a17aec43-acdf-47e4-a4dc-446a4cf0846c is CREATE_COMPLETE/AVAILABLE with original prepare description. Execution-preflight-fa12650c32994f52a976aa4e822d4986 exists; no expiry-arm, no no-send witness, no application admission. CloudTrail ExecuteChangeSet lookups from23:20 returned no events, which is NOT proof of non-submission. No mutation was retried. Strict no-send transport diagnostic accepts original request shape and performs0 provider calls. Strict read-only original setup-gate diagnostic66556 completed successfully at23:38:30UTC using same original source/template/hash/request/reservation and fresh native permission/validation reads; provider wrapper rejects all mutations. Thus current gate passes but original failure cause was lost by main generic fallback; do not claim AWS/network/permission root cause or fabricate no-send evidence. Fresh native AVAILABLE and empty review are observations, not existing replay authority. Original deadline remains1795915705/01:28:25UTC Nov29, never extend. No running local processes remain from91863/66556/71812. Existing recovery requires created-controller native control and does not cover this unexecuted controller placeholder; current sender chooses observation-only after consumed execution intent. Seek narrow governed same-token ExecuteChangeSet retry authority before changing the harness or sending again. Official https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html documents ClientRequestToken specifically for retries; any extension must preserve exact immutable change set/token/source/request, fresh eligibility/gates, original deadline and bounded dispatch custody, not a new stack/session/executor or generic replay. Current placeholder has no physical resources; old c39 failed evidence/recovery receipt remains retained. No successful app cycle, recreation, legacy retirement or verified bill reduction; goal incomplete.
+
+- Nov28 corrected controller publication46201211454/job141153597165 succeeded4m31s at exact b93414c73c1a1ba4f8d9feb76e2e012038f27aa9: actual candidate/container including both new handoff cases, strict ECR scan, SBOM, provenance/signing and safe custody receipt/upload all passed; no exceptions. Starting one new bounded entity-smoke session a0bb6449f3114a3b84ba317085a423d2 using .cache/environment-session-inputs/a0bb6449f3114a3b84ba317085a423d2.json, starts1795908505/expires1795915705 (absolute7200s, never extend). Same approved account337159794548/eu-west-1, private-network choices and independently reusable persistence46164184957/b890f8ad and entity46159476163/59c87550 publications. Normal Startup must acquire/verify all original signed receipts before AWS creation, consume the retained failed-setup recovery receipt through operator-only predecessor read, then create exact isolated controller/expiry and application stacks. Old c39 failed history/receipt stays retained; current root may advance only by original CAS. One current session only, no legacy/shared mutation; source payload frozen at b934 throughout publication/acquisition/session/cleanup. Observe this original process and operations after uncertainty, never replay or invent a replacement. Full live success/removal/recreation and retirement/savings remain unproved.
 
 - Nov28 native-access prepared source passed existing controller/package/retirement units97.982s wall/87.891s commands; preparation17.280s. Container consumer closure adds only the two new handoff/actual-assembly test selectors to the existing image builder command (same no-network/read-only isolation and180s limit), so published payload also exercises those readers. No new source file, pipeline, check ID, role, review requirement or schedule; two additional fixture methods execute per existing controller image qualification. Existing package verifier/wrapper is the sole consumer; original test membership and commands remain. Builder diagnostic owner reviewed and hash updated; script role/effects/cadence/consumers unchanged, no admission review reopening. Earlier controller/retirement evidence is reusable only if trusted identities remain matching; repeat preparation for this changed package owner and final focused selection with reuse before required gate. Actual image proof/live succession still pending, no new session or old-resource deletion.
 
