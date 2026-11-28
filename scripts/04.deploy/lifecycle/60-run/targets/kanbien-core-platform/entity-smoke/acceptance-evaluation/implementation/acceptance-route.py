@@ -5,7 +5,7 @@
 #   version: 7
 #   status: draft
 #   created_on: "2026-11-09"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -318,6 +318,7 @@ def control_proof(name, receipt, binding, cache, artifact):
         detail = dict(result["facts"])
         if name == "initial-restart": detail["server"] = receipt["server"]
         if name == "restore-deployment":
+            detail.pop("database_facts", None)
             # Full raw resources are not needed in this public-safe projection;
             # their original checked hash and sole reader definition are retained.
             resources = detail.pop("resources")

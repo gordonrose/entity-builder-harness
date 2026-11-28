@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-09"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -118,7 +118,7 @@ def deployment(value, args, provider, *, observe=True):
             and isinstance(result.get("reservation"), dict) and isinstance(result.get("facts"), dict), "restore-deployment-result-invalid")
     facts = result["facts"]
     fields = {"stack_arn", "database_identifier", "restored_resource_id", "resources", "resources_sha256"}
-    require(set(facts) in (fields, fields | {"engine_version"}) and isinstance(facts["resources"], dict)
+    require(set(facts) in (fields, fields | {"engine_version"}, fields | {"database_facts"}, fields | {"engine_version", "database_facts"}) and isinstance(facts["resources"], dict)
             and set(facts["resources"]) == set(RESTORE.RESOURCE_TYPES) and all(isinstance(row, dict) and set(row) == {"type", "physical_id"}
                 and row["type"] == RESTORE.RESOURCE_TYPES[name] and isinstance(row["physical_id"], str) and row["physical_id"] for name, row in facts["resources"].items())
             and facts["resources_sha256"] == C.DEPLOY.fingerprint(facts["resources"]) and facts["database_identifier"] == RESTORE.names(value["restore_binding"])[2]
@@ -141,6 +141,8 @@ def deployment(value, args, provider, *, observe=True):
         # still enforces image compatibility; do not rewrite historical bytes.
         if "engine_version" not in facts and current.get("status") == "completed":
             current = {**current, "facts": {key: item for key, item in current["facts"].items() if key != "engine_version"}}
+        if "database_facts" not in facts and current.get("status") == "completed":
+            current = {**current, "facts": {key: item for key, item in current["facts"].items() if key != "database_facts"}}
         require(current == result, "restore-deployment-observation-changed")
     return receipt
 
@@ -350,7 +352,7 @@ class Provider(C.Provider):
 
 def cleanup_request(value, captured):
     facts, step = captured["deployed"]["result"]["facts"], captured["step"]
-    return {"binding": value["restore_binding"], "stack_arn": facts["stack_arn"], "restored_resource_id": facts["restored_resource_id"], "resources_sha256": facts["resources_sha256"],
+    return {**({"database_facts": facts["database_facts"]} if "database_facts" in facts else {}), "binding": value["restore_binding"], "stack_arn": facts["stack_arn"], "restored_resource_id": facts["restored_resource_id"], "resources_sha256": facts["resources_sha256"],
             "reader_task_arn": step["receipt"]["task"]["arn"], "reader_receipt_sha256": RESTORE.digest(step["receipt"])}
 
 
@@ -382,7 +384,7 @@ def failed_reader(value, args, provider, *, retain=True):
 
 def failed_cleanup_request(value, captured):
     facts, evidence = captured["deployed"]["result"]["facts"], captured["step"]
-    return {"binding": value["restore_binding"], "stack_arn": facts["stack_arn"], "restored_resource_id": facts["restored_resource_id"], "resources_sha256": facts["resources_sha256"],
+    return {**({"database_facts": facts["database_facts"]} if "database_facts" in facts else {}), "binding": value["restore_binding"], "stack_arn": facts["stack_arn"], "restored_resource_id": facts["restored_resource_id"], "resources_sha256": facts["resources_sha256"],
         "reader_task_arn": evidence["terminal"]["task_arn"], "reader_receipt_sha256": RESTORE.digest(evidence)}
 
 

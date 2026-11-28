@@ -5,7 +5,7 @@
 #   version: 2
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -36,9 +36,8 @@ REQUEST = {
     "deadline_seconds": 180, "proof_label": "entity-smoke-" + "e" * 24,
 }
 CANARY = "credential-and-provider-message-canary"
-# This primitive fixture controls cost admission; the owner has separate
-# complete-census/lock tests and these tests never inspect a real budget.
-CONTROL.reserve_task_cost = lambda request, reserve, **_options: reserve()
+# Financial approval must not be consulted, including on the first submission.
+CONTROL.reserve_task_cost = lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("financial admission consulted"))
 
 
 def fails(call, code):
@@ -63,13 +62,14 @@ with tempfile.TemporaryDirectory(prefix="entity-smoke-task-cost-") as temporary:
         CONTROL.reject("task-cost-admission-not-confirmed")
     original = CONTROL.reserve_task_cost
     CONTROL.reserve_task_cost = refuse
-    fails(lambda: CONTROL.invoke_once(lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("no provider call before admission")), store, "budget", REQUEST), "task-cost-admission-not-confirmed")
-    assert store.read("budget", REQUEST) is None
-    reserved, _ = store.reserve("budget", REQUEST)
+    def lost(*_args, **_kwargs): raise TimeoutError(CANARY)
+    fails(lambda: CONTROL.invoke_once(lost, store, "budget", REQUEST), "task-submission-uncertain-reconcile-required")
+    reserved = store.read("budget", REQUEST)
+    assert reserved is not None
     reconcile = CONTROL.reconcile_reserved
     CONTROL.reconcile_reserved = lambda provider, value: (value, task(value))
     assert CONTROL.invoke_once(None, store, "budget", REQUEST)[0] == reserved
-    assert len(calls) == 1, "existing original uses reconciliation, not new budget admission"
+    assert calls == [], "financial admission is not part of task execution or reconciliation"
     CONTROL.reconcile_reserved, CONTROL.reserve_task_cost = reconcile, original
 
 

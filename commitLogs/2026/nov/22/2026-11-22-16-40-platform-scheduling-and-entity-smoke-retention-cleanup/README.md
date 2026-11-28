@@ -29,6 +29,16 @@ platform scheduling and Entity Smoke retention cleanup
 
 ## Session Log
 
+- 2026-11-28 20:47UTC complete affected local integration PASSED: user authorized the remaining local checks and subsequently a further10-minute window for the same in-flight run. Preparation passed; all29required local entries passed,21executed/8reused,0findings, no required local IDs pending, coverage `complete-declared-impact`. Report `.cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json`. Integration invocation1120.048s elapsed/1011.381s commands (18m40s); approximately21m15s from the first20:26:19UTC invocation including earlier impact planning/preparation. The15-minute assessment found17passed and12unfinished; the overrun was reported and extension requested without restarting the existing run. Largest executed checks: credential-route207.905s, persistence-composition205.191s, acceptance-route-regression120.732s, ordinary-update-regression97.204s. The long Entity task-route and seven other matching results were reused; changed source/verification/runtime identities correctly invalidated other prior results. Five retained and17later-stage obligations remain deferred, not passed. Local complete impact is not CI promotion, package, AWS or automatic runtime proof. Existing30modified paths, HEADa83abf7e and AGENTS remain unchanged; no source edits, new files, commits, publication, packaging, push or AWS operation in this verification increment. Only this existing log and plan record the result. All task processes terminal. Next: review the existing diff and obtain explicit delivery authority; original live scheduler goal is not complete.
+
+- 2026-11-28 20:05UTC approved worksheet completion: implemented the separately authorized read-only `report-cost` option in the existing scheduler controller/calculation owners. The shared original-input collector retains normal preparation behavior; reporting requires already retained network evidence and uses non-retaining authentication. Distinct worksheet output shows conservative over-target/overdue liabilities without creating a budget, phase evidence, lock, reservation or spending/activation authority. Missing evidence fails explicitly. Both-scope actual CLI fixtures prove over/under-target output, no prior budget, existing shared-target accounting, unchanged local files, no provider mutations and continued rejection by budget preparation. Existing79proof tests cover schema rejection, overdue/over-budget gates, conservative arithmetic and unchanged measured monthly limits. Registered report `.cache/test-runs/20261128T200445Z-a1489c3da9bf413f8449f179f7f311a7/report.json`: all4selected checks passed, zero findings; scheduler acceptance/provider/runtime checks executed, unchanged diagnostic-catalog-readers evidence revalidated/reused. Elapsed36.948s, commands22.109s. Preparation and exact-source partial self-review pass; broader integration remains pending before promotion and the original live goal is not complete. Implementation/focused proof fit the15-minute assessment. This increment touches8existing files within the preceding30-path dirty tree, adds/removes/moves0files and introduces no new check IDs, runners, registry or recurring work. AGENTS, AWS, commits, push, packaging and publication untouched. All task processes terminal.
+
+- 2026-11-28 19:40UTC local implementation checkpoint: user approved database financial decoupling and native ownership-based cleanup, with no AWS/AGENTS/publication/git authority. Native tasks, snapshots and restores now reserve without scheduler financial admission; Core timestamp/legacy readers and complete native census feed subsequent reporting. Native cleanup retains exact creation/incarnation/terminal dependents; Core now requires its exact native request approval for a fresh deletion, while existing deletions reconcile only. Shared safe technical facts survive native clone deletion; the existing Entity public projection excludes them while preserving original receipt custody. All nine requested registered local checks passed, zero findings: eight-check report `.cache/test-runs/20261128T193245Z-43e6e603f7d541b0a8ba35f0d10c0354/report.json` (443.739s elapsed/385.579s commands), Entity route report `.cache/test-runs/20261128T194033Z-34db37e8cd8f4f15b2062ba2bf74e774/report.json` (833.636s/823.291s). Exploratory CLI probes also proved exact approval forwarding and invalid approval rejection before provider setup. Source-matched partial reviews/preparation pass; full impact planning had zero findings but broader integration remains pending before promotion. All processes terminal. No source files added/removed/moved; no new check IDs or recurring work. Current dirty tree has30existing paths, including prior independent-acceptance work, which is preserved. No AGENTS edits, AWS operations, commit, push, package or live proof. Auto-review blocked changing budget preparation to retain over-budget worksheets; those patches were not applied. The separately requested read-only worksheet option awaits the user's explicit choice. Existing initial projection, prepare-cost, scheduler spending and monthly gates remain unchanged; do not claim the whole reporting change or original live goal complete.
+
+- 2026-11-28 cost-decoupling design: latest "proceed" authorizes design/plan only. Reviewed six gaps against native journals, version-filtered census, original cleanup authority, provider-dependent resource descriptors, historical readers and registered check selection. Updated the existing reusable AWS scheduling plan with proposed nonfinancial cleanup authority, new-original timestamp/old-record compatibility, retained technical resource facts, reporting versus spend decisions, 14 identified production owners and bounded connected verification. Runtime and AGENTS unchanged; no new files, AWS operations, commits or test reruns. Implementation needs agreement on the changed cleanup/budget rule; the current advance monetary guard cannot be removed while claiming its guarantee is preserved. Previous independent-acceptance edits/results remain intact, broader integration and original live proof remain pending.
+
+- 2026-11-28 continuation: the approved existing network-turnover correction is committed at `5ca1f0dc`; the session checkpoint is `a83abf7e3b8fe94e1b74c3ec80103196d7defb21`. Clean isolated integration passed (9 passed, 18 deferred, zero findings), fresh promotion eligibility passed, and normal non-force push advanced remote main to that exact checkpoint. Retain the isolated promotion worktree and its report `.cache/test-runs/20261128T150851Z-94d6512ab2c045f28efb0724e7a16e43/report.json`. Actual new publications are maintenance `46158877092` and scheduling `46158881824`, observed at a83abf7e; ordinary pending environment approvals were accepted under standing authority, including the second matrix batch. Core dispatch/worker image jobs succeeded; the full scheduling workflow and maintenance qualification remain running at this checkpoint. Fresh STS confirms account337159794548 and Lambda capacity remains1000/unreserved1000. Original network intent SHA256 remains `fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2`; no provider network preparation/execution reservation or scheduling database task journal exists yet. No automatic scheduler execution is proved. Next: authenticate successful actual packages, resume the same network intent, and finish the smallest core automatic proof before later Entity/recovery/alert/cost layers. Keep executable HEAD fixed; these progress notes remain uncommitted.
+
 - Session started.
 - Branch created.
 - Chat-owned worktree created.
@@ -191,6 +201,10 @@ platform scheduling and Entity Smoke retention cleanup
 - Decision: AWS authentication restored
   Rationale: User confirmed AWS login renewal. One read-only STS confirmation succeeded for account337159794548, existing kanbien-dev AdministratorAccess identity, region eu-west-1. No alternate profile or broader permission was introduced. Authentication is no longer the active blocker. Current source-impact checks remain in progress; continue the approved governed fast-forward route only after exact candidate checks pass. No AWS mutation, publication or remote push has occurred.
 
+
+- Decision: Approved local scheduler simplification checkpoint
+  Rationale: The current-chat approval "approved - continue" follows the passed 29-entry integration result and next-step commit review. Scope: review, stage and create one local task checkpoint for the existing 30-path diff plus its governed session-bookkeeping checkpoint. No merge, push, package publication or AWS operations.
+
 ## Context Hygiene
 
 
@@ -301,6 +315,10 @@ platform scheduling and Entity Smoke retention cleanup
 
 - Summary: Approved network-turnover correction: original intent and access checks preserved
   Durable evidence: Complete affected local integration passed9/deferred18/zero findings in220.573s, report .cache/test-runs/20261128T145345Z-3cb859df61fa40e3a06521307dd8118b/report.json. Original network intent fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2 unchanged. Shared network retains its own source; per-scope packages/runtime/database stay exact-source. Preparation changed test-header dates only; reviewed executable hashes remain current. Next normal commit/promotion, fresh protected publication, then original network preparation. No scheduler resources or live automatic proof yet; preserve prior75970019 packages and completed maintenance update. No new files/scripts/checks/AGENTS or staging/data changes. No ADR: correction of existing shared-network isolation.
+
+
+- Summary: Carry forward source review and verified local impact, not noisy diffs
+  Durable evidence: Reviewed existing native task/resource ownership, exact cleanup approval, old/new journal readers, post-deletion technical facts, per-scope acceptance with shared cost limits and the distinct non-authorizing worksheet. No new source files, script roles, declared execution effects, owners or selection lanes; existing capabilities and tests reused. Conditional new-script admission does not reopen for this bounded correction. Source-matched partial diagnostic self-reviews and complete affected local report .cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json: 29 passed, 21 executed/8 reused, zero findings. Local proof is not published-image, CI promotion or live automatic execution. Before commit, reuse unchanged preparation and run staged commit gates; no broad test restart.
 
 ## Activity Log
 
@@ -889,6 +907,36 @@ Summary: Approved existing-owner correction; original network intent preserved; 
 
 ADR impact: none: bounded correction to existing shared-network isolation
 
+
+### 2026-11-28T21:05:13Z - Decision
+
+Decision: Approved local scheduler simplification checkpoint
+
+Rationale: The current-chat approval "approved - continue" follows the passed 29-entry integration result and next-step commit review. Scope: review, stage and create one local task checkpoint for the existing 30-path diff plus its governed session-bookkeeping checkpoint. No merge, push, package publication or AWS operations.
+
+
+### 2026-11-28T21:05:14Z - Context hygiene
+
+Summary: Carry forward source review and verified local impact, not noisy diffs
+
+Durable evidence: Reviewed existing native task/resource ownership, exact cleanup approval, old/new journal readers, post-deletion technical facts, per-scope acceptance with shared cost limits and the distinct non-authorizing worksheet. No new source files, script roles, declared execution effects, owners or selection lanes; existing capabilities and tests reused. Conditional new-script admission does not reopen for this bounded correction. Source-matched partial diagnostic self-reviews and complete affected local report .cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json: 29 passed, 21 executed/8 reused, zero findings. Local proof is not published-image, CI promotion or live automatic execution. Before commit, reuse unchanged preparation and run staged commit gates; no broad test restart.
+
+
+### 2026-11-28T21:05:14Z - ADR disposition
+
+ADR needed: no
+
+Reason: This checkpoint corrects existing native-operation/reporting ownership and scope acceptance within the established A2 design and owning standards; it introduces no new runtime architecture or provider choice. The existing scheduling plan and deployment standard retain the approved policy rationale.
+
+
+### 2026-11-28T21:05:14Z - Commit summary
+
+Commit: refactor(deploy): decouple database operations from scheduler cost admission
+
+Summary: Planned approved local checkpoint of the existing 30-path diff: native execution and ownership-based cleanup, retained reporting facts and legacy readers, scoped acceptance/shared limits, read-only overrun worksheet and their existing tests/reviews/governance. Full local declared impact passed; staged gate pending. No external delivery authorized.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -992,15 +1040,20 @@ ADR impact: none: bounded correction to existing shared-network isolation
   Summary: Approved existing-owner correction; original network intent preserved; actual task turnover, retained access drift and independent network source covered; full affected integration passed9/deferred18, final all-nine evidence reused. No new files, commands, checks, AGENTS edits or live scheduler proof.
   ADR impact: none: bounded correction to existing shared-network isolation
 
+
+- Commit: refactor(deploy): decouple database operations from scheduler cost admission
+  Summary: Planned approved local checkpoint of the existing 30-path diff: native execution and ownership-based cleanup, retained reporting facts and legacy readers, scoped acceptance/shared limits, read-only overrun worksheet and their existing tests/reviews/governance. Full local declared impact passed; staged gate pending. No external delivery authorized.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
 
 ## ADR Disposition
 
-ADR needed: yes
-ADR path: docs/03.product/adrs/0044-use-database-reminders-with-bounded-job-execution.md
-Reason: A2 selects durable database reminders with bounded short-lived job execution and independent app composition. ADR 0044 records that durable decision; ADR 0027 alone covers adapter placement, not this scheduling choice. This supersedes the earlier ownership-only no-ADR assessment. Acceptance of A2 does not authorize the currently unsafe shared SQS endpoint or establish live proof.
+ADR needed: no
+ADR path:
+Reason: This checkpoint corrects existing native-operation/reporting ownership and scope acceptance within the established A2 design and owning standards; it introduces no new runtime architecture or provider choice. The existing scheduling plan and deployment standard retain the approved policy rationale.
 
 ## Session Metrics
 
@@ -1013,6 +1066,29 @@ Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
+
+- Independent scheduling acceptance increment (2026-11-28, user "do that first"):
+  implemented locally on this recorded worktree/branch, HEADa83abf7e. Actual Core
+  activation admission no longer reads Entity acceptance, and conversely. Each
+  scope retains its own cost/recovery/report/reference; target accounting keeps
+  one original clock/expiry/lock and combined spend limits. Deployed peer images
+  and active peer costs remain included; unknown reads block, with actual finite
+  provider errors preserved across module loads. Reused existing owners/tests,
+  updated three native scope arguments and existing partial diagnostic reviews.
+  Twelve existing files modified, zero new files/AGENTS edits/commits/AWS changes.
+  Final four registered focused checks passed, zero findings;119.889s elapsed,
+  71.014s commands, diagnostic readers reused. Evidence:
+  `.cache/test-runs/20261128T165039Z-1840e168a778484c98405ae4354133c5/report.json`.
+  Preparation, metadata/process/command checks and five source hashes match.
+  The45-minute estimate was exceeded. Broad integration was explicitly stopped
+  after roughly12.5minutes with persistence composition passed and payload
+  regression interrupted; remaining integration is pending, not passed. Its exact
+  local process group48415 has no remaining processes. Global diagnostic audit
+  has59findings, all on sources byte-identical to HEAD and none in changed files;
+  no unrelated repair was attempted. All task handles are terminal. Live scheduler
+  proof remains unfinished; network admission, database-template and image-source
+  coupling were not changed. No claim of full integration, release readiness or
+  live acceptance. Details and the next boundary are in the existing scheduler plan.
 
 - Approved network-turnover correction implemented: user approved the existing owner/tests/workflow fix. Three existing source files plus their two existing test files, owning workflow, existing diagnostic review and plan/log changed; zero new files, scripts, check identities, permissions or AGENTS changes. Source self-review: all active/lingering interfaces still require actual ECS identity; terminal-list matches require STOPPED. Unknown/indirect queue access, unresolved credentials, network conditions and unmapped interfaces retain existing finite failures before mutations. Original roles, groups and subnets are freshly read after task departure; only transient consumer observations are excluded from access equality. Actual caller fixtures prove unchanged original intent, safe replacement/departure, retained policy/group/subnet checks and drift/unknown rejection. Shared network's source remains independent of exact per-scope qualified source, with exact rendered template/parameters and immutable execution lineage retained; both scope proof fixtures reject altered network or application source. No new diagnostic vocabulary or replay/recovery engine. Existing partial reviews updated after this source/counterexample review, not claimed as complete Core adoption or live delivery. No ADR: bounded correction of existing shared-network/per-scope separation, not a new scheduler architecture. Direct controller test and72proof tests passed. Registered focused pass: three passed/zero findings, diagnostic readers reused, controls/proof executed;111.831s total/51.911s commands, report.cache/test-runs/20261128T144742Z-437f8f2a2ddc4189983cee5043a04b59/report.json. Normal preparation, full affected integration, commit/publication and actual first proof remain pending. Original intent/raw SHA256fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2 remains untouched. Preserve source75970019 packages until freshly qualified source is published; do not deploy dirty inputs. This approved increment does not repair/scale staging or change runtime jobs/retention/data.
 

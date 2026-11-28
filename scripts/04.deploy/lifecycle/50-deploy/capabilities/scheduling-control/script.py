@@ -1049,22 +1049,30 @@ def cost_admit(owner, **arguments):
         raise Failure(failure.code) from None
 
 
-def cost_path(store, target):
+def cost_path(store, target, scope=None):
     require(isinstance(target, str) and re.fullmatch(r"[a-z][a-z0-9-]{1,63}", target), "cost-target-invalid")
-    path = store.root / (target + "-cost-intent.json")
+    require(scope is None or scope in {"core-server-persistence", "entity-smoke"}, "cost-selection-invalid")
+    path = store.root / (target + ("-" + scope if scope else "") + "-cost-intent.json")
     RESERVATIONS.no_symlinks(path)
     return path
 
 
 def cost_intent(store, binding):
-    path = cost_path(store, binding["target"])
+    path = cost_path(store, binding["target"], binding["scope"])
     if not path.exists():
+        anchor = cost_path(store, binding["target"])
+        if anchor.exists():
+            first = read_json(anchor)
+            require(isinstance(first, dict) and first.get("schema") == "deploy/scheduling-cost-intent/v1"
+                and first.get("target") == binding["target"] and isinstance(first.get("scopes"), dict)
+                and len(first["scopes"]) == 1 and set(first["scopes"]) <= {"core-server-persistence", "entity-smoke"}, "cost-intent-invalid")
+            require(binding["scope"] not in first["scopes"], "cost-intent-retention-uncertain")
         return None
     value = read_json(path)
     require(isinstance(value, dict) and set(value) == {"schema", "target", "source_revision", "started_at", "expires_at", "scopes", "database", "notification_topic_arn", "image_bytes", "initial_projection"}
         and value["schema"] == "deploy/scheduling-cost-intent/v1" and value["target"] == binding["target"]
         and isinstance(value["source_revision"], str) and re.fullmatch(r"[a-f0-9]{40}", value["source_revision"])
-        and isinstance(value["scopes"], dict) and set(value["scopes"]) == {"core-server-persistence", "entity-smoke"}, "cost-intent-invalid")
+        and isinstance(value["scopes"], dict) and set(value["scopes"]) == {binding["scope"]}, "cost-intent-invalid")
     start, expiry = ADMISSION.utc(value["started_at"]), ADMISSION.utc(value["expires_at"])
     require(0 < (expiry - start).total_seconds() <= 86400, "cost-window-invalid")
     for scope, selected in value["scopes"].items():
@@ -1077,6 +1085,24 @@ def cost_intent(store, binding):
             and isinstance(selected["receipt_files"], dict) and len(selected["receipt_files"]) == 3
             and isinstance(selected["receipt_paths"], dict) and set(selected["receipt_paths"]) == {"dispatch", "worker"}, "cost-intent-selection-invalid")
     return value
+
+
+def target_cost_intents(store, binding, candidate=None):
+    """Existing scope records share one target clock, resource census and limit."""
+    values = {}
+    for scope in ("core-server-persistence", "entity-smoke"):
+        selected = cost_intent(store, {**binding, "scope": scope})
+        if selected is not None:
+            values[scope] = selected
+    if candidate is not None:
+        scope = next(iter(candidate["scopes"]))
+        require(scope not in values or values[scope] == candidate, "cost-intent-already-retained")
+        values[scope] = candidate
+    require(bool(values), "cost-intent-required")
+    first = next(iter(values.values()))
+    require(all(all(value[key] == first[key] for key in
+        ("target", "started_at", "expires_at", "database", "notification_topic_arn")) for value in values.values()), "cost-intent-or-census-changed")
+    return values
 
 
 def maintenance_cost_binding(provider, binding, selection):
@@ -1131,12 +1157,15 @@ def cost_task_companions(store, intent):
     validation; the native census below independently checks original custody.
     """
     selected = {}
+    known = {digest(value) for value in target_cost_intents(store, {"target": intent["target"]}, intent).values()}
     for path in sorted(store.root.glob("cost-*.admission.json")):
         RESERVATIONS.no_symlinks(path)
         value = read_json(path)
         require(isinstance(value, dict) and value.get("schema") == "deploy/scheduling-cost-admission/v1"
-            and value.get("intent_sha256") == digest(intent)
-            and path.name == "cost-" + str(value.get("operation_id")) + ".admission.json", "cost-original-companion-mismatch")
+            and path.name == "cost-" + str(value.get("operation_id")) + ".admission.json"
+            and value.get("intent_sha256") in known, "cost-original-companion-mismatch")
+        if value.get("intent_sha256") != digest(intent):
+            continue
         if "task" not in value:
             continue
         task = value["task"]
@@ -1158,29 +1187,37 @@ def cost_native_census(intent, store):
     rows = []
     companions = cost_task_companions(store, intent)
     for scope, selected in intent["scopes"].items():
-        initial = selected["maintenance"]["task_definition_arns"]
         admitted = {identity: value for identity, value in companions.items() if value["task"]["scope"] == scope}
-        definitions = sorted(set(initial) | {value["task"]["task_definition_arn"] for value in admitted.values()})
         try:
             if scope == "core-server-persistence":
                 owner = module("scheduling_cost_core_census", base + "core-server-persistence/run-administration/script.py")
-                values = owner.scheduling_reservation_census(definitions)
+                values = owner.scheduling_reservation_census()
             else:
                 owner = module("scheduling_cost_entity_census", base + "entity-smoke/task-execution/implementation/task-route.py")
-                values = owner.scheduling_reservation_census(selected["selection"]["proof_label"], definitions)
+                values = owner.scheduling_reservation_census(selected["selection"]["proof_label"])
         except Exception:
             raise Failure("cost-native-census-unconfirmed") from None
         require(isinstance(values, list), "cost-native-census-invalid")
         for row in values:
             require(isinstance(row, dict) and set(row) == {"operation_id", "task_definition_arn", "reserved_at", "request_sha256", "task_arn"}
-                and row["task_definition_arn"] in definitions, "cost-native-census-invalid")
+                and isinstance(row["task_definition_arn"], str), "cost-native-census-invalid")
             if row["operation_id"] in admitted:
                 companion = admitted[row["operation_id"]]
                 require(row["request_sha256"] == companion["request_sha256"]
                     and row["task_definition_arn"] == companion["task"]["task_definition_arn"], "cost-task-original-mismatch")
-            # Querying a new immutable revision must not adopt unrelated old
-            # operations from that revision. Only its admitted original joins.
-            if row["task_definition_arn"] in initial or row["operation_id"] in admitted:
+            stamp = row["reserved_at"]
+            if stamp is None:
+                # Legacy originals need independent attribution. Do not guess
+                # their age from a definition revision or a filesystem mtime.
+                require(row["operation_id"] in admitted, "cost-task-original-missing")
+            else:
+                reserved = ADMISSION.utc(stamp.replace("+00:00", "Z"))
+                if reserved < ADMISSION.utc(intent["started_at"]):
+                    require(row["operation_id"] not in admitted, "cost-task-original-mismatch")
+                    continue
+            # The target window includes every native task in the selected
+            # owner, even a new revision or a task with an uncertain outcome.
+            if stamp is not None or row["operation_id"] in admitted:
                 rows.append(row)
         require(set(admitted) <= {row["operation_id"] for row in rows}, "cost-task-original-missing")
     require(len({row["operation_id"] for row in rows}) == len(rows), "cost-native-census-conflict")
@@ -1195,7 +1232,8 @@ def recovery_native_census(intent):
         "entity-smoke": ("entity-smoke/controls-and-readiness/implementation/resource-control.py",)}
     rows = []
     try:
-        for scope, paths in owners.items():
+        for scope in intent["scopes"]:
+            paths = owners[scope]
             for index, path in enumerate(paths):
                 owner = module("scheduling_resource_census_" + scope.replace("-", "_") + str(index), base + path)
                 arguments = [intent["scopes"][scope]["selection"]["proof_label"]] if scope == "entity-smoke" else []
@@ -1211,34 +1249,6 @@ def recovery_native_census(intent):
         raise Failure("recovery-native-census-unconfirmed") from None
     require(len(rows) <= 8192 and len({row["original"]["operation_id"] for row in rows}) == len(rows), "recovery-census-conflict")
     return rows
-
-
-def recovery_cleanup_admission(*, target, scope, original):
-    """Only this budget's actual original can use its scoped cleanup authority.
-
-    Cleanup does not reset or refund spend and remains available after expiry.
-    The native owner still proves exact resource identity, safe dependents and
-    any accepted-evidence retention rule before its own deletion operation.
-    """
-    binding = load_binding(target, scope)
-    git_dir = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], check=True, text=True, capture_output=True).stdout.strip()
-    store = Store(Path(git_dir) / "scheduling-control")
-    intent = cost_intent(store, binding)
-    require(intent is not None, "recovery-cleanup-budget-required")
-    require(isinstance(original, dict) and isinstance(original.get("operation_id"), str), "recovery-cleanup-original-invalid")
-    actual = [row["original"] for row in recovery_native_census(intent)
-        if row["scope"] == scope and row["original"]["operation_id"] == original["operation_id"]]
-    require(actual == [original], "recovery-cleanup-original-unconfirmed")
-    require(original["phase"] in {"create-recovery-point", "restore-database", "execute-restore"}, "recovery-cleanup-phase-unowned")
-    path = store.root / ("cost-" + original["operation_id"] + ".admission.json")
-    RESERVATIONS.no_symlinks(path)
-    companion = read_json(path)
-    require(isinstance(companion, dict) and set(companion) in ({"schema", "intent_sha256", "operation_id", "request_sha256", "cost"},
-        {"schema", "intent_sha256", "operation_id", "request_sha256", "cost", "resource"})
-        and companion["schema"] == "deploy/scheduling-cost-admission/v1" and companion["intent_sha256"] == digest(intent)
-        and companion["operation_id"] == original["operation_id"] and companion["request_sha256"] == original["request_sha256"]
-        and companion["cost"].get("operation_id") == original["operation_id"], "recovery-cleanup-budget-mismatch")
-    return original
 
 
 def recovery_resource_owner(scope):
@@ -1320,16 +1330,18 @@ def recovery_cost_rows(provider, store, intent, originals):
         kind, identifier = recovery_identity(scope, original)
         path = store.root / ("cost-" + original["operation_id"] + ".admission.json")
         RESERVATIONS.no_symlinks(path)
-        if not path.exists():
-            require(ADMISSION.utc(original["reserved_at"].replace("+00:00", "Z")) < ADMISSION.utc(intent["started_at"]), "recovery-current-original-unadmitted")
+        if not path.exists() and ADMISSION.utc(original["reserved_at"].replace("+00:00", "Z")) < ADMISSION.utc(intent["started_at"]):
             observed = recovery_lookup(provider, kind, identifier)
             require(observed is None or (kind == "snapshot" and observed.get("Status") == "available"), "recovery-prior-operation-unresolved")
             continue
-        companion = read_json(path)
-        require(companion.get("schema") == "deploy/scheduling-cost-admission/v1" and companion.get("intent_sha256") == digest(intent)
-            and companion.get("operation_id") == original["operation_id"] and companion.get("request_sha256") == original["request_sha256"]
-            and isinstance(companion.get("resource"), dict), "recovery-original-cost-mismatch")
-        descriptor = copy.deepcopy(companion["resource"])
+        if path.exists():
+            companion = read_json(path)
+            require(companion.get("schema") == "deploy/scheduling-cost-admission/v1" and companion.get("intent_sha256") == digest(intent)
+                and companion.get("operation_id") == original["operation_id"] and companion.get("request_sha256") == original["request_sha256"]
+                and isinstance(companion.get("resource"), dict), "recovery-original-cost-mismatch")
+            descriptor = copy.deepcopy(companion["resource"])
+        else:
+            descriptor = native_recovery_descriptor(provider, intent, scope, original, originals)
         require(descriptor.get("operation_id") == original["operation_id"] and descriptor.get("request_sha256") == original["request_sha256"]
             and descriptor.get("reserved_at") == original["reserved_at"].replace("+00:00", "Z") and descriptor.get("kind") == kind
             and descriptor.get("absent_at") is None, "recovery-original-descriptor-mismatch")
@@ -1351,10 +1363,42 @@ def recovery_cost_rows(provider, store, intent, originals):
     return result
 
 
+def native_recovery_descriptor(provider, intent, scope, original, originals):
+    """Read native technical evidence without financial permission records."""
+    request = original["request"]
+    kind, identifier = recovery_identity(scope, original)
+    maintenance = intent["scopes"][scope]["maintenance"]
+    if scope == "entity-smoke":
+        require(all(request["binding"].get(key) == maintenance[key] for key in ("source_revision", "image_digest", "dependency_incarnation_sha256"))
+            and request["binding"]["proof_label"] == intent["scopes"][scope]["selection"]["proof_label"], "recovery-native-binding-mismatch")
+    if kind == "snapshot":
+        observed = recovery_lookup(provider, kind, identifier)
+        require(observed is not None and observed.get("Status") == "available" and observed.get("Engine") == "postgres"
+            and observed.get("DbiResourceId") == request["source_resource_id"]
+            and type(observed.get("AllocatedStorage")) is int, "recovery-snapshot-binding-mismatch")
+        storage, instance, backup, exports = observed["AllocatedStorage"], None, 0, []
+        source_id = request["source_resource_id"]
+    else:
+        facts = recovery_resource_owner(scope).scheduling_resource_facts(original)
+        require(isinstance(facts, dict) and set(facts) == {"resource_id", "allocated_gib", "instance_class", "backup_days", "log_exports"},
+            "recovery-native-facts-unconfirmed")
+        storage, instance, backup, exports = (facts[key] for key in ("allocated_gib", "instance_class", "backup_days", "log_exports"))
+        if scope == "core-server-persistence":
+            source_id = request["source_resource_id"]
+        else:
+            points = [row["original"]["request"]["source_resource_id"] for row in originals if row["scope"] == scope
+                and row["original"]["phase"] == "create-recovery-point" and row["original"]["request"]["binding"] == request["binding"]]
+            require(len(points) == 1, "recovery-snapshot-binding-mismatch")
+            source_id = points[0]
+    return {"operation_id": original["operation_id"], "request_sha256": original["request_sha256"],
+        "reserved_at": original["reserved_at"].replace("+00:00", "Z"), "kind": kind, "source_resource_id": source_id,
+        "allocated_gib": storage, "instance_class": instance, "backup_days": backup, "log_exports": exports, "absent_at": None}
+
+
 def recovery_acceptance_resources(provider, store, binding):
     """Current original-owned recovery footprint for the monthly evidence.
 
-    Both retained recovery points are priced; every newly created clone must
+    This scope's retained recovery point is priced; every newly created clone must
     have native positive cleanup evidence and still be absent. Old protected
     snapshots are not adopted into this proof or authorized for deletion.
     """
@@ -1381,7 +1425,7 @@ def recovery_acceptance_resources(provider, store, binding):
             require(row["absent_at"] is not None, "recovery-clone-cleanup-required")
             clone_scopes.add(scope)
             clones.append({"operation_id": row["operation_id"], "request_sha256": row["request_sha256"], "absent_at": row["absent_at"]})
-    require(set(snapshots) == {"core-server-persistence", "entity-smoke"} and clone_scopes == set(snapshots),
+    require(set(snapshots) == set(intent["scopes"]) and clone_scopes == set(snapshots),
         "recovery-accepted-resources-incomplete")
     require(recovery_native_census(intent) == originals and cost_intent(store, binding) == intent, "recovery-census-changed")
     return {"schema": "deploy/scheduling-retained-recovery-resources/v1", "intent_sha256": digest(intent),
@@ -1427,11 +1471,15 @@ def cost_companions(store, originals, intent):
     by_id = {row["operation_id"]: row for row in originals}
     require(len(by_id) == len(originals), "cost-original-identity-conflict")
     retained = []
+    known = {digest(value) for value in target_cost_intents(store, {"target": intent["target"]}, intent).values()}
     # These are companions to actual original records, never an independent
     # spend ledger. Orphaned/removed originals fail closed; no refund is inferred.
     for path in sorted(store.root.glob("cost-*.admission.json")):
         RESERVATIONS.no_symlinks(path)
         value = read_json(path)
+        require(isinstance(value, dict) and value.get("intent_sha256") in known, "cost-original-companion-mismatch")
+        if value["intent_sha256"] != digest(intent):
+            continue
         require(isinstance(value, dict) and set(value) in ({"schema", "intent_sha256", "operation_id", "request_sha256", "cost"},
             {"schema", "intent_sha256", "operation_id", "request_sha256", "cost", "resource"},
             {"schema", "intent_sha256", "operation_id", "request_sha256", "cost", "task"})
@@ -1443,7 +1491,7 @@ def cost_companions(store, originals, intent):
     return retained
 
 
-def cost_projection(provider, intent, native, *, recovery, environment=None):
+def cost_projection(provider, intent, native, *, recovery, environment=None, worksheet=False):
     owner = cost_owner()
     definitions = {}
     def observed(service, operation, **arguments):
@@ -1461,15 +1509,16 @@ def cost_projection(provider, intent, native, *, recovery, environment=None):
         reservations = [{key: row[key] for key in ("operation_id", "task_definition_arn", "reserved_at", "request_sha256")} for row in rows]
         maintenance = owner.maintenance_costs(reader, reservations=reservations, started_at=intent["started_at"], expires_at=intent["expires_at"])
         priced = owner.resource_costs(reservations=resources, environment=environment, started_at=intent["started_at"], expires_at=intent["expires_at"])
-        return owner.initial_cost_projection(region="eu-west-1", image_bytes=intent["image_bytes"], maintenance=maintenance,
+        project = owner.cost_worksheet if worksheet else owner.initial_cost_projection
+        return project(region="eu-west-1", image_bytes=intent["image_bytes"], maintenance=maintenance,
             environment=environment, resources=priced, started_at=intent["started_at"])
     projection = calculate(native, observed, recovery)
     return projection, lambda rows, resources=recovery: calculate(rows, cached, resources)
 
 
-def prepare_cost_intent(provider, store, binding, selections, *, expires_at):
-    """Retain one fixed budget before paid tasks; this submits no cloud effect."""
-    require(isinstance(selections, dict) and set(selections) == {"core-server-persistence", "entity-smoke"}, "cost-selection-invalid")
+def cost_intent_inputs(provider, store, binding, selections, *, expires_at, retain_evidence=True):
+    """Collect original identities; reporting opts out of phase evidence retention."""
+    require(isinstance(selections, dict) and set(selections) == {binding["scope"]}, "cost-selection-invalid")
     selections = copy.deepcopy(selections)
     for scope, selected in selections.items():
         require(isinstance(selected, dict) and set(selected) == {"dispatch_receipt", "worker_receipt", "maintenance"}
@@ -1488,7 +1537,14 @@ def prepare_cost_intent(provider, store, binding, selections, *, expires_at):
         return previous
     network = phase_read(store, binding, "network-create")
     require(network is not None, "phase-intent-required")
-    authenticate_phase_evidence(provider, store, binding, capture_phase(provider, store, binding, "network-create"))
+    if retain_evidence:
+        packet = capture_phase(provider, store, binding, "network-create")
+    else:
+        path = phase_path(store, binding, "network-create").with_suffix(".evidence.json")
+        RESERVATIONS.no_symlinks(path)
+        require(path.exists(), "phase-evidence-required")
+        packet = read_json(path)
+    authenticate_phase_evidence(provider, store, binding, packet, retain=retain_evidence)
     started_at = network["created_at"]
     require(0 < (ADMISSION.utc(expires_at) - ADMISSION.utc(started_at)).total_seconds() <= 86400, "cost-window-invalid")
     selected_scopes, images, source_revision = {}, {}, None
@@ -1522,20 +1578,49 @@ def prepare_cost_intent(provider, store, binding, selections, *, expires_at):
     intent = {"schema": "deploy/scheduling-cost-intent/v1", "target": binding["target"], "source_revision": source_revision,
         "started_at": started_at, "expires_at": expires_at, "scopes": selected_scopes, "database": values["PersistenceDatabaseIdentifier"],
         "notification_topic_arn": topic, "image_bytes": sum(images.values()), "initial_projection": None}
-    native = cost_native_census(intent, store)
-    recovery_originals = recovery_native_census(intent)
-    recovery = recovery_cost_rows(provider, store, intent, recovery_originals)
-    intent["initial_projection"], _ = cost_projection(provider, intent, native, recovery=recovery)
-    path = cost_path(store, binding["target"])
+    return intent
+
+
+def report_cost_worksheet(provider, store, binding, selections, *, expires_at):
+    intent = cost_intent_inputs(provider, store, binding, selections, expires_at=expires_at, retain_evidence=False)
+    budgets = target_cost_intents(store, binding, intent)
+    native = [row for value in budgets.values() for row in cost_native_census(value, store)]
+    recovery = [row for value in budgets.values()
+        for row in recovery_cost_rows(provider, store, value, recovery_native_census(value))]
+    combined = {**intent, "image_bytes": sum(value["image_bytes"] for value in budgets.values())}
+    worksheet, _ = cost_projection(provider, combined, native, recovery=recovery, worksheet=True)
+    return worksheet
+
+
+def prepare_cost_intent(provider, store, binding, selections, *, expires_at):
+    """Retain one fixed budget before paid tasks; this submits no cloud effect."""
+    intent = cost_intent_inputs(provider, store, binding, selections, expires_at=expires_at)
+    if intent["initial_projection"] is not None:
+        return intent
+    budgets = target_cost_intents(store, binding, intent)
+    native = [row for value in budgets.values() for row in cost_native_census(value, store)]
+    recovery_originals = [row for value in budgets.values() for row in recovery_native_census(value)]
+    recovery = [row for value in budgets.values()
+        for row in recovery_cost_rows(provider, store, value, recovery_native_census(value))]
+    combined = {**intent, "image_bytes": sum(value["image_bytes"] for value in budgets.values())}
+    intent["initial_projection"], _ = cost_projection(provider, combined, native, recovery=recovery)
+    path = cost_path(store, binding["target"], binding["scope"])
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     marker = b"scheduling-cost-intent/v1\n"
     try:
-        with JOURNAL.locked(path, path.with_suffix(".lock"), marker, read_json) as (_path, descriptor, retained):
-            require(retained is None and cost_native_census(intent, store) == native
-                and recovery_native_census(intent) == recovery_originals, "cost-intent-or-census-changed")
+        anchor = cost_path(store, binding["target"])
+        with JOURNAL.locked(anchor, anchor.with_suffix(".lock"), marker, read_json) as (_path, descriptor, retained):
+            require(not path.exists() and target_cost_intents(store, binding, intent) == budgets
+                and [row for value in budgets.values() for row in cost_native_census(value, store)] == native
+                and [row for value in budgets.values() for row in recovery_native_census(value)] == recovery_originals,
+                "cost-intent-or-census-changed")
+            if retained is None:
+                require(RESERVATIONS.write_exclusive(anchor, intent), "cost-intent-retention-uncertain")
+                os.write(descriptor, marker)
+                os.fsync(descriptor)
+            else:
+                require(retained in budgets.values(), "cost-intent-or-census-changed")
             require(RESERVATIONS.write_exclusive(path, intent), "cost-intent-retention-uncertain")
-            os.write(descriptor, marker)
-            os.fsync(descriptor)
     except JOURNAL.JournalFailure:
         raise Failure("cost-reservation-lock-unavailable") from None
     return cost_intent(store, binding)
@@ -1570,9 +1655,11 @@ def reserve_cost_original(provider, store, binding, *, request, reserve, task_de
     require(SOURCE.runtime_sources_clean(ROOT), "cost-source-uncommitted")
     for selected in intent["scopes"].values():
         require(all(hashlib.sha256(Path(path).read_bytes()).hexdigest() == checksum for path, checksum in selected["receipt_files"].items()), "cost-receipt-changed")
-    native = cost_native_census(intent, store)
-    recovery_originals = recovery_native_census(intent)
-    recovery = recovery_cost_rows(provider, store, intent, recovery_originals)
+    budgets = target_cost_intents(store, binding)
+    native = [row for value in budgets.values() for row in cost_native_census(value, store)]
+    recovery_originals = [row for value in budgets.values() for row in recovery_native_census(value)]
+    recovery = [row for value in budgets.values()
+        for row in recovery_cost_rows(provider, store, value, recovery_native_census(value))]
     prospective = "prospective-" + uuid.uuid4().hex
     candidate = [] if task_definition_arn is None else [{"operation_id": prospective, "task_definition_arn": task_definition_arn,
         "reserved_at": None, "request_sha256": digest(request), "task_arn": None}]
@@ -1584,19 +1671,20 @@ def reserve_cost_original(provider, store, binding, *, request, reserve, task_de
             "request_sha256": digest(request), "reserved_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")}
         prospective_resource = recovery_descriptor(provider, intent, binding["scope"], proposed, environment)
     resources = recovery + ([prospective_resource] if prospective_resource else [])
-    projection, recalculate = cost_projection(provider, intent, native + candidate, recovery=resources, environment=environment)
+    combined = {**intent, "image_bytes": sum(value["image_bytes"] for value in budgets.values())}
+    projection, recalculate = cost_projection(provider, combined, native + candidate, recovery=resources, environment=environment)
     path = cost_path(store, binding["target"])
     marker = b"scheduling-cost-intent/v1\n"
     try:
         with JOURNAL.locked(path, path.with_suffix(".lock"), marker, read_json) as (_path, _descriptor, locked_intent):
-            require(locked_intent == intent and cost_native_census(intent, store) == native
-                and recovery_native_census(intent) == recovery_originals, "cost-census-changed")
+            require(locked_intent in budgets.values() and target_cost_intents(store, binding) == budgets
+                and [row for value in budgets.values() for row in cost_native_census(value, store)] == native
+                and [row for value in budgets.values() for row in recovery_native_census(value)] == recovery_originals, "cost-census-changed")
             originals = native + cost_resource_census(store, binding["target"]) + [row["original"] for row in recovery_originals]
-            retained = cost_companions(store, originals, intent)
+            retained = [row for value in budgets.values() for row in cost_companions(store, originals, value)]
             owner = cost_owner()
-            initial_cost = cost_admit(owner, projection=intent["initial_projection"], retained=[], operation_id="initial-budget",
-                started_at=intent["started_at"])
-            retained = [initial_cost, *retained]
+            retained = [cost_admit(owner, projection=value["initial_projection"], retained=[], operation_id="initial-" + scope,
+                started_at=intent["started_at"]) for scope, value in budgets.items()] + retained
             # Reject ordinary budget failure before consuming a native identity.
             cost_admit(owner, projection=projection, retained=retained, operation_id=prospective, started_at=intent["started_at"])
             record, fresh = reserve()
@@ -1625,30 +1713,6 @@ def reserve_cost_original(provider, store, binding, *, request, reserve, task_de
             return record, True
     except JOURNAL.JournalFailure:
         raise Failure("cost-reservation-lock-unavailable") from None
-
-
-def reserve_cost_admission(*, target, scope, request, reserve, task_definition_arn, required=False):
-    """Fixed native task-owner seam; callbacks are internal, not CLI inputs."""
-    binding = load_binding(target, scope)
-    git_dir = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], check=True, text=True, capture_output=True).stdout.strip()
-    return reserve_cost_original(Provider(binding), Store(Path(git_dir) / "scheduling-control"), binding,
-        request=request, reserve=reserve, task_definition_arn=task_definition_arn, required=required)
-
-
-def reserve_recovery_cost_admission(*, target, scope, phase, request, reserve, required=False):
-    """Native snapshot/clone reservation seam; no caller prices or authority."""
-    binding = load_binding(target, scope)
-    require(phase in {"create-recovery-point", "restore-database" if scope == "core-server-persistence" else "execute-restore"}, "recovery-phase-unowned")
-    git_dir = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], check=True, text=True, capture_output=True).stdout.strip()
-    return reserve_cost_original(Provider(binding), Store(Path(git_dir) / "scheduling-control"), binding,
-        request=request, reserve=reserve, recovery_phase=phase, required=required)
-
-
-def cost_intent_active(*, target):
-    """An expired intent is still active for bypass prevention, never a refund."""
-    binding = load_binding(target, "core-server-persistence")
-    git_dir = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], check=True, text=True, capture_output=True).stdout.strip()
-    return cost_intent(Store(Path(git_dir) / "scheduling-control"), binding) is not None
 
 
 class CostAdmittedStore:
@@ -1682,7 +1746,7 @@ def reserve_cleanup_control(provider, store, binding, phase, request):
     marker = b"scheduling-cost-intent/v1\n"
     try:
         with JOURNAL.locked(path, path.with_suffix(".lock"), marker, read_json) as (_path, _descriptor, retained):
-            require(retained == budget, "cost-intent-changed")
+            require(retained is not None and cost_intent(store, binding) == budget, "cost-intent-changed")
             return store.reserve(phase, request)
     except JOURNAL.JournalFailure:
         raise Failure("cost-reservation-lock-unavailable") from None
@@ -2018,8 +2082,9 @@ def canonical_scheduling_acceptance(scope, *, reference_only=False):
 
 
 def acceptance_companion(store, binding, intent, references, cost_packet, *, retain):
-    """Bind the two current references to this one original control request."""
+    """Bind this scope's current reference to its original control request."""
     require(intent.get("phase") == "accepted-enable", "accepted-phase-required")
+    require(isinstance(references, dict) and set(references) == {binding["scope"]}, "accepted-release-binding-mismatch")
     path = phase_path(store, binding, "accepted-enable").with_suffix(".acceptance.json")
     RESERVATIONS.no_symlinks(path)
     expected = {"schema": "deploy/scheduling-activation-acceptance/v1", "intent_sha256": digest(intent),
@@ -2033,7 +2098,7 @@ def acceptance_companion(store, binding, intent, references, cost_packet, *, ret
 
 
 def admit_accepted_phase(provider, store, binding, intent, database_selections, work_selection):
-    """Enable only this unchanged release after both canonical live acceptances."""
+    """Enable this accepted scope; peer acceptance is not activation authority."""
     require(intent.get("phase") == "accepted-enable", "accepted-phase-required")
     require(isinstance(database_selections, dict) and set(database_selections) == {binding["scope"]}, "proof-database-selection-invalid")
     previous = phase_read(store, binding, "proof-disable")
@@ -2043,49 +2108,37 @@ def admit_accepted_phase(provider, store, binding, intent, database_selections, 
     disabled_phase(provider, store, binding, "proof-disable")
     budget, owner = cost_intent(store, binding), cost_owner()
     require(budget is not None and budget["source_revision"] == intent["source_revision"], "accepted-budget-source-mismatch")
-    accepted = {scope: canonical_scheduling_acceptance(scope) for scope in budget["scopes"]}
-    references = {scope: value["reference"] for scope, value in accepted.items()}
-    contexts, costs, peers = {}, {}, {}
-    subscriptions = None
+    scope = binding["scope"]
+    selected = canonical_scheduling_acceptance(scope)
+    references = {scope: selected["reference"]}
     alerts = module("scheduling_activation_alerts", "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/observability-receipts.py")
-    for scope, selected in accepted.items():
-        qualified, original = selected["qualification"], budget["scopes"][scope]
-        require(qualified.get("profile") == "scheduling-a2-v1" and qualified.get("target") == binding["target"]
-            and qualified.get("scope") == scope and qualified.get("source_revision") == budget["source_revision"]
-            and qualified.get("primary_image_digest") == original["maintenance"]["image_digest"]
-            and qualified.get("components") == original["packages"], "accepted-release-binding-mismatch")
-        common = qualified["evidence"]["observations"]["cost-and-idle"]
-        read, _ = owner.archive_materials(common["materials"])
-        phases = {phase: read(reference, "phase") for phase, reference in common["phases"].items()}
-        expected = {key: qualified[key] for key in ("target", "scope", "source_revision", "primary_image_digest", "components")}
-        context = owner.release_context(phases, expected=expected, historical=True)
-        scoped = context["binding"]
-        actual = authenticate_phase_evidence(provider, store, scoped, phases["proof-disable"])
-        require(actual["current_phase"] in ({"proof-disable"} if scope == binding["scope"] else {"proof-disable", "accepted-enable"}), "accepted-current-phase-invalid")
-        if actual["current_phase"] == "proof-disable":
-            require(disabled_phase(provider, store, scoped, "proof-disable") == phases["proof-disable"], "accepted-disabled-state-changed")
-        else:
-            peers[scope] = phase_read(store, scoped, "accepted-enable")
-        observe_current(provider, scoped)
-        packet = read(common["cost"], "cost")
-        require(packet.get("intent") == budget and packet.get("notification_topic_arn") == parameters["AlarmTopicArn"], "accepted-original-cost-mismatch")
-        alert = read(common["alert"], "alert")
-        if subscriptions is None:
-            subscriptions = alerts.scheduling_subscriptions(provider, budget["notification_topic_arn"])
-        require(alert.get("subscriptions") == subscriptions, "accepted-notification-route-changed")
-        contexts[scope], costs[scope] = context, packet
-    packet = costs[binding["scope"]]
-    require(all(value == packet for value in costs.values()), "accepted-shared-cost-mismatch")
+    qualified, original = selected["qualification"], budget["scopes"][scope]
+    require(qualified.get("profile") == "scheduling-a2-v1" and qualified.get("target") == binding["target"]
+        and qualified.get("scope") == scope and qualified.get("source_revision") == budget["source_revision"]
+        and qualified.get("primary_image_digest") == original["maintenance"]["image_digest"]
+        and qualified.get("components") == original["packages"], "accepted-release-binding-mismatch")
+    common = qualified["evidence"]["observations"]["cost-and-idle"]
+    read, _ = owner.archive_materials(common["materials"])
+    phases = {phase: read(reference, "phase") for phase, reference in common["phases"].items()}
+    expected = {key: qualified[key] for key in ("target", "scope", "source_revision", "primary_image_digest", "components")}
+    context = owner.release_context(phases, expected=expected, historical=True)
+    actual = authenticate_phase_evidence(provider, store, binding, phases["proof-disable"])
+    require(actual["current_phase"] == "proof-disable", "accepted-current-phase-invalid")
+    require(disabled_phase(provider, store, binding, "proof-disable") == phases["proof-disable"], "accepted-disabled-state-changed")
+    observe_current(provider, binding)
+    packet = read(common["cost"], "cost")
+    require(packet.get("intent") == budget and packet.get("notification_topic_arn") == parameters["AlarmTopicArn"], "accepted-original-cost-mismatch")
+    alert = read(common["alert"], "alert")
+    subscriptions = alerts.scheduling_subscriptions(provider, budget["notification_topic_arn"])
+    require(alert.get("subscriptions") == subscriptions, "accepted-notification-route-changed")
+    components = packet["components"]
+    require(components.get(scope) == context["runtime"], "accepted-release-binding-mismatch")
     owner.authenticate_cost_evidence(provider, store, binding, packet,
-        components={scope: context["runtime"] for scope, context in contexts.items()}, database=budget["database"],
-        notification_topic_arn=budget["notification_topic_arn"], endpoint_id=contexts[binding["scope"]]["endpoint_id"], historical=False)
-    for scope, selected in accepted.items():
-        priced = packet["recovery_resources"]["snapshots"][scope]
-        require(selected["recovery"] == {key: priced[key] for key in ("snapshot", "source_resource_id")},
-            "accepted-recovery-cost-identity-mismatch")
-    for scope, peer in peers.items():
-        require(peer is not None, "accepted-peer-original-required")
-        acceptance_companion(store, contexts[scope]["binding"], peer, references, packet, retain=False)
+        components=components, database=budget["database"],
+        notification_topic_arn=budget["notification_topic_arn"], endpoint_id=context["endpoint_id"], historical=False)
+    priced = packet["recovery_resources"]["snapshots"][scope]
+    require(selected["recovery"] == {key: priced[key] for key in ("snapshot", "source_resource_id")},
+        "accepted-recovery-cost-identity-mismatch")
     network_preservation(provider, store, binding)
     current_owned_work(provider, store, binding, previous, database_selections[binding["scope"]], work_selection)
     disabled_phase(provider, store, binding, "proof-disable")
@@ -2260,7 +2313,7 @@ def capture_phase(provider, store, binding, phase, *, completed=None):
     return packet
 
 
-def authenticate_phase_evidence(provider, store, binding, packet):
+def authenticate_phase_evidence(provider, store, binding, packet, *, retain=True):
     """Reobserve original history and current incarnation, not old controls.
 
     The canonical live collector separately requires its selected final controls.
@@ -2271,7 +2324,12 @@ def authenticate_phase_evidence(provider, store, binding, packet):
     original = packet["intent"]
     phase = original.get("phase")
     require(phase in CONTROL_PHASES and phase_read(store, binding, phase) == original, "phase-evidence-retained-intent-mismatch")
-    retained = capture_phase(provider, store, binding, phase)
+    if retain:
+        retained = capture_phase(provider, store, binding, phase)
+    else:
+        path = phase_path(store, binding, phase).with_suffix(".evidence.json")
+        RESERVATIONS.no_symlinks(path)
+        retained = read_json(path)
     require(packet == retained, "phase-evidence-retained-packet-mismatch")
     checked = validate_phase_evidence(packet, target=binding["target"], scope=original["scope"], source_revision=original["source_revision"], predecessor_sha256=original["predecessor_sha256"])
     current = original
@@ -2560,7 +2618,7 @@ def main(argv=None):
     parser.error = lambda _message: (_ for _ in ()).throw(Failure("arguments-invalid"))
     parser.add_argument("--target", required=True)
     parser.add_argument("--scope", required=True)
-    parser.add_argument("--operation", choices=["prepare-cost", "capture-cost", "retain-network-intent", "prepare", "execute", "observe", "observe-current", "inspect-network", "inspect-preservation", "inspect-disabled", "run-preflight", "reconcile-preflight", "assemble-runtime-proof", "capture-runtime-window", "capture-automatic-trigger", "capture-native-proof", "capture-native-preparation", "run-proof-effect", "reconcile-proof-effect"], required=True)
+    parser.add_argument("--operation", choices=["prepare-cost", "report-cost", "capture-cost", "retain-network-intent", "prepare", "execute", "observe", "observe-current", "inspect-network", "inspect-preservation", "inspect-disabled", "run-preflight", "reconcile-preflight", "assemble-runtime-proof", "capture-runtime-window", "capture-automatic-trigger", "capture-native-proof", "capture-native-preparation", "run-proof-effect", "reconcile-proof-effect"], required=True)
     parser.add_argument("--phase", choices=list(CONTROL_PHASES))
     parser.add_argument("--preflight-slot", choices=list(PreflightStore.slots))
     parser.add_argument("--purpose", choices=["dispatch", "worker"])
@@ -2671,6 +2729,16 @@ def main(argv=None):
             except owner.ProofFailure as failure:
                 raise Failure(failure.code) from None
             print(json.dumps(evidence, sort_keys=True, allow_nan=False))
+            return 0
+        if args.operation == "report-cost":
+            require(args.cost_selections is not None and args.expires_at is not None, "cost-selection-required")
+            owner = cost_owner()
+            try:
+                worksheet = report_cost_worksheet(provider, store, binding, read_json(args.cost_selections), expires_at=args.expires_at)
+            except owner.ProofFailure as failure:
+                raise Failure(failure.code) from None
+            print(json.dumps({"schema": "deploy/scheduling-control-report/v1", "verdict": "reported",
+                "code": "cost-worksheet-observed", "worksheet": worksheet}, sort_keys=True, allow_nan=False))
             return 0
         if args.operation == "prepare-cost":
             require(args.cost_selections is not None and args.expires_at is not None, "cost-selection-required")

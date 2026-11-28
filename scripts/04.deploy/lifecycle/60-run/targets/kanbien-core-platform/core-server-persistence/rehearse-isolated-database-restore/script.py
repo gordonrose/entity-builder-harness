@@ -72,14 +72,6 @@ def native_task_owner():
  spec=importlib.util.spec_from_file_location("restore_native_task_owner",path)
  owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner);return owner
 
-def diagnostic_cost_admission_supported():
- """Optional legacy diagnostics cannot bypass an active proof budget."""
- try:
-  owner=native_task_owner().module("restore_diagnostic_cost",Path(__file__).resolve().parents[5]/"50-deploy/capabilities/scheduling-control/script.py")
-  return not owner.cost_intent_active(target=CLUSTER)
- except Exception:return False
-
-
 RESOURCE_OPERATIONS=native_task_owner().module("restore_resource_originals",Path(__file__).resolve().parents[1]/"snapshot-operations.py")
 
 
@@ -115,7 +107,8 @@ class RestoreCleanupStore(RESOURCE_OPERATIONS.RESERVATIONS.ImmutableReservationS
  failure=staticmethod(lambda code:RESOURCE_OPERATIONS.OperationFailure("persistence-restore-cleanup-"+code))
  validate_time=staticmethod(RESOURCE_OPERATIONS.timestamp)
  def path_for(self,phase,request):
-  if phase!="delete-restored-database" or not isinstance(request,dict) or set(request)!={"creation","resource_id","terminal"}:raise self.failure("request-invalid")
+  if phase!="delete-restored-database" or not isinstance(request,dict) or set(request) not in ({"creation","resource_id","terminal"},{"creation","resource_id","terminal","database_facts"}):raise self.failure("request-invalid")
+  if "database_facts" in request and (not RESOURCE_OPERATIONS.SNAPSHOTS.valid_database_facts(request["database_facts"]) or request["database_facts"]["resource_id"]!=request["resource_id"]):raise self.failure("request-invalid")
   creation=request["creation"]
   if not isinstance(creation,dict):raise self.failure("request-invalid")
   source=creation.get("request")
@@ -167,6 +160,14 @@ def scheduling_resource_cleanup(original):
  return receipt
 
 
+def scheduling_resource_facts(original):
+ """Read sizing from the retained original deletion request after absence."""
+ if restore_resource_store().read("restore-database",original["request"])!=original:raise ValueError()
+ values=[value for value in restore_cleanup_store().records() if value["request"]["creation"]==original]
+ if len(values)>1:raise ValueError()
+ return values[0]["request"].get("database_facts") if values else None
+
+
 def checked_clone_cleanup(original,restored,listed,definition):
  """Actual terminal facts authorize cleanup only, never successful recovery."""
  request=original["request"]
@@ -189,6 +190,8 @@ def checked_clone_cleanup(original,restored,listed,definition):
   if task_original is None or restore_completion(task_original) is None:raise ValueError()
   outcome="proof-completed"
  value={"creation":original,"resource_id":restored.get("DbiResourceId"),"terminal":{"outcome":outcome,"tasks":selected}}
+ observed=RESOURCE_OPERATIONS.SNAPSHOTS.database_facts(restored)
+ if observed is not None:value["database_facts"]=observed
  restore_cleanup_store().path_for("delete-restored-database",value)
  return value
 
@@ -210,7 +213,8 @@ def restore_reservation_path(operation):
 def read_restore_reservation(path,mode="verify"):
  owner=native_task_owner();value=owner.JOURNAL.read(path)
  fields={"schema","mode","operation_id","predecessor","request","task_arn","proof_receipt","proof_sha256","integrity"}
- if not isinstance(value,dict) or set(value)!=fields or value["schema"]!="deploy/persistence-restoration-verifier-operation/v1" or value["mode"]!=mode or mode!="verify":raise ValueError()
+ if not isinstance(value,dict) or set(value) not in (fields,fields|{"reserved_at"}) or value["schema"]!="deploy/persistence-restoration-verifier-operation/v1" or value["mode"]!=mode or mode!="verify":raise ValueError()
+ if "reserved_at" in value and parsed_time(value["reserved_at"]) is None:raise ValueError()
  if re.fullmatch(r"kanbien-restore-[a-f0-9]{16}",str(value["operation_id"])) is None or value["predecessor"] is not None:raise ValueError()
  if (value["proof_receipt"] is None)!=(value["proof_sha256"] is None):raise ValueError()
  if value["proof_receipt"] is not None and (not isinstance(value["proof_receipt"],str) or Path(value["proof_receipt"]).is_absolute() or ".." in Path(value["proof_receipt"]).parts or re.fullmatch(r"[a-f0-9]{64}",str(value["proof_sha256"])) is None):raise ValueError()
@@ -238,7 +242,7 @@ def restore_completion(value):
  if receipt["proof_type"]!="restore" or receipt["operation"]!="isolated-restore" or receipt["task"]["arn"]!=value["task_arn"] or receipt["task"]["definition"]!=value["request"]["task_definition"] or receipt["task"]["exit_code"]!=0 or receipt["task"]["result_code"]!=RESTORE_ACCEPTED_RESULT or receipt["context"]["snapshot"]!=value["request"]["snapshot"] or receipt["context"]["restored_database"]!=value["request"]["restored_database"]:raise ValueError()
  return receipt
 
-def scheduling_reservation_census(task_definition_arns):
+def scheduling_reservation_census(task_definition_arns=None):
  owner=native_task_owner()
  return owner.reservation_census(ROOT,"persistence-restoration-verifier",{"verify"},read_restore_reservation,task_definition_arns)
 
@@ -248,7 +252,7 @@ def reserve_restore_verifier(operation,request):
  marker=b"persistence-restoration-verifier-operation/v1\n"
  with journal.locked(path,path.with_suffix(".lock"),marker,read_restore_reservation) as (path,descriptor,value):
   def reserve():return journal.reserve(path,descriptor,value,schema="deploy/persistence-restoration-verifier-operation/v1",marker=marker,mode="verify",request=request,new_operation=False,expected=None,completed=lambda _:None,operation_id=operation)
-  return reserve() if value is not None else owner.reserve_task_cost(request,reserve)
+  return reserve()
 
 
 def emit(verdict,*codes,facts=None):
@@ -512,11 +516,10 @@ def restore(m,sid,rid,observe_only=False,record_proof_path=None):
   subnet=src.get("DBSubnetGroup",{}).get("DBSubnetGroupName") if isinstance(src.get("DBSubnetGroup"),dict) else None; cls=src.get("DBInstanceClass")
   if not isinstance(subnet,str) or not isinstance(cls,str):return emit("blocked","persistence-restore-source-shape-invalid")
   try:
-   original,fresh=RESOURCE_OPERATIONS.reserve_resource_cost("restore-database",request,
-    lambda:original_store.reserve("restore-database",request))
+   original,fresh=original_store.reserve("restore-database",request)
    if type(fresh) is not bool or original_store.read("restore-database",request)!=original:raise ValueError()
    if not fresh:return emit("uncertain","persistence-restore-reserved-reconcile-only",facts={**facts,"operation_id":original["operation_id"]})
-  except Exception:return emit("blocked","persistence-restore-resource-cost-not-confirmed",facts=facts)
+  except Exception:return emit("blocked","persistence-restore-original-resource-not-confirmed",facts=facts)
   tags={**tags,"ResourceOperation":original["operation_id"]}
   # IAM database authentication is not retained by an RDS snapshot restore.
   # It is required for the deliberately credential-free restoration verifier,
@@ -861,7 +864,6 @@ def diagnose_connection(m,sid,rid,observe_only=False,record_proof_path=None):
  reservation=OPERATION_DIAGNOSTICS/f"{operation}-launch.json"
  if reservation.exists():return emit_diagnostic("uncertain","persistence-connection-diagnostic-reserved-reconcile-only",facts=facts)
  if observe_only:return emit_diagnostic("uncertain","persistence-connection-diagnostic-operation-not-observed",facts=facts)
- if not diagnostic_cost_admission_supported():return emit_diagnostic("blocked","persistence-connection-diagnostic-cost-owner-not-supported",facts=facts)
  recovery_tasks,code=verifier_tasks(m,restore_run_identity(restored),definition)
  if recovery_tasks is None or not tasks_stopped(m,recovery_tasks):return emit_diagnostic("blocked","persistence-connection-diagnostic-recovery-task-not-terminal",facts=facts)
  access,_=temporary_restore_identity_policy(m,ctl,restored,False)
@@ -936,7 +938,7 @@ def absent_database_reservations_resolved(m, rid, definition):
   return True
  except Exception:return False
 
-def cleanup(m,sid,rid,observe_only=False):
+def cleanup(m,sid,rid,observe_only=False,approved_plan=None):
  """Prove database, verifier-family and temporary authority cleanup separately."""
  facts={"snapshot":sid,"restored_database":rid}
  if not m.live_budget()[0]:return emit("blocked","target-budget-live-configuration-invalid")
@@ -949,8 +951,6 @@ def cleanup(m,sid,rid,observe_only=False):
    if len(deletions)>1:raise ValueError()
    retained_delete=deletions[0] if deletions else None
    if retained_delete is not None and retained_delete["request"]["creation"]!=creation:raise ValueError()
-  elif not diagnostic_cost_admission_supported():
-   return emit("blocked","persistence-restore-proof-resource-original-required",facts=facts)
  except Exception:return emit("blocked","persistence-restore-cleanup-original-not-confirmed",facts=facts)
  restored,code=db(m,rid)
  if restored is None and code!="aws-resource-missing":return emit("uncertain",code,facts=facts)
@@ -994,8 +994,12 @@ def cleanup(m,sid,rid,observe_only=False):
    else:
     cleanup_request=retained_delete["request"]
     if restored is not None and restored.get("DbiResourceId")!=cleanup_request["resource_id"]:raise ValueError()
-   RESOURCE_OPERATIONS.proof_cleanup_admission(creation,required=cleanup_request["terminal"]["outcome"]!="proof-completed")
+   if restore_resource_store().read("restore-database",creation["request"])!=creation:raise ValueError()
   except Exception:return emit("blocked","persistence-restore-cleanup-terminal-ownership-not-confirmed",facts=facts)
+  if retained_delete is None:
+   plan_sha256="sha256:"+hashlib.sha256(RESOURCE_OPERATIONS.RESERVATIONS.canonical(cleanup_request)).hexdigest()
+   if observe_only or approved_plan!=plan_sha256:
+    return emit("blocked","persistence-restore-cleanup-approval-required",facts={**facts,"plan_sha256":plan_sha256})
  # If the database is absent its resource identity cannot own a remaining
  # policy. Only independently observed policy absence can complete cleanup.
  removed=remove_temporary_restore_identity_policy(m,ctl,observe_only,restored)
@@ -1065,9 +1069,10 @@ def diagnose_rejected(m,sid,rid,operation):
  return emit("diagnosed","persistence-restoration-verifier-rejection-reobserved",facts=facts)
 
 def main(argv=None):
- p=argparse.ArgumentParser(add_help=False);p.add_argument("--operation");p.add_argument("--operation-id");p.add_argument("--snapshot-id");p.add_argument("--record-proof-receipt",type=Path);p.add_argument("--json",action="store_true");p.add_argument("--observe-only",action="store_true");p.add_argument("--validate-arguments",action="store_true");a,u=p.parse_known_args(argv);rid=restore_id(a.snapshot_id) if isinstance(a.snapshot_id,str) else None
+ p=argparse.ArgumentParser(add_help=False);p.add_argument("--operation");p.add_argument("--operation-id");p.add_argument("--snapshot-id");p.add_argument("--record-proof-receipt",type=Path);p.add_argument("--approved-plan");p.add_argument("--json",action="store_true");p.add_argument("--observe-only",action="store_true");p.add_argument("--validate-arguments",action="store_true");a,u=p.parse_known_args(argv);rid=restore_id(a.snapshot_id) if isinstance(a.snapshot_id,str) else None
+ if a.approved_plan is not None and (a.operation!="cleanup" or re.fullmatch(r"sha256:[a-f0-9]{64}",a.approved_plan) is None):return emit("blocked","persistence-isolated-restore-arguments-invalid")
  if u or a.operation not in {"restore","verify","cleanup","diagnose-connection","diagnose-rejected"} or rid is None or (a.operation in {"restore","diagnose-connection"})!=(a.record_proof_receipt is not None) or (a.operation=="diagnose-rejected")!=(a.operation_id is not None) or (a.operation_id is not None and re.fullmatch(r"kanbien-restore-[a-f0-9]{16}",a.operation_id) is None):return emit("blocked","persistence-isolated-restore-arguments-invalid")
  if a.validate_arguments:
   print(json.dumps({"schema":"deploy/command-arguments-report/v1","verdict":"valid","findings":[],"runtime_input_contract":{"workload":"persistence-restoration-verifier-task","names":["PERSISTENCE_POSTGRES_HOST"],"observation_required":True} if a.operation in {"verify","diagnose-connection"} else None,"proof_contract": {"proof_type":"restore","operation":"isolated-restore","result_code":"KANBIEN_CORE_PERSISTENCE_RESTORED_RECORD_RETRIEVED","family":"kanbien-core-platform-persistence-restoration-verifier","deadline_workload":"persistence-restoration-verifier"} if a.operation=="verify" else None}));return 0
- m=load();return run_locked(lambda: restore(m,a.snapshot_id,rid,a.observe_only,a.record_proof_receipt) if a.operation=="restore" else verify(m,a.snapshot_id,rid,a.observe_only) if a.operation=="verify" else diagnose_connection(m,a.snapshot_id,rid,a.observe_only,a.record_proof_receipt) if a.operation=="diagnose-connection" else diagnose_rejected(m,a.snapshot_id,rid,a.operation_id) if a.operation=="diagnose-rejected" else cleanup(m,a.snapshot_id,rid,a.observe_only))
+ m=load();return run_locked(lambda: restore(m,a.snapshot_id,rid,a.observe_only,a.record_proof_receipt) if a.operation=="restore" else verify(m,a.snapshot_id,rid,a.observe_only) if a.operation=="verify" else diagnose_connection(m,a.snapshot_id,rid,a.observe_only,a.record_proof_receipt) if a.operation=="diagnose-connection" else diagnose_rejected(m,a.snapshot_id,rid,a.operation_id) if a.operation=="diagnose-rejected" else cleanup(m,a.snapshot_id,rid,a.observe_only,a.approved_plan))
 if __name__=="__main__":raise SystemExit(main())

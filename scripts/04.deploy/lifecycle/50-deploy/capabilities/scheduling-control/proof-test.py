@@ -33,7 +33,7 @@ spec.loader.exec_module(owner)
 
 def inputs():
     samples = []
-    for scope in ("one", "two"):
+    for scope in ("core-server-persistence", "entity-smoke"):
         for kind in ("idle-dispatch", "due-dispatch", "worker"):
             ordinal = len(samples)
             samples.append({"scope": scope, "kind": kind,
@@ -1032,6 +1032,21 @@ def initial_inputs():
 
 
 class CostAdmissionTests(unittest.TestCase):
+    def test_read_only_worksheet_is_not_an_admission_envelope(self):
+        args = initial_inputs()
+        worksheet = owner.cost_worksheet(**args)
+        envelope = owner.initial_cost_projection(**args)
+        self.assertEqual(worksheet["costs_usd"], envelope["costs_usd"])
+        self.assertEqual(worksheet["inputs_sha256"], envelope["inputs_sha256"])
+        self.assertEqual(worksheet["over_target_usd"], "0.000000")
+        self.assertIn("not-spending-or-activation-authority", worksheet["qualification"])
+        with self.assertRaisesRegex(owner.ProofFailure, "cost-projection-invalid"):
+            owner.admit_cost_effect(projection=worksheet, retained=[], operation_id="report",
+                started_at=args["started_at"], now=PRICE_NOW)
+        args["resources"] = None
+        with self.assertRaisesRegex(owner.ProofFailure, "resource-cost-mismatch"):
+            owner.cost_worksheet(**args)
+
     def test_exact_regional_offers_retain_identity_and_do_not_leak_subscription(self):
         facts = owner.regional_price_facts(fetch=price_fixture, now=PRICE_NOW)
         self.assertEqual(facts["storage_gb_month"]["sku"], "S32D6FQC3879C222")
@@ -1233,6 +1248,12 @@ class ResourceCostTests(unittest.TestCase):
             started_at=args["started_at"], expires_at=args["maintenance"]["expires_at"], now=late)
         with self.assertRaisesRegex(owner.ProofFailure, "cleanup-overdue"):
             owner.initial_cost_projection(**args)
+        worksheet = owner.cost_worksheet(**args)
+        self.assertEqual(worksheet["overdue_operation_ids"], ["kp-controlled"])
+        self.assertGreater(Decimal(worksheet["projected_usd"]), 0)
+        with self.assertRaisesRegex(owner.ProofFailure, "cost-projection-invalid"):
+            owner.admit_cost_effect(projection=worksheet, retained=[], operation_id="report",
+                started_at=args["started_at"], now=PRICE_NOW)
 
     def test_positive_absence_stops_growth_but_never_refunds_original_floor(self):
         for stamp, seconds in (("2026-11-27T12:30:00Z", 7200), ("2026-11-27T14:01:00Z", 7260)):
@@ -1296,6 +1317,14 @@ class ResourceCostTests(unittest.TestCase):
             else:
                 with self.assertRaisesRegex(owner.ProofFailure, "proof-budget-exceeded"):
                     owner.initial_cost_projection(**args)
+                worksheet = owner.cost_worksheet(**args)
+                self.assertGreater(Decimal(worksheet["projected_usd"]), 10)
+                self.assertEqual(Decimal(worksheet["over_target_usd"]), Decimal(worksheet["projected_usd"]) - 10)
+                # Even relabelling a report cannot bypass the existing arithmetic cap.
+                relabelled = {**worksheet, "schema": "deploy/scheduling-proof-cost-envelope/v1"}
+                with self.assertRaisesRegex(owner.ProofFailure, "proof-budget-exceeded"):
+                    owner.admit_cost_effect(projection=relabelled, retained=[], operation_id="report",
+                        started_at=start, now=owner.ADMISSION.utc(start))
 
     def test_retained_resource_charge_cannot_be_refunded_by_later_empty_census(self):
         args = initial_inputs()
@@ -1391,6 +1420,19 @@ class ObservedCostTests(unittest.TestCase):
         self.assertNotIn("never-retained", json.dumps(result))
         self.assertEqual(self.validate(result, arguments), result)
 
+    def test_each_scope_can_be_measured_alone_without_a_second_fixed_allowance(self):
+        for scope in ("core-server-persistence", "entity-smoke"):
+            provider, arguments = monthly_observation_fixture()
+            both = owner.observed_monthly_cost_projection(provider, **arguments)
+            arguments["components"] = {scope: arguments["components"][scope]}
+            selected = owner.observed_monthly_cost_projection(provider, **arguments)
+            self.assertEqual(len(selected["observed_inputs"]["runtime_windows"]), 2)
+            self.assertEqual(selected["combined_jobs"], 100000)
+            self.assertEqual(selected["ceiling_usd"], "25.00")
+            for name in ("endpoint", "alarms", "recovery_snapshots"):
+                self.assertEqual(selected["expected"]["costs_usd"][name], both["expected"]["costs_usd"][name])
+            self.assertEqual(self.validate(selected, arguments), selected)
+
     def test_retained_projection_recomputes_amounts_and_checks_original_source(self):
         provider, arguments = monthly_observation_fixture()
         result = owner.observed_monthly_cost_projection(provider, **arguments)
@@ -1404,6 +1446,21 @@ class ObservedCostTests(unittest.TestCase):
         for key, value in (("database", "foreign-db"), ("notification_topic_arn", "foreign-topic"), ("endpoint_id", "foreign-endpoint")):
             with self.subTest(key=key), self.assertRaisesRegex(owner.ProofFailure, "environment-custody-mismatch"):
                 self.validate(result, arguments, **{key: value})
+
+    def test_peer_billing_can_be_recaptured_from_its_older_original_window(self):
+        provider, arguments = monthly_observation_fixture()
+        peer = "entity-smoke"
+        def observed(service, operation, **kwargs):
+            value = provider(service, operation, **kwargs)
+            if service == "logs" and peer in kwargs["logGroupName"]:
+                for event in value["events"]:
+                    event["timestamp"] -= 3600000
+                    event["message"] = event["message"].replace("2026-11-26T12:", "2026-11-26T11:")
+            return value
+        result = owner.observed_monthly_cost_projection(observed, **arguments,
+            runtime_windows={peer: ("2026-11-26T11:00:00Z", "2026-11-26T11:15:00Z")})
+        self.assertEqual(result["observed_inputs"]["runtime_windows"][peer + ":worker"]["started_at"], "2026-11-26T11:00:00Z")
+        self.assertEqual(self.validate(result, arguments), result)
 
     def test_retained_snapshots_can_make_slower_actual_samples_unaffordable(self):
         for duration in (250, 1250):
@@ -1462,6 +1519,71 @@ class ObservedCostTests(unittest.TestCase):
             return value
         with self.assertRaisesRegex(owner.ProofFailure, "system-report-missing"):
             owner.observed_monthly_cost_projection(broken, **arguments)
+
+
+class CostPeerInventoryTests(unittest.TestCase):
+    def test_real_caller_provider_preserves_missing_and_unknown_across_module_loads(self):
+        control = owner.control_owner()
+        caller = control.module("cost_provider_caller_fixture", "scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.py")
+        self.assertIsNot(caller.Failure, control.Failure)
+        binding = caller.load_binding("kanbien-core-platform", "core-server-persistence")
+        provider = caller.Provider(binding)
+        provider.identity_checked = provider.coverage_checked = True
+        _, arguments = monthly_observation_fixture()
+        components = {binding["scope"]: arguments["components"][binding["scope"]]}
+        with tempfile.TemporaryDirectory() as directory:
+            store = control.Store(Path(directory))
+            with patch.object(caller.CLI, "invoke_json", side_effect=caller.CLI.CliFailure("aws-resource-missing", "observe")):
+                self.assertEqual(owner.cost_target_components(provider, store, binding, components)[0], components)
+            with patch.object(caller.CLI, "invoke_json", side_effect=caller.CLI.CliFailure("aws-command-timeout", "observe")):
+                with self.assertRaisesRegex(caller.Failure, "aws-command-timeout"):
+                    owner.cost_target_components(provider, store, binding, components)
+
+    def test_actual_peer_controls_determine_cost_participation_not_application_acceptance(self):
+        control = owner.control_owner()
+        _, arguments = monthly_observation_fixture()
+        for selected in ("core-server-persistence", "entity-smoke"):
+            peer = next(scope for scope in arguments["components"] if scope != selected)
+            binding = control.load_binding("kanbien-core-platform", selected)
+            components = {selected: arguments["components"][selected]}
+            own_images = {row["image_uri"] for row in components[selected].values()}
+            peer_pair = arguments["components"][peer]
+            parameters = {"Scope": peer, "TickEnabled": "false", "WorkerEnabled": "false", "SourceRevision": "a" * 40,
+                **{purpose.title() + "ImageUri": expected["image_uri"] for purpose, expected in peer_pair.items()}}
+            resources = {purpose.title() + "Version": {"ResourceType": "AWS::Lambda::Version", "PhysicalResourceId": expected["version_arn"]}
+                for purpose, expected in peer_pair.items()}
+            resources["RuntimeLogs"] = {"PhysicalResourceId": peer_pair["dispatch"]["log_group"]}
+            def provider(service, operation, **kwargs):
+                self.assertEqual((service, operation), ("cloudformation", "describe-stacks"))
+                self.assertEqual(kwargs["StackName"], control.load_binding(binding["target"], peer)["stack"])
+                return {"Stacks": [{"StackStatus": "CREATE_COMPLETE", "Parameters": [
+                    {"ParameterKey": key, "ParameterValue": value} for key, value in parameters.items()]}]}
+            with tempfile.TemporaryDirectory() as directory, \
+                    patch.object(control, "canonical_scheduling_acceptance", side_effect=AssertionError("peer acceptance read")), \
+                    patch.object(control, "observe_current", return_value={}) as wiring, \
+                    patch.object(control, "capture_phase", return_value={"readback": {"resources": resources}}) as phase, \
+                    patch.object(control, "authenticate_phase_evidence", return_value={}):
+                store = control.Store(Path(directory))
+                def missing(*_args, **_kwargs): raise control.Failure("aws-resource-missing")
+                self.assertEqual(owner.cost_target_components(missing, store, binding, components), (components, own_images))
+                def unknown(*_args, **_kwargs): raise control.Failure("aws-command-timeout")
+                with self.assertRaisesRegex(control.Failure, "aws-command-timeout"):
+                    owner.cost_target_components(unknown, store, binding, components)
+                # Disabled peer images still cost storage; its proof is not required.
+                result, images = owner.cost_target_components(provider, store, binding, components)
+                self.assertEqual(result, components)
+                self.assertEqual(images, own_images | {row["image_uri"] for row in peer_pair.values()})
+                phase.assert_not_called(); wiring.assert_called_once()
+                parameters["TickEnabled"] = "true"
+                with self.assertRaisesRegex(owner.ProofFailure, "scope-mismatch"):
+                    owner.cost_target_components(provider, store, binding, components)
+                parameters["WorkerEnabled"] = "true"
+                result, _ = owner.cost_target_components(provider, store, binding, components)
+                self.assertEqual(result, arguments["components"])
+                phase.assert_called_once()
+                foreign = copy.deepcopy(result); foreign[peer]["worker"]["image_uri"] += "foreign"
+                with self.assertRaisesRegex(owner.ProofFailure, "runtime-mismatch"):
+                    owner.cost_target_components(provider, store, binding, foreign)
 
 
 class CostEvidenceTests(unittest.TestCase):
@@ -1541,6 +1663,12 @@ class CostEvidenceTests(unittest.TestCase):
         self.source = self.patches.enter_context(patch.object(owner, "cost_capture_current_source"))
         self.observe = self.patches.enter_context(patch.object(owner, "observed_monthly_cost_projection", return_value=copy.deepcopy(self.projection)))
         self.recovery_read = self.patches.enter_context(patch.object(self.control, "recovery_acceptance_resources", side_effect=lambda *_: copy.deepcopy(self.recovery)))
+        # These custody/replay tests isolate the cost record. Actual peer
+        # inventory and independent-scope capture are tested below.
+        self.patches.enter_context(patch.object(owner, "cost_target_components", side_effect=lambda _p, _s, _b, components:
+            (components, {row["image_uri"] for pair in components.values() for row in pair.values()})))
+        self.peer_windows = owner.peer_cost_windows
+        self.patches.enter_context(patch.object(owner, "peer_cost_windows", return_value={}))
 
     def collect(self, **overrides):
         return owner.collect_cost_evidence(self.provider, self.store, self.binding, **{**self.arguments, **overrides})
@@ -1554,6 +1682,37 @@ class CostEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(owner.ProofFailure, "window-changed"):
             self.collect(started_at="2026-11-26T12:05:00Z")
         self.assertEqual(owner.read_cost_evidence(owner.cost_evidence_path(self.store, self.binding)), first)
+
+    def test_one_scope_retains_only_its_recovery_and_runtime_proof(self):
+        scope = self.binding["scope"]
+        self.intent["scopes"] = {scope: self.intent["scopes"][scope]}
+        self.arguments["components"] = {scope: self.arguments["components"][scope]}
+        self.selection["components"] = self.arguments["components"]
+        material = copy.deepcopy(self.projection["observed_inputs"])
+        material["runtime_windows"] = {key: value for key, value in material["runtime_windows"].items() if key.startswith(scope + ":")}
+        material["alarms"] = [row for row in material["alarms"] if "-" + scope + "-scheduling-" in row["name"]]
+        own_images = {row["image_uri"] for row in self.arguments["components"][scope].values()}
+        material["images"] = {key: value for key, value in material["images"].items() if key in own_images}
+        self.observe.return_value = owner.project_observed_monthly_cost(material)
+        self.recovery["intent_sha256"] = self.control.digest(self.intent)
+        self.recovery["snapshots"] = {scope: self.recovery["snapshots"][scope]}
+        self.recovery["clones"] = [row for row in self.recovery["clones"] if row["operation_id"].startswith("kp-")]
+        packet = self.collect()
+        self.assertEqual(set(packet["phases"]), {"network-create", scope})
+        self.assertEqual(set(packet["recovery_resources"]["snapshots"]), {scope})
+        self.assertEqual(owner.authenticate_cost_evidence(self.provider, self.store, self.binding, packet, **self.selection), packet)
+
+    def test_active_peer_uses_its_original_window_without_reading_acceptance(self):
+        packet = self.collect()
+        binding = {**self.binding, "scope": "entity-smoke"}
+        with patch.object(owner, "read_cost_evidence", return_value=packet), \
+                patch.object(self.control, "canonical_scheduling_acceptance", side_effect=AssertionError("read peer acceptance")):
+            windows = self.peer_windows(None, self.store, binding, packet["components"])
+            self.assertEqual(windows, {"core-server-persistence": (packet["started_at"], packet["ended_at"])})
+            changed = copy.deepcopy(packet["components"])
+            changed["core-server-persistence"]["worker"]["image_uri"] += "foreign"
+            with self.assertRaisesRegex(owner.ProofFailure, "custody-mismatch"):
+                self.peer_windows(None, self.store, binding, changed)
 
     def test_historical_replay_never_reads_current_source_store_or_provider(self):
         packet = self.collect()

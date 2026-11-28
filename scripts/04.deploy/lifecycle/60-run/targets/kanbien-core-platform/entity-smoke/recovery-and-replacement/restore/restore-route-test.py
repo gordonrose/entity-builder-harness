@@ -5,7 +5,7 @@
 #   version: 6
 #   status: draft
 #   created_on: "2026-11-09"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -720,6 +720,9 @@ def run(case, snapshot_args, S, T, canary):
         K.A.fresh_final(archives["final-read"]["operation"], captured_cleanup["required_after"], C.now())
         for name, receipt in (("snapshot", value["snapshot"]), ("restore-deployment", captured_cleanup["reader"]["deployed"]), ("restore-cleanup", captured_cleanup["receipt"])):
             archived = K.control_proof(name, receipt, collection_binding, value["cache"], value["artifact"])
+            if name == "restore-deployment":
+                assert receipt["result"]["facts"]["database_facts"]["allocated_gib"] == 20
+                assert "database_facts" not in archived["facts"], "private sizing must not widen public acceptance"
             assert K.validate_control(name, archived, collection_binding) is archived
             assert archived["custody"]["plan"] == receipt["packet"]["plan"]
             assert archived["operation_id"] == receipt["result"]["reservation"]["operation_id"]

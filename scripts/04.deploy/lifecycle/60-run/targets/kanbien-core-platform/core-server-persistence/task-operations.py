@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-15"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-persistence
 #   disciplines: [security, sre]
@@ -25,6 +25,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 
 
 def module(name, path):
@@ -47,32 +48,13 @@ class OperationFailure(Exception):
     pass
 
 
-def reserve_task_cost(request, reserve, *, required=False):
-    """The existing scheduler budget owns admission, never task execution."""
-    native_failure = None
-    def original_reserve():
-        nonlocal native_failure
-        try: return reserve()
-        except Exception as error:
-            native_failure = error
-            raise
-    try:
-        owner = module("persistence_scheduling_cost", Path(__file__).resolve().parents[4] / "50-deploy/capabilities/scheduling-control/script.py")
-        return owner.reserve_cost_admission(target=CLUSTER, scope="core-server-persistence", request=request,
-            reserve=original_reserve, task_definition_arn=request["task_definition"], required=required)
-    except (JOURNAL.JournalFailure, OperationFailure):
-        raise
-    except Exception as error:
-        if error is native_failure: raise
-        raise OperationFailure("task-cost-admission-not-confirmed") from None
-
-
-def reservation_census(root, prefix, modes, load, task_definition_arns):
+def reservation_census(root, prefix, modes, load, task_definition_arns=None):
     """Read fixed current/history originals; absence of a time is not zero cost."""
     try:
         if prefix not in {"persistence-administration", "persistence-migration", "private-persistence-verifier", "persistence-restoration-verifier"}: raise ValueError()
-        if not isinstance(task_definition_arns, (list, tuple)) or not task_definition_arns or len(set(task_definition_arns)) != len(task_definition_arns): raise ValueError()
-        if any(not isinstance(value, str) or re.fullmatch(f"arn:aws:ecs:{REGION}:{ACCOUNT}:task-definition/kanbien-core-platform-[a-z-]+:[1-9][0-9]*", value) is None for value in task_definition_arns): raise ValueError()
+        if task_definition_arns is not None:
+            if not isinstance(task_definition_arns, (list, tuple)) or not task_definition_arns or len(set(task_definition_arns)) != len(task_definition_arns): raise ValueError()
+            if any(not isinstance(value, str) or re.fullmatch(f"arn:aws:ecs:{REGION}:{ACCOUNT}:task-definition/kanbien-core-platform-[a-z-]+:[1-9][0-9]*", value) is None for value in task_definition_arns): raise ValueError()
         git = subprocess.run(["git", "-C", str(root), "rev-parse", "--absolute-git-dir"], check=True, capture_output=True, text=True).stdout.strip()
         directory = Path(git) / prefix
         if any(path.is_symlink() for path in (directory, *directory.parents)): raise ValueError()
@@ -93,8 +75,8 @@ def reservation_census(root, prefix, modes, load, task_definition_arns):
             if identity in originals and originals[identity] != value: raise ValueError()
             originals[identity] = value
         return [{"operation_id": value["operation_id"], "task_definition_arn": value["request"]["task_definition"],
-            "reserved_at": None, "request_sha256": hashlib.sha256(JOURNAL.canonical(value["request"])).hexdigest(), "task_arn": value["task_arn"]}
-            for _, value in sorted(originals.items()) if value["request"]["task_definition"] in task_definition_arns]
+            "reserved_at": value.get("reserved_at"), "request_sha256": hashlib.sha256(JOURNAL.canonical(value["request"])).hexdigest(), "task_arn": value["task_arn"]}
+            for _, value in sorted(originals.items()) if task_definition_arns is None or value["request"]["task_definition"] in task_definition_arns]
     except Exception:
         raise OperationFailure("reservation-census-not-confirmed") from None
 
@@ -115,7 +97,7 @@ class BoundOperation:
         directory = JOURNAL.directory(git, self.prefix)
         return directory / (mode + ".json"), directory / (mode + ".lock")
 
-    def reservation_census(self, task_definition_arns):
+    def reservation_census(self, task_definition_arns=None):
         return reservation_census(self.root, self.prefix, self.results, self.load, task_definition_arns)
 
     def validate_request(self, request, mode):
@@ -150,7 +132,10 @@ class BoundOperation:
         try:
             value = JOURNAL.read(path) if document is None else document
             fields = {"schema", "mode", "operation_id", "predecessor", "request", "task_arn", "proof_receipt", "proof_sha256", "integrity"}
-            if not isinstance(value, dict) or set(value) != fields or value["schema"] != self.schema or value["mode"] != mode: raise ValueError()
+            if not isinstance(value, dict) or set(value) not in (fields, fields | {"reserved_at"}) or value["schema"] != self.schema or value["mode"] != mode: raise ValueError()
+            if "reserved_at" in value:
+                stamp = datetime.fromisoformat(value["reserved_at"])
+                if stamp.tzinfo is None or stamp.utcoffset() != timezone.utc.utcoffset(stamp): raise ValueError()
             if not isinstance(value["operation_id"], str) or re.fullmatch(r"kp-[a-f0-9]{32}", value["operation_id"]) is None: raise ValueError()
             if value["predecessor"] is not None and (not isinstance(value["predecessor"], str) or re.fullmatch(r"kp-[a-f0-9]{32}", value["predecessor"]) is None): raise ValueError()
             request = value["request"]
@@ -275,8 +260,7 @@ class BoundOperation:
                 def reserve():
                     return JOURNAL.reserve(path, descriptor, value, schema=self.schema, marker=self.marker, mode=mode,
                         request=request, new_operation=new_operation, expected=None if expected_operation == "none" else expected_operation, completed=completed)
-                cost_required = scheduled or self.proof_type == "administration" and mode in {*self.receipts.SCHEDULING_STATE.RESULTS, self.receipts.SCHEDULING_STATE.PREFIX_OPERATION}
-                value, fresh = reserve_task_cost(request, reserve, required=cost_required) if fresh_requested else reserve()
+                value, fresh = reserve()
                 if not fresh: return self.observe(value, path, wait=False)
                 self.report("pending", self.prefix + "-submission-prepared", facts={"operation_id": value["operation_id"]}, stream=sys.stderr)
                 sys.stderr.flush()

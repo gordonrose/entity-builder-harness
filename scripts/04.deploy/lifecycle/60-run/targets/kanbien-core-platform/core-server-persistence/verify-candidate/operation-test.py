@@ -152,15 +152,14 @@ class OperationTests(unittest.TestCase):
   self.assertEqual(first['facts']['operation_id'],second['facts']['operation_id']);self.assertEqual(len(f.runs()),1)
   self.assertEqual(f.data()['durable_before_submission'],[True])
   self.assertFalse(intent.exists())
- def test_malformed_existing_cost_intent_blocks_before_native_reservation(self):
+ def test_malformed_cost_intent_is_not_a_task_execution_dependency(self):
   f=self.fixture();intent=f.root/'.git/scheduling-control/kanbien-core-platform-cost-intent.json'
   intent.parent.mkdir();original='{"schema":"malformed","private":"PRIVATE_VERIFIER_LOG_CANARY"}'
   intent.write_text(original)
-  blocked=self.invoke(f,verdict='blocked')
-  self.assertEqual(blocked['findings'],[{'code':'private-persistence-verifier-task-cost-admission-not-confirmed'}])
-  self.assertFalse(f.state_path().exists());self.assertEqual(f.runs(),[])
+  observed=self.invoke(f,verdict='uncertain')
+  self.assertTrue(f.state_path().exists());self.assertEqual(len(f.runs()),1)
   self.assertEqual(intent.read_text(),original);self.assertEqual(list(intent.parent.glob('cost-*.admission.json')),[])
-  self.assertNotIn('PRIVATE_VERIFIER_LOG_CANARY',json.dumps(blocked))
+  self.assertNotIn('PRIVATE_VERIFIER_LOG_CANARY',json.dumps(observed))
  def test_explicit_initial_none_is_idempotent_and_checks_predecessor(self):
   f=self.fixture();f.update(submission='normal',status='STOPPED')
   first=self.invoke(f,'--new-operation','--expected-operation','none',verdict='accepted')

@@ -86,6 +86,35 @@ duration limits. After proof, use the existing cost collector and actual origina
 operation records; include all work and report any target miss. The measured
 US$25 monthly gate still applies before leaving either scheduler enabled.
 
+Ordinary database tasks, snapshots and restores use native reservation and
+reconciliation, never scheduler financial approval. Native creation/deletion
+and retained technical observations feed reporting afterward. Cleanup uses the
+approved native ownership/terminal-state route, not cost-file membership. Cost
+collection may report an overrun or incomplete evidence; neither is an acceptance
+pass and neither authorizes replay. Scheduler-owned cloud-effect admission and
+the final monthly gate remain financial boundaries; the database path has no
+equivalent advance monetary cap.
+
+For a conservative worksheet without preparing any budget, use the existing
+scheduling controller with `--operation report-cost --cost-selections <selection.json>
+--expires-at <original-window-end>`, plus its target/scope arguments. The
+selection format is the same as `prepare-cost`; the already retained original
+network observation anchors the window. Missing network evidence is reported,
+not captured as a reporting side effect. This route only reads provider/native records and prints a
+`deploy/scheduling-proof-cost-worksheet/v1` result. It reports the amount above
+US$10 and overdue resource identities; missing observations still fail explicitly,
+never become a zero estimate. It retains no phase evidence, budget, lock or
+spending approval. This conservative worksheet is not a measured bill or monthly
+acceptance evidence. `prepare-cost`, scheduler-owned spending admission,
+`capture-cost` and the US$25 monthly activation gate retain their existing rules.
+
+Core's existing restore command exposes the native cleanup request digest with
+`--operation cleanup --observe-only`. A fresh native deletion requires that
+reviewed digest through `--approved-plan sha256:<digest>`. A changed creation,
+incarnation, terminal task set or retained technical facts changes the digest.
+An already reserved deletion reconciles only its original; no new approval can
+repeat it. Entity retains its existing exact-plan execution route.
+
 ## Create disabled resources
 
 1. Resolve any retained execution before refreshing mutable live inputs. An
@@ -145,11 +174,33 @@ Retain this source-bound proof with the existing scheduler acceptance material,
 not in a new alert journal. Missing human confirmation remains incomplete proof.
 
 Leaving the scheduler enabled requires the existing canonical acceptance owner
-to validate all actual runtime cases, independent baseline/Entity scope identity,
+to validate the selected scope's actual runtime cases and exact scope identity,
 failure recovery, alarms and a measured combined monthly projection within
 US$25 at 100,000 jobs. Include 31 days, both endpoint zones, all eight alarms and
 measured initialization/retries plus priced database/network/storage extras.
 Timeout and concurrency settings alone are not a cost forecast.
+
+Each scope prepares its own existing cost-intent record and retains its own
+cost report and acceptance reference. Core enablement requires Core acceptance;
+Entity enablement requires Entity acceptance. Neither requires the other
+application's acceptance, recovery exercise or deployment. Existing records are
+immutable: do not rewrite or migrate an earlier combined record in place.
+
+Scope independence does not create a second spending allowance. Keep one target
+clock, expiry and existing reservation lock. Include all retained participating
+task/resource costs and image allowances in each later financial admission.
+For the monthly report, positively establish whether the peer stack is absent,
+disabled or enabled; an unknown read blocks capture. Include deployed peer images
+even when disabled. For an enabled peer, authenticate its actual immutable
+runtime and reuse its original measured interval through the existing cost
+reader, recapturing AWS billing/log observations rather than rerunning its jobs
+or requiring its acceptance. Missing peer cost evidence blocks a combined quote.
+Retain the conservative two-scope fixed allowance, count the shared endpoint
+once, and apply US$25 to 100,000 combined jobs, not to each scope separately.
+Before activation recheck actual peer controls/images, selected acceptance,
+database, recovery ownership, notification route and report freshness. A changed
+peer inventory invalidates the quote; it is not permission to replace an
+original report or replay an uncertain operation.
 
 Keep unknown original operations, partial resources and evidence intact. Any
 repair outside the declared control/fault restoration paths needs its owning

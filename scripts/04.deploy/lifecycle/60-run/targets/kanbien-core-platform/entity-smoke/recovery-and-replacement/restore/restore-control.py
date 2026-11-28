@@ -5,7 +5,7 @@
 #   version: 2
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -202,7 +202,10 @@ def observe_restore(provider, store, binding, parameters, change_set_arn, stack_
     require(digest({"resource_id": database["DbiResourceId"], "database": database["DBName"], "schema": "entity_smoke"}) != binding["dependency_incarnation_sha256"], "restore-database-not-isolated")
     own_tags = provider("rds", "list-tags-for-resource", ResourceName=database.get("DBInstanceArn"))
     exact_tags(own_tags.get("TagList") if isinstance(own_tags, dict) else None, binding)
-    return {"status": "completed", "reservation": execution, "facts": {"stack_arn": value["StackId"], "database_identifier": identifier, "restored_resource_id": database["DbiResourceId"], "engine_version": database["EngineVersion"], "resources": resources, "resources_sha256": digest(resources)}}
+    facts = {"stack_arn": value["StackId"], "database_identifier": identifier, "restored_resource_id": database["DbiResourceId"], "engine_version": database["EngineVersion"], "resources": resources, "resources_sha256": digest(resources)}
+    observed = RESOURCE.SNAPSHOTS.database_facts(database)
+    if observed is not None: facts["database_facts"] = observed
+    return {"status": "completed", "reservation": execution, "facts": facts}
 
 
 def execute_restore(provider, store, binding, parameters, change_set_arn, stack_arn):
@@ -222,9 +225,13 @@ def execute_restore(provider, store, binding, parameters, change_set_arn, stack_
             arguments={"StackName": stack_arn, "ChangeSetName": change_set_arn}, precondition=precondition,
             observe=lambda execution: observe_restore(provider, store, binding, parameters, change_set_arn, stack_arn),
             passthrough=(RESOURCE.SubmissionNotStarted,),
-            reserve=lambda: RESOURCE.reserve_resource_cost(store, "execute-restore", intent))
+            reserve=lambda: store.reserve("execute-restore", intent))
     except CHANGES.ChangeSetFailure:
         raise RESOURCE.ResourceFailure("restore-execution-uncertain-reconcile-only") from None
+
+
+def scheduling_resource_facts(original):
+    return RESOURCE.scheduling_resource_facts(original)
 
 
 def validate_reader(provider, binding, parameters, resources, database, reservation, receipt, *, historical=False):
@@ -270,7 +277,8 @@ def cleanup_resources(binding, parameters, deployment):
     stack_name, _, identifier = parameters_for(binding, parameters)
     # Existing retained restore receipts predate engine_version. Cleanup still
     # requires their exact owned resources and successful reader; never rewrite them.
-    require(isinstance(deployment, dict) and set(deployment) in ({"stack_arn", "database_identifier", "restored_resource_id", "resources", "resources_sha256"}, {"stack_arn", "database_identifier", "restored_resource_id", "engine_version", "resources", "resources_sha256"}) and deployment["database_identifier"] == identifier and deployment["resources_sha256"] == digest(deployment["resources"]), "restore-cleanup-deployment-not-confirmed")
+    fields = {"stack_arn", "database_identifier", "restored_resource_id", "resources", "resources_sha256"}
+    require(isinstance(deployment, dict) and set(deployment) in (fields, fields | {"engine_version"}, fields | {"database_facts"}, fields | {"engine_version", "database_facts"}) and deployment["database_identifier"] == identifier and deployment["resources_sha256"] == digest(deployment["resources"]), "restore-cleanup-deployment-not-confirmed")
     resources = deployment["resources"]
     require(isinstance(resources, dict) and set(resources) == set(RESOURCE_TYPES) and all(isinstance(value, dict) and set(value) == {"type", "physical_id"} and value["type"] == RESOURCE_TYPES[key] and isinstance(value["physical_id"], str) and value["physical_id"] for key, value in resources.items()) and resources["RestoredDatabase"]["physical_id"] == identifier and identifier != RESOURCE.SOURCE_DATABASE, "restore-cleanup-ownership-not-confirmed")
     for logical in ("RestoreDatabaseSecurityGroup", "RestoreReaderSecurityGroup"):
@@ -290,6 +298,7 @@ def cleanup_identity(binding, parameters, deployment, reader_reservation, reader
     except RESOURCE.EVIDENCE.EvidenceFailure: raise RESOURCE.ResourceFailure("restore-reader-receipt-not-confirmed") from None
     require(retained["workload"] == "restore-reader" and retained["operation"] == "restore-read" and retained["source_revision"] == binding["source_revision"] and retained["image_digest"] == binding["image_digest"] and retained["result"].get("record_digest") == binding["record_digest"] and retained["task"]["definition"] == resources["RestoreReaderTaskDefinition"]["physical_id"], "restore-reader-identity-not-confirmed")
     intent = {"binding": binding, "stack_arn": deployment["stack_arn"], "restored_resource_id": deployment["restored_resource_id"], "resources_sha256": deployment["resources_sha256"], "reader_task_arn": retained["task"]["arn"], "reader_receipt_sha256": digest(retained)}
+    if "database_facts" in deployment: intent["database_facts"] = deployment["database_facts"]
     return stack_name, identifier, resources, intent, retained
 
 
@@ -319,6 +328,7 @@ def failed_cleanup_identity(provider, binding, parameters, deployment, reservati
         "restore-failed-reader-evidence-changed")
     intent = {"binding": binding, "stack_arn": deployment["stack_arn"], "restored_resource_id": deployment["restored_resource_id"],
         "resources_sha256": deployment["resources_sha256"], "reader_task_arn": evidence["terminal"]["task_arn"], "reader_receipt_sha256": digest(evidence)}
+    if "database_facts" in deployment: intent["database_facts"] = deployment["database_facts"]
     return stack_name, identifier, resources, intent
 
 
@@ -386,7 +396,7 @@ def cleanup_restore(provider, store, binding, parameters, deployment, reader_res
 def cleanup_failed_restore(provider, store, binding, parameters, deployment, reader_reservation, evidence):
     """Delete only a positively owned clone after authenticated terminal failure."""
     stack_name, identifier, resources, intent = failed_cleanup_identity(provider, binding, parameters, deployment, reader_reservation, evidence)
-    RESOURCE.resource_cleanup_admission(store, binding, deployment["stack_arn"], required=True)
+    RESOURCE.resource_cleanup_admission(store, binding, deployment["stack_arn"])
     previous = store.read("delete-failed-restore", intent)
     RESOURCE.require_other_tasks_terminal(provider)
     if previous is None:

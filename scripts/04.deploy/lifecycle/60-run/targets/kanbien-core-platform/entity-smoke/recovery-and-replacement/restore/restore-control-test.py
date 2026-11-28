@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -28,7 +28,6 @@ SPEC = importlib.util.spec_from_file_location("entity_smoke_restore_control_test
 M = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M)
 R = M.RESOURCE
-R.reserve_resource_cost = lambda store, phase, request: store.reserve(phase, request)
 CANARY = "credential-row-provider-canary"
 BINDING = {"source_revision": "a" * 40, "image_digest": "sha256:" + "b" * 64, "configuration_contract_sha256": "sha256:" + "c" * 64,
            "permission_contract_sha256": "sha256:" + "d" * 64, "dependency_incarnation_sha256": "sha256:" + "e" * 64,
@@ -99,7 +98,7 @@ class Provider:
             if self.deleted:
                 if self.unknown_absence: raise OSError(CANARY)
                 raise R.ResourceMissing()
-            return {"DBInstances": [{"DBInstanceIdentifier": DATABASE, "DbiResourceId": "db-RESTOREDABCDEFGHIJKLMNOP", "DBInstanceArn": "arn:aws:rds:eu-west-1:337159794548:db:" + DATABASE, "DBInstanceStatus": "available", "StorageEncrypted": True, "PubliclyAccessible": False, "IAMDatabaseAuthenticationEnabled": True, "DeletionProtection": False, "Engine": "postgres", "EngineVersion": "18.3", "DBName": PARAMETERS["RestoredDatabaseName"], "Endpoint": {"Address": "restored-provider-canary.internal"}}]}
+            return {"DBInstances": [{"DBInstanceIdentifier": DATABASE, "DbiResourceId": "db-RESTOREDABCDEFGHIJKLMNOP", "DBInstanceArn": "arn:aws:rds:eu-west-1:337159794548:db:" + DATABASE, "DBInstanceStatus": "available", "StorageEncrypted": True, "PubliclyAccessible": False, "IAMDatabaseAuthenticationEnabled": True, "DeletionProtection": False, "Engine": "postgres", "EngineVersion": "18.3", "DBName": PARAMETERS["RestoredDatabaseName"], "DBInstanceClass": "db.t4g.micro", "AllocatedStorage": 20, "BackupRetentionPeriod": 0, "EnabledCloudwatchLogsExports": ["postgresql"], "Endpoint": {"Address": "restored-provider-canary.internal"}}]}
         if operation == "list-tags-for-resource": return {"TagList": [{"Key": key, "Value": value} for key, value in M.tags(BINDING).items()]}
         if operation == "describe-tasks":
             assert parameters["tasks"] == [self.task["taskArn"]]
@@ -278,13 +277,8 @@ def run():
         forged = copy.deepcopy(evidence); forged["terminal"]["exit_code"] = 2
         fails(lambda: M.cleanup_failed_restore(provider, owner, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, forged), "restore-failed-reader-evidence-changed")
         assert not any(op == "delete-stack" for _, op, _ in provider.calls)
-        # Cost admission is independently tested by its owner; this controlled
-        # provider branch supplies it only after proving it is mandatory.
-        admission = R.resource_cleanup_admission
-        fails(lambda: M.cleanup_failed_restore(provider, owner, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, evidence), "resource-cleanup-cost-admission-not-confirmed")
-        def admitted(store, binding, stack_arn, *, required=False):
-            assert required is True and binding == BINDING and stack_arn == STACK_ARN
-        R.resource_cleanup_admission = admitted
+        assert R.resource_cleanup_admission(owner, BINDING, STACK_ARN)["phase"] == "execute-restore"
+        fails(lambda: R.resource_cleanup_admission(owner, {**BINDING, "source_revision": "0"*40}, STACK_ARN), "resource-cleanup-original-required")
         provider.lost = "delete-stack"
         call = lambda: M.cleanup_failed_restore(provider, owner, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, evidence)
         fails(call, "restore-cleanup-submission-uncertain-reconcile-only")
@@ -294,8 +288,9 @@ def run():
         assert sum(op == "delete-stack" for _, op, _ in provider.calls) == 1
         intent = M.failed_cleanup_identity(provider, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, evidence)[3]
         assert owner.read("delete-failed-restore", intent) is not None and owner.read("delete-restore", intent) is None
+        assert owner.read("delete-failed-restore", intent)["request"]["database_facts"]["allocated_gib"] == 20
+        assert "restored-provider-canary.internal" not in json.dumps(intent)
         assert M.observe_failed_cleanup(provider, owner, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, evidence)["facts"]["absence_observed"] is True
-        R.resource_cleanup_admission = admission
         fails(lambda: M.observe_cleanup(provider, owner, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation, provider.reader_receipt), "restore-cleanup-journal-required")
         provider.task["lastStatus"] = "RUNNING"
         fails(lambda: M.failed_reader(provider, BINDING, PARAMETERS, deployment["facts"], provider.reader_reservation), "restore-failed-reader-terminal-required")

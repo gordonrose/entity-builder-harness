@@ -19,6 +19,460 @@ used_by:
 
 ## Current task and authority
 
+### Cost decoupling: approved local implementation (2026-11-28)
+
+21:05UTC local checkpoint authority: the user's "approved - continue" authorizes
+review/staging and one local task checkpoint for this existing30-path change,
+plus governed session bookkeeping; no merge, push, publication, packaging or AWS
+operation. Scoped source self-review found no blocking issue in native execution/
+cleanup, legacy readers, retained sizing, independent scope acceptance/shared
+limits or read-only reporting. Existing script owners, roles, declared effects
+and selection lanes remain; no new script admission or new check is introduced.
+Reuse unchanged29-entry integration evidence. Finish normal preparation, compare
+the exact staged scope, and require the existing commit gate before committing.
+Use one10-minute local review/commit assessment starting21:03UTC; no source edits
+or broad test restart are part of this increment. No new ADR: this corrects the
+established ownership/design, with rationale retained at the existing owners.
+
+20:47UTC final affected-integration checkpoint: the user approved a further
+10-minute window for the existing run; no restart or additional work was added.
+The run is now terminal and PASSED, with0findings and
+`complete-declared-impact` local coverage: all29required entries passed,
+21executed and8matching-input results reused. There are no pending required
+local check IDs. Report:
+`.cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json`.
+The integration invocation took1120.048seconds (18m40s), including1011.381seconds
+of commands; total time from the first20:26:19UTC invocation through the terminal
+report was approximately21m15s including earlier planning/preparation. The
+15-minute assessment was exceeded and explicitly reported, not reset. Largest
+executed owners: credential-route207.905s, persistence-composition205.191s,
+acceptance-route-regression120.732s and ordinary-update-regression97.204s.
+The long Entity task-route result was safely reused. Current runtime identity
+changes invalidated some older results even where source was unchanged.
+
+The5retained checks and17package/live/acceptance obligations remain deferred,
+not passed. This establishes the complete declared affected LOCAL selection,
+not pinned-candidate CI promotion eligibility, published image qualification or
+automatic AWS execution. Existing30modified paths and HEADa83abf7e remain intact;
+no new source/test/check files, source changes during this verification increment,
+AGENTS edit, commit, publication, packaging or AWS operation. Only this existing
+plan and session log record the verification result. All task processes terminal.
+Next: review the existing diff and obtain commit/publication authority before
+delivery; the original live scheduler proof remains unproved.
+
+20:41UTC assessment: full affected local integration is still incomplete;
+17of29required entries passed (13executed,4reused), none failed. Persistence
+composition is the current in-flight check, with12entries unfinished. The
+initial15-minute window included impact planning and preparation. Asked for one
+further10-minute window for the same existing run; no new verification command,
+runtime edit, package, publication, commit or AWS action was added. Do not call
+this a passed integration result while its terminal report is absent.
+
+20:26UTC next-step authority: user approved completing affected local integration
+for the existing30-path dirty tree. No implementation, commit, publication,
+package or AWS authority is added. Read-only full-impact planning found0findings
+and29required local entries (including two scope-specific acceptance-route
+entries), with5retained checks and17later-stage obligations. Use the existing
+selector, normal preparation and matching-input cache; do not widen to retained
+hygiene or mislabel deferred live proof. Assess once at20:41UTC (15minutes from
+this increment's first verification invocation). If unfinished, name pending
+checks and agree continuation rather than silently expanding the time budget.
+No source edits during the final run; record its actual result and coverage.
+
+20:05UTC final worksheet checkpoint: the explicitly approved local option is
+implemented and verified. `report-cost` shares existing original-selection,
+native census and conservative arithmetic without preparing a budget. It requires
+already retained network evidence and reauthenticates it without retention.
+Its distinct worksheet schema exposes over-target USD and overdue identities;
+missing inputs remain finite failures, never zero. No spending/cleanup/activation
+authority is produced. Existing preparation rejects over-budget or overdue inputs,
+scheduler admission rejects worksheet schemas, and measured monthly gates remain
+unchanged. The actual CLI fixtures cover both scopes, no prior budget, existing
+shared budgets, over/under target, missing evidence/selection and no filesystem
+or provider mutation. Existing79proof tests include unchanged monthly gates.
+
+Registered focused report:
+`.cache/test-runs/20261128T200445Z-a1489c3da9bf413f8449f179f7f311a7/report.json`.
+All4selected checks passed, zero findings: scheduling provider, runtime proof and
+acceptance executed; unchanged diagnostic-catalog-readers evidence was revalidated
+and reused. Elapsed36.948seconds; commands22.109seconds. Preparation, exact-source
+partial self-reviews and whitespace checks pass. Connected implementation and
+focused proof fit the15-minute assessment; broader integration remains pending
+before promotion, and no live proof is claimed. This increment touches8existing
+files within the preceding30-path dirty tree; added0, removed0, moved0. No new
+runner/check IDs/registry/recurring obligation, AGENTS edits, AWS operations,
+packages, commits or pushes. Earlier native execution results remain historical
+evidence, not newly rerun whole-repository integration. No processes remain active.
+
+19:57UTC authority update: the user approved a separate read-only worksheet
+option, preserving every spending gate. Reuse the controller's read-only intent
+input collection and the existing cost arithmetic; do not retain a budget from
+the reporting route. Existing files only: controller/proof and their tests,
+owning deployment workflow, source reviews and this plan/session log. The
+worksheet has a distinct schema, displays over-target/overdue amounts and rejects
+missing observations instead of reporting zero. Preparation and scheduler effect
+admission must still reject these conditions; monthly acceptance is untouched.
+One15-minute connected implementation assessment, then a focused registered
+scheduler pass; reuse unchanged native execution evidence. No AWS, AGENTS, new
+files/check identities, commits or publications. Earlier pending-approval notes
+below describe historical checkpoints, not the current authority.
+
+Historical local checkpoint19:40UTC: execution/cleanup decoupling is implemented;
+the separate overrun worksheet remains approval-blocked, not complete. All nine
+requested registered local checks passed with zero findings. Eight-check report:
+`.cache/test-runs/20261128T193245Z-43e6e603f7d541b0a8ba35f0d10c0354/report.json`;
+elapsed443.739seconds, command execution385.579seconds. Separate Entity task-route
+report: `.cache/test-runs/20261128T194033Z-34db37e8cd8f4f15b2062ba2bf74e774/report.json`;
+elapsed833.636seconds, command execution823.291seconds. Both runs executed their
+checks on frozen source; no trusted prior result was reused. The longer run fits
+its15-minute assessment window; earlier exploratory source-changed runs are not
+substitutes for these registered results. Actual CLI exploratory probes also
+confirmed forwarding the exact cleanup approval and rejecting malformed or
+wrong-operation approval before provider setup. Preparation, source-matched
+partial reviews and final whitespace checks pass. Full affected integration is
+still pending before promotion; its read-only impact plan had zero findings,
+not zero obligations. Package/live stages were not executed. Every task process
+is terminal; there is no background continuation or live proof claim.
+
+Growth/cost: existing source files only; added0, removed0, moved0. No new check
+IDs, runner, registry, recurring review or automatic verification trigger. The
+existing financial wrappers and obsolete cleanup membership entrypoints were
+removed; the shared technical-fact validator and existing private observations
+were extended. Current dirty tree has30existing paths, including preceding
+independent-acceptance work; no new files, AGENTS edits, AWS actions, commits,
+publications or pushes. Do not discard preceding changes. Further worksheet
+implementation awaits the explicit user choice; do not silently weaken
+prepare-cost, scheduler-owned admission or monthly activation limits.
+
+Implementation authority update: the user subsequently approved both changes
+and local implementation. No AWS, AGENTS, publication, commit or push authority
+is added. First connected task/report feedback window starts at18:53UTC, with
+the planned15-minute assessment. Preserve the preceding independent-acceptance
+diff. Diagnostic predicates: malformed/missing original remains the native
+metadata/request failure; unknown submission remains reconcile-only; timestamp
+must be aware UTC and integrity-covered; missing attribution remains cost census
+uncertainty, never zero. Preserve source/grant/network/submission authorization,
+task identity checks and actual CLI error mapping. Financial approval failure is
+retired only at database task callers; scheduler-owned effect admission remains.
+Existing native/task and scheduler tests below own these assertions. No new
+diagnostic catalogue or public runtime contract is introduced.
+
+19:18UTC checkpoint: the real native task-to-report handoff passed before the
+first15-minute assessment. Core task operations30tests, verifier20tests,
+restoration28tests and Entity task/resource/restore controls passed exploratory
+feedback; the Core cleanup approval addition is receiving its final focused
+feedback. Resource-to-report proof now reconstructs a deleted clone from the
+actual retained native deletion and absence records, with no financial file.
+The existing shared `snapshots.py` is the15th production owner: its small safe
+technical-fact projection/validator is reused by both scopes instead of copied.
+No new source files or verification identities are added. Core's native cleanup
+request was not previously exposed for explicit approval: the same controller
+now returns its exact digest on observation and requires `--approved-plan` before
+a fresh deletion. Existing deletion originals remain reconcile-only. Entity
+keeps its existing plan/gate approval. Only finite safe factual fields persist.
+
+Self-review: parent/source review, not an independent agent review. Existing
+Python owners retain their roles; the public TS/index standard requires no
+module/index rewrite for this bounded removal. New journal fields are integrity
+covered; strict old/new readers preserve immutable history. Native resource facts
+are request-digest covered and incarnation bound. Wrong digest/incarnation,
+active/unknown dependents, loss after submission and old receipts remain negative
+fixture cases. Scheduler phase/source/database validation and financial gates
+are preserved. Native cost wrappers and their obsolete cleanup membership
+function are retired; historical cost companions remain read-only report inputs.
+
+Connected consumer correction: the existing Entity acceptance-route projection
+is the16th production owner. Its strict reader caught private sizing entering the
+public summary; one projection removal keeps the original acceptance format,
+while original receipt hashing still binds the retained facts. The connected
+restore fixture now asserts both retained sizing and absence from public facts.
+The second feedback window exceeded15minutes while resolving this consumer and
+Core's missing exact-plan check; no unrelated work or cloud action was added.
+Freeze current implementation inputs for one final focused registered pass and
+one15-minute impact assessment. Overrun worksheet remains the explicit pending
+decision; do not claim that portion complete or weaken scheduler preparation.
+
+Reporting limitation: auto-review rejected two proposals that would allow the
+existing budget preparation to retain over-budget worksheets. Neither patch was
+applied; initial projection, prepare-cost, scheduler admission and final monthly
+gates remain unchanged. The separate read-only worksheet option requires the
+explicit pending user choice. Continue independent local proof, not a workaround
+around that rejection. Broad integration and the original live proof remain
+unproved. Next verification window: one stable registered focused/impact pass,
+15-minute assessment, reusing unchanged inputs rather than repeating aggregates.
+
+Historical design authority: the preceding "proceed" authorized resolving the six review questions and
+updating this existing plan only. No implementation, AGENTS edit, new file,
+commit, publication or AWS operation is authorized by this design increment.
+The preceding independent-acceptance changes remain uncommitted and preserved.
+This section supersedes its "next separate decision" wording below: live network
+admission is still unresolved, but the current task is this simplification design.
+
+Outcome: ordinary PostgreSQL/Entity execution uses its existing native operation
+journal, ownership checks and execution limits, without calling scheduler cost
+admission. Reporting subsequently reads those originals. Removing unconditional
+fresh recovery copies is a different proposal and is NOT part of this change.
+Do not change scheduler runtime, images, infrastructure, calendar/DST behaviour,
+the two approved scopes, accepted backup retention or numerical spending limits.
+
+#### Six review decisions
+
+1. **Cleanup authority must become nonfinancial, not disappear.** The current
+   [recovery rule](../../../aws/standards/operational-realization-applicability.md#scheduler-proof-only-recovery-resources)
+   explicitly requires an original scheduling cost reservation. Proposed
+   replacement: the existing approved concrete cleanup plan must bind the exact
+   native creation operation ID/request digest, authorized proof interval and
+   scope, source database incarnation, and observed disposable resource
+   incarnation/full resource set. Entity also binds its existing proof label,
+   source/image/dependency identity and restore execution. Core binds its native
+   snapshot/restore lineage and retained record-proof digest where applicable.
+   Creation must belong to this approved proof, not merely have a familiar tag,
+   name, recent timestamp or an old reservation. Keep successful/terminal-failure
+   evidence, no unresolved dependents, one reserved deletion, reconciliation after
+   a lost response, positive absence and accepted-snapshot protection. These are
+   already owned by native restore/cleanup paths; extend their existing plan
+   binding only where necessary. Do not invent another cleanup registry.
+   **Approval is required to replace the current rule before changing its guard.**
+   If a concrete resource cannot satisfy this predicate, its deletion stays
+   blocked; do not adopt it through a new label or a manufactured cost record.
+
+2. **Discovery must not depend on cost records or current task versions.** Core
+   `task-operations.py:reservation_census` currently returns `reserved_at: None`;
+   the shared `task_journal.py:reserve` does not write a timestamp. Both native
+   task readers filter by caller-supplied definition revisions. Add `reserved_at`
+   to NEW Core journal originals and their three existing strict readers; keep
+   legacy records readable without rewriting their bytes or integrity hash.
+   Make native census enumerate the existing bounded, fixed-owner current/history
+   namespaces, returning each actual definition and validated request identity.
+   Entity retains its existing timestamp and initial/release proof namespaces.
+   The report—not execution—selects the authorized target/scope/proof interval
+   and checks source/database bindings from original plans/receipts. Include
+   replacement revisions discovered there; inspect their actual immutable task
+   definitions for pricing. A timestamp alone is not proof ownership. Charge
+   attributable uncertain submissions conservatively even without a task ARN;
+   never use task success as the census filter. Ambiguous attribution must be
+   identified as incomplete, not silently omitted or charged to an unrelated
+   proof. No new baseline ledger or mandatory cost-preparation step before tasks.
+
+3. **Preserve facts before resources disappear, using native evidence.** Current
+   `recovery_descriptor` reads a live change set/template and source snapshot;
+   `recovery_cost_rows` then relies on the admission companion's saved descriptor.
+   Native Entity snapshot/deployment facts and Core cleanup receipts currently
+   do not retain all pricing inputs. Extend their EXISTING observation/receipt
+   payloads and readers with operation/request identity, actual allocated storage,
+   class, backup/log settings, and observation time; retain Entity template and
+   parameter identity through its existing approved plan. Capture technical facts
+   during existing create/restore/cleanup observations, including terminal failure
+   cleanup where creation never completed. This is provider evidence, not a price
+   calculation, cost permission or separate reporting engine. The later report
+   joins those facts to original creation/deletion and positive absence records;
+   it must not require a deleted change set/snapshot to remain queryable. Missing
+   historical facts produce an explicit incomplete/conservative report, not zero
+   cost, inferred absence or blocked otherwise-safe cleanup. A partially created
+   resource with unprovable ownership remains a native safety blocker.
+
+4. **Keep nonfinancial scheduler validation.** Entity
+   `task-steps.py:validate_scheduling_control_phase` validates actual phase,
+   source and database incarnation. Keep it and its legitimate scheduler module
+   dependency. Tests should disable the financial admission functions, not ban
+   every import of the scheduling controller. Native errors must keep their
+   original finite diagnostic mapping; remove cost-only failure branches only
+   after their producers/callers are removed. Retain `CostAdmittedStore` and
+   admission helpers still used for scheduler-owned cloud effects; delete only
+   the obsolete database adapter functions and their now-unused arguments.
+
+5. **Resume existing originals; do not migrate their identity.** New writers add
+   factual fields; readers accept the explicit old and new shapes, not arbitrary
+   extra keys. Historical cost companions remain a read-only attribution/facts
+   fallback when matched to their original intent, operation and request digest.
+   Old Core records without a timestamp need independently bound plan/receipt
+   evidence or that matching historical companion; otherwise the report is
+   incomplete. Never fabricate timestamps from file modification time. Existing
+   task/provider/delete reservations retain IDs, bytes, predecessor linkage and
+   reconcile-only semantics. Preserve archived accepted cost evidence and its
+   historical validator; no requirement to rebuild old proofs with new source.
+   If report payload shape changes, update its actual acceptance/archive consumer
+   and matching fixture in the same change, rather than weakening old validation.
+
+6. **Reporting and permission to spend are separate decisions.** Refactor
+   `proof.py:initial_cost_projection` so an overrun/overdue original remains
+   reportable instead of throwing before a report exists. Label estimates and
+   conservative allowances honestly; they are not an AWS invoice. Unknown facts
+   yield an incomplete result. Keep the existing final cost/monthly activation
+   checks and scheduler-owned admission decisions consuming these results; an
+   overrun does not become an acceptance pass and never prevents safe cleanup.
+   Removing synchronous database cost admission removes that particular advance
+   budget guarantee. Runtime/task/concurrency/deadline limits remain, but they
+   are NOT an equivalent monetary cap. The owner workflow/rule must explicitly
+   adopt this distinction before implementation; do not silently claim the old
+   USD10 pre-admission guarantee survives. No numerical limit is increased here.
+
+#### Exact proposed implementation owners and effects
+
+Paths below are relative to `scripts/04.deploy/`. These are proposed edits, not
+files changed by this design. The earlier "12 implementation files" was
+incomplete: the shared journal and Entity restore receipt reader are also owners.
+
+| Order | Existing file(s) | Required code change / affected handoff |
+| --- | --- | --- |
+| 1 | `shared/provider-adapters/aws/task_journal.py` | Timestamp new originals; preserve one-submit/history behaviour. Test old/new original resume before removing wrappers. |
+| 2 | `lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/task-operations.py` | Read old/new shapes, expose complete native census, replace `reserve_task_cost` with direct native reserve; keep scheduling/source/grant/network checks. |
+| 3 | Same Core folder: `verify-candidate/script.py`, `rehearse-isolated-database-restore/script.py` | Update the other two journal readers; remove task cost calls/cost-only diagnostic blocking. Retain ordinary resource limits, native request checks and uncertain-attempt recovery. Restore also retains factual resource observations and nonfinancial cleanup binding. |
+| 4 | Same Core folder: `run-administration/script.py`, `snapshot-operations.py` | Forward complete census; remove resource cost reservation wrapper, retain snapshot facts through existing evidence and replace only financial cleanup membership after rule approval. |
+| 5 | `lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/implementation/task-control.py`, `task-runner.py`, `task-route.py` | Direct native task reserve; remove `cost_required` plumbing and cost wrapper; census all fixed proof/release originals without a version allowlist hiding new work. |
+| 6 | Same Entity root: `controls-and-readiness/implementation/resource-control.py`, `recovery-and-replacement/restore/restore-control.py`, `recovery-and-replacement/restore/restore-route.py` | Direct snapshot/restore reservation; native proof-owned cleanup predicate; retain/read technical facts in existing resource/deployment/cleanup evidence, including failure. |
+| 7 | `lifecycle/50-deploy/capabilities/scheduling-control/script.py` | Read native originals and retained facts without requiring database admission companions; preserve historical companion fallback, peer/shared-target accounting and live-state freshness where needed. Remove only dead database adapters; keep scheduler-effect admission. |
+| 8 | Same scheduling folder: `proof.py` | Produce truthful complete/overrun/incomplete estimates; keep separate downstream acceptance/spend decisions. No skipped financial inputs represented as zero. |
+
+This is 14 identified production files, not a promise of a fixed final diff.
+Existing native tests, scheduler tests, the two governing documents, diagnostic
+review records and this plan/log also change during implementation. Inspect
+strict payload consumers before editing their producer; if another owner is
+required, name its concrete dependency and seek agreement rather than silently
+expanding scope. No new production module, script directory, framework or runner.
+
+Verification impact: native reader/writer and cost/acceptance fixtures change;
+unchanged scheduler SQL/business behaviour and cloud templates do not. Build:
+deployment-script changes alone are not a runtime/image-input change. Existing
+source-to-image coupling is a separate unresolved issue, not authority to weaken
+publication checks or rebuild every image during this refactor. Deployment/live:
+no automatic AWS action follows local success; a later approved operation uses
+the normal route and the original unresolved attempts. This refactor itself does
+not prove automatic scheduler delivery or remove recovery-copy requirements.
+
+#### Implementation sequence and bounded verification
+
+- [x] Inspect six gaps and record this source-backed design; no code changes.
+- [x] Obtain agreement on the revised cleanup/budget rule and local implementation scope; separate read-only worksheet approval was subsequently granted and implemented.
+- [x] Prove the smallest connected task path locally: a real native caller reserves
+  and submits once with financial functions unavailable; a lost response resumes
+  that same original; the real report reader discovers it, including a replacement
+  revision. Do not implement all resource changes before this handoff works.
+- [x] Extend the same proven path to snapshot/restore ownership, retained facts,
+  terminal failure and cleanup. Test report collection AFTER simulated deletion.
+- [x] Complete affected acceptance/history readers and registered local integration
+  on stable inputs. The20:47UTC report above establishes complete declared local
+  impact; package/live/acceptance and pinned-candidate promotion remain separate.
+
+Editing feedback uses existing `task-operation-test.py`, Core
+`verify-candidate/operation-test.py` and restore `diagnostic-test.py`; Entity
+`task-control-test.py`, `task-route-test.py`, resource `resource-control-test.py`,
+restore `restore-control-test.py` / `restore-route-test.py`; existing scheduling
+`smoke-test.py` and `proof-test.py`. Add counterexamples there, not parallel tests:
+financial functions unavailable; malformed native original; old/new records;
+replacement definition; uncertain submission/no duplicate; wrong scope/source/
+incarnation; failed or partial restore; active/unresolved dependent; old/accepted
+snapshot rejection; deleted provider metadata; missing facts; overrun reporting;
+unchanged final activation refusal and historical archive readability.
+
+Registered checks remain selected through `scripts/repo/check-selection/checks.yml`:
+`scheduling-provider-controls`, `scheduling-runtime-proof-contracts`,
+`scheduling-acceptance-contracts`, `persistence-provider-regression`,
+`restore-connection-diagnostics`, `entity-smoke-composition-base` and
+`entity-smoke-task-route`, plus existing affected route/diagnostic checks selected
+by that owner. Do not treat direct fixture runs as all required integration.
+Budget each local connected-path feedback pass to 15 minutes; measure it and
+reassess at the boundary instead of launching another broad suite. The final
+registered impact run gets one measured 15-minute assessment window, not a
+guarantee it fits: if unfinished, identify the pending checks and agree a smaller
+valid route or revised budget. Never terminate/retry uncertain cloud operations
+to meet this local checking budget. Reuse unchanged evidence with matching source,
+command, fixtures/configuration and environment identities. Changed journal or
+receipt shapes invalidate their readers and history fixtures; changed census,
+rates or projection invalidate cost/acceptance evidence. Documentation-only edits
+do not invalidate runtime tests. No AWS cost/rate lookup is needed for this design.
+
+Design verification passed: inspected the actual journal/census/cleanup/report
+producers and consumers; confirmed all 14 production paths, seven registered
+check IDs, named native test files and governance link exist; `git diff --check`
+passed. Only this plan and the existing session log changed in this increment.
+No runtime test is claimed by saving this design. The original live proof remains
+unproved; prior focused results below establish only their recorded increment.
+
+### Prior increment: independent acceptance
+
+Independent acceptance increment (user: "do that first", 2026-11-28): implement
+the agreed numbered map locally only. Scope cost preparation and acceptance to
+the selected existing binding; shared network and the single USD25 target limit
+remain shared. Reuse existing cost records, native journals, locking, calculation
+and proof readers; no new source files, registry, runner, AGENTS edits, commit,
+publication or AWS operation is authorized by this increment. Preserve preceding
+uncommitted progress notes. First local outcome: real activation admission for
+Core passes without any Entity acceptance lookup, and conversely; selected-scope
+missing/stale/wrong proof still rejects before reservation. Cost collection must
+not require absent/disabled peer runtime proof, must account for deployed peers,
+and must not grant each scope a separate target allowance. Existing proof-copy
+ownership/cleanup and unknown-operation reconciliation remain unchanged.
+Consumers: existing scheduling controller/proof readers and their two tests;
+the three native cost-active callers in Core snapshots/restoration and Entity
+resource control; existing workflow/rule, review ledger and progress records.
+Diagnostic inventory: reuse existing finite scope/input/cost/acceptance failure
+codes, preserving CLI Failure/main and original caller mappings; no raw provider
+values, new runtime vocabulary or Core adoption claim. Prove omitted/unknown
+scope, peer-state uncertainty, missing selected proof, changed own reference,
+combined overspend and retained original no-replay alternatives in existing
+registered controller/proof tests. Local implementation/check planning budget:
+45 minutes, with focused registered checks first and affected integration once
+inputs are stable; report overruns instead of broadening the increment.
+Network admission, whole-database-template comparison, image-source coupling,
+runtime scheduler code and calendar/DST behaviour remain untouched.
+
+Implementation checkpoint: activation now reads only the selected canonical
+acceptance/reference and retains only that reference. Cost intent, report and
+recovery selection are scoped; the original target anchor/lock, clock, expiry,
+combined native census and spend limits remain shared. Actual peer controls
+determine financial participation: absent/disabled peers need no runtime proof,
+disabled images remain priced, and enabled peers supply their original measured
+interval without application acceptance or job replay. Existing fixed allowances
+remain conservative for two scopes. No new source files, check identities,
+registries, runners, permissions or AGENTS edits. The three native callers only
+add their explicit scope; preparation also updated two existing header dates.
+
+Source self-review (not independent model review): actual controller/proof diff,
+three native callers, owning rule/workflow and existing focused counterexamples
+reviewed against diagnostic and completion standards. Existing owner/roles,
+public callers and effect boundaries are unchanged; no new script admission.
+No new diagnostic vocabulary or full-adoption claim. All five changed source
+hashes match the existing partial review records after header preparation.
+No ADR: this corrects the existing independent-scope acceptance boundary, not
+the chosen scheduler architecture. The45-minute planning estimate was exceeded;
+scope remains fixed and no AWS/image/commit work was started.
+
+Development verification: real controller smoke suite passes; focused cost,
+custody and projection classes pass25tests. Before-verification preparation,
+metadata headers, deterministic-process and governed-command drift checks pass.
+Repository-wide diagnostic adoption currently fails59findings, with zero in
+changed files; every flagged source is byte-identical to HEAD. Do not repair
+those unrelated files in this increment or report that global check passed.
+The initial registered run also encountered local filesystem restrictions;
+the same existing checks are being rerun with private Git-cache write access.
+Budget reassessment: the full impact run was deliberately stopped after about
+12.5minutes, not accepted as a pass. Its completed checks included persistence
+acceptance routes, deployment diagnostics, Entity acceptance controls/composition
+and persistence composition; payload regression was interrupted. The verified
+local process group48415 was terminated and has no remaining processes. Broader
+affected integration remains pending before promotion; package/live stages were
+not executed. Finish the four focused registered boundaries on final source.
+Final diagnostic correction preserves the provider's actual finite timeout or
+other unknown failure across independent module loads; only positively observed
+resource absence permits an absent peer. The new counterexample uses the actual
+separately loaded Provider/CLI mapping, not merely a synthetic failure class.
+Both actual-provider cases pass. No additional implementation scope was added.
+
+Local increment outcome: implemented with focused proof passed, not fully
+integrated or live accepted. Final registered result: four passed, zero findings;
+controller, runtime-proof and acceptance contracts executed, diagnostic readers
+reused with matching identities. Elapsed119.889seconds, commands71.014seconds;
+report`.cache/test-runs/20261128T165039Z-1840e168a778484c98405ae4354133c5/report.json`.
+Final preparation/header/process/command checks pass. All five changed source
+review hashes match;12existing files modified, zero new files and AGENTS unchanged.
+All task processes are terminal. Broader affected integration remains pending
+after the explicitly stopped run; global diagnostic findings remain outside this
+increment. No commit, publication, image qualification, AWS change or live proof
+was performed. Next separate decision remains the existing Core live-route
+network admission mismatch; whole-database-template and image-source coupling
+remain untouched.
+
 Approved network-turnover correction (2026-11-28): change only the existing
 admission/controller/proof readers, their existing tests, owning workflow,
 diagnostic review and these progress records; no new files, checks, framework,
@@ -43,8 +497,29 @@ the three registered focused checks passed, then complete affected integration
 passed9/deferred18/zero findings in220.573seconds (151.940seconds commands),
 report `.cache/test-runs/20261128T145345Z-3cb859df61fa40e3a06521307dd8118b/report.json`.
 Preparation changed test-header dates only; reviewed executable hashes are
-unchanged. Next: normal task commit/promotion and fresh source-bound packages,
-then resume the same original network intent. No live proof is claimed.
+unchanged. Correction commit `5ca1f0dc623e9084c1cc0c2808f3f69f0deda009` and
+session checkpoint `a83abf7e3b8fe94e1b74c3ec80103196d7defb21` passed clean
+isolated integration (9 passed, 18 deferred, zero findings; retained report
+`.cache/test-runs/20261128T150851Z-94d6512ab2c045f28efb0724e7a16e43/report.json`
+in the retained promotion worktree). Fresh source eligibility passed, and normal
+non-force promotion advanced remote main to `a83abf7e`. New protected package
+publications are maintenance `46158877092` and scheduling `46158881824`, both
+actually observed at that exact source; their pending environment approvals were
+accepted under standing release authority. Both runs subsequently completed
+successfully; all five actual artifacts were downloaded without changing older
+artifacts. Each receipt records exact source a83abf7e. Actual image digests are
+maintenance `085d9c3d04d86045f1652d0a0737dc870fef1e1e0459599326699d6154617913`,
+core dispatch `bb8b3ac4d5c90d03e8cf7623d414b7f2d72b63c0e9020af888173ab664a2234f`,
+core worker `07962aeec265ab1feb5949296e22d5eef3d7172f662d5ec616e709a22a14e8f3`,
+Entity dispatch `b84160024cac502a58bd679e1628b4c309988592f9bc7057cd9805b77030b7d7`
+and Entity worker `7b715f9699bd052fab3e8fb7889ca36eaa6a88d0e593d5b49bd6d91cb4fe6582`
+(all prefixed `sha256:`). Fresh STS confirms account `337159794548` and effective
+Lambda capacity is1000/unreserved1000. The native new-maintenance transition
+and original network preparation are running; successful submission/deployment
+is not yet claimed. Their native readers still own package authentication.
+No automatic live scheduler execution is proved. Keep executable
+HEAD fixed through publication and deployment; these progress notes do not
+require a new package source.
 
 The user authorized continuing toward the first harmless live baseline and
 directed detailed cost checks to follow that bounded proof. Scope/image identity

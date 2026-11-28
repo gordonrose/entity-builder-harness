@@ -5,7 +5,7 @@
 #   version: 2
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -241,27 +241,11 @@ def exact_task(task, reservation):
     return task
 
 
-def reserve_task_cost(request, reserve, *, required=False):
-    """Use the fixed budget owner while retaining this native reservation."""
-    try:
-        spec = importlib.util.spec_from_file_location("entity_smoke_scheduling_cost", Path(__file__).resolve().parents[6] / "50-deploy/capabilities/scheduling-control/script.py")
-        owner = importlib.util.module_from_spec(spec); spec.loader.exec_module(owner)
-        return owner.reserve_cost_admission(target=CLUSTER, scope="entity-smoke", request=request,
-            reserve=reserve, task_definition_arn=request["definition"], required=required)
-    except TaskFailure:
-        raise
-    except Exception:
-        reject("task-cost-admission-not-confirmed")
-
-
-def invoke_once(provider, store, key, request, *, before_submit=None, cost_required=False):
+def invoke_once(provider, store, key, request, *, before_submit=None):
     """Durably reserve before shared submission; existing attempts only reconcile."""
     previous = store.read(key, request)
     if previous is not None: return reconcile_reserved(provider, previous)
-    environment = request["environment"]
-    selected = environment[OPERATIONS[request["workload"]][0]]
-    required = cost_required or "scheduling" in selected or environment.get("PERSISTENCE_MIGRATION_PROFILE") == "scheduling"
-    reservation, fresh = reserve_task_cost(request, lambda: store.reserve(key, request), required=required)
+    reservation, fresh = store.reserve(key, request)
     if not fresh: return reconcile_reserved(provider, reservation)
     network = {"awsvpcConfiguration": {"subnets": request["subnets"], "securityGroups": [request["security_group"]], "assignPublicIp": "DISABLED"}}
     try:

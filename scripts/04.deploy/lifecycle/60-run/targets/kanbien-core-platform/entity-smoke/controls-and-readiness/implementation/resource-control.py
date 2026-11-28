@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -160,7 +160,11 @@ def validate_request(phase, request):
     for action in ("update", "rollback"):
         fields["deploy-" + action + "-change-set"] = {"binding", "parameters_sha256", "template_sha256", "delivery", "previous_parameters_sha256"}
         fields["deploy-execute-" + action] = fields["deploy-" + action + "-change-set"] | {"change_set_arn", "stack_arn"}
-    require(isinstance(phase, str) and phase in fields and isinstance(request, dict) and set(request) == fields[phase], "resource-request-invalid")
+    require(isinstance(phase, str) and phase in fields and isinstance(request, dict), "resource-request-invalid")
+    allowed = (fields[phase], fields[phase] | {"database_facts"}) if phase in {"delete-restore", "delete-failed-restore"} else (fields[phase],)
+    require(set(request) in allowed, "resource-request-invalid")
+    if "database_facts" in request:
+        require(SNAPSHOTS.valid_database_facts(request["database_facts"]) and request["database_facts"]["resource_id"] == request["restored_resource_id"], "resource-request-invalid")
     deployment = phase.startswith("deploy-")
     validate_binding(request["binding"], record_required=not deployment)
     for key in ("parameters_sha256", "previous_parameters_sha256", "template_sha256", "resources_sha256", "reader_receipt_sha256"):
@@ -217,24 +221,6 @@ class ResourceStore(RESERVATIONS.ImmutableReservationStore):
         return path
 
 
-def reserve_resource_cost(store, phase, request):
-    """Wrap the existing reservation, without granting provider capability."""
-    native_failure = None
-    def original():
-        nonlocal native_failure
-        try: return store.reserve(phase, request)
-        except Exception as failure:
-            native_failure = failure
-            raise
-    try:
-        owner = module("entity_recovery_cost", Path(__file__).resolve().parents[6] / "50-deploy/capabilities/scheduling-control/script.py")
-        return owner.reserve_recovery_cost_admission(target=CLUSTER, scope="entity-smoke", phase=phase,
-            request=request, reserve=original)
-    except Exception as failure:
-        if failure is native_failure: raise
-        raise ResourceFailure("resource-cost-admission-not-confirmed") from None
-
-
 def scheduling_resource_census(proof_label):
     """Read original resources from the same fixed namespaces as task custody."""
     try:
@@ -263,19 +249,27 @@ def scheduling_resource_census(proof_label):
     except Exception: raise ResourceFailure("resource-cost-census-not-confirmed") from None
 
 
-def resource_cleanup_admission(store, binding, stack_arn, *, required=False):
-    """Active proof budgets cannot adopt an older or unrelated restore."""
-    try:
-        owner = module("entity_recovery_cleanup_cost", Path(__file__).resolve().parents[6] / "50-deploy/capabilities/scheduling-control/script.py")
-        require(type(required) is bool, "resource-cleanup-cost-binding-invalid")
-        if not required and not owner.cost_intent_active(target=CLUSTER): return
-        values = [value for value in store.records() if value["phase"] == "execute-restore"
-            and value["request"]["binding"] == binding and value["request"]["stack_arn"] == stack_arn]
-        require(len(values) == 1, "resource-cleanup-original-required")
-        require(owner.recovery_cleanup_admission(target=CLUSTER, scope="entity-smoke", original=values[0]) == values[0],
-            "resource-cleanup-cost-binding-invalid")
-    except ResourceFailure: raise
-    except Exception: raise ResourceFailure("resource-cleanup-cost-admission-not-confirmed") from None
+def resource_cleanup_admission(store, binding, stack_arn):
+    """Native creation custody is required even when financial records are absent."""
+    values = [value for value in store.records() if value["phase"] == "execute-restore"
+        and value["request"]["binding"] == binding and value["request"]["stack_arn"] == stack_arn]
+    require(len(values) == 1, "resource-cleanup-original-required")
+    return values[0]
+
+
+def scheduling_resource_facts(original):
+    request = original["request"]
+    validate_request("execute-restore", request)
+    route = module("entity_resource_facts_namespace", Path(__file__).resolve().parents[2] / "task-execution/implementation/task-route.py")
+    binding = request["binding"]
+    namespace = route.C.delivery_cache(binding["proof_label"])
+    if "recovery_id" in binding: namespace = namespace / "releases" / binding["recovery_id"]
+    store = ResourceStore(namespace / "attempts")
+    require(store.read("execute-restore", request) == original, "resource-cleanup-original-required")
+    values = [value for value in store.records() if value["phase"] in {"delete-restore", "delete-failed-restore"}
+        and value["request"]["binding"] == binding and value["request"]["stack_arn"] == request["stack_arn"]]
+    require(len(values) <= 1, "resource-cleanup-original-required")
+    return values[0]["request"].get("database_facts") if values else None
 
 def only(response, field):
     values = response.get(field) if isinstance(response, dict) else None
@@ -437,6 +431,6 @@ def create_recovery_point(provider, store, binding, resource_id, original_commit
         return SNAPSHOTS.create(provider, store, phase="create-recovery-point", request=request,
             arguments=lambda reservation: {"DBInstanceIdentifier": SOURCE_DATABASE, "DBSnapshotIdentifier": snapshot, "Tags": tags},
             precondition=precondition, validate_reservation=validate_reservation, observe=observe,
-            passthrough=(SubmissionNotStarted,), reserve=lambda: reserve_resource_cost(store, "create-recovery-point", request))
+            passthrough=(SubmissionNotStarted,), reserve=lambda: store.reserve("create-recovery-point", request))
     except SNAPSHOTS.SnapshotFailure:
         raise ResourceFailure("resource-submission-uncertain-reconcile-only") from None

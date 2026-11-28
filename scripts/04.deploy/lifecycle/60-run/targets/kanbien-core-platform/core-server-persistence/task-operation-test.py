@@ -5,7 +5,7 @@
 #   version: 2
 #   status: draft
 #   created_on: "2026-11-15"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-persistence
 #   disciplines: [security, sre]
@@ -49,10 +49,8 @@ class Fixture:
         subprocess.run(["git", "init", "--quiet", str(self.root)], check=True)
         self.control = load("actual_" + kind, BASE / ("run-" + kind) / "script.py")
         self.migration = self.control if kind == "migration" else self.control.MIGRATION
-        # These task protocol fixtures isolate the cost owner; its trusted
-        # projection/lock is covered by the scheduling controller fixtures.
         operations = self.migration.task_operations()
-        operations.reserve_task_cost = lambda request, reserve, **_options: reserve()
+        operations.reserve_task_cost = lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("financial admission must not execute"))
         self.migration.task_operations = lambda: operations
         self.receipts = load("actual_task_receipts", BASE / "proof-receipts.py")
         self.receipts.RECEIPTS = self.root / "receipts"
@@ -283,7 +281,7 @@ class TaskOperationTests(unittest.TestCase):
             task = dict(fixture.tasks[-1], lastStatus="STOPPED")
             self.assertIsNone(fixture.control.accepted_log(task, "observe-scheduling-proof")[0])
 
-    def test_cost_admission_precedes_reservation_and_unknown_original_only_reconciles(self):
+    def test_tasks_ignore_financial_admission_and_unknown_original_only_reconciles(self):
         for fixture in self.fixtures():
             operations = fixture.migration.task_operations()
             calls = []
@@ -291,40 +289,37 @@ class TaskOperationTests(unittest.TestCase):
                 calls.append(options)
                 raise operations.OperationFailure("task-cost-admission-not-confirmed")
             operations.reserve_task_cost = refused
-            blocked = fixture.invoke()
-            self.assertEqual(blocked["verdict"], "blocked")
-            self.assertEqual(fixture.launches(), 0)
-            mode = "apply" if fixture.kind == "migration" else "revoke-runtime"
-            self.assertFalse(fixture.state_path(mode).exists())
-            operations.reserve_task_cost = lambda request, reserve, **options: reserve()
             fixture.lost = True
             self.assertEqual(fixture.invoke()["verdict"], "uncertain")
             operations.reserve_task_cost = refused
             self.assertEqual(fixture.invoke()["verdict"], "accepted")
             self.assertEqual(fixture.launches(), 1)
-            self.assertEqual(len(calls), 1, "unknown originals reconcile even if new costs cannot be admitted")
+            self.assertEqual(calls, [], "neither submission nor reconciliation needs financial admission")
 
-    def test_native_cost_adapter_preserves_callback_error_and_sanitizes_owner_failure(self):
-        operations = load("native_cost_adapter_fixture", BASE / "task-operations.py")
-        request = {"task_definition": "fixed-definition"}
-        calls = []
-        class Owner:
-            @staticmethod
-            def reserve_cost_admission(**values):
-                calls.append(values)
-                return values["reserve"]()
-        sentinel = ValueError(CANARY)
-        def reserve(): raise sentinel
-        with patch.object(operations, "module", return_value=Owner):
-            with self.assertRaises(ValueError) as failure:
-                operations.reserve_task_cost(request, reserve, required=True)
-            self.assertIs(failure.exception, sentinel)
-        self.assertTrue(calls[0]["required"])
-        self.assertEqual((calls[0]["target"], calls[0]["scope"], calls[0]["task_definition_arn"]),
-            ("kanbien-core-platform", "core-server-persistence", "fixed-definition"))
-        with patch.object(Owner, "reserve_cost_admission", side_effect=ValueError(CANARY)), patch.object(operations, "module", return_value=Owner):
-            with self.assertRaisesRegex(operations.OperationFailure, "^task-cost-admission-not-confirmed$"):
-                operations.reserve_task_cost(request, lambda: self.fail("cannot reserve after refusal"))
+    def test_real_task_to_report_discovers_replacement_and_uncertain_original(self):
+        fixture = Fixture("administration"); self.addCleanup(fixture.close)
+        controller = load("task_to_report_controller", BASE.parents[3] / "50-deploy/capabilities/scheduling-control/script.py")
+        now = datetime.now(timezone.utc)
+        budget = {"target": "kanbien-core-platform", "started_at": (now-timedelta(seconds=5)).isoformat().replace("+00:00", "Z"),
+            "expires_at": (now+timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+            "scopes": {"core-server-persistence": {"selection": {}, "maintenance": {"task_definition_arns": [fixture.definition]}}}}
+        fixture.revision += 1
+        fixture.lost = True
+        self.assertEqual(fixture.invoke()["verdict"], "uncertain")
+        with tempfile.TemporaryDirectory() as scratch, patch.object(controller, "target_cost_intents", return_value={"core-server-persistence": budget}), \
+                patch.object(controller, "module", return_value=fixture.control):
+            rows = controller.cost_native_census(budget, controller.Store(Path(scratch)))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["task_definition_arn"], fixture.definition)
+        self.assertIsNone(rows[0]["task_arn"], "a lost submit response is still counted")
+        proof = controller.cost_owner()
+        def sized(_service, _operation, **kwargs):
+            return {"taskDefinition": {"taskDefinitionArn": kwargs["taskDefinition"], "cpu": "256", "memory": "512", "requiresCompatibilities": ["FARGATE"]}}
+        report = proof.maintenance_costs(sized, reservations=[{key: value for key,value in row.items() if key != "task_arn"} for row in rows],
+            started_at=budget["started_at"], expires_at=budget["expires_at"])
+        self.assertGreater(float(report["tasks"][rows[0]["operation_id"]]["reserved_usd"]), 0)
+        self.assertEqual(fixture.invoke()["verdict"], "accepted")
+        self.assertEqual(fixture.launches(), 1)
 
     def test_native_reservation_census_preserves_unknowns_and_rejects_invalid_history(self):
         for fixture in self.fixtures():
@@ -335,11 +330,15 @@ class TaskOperationTests(unittest.TestCase):
             binding = fixture.control.operation_binding(None)
             values = binding.reservation_census([original["request"]["task_definition"]])
             self.assertEqual(len(values), 1)
-            self.assertIsNone(values[0]["reserved_at"], "legacy records contain no authentic reservation time")
+            self.assertEqual(values[0]["reserved_at"], original["reserved_at"])
             self.assertEqual(values[0]["operation_id"], original["operation_id"])
             self.assertEqual(values[0]["task_arn"], original["task_arn"])
             journal = fixture.control.task_operations().JOURNAL if fixture.kind == "migration" else fixture.control.MIGRATION.task_operations().JOURNAL
             self.assertEqual(values[0]["request_sha256"], hashlib.sha256(journal.canonical(original["request"])).hexdigest())
+            legacy = {key: value for key, value in original.items() if key != "reserved_at"}
+            journal.save(fixture.state_path(mode), legacy)
+            self.assertIsNone(binding.reservation_census()[0]["reserved_at"])
+            journal.save(fixture.state_path(mode), original)
             history = fixture.state_path(mode).parent / "history"
             history.mkdir(mode=0o700, exist_ok=True)
             retained = history / (original["operation_id"] + ".json")
@@ -838,19 +837,15 @@ class RecoveryResourceTests(unittest.TestCase):
             "snapshot": "kanbien-core-platform-persistence-recovery-20261127-cost",
             "source_resource_id": "db-SOURCE"}
 
-    def test_resource_cost_adapter_preserves_native_failure_and_hides_owner_text(self):
-        sentinel = RuntimeError(CANARY)
-        class Owner:
-            @staticmethod
-            def reserve_recovery_cost_admission(**values): return values["reserve"]()
-        def fail(): raise sentinel
-        with patch.object(self.binding, "module", return_value=Owner):
-            with self.assertRaises(RuntimeError) as raised:
-                self.binding.reserve_resource_cost("create-recovery-point", self.request, fail)
-        self.assertIs(raised.exception, sentinel)
-        with patch.object(Owner, "reserve_recovery_cost_admission", side_effect=ValueError(CANARY)), patch.object(self.binding, "module", return_value=Owner):
-            with self.assertRaisesRegex(self.binding.OperationFailure, "^persistence-recovery-cost-admission-not-confirmed$"):
-                self.binding.reserve_resource_cost("create-recovery-point", self.request, lambda: self.fail("no reserve after refusal"))
+    def test_retained_database_facts_are_safe_and_missing_facts_are_not_zero(self):
+        provider = {"DbiResourceId": "db-OWNED", "AllocatedStorage": 20, "DBInstanceClass": "db.t4g.micro",
+            "BackupRetentionPeriod": 7, "EnabledCloudwatchLogsExports": ["postgresql"], "Endpoint": CANARY}
+        facts = self.binding.SNAPSHOTS.database_facts(provider)
+        self.assertEqual(facts["allocated_gib"], 20)
+        self.assertNotIn(CANARY, json.dumps(facts))
+        self.assertIsNone(self.binding.SNAPSHOTS.database_facts({}))
+        self.assertIsNone(self.binding.SNAPSHOTS.database_facts({**provider, "AllocatedStorage": True}))
+        self.assertIsNone(self.binding.SNAPSHOTS.database_facts({**provider, "EnabledCloudwatchLogsExports": [{}]}))
 
     def test_callback_retains_original_and_cannot_reclassify_it_as_fresh(self):
         calls = []

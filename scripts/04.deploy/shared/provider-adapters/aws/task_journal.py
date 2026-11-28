@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-15"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -25,6 +25,7 @@ the lock throughout reservation/submission/observation. A missing initialized
 journal never grants permission to submit again.
 """
 import contextlib
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
@@ -140,7 +141,8 @@ def reserve(path, descriptor, value, *, schema, marker, mode, request, new_opera
         predecessor = None
     value = {"schema": schema, "mode": mode, "operation_id": operation_id if operation_id is not None else "kp-" + uuid.uuid4().hex,
              "predecessor": predecessor, "request": request, "task_arn": None,
-             "proof_receipt": None, "proof_sha256": None}
+             "proof_receipt": None, "proof_sha256": None,
+             "reserved_at": datetime.now(timezone.utc).isoformat()}
     save(path, value)
     os.lseek(descriptor, 0, os.SEEK_SET)
     os.write(descriptor, marker); os.fsync(descriptor)

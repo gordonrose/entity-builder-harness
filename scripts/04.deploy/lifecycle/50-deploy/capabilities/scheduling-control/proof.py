@@ -1335,8 +1335,8 @@ def resource_costs(*, reservations, environment, started_at, expires_at, now=Non
         "inputs_sha256": hashlib.sha256(canonical(material)).hexdigest()}
 
 
-def initial_cost_projection(*, region, image_bytes, maintenance, environment, resources, started_at):
-    """Bounded proof worksheet; the effect owner enforces these resource limits.
+def cost_worksheet(*, region, image_bytes, maintenance, environment, resources, started_at):
+    """Read-only conservative estimate, including overruns; never spending authority.
 
     Maintenance entries are sized from native original task reservations. Unknown
     tasks retain their complete operator-managed lifetime allowance, never a
@@ -1382,7 +1382,6 @@ def initial_cost_projection(*, region, image_bytes, maintenance, environment, re
     require(all(environment["material"].get("price_facts", {}).get(key, {}).get("usd") == value for key, value in prices.items()), "cost-environment-mismatch")
     require(isinstance(resources, dict) and resources == resource_costs(reservations=resources.get("reservations"), environment=environment,
         started_at=started_at, expires_at=maintenance["expires_at"], now=ADMISSION.utc(resources.get("observed_at"))), "resource-cost-mismatch")
-    require(not resources["overdue_operation_ids"], "resource-cleanup-overdue")
     costs = {
         "endpoint": 24 * 2 * rates["endpoint_az_hour"],
         "lambda_compute": 4000 * 60 * Decimal("0.5") * rates["lambda_gb_second"],
@@ -1405,14 +1404,26 @@ def initial_cost_projection(*, region, image_bytes, maintenance, environment, re
     }
     costs = {key: amount(dollars(value)) for key, value in costs.items()}
     total = sum(costs.values())
-    require(total <= 10, "proof-budget-exceeded")
-    return {"schema": "deploy/scheduling-proof-cost-envelope/v1", "region": region,
+    return {"schema": "deploy/scheduling-proof-cost-worksheet/v1", "region": region,
             "free_tier_assumed": False, "limits": limits, "costs_usd": {k: dollars(v) for k, v in costs.items()},
             "projected_usd": dollars(total), "ceiling_usd": "10.00",
+            "over_target_usd": dollars(max(Decimal(0), total - 10)),
+            "overdue_operation_ids": resources["overdue_operation_ids"],
             "started_at": started_at, "expires_at": maintenance["expires_at"],
             "inputs_sha256": hashlib.sha256(canonical({"image_bytes": image_bytes, "maintenance": maintenance,
                 "environment": environment, "resources": resources, "started_at": started_at})).hexdigest(),
-            "qualification": "operator-managed-lifetimes-and-complete-native-reservations-required"}
+            "qualification": "read-only-conservative-estimate-not-spending-or-activation-authority"}
+
+
+def initial_cost_projection(*, region, image_bytes, maintenance, environment, resources, started_at):
+    """Keep preparation and scheduler-owned spending within their original gates."""
+    worksheet = cost_worksheet(region=region, image_bytes=image_bytes, maintenance=maintenance,
+        environment=environment, resources=resources, started_at=started_at)
+    require(not worksheet["overdue_operation_ids"], "resource-cleanup-overdue")
+    require(amount(worksheet["projected_usd"]) <= 10, "proof-budget-exceeded")
+    return {**{key: value for key, value in worksheet.items() if key not in {"over_target_usd", "overdue_operation_ids"}},
+        "schema": "deploy/scheduling-proof-cost-envelope/v1",
+        "qualification": "operator-managed-lifetimes-and-complete-native-reservations-required"}
 
 
 def admit_cost_effect(*, projection, retained, operation_id, started_at, now=None):
@@ -1454,17 +1465,18 @@ def admit_cost_effect(*, projection, retained, operation_id, started_at, now=Non
 
 
 def monthly_cost_projection(*, region, samples, image_bytes, priced_extras):
-    """Project 100k combined jobs using actual billed-time samples from both scopes.
+    """Project 100k combined jobs using participating scopes' billed-time samples.
 
     Caller must authenticate the original invocation/report evidence and extra
-    cost-source digests. A returned projection alone never admits activation.
+    cost-source digests. Fixed allowances conservatively cover both scopes even
+    when only one is deployed. A projection alone never admits activation.
     Full due-dispatch cost is charged per job, in addition to every idle minute;
     this deliberately overcounts batching. A 25% compute/request margin is added.
     The controlled failure's timeout is not represented as normal job performance.
     """
     rates = paid_rates(region)
     require(type(image_bytes) is int and 0 < image_bytes <= 4 * 1024**3, "image-envelope-exceeded")
-    require(isinstance(samples, list) and 6 <= len(samples) <= 1000, "cost-samples-incomplete")
+    require(isinstance(samples, list) and 3 <= len(samples) <= 1000, "cost-samples-incomplete")
     groups, requests = {}, set()
     for sample in samples:
         require(isinstance(sample, dict) and set(sample) == {
@@ -1484,7 +1496,8 @@ def monthly_cost_projection(*, region, samples, image_bytes, priced_extras):
         duration = amount(sample["billed_duration_ms"])
         require(0 < duration <= 120000, "cost-duration-invalid")
         groups.setdefault(scope, {}).setdefault(kind, []).append(duration / 1000 * Decimal(sample["memory_mb"]) / 1024)
-    require(len(groups) == 2 and all(set(value) == {"idle-dispatch", "due-dispatch", "worker"} for value in groups.values()), "cost-samples-incomplete")
+    require(1 <= len(groups) <= 2 and set(groups) <= {"core-server-persistence", "entity-smoke"}
+        and all(set(value) == {"idle-dispatch", "due-dispatch", "worker"} for value in groups.values()), "cost-samples-incomplete")
     extra_names = {"database_cpu", "database_storage_and_backup", "recovery_snapshots", "notifications", "data_transfer"}
     require(isinstance(priced_extras, dict) and set(priced_extras) == extra_names, "cost-extras-incomplete")
     extras = {}
@@ -1519,8 +1532,52 @@ def monthly_cost_projection(*, region, samples, image_bytes, priced_extras):
             "inputs_sha256": hashlib.sha256(canonical({"samples": samples, "image_bytes": image_bytes, "priced_extras": priced_extras})).hexdigest()}
 
 
+def cost_target_components(provider, store, binding, components):
+    """Read peer controls and image costs, never its application acceptance."""
+    control, selected = control_owner(), binding["scope"]
+    require(selected in components, "cost-components-incomplete")
+    result, image_uris = dict(components), {row["image_uri"] for pair in components.values() for row in pair.values()}
+    for scope in {"core-server-persistence", "entity-smoke"} - {selected}:
+        peer = control.load_binding(binding["target"], scope)
+        try:
+            response = provider("cloudformation", "describe-stacks", StackName=peer["stack"])
+        except Exception as failure:
+            # The fixed caller and retained reader load the controller
+            # independently. Preserve its finite provider code across loads.
+            if getattr(failure, "code", None) != "aws-resource-missing":
+                raise
+            require(scope not in components, "cost-capture-scope-mismatch")
+            continue
+        rows = response.get("Stacks", [])
+        require(len(rows) == 1 and rows[0].get("StackStatus") in {"CREATE_COMPLETE", "UPDATE_COMPLETE"}, "cost-capture-scope-mismatch")
+        parameters = control.CHANGES.parameter_values(rows[0].get("Parameters"))
+        require(isinstance(parameters, dict) and parameters.get("Scope") == scope
+            and parameters.get("TickEnabled") == parameters.get("WorkerEnabled")
+            and parameters.get("TickEnabled") in {"true", "false"}, "cost-capture-scope-mismatch")
+        control.observe_current(provider, peer)
+        image_uris.update(parameters[purpose + "ImageUri"] for purpose in ("Dispatch", "Worker"))
+        if parameters["TickEnabled"] == "false":
+            require(scope not in components, "cost-capture-scope-mismatch")
+            continue
+        packet = control.capture_phase(provider, store, peer, "scope-create-disabled")
+        control.authenticate_phase_evidence(provider, store, peer, packet)
+        resources = packet["readback"]["resources"]
+        expected = {}
+        for purpose in ("dispatch", "worker"):
+            versions = [row["PhysicalResourceId"] for key, row in resources.items()
+                if key.startswith(purpose.title() + "Version") and row["ResourceType"] == "AWS::Lambda::Version"]
+            require(len(versions) == 1, "cost-capture-runtime-mismatch")
+            expected[purpose] = {"purpose": purpose, "source_revision": parameters["SourceRevision"],
+                "version_arn": versions[0], "image_uri": parameters[purpose.title() + "ImageUri"],
+                "log_group": resources["RuntimeLogs"]["PhysicalResourceId"]}
+        require(scope not in components or components[scope] == expected, "cost-capture-runtime-mismatch")
+        result[scope] = expected
+    return result, image_uris
+
+
 def observed_monthly_cost_projection(provider, *, components, database, notification_topic_arn,
-                                     endpoint_id, started_at, ended_at, price_fetch=None, now=None):
+                                     endpoint_id, started_at, ended_at, price_fetch=None, now=None,
+                                     runtime_windows=None, image_uris=None):
     """Capture an expected fixed-workload forecast, not an arbitrary-load ceiling.
 
     Storage and WAL allowances are checked by the ordinary PostgreSQL tests.
@@ -1530,13 +1587,16 @@ def observed_monthly_cost_projection(provider, *, components, database, notifica
     """
     current = now or datetime.now(timezone.utc)
     start, end = cost_observation_window(started_at, ended_at, current)
-    require(isinstance(components, dict) and set(components) == {"core-server-persistence", "entity-smoke"}, "cost-components-incomplete")
-    windows, image_uris = {}, set()
+    require(isinstance(components, dict) and 1 <= len(components) <= 2
+        and set(components) <= {"core-server-persistence", "entity-smoke"}, "cost-components-incomplete")
+    windows = {}
+    image_uris = set() if image_uris is None else set(image_uris)
     for scope, pair in components.items():
         require(isinstance(pair, dict) and set(pair) == {"dispatch", "worker"}, "cost-components-incomplete")
         for purpose, expected in pair.items():
             require(isinstance(expected, dict) and expected.get("purpose") == purpose, "cost-component-invalid")
-            packet = capture_runtime_window(provider, expected=expected, started_at=started_at, ended_at=ended_at)
+            lower, upper = (started_at, ended_at) if runtime_windows is None or scope not in runtime_windows else runtime_windows[scope]
+            packet = capture_runtime_window(provider, expected=expected, started_at=lower, ended_at=upper)
             windows[scope + ":" + purpose] = packet
             image_uris.add(expected["image_uri"])
     images, total_image_bytes = {}, 0
@@ -1662,13 +1722,17 @@ def project_observed_monthly_cost(material):
             and ADMISSION.utc(fact.get("published_at")) <= ADMISSION.utc(fact.get("fetched_at"))
             and 0 <= (observed - ADMISSION.utc(fact.get("fetched_at"))).total_seconds() <= 7 * 86400,
             "cost-price-mismatch")
-    scopes = {"core-server-persistence", "entity-smoke"}
     windows, samples, images = material["runtime_windows"], [], set()
+    require(isinstance(windows, dict) and bool(windows) and all(isinstance(key, str) for key in windows), "cost-components-incomplete")
+    scopes = {key.split(":")[0] for key in windows}
+    require(scopes <= {"core-server-persistence", "entity-smoke"}, "cost-components-incomplete")
     require(isinstance(windows, dict) and set(windows) == {scope + ":" + purpose for scope in scopes for purpose in ("dispatch", "worker")}, "cost-components-incomplete")
     for key, packet in windows.items():
         scope, purpose = key.split(":")
-        require(packet.get("started_at") == material["started_at"] and packet.get("ended_at") == material["ended_at"]
-            and packet.get("expected", {}).get("purpose") == purpose, "cost-runtime-window-mismatch")
+        lower, upper = ADMISSION.utc(packet.get("started_at")), ADMISSION.utc(packet.get("ended_at"))
+        require(packet.get("expected", {}).get("purpose") == purpose
+            and (upper - lower).total_seconds() == 900 and int(lower.timestamp()) % 300 == 0
+            and upper <= observed, "cost-runtime-window-mismatch")
         expected = packet["expected"]; images.add(expected["image_uri"])
         for row in validate_runtime_window(packet, expected=expected):
             observation = row["observation"]
@@ -1682,8 +1746,9 @@ def project_observed_monthly_cost(material):
                 else: continue
             samples.append({"scope": scope, "kind": kind, "version_arn": expected["version_arn"], "request_id": observation["request_id"],
                 "billed_duration_ms": row["billed_duration_ms"], "memory_mb": row["memory_mb"], "evidence_sha256": row["evidence_sha256"]})
-    require(isinstance(material["images"], dict) and set(material["images"]) == images
-        and all(type(value) is int and value > 0 for value in material["images"].values()), "cost-image-observation-invalid")
+    require(isinstance(material["images"], dict) and images <= set(material["images"])
+        and all(isinstance(key, str) and re.fullmatch(r"[0-9]{12}\.dkr\.ecr\.eu-west-1\.amazonaws\.com/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}", key)
+            and type(value) is int and value > 0 for key, value in material["images"].items()), "cost-image-observation-invalid")
     metrics, parsed_metrics = material["metrics"], {}
     expected_metrics = {period + ":CPUCreditUsage": "Sum" for period in ("work", "idle", "baseline")}
     expected_metrics.update({"baseline:" + name: statistic for name, statistic in
@@ -1788,7 +1853,7 @@ def project_observed_monthly_cost(material):
         "combined_jobs": 100000, "free_tier_assumed": False, "compute_request_margin": "1.25", "expected": expected,
         "sensitivity": sensitivity, "projected_usd": expected["projected_usd"], "ceiling_usd": "25.00", "projection_complete": True,
         "within_ceiling": expected["within_ceiling"], "capacity_supported": expected["capacity_supported"],
-        "assumptions": {"workload": "two-fixed-source-owned-jobs", "retained_bytes_per_attempt": 8192, "wal_bytes_per_attempt": 262144,
+        "assumptions": {"workload": "participating-source-owned-jobs;shared-fixed-allowance-for-two", "retained_bytes_per_attempt": 8192, "wal_bytes_per_attempt": 262144,
             "protocol_bytes_per_attempt": 262144, "retained_metadata_cleanup": False, "storage_safety_gib": 2,
             "retained_recovery_snapshots": 2, "recovery_snapshot_gib_each": db["allocated_gib"],
             "cpu_credit_basis": "paired-shared-window-delta-plus-25-percent;12-paid-baseline-credits-per-hour",
@@ -1802,7 +1867,8 @@ def project_observed_monthly_cost(material):
 def validate_monthly_cost_observation(packet, *, components, database, notification_topic_arn, endpoint_id):
     """Pure historical replay. Original source/material custody is caller-owned."""
     require(isinstance(packet, dict) and isinstance(packet.get("observed_inputs"), dict), "cost-packet-invalid")
-    require(isinstance(components, dict) and set(components) == {"core-server-persistence", "entity-smoke"}, "cost-components-incomplete")
+    require(isinstance(components, dict) and 1 <= len(components) <= 2
+        and set(components) <= {"core-server-persistence", "entity-smoke"}, "cost-components-incomplete")
     material = packet["observed_inputs"]
     require(material.get("environment", {}).get("database", {}).get("identifier") == database
         and material.get("environment", {}).get("material", {}).get("topic_arn") == notification_topic_arn
@@ -1826,10 +1892,10 @@ def cost_observation_window(started_at, ended_at, observed):
 
 
 def cost_evidence_path(store, binding):
-    """One retained cost report for the original target budget."""
+    """One retained cost report for this scope's original proof."""
     control = control_owner()
     require(binding.get("target") == "kanbien-core-platform" and binding.get("scope") in {"core-server-persistence", "entity-smoke"}, "cost-capture-binding-invalid")
-    path = store.root / (binding["target"] + "-monthly-cost.json")
+    path = store.root / (binding["target"] + "-" + binding["scope"] + "-monthly-cost.json")
     control.RESERVATIONS.no_symlinks(path)
     return path
 
@@ -1852,19 +1918,21 @@ def read_cost_evidence(path):
 
 
 def cost_evidence_context(intent, phases, binding, *, components, database, notification_topic_arn, endpoint_id):
-    """Pure binding of the original budget, shared endpoint and two workloads."""
+    """Bind this scope's intent and every measured participating workload."""
     control = control_owner()
-    scopes = {"core-server-persistence", "entity-smoke"}
+    scopes = set(components)
+    require(bool(scopes) and scopes <= {"core-server-persistence", "entity-smoke"}
+        and binding["scope"] in scopes, "cost-capture-original-binding-invalid")
     require(isinstance(intent, dict) and intent.get("schema") == "deploy/scheduling-cost-intent/v1"
         and intent.get("target") == binding["target"] and intent.get("database") == database
         and intent.get("notification_topic_arn") == notification_topic_arn
-        and isinstance(intent.get("scopes"), dict) and set(intent["scopes"]) == scopes
+        and isinstance(intent.get("scopes"), dict) and set(intent["scopes"]) in ({binding["scope"]}, scopes)
         and isinstance(phases, dict) and set(phases) == {"network-create", *scopes}
         and isinstance(components, dict) and set(components) == scopes, "cost-capture-original-binding-invalid")
     source = intent["source_revision"]
     network = phases["network-create"]
     checked_network = control.validate_phase_evidence(network, target=binding["target"], scope="shared",
-        source_revision=source, predecessor_sha256=None)
+        source_revision=network["intent"]["source_revision"], predecessor_sha256=None)
     require(checked_network["phase"] == "network-create"
         and checked_network["state"]["resources"]["SchedulingSqsEndpoint"] == {"ResourceType": "AWS::EC2::VPCEndpoint", "PhysicalResourceId": endpoint_id}, "cost-capture-endpoint-mismatch")
     require(ADMISSION.utc(intent["started_at"]) <= ADMISSION.utc(network["intent"]["created_at"])
@@ -1872,17 +1940,21 @@ def cost_evidence_context(intent, phases, binding, *, components, database, noti
     resources = set()
     for scope in sorted(scopes):
         packet = phases[scope]
-        checked = control.validate_phase_evidence(packet, target=binding["target"], scope=scope, source_revision=source,
+        revision = source if scope in intent["scopes"] else packet["intent"]["source_revision"]
+        checked = control.validate_phase_evidence(packet, target=binding["target"], scope=scope, source_revision=revision,
             predecessor_sha256=control.digest(network["intent"]))
         parameters = checked["parameters"]
         require(checked["phase"] == "scope-create-disabled" and parameters.get("Scope") == scope
-            and parameters.get("SourceRevision") == source and parameters.get("AlarmTopicArn") == notification_topic_arn
+            and parameters.get("SourceRevision") == revision and parameters.get("AlarmTopicArn") == notification_topic_arn
             and parameters.get("VpcId") == checked_network["parameters"].get("VpcId")
             and parameters.get("PrivateSubnetIds") == checked_network["parameters"].get("PrivateSubnetIds")
             and parameters.get("EndpointSecurityGroupId") == checked_network["state"]["resources"]["SchedulingEndpointSecurityGroup"]["PhysicalResourceId"]
             and ADMISSION.utc(checked_network["completed_at"].replace("+00:00", "Z")) <= ADMISSION.utc(packet["intent"]["created_at"]), "cost-capture-scope-mismatch")
         resources.add(parameters["DatabaseResourceId"])
-        pair, packages = components[scope], intent["scopes"][scope]["packages"]
+        pair = components[scope]
+        packages = intent["scopes"][scope]["packages"] if scope in intent["scopes"] else {
+            purpose: {"source_revision": packet["intent"]["source_revision"], "image_digest": expected["image_uri"].rsplit("@", 1)[-1]}
+            for purpose, expected in pair.items()}
         require(isinstance(pair, dict) and set(pair) == {"dispatch", "worker"}
             and isinstance(packages, dict) and set(packages) == {"dispatch", "worker"}, "cost-components-incomplete")
         logs = checked["state"]["resources"].get("RuntimeLogs", {})
@@ -1892,9 +1964,9 @@ def cost_evidence_context(intent, phases, binding, *, components, database, noti
             versions = [row["PhysicalResourceId"] for name, row in checked["state"]["resources"].items()
                 if name.startswith(purpose.title() + "Version") and row["ResourceType"] == "AWS::Lambda::Version"]
             package = packages[purpose]
-            require(len(versions) == 1 and package.get("source_revision") == source
+            require(len(versions) == 1 and package.get("source_revision") == revision
                 and parameters[purpose.title() + "ImageUri"].endswith("@" + package["image_digest"]), "cost-capture-package-mismatch")
-            expected = {"purpose": purpose, "source_revision": source, "version_arn": versions[0],
+            expected = {"purpose": purpose, "source_revision": revision, "version_arn": versions[0],
                 "image_uri": parameters[purpose.title() + "ImageUri"],
                 "log_group": logs["PhysicalResourceId"]}
             require(pair[purpose] == expected, "cost-capture-runtime-mismatch")
@@ -1934,7 +2006,7 @@ def validate_cost_evidence(packet, binding, *, components, database, notificatio
     material = projection["observed_inputs"]
     validate_cost_recovery_resources(packet["recovery_resources"], intent=packet["intent"],
         resource_id=selected["resource_id"], captured_at=packet["captured_at"])
-    require(projection["assumptions"]["retained_recovery_snapshots"] == len(packet["recovery_resources"]["snapshots"])
+    require(projection["assumptions"]["retained_recovery_snapshots"] >= len(packet["recovery_resources"]["snapshots"])
         and projection["assumptions"]["recovery_snapshot_gib_each"] == 20, "cost-capture-recovery-price-mismatch")
     require(material["started_at"] == packet["started_at"] and material["ended_at"] == packet["ended_at"]
         and material["environment"]["database"]["resource_id"] == selected["resource_id"]
@@ -1942,6 +2014,8 @@ def validate_cost_evidence(packet, binding, *, components, database, notificatio
         and ADMISSION.utc(material["observed_at"]) <= ADMISSION.utc(packet["captured_at"])
         and ADMISSION.utc(packet["started_at"]) >= max(ADMISSION.utc(packet["phases"][scope]["terminal"]["Timestamp"].replace("+00:00", "Z"))
             for scope in components), "cost-capture-observation-mismatch")
+    require(all(material["runtime_windows"][binding["scope"] + ":" + purpose][key] == packet[key]
+        for purpose in ("dispatch", "worker") for key in ("started_at", "ended_at")), "cost-capture-observation-mismatch")
     return packet
 
 
@@ -1958,6 +2032,9 @@ def authenticate_cost_evidence(provider, store, binding, packet, *, components, 
     require(0 <= (current - ADMISSION.utc(packet["ended_at"])).total_seconds() <= 3600
         and ADMISSION.utc(packet["captured_at"]) <= current, "cost-capture-stale")
     cost_capture_current_source(packet["intent"])
+    current_components, image_uris = cost_target_components(provider, store, binding, components)
+    require(current_components == components and set(packet["projection"]["observed_inputs"]["images"]) == image_uris,
+        "cost-capture-scope-mismatch")
     for key, phase in packet["phases"].items():
         selected = binding if key == "network-create" else control.load_binding(binding["target"], key)
         control.authenticate_phase_evidence(provider, store, selected, phase)
@@ -1973,6 +2050,19 @@ def authenticate_cost_evidence(provider, store, binding, packet, *, components, 
     return packet
 
 
+def peer_cost_windows(provider, store, binding, components):
+    """Reuse a running peer's measured interval; recapture its original AWS logs."""
+    control, windows = control_owner(), {}
+    for scope in set(components) - {binding["scope"]}:
+        peer = control.load_binding(binding["target"], scope)
+        packet = read_cost_evidence(cost_evidence_path(store, peer))
+        validate_cost_evidence(packet, peer, components=packet["components"], database=packet["database"],
+            notification_topic_arn=packet["notification_topic_arn"], endpoint_id=packet["endpoint_id"])
+        require(packet["components"].get(scope) == components[scope], "cost-runtime-custody-mismatch")
+        windows[scope] = (packet["started_at"], packet["ended_at"])
+    return windows
+
+
 def collect_cost_evidence(provider, store, binding, *, components, database, notification_topic_arn, endpoint_id, started_at, ended_at):
     """Capture once per original cost intent; immutable evidence is never refreshed.
 
@@ -1981,6 +2071,7 @@ def collect_cost_evidence(provider, store, binding, *, components, database, not
     """
     import os
     control = control_owner()
+    components, image_uris = cost_target_components(provider, store, binding, components)
     path = cost_evidence_path(store, binding)
     marker = b"scheduling-monthly-cost-capture/v1\n"
     try:
@@ -1994,7 +2085,7 @@ def collect_cost_evidence(provider, store, binding, *, components, database, not
             require(intent is not None, "cost-capture-original-required")
             cost_capture_current_source(intent)
             phases = {"network-create": control.capture_phase(provider, store, binding, "network-create")}
-            for scope in ("core-server-persistence", "entity-smoke"):
+            for scope in components:
                 selected = control.load_binding(binding["target"], scope)
                 phases[scope] = control.capture_phase(provider, store, selected, "scope-create-disabled")
             cost_evidence_context(intent, phases, binding, components=components, database=database,
@@ -2004,7 +2095,8 @@ def collect_cost_evidence(provider, store, binding, *, components, database, not
                 control.authenticate_phase_evidence(provider, store, selected, phase)
             recovery = control.recovery_acceptance_resources(provider, store, binding)
             projection = observed_monthly_cost_projection(provider, components=components, database=database,
-                notification_topic_arn=notification_topic_arn, endpoint_id=endpoint_id, started_at=started_at, ended_at=ended_at)
+                notification_topic_arn=notification_topic_arn, endpoint_id=endpoint_id, started_at=started_at, ended_at=ended_at,
+                runtime_windows=peer_cost_windows(provider, store, binding, components), image_uris=image_uris)
             packet = {"schema": "deploy/scheduling-cost-evidence/v1", "target": binding["target"], "intent": intent,
                 "intent_sha256": control.digest(intent), "phases": phases, "components": components, "database": database,
                 "notification_topic_arn": notification_topic_arn, "endpoint_id": endpoint_id, "started_at": started_at, "ended_at": ended_at,
@@ -2031,8 +2123,8 @@ def validate_cost_recovery_resources(value, *, intent, resource_id, captured_at)
     require(isinstance(value, dict) and set(value) == {"schema", "intent_sha256", "snapshots", "clones"}
         and value["schema"] == "deploy/scheduling-retained-recovery-resources/v1"
         and value["intent_sha256"] == control_owner().digest(intent)
-        and isinstance(value["snapshots"], dict) and set(value["snapshots"]) == {"core-server-persistence", "entity-smoke"}
-        and isinstance(value["clones"], list) and 2 <= len(value["clones"]) <= 100, "cost-capture-recovery-resources-invalid")
+        and isinstance(value["snapshots"], dict) and set(value["snapshots"]) == set(intent["scopes"])
+        and isinstance(value["clones"], list) and len(intent["scopes"]) <= len(value["clones"]) <= 100, "cost-capture-recovery-resources-invalid")
     identities, snapshots, clone_ids = set(), set(), []
     start, captured = ADMISSION.utc(intent["started_at"]), ADMISSION.utc(captured_at)
     for kind, row in [("snapshot", row) for row in value["snapshots"].values()] + [("clone", row) for row in value["clones"]]:

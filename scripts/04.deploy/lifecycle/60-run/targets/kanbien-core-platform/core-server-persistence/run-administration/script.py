@@ -314,7 +314,7 @@ def operation_binding(accept_callback):
         aws=MIGRATION.aws, report=report, accept=accept_callback, receipts=RECEIPTS)
 
 
-def scheduling_reservation_census(task_definition_arns):
+def scheduling_reservation_census(task_definition_arns=None):
     """All four native maintenance task owners, including unknown originals."""
     operations = MIGRATION.task_operations()
     verifier = RECEIPTS.owner("core_cost_verifier", "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/verify-candidate/script.py")

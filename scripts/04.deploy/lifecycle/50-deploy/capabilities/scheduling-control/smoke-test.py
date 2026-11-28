@@ -22,7 +22,7 @@ import hashlib
 import importlib.util
 import io
 import json
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from pathlib import Path
 import tempfile
 import zipfile
@@ -264,6 +264,10 @@ def test_phase_engine():
             assert run(phase, "execute", forbidden)["verdict"] == "completed"
             assert run(phase, "observe", forbidden)["verdict"] == "completed"
             packet = M.capture_phase(provider, store, binding, phase)
+            before = {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+            with patch.object(M.RESERVATIONS, "write_exclusive", side_effect=AssertionError("read-only authentication attempted a write")):
+                M.authenticate_phase_evidence(provider, store, binding, packet, retain=False)
+            assert before == {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
             checked = M.validate_phase_evidence(packet, target=binding["target"], scope="shared" if phase == "network-create" else binding["scope"],
                 source_revision=source, predecessor_sha256=packet["intent"]["predecessor_sha256"])
             assert checked["phase"] == phase and checked["packet_sha256"] == M.digest(packet)
@@ -330,13 +334,14 @@ def test_cost_reservation_boundary():
                 "receipt_paths": {purpose: paths[purpose] for purpose in ("dispatch", "worker")},
                 "receipt_files": {path: hashlib.sha256(b"{}").hexdigest() for path in paths.values()}}
         intent = {"schema": "deploy/scheduling-cost-intent/v1", "target": binding["target"], "source_revision": revision,
-            "started_at": start, "expires_at": expiry, "scopes": scopes, "database": "fixture", "notification_topic_arn": "fixture",
+            "started_at": start, "expires_at": expiry, "scopes": {binding["scope"]: scopes[binding["scope"]]}, "database": "fixture", "notification_topic_arn": "fixture",
             "image_bytes": 1024, "initial_projection": projection}
         path = M.cost_path(store, binding["target"])
         marker = b"scheduling-cost-intent/v1\n"
         with M.JOURNAL.locked(path, path.with_suffix(".lock"), marker, M.read_json) as (_, descriptor, _):
             assert M.RESERVATIONS.write_exclusive(path, intent)
             M.os.write(descriptor, marker); M.os.fsync(descriptor)
+        assert M.RESERVATIONS.write_exclusive(M.cost_path(store, binding["target"], binding["scope"]), intent)
         native, calls = [], []
         request = {"task_definition": definition, "operation": "fixture"}
         def reserve():
@@ -429,6 +434,156 @@ def test_cost_reservation_boundary():
                 reserve=lambda: (record, False), task_definition_arn=definition, required=False) == (record, False)
 
 
+def test_independent_cost_intents_share_one_target_budget():
+    revision = "a" * 40
+    now = datetime.now(timezone.utc)
+    start, expiry = ((now + timedelta(seconds=offset)).isoformat().replace("+00:00", "Z") for offset in (-5, 3600))
+    projection = {"schema": "deploy/scheduling-proof-cost-envelope/v1", "region": "eu-west-1", "ceiling_usd": "10.00",
+        "started_at": start, "expires_at": expiry, "costs_usd": {"endpoint": "1.000000"}, "projected_usd": "1.000000"}
+    scopes = ("core-server-persistence", "entity-smoke")
+    for order in (scopes, tuple(reversed(scopes))):
+        with tempfile.TemporaryDirectory() as scratch:
+            store = M.Store(Path(scratch) / "records")
+            selections = {}
+            for scope in scopes:
+                paths = {}
+                for purpose in ("dispatch", "worker", "maintenance"):
+                    path = Path(scratch) / (scope + "-" + purpose + ".json")
+                    path.write_text("{}"); paths[purpose] = str(path)
+                selections[scope] = {"dispatch_receipt": paths["dispatch"], "worker_receipt": paths["worker"],
+                    "maintenance": {"qualified_path" if scope == scopes[0] else "receipt_path": paths["maintenance"]}}
+            def provider(service, operation, **kwargs):
+                assert (service, operation) == ("ecr", "describe-images")
+                return {"imageDetails": [{"repositoryName": kwargs["repositoryName"], "imageDigest": kwargs["imageIds"][0]["imageDigest"], "imageSizeInBytes": 1024}]}
+            measured = []
+            def calculate(_provider, intent, native, **kwargs):
+                measured.append(intent["image_bytes"])
+                assert native == [] and kwargs["recovery"] == []
+                return copy.deepcopy(projection), None
+            with patch.object(M, "phase_read", return_value={"created_at": start}), \
+                    patch.object(M, "capture_phase", return_value={}), patch.object(M, "authenticate_phase_evidence"), \
+                    patch.object(M, "qualified_pair", return_value={purpose: {"source_revision": revision, "image_digest": "sha256:" + digit * 64}
+                        for purpose, digit in (("dispatch", "b"), ("worker", "c"))}), \
+                    patch.object(M, "maintenance_cost_binding", return_value={"source_revision": revision, "image_digest": "sha256:" + "d" * 64, "task_definition_arns": []}), \
+                    patch.object(M, "outputs", return_value={"PersistenceDatabaseIdentifier": "owned-db"}), \
+                    patch.object(M, "resource", return_value="arn:aws:sns:eu-west-1:337159794548:kanbien-core-platform-observability-alerts"), \
+                    patch.object(M, "cost_native_census", return_value=[]), patch.object(M, "recovery_native_census", return_value=[]), \
+                    patch.object(M, "recovery_cost_rows", return_value=[]), patch.object(M, "cost_projection", side_effect=calculate):
+                bindings = {scope: M.load_binding("kanbien-core-platform", scope) for scope in scopes}
+                first = M.prepare_cost_intent(provider, store, bindings[order[0]], {order[0]: selections[order[0]]}, expires_at=expiry)
+                assert M.cost_intent(store, bindings[order[1]]) is None
+                second = M.prepare_cost_intent(provider, store, bindings[order[1]], {order[1]: selections[order[1]]}, expires_at=expiry)
+                assert measured == [3 * 1024, 6 * 1024], "second scope must include first scope image costs"
+                assert first["started_at"] == second["started_at"] and first["expires_at"] == second["expires_at"]
+                assert M.read_json(M.cost_path(store, "kanbien-core-platform")) == first
+                anchor = M.cost_path(store, "kanbien-core-platform")
+                assert anchor.with_suffix(".lock").read_bytes() == b"scheduling-cost-intent/v1\n"
+                assert M.prepare_cost_intent(provider, store, bindings[order[0]], {order[0]: selections[order[0]]}, expires_at=expiry) == first
+                before = {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+                with patch.object(M.RESERVATIONS, "write_exclusive", side_effect=AssertionError("report attempted retention")), \
+                        patch.object(M, "capture_phase", side_effect=AssertionError("report recaptured an existing budget")):
+                    M.report_cost_worksheet(provider, store, bindings[order[0]], {order[0]: selections[order[0]]}, expires_at=expiry)
+                assert measured[-1] == 6 * 1024, "report must include both retained scope allowances"
+                assert before == {path: path.read_bytes() for path in store.root.rglob("*") if path.is_file()}
+                rejects(lambda: M.prepare_cost_intent(provider, store, bindings[order[0]], selections, expires_at=expiry), "cost-selection-invalid")
+                budgets = M.target_cost_intents(store, bindings[order[0]])
+                assert set(budgets) == set(scopes)
+                orphan = {"schema": "deploy/scheduling-cost-admission/v1", "operation_id": "orphan", "intent_sha256": "f" * 64}
+                assert M.RESERVATIONS.write_exclusive(store.root / "cost-orphan.admission.json", orphan)
+                rejects(lambda: M.cost_companions(store, [], first), "cost-original-companion-mismatch")
+
+
+def test_read_only_cost_worksheet_cli():
+    fixtures = M.module("worksheet_cost_fixtures", str(Path(__file__).with_name("proof-test.py").relative_to(M.ROOT)))
+    owner = fixtures.owner
+    start, expiry = "2026-11-27T12:00:00Z", "2026-11-28T12:00:00Z"
+    environment = fixtures.initial_inputs()["environment"]
+    native = [{"operation_id": "task-" + str(index), "task_definition_arn": fixtures.TASK_ARN,
+        "reserved_at": start, "request_sha256": "a" * 64} for index in range(132)]
+    for scope in ("core-server-persistence", "entity-smoke"):
+        binding = M.load_binding("kanbien-core-platform", scope)
+        with tempfile.TemporaryDirectory() as scratch:
+            paths = {}
+            for purpose in ("dispatch", "worker", "maintenance"):
+                path = Path(scratch) / (purpose + ".json")
+                path.write_text("{}"); paths[purpose] = str(path)
+            selections = {scope: {"dispatch_receipt": paths["dispatch"], "worker_receipt": paths["worker"],
+                "maintenance": {"qualified_path" if scope == "core-server-persistence" else "receipt_path": paths["maintenance"]}}}
+            selected = Path(scratch) / "selections.json"
+            selected.write_text(json.dumps(selections))
+            evidence = Path(scratch) / "network.evidence.json"
+            evidence.write_text("{}")
+            original_files = {path: path.read_bytes() for path in Path(scratch).rglob("*") if path.is_file()}
+            def provider(service, operation, **kwargs):
+                if (service, operation) == ("ecr", "describe-images"):
+                    return {"imageDetails": [{"repositoryName": kwargs["repositoryName"],
+                        "imageDigest": kwargs["imageIds"][0]["imageDigest"], "imageSizeInBytes": 1024}]}
+                assert (service, operation) == ("ecs", "describe-task-definition"), "report must never mutate AWS"
+                return fixtures.cost_provider(service, operation, **kwargs)
+            def authenticate(*args, **kwargs):
+                assert kwargs == {"retain": False}, "report must not retain phase evidence"
+                return {}
+            argv = ["--target", binding["target"], "--scope", scope, "--operation", "report-cost",
+                "--cost-selections", str(selected), "--expires-at", expiry]
+            with ExitStack() as patches:
+                patches.enter_context(patch.object(M, "Provider", return_value=provider))
+                patches.enter_context(patch.object(M.subprocess, "run", return_value=SimpleNamespace(stdout=scratch)))
+                patches.enter_context(patch.object(M, "phase_read", return_value={"created_at": start}))
+                patches.enter_context(patch.object(M, "phase_path", return_value=Path(scratch) / "network.json"))
+                patches.enter_context(patch.object(M, "capture_phase", side_effect=AssertionError("report attempted evidence capture")))
+                patches.enter_context(patch.object(M, "authenticate_phase_evidence", side_effect=authenticate))
+                patches.enter_context(patch.object(M, "qualified_pair", return_value={purpose: {
+                    "source_revision": "a" * 40, "image_digest": "sha256:" + "b" * 64} for purpose in ("dispatch", "worker")}))
+                patches.enter_context(patch.object(M, "maintenance_cost_binding", return_value={"source_revision": "a" * 40,
+                    "image_digest": "sha256:" + "c" * 64, "task_definition_arns": [fixtures.TASK_ARN]}))
+                patches.enter_context(patch.object(M, "outputs", return_value={"PersistenceDatabaseIdentifier": "owned-db"}))
+                patches.enter_context(patch.object(M, "resource",
+                    return_value="arn:aws:sns:eu-west-1:337159794548:kanbien-core-platform-observability-alerts"))
+                patches.enter_context(patch.object(M, "cost_native_census", return_value=native))
+                patches.enter_context(patch.object(M, "recovery_native_census", return_value=[]))
+                patches.enter_context(patch.object(M, "recovery_cost_rows", return_value=[]))
+                patches.enter_context(patch.object(M, "cost_owner", return_value=owner))
+                patches.enter_context(patch.object(owner, "cost_environment", return_value=environment))
+                patches.enter_context(patch.object(M.RESERVATIONS, "write_exclusive", side_effect=AssertionError("report attempted a write")))
+                stream = io.StringIO()
+                with redirect_stdout(stream):
+                    assert M.main(argv) == 0
+                result = json.loads(stream.getvalue())
+                worksheet = result["worksheet"]
+                assert result["verdict"] == "reported" and worksheet["schema"] == "deploy/scheduling-proof-cost-worksheet/v1"
+                assert owner.amount(worksheet["over_target_usd"]) > 0 and len(worksheet["costs_usd"]) > 132
+                with patch.object(M, "cost_native_census", return_value=[]):
+                    stream = io.StringIO()
+                    with redirect_stdout(stream):
+                        assert M.main(argv) == 0
+                    assert owner.amount(json.loads(stream.getvalue())["worksheet"]["over_target_usd"]) == 0
+                # Same inputs still cannot prepare spending approval; only the
+                # reporting path selects the non-admitting calculation.
+                with patch.object(M, "capture_phase", return_value={}), patch.object(M, "authenticate_phase_evidence"):
+                    try:
+                        M.prepare_cost_intent(provider, M.Store(Path(scratch) / "scheduling-control"), binding, selections, expires_at=expiry)
+                    except owner.ProofFailure as failure:
+                        assert failure.code == "scheduling-runtime-proof-proof-budget-exceeded"
+                    else:
+                        raise AssertionError("over-budget preparation unexpectedly accepted")
+                with patch.object(M, "recovery_cost_rows", side_effect=M.Failure("recovery-native-facts-unconfirmed")):
+                    stream = io.StringIO()
+                    with redirect_stdout(stream):
+                        assert M.main(argv) == 1
+                    assert json.loads(stream.getvalue())["code"] == "recovery-native-facts-unconfirmed"
+                stream = io.StringIO()
+                with redirect_stdout(stream):
+                    assert M.main(argv[:-2]) == 1
+                assert json.loads(stream.getvalue())["code"] == "cost-selection-required"
+                with patch.object(M, "phase_path", return_value=Path(scratch) / "absent.json"):
+                    stream = io.StringIO()
+                    with redirect_stdout(stream):
+                        assert M.main(argv) == 1
+                    assert json.loads(stream.getvalue())["code"] == "phase-evidence-required"
+            assert original_files == {path: path.read_bytes() for path in Path(scratch).rglob("*") if path.is_file()}
+            assert not (Path(scratch) / "scheduling-control").exists()
+
+
 def test_task_cost_rollover_census():
     """Real native originals survive revision changes without a second authorizer."""
     base = "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/"
@@ -465,13 +620,18 @@ def test_task_cost_rollover_census():
         for selected in scopes.values():
             for path in selected["receipt_files"]: Path(path).write_text("{}")
         intent = {"schema": "deploy/scheduling-cost-intent/v1", "target": binding["target"], "source_revision": revision,
-            "started_at": start, "expires_at": expiry, "scopes": scopes, "database": "fixture", "notification_topic_arn": "fixture",
+            "started_at": start, "expires_at": expiry, "scopes": {binding["scope"]: scopes[binding["scope"]]}, "database": "fixture", "notification_topic_arn": "fixture",
             "image_bytes": 1024, "initial_projection": projection}
         intent_path = M.cost_path(store, binding["target"])
         marker = b"scheduling-cost-intent/v1\n"
         with M.JOURNAL.locked(intent_path, intent_path.with_suffix(".lock"), marker, M.read_json) as (_, descriptor, _):
             assert M.RESERVATIONS.write_exclusive(intent_path, intent)
             M.os.write(descriptor, marker); M.os.fsync(descriptor)
+        budgets = {scope: {**intent, "scopes": {scope: selected}} for scope, selected in scopes.items()}
+        for scope, value in budgets.items():
+            assert M.RESERVATIONS.write_exclusive(M.cost_path(store, binding["target"], scope), value)
+        def census():
+            return [row for value in budgets.values() for row in M.cost_native_census(value, store)]
         def load(name, path):
             if name == "scheduling_cost_core_census": return core
             if name == "scheduling_cost_entity_census": return entity
@@ -495,21 +655,22 @@ def test_task_cost_rollover_census():
                 "deadline_seconds": 120, "overrides": {"containerOverrides": [{"name": "private-persistence-verifier", "environment": [
                     {"name": "PERSISTENCE_VERIFIER_MODE", "value": "health-ready"}, {"name": "PERSISTENCE_ACCEPTANCE_RECORD_ID", "value": verifier.RECORD_ID},
                     {"name": "PERSISTENCE_ACCEPTANCE_FACT", "value": verifier.FACT}]}]}}
-        def reserve_core(request):
+        def reserve_core(request, *, reserved_at=None):
             original = {"schema": "deploy/private-persistence-verifier-operation/v1", "mode": "health-ready", "operation_id": "kp-" + uuid.uuid4().hex,
-                "predecessor": None, "request": request, "task_arn": None, "proof_receipt": None, "proof_sha256": None}
+                "predecessor": None, "request": request, "task_arn": None, "proof_receipt": None, "proof_sha256": None,
+                "reserved_at": reserved_at or datetime.now(timezone.utc).isoformat()}
             path = history / (original["operation_id"] + ".json")
             M.JOURNAL.save(path, original)
             return verifier.load_operation(path, "health-ready"), True
         # A genuine older original on the later rollback revision is not this
         # budget's work, even when that exact revision is subsequently queried.
-        unrelated, _ = reserve_core(core_request(8))
+        unrelated, _ = reserve_core(core_request(8), reserved_at=(now-timedelta(days=1)).isoformat())
         with patch.object(M, "module", side_effect=load), patch.object(M.subprocess, "run", side_effect=command), \
                 patch.object(core.MIGRATION, "proof_receipts", return_value=core.RECEIPTS), \
                 patch.object(entity.C, "delivery_cache", return_value=entity_root), \
                 patch.object(M, "recovery_native_census", return_value=[]), patch.object(M, "cost_resource_census", return_value=[]), \
                 patch.object(M, "cost_projection", side_effect=calculate):
-            assert M.cost_native_census(intent, store) == []
+            assert census() == []
             admitted = []
             for number in (7, 8, 9):  # candidate, rollback, then replacement
                 request = core_request(number)
@@ -517,8 +678,8 @@ def test_task_cost_rollover_census():
                     reserve=lambda: reserve_core(request), task_definition_arn=request["task_definition"], required=False)
                 assert fresh
                 admitted.append(record)
-                assert {row["operation_id"] for row in M.cost_native_census(intent, store)} == {row["operation_id"] for row in admitted}
-            assert unrelated["operation_id"] not in {row["operation_id"] for row in M.cost_native_census(intent, store)}
+                assert {row["operation_id"] for row in census()} == {row["operation_id"] for row in admitted}
+            assert unrelated["operation_id"] not in {row["operation_id"] for row in census()}
             # The future isolated reader uses its real native request/store,
             # not an initial revision guess or fabricated qualification.
             request = {"workload": "restore-reader", "definition": prefix + "entity-smoke-restore-reader:17",
@@ -533,20 +694,20 @@ def test_task_cost_rollover_census():
             record, fresh = M.reserve_cost_original(provider, store, entity_binding, request=request,
                 reserve=lambda: native.reserve("restored-reader", request), task_definition_arn=request["definition"], required=False)
             assert fresh and record["reserved_at"].endswith("+00:00"), "exercise actual native timestamp, not a normalized fixture"
-            assert len(M.cost_native_census(intent, store)) == 4 and measured, "post-reservation cost recalculation consumed native +00:00"
+            assert len(census()) == 4 and measured, "post-reservation cost recalculation consumed native +00:00"
             # Native uncertainty remains included; a changed or removed native
             # original cannot erase its companion or spend after rollover.
-            assert all(row["task_arn"] is None for row in M.cost_native_census(intent, store))
+            assert all(row["task_arn"] is None for row in census())
             companion_path = store.root / ("cost-" + record["operation_id"] + ".admission.json")
             companion = M.read_json(companion_path)
             altered = copy.deepcopy(companion); altered["task"]["task_definition_arn"] = initial["entity-smoke"]
             companion_path.write_text(json.dumps(altered))
-            rejects(lambda: M.cost_native_census(intent, store), "cost-task-original-missing")
+            rejects(census, "cost-task-original-mismatch")
             companion_path.write_text(json.dumps(companion))
             native_path = native.path_for("restored-reader", request)
             original_bytes = native_path.read_bytes()
             native_path.unlink()
-            rejects(lambda: M.cost_native_census(intent, store), "cost-task-original-missing")
+            rejects(census, "cost-task-original-missing")
             native_path.write_bytes(original_bytes)
             expensive = {**projection, "costs_usd": {"endpoint": "11.000000"}, "projected_usd": "11.000000"}
             with patch.object(M, "cost_projection", return_value=(expensive, lambda *_args: expensive)):
@@ -574,7 +735,8 @@ def test_recovery_resource_boundary():
     with tempfile.TemporaryDirectory() as scratch:
         store = M.Store(Path(scratch))
         selected = [{"scope": scope, "original": original}]
-        rejects(lambda: M.recovery_cost_rows(None, store, intent, selected), "recovery-current-original-unadmitted")
+        with patch.object(M, "recovery_lookup", return_value={"Status": "available", "Engine": "postgres", "DbiResourceId": "db-CONTROLLED", "AllocatedStorage": 20}):
+            assert M.recovery_cost_rows(None, store, intent, selected) == [descriptor], "native snapshot facts need no financial companion"
         old = copy.deepcopy(original); old["reserved_at"] = stamp(-10)
         with patch.object(M, "recovery_lookup", return_value={"Status": "available"}):
             assert M.recovery_cost_rows(None, store, intent, [{"scope": scope, "original": old}]) == [], "old protected snapshot is not adopted"
@@ -599,7 +761,7 @@ def test_recovery_resource_boundary():
 
 def test_recovery_acceptance_pair():
     binding = M.load_binding("kanbien-core-platform", "core-server-persistence")
-    intent = {"source_revision": "a" * 40}
+    intent = {"source_revision": "a" * 40, "scopes": {scope: {} for scope in ("core-server-persistence", "entity-smoke")}}
     originals, rows = [], []
     for index, scope in enumerate(("core-server-persistence", "entity-smoke")):
         for kind in ("snapshot", "clone"):
@@ -807,32 +969,39 @@ def test_accepted_enable_join():
     for scope in scopes:
         binding, intent = M.load_binding("kanbien-core-platform", scope), intent_for(scope)
         peer = next(item for item in scopes if item != scope)
-        peer_enabled = False
+        selected_budget = {**budget, "scopes": {scope: budget["scopes"][scope]}}
+        selected_cost = {**cost, "intent": selected_budget,
+            "components": {scope: owner.release_context(fixtures_by_scope[scope][0], expected=fixtures_by_scope[scope][1], historical=True)["runtime"]},
+            "recovery_resources": {"snapshots": {scope: cost["recovery_resources"]["snapshots"][scope]}}}
+        materials[scope]["cost"] = selected_cost
+        def selected_canonical(selected, *, reference_only=False):
+            assert selected == scope, "activation read peer application acceptance"
+            return canonical(selected, reference_only=reference_only)
         def phase_read(_store, selected, phase):
             return intent_for(selected["scope"]) if phase == "accepted-enable" else fixtures_by_scope[selected["scope"]][0][phase]["intent"]
         def disabled(_provider, _store, selected, _phase):
             observed.append(("disabled", selected["scope"]))
             return fixtures_by_scope[selected["scope"]][0]["proof-disable"]
         with tempfile.TemporaryDirectory() as scratch, patch.object(M, "cost_owner", return_value=fake_owner), \
-             patch.object(M, "cost_intent", return_value=budget), patch.object(M, "phase_read", side_effect=phase_read), \
+             patch.object(M, "cost_intent", return_value=selected_budget), patch.object(M, "phase_read", side_effect=phase_read), \
              patch.object(M, "control_phase_inputs", return_value=(intent["template"], intent["parameters"], intent["source_revision"])), \
-             patch.object(M, "canonical_scheduling_acceptance", side_effect=canonical), patch.object(M, "disabled_phase", side_effect=disabled), \
-             patch.object(M, "authenticate_phase_evidence", side_effect=lambda _p, _s, selected, _packet: {"current_phase": "accepted-enable" if peer_enabled and selected["scope"] == peer else "proof-disable"}), \
+             patch.object(M, "canonical_scheduling_acceptance", side_effect=selected_canonical), patch.object(M, "disabled_phase", side_effect=disabled), \
+             patch.object(M, "authenticate_phase_evidence", return_value={"current_phase": "proof-disable"}), \
              patch.object(M, "observe_current", side_effect=lambda _p, selected: observed.append(("wiring", selected["scope"]))), \
              patch.object(M, "module", return_value=SimpleNamespace(scheduling_subscriptions=lambda *_args: subscriptions)), \
              patch.object(M, "network_preservation", return_value={}), patch.object(M, "current_owned_work", return_value={}) as work:
             store = M.Store(Path(scratch))
             M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {})
-            assert work.call_count == 1 and ("wiring", scope) in observed and ("wiring", peer) in observed
+            assert work.call_count == 1 and ("wiring", scope) in observed
             path = M.phase_path(store, binding, "accepted-enable").with_suffix(".acceptance.json")
             retained = M.read_json(path)
-            assert retained["request_sha256"] == M.digest(M.phase_request(intent)) and retained["references"] == {key: value["reference"] for key, value in accepted.items()}
-            # A second scope may enable after the first, but only from the same
-            # original canonical references and cost packet.
-            M.acceptance_companion(store, M.load_binding(binding["target"], peer), intent_for(peer), retained["references"], cost, retain=True)
-            peer_enabled = True
+            assert retained["request_sha256"] == M.digest(M.phase_request(intent)) and retained["references"] == {scope: accepted[scope]["reference"]}
+            # A broken, missing or replaced peer acceptance is not this
+            # scope's activation authority. No peer companion is required.
+            original_peer = accepted.pop(peer)
             M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {})
-            for selected in scopes:
+            accepted[peer] = original_peer
+            for selected in (scope,):
                 recovery = copy.deepcopy(accepted[selected]["recovery"])
                 for key, different in (("snapshot", "owned-valid-but-different-original"), ("source_resource_id", "db-DIFFERENT")):
                     accepted[selected]["recovery"][key] = different
@@ -840,14 +1009,14 @@ def test_accepted_enable_join():
                     rejects(lambda: M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {}), "accepted-recovery-cost-identity-mismatch")
                     assert work.call_count == work_count, "different accepted and priced originals must stop before final activation admission"
                     accepted[selected]["recovery"] = copy.deepcopy(recovery)
-            original = copy.deepcopy(accepted[peer])
+            original = copy.deepcopy(accepted[scope])
             for key, bad in (("profile", "http-only"), ("source_revision", "e" * 40), ("components", {}), ("primary_image_digest", "sha256:" + "e" * 64)):
-                accepted[peer]["qualification"][key] = bad
+                accepted[scope]["qualification"][key] = bad
                 rejects(lambda: M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {}), "accepted-release-binding-mismatch")
-                accepted[peer] = copy.deepcopy(original)
-            accepted[peer]["reference"] = {"release_id": "new-current"}
+                accepted[scope] = copy.deepcopy(original)
+            accepted[scope]["reference"] = {"release_id": "new-current"}
             rejects(lambda: M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {}), "accepted-original-reference-changed")
-            accepted[peer] = original
+            accepted[scope] = original
             with patch.object(fake_owner, "authenticate_cost_evidence", side_effect=M.Failure("cost-capture-stale")):
                 rejects(lambda: M.admit_accepted_phase(None, store, binding, intent, {scope: {}}, {}), "cost-capture-stale")
             with patch.object(M, "canonical_scheduling_acceptance", side_effect=lambda selected, reference_only=False: {"release_id": "changed-during-check"} if reference_only else accepted[selected]):
@@ -878,23 +1047,21 @@ def test_accepted_enable_join():
 
 
 def test_recovery_cleanup_original():
-    target, scope = "kanbien-core-platform", "core-server-persistence"
-    request = {"snapshot": "owned", "database": "owned-clone"}
+    scope = "core-server-persistence"
+    request = {"snapshot": "owned", "database": "owned-clone", "source_resource_id": "db-SOURCE"}
     original = {"schema": "deploy/persistence-restore-reservation/v1", "phase": "restore-database", "operation_id": "kp-" + "a" * 32,
         "request": request, "request_sha256": M.digest(request), "reserved_at": "2026-11-27T00:00:00Z"}
-    budget = {"expires_at": "2026-11-27T00:00:01Z"}
-    with tempfile.TemporaryDirectory() as scratch, patch.object(M.subprocess, "run", return_value=SimpleNamespace(stdout=scratch)), \
-         patch.object(M, "cost_intent", return_value=budget), patch.object(M, "recovery_native_census", return_value=[{"scope": scope, "original": original}]):
-        store = M.Store(Path(scratch) / "scheduling-control")
-        companion = {"schema": "deploy/scheduling-cost-admission/v1", "intent_sha256": M.digest(budget), "operation_id": original["operation_id"],
-            "request_sha256": original["request_sha256"], "cost": {"operation_id": original["operation_id"]}}
-        assert M.RESERVATIONS.write_exclusive(store.root / ("cost-" + original["operation_id"] + ".admission.json"), companion)
-        assert M.recovery_cleanup_admission(target=target, scope=scope, original=original) == original, "expiry cannot prevent owned cleanup"
-        rejects(lambda: M.recovery_cleanup_admission(target=target, scope="entity-smoke", original=original), "recovery-cleanup-original-unconfirmed")
-        changed = {**original, "request": {**request, "database": "other"}}
-        rejects(lambda: M.recovery_cleanup_admission(target=target, scope=scope, original=changed), "recovery-cleanup-original-unconfirmed")
-        with patch.object(M, "cost_intent", return_value={**budget, "source_revision": "new"}):
-            rejects(lambda: M.recovery_cleanup_admission(target=target, scope=scope, original=original), "recovery-cleanup-budget-mismatch")
+    budget = {"started_at": original["reserved_at"], "scopes": {scope: {"maintenance": {}}}}
+    facts = {"resource_id": "db-CLONE", "allocated_gib": 20, "instance_class": "db.t4g.micro", "backup_days": 7, "log_exports": ["postgresql"]}
+    owner = SimpleNamespace(scheduling_resource_facts=lambda _original: facts,
+        scheduling_resource_cleanup=lambda _original: {"observed_at": "2026-11-27T01:00:00Z"})
+    with tempfile.TemporaryDirectory() as scratch, patch.object(M, "recovery_resource_owner", return_value=owner), \
+            patch.object(M, "recovery_lookup", return_value=None), patch.object(M, "recovery_identity", return_value=("clone", "owned-clone")):
+        rows = M.recovery_cost_rows(None, M.Store(Path(scratch)), budget, [{"scope": scope, "original": original}])
+        assert rows[0]["source_resource_id"] == "db-SOURCE" and rows[0]["absent_at"] == "2026-11-27T01:00:00Z"
+        assert rows[0]["allocated_gib"] == 20, "retained native sizing survives provider deletion without a cost file"
+        with patch.object(owner, "scheduling_resource_facts", return_value=None):
+            rejects(lambda: M.recovery_cost_rows(None, M.Store(Path(scratch)), budget, [{"scope": scope, "original": original}]), "recovery-native-facts-unconfirmed")
 
 
 def test_capture_and_effect_routes():
@@ -2039,6 +2206,8 @@ def main():
     test_reservations()
     test_phase_engine()
     test_cost_reservation_boundary()
+    test_independent_cost_intents_share_one_target_budget()
+    test_read_only_cost_worksheet_cli()
     test_task_cost_rollover_census()
     test_recovery_resource_boundary()
     test_recovery_acceptance_pair()

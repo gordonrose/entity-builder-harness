@@ -5,7 +5,7 @@
 #   version: 5
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -86,13 +86,13 @@ def dependencies():
     return SimpleNamespace(C=C, RUNNER=RUNNER, BINDING=BINDING, GRAPH=GRAPH, STEPS=STEPS, FEATURE=FEATURE, RECOVERY=RECOVERY, CREDENTIAL=CREDENTIAL, COMPLETION=COMPLETION, ACCEPTANCE=ACCEPTANCE, IMAGE_REPAIR=IMAGE_REPAIR, re=re, owned_stack=owned_stack, dependencies=dependencies)
 
 
-def scheduling_reservation_census(proof_label, task_definition_arns):
+def scheduling_reservation_census(proof_label, task_definition_arns=None):
     """Read the fixed initial/successor namespaces; never trust caller folders."""
     try:
-        require(isinstance(task_definition_arns, (list, tuple)) and bool(task_definition_arns)
+        require(task_definition_arns is None or (isinstance(task_definition_arns, (list, tuple)) and bool(task_definition_arns)
             and len(set(task_definition_arns)) == len(task_definition_arns)
             and all(isinstance(value, str) and re.fullmatch(r"arn:aws:ecs:" + C.ALIGN.REGION + ":" + C.ALIGN.ACCOUNT
-                + r":task-definition/kanbien-core-platform-entity-smoke-[a-z-]+:[1-9][0-9]*", value) for value in task_definition_arns), "task-cost-definition-selection-invalid")
+                + r":task-definition/kanbien-core-platform-entity-smoke-[a-z-]+:[1-9][0-9]*", value) for value in task_definition_arns)), "task-cost-definition-selection-invalid")
         root = C.delivery_cache(proof_label)
         RUNNER.CONTROL.no_symlinks(root)
         namespaces = [root]
@@ -115,7 +115,7 @@ def scheduling_reservation_census(proof_label, task_definition_arns):
                 require(identity not in originals or originals[identity] == item, "task-cost-census-identity-conflict")
                 originals[identity] = item
         require(len(originals) <= 4096, "task-cost-census-bound-exceeded")
-        return [value for _, value in sorted(originals.items()) if value["task_definition_arn"] in task_definition_arns]
+        return [value for _, value in sorted(originals.items()) if task_definition_arns is None or value["task_definition_arn"] in task_definition_arns]
     except TaskRouteFailure: raise
     except Exception: raise TaskRouteFailure("task-cost-census-not-confirmed") from None
 
@@ -428,8 +428,7 @@ def execute(args, provider):
     try:
         completed = runner.run_owned_task(provider, store, key, request, context["cache"] / "task-receipts",
                                           required_after=context["prerequisites"]["required_after"], preflight=preflight,
-                                          revocation=context["prerequisites"]["revocation"] if negative else None, on_progress=progress,
-                                          cost_required=STEPS.stage(args).startswith("scheduling-") or STEPS.qualification_profile(args) is not None)
+                                          revocation=context["prerequisites"]["revocation"] if negative else None, on_progress=progress)
     except runner.EVIDENCE.TerminalTaskFailure as failure:
         raise CurrentTaskFailure(failure) from None
     reservation = store.read(key, request)

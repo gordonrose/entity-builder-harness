@@ -4,7 +4,7 @@ id: aws.standard.operational-realization-applicability
 version: 24
 status: active
 created_on: "2026-10-24"
-updated_on: "2026-11-27"
+updated_on: "2026-11-28"
 layer: 04.deploy
 domain: deployment.realization
 disciplines: [agentic, architecture, sre]
@@ -100,6 +100,15 @@ not a fictitious prerequisite for its first invocation. Leaving the controls
 enabled requires complete runtime/recovery/alert proof and a measured combined
 31-day projection no greater than US$25 at 100,000 jobs per month, including
 shared-network, database, logging, retry and storage increments.
+Acceptance is per scope: the selected scope's canonical acceptance and recovery
+proof authorize only its controls, without requiring peer application acceptance
+or deployment. Existing cost records/reports are scoped, but target accounting,
+clock, expiry, reservation lock and limits remain shared. Unknown peer state
+blocks a quote; deployed images remain priced, and an enabled peer's actual
+runtime and original measured cost interval must be included. Keep conservative
+two-scope fixed allowances and one shared endpoint charge. Scoped reports do not
+grant separate US$25 monthly or US$10 proof allowances, reset an original record,
+waive freshness/ownership checks or authorize replay.
 
 The sole controlled delivery fault is the declared false-default
 `DenyDispatcherSend` condition: deny `SendMessage` only from the selected new
@@ -695,19 +704,26 @@ database copies and manual snapshots newly created for the two-scope scheduler
 proof on `kanbien-core-platform`. This extends neither general retention nor
 the historical Entity-smoke cleanup rule above. Source databases, existing or
 accepted recovery snapshots, unrelated resources and application rows are
-never targets. The original scheduling cost reservation must independently
-identify each newly created resource; a familiar name, matching tag or old
-native reservation alone cannot establish this authority.
+never targets. On2026-11-28 the user approved replacing financial membership with
+native creation/ownership evidence. The existing concrete cleanup request and
+approved route must bind the retained original creation operation/request digest,
+exact disposable resource incarnation/full owned resource set, source database/
+snapshot and record-proof lineage, and applicable scope/source binding. Match
+the actual provider resource against that original. A familiar name, matching
+tag or unrelated old reservation alone cannot establish authority. Historical
+cost records remain reporting evidence, not deletion permission.
 
 Use the existing native snapshot/restore owners and immutable reservations.
-Creation is admitted under the existing shared cost lock before submission,
-using the actual source storage/class and the fixed target restore template.
-Reserve a conservative two-hour cleanup target per original clone under the
-unchanged USD 10 total ceiling. Price the two accepted recovery snapshots as
+Ordinary database tasks and recovery creation reserve through their native
+operation journals without financial admission. Retain technical observations
+for subsequent reporting. The unchanged USD10 proof target is reportable, not
+an enforced advance cap on database execution. Keep a conservative two-hour
+cleanup target per original clone. Price the two accepted recovery snapshots as
 retained storage separately. The clone target is not an AWS TTL or a cap on accrued liability.
 Unknown creation/deletion remains charged; positive deletion does not refund
 the original allowance or open a new budget. An overrun continues to accrue,
-blocks new paid work and requires escalation, but must not prevent safe cleanup.
+blocks further scheduler-owned financial admission and requires escalation, but
+must not prevent safe cleanup. Native execution limits are not a monetary cap.
 
 Cleanup follows successful proof or positively terminal failure, promptly after
 retaining the original task/provider evidence. Before its one delete submission,
