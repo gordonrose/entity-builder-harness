@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 6
+#   version: 7
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -716,7 +716,10 @@ class StartupTests(unittest.TestCase):
     def test_failed_expiry_setup_requires_exact_terminal_execution_before_one_delete(self):
         self._assert_unused_setup_recovery(True)
 
-    def _assert_unused_setup_recovery(self, failed_expiry):
+    def test_unused_running_expiry_stops_once_before_exact_controller_delete(self):
+        self._assert_unused_setup_recovery(True, stop_unused=True)
+
+    def _assert_unused_setup_recovery(self, failed_expiry, stop_unused=False):
         helper = self.setup
         fixture, _, _ = self.fixture()
         store = fixture.store
@@ -738,7 +741,11 @@ class StartupTests(unittest.TestCase):
             store.reserve("arm", {"stage": "expiry", "stateMachineArn": version, "name": "expiry-" + session, "input": "{}"})
             state["executions"] = [{"executionArn": execution, "status": "FAILED"}]
             state["expiry"] = {"executionArn": execution, "stateMachineVersionArn": version, "input": "{}", "status": "FAILED"}
+            if stop_unused:
+                state["executions"][0]["status"] = state["expiry"]["status"] = "RUNNING"
         sent = []
+        stopped = []
+        simulations = []
         def provider(service, operation, **arguments):
             if (service, operation) == ("sts", "get-caller-identity"):
                 return {"Account": "337159794548", "Arn": fixture.operator, "UserId": "operator"}
@@ -759,11 +766,17 @@ class StartupTests(unittest.TestCase):
             if service == "stepfunctions" and operation == "describe-execution":
                 self.assertEqual(arguments, {"executionArn": execution})
                 return state["expiry"]
+            if service == "stepfunctions" and operation == "stop-execution":
+                reserved = store.read("stop", {"stage": "expiry", "execution": execution, "version": version})
+                self.assertEqual(arguments, {"executionArn": execution, "error": "UnusedSetupRecovery", "cause": reserved["operation_id"]})
+                stopped.append(arguments)
+                raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-command-timeout")
             if service == "codebuild" and operation == "list-builds-for-project": return {"ids": state["ids"]}
             if service == "iam" and operation == "get-role":
                 raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
             if service == "iam" and operation == "simulate-principal-policy":
-                return {"EvaluationResults": [{"EvalActionName": action, "EvalResourceName": arn,
+                simulations.append((arguments["ActionNames"], arguments["ResourceArns"]))
+                return {"EvaluationResults": [{"EvalActionName": action, "EvalResourceName": arguments["ResourceArns"][0],
                     "EvalDecision": "allowed", "MissingContextValues": []} for action in arguments["ActionNames"]]}
             self.fail("Unexpected recovery provider call")
         def qualify(selected):
@@ -777,7 +790,7 @@ class StartupTests(unittest.TestCase):
         with patch.object(helper.Startup, "_qualify_operator_source", qualify), patch.object(helper, "SetupStore", return_value=store):
             recovery = helper.Startup.recovery(root=fixture.root,
                 document={"schema": "deploy/environment-session-start/v1", "intent": intent}, environment={},
-                failed_expiry_fingerprint="f" * 64 if failed_expiry else None)
+                failed_expiry_fingerprint="f" * 64 if failed_expiry else None, stop_unused_expiry=stop_unused)
         qualified = SimpleNamespace(stack_id=arn, fingerprint="f" * 64, version=version, actor="requester",
             resources={"Fixture": {"type": "AWS::IAM::Role"}}, project={"name": "s-" + session[:19] + "-cleanup"},
             parameters={"SetupOperatorArn": fixture.operator}, activate=lambda actor: self.assertEqual(actor, "requester"))
@@ -809,19 +822,31 @@ class StartupTests(unittest.TestCase):
                 qualified.version = version
                 for field, value in (("status", "RUNNING"), ("status", "SUCCEEDED"), ("executionArn", "foreign"),
                         ("stateMachineVersionArn", version[:-1] + "2"), ("input", '{"cleanup_now":true}')):
+                    if stop_unused and field == "status" and value == "RUNNING": continue
                     previous = state["expiry"][field]; state["expiry"][field] = value
                     with self.assertRaises(helper.SetupFailure) as failure: recovery.recover_unarmed()
                     self.assertEqual(failure.exception.code, "environment-session-setup-recovery-expiry-unconfirmed")
                     self.assertEqual(sent, [])
                     state["expiry"][field] = previous
                 previous = state["executions"]
-                for rows in ([], previous * 2, [{"executionArn": execution, "status": "RUNNING"}]):
+                for rows in ([], previous * 2, [{"executionArn": execution, "status": "SUCCEEDED"}]):
                     state["executions"] = rows
                     with self.assertRaises(helper.SetupFailure): recovery.recover_unarmed()
                     self.assertEqual(sent, [])
                 state["executions"] = previous
             with self.assertRaises(helper.SetupFailure): recovery._arm_expiry(qualified, {})
             with self.assertRaises(helper.SetupFailure): recovery._stack("control", name, fixture.control["template"], parameters)
+            if stop_unused:
+                self.assertFalse(recovery.recover_unarmed())
+                self.assertFalse(recovery.recover_unarmed())
+                self.assertEqual(len(stopped), 1)
+                self.assertIn((["states:StopExecution"], [execution]), simulations)
+                self.assertEqual(sent, [])
+                state["executions"][0]["status"] = state["expiry"]["status"] = "ABORTED"
+                state["expiry"].update(error="UnusedSetupRecovery", cause="foreign")
+                with self.assertRaises(helper.SetupFailure): recovery.recover_unarmed()
+                self.assertEqual(sent, [])
+                state["expiry"]["cause"] = stopped[0]["cause"]
             with self.assertRaises(helper.OWNER.CHANGE_SETS.ChangeSetFailure): recovery.recover_unarmed()
             if failed_expiry:
                 self.assertEqual(native.call_args.kwargs["_original_fingerprint"], "f" * 64)
@@ -836,6 +861,12 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(json.loads(completion.read_text())["facts"]["artifact_bindings"][0]["immutable_reference"], original_source)
             self.assertTrue(recovery.recover_unarmed())
             self.assertEqual(len(sent), 1)
+            self.assertEqual(len(stopped), 1 if stop_unused else 0)
+            completions = [json.loads(path.read_text()) for path in store.root.glob("realization/*/controlled-execution-*.json")]
+            self.assertEqual(len(completions), 2 if stop_unused else 1)
+            if stop_unused:
+                stop_proof = next(proof for proof in completions if proof["facts"]["contract_id"] == "environment-session-unused-expiry-stop")
+                self.assertEqual(stop_proof["change_summary"]["operation_counts"]["update"], 1)
             self.assertIsNone(state["record"])
 
     def test_recovery_execution_list_uses_closed_complete_transport(self):
@@ -1187,6 +1218,48 @@ class ConnectedRecordsTests(unittest.TestCase):
         self.addCleanup(fixture.doCleanups)
         self.enterContext(fixture.in_process_aws())
         return fixture
+
+    def test_missing_root_403_requires_exact_empty_prefix_and_preserves_other_denials(self):
+        fixture = self.fixture()
+        records = fixture.records
+        owner = self.native.OWNER.RECORDS
+        empty = {"Name": records.bucket, "Prefix": records.key, "IsTruncated": False, "KeyCount": 0}
+        source = self.native.OWNER.CF.template((HERE.parents[5] / fixture.plan["control"]["template"]).read_text())
+        grants = [statement for resource in source["Resources"].values()
+            for statement in resource.get("Properties", {}).get("PolicyDocument", {}).get("Statement", [])
+            if statement.get("Effect") == "Allow" and statement.get("Action") == "s3:ListBucket"]
+        self.assertEqual(len(grants), 1)
+        self.assertEqual(grants[0]["Condition"], {"StringEquals": {"s3:prefix": fixture.plan["control"]["record_key"]}})
+        self.assertEqual(grants[0]["Resource"], {"Fn::Sub": "arn:${AWS::Partition}:s3:::${Records}"})
+        response = deepcopy(empty)
+        calls = []
+        def observe(arguments):
+            calls.append(arguments)
+            if arguments[2] == "get-object":
+                raise owner.CLI.CliFailure("aws-access-denied", "service")
+            self.assertEqual(arguments[2], "list-objects-v2")
+            self.assertEqual(arguments[arguments.index("--prefix") + 1], records.key)
+            self.assertEqual(arguments[arguments.index("--max-keys") + 1], "1")
+            self.assertIn("--no-paginate", arguments)
+            self.assertNotIn("--key", arguments)
+            self.assertEqual(arguments[arguments.index("--expected-bucket-owner") + 1], records.account)
+            if isinstance(response, Exception): raise response
+            return response
+        with patch.object(records, "_invoke", side_effect=observe):
+            self.assertIsNone(records.observe_initialization())
+            for change in ({"Name": "foreign"}, {"Prefix": "foreign"}, {"IsTruncated": True},
+                    {"KeyCount": False}, {"KeyCount": 1, "Contents": [{"Key": records.key}]},
+                    {"NextContinuationToken": "private-canary"}, {"Contents": None}):
+                response = {**empty, **change}
+                with self.assertRaises(owner.SessionRecordFailure) as failure: records.observe_initialization()
+                self.assertEqual(failure.exception.code, "session-record-unavailable:aws-access-denied")
+            response = owner.CLI.CliFailure("aws-command-timeout", "process")
+            with self.assertRaises(owner.SessionRecordFailure): records.observe_initialization()
+            response = empty
+            calls.clear()
+            with self.assertRaises(owner.SessionRecordFailure): records.observe_existing(version_id="original-version")
+            self.assertEqual([args[2] for args in calls], ["get-object"])
+        self.assertFalse(any(args[2] == "put-object" for args in calls))
 
     def test_completed_predecessor_requires_native_admission_and_is_replaced_only_by_cas(self):
         fixture = self.fixture()

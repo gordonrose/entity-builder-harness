@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.standard.operational-realization-applicability
-version: 24
+version: 25
 status: active
 created_on: "2026-10-24"
 updated_on: "2026-11-28"
@@ -677,9 +677,17 @@ FAILED, with matching name, immutable state-machine version and input. Require
 fresh absence of cleanup admission, application records/stacks and builds.
 Requalify the original source and native fingerprint; unknown, active, extra or
 foreign executions reject. This is not authority to clean up an application.
+When separately approved, the same positive pre-application proof may permit
+stopping the exact original RUNNING expiry once. Require original source/native
+fingerprint and execution/version/input, an exclusive stop reservation, compiled
+source/update gates and exact StopExecution permission preflight before send.
+Bind its cause to the reserved operation; uncertainty selects observation only.
+Only a matching ABORTED readback with that original cause proves the owned stop.
+Then reconcile its original gate completion before normal exact controller
+deletion. Unrelated aborts, cleanup admission, builds or application state reject.
 Original intent survives uncertainty, selecting observation only. Preserve the
 permanent evidence store and all unnamed resources; prove physical absence
-separately. Apart from that separately approved failed-expiry state, this route
+separately. Apart from those separately approved pre-application states, this route
 cannot adopt armed or application-bearing sessions.
 
 ## Existing-resource retirement

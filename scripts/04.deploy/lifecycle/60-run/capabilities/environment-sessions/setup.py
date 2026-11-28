@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.environment-sessions.setup
-#   version: 4
+#   version: 5
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -159,7 +159,7 @@ class Startup:
             raise SetupFailure(failure.code.removeprefix("realization-evidence-")) from None
 
     @classmethod
-    def recovery(cls, *, root, document, environment, failed_expiry_fingerprint=None):
+    def recovery(cls, *, root, document, environment, failed_expiry_fingerprint=None, stop_unused_expiry=False):
         """Recover only original setup; backdated plan reading never admits work."""
         self = cls.__new__(cls)
         self.root, self.environment = Path(root), dict(environment)
@@ -172,6 +172,9 @@ class Startup:
         require(failed_expiry_fingerprint is None or isinstance(failed_expiry_fingerprint, str)
             and re.fullmatch(r"[a-f0-9]{64}", failed_expiry_fingerprint), "recovery-expiry-unconfirmed")
         self.failed_expiry_fingerprint = failed_expiry_fingerprint
+        require(type(stop_unused_expiry) is bool and (not stop_unused_expiry or failed_expiry_fingerprint is not None),
+            "recovery-expiry-unconfirmed")
+        self.stop_unused_expiry = stop_unused_expiry
         self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
         self.preparation = module("session_recovery_preparation", self.root /
             "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
@@ -242,12 +245,20 @@ class Startup:
             execution = version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":" + request["name"]
             rows = executions.get("executions")
             require(isinstance(rows, list) and len(rows) == 1 and isinstance(rows[0], dict)
-                and rows[0].get("executionArn") == execution and rows[0].get("status") == "FAILED",
+                and rows[0].get("executionArn") == execution,
                 "recovery-expiry-unconfirmed")
             observed = self.provider("stepfunctions", "describe-execution", executionArn=execution)
             require(observed.get("executionArn") == execution and observed.get("stateMachineVersionArn") == version
-                and observed.get("input") == "{}" and observed.get("status") == "FAILED", "recovery-expiry-unconfirmed")
+                and observed.get("input") == "{}" and observed.get("status") == rows[0].get("status"), "recovery-expiry-unconfirmed")
+            status = observed.get("status")
+            require(status == "FAILED" or self.stop_unused_expiry and status in ("RUNNING", "ABORTED"),
+                "recovery-expiry-unconfirmed")
+            if status == "ABORTED":
+                stopped = self.store.read("stop", {"stage": "expiry", "execution": execution, "version": version})
+                require(stopped is not None and observed.get("error") == "UnusedSetupRecovery"
+                    and observed.get("cause") == stopped["operation_id"], "recovery-expiry-unconfirmed")
             self.failed_expiry_version = version
+            self.unused_expiry_status = status
         else:
             require(executions.get("executions") == [], "recovery-work-started-or-unknown")
         return True
@@ -295,6 +306,21 @@ class Startup:
             control=self.control, owner=OWNER, provider=self.provider, **historical)
         require(not historical or qualified.version == self.failed_expiry_version, "recovery-expiry-unconfirmed")
         self.recovery_qualified = qualified
+        if getattr(self, "stop_unused_expiry", False) and self.unused_expiry_status in ("RUNNING", "ABORTED"):
+            execution = qualified.version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":expiry-" + self.binding["session_id"]
+            stop_request = {"stage": "expiry", "execution": execution, "version": qualified.version}
+            if self.unused_expiry_status == "RUNNING":
+                qualified.activate("requester")
+                reserved, fresh = self.store.reserve("stop", stop_request)
+                if fresh:
+                    self._setup_gate(stop_request, reserved, stopping=qualified)
+                    try:
+                        self.provider("stepfunctions", "stop-execution", executionArn=execution,
+                            error="UnusedSetupRecovery", cause=reserved["operation_id"])
+                    except OWNER.SESSION_CLI.SessionProviderFailure:
+                        pass
+                return False
+            self._completed_gate(stop_request, self.store.read("stop", stop_request), 1)
         document = {"binding": self.binding, "base": {"provider_facts": {"qualified-session-control/v1": qualified.fingerprint}}}
         return self.retire(self.records, document, unarmed=True)
 
@@ -325,8 +351,9 @@ class Startup:
             region=self.configuration["region"], environment=self.environment)
         self.operator = NATIVE.operator_arn(self.provider, self.configuration["account"])
 
-    def _setup_contract(self, retirement=False):
+    def _setup_contract(self, retirement=False, stopping=False):
         contract = deepcopy(self.realization_contract)
+        require(not (retirement and stopping), "operation-prohibited")
         if retirement:
             contract["id"] = "environment-session-control-retirement"
             contract["change_shape"].update(allowed_operation_classes=["delete"],
@@ -336,9 +363,13 @@ class Startup:
                     "durable_positive_ownership_required", "creation_admission_closed_required",
                     "inflight_operations_reconciled_required", "explicit_execution_approval_required",
                     "protected_resources_excluded", "owned_teardown_changes_only")}})
+        if stopping:
+            contract["id"] = "environment-session-unused-expiry-stop"
+            contract["change_shape"].update(allowed_operation_classes=["update"],
+                forbidden_operation_classes=["create", "delete", "replace", "broaden-permission"])
         return contract
 
-    def _setup_gate(self, request, reservation, *, reviewed=None, deleting=None, store=None):
+    def _setup_gate(self, request, reservation, *, reviewed=None, deleting=None, stopping=None, store=None):
         """Only observed setup facts; never certify a future cleanup worker."""
         require(self._source_artifact() == self.source_artifact
             and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
@@ -352,7 +383,16 @@ class Startup:
             require(receipt.get("verdict") == "qualified"
                 and receipt.get("checks", {}).get("local_image_smoke") == "passed", "artifact-unconfirmed")
         store = self.store if store is None else store
-        contract = self._setup_contract(deleting is not None)
+        contract = self._setup_contract(deleting is not None, stopping is not None)
+        if stopping is not None:
+            require(getattr(self, "stop_unused_expiry", False) and reservation["phase"] == "stop"
+                and request == {"stage": "expiry", "version": stopping.version,
+                    "execution": stopping.version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:")
+                        + ":expiry-" + self.binding["session_id"]}
+                and stopping.fingerprint == self.failed_expiry_fingerprint and stopping.actor == "requester"
+                and stopping.parameters["SetupOperatorArn"] == self.operator, "recovery-expiry-unconfirmed")
+            self._unarmed(self.records)
+            require(self.unused_expiry_status == "RUNNING", "recovery-expiry-unconfirmed")
         if deleting is not None:
             require(request["stage"] == "retire" and reservation["phase"] == "delete"
                 and deleting.stack_id == request["stack_id"] and deleting.fingerprint == request["control_fingerprint"]
@@ -401,6 +441,11 @@ class Startup:
                 self._permission_preflight(["cloudformation:DeleteStack"], deleting.stack_id)
                 book.gate("execution-preflight")
                 book.validate("execution-preflight", len(deleting.resources), operation_class="delete")
+            if stopping is not None:
+                book.gate("change-set")
+                self._permission_preflight(["states:StopExecution"], request["execution"])
+                book.gate("execution-preflight")
+                book.validate("execution-preflight", 1, operation_class="update")
             return book
         except OWNER.RESERVATIONS.ReservationFailure:
             raise SetupFailure("realization-evidence-unavailable") from None
@@ -473,7 +518,7 @@ class Startup:
             artifacts = {"infrastructure-controller-source": source}
             plan = "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({"request": request,
                 "operation_id": reservation["operation_id"], "source": source, "operator": self.operator})).hexdigest()
-            self.realization.validate_retained(self._setup_contract(request["stage"] == "retire"),
+            self.realization.validate_retained(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
                 admission, plan, artifacts, through="execution-preflight")
             complete = cache / "completed.json"
             OWNER.RESERVATIONS.no_symlinks(complete)
@@ -487,11 +532,11 @@ class Startup:
                 OWNER.RESERVATIONS.no_symlinks(retained)
                 require(hashlib.sha256(retained.read_bytes()).hexdigest() == value.get("evidence_sha256"),
                     "execution-custody-unconfirmed")
-                self.realization.validate_retained(self._setup_contract(request["stage"] == "retire"),
+                self.realization.validate_retained(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
                     json.loads(retained.read_text()), plan, artifacts)
                 return
 
-            book = self.realization.GateBook(self._setup_contract(request["stage"] == "retire"),
+            book = self.realization.GateBook(self._setup_contract(request["stage"] == "retire", reservation["phase"] == "stop"),
                 artifacts, cache,
                 writer=OWNER.RESERVATIONS.write_exclusive,
                 clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -889,17 +934,18 @@ if __name__ == "__main__":
     parser.add_argument("operation", choices=("publication", "recover-setup"))
     parser.add_argument("--input", type=Path)
     parser.add_argument("--failed-expiry-control-fingerprint")
+    parser.add_argument("--stop-unused-expiry", action="store_true")
     args = parser.parse_args()
     try:
         if args.operation == "publication":
-            require(args.failed_expiry_control_fingerprint is None, "input-invalid")
+            require(args.failed_expiry_control_fingerprint is None and not args.stop_unused_expiry, "input-invalid")
             startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
             advance = startup.advance
         else:
             require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
             document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
             startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ),
-                failed_expiry_fingerprint=args.failed_expiry_control_fingerprint)
+                failed_expiry_fingerprint=args.failed_expiry_control_fingerprint, stop_unused_expiry=args.stop_unused_expiry)
             advance = lambda: True if startup.recover_unarmed() else None
         deadline = time.monotonic() + 600
         while advance() is None:
@@ -908,7 +954,8 @@ if __name__ == "__main__":
                     ("publication-pending" if args.operation == "publication" else "setup-recovery-pending")}))
                 raise SystemExit(2)
             time.sleep(5)
-        print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication" else "unarmed-setup-recovery"}))
+        print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication"
+            else "pre-application-setup-recovery" if args.stop_unused_expiry else "unarmed-setup-recovery"}))
     except Exception as failure:
         fallback = "environment-session-" + ("publication-unconfirmed" if args.operation == "publication" else "setup-recovery-unconfirmed")
         code = getattr(failure, "code", fallback)

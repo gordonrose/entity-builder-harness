@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.aws.session-records
-#   version: 7
+#   version: 8
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -399,7 +399,9 @@ class SessionRecords:
         return len(RESERVATIONS.canonical(virtual))
 
     def _arguments(self, operation, *, key=None):
-        return ["aws", "s3api", operation, "--bucket", self.bucket, "--key", self.key if key is None else key,
+        identity = (["--prefix", self.key, "--max-keys", "1", "--no-paginate"] if operation == "list-objects-v2"
+            else ["--key", self.key if key is None else key])
+        return ["aws", "s3api", operation, "--bucket", self.bucket, *identity,
                 "--expected-bucket-owner", self.account, *(["--profile", self.profile] if self.profile is not None else []),
                 "--region", self.region, "--output", "json", "--no-cli-pager",
                 "--no-cli-auto-prompt", "--cli-connect-timeout", "10", "--cli-read-timeout", "20"]
@@ -444,6 +446,18 @@ class SessionRecords:
             return self._invoke(self._arguments("put-object", key=key) + ["--body", str(path), "--content-type",
                 "application/octet-stream" if child else "application/json"] + condition)
 
+    def _current_root_absent(self):
+        """Prove a missing current root through its exact prefix, not a 403."""
+        try:
+            observed = self._invoke(self._arguments("list-objects-v2"))
+        except CLI.CliFailure:
+            return False
+        return (isinstance(observed, dict) and observed.get("Name") == self.bucket
+            and observed.get("Prefix") == self.key and observed.get("IsTruncated") is False
+            and type(observed.get("KeyCount")) is int and observed["KeyCount"] == 0
+            and observed.get("Contents", []) == [] and not any(observed.get(key) for key in
+                ("NextToken", "NextContinuationToken", "ContinuationToken")))
+
     def _read(self, *, version_id=None):
         if version_id is not None:
             checked_record_version(version_id)
@@ -454,7 +468,8 @@ class SessionRecords:
                                   parse_constant=lambda _: (_ for _ in ()).throw(SessionRecordFailure("session-record-invalid")))
             return self._validate(document), metadata["ETag"], metadata["VersionId"]
         except CLI.CliFailure as failure:
-            if failure.code == "aws-resource-missing":
+            if failure.code == "aws-resource-missing" or (failure.code == "aws-access-denied"
+                    and version_id is None and self._current_root_absent()):
                 return None
             code = failure.code if failure.code in CLI_FAILURE_CODES else "aws-command-failed"
             raise SessionRecordFailure("session-record-unavailable:" + code) from None
