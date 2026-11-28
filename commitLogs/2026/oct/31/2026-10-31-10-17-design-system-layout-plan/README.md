@@ -29,6 +29,50 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov28 10:10 UTC: main-refresh handoff complete. The user explicitly chose to
+  finish the rehearsed main snapshot2220763a974580eb37d3c14f7e38075a4a9e47c7
+  and accepted a UI-only preview. Newer remote main6dac033220752155b080dd037b91fe008d592fdc
+  (300 additional files) is deliberately not included. The main merge is
+  489057e2c697d0297c961bdb869f1f668a9cc417; the verified applied descendant is
+  2c9994348c9f2f56c9606c4afbcd9f0b00dfda16, including the final test-only HTTP404
+  readiness correction800ef245d7f2140d3cc18cd8d2081224fcd87ebd. All19 original
+  conflict paths passed their existing audit owner again; retained audit:
+  /var/tmp/refresh-final-audit-0913.log. Earlier stopped audit entries remain
+  historical evidence, not outstanding conflicts. No stash, rebase, push,
+  promotion into main, unrelated-work discard or saved-data mutation occurred.
+  Final clean rehearsal report /var/tmp/refresh-final-proof-0911.json passed:
+  143 required checks passed,28 policy-deferred, no findings, exact source2c999.
+  Final governed apply owner completed exit0, with the same143 passed/28 deferred
+  and no findings: /var/tmp/refresh-receipt-handoff-1000.stdout and matching
+  .stderr. All143 matching receipts were reused; zero checks reran in that final
+  acceptance (292.012326s). Its summary confirms applied_commit2c999,
+  base_head2220763a and cleanup_result=removed-worktree-and-deleted-branch.
+  Only the approved clean e693c44eec7b/20261127065202 rehearsal and matching
+  temporary branch were removed; exact path/ref absence and clean active HEAD
+  were confirmed. Other worktrees and preservation archives remain untouched.
+  The normal preview remains running at http://127.0.0.1:5194/navigation;
+  read-only inspection /var/tmp/refresh-preview-landmarks-0850.json and the
+  visually inspected /var/tmp/refresh-actual-navigation-0850.png showed Top nav,
+  one accessible main, no page errors and zero document horizontal overflow.
+  A final HTTP probe returned200. Saved-design API is disconnected and Saving
+  unavailable in this UI-only handoff; no replacement database was initialized
+  or existing store changed. Repository design-one.settings.json SHA256 remains
+  6cabba946ca6bdef96a75fa94acccebbbd03be5f48327cfd4c180b31eeae56f3;
+  this is a template identity check, not a database backup or loaded-data claim.
+  The09:00 deadline was missed. Verification cost was underestimated; a hard
+  timeout interrupted a stateful payload fixture and added recovery work. Its
+  existing finally-path alias restoration was completed without clobbering,
+  source/data changes or reinstall; the prepared remaining58 checks then passed
+  (/var/tmp/refresh-remaining-prepared-0857.json). Other retained incomplete runs
+  include /var/tmp/refresh-final-rehearsal-0824.json and the09:17 apply attempt
+  /var/tmp/refresh-verified-apply-0917.stdout, which timed out before final
+  reporting/cleanup despite143 pass events; neither is claimed as a completed
+  handoff. The10:00 owner retry above is the definitive successful terminal
+  result. Browser jobs ran singly with bounded memory/CPU; prior failures and
+  diagnostic captures remain retained. No further code or test expansion is
+  part of this final session-only bookkeeping checkpoint. No remaining blocker
+  exists for the explicitly accepted frozen-snapshot, UI-only merge scope.
+
 - Nov28 08:18 UTC: native TAP capture of the registered panel failure identifies
   only the final missing-publication alert: the test starts its five-second UI
   assertion after DOMContentLoaded, before the consumer's publication read has
