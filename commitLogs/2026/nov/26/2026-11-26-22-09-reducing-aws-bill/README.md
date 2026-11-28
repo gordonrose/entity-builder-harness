@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T17:12:38Z
-latest_commit_sha: e92bdf09e004915290a6786c5af57962bcb4c0c6
-chat_duration: 154993s (01:19:03:13)
+latest_commit_at_utc: 2026-11-28T17:32:58Z
+latest_commit_sha: b33763ff0d651cc19b105d95be325b9e5e925da2
+chat_duration: 156213s (01:19:23:33)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2125,6 +2125,17 @@ Summary: Local source checkpoint only: two closed IAM policy-list reads request 
 
 ADR impact: none: existing behavior and fixture corrections
 
+
+### 2026-11-28T17:32:58Z - Commit recorded
+
+Commit: `b33763ff0d651cc19b105d95be325b9e5e925da2`
+
+Message: feat(deploy): add read-only retirement inventory observation
+
+Summary: Approved retirement capability first source increment only: four operation/helper/test/wrapper sources reuse existing AWS CLI/template/parameter/serialization owners. Closed read-only stack incarnation and metadata comparison, importer count and safe finite failures; never deletion admission or native presence/consumer/quiescence proof. Bounded admission review pass_with_notes after one native timestamp correction. Prepared registered fixture passes0.253s/6.899s total; mandatory staged gate passes57.134s with no findings and all eight exact index/worktree identities match. Full affected integration/promotion remains pending, not claimed. No AWS writes, no app deployed, no old resources retired or savings. Exact unarmed session controller remains awaiting explicitly requested setup-failure recovery approval.
+
+ADR impact: none: approved folder and cohesive file-size admission; existing governance retained
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2217,6 +2228,13 @@ ADR impact: none: existing behavior and fixture corrections
   Summary: Local source checkpoint only: two closed IAM policy-list reads request native single-page output, preserving exact runtime role and explicit-completeness checks. Existing exploratory transport case passes0.415s and actual policy-list reads report complete; source preparation has no findings and mandatory commit gate passes57.305s. Four exact index/worktree identities match. Integration pending: aws-environment-sessions, check-selection-repository-contracts, delivery-inventory-regression, environment-session-controller, persistence-provider-regression; no promotion/publication claim. Exact unarmed rehearsal controller remains, with zero expiry executions/builds and no app resources. Missing setup-failure recovery approval remains required before any AWS write. No new scripts/checks/reviews or savings.
   ADR impact: none: existing behavior and fixture corrections
 
+
+- Commit: `b33763ff0d651cc19b105d95be325b9e5e925da2`
+  Time UTC: 2026-11-28T17:32:58Z
+  Message: feat(deploy): add read-only retirement inventory observation
+  Summary: Approved retirement capability first source increment only: four operation/helper/test/wrapper sources reuse existing AWS CLI/template/parameter/serialization owners. Closed read-only stack incarnation and metadata comparison, importer count and safe finite failures; never deletion admission or native presence/consumer/quiescence proof. Bounded admission review pass_with_notes after one native timestamp correction. Prepared registered fixture passes0.253s/6.899s total; mandatory staged gate passes57.134s with no findings and all eight exact index/worktree identities match. Full affected integration/promotion remains pending, not claimed. No AWS writes, no app deployed, no old resources retired or savings. Exact unarmed session controller remains awaiting explicitly requested setup-failure recovery approval.
+  ADR impact: none: approved folder and cohesive file-size admission; existing governance retained
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2230,15 +2248,17 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T17:12:38Z
-Latest commit SHA: e92bdf09e004915290a6786c5af57962bcb4c0c6
-Chat duration: 154993s (01:19:03:13)
+Latest commit at UTC: 2026-11-28T17:32:58Z
+Latest commit SHA: b33763ff0d651cc19b105d95be325b9e5e925da2
+Chat duration: 156213s (01:19:23:33)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 integration invocation correction: named-path preparation/full preview compared committed ledger bytes with HEAD rather than the last published base and returned changed-input-uncovered for reviews.v1.json; no tests executed and no selector implementation defect established. Existing --ci with exact BASE_SHA/HEAD_SHA supplies the correct comparison base. Checkpoint only current session bookkeeping to satisfy its clean-candidate requirement, then use existing revision-to-revision preparation/execution; do not add mappings or weaken coverage to mask this caller error. Prior retirement focused proof and IAM checkpoint remain valid within their recorded scopes.
+- Nov28 pending promotion verification: prior goal turn made progress via b33763ff source checkpoint. Setup-failure recovery approval is still absent, so no AWS mutation is authorized through that missing route. Independent next critical-path action is complete affected local integration for the unpublished IAM transport correction plus retirement observer, relative to last published controller source0008b0c5. Named risks: single-page IAM completeness, original controller handoff, shared persistence/provider and source/check inventory compatibility. Use existing selector/catalogue and matching prepared inputs; reuse matching receipts. Budget600s for one stable-input broad execution; terminal timeout is incomplete, not failure/pass and not grounds for an identical retry. No app-image rebuild or new checks. Source/image/runtime acceptance and total end-to-end delivery budget remain distinct; total budget not established.
 - Nov28 retirement observation source acceptance: bounded reviewer correction accepted pass_with_notes (~15s revisit), no required findings. Prepared identities match reviewed command/helper/test/wrapper; preparation subsequently caught missing repository-input routing for the new wrapper. Added the single own-capability folder-to-check mapping at existing catalogue owner; no scheduler behavior changed. Corrected preparation passes5.707s with no findings. Registered resource-retirement-observation passes (execution0.253s, total6.899s), five fixture groups including real command/native timestamp failures; no live AWS calls. Identity/dependency snapshot comparison only: native presence, full consumers/quiescence, rehearsal and deletion remain unproved. Mandatory staged commit gate pending; this is a local source checkpoint, not promotion or retirement acceptance.
 - Nov28 bounded retirement admission review: Senior Prompt Engineer inspected the four new sources, direct helper relationships, catalogue/plan/diagnostic row and approval. One required correction: malformed native CreationTime must report stack-incarnation-unconfirmed, not inventory-invalid; valid-but-different remains stack-incarnation-changed. Corrected at timestamp owner and extended the actual command fixture for missing, wrong-type, malformed and timezone-less native timestamps, asserting safe output and exactly two read operations. Review took approximately4min versus1min aim because log reads were truncated; no AWS/tests were repeated. Revisit only this correction and final prepared identities; no wider review or regression expansion.
 - Nov28 admission correction before preparation: existing catalogue accepts Bash command entrypoints only. Initial read-only preview truthfully rejected the proposed direct Python argv (check-argv-invalid); no suite was run or weakened. Add test.sh as the fourth admitted source, role wrapper, same approved retirement capability home; it has only strict shell setup and exec of the existing test.py. This is necessary stable test dispatch through the existing interface, not a selector or cross-capability scheduling change. Wrapper metadata declares private fixture writes/read-only effects, catalogue directly consumes it and it directly consumes the test program; runtime now explicitly includes Bash/Python. Prior folder approval covers this bounded test support and the wrapper is below50 code lines. Three meaningful operation/helper/test roles remain separate; updated source addition count4. Reuse unchanged body/header findings and revisit only changed caller/check bindings during the one required admission review.
