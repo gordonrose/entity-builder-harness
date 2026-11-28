@@ -47,7 +47,8 @@ test('top navigation saves the whole selected design system and independent cons
   await saveDesign(editor);assert.equal((await request('/authoring/design-systems/design-one')).body.revision,2);assert.equal((await request('/designs/systems/design-one/2')).status,404);await publish(2);
   await view.goto(consumerUrl+'?version=2',{waitUntil:'domcontentloaded'});await expect(view.locator('[data-published-version="2"]')).toBeVisible();assert.ok((await panel.boundingBox())!.width>first+30);await other.reload({waitUntil:'domcontentloaded'});await expect(other.locator('[data-published-version="1"]')).toBeVisible();assert.ok(Math.abs((await other.locator('.ds-side-panel').boundingBox())!.width-first)<2);
   await proof.restart();await editor.reload({waitUntil:'domcontentloaded'});await waitForDesign(editor);await expect(width).toHaveValue('half');await view.reload({waitUntil:'domcontentloaded'});await expect(view.locator('[data-published-version="2"]')).toBeVisible();
-  await view.goto(consumerUrl+'?version=99',{waitUntil:'domcontentloaded'});await expect(view.getByRole('alert')).toContainText('does not exist');await expect(view.locator('.ds-side-panel')).toHaveCount(0);
+  const missingPublication=view.waitForResponse(r=>new URL(r.url()).pathname==='/designs/systems/design-one/99'&&r.request().method()==='GET');
+  await view.goto(consumerUrl+'?version=99',{waitUntil:'domcontentloaded'});assert.equal((await missingPublication).status(),404);await expect(view.getByRole('alert')).toContainText('does not exist');await expect(view.locator('.ds-side-panel')).toHaveCount(0);
   assert.deepEqual(errors,[]);await context.close();console.log('System switching, independent consumers, failed-save retention, pinned publication and restart passed.');
  }finally{await browser?.close();await Promise.all([author.close(),consumer.close()]);await proof.close();}
 });

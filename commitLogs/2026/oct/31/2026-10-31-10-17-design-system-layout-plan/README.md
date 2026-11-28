@@ -29,6 +29,25 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov28 08:18 UTC: native TAP capture of the registered panel failure identifies
+  only the final missing-publication alert: the test starts its five-second UI
+  assertion after DOMContentLoaded, before the consumer's publication read has
+  completed. Direct owner proof passed unchanged; two ordinary registered runs
+  failed without retained assertions. The reporter-specific diagnostic failure
+  is retained at /var/tmp/refresh-panel-captured-0812.tap. Correct only the
+  existing product browser test: subscribe before navigation to the exact
+  design-one/version99 GET, require HTTP404, then retain the original alert text
+  and zero-panel assertions. No timeout, runtime, validator, diagnostic meaning,
+  data or other suite changes. Existing persisted-panel-local-runtime review's
+  test reference remains valid; no runtime review hashes need changing. Reopen
+  exact preparation, qualify through the registered panel owner and commit the
+  correction in this registered rehearsal before applying its descendant to
+  the active branch. Other ten browser owners have unchanged inputs. Full
+  affected integration revalidation, cleanup and read-only preview remain
+  required. Remote main advanced after the frozen2220763a candidate to6dac0332;
+  the user has been asked whether to finish this rehearsed snapshot first or
+  restart against those additional300 files. Do not silently claim it included.
+
 - Nov28 02:18 UTC: prepared platform batch completed29 passed (17 reused), two
   failed and one dependent aggregate blocked. Product typecheck/build passed;
   its runtime test compiler rejected workspace-dependency-kind-unsupported:
