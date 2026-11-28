@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T02:37:28Z
-latest_commit_sha: cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef
-chat_duration: 2391589s (27:16:19:49)
+latest_commit_at_utc: 2026-11-28T08:23:44Z
+latest_commit_sha: 800ef245d7f2140d3cc18cd8d2081224fcd87ebd
+chat_duration: 2412365s (27:22:06:05)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -7258,6 +7258,17 @@ Summary: Keep product runtime tests on existing backend project-root selection; 
 
 ADR impact: No ADR: reuse existing project-root producer and backend/UI boundary, no new compiler admission or workflow.
 
+
+### 2026-11-28T08:23:44Z - Commit recorded
+
+Commit: `800ef245d7f2140d3cc18cd8d2081224fcd87ebd`
+
+Message: test(design): wait for missing-publication response before alert assertion
+
+Summary: Checkpointed the exact two-path API-readiness test correction after governed commit gates passed with no findings. Native captured registered failure identified only the final missing-publication UI assertion; require the exact GET404 before unchanged error text and zero-panel assertions. No timeout, production, diagnostic, saved/published-data or other browser-input change. Integration and final apply remain pending.
+
+ADR impact: No ADR change: test-only use of existing publication API contract.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -7332,6 +7343,13 @@ ADR impact: No ADR: reuse existing project-root producer and backend/UI boundary
   Message: fix(build): keep product runtime tests on declared backend roots
   Summary: Keep product runtime tests on existing backend project-root selection; preserve all runner rejection/ordering contracts and renderer/font exclusion. Correct stale surface/header/discovery assertions. Registered corrected six-check batch passed with no findings: surfaces, payload, product/server runtime, assembly and source aggregate. Compiler-mode12/defaultCore1 focused tests passed. Commit preparation matched and staged gate passed. Final browser/full impact integration and active application remain pending; saved/published developer data unchanged.
   ADR impact: No ADR: reuse existing project-root producer and backend/UI boundary, no new compiler admission or workflow.
+
+
+- Commit: `800ef245d7f2140d3cc18cd8d2081224fcd87ebd`
+  Time UTC: 2026-11-28T08:23:44Z
+  Message: test(design): wait for missing-publication response before alert assertion
+  Summary: Checkpointed the exact two-path API-readiness test correction after governed commit gates passed with no findings. Native captured registered failure identified only the final missing-publication UI assertion; require the exact GET404 before unchanged error text and zero-panel assertions. No timeout, production, diagnostic, saved/published-data or other browser-input change. Integration and final apply remain pending.
+  ADR impact: No ADR change: test-only use of existing publication API contract.
 
 ## Main Refresh Conflicts
 
@@ -8146,9 +8164,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-28T02:37:28Z
-Latest commit SHA: cba9199ed9b1c2d95fcfa01e92f8bd48de37a1ef
-Chat duration: 2391589s (27:16:19:49)
+Latest commit at UTC: 2026-11-28T08:23:44Z
+Latest commit SHA: 800ef245d7f2140d3cc18cd8d2081224fcd87ebd
+Chat duration: 2412365s (27:22:06:05)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
