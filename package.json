@@ -211,7 +211,7 @@
     "product:kanbien-platform:boundary": "node products/kanbien-platform/tests/test-infrastructure/static-validation/kanbien-platform-boundaries.test.mjs",
     "product:kanbien-platform:build": "tsc -p products/kanbien-platform/tsconfig.json",
     "product:kanbien-platform:check": "npm run product:kanbien-platform:typecheck && npm run product:kanbien-platform:build && npm run product:kanbien-platform:test && npm run product:kanbien-platform:boundary",
-    "product:kanbien-platform:test": "node scripts/repo/workspace-build/script.mjs --project products/kanbien-platform/tsconfig.runtime-test.json --development --payload && node products/kanbien-platform/tests/run-runtime-tests.mjs",
+    "product:kanbien-platform:test": "node scripts/repo/workspace-build/script.mjs --project-roots --project products/kanbien-platform/tsconfig.runtime-test.json --payload && node products/kanbien-platform/tests/run-runtime-tests.mjs",
     "product:kanbien-platform:typecheck": "tsc -p products/kanbien-platform/tsconfig.check.json",
     "design:colourway:tokens": "tsx packages/design-catalogue/02.resolvers/buildColourways.ts --write",
     "design:colourway:tokens:check": "tsx packages/design-catalogue/02.resolvers/buildColourways.ts --check",

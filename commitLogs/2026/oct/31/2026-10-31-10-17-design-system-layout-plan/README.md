@@ -29,6 +29,49 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov28 02:18 UTC: prepared platform batch completed29 passed (17 reused), two
+  failed and one dependent aggregate blocked. Product typecheck/build passed;
+  its runtime test compiler rejected workspace-dependency-kind-unsupported:
+  selecting every product devDependency reaches the catalogue UI's React peer.
+  Its old platform/**/*.ts root also includes a browser workspace. Use the
+  existing project-root compiler route with the product's backend test support
+  roots, and derive the runner selection through that same existing producer.
+  Read-only derivation proves six declared backend roots/17 packages and no
+  React/fonts. Extend the existing shared runner fixture's optional selection
+  mode for this established route, copying only its bounded repository-owned
+  configuration chain into the owned inert fixture. Other runners retain their
+  default package selection; Core production code/public API is unchanged.
+  Payload assembly's two failures were old assertions: rejecting all names
+  containing design (including server-safe contracts) and assuming every
+  compiler command selects development dependencies. Keep renderer/catalogue/
+  frontend/React/font exclusion and prove both supported compiler modes. No
+  compiler admission rule, dependency-kind gate, workspace or workload-specific
+  build runner is added or weakened. Required normal/failure runner fixtures
+  and full product/payload owners must pass, then checkpoint final inputs and
+  complete registered browser/full integration/apply proof. Reopen affected
+  preparation; earlier source-mismatched receipts are not current proof.
+  New private fixture rejection paths concern only trusted test configuration
+  chains; they neither add public runtime diagnostics nor expose submitted data.
+  No saved/published design data, configuration template or database is changed.
+
+- Nov28 01:50 UTC: first six non-browser design owners passed; the next batch
+  completed11/12, with only surfaces contract failed. A direct owning-command
+  rerun retained three old test expectations: layout discovery omitted the
+  already-implemented scroll boundary; the complete panel fixture omitted
+  showHeader; the supposed legacy session fixture also supplied modern limits,
+  whose existing admission deliberately drops replaced legacy heights. Correct
+  only panel-capability.test.tsx and surfaces-session.test.tsx. Keep exact
+  capability inventory and all advertised choices, genuine legacy round-trip,
+  atomic failures and identity isolation; add explicit modern normalization and
+  input-immutability proof. No runtime, validator, diagnostic, publication or
+  developer-data change. Existing tests remain their owning checks' proof, not
+  new runtime source or a new check mechanism. Prepare/qualify/checkpoint these
+  exact test/log paths before the final frozen browser pass. The complete plan
+  selects170 entries:142 required local/28 policy-deferred, no findings. Its95
+  matching local receipts may be reused only where final inputs still match.
+  Browser owners declare the whole frontend, so final test edits invalidated
+  all earlier browser receipts; do not claim those old passes as current proof.
+
 - Nov28 01:21 UTC: registered real-database panel proof passed in126.5s with
   current selectors, actual Save/publication and all isolation/restart checks.
   The Forms/layout group completed after624.7s with one retained failure: its

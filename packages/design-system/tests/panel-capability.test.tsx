@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {capabilityFamilies,capabilitiesByFamily,panelCapability,validatePanelSettings,heightLimitCapability,type CapabilitySetting} from '../capabilities/index.js';
+import {capabilityFamilies,capabilitiesByFamily,panelCapability,validatePanelSettings,heightLimitCapability,scrollBoundaryCapability,type CapabilitySetting} from '../capabilities/index.js';
 import {defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,type SidePanelPolicy} from '../surfaces.js';
 import {SidePanel,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
 import {SurfacesScope} from '../04.providers/SurfacesScope.js';
@@ -17,13 +17,13 @@ test('the renderer and discovery entry use the same shared server-safe admission
  });
 });
 
-const complete={...defaultSidePanelPolicy,colour:'accent.background',toneSteps:-2,height:'content',mobile:{mode:'side-overlay',height:'viewport',widthPercent:80}} as const satisfies SidePanelPolicy;
+const complete={...defaultSidePanelPolicy,showHeader:true,colour:'accent.background',toneSteps:-2,height:'content',mobile:{mode:'side-overlay',height:'viewport',widthPercent:80}} as const satisfies SidePanelPolicy;
 const {heightLimits:modernHeightLimits,...legacyDefault}=defaultSidePanelPolicy;void modernHeightLimits;
 const rejected=(value:unknown)=>assert.throws(()=>validatePanelSettings(value),error=>error instanceof LayoutInputError&&error.message==='surfaces.policy');
 
-test('family discovery exposes only the implemented panel and immutable serialisable data',()=>{
+test('family discovery exposes the implemented layout contracts and immutable panel data',()=>{
  assert.deepEqual(Object.keys(capabilitiesByFamily),capabilityFamilies);
- assert.deepEqual(capabilitiesByFamily.layout,[heightLimitCapability]);assert.deepEqual(capabilitiesByFamily['form-controls'],[]);
+ assert.deepEqual(capabilitiesByFamily.layout,[heightLimitCapability,scrollBoundaryCapability]);assert.deepEqual(capabilitiesByFamily['form-controls'],[]);
  assert.equal(capabilitiesByFamily['surfaces-and-spaces'][0],panelCapability);
  assert.equal(panelCapability.id,'surface.side-panel');assert.equal(panelCapability.version,1);assert.equal(panelCapability.status,'pilot');
  assert.deepEqual(JSON.parse(JSON.stringify(panelCapability)),panelCapability);

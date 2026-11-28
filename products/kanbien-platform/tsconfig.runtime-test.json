@@ -21,6 +21,8 @@
     "../../apps/entity-smoke/src/**/*.ts",
     "../../apps/entity-smoke/features/**/*.ts",
     "../../apps/platform-smoke/src/**/*.ts",
-    "../../platform/**/*.ts"
+    "../../platform/testing/src/**/*.ts",
+    "../../platform/server/src/**/*.ts",
+    "../../platform/workers/src/**/*.ts"
   ]
 }

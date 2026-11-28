@@ -3,9 +3,9 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 
-export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: number): void {
+export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: number, selectionMode: "package" | "project-roots" = "package"): void {
   const runner = resolve(owner, "tests/run-runtime-tests.mjs");
   type Graph = { packages: Map<string, { directory: string; manifestPath: string; manifest: { exports: Record<string, string> } }> };
   const declarations = createRequire(resolve("package.json"))(resolve("scripts/repo/workspace-build/declarations.mjs")) as {
@@ -14,7 +14,11 @@ export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: num
     deriveWorkspaceInputs(graph: Graph, selection: { roots: string[]; includeRootDevDependencies: boolean }): { packageNames: string[] };
   };
   const graph = declarations.loadWorkspaceGraph(process.cwd());
-  const dependencyNames = owner === "packages/core" ? [] : declarations.deriveWorkspaceInputs(graph, {
+  const project = owner + "/tsconfig.runtime-test.json";
+  const projectSelection = selectionMode === "project-roots" ? createRequire(resolve("package.json"))(resolve("scripts/repo/workspace-build/project-selection.mjs")) as {
+    projectWorkspaceInputs(root: string, project: string): { inputs: { packageNames: string[] } };
+  } : undefined;
+  const dependencyNames = owner === "packages/core" ? [] : projectSelection ? projectSelection.projectWorkspaceInputs(process.cwd(), project).inputs.packageNames : declarations.deriveWorkspaceInputs(graph, {
     roots: [declarations.selectWorkspaceProject(graph, owner + "/tsconfig.runtime-test.json")], includeRootDevDependencies: true,
   }).packageNames;
   function configurationValue(file: string, key: "outDir" | "rootDir"): string {
@@ -57,6 +61,22 @@ export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: num
           const relativeSource = join(record.directory, target);
           write(join(root, relativeSource), target.endsWith(".json") ? readFileSync(relativeSource, "utf8") : "export {};\n");
           if (target.endsWith(".ts")) write(join(root, outputRoot, relativeSource.replace(/\.ts$/, ".js")), "module.exports = {};\n");
+        }
+      }
+      if (projectSelection) {
+        // A project-root runner reads the same declared configuration as its compiler.
+        // Copy only that repository-owned configuration chain into the inert fixture.
+        let current: string | undefined = configuration;
+        const seen = new Set<string>();
+        while (current !== undefined) {
+          const location = relative(process.cwd(), current);
+          if (location.startsWith("..") || isAbsolute(location) || seen.has(current)) throw new Error("Invalid runtime fixture configuration chain");
+          seen.add(current);
+          const contents = readFileSync(current, "utf8");
+          write(join(root, location), contents);
+          const parent: unknown = (JSON.parse(contents) as { extends?: unknown }).extends;
+          if (parent !== undefined && (typeof parent !== "string" || !parent.startsWith("."))) throw new Error("Unsupported runtime fixture configuration parent");
+          current = typeof parent === "string" ? resolve(dirname(current), parent) : undefined;
         }
       }
       check(root, source, compiled, implementation);

@@ -35,7 +35,9 @@ test('surface sessions validate input, isolate identities and preserve old bytes
  for(const raw of ['broken',JSON.stringify(defaultSurfacesPolicy)+' '.repeat(surfacesSessionLimit),JSON.stringify({...defaultSurfacesPolicy,css:'PRIVATE_CANARY'})]){data.set(a,raw);const result=readSurfaces(storage,a);assert.equal(result.value,null);assert.ok(result.notice);assert.ok(!result.notice.includes('PRIVATE_CANARY'));}
  assert.ok(readSurfaces(null,a).notice);assert.throws(()=>saveSurfaces(null,a,defaultSurfacesPolicy));
  const legacy=JSON.stringify({...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,shadow:'raised'}});data.set(a,legacy);const migrated=readSurfaces(storage,a);assert.deepEqual(migrated.value!.panel,defaultSidePanelPolicy);assert.equal(data.get(a),legacy);saveSurfaces(storage,a,migrated.value);assert.equal(Object.hasOwn(JSON.parse(data.get(a)!).policy.panel,'shadow'),false);
- const mobile={...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,mobile:{mode:'side-overlay' as const,height:'content' as const,widthPercent:90}}};saveSurfaces(storage,a,mobile);assert.deepEqual(readSurfaces(storage,a).value,mobile);
+ // A genuinely legacy policy has no modern limits, so its stored mobile height must round-trip.
+ const {heightLimits,...legacyPanel}=defaultSidePanelPolicy;void heightLimits;
+ const mobile={...defaultSurfacesPolicy,panel:{...legacyPanel,mobile:{mode:'side-overlay' as const,height:'content' as const,widthPercent:90}}};saveSurfaces(storage,a,mobile);assert.deepEqual(readSurfaces(storage,a).value,mobile);
  const saved=data.get(a);assert.throws(()=>saveSurfaces(storage,a,{...mobile,panel:{...mobile.panel,mobile:{...mobile.panel.mobile,widthPercent:101}}}),/surfaces.policy/);assert.equal(data.get(a),saved);
  const decorated={...mobile,pageBackground:{kind:'gradient' as const,colour:'accent.background' as const,strength:24,angle:135}};saveSurfaces(storage,a,decorated);assert.deepEqual(readSurfaces(storage,a).value,decorated);assert.equal(readSurfaces(storage,b).value,null);
  const backgroundSaved=data.get(a);assert.throws(()=>saveSurfaces(storage,a,{...decorated,pageBackground:{...decorated.pageBackground,angle:Infinity}}),/surfaces.policy/);assert.equal(data.get(a),backgroundSaved);
@@ -45,4 +47,11 @@ test('surface sessions validate input, isolate identities and preserve old bytes
  saveSurfaces(storage,a,custom);assert.deepEqual(readSurfaces(storage,a).value,custom);assert.ok(data.get(a)!.length<=surfacesSessionLimit);assert.ok(!data.get(a)!.includes('data:image'));
  const customSaved=data.get(a);assert.throws(()=>saveSurfaces(storage,a,{...custom,cursorAppearance:{pointer:{...defaultCursorAppearance,size:999}}}),/surfaces.policy/);assert.equal(data.get(a),customSaved);
  const modal={...custom,modal:{...defaultModalPolicy,width:'wide' as const,mobile:'fullscreen' as const,backdropColour:'accent.background' as const,backdropToneSteps:2}};saveSurfaces(storage,a,modal);assert.deepEqual(readSurfaces(storage,a).value,modal);assert.ok(data.get(a)!.length<=surfacesSessionLimit);const savedModal=data.get(a);for(const patch of [{backdropOpacity:999},{backdropToneSteps:26}]){assert.throws(()=>saveSurfaces(storage,a,{...modal,modal:{...modal.modal,...patch}}),/surfaces.policy/);assert.equal(data.get(a),savedModal);}
+});
+test('modern panel height limits replace legacy heights without mutating the submitted policy',()=>{
+ const data=new Map<string,string>(),storage={getItem:(key:string)=>data.get(key)??null,setItem:(key:string,value:string)=>{data.set(key,value);}},key=surfacesSessionKey('p','one','product');
+ const input={...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,height:'viewport' as const,mobile:{mode:'side-overlay' as const,height:'content' as const,widthPercent:90}}},before=JSON.stringify(input);
+ saveSurfaces(storage,key,input);
+ assert.equal(JSON.stringify(input),before);
+ assert.deepEqual(readSurfaces(storage,key).value,{...defaultSurfacesPolicy,panel:{...defaultSidePanelPolicy,mobile:{mode:'side-overlay',widthPercent:90}}});
 });
