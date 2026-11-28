@@ -1258,6 +1258,8 @@ checks:
     - scripts/04.deploy/operational-realization-gate/evidence.py
     - scripts/04.deploy/operational-realization-gate/script.py
     - infra/04.deploy/03.product/image/environment-session-controller/setup-realization-contract.v2.yml
+    - infra/04.deploy/03.product/image/environment-session-controller/runtime-realization-contract.v2.yml
+    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/implementation/task-completion.py
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/environment-sessions.yml
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/environment-session-records.yml
     - scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py

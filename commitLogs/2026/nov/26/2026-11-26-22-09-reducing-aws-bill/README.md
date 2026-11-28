@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T12:51:00Z
-latest_commit_sha: 0bfdd175
-chat_duration: 139295s (01:14:41:35)
+latest_commit_at_utc: 2026-11-28T13:02:27Z
+latest_commit_sha: HEAD
+chat_duration: 139982s (01:14:53:02)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -1990,6 +1990,33 @@ Summary: Prepared source passes controller14.348168s/package1.218938s with uncha
 
 ADR impact: ADR 0044 unchanged; production settings and application images remain preserved.
 
+
+### 2026-11-28T13:02:27Z - Commit recorded
+
+Commit: `25c40ff178b93e0930bc5f77c97ecb10b17dbfb1`
+
+Message: fix(deploy): retain non-submission proof for registry preflight repair
+
+Summary: Correct optional AWS CLI pagination handling; source-qualified repair requires original positive non-submission custody and preserves review/old records. Registered controller14.398272s passed with unchanged package proof reused; staged gate/exact reviewed index match passed. Original real pre-I/O failure witness retained truthfully now. No application mutation, resource retirement or savings.
+
+ADR impact: ADR 0044 unchanged; no production-default or application changes.
+
+### 2026-11-28 - Runtime realization handoff and first AWS setup
+
+- Actual publication bootstrap completed at source 25c40ff178b93e0930bc5f77c97ecb10b17dbfb1: fixed stack kanbien-environment-session-controller-publication, one controller ECR repository and one exact GitHub publisher role. Tool session44341 returned completed/publication-infrastructure. No application session, legacy retirement or savings yet.
+- Admission update, recorded now rather than represented as prior record: extend the existing shared gate helper (historical validator/completion), existing controller and task-completion consumers; extend existing controller wrapper/selector and image qualification with the same two coupled handoff/immutable-record tests. No new script, folder, check or scheduler. The one new YAML runtime graph declares the actual foreground/cleanup/expiry units. Existing creation-only setup graph separately governs the operator.
+- Roles/owners: evidence helper owns ordered input-bound immutable facts only; actual NativeControl and SessionOperations own provider/source qualification and exact mutation. SessionRecords owns original-operation-bound conditional versioned retention. Target task completion reuses the same historical validator, retaining its original finite errors and current source/image/graph requirements.
+- Named risks/consumers: prevent cleanup without actual graph admission, unretained preflight, cross-session records, duplicate sends after restart, or fresh timestamps fabricated for old proof. Original reservations precede one exact sender; actual review/physical-manifest counts feed the gate. Expiry admission precedes one original version/name/input launch; completed controller removal links original intent and six-gate admission only after physical stack/role absence.
+- Execution/proof lane: existing local controller check and actual-image package qualification, local disposable writes only; no added live check or cloud scheduler. Invalidation: changed gate/compiler, source graph/native adapter/operation/store or selected wrapper/tests invalidates their existing declared check; historical immutable admission retains its original bytes/time and is not current readiness.
+- Existing capability/reuse decision: extend current evidence.py, task-completion.py, environment-sessions owners, smoke wrapper/catalog and image builder; no second gate engine, root record schema, package format or compatibility wrapper. Source-size/folder authority remains the adopted autonomous goal and explicit approvals already recorded; application images/settings remain unchanged.
+- Focused proof: real coupled create/cold/discard/delete handoff passed18.010s; actual immutable record evidence passed earlier; Startup/Native11 cases passed all behavioral assertions, with a newline-only test assertion corrected and final retirement-only passed1.643s. Native expiry rejects denied permission without launch and preserves six original facts into seventh/cold reuse without duplicate launch. Real own/foreign IAM path fixture passed. Selector exact-child/failure fixture passed0.386s. Final registered/image/live proof remains pending.
+- Budget: three minutes for final focused controller/infrastructure/package/selector proof, reuse unchanged evidence, then staged gate. Hosted build has its existing35-minute cap and will be reported separately. One existing bounded admission reviewer is checking changed consumer/selection boundaries; no broad audit.
+- Bounded reviewer completed in54s (14:07:52–14:08:46Z): no required behavior/placement/selection correction. One actual-child-effect metadata correction required: shared evidence writer can call caller-owned local or remote immutable storage; added network alongside writes-files at that helper owner. Local fixtures retain local-double effects. Parent resolves this metadata-only correction and binds final identities after preparation; no repeated semantic review is required. The image may reuse an ancestor publication only when declared controller payload bytes are identical; actual574d→05eff bookkeeping-only ancestry and scoped source-diff checks passed, while substantive controller edits invalidate that reuse.
+- Preparation cost overrun: existing command-drift check spent over five minutes classifying the full script catalogue despite zero scannable instruction paths. Corrected that existing owner to collect/check eligible paths first; no eligible input returns without classification, while instruction inputs retain the same classifier and finite path/content/classification failures. Existing smoke fixture passes both the new no-classifier code case and unavailable-classifier instruction rejection plus its original bad/good/prose/read-failure cases. No script/check/selection/review requirement was added. The initial still-running shell encountered changed source while it was executing and exited2; it is failed preparation, not passing evidence. No AWS call or mutation was involved; the attempted subsequent stop found it already ended. Fresh preparation below must use stable corrected source, not reuse that failed run.
+- Registered batch measured250.163s wall (three-minute estimate missed): infrastructure25.330106s, controller83.953709s, package2.251509s and command-drift2.775904s passed; task-route97.357576s failed with unsupported-format/no retained detail. Only its actual child was rerun to diagnose. It exposed controlled renewal time advanced901s without advancing the newly shared reservation writer. Corrected the fixture to patch that actual clock; production sixty-second admission/reservation binding is unchanged. Direct actual task-completion six-gate and exact malformed-timestamp diagnostic check passed. The affected registered batch is now running once on prepared corrected bytes; passing unchanged package/check proof is reusable. Its full task-route lane already declares720s; the original three-minute whole-batch estimate was wrong, not a basis to weaken assertions.
+- Actual read-only package discovery: core run46136708383 at7597001973fc4293e903069268df78251e1c2511 and entity run44728505415 at19b0fd3ff1a36dd247de4d820742d2e68bdc9727 are successful main publications, but current rehearsal acquisition explicitly selects the approved task branch. Both reject run-unconfirmed as expected; they are not admitted packages. Normal task-branch application publication is needed, not an acquisition bypass or changed application code. The first diagnostic probe passed an os.environ mapping instead of the provider's required dict and rejected before remote calls; corrected probe used the actual required mapping.
+- User explicitly answered the previously redundant CLI/setup-contract questions: approve isolated checksum-verified CLI setup and add missing setup contract without expanding AWS scope. These approvals are recorded now; no inferred answer or earlier chronology is invented. Isolated official GH2.106.0 and private ECR authentication are ready; system CLI/settings and application/production resources remain unchanged.
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2026,6 +2053,13 @@ ADR impact: ADR 0044 unchanged; production settings and application images remai
   Summary: Prepared source passes controller14.348168s/package1.218938s with unchanged infrastructure proof reused; staged gate and eleven exact-byte checks pass. Fixed source-qualified registry bootstrap, shared evidence helper and original completion custody are implemented. AWS identity confirmed; no provider mutation or savings yet. Runtime cleanup/retirement realization and live/image qualification remain pending.
   ADR impact: ADR 0044 unchanged; production settings and application images remain preserved.
 
+
+- Commit: `25c40ff178b93e0930bc5f77c97ecb10b17dbfb1`
+  Time UTC: 2026-11-28T13:02:27Z
+  Message: fix(deploy): retain non-submission proof for registry preflight repair
+  Summary: Correct optional AWS CLI pagination handling; source-qualified repair requires original positive non-submission custody and preserves review/old records. Registered controller14.398272s passed with unchanged package proof reused; staged gate/exact reviewed index match passed. Original real pre-I/O failure witness retained truthfully now. No application mutation, resource retirement or savings.
+  ADR impact: ADR 0044 unchanged; no production-default or application changes.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2039,9 +2073,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T12:51:00Z
-Latest commit SHA: 0bfdd175
-Chat duration: 139295s (01:14:41:35)
+Latest commit at UTC: 2026-11-28T13:02:27Z
+Latest commit SHA: 25c40ff178b93e0930bc5f77c97ecb10b17dbfb1
+Chat duration: 139982s (01:14:53:02)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

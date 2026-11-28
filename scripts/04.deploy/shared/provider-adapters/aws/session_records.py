@@ -14,6 +14,8 @@
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network, writes-files]
 #   used_by:
+#   - id: deploy.library.environment-sessions.aws
+#     path: scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py
 #   - id: deploy.library.aws.environment-sessions
 #     path: scripts/04.deploy/shared/provider-adapters/aws/environment_sessions.py
 """One conditional parent and versioned children, no retry or provider factory.
@@ -798,6 +800,46 @@ class SessionRecords:
         if kind not in ("creation", "activation", "prepare-discard", "delete"):
             raise SessionRecordFailure("session-operation-invalid")
         return _Storage(self, kind, reconciled_operations_sha256, physical_manifest_sha256)
+
+    def operation_evidence(self, reservation, phase, proof=None):
+        """Immutable gate custody belongs to an already reserved operation."""
+        if phase not in ("live-read", "execution-preflight", "controlled-execution") or not isinstance(reservation, dict):
+            raise SessionRecordFailure("session-operation-evidence-invalid")
+        document = self.observe_existing()["document"]
+        if not any(value == reservation for value in document["operations"].values()):
+            raise SessionRecordFailure("session-operation-evidence-unreserved")
+        expected = {"schema": "deploy/environment-session-operation-evidence/v1", "binding": self.binding,
+            "operation_id": reservation["operation_id"], "request_sha256": reservation["request_sha256"],
+            "source_plan_sha256": document["base"]["source_plan_sha256"], "phase": phase}
+        key = self._child_key("realization-" + hashlib.sha256(RESERVATIONS.canonical(expected)).hexdigest())
+        self._authorize("read-child" if proof is None else "retain-child")
+        try:
+            if proof is not None:
+                if not isinstance(proof, dict):
+                    raise SessionRecordFailure("session-operation-evidence-invalid")
+                raw = RESERVATIONS.canonical({**expected, "proof": proof})
+                self._child_payload(raw, CHILD_LIMIT)
+                try:
+                    self._write_bytes(raw, key=key, child=True)
+                except CLI.CliFailure as failure:
+                    if failure.code != "aws-condition-conflict":
+                        raise
+            try:
+                raw, _ = self._read_bytes(key=key, limit=CHILD_LIMIT, child=True)
+            except CLI.CliFailure as failure:
+                if failure.code == "aws-resource-missing" and proof is None:
+                    return None
+                raise
+            value = json.loads(raw, object_pairs_hook=_duplicate_safe)
+            if not (isinstance(value, dict) and set(value) == set(expected) | {"proof"}
+                    and {name: value[name] for name in expected} == expected and isinstance(value["proof"], dict)
+                    and (proof is None or raw == RESERVATIONS.canonical({**expected, "proof": proof}))):
+                raise SessionRecordFailure("session-operation-evidence-mismatch")
+            return copy.deepcopy(value["proof"])
+        except SessionRecordFailure:
+            raise
+        except (CLI.CliFailure, OSError, ValueError, TypeError, UnicodeError, RecursionError):
+            raise SessionRecordFailure("session-operation-evidence-unavailable") from None
 
     def task_storage(self, selections, index, *, validate_record, validate_receipt, record_selection, key_for_record=None, before_submit=None):
         return _TaskStorage(self, selections, index, validate_record, validate_receipt, record_selection, key_for_record, before_submit)

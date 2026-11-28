@@ -162,7 +162,7 @@ def checked_session_inputs(plan, **inputs):
 class SessionOperations:
     """Use a captured source plan; its not-admitted status never becomes approval."""
 
-    def __init__(self, plan, records, *, provider, preflight, source_root=None, approved_max_duration_seconds=None, qualified_facts=None):
+    def __init__(self, plan, records, *, provider, preflight, source_root=None, approved_max_duration_seconds=None, qualified_facts=None, completion=None):
         try:
             _require(isinstance(plan, dict) and plan.get("schema") == "deploy/aws-session-source-plan/v1"
                      and plan.get("execution_status") == "not-admitted", "source-plan-invalid")
@@ -212,7 +212,9 @@ class SessionOperations:
             self._binding["source_inputs_sha256"] = source_digest
             _require(records.binding == self._binding and records.account == source["account"]
                      and records.region == source["region"], "remote-binding-mismatch")
-            _require(callable(provider) and callable(preflight), "qualified-callbacks-required")
+            _require(callable(provider) and callable(preflight)
+                and (completion is None or callable(completion)), "qualified-callbacks-required")
+            self._completion = completion
             self._templates = deepcopy(dict(plan["projected_templates"]))
             self._controls = deepcopy(dict(plan["creation_parameters"]))
             _require(len(self._templates) == len(plan["projected_templates"])
@@ -304,17 +306,20 @@ class SessionOperations:
         except (KeyError, TypeError, ValueError, AttributeError):
             raise SessionOperationFailure("source-plan-invalid") from None
 
-    def _context(self, action, request=None, reservation=None, preparation=None, arguments=None):
-        return deepcopy({"action": action, "source_plan": self._plan,
+    def _context(self, action, request=None, reservation=None, preparation=None, arguments=None, gate_facts=None):
+        value = {"action": action, "source_plan": self._plan,
                          "source_plan_sha256": self._plan_sha256, "binding": self._binding,
                          "request": request, "reservation": reservation, "preparation": preparation,
-                         "operation_arguments": arguments})
+                         "operation_arguments": arguments}
+        if gate_facts is not None:
+            value["gate_facts"] = gate_facts
+        return deepcopy(value)
 
-    def _admit(self, action, request=None, reservation=None, preparation=None, arguments=None):
+    def _admit(self, action, request=None, reservation=None, preparation=None, arguments=None, gate_facts=None):
         if action in {"prepare-discard-prepare", "prepare-discard-execute", "delete"}:
             self._revalidate_existing_source()
         try:
-            result = self._preflight(self._context(action, request, reservation, preparation, arguments))
+            result = self._preflight(self._context(action, request, reservation, preparation, arguments, gate_facts))
         except Exception:
             raise SessionOperationFailure("preflight-unconfirmed") from None
         _require(result is None, "preflight-unconfirmed")
@@ -1035,7 +1040,7 @@ class SessionOperations:
         _require(RECORDS.operations_sha256(latest) == RECORDS.operations_sha256(document), "reconciliation-changed")
         _require(stack in latest["physical_resources"] and latest["incarnations"][stack] == stack_id,
                  "physical-retention-required")
-        return RECORDS.operations_sha256(latest), _digest(latest["physical_resources"][stack])
+        return RECORDS.operations_sha256(latest), _digest(latest["physical_resources"][stack]), len(latest["physical_resources"][stack])
 
     def _resolve(self, kind, stack, reference, document):
         base = self._base(document)
@@ -1136,7 +1141,8 @@ class SessionOperations:
                     self._retain_inspection(stack, change["StackId"], custody, {key: prior or outcome})
                 else:
                     self.records.retain_outcome(key, prior or outcome)
-                return {**result, "status": "ready", "reason": "ready", "provider_status": "CREATE_COMPLETE"}
+                return {**result, "status": "ready", "reason": "ready", "provider_status": "CREATE_COMPLETE",
+                    "reviewed_change_count": len(change["Changes"]), "reviewed_change_sha256": _digest(change)}
             _, _, custody = self._creation_binding(stack, document)
             _require(custody is not None and stack in document["incarnations"], "custody-retained-mismatch")
             stack_id = document["incarnations"][stack]
@@ -1163,8 +1169,12 @@ class SessionOperations:
                 _require(owned_id == stack_id and outcomes[key] == outcome, "operation-retained-mismatch")
                 self._retain_inspection(stack, stack_id, custody, outcomes)
             succeeded = outcome["status"] in ("CREATE_COMPLETE", "UPDATE_COMPLETE", "DELETE_COMPLETE")
-            return {**result, "status": "succeeded" if succeeded else "failed",
+            completed = {**result, "status": "succeeded" if succeeded else "failed",
                     "reason": "operation-succeeded" if succeeded else "operation-failed", "provider_status": outcome["status"]}
+            if self._completion is not None:
+                self._completion(self._context("delete" if kind == "delete" else kind + "-execute",
+                    request, reservation, gate_facts=completed))
+            return completed
         except (SessionOperationFailure, RECORDS.SessionRecordFailure):
             raise
         except SESSION_CLI.SessionProviderFailure as failure:
@@ -1185,6 +1195,7 @@ class SessionOperations:
     def _execution_ready(self, kind, stack, *, admitting=None):
         result = self._operation_observation(kind, stack, "prepare", admitting=admitting)
         _require(result["status"] == "ready", "execution-not-ready:" + result["reason"])
+        return result
 
     def reconcile_stops(self, **inputs):
         _require(not inputs, "operation-inputs-invalid")
@@ -1282,12 +1293,17 @@ class SessionOperations:
         def admitted(reservation):
             # This runs inside the existing engine, strictly before its provider call.
             try:
-                self._admit(action, request, reservation, preparation, operation_arguments)
+                facts = {"operation_class": "create" if kind == "creation" else "delete" if kind == "delete" else "update",
+                    "change_count": None}
                 if kind == "delete":
                     _require(self._cleanup_readiness(request["stack"], request["stack_id"]) == reconciled_operations_sha256,
                              "reconciliation-changed")
+                    facts["change_count"] = reconciled_operations_sha256[2]
                 elif phase == "execute":
-                    self._execution_ready(kind, request["stack"], admitting=reservation)
+                    reviewed = self._execution_ready(kind, request["stack"], admitting=reservation)
+                    facts.update(change_count=reviewed["reviewed_change_count"],
+                        reviewed_change_sha256=reviewed["reviewed_change_sha256"])
+                self._admit(action, request, reservation, preparation, operation_arguments, facts)
             except Exception:
                 self.records.retain_outcome(kind + ":" + request["stack"] + ":" + phase,
                     {"request_sha256": reservation["request_sha256"], "status": "not-submitted",

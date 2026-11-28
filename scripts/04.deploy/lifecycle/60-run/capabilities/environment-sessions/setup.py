@@ -24,6 +24,7 @@ Shared application transport still requires its exact delegated execution role.
 Every mutation uses existing retained intent and single-submission mechanics.
 """
 from datetime import datetime, timezone
+from copy import deepcopy
 import hashlib
 import importlib.util
 import io
@@ -32,6 +33,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import uuid
 import zipfile
 
 
@@ -121,8 +123,8 @@ class Startup:
         contract = self.preparation.read_document(self.root,
             "infra/04.deploy/03.product/image/environment-session-controller/image-contract.yml")
         paths = contract["source_paths"]
-        require(publisher.run(["git", "rev-parse", "HEAD"]) == selection["source_revision"], "source-revision-mismatch")
-        publisher.run(["git", "diff", "--quiet", "HEAD", "--", *paths])
+        publisher.run(["git", "merge-base", "--is-ancestor", selection["source_revision"], "HEAD"])
+        publisher.run(["git", "diff", "--quiet", selection["source_revision"], "--", *paths])
         require(not publisher.run(["git", "ls-files", "--others", "--exclude-standard", "--", *paths]), "source-uncommitted")
         b = publisher.binding
         pipeline = self.preparation.one(self.preparation.read_document(self.root,
@@ -149,16 +151,25 @@ class Startup:
         self.ready = None
 
     def _source_artifact(self):
-        require(bool(self.source_files) and all(path.is_file() and not path.is_symlink()
-            and path.is_relative_to(self.root) for path in self.source_files), "source-unconfirmed")
         try:
-            return "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({
-                str(path.relative_to(self.root)): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in self.source_files})).hexdigest()
-        except OSError:
-            raise SetupFailure("source-unavailable") from None
+            return self.realization.source_digest(self.root, self.source_files)
+        except self.realization.EvidenceFailure as failure:
+            raise SetupFailure(failure.code.removeprefix("realization-evidence-")) from None
 
-    def _setup_gate(self, request, reservation, *, reviewed=None):
+    def _setup_contract(self, retirement=False):
+        contract = deepcopy(self.realization_contract)
+        if retirement:
+            contract["id"] = "environment-session-control-retirement"
+            contract["change_shape"].update(allowed_operation_classes=["delete"],
+                forbidden_operation_classes=["create", "update", "replace", "broaden-permission"],
+                temporary_session_cleanup={"phase": "delete", **{name: True for name in
+                    ("explicit_temporary_discard_policy_required", "exact_session_binding_required",
+                    "durable_positive_ownership_required", "creation_admission_closed_required",
+                    "inflight_operations_reconciled_required", "explicit_execution_approval_required",
+                    "protected_resources_excluded", "owned_teardown_changes_only")}})
+        return contract
+
+    def _setup_gate(self, request, reservation, *, reviewed=None, deleting=None, store=None):
         """Only observed setup facts; never certify a future cleanup worker."""
         require(self._source_artifact() == self.source_artifact
             and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
@@ -170,10 +181,17 @@ class Startup:
             receipt = self.custody["receipt"]
             require(receipt.get("verdict") == "qualified"
                 and receipt.get("checks", {}).get("local_image_smoke") == "passed", "artifact-unconfirmed")
+        store = self.store if store is None else store
+        contract = self._setup_contract(deleting is not None)
+        if deleting is not None:
+            require(request["stage"] == "retire" and reservation["phase"] == "delete"
+                and deleting.stack_id == request["stack_id"] and deleting.fingerprint == request["control_fingerprint"]
+                and deleting.actor == "requester" and deleting.parameters["SetupOperatorArn"] == self.operator,
+                "retirement-operation-prohibited")
         try:
-            book = self.realization.GateBook(self.realization_contract,
+            book = self.realization.GateBook(contract,
                 {"infrastructure-controller-source": self.source_artifact},
-                self.store.root / "realization" / hashlib.sha256(OWNER.RESERVATIONS.canonical(request)).hexdigest(),
+                store.root / "realization" / hashlib.sha256(OWNER.RESERVATIONS.canonical(request)).hexdigest(),
                 writer=OWNER.RESERVATIONS.write_exclusive,
                 clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 component_check_id="session-setup-components")
@@ -181,7 +199,7 @@ class Startup:
                 "control-state-connection", "intent-connection", "resource-control-state", "attempt-store",
                 "infrastructure-safe-reports", "infrastructure-reconciliation", "infrastructure-controller"}
             require(set(book.known) == expected, "realization-components-unsupported")
-            require(self.store.read(reservation["phase"], request) == reservation, "reservation-unconfirmed")
+            require(store.read(reservation["phase"], request) == reservation, "reservation-unconfirmed")
             for component in sorted(expected):
                 book.component(component)
             book.bind_plan("sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({
@@ -205,23 +223,61 @@ class Startup:
                     and all(isinstance(row, dict) for row in parameters)
                     and {row.get("ParameterKey") for row in parameters}
                         == set(request["parameters"]), "execution-preflight-unconfirmed")
-                actions = ["cloudformation:CreateChangeSet", "cloudformation:ExecuteChangeSet"]
-                simulated = self.provider("iam", "simulate-principal-policy", PolicySourceArn=self.operator,
-                    ActionNames=actions, ResourceArns=[reviewed["StackId"]])
-                rows = simulated.get("EvaluationResults", [])
-                require(simulated.get("IsTruncated", False) is False and not simulated.get("Marker")
-                    and len(rows) == len(actions)
-                    and {row.get("EvalActionName") for row in rows} == set(actions)
-                    and all(row.get("EvalDecision") == "allowed" and not row.get("MissingContextValues")
-                        and row.get("EvalResourceName") == reviewed["StackId"] for row in rows),
-                    "execution-preflight-unconfirmed")
+                self._permission_preflight(["cloudformation:CreateChangeSet", "cloudformation:ExecuteChangeSet"], reviewed["StackId"])
                 book.gate("execution-preflight")
                 book.validate("execution-preflight", len(changes), operation_class="create")
+            if deleting is not None:
+                book.gate("change-set")
+                self._permission_preflight(["cloudformation:DeleteStack"], deleting.stack_id)
+                book.gate("execution-preflight")
+                book.validate("execution-preflight", len(deleting.resources), operation_class="delete")
             return book
         except OWNER.RESERVATIONS.ReservationFailure:
             raise SetupFailure("realization-evidence-unavailable") from None
         except (self.realization.GATE.ContractFailure, self.realization.EvidenceFailure):
             raise SetupFailure("realization-unconfirmed") from None
+
+    def _permission_preflight(self, actions, stack_id):
+        simulated = self.provider("iam", "simulate-principal-policy", PolicySourceArn=self.operator,
+            ActionNames=actions, ResourceArns=[stack_id])
+        rows = simulated.get("EvaluationResults", [])
+        require(simulated.get("IsTruncated", False) is False and not simulated.get("Marker")
+            and isinstance(rows, list) and len(rows) == len(actions) and all(isinstance(row, dict) for row in rows)
+            and {row.get("EvalActionName") for row in rows} == set(actions)
+            and all(row.get("EvalDecision") == "allowed" and not row.get("MissingContextValues")
+                and row.get("EvalResourceName") == stack_id for row in rows), "execution-preflight-unconfirmed")
+
+    def _arm_expiry(self, qualified, request):
+        require(self._source_artifact() == self.source_artifact and qualified.actor == "requester"
+            and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
+            "setup-authority-unconfirmed")
+        qualified.guard("arm-expiry", self.binding)
+        reserved, fresh = self.store.reserve("arm", request)
+        cache = self.store.root / "runtime" / reserved["operation_id"]
+        def retain(path, value):
+            return OWNER.RESERVATIONS.write_exclusive(cache / (value["facts"]["gate_evidence"][-1]["gate"] + ".json"), value)
+        context = {"request": request, "reservation": reserved, "binding": self.binding,
+            "source_plan_sha256": self.binding["source_inputs_sha256"],
+            "gate_facts": {"operation_class": "create", "change_count": 1}}
+        if fresh:
+            self._permission_preflight(["states:StartExecution"], qualified.version)
+            qualified._runtime_gate(context, writer=retain)
+            try:
+                self.provider("stepfunctions", "start-execution", **{key: value for key, value in request.items() if key != "stage"})
+            except OWNER.SESSION_CLI.SessionProviderFailure:
+                pass
+        qualified.require_expiry()
+        book = qualified._runtime_book(context, writer=retain)
+        original_path = cache / "execution-preflight.json"
+        OWNER.RESERVATIONS.no_symlinks(original_path)
+        original = json.loads(original_path.read_text())
+        completed_path = cache / "controlled-execution.json"
+        OWNER.RESERVATIONS.no_symlinks(completed_path)
+        if completed_path.exists():
+            qualified.realization.validate_retained(book.contract, json.loads(completed_path.read_text()),
+                book.plan_digest, qualified._gate_artifacts)
+        else:
+            require(retain(None, book.completed(original)), "execution-evidence-unconfirmed")
 
     def _missing(self, operation, **arguments):
         try:
@@ -231,9 +287,10 @@ class Startup:
                 return None
             raise
 
-    def _completed_gate(self, request, reservation, count):
+    def _completed_gate(self, request, reservation, count=None, *, store=None):
         """Link terminal readback to the original admission, never recertify it."""
-        cache = self.store.root / "realization" / hashlib.sha256(OWNER.RESERVATIONS.canonical(request)).hexdigest()
+        store = self.store if store is None else store
+        cache = store.root / "realization" / hashlib.sha256(OWNER.RESERVATIONS.canonical(request)).hexdigest()
         plan = "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({"request": request,
             "operation_id": reservation["operation_id"], "source": self.source_artifact, "operator": self.operator})).hexdigest()
         try:
@@ -257,18 +314,18 @@ class Startup:
             require(admission.get("plan_sha256") == plan and
                 admission["facts"]["artifact_bindings"][0]["immutable_reference"] == self.source_artifact,
                 "execution-admission-unconfirmed")
-            book = self.realization.GateBook(self.realization_contract,
+            book = self.realization.GateBook(self._setup_contract(request["stage"] == "retire"),
                 {"infrastructure-controller-source": self.source_artifact}, cache,
                 writer=OWNER.RESERVATIONS.write_exclusive,
                 clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 component_check_id="session-setup-components")
-            self.realization.GATE.validate_facts(admission["facts"], book.contract, book.identity, book.known, "execution-preflight")
-            self.realization.GATE.validate_change_summary(admission["change_summary"], book.contract, book.identity, admission["facts"])
-            book.facts, book.gates = admission["facts"], list(self.realization.GATE.GATE_ORDER[:6])
-            book.components = {row["component_id"]: row["timestamp"] for row in book.facts["component_evidence"]}
             book.bind_plan(plan)
-            book.gate("controlled-execution")
-            evidence = book.validate("controlled-execution", count, operation_class="create")
+            if count is not None:
+                require(sum(admission["change_summary"]["operation_counts"].values()) == count,
+                    "execution-admission-unconfirmed")
+            completed = book.completed(admission)
+            evidence = cache / ("controlled-execution-" + uuid.uuid4().hex + ".json")
+            require(OWNER.RESERVATIONS.write_exclusive(evidence, completed), "execution-custody-unconfirmed")
             require(OWNER.RESERVATIONS.write_exclusive(complete, {"plan_sha256": plan,
                 "operation_id": reservation["operation_id"], "evidence": evidence.name,
                 "evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest()}), "execution-custody-unconfirmed")
@@ -450,13 +507,7 @@ class Startup:
         qualified.activate("requester")
         name = "expiry-" + self.binding["session_id"]
         request = {"stage": "expiry", "stateMachineArn": qualified.version, "name": name, "input": "{}"}
-        _, fresh = self.store.reserve("arm", request)
-        if fresh:
-            try:
-                self.provider("stepfunctions", "start-execution", **{key: value for key, value in request.items() if key != "stage"})
-            except OWNER.SESSION_CLI.SessionProviderFailure:
-                pass
-        qualified.require_expiry()
+        self._arm_expiry(qualified, request)
         self.qualified = qualified
         self.records = records
         self.ready = NATIVE.new_assembly(root=self.root, document=self.command, environment=self.environment)
@@ -496,6 +547,7 @@ class Startup:
             and records.observe_cleanup_completion() is not None, "cleanup-not-completed")
         prefix = "s-" + document["binding"]["session_id"][:19]
         control = {**self.control, "stack": prefix + "-session-control"}
+        store = SetupStore(self.root / ".cache/environment-session-setup" / document["binding"]["session_id"])
         stack = self._missing("describe-stacks", StackName=control["stack"])
         if stack is None:
             for suffix in ("foreground", "cleanup-worker", "cfn-create", "cfn-cleanup", "expiry-role"):
@@ -505,8 +557,19 @@ class Startup:
                     require(failure.code == "aws-resource-missing", "retirement-observation-unconfirmed")
                     continue
                 return False
+            # Physical absence is distinct from claiming an operation of ours.
+            # Link completion only when this process retained its original intent.
+            intent = store.root / "retire-delete.json"
+            OWNER.RESERVATIONS.no_symlinks(intent)
+            if intent.exists():
+                request = json.loads(intent.read_text())["request"]
+                reserved = store.read("delete", request)
+                require(reserved is not None and request.get("stage") == "retire"
+                    and request.get("control_fingerprint") == document["base"]["provider_facts"]["qualified-session-control/v1"]
+                    and request.get("stack_id", "").startswith("arn:aws:cloudformation:" + records.region + ":" + records.account
+                        + ":stack/" + control["stack"] + "/"), "retirement-custody-unconfirmed")
+                self._completed_gate(request, reserved, store=store)
             return True
-        store = SetupStore(self.root / ".cache/environment-session-setup" / document["binding"]["session_id"])
         rows = stack.get("Stacks", [])
         require(len(rows) == 1 and rows[0].get("StackName") == control["stack"], "retirement-stack-unconfirmed")
         stack_id = rows[0].get("StackId")
@@ -561,7 +624,8 @@ class Startup:
             retained = store.read("delete", request)
             require(service == "cloudformation" and operation == "delete-stack" and retained is not None
                 and arguments == {"StackName": qualified.stack_id, "ClientRequestToken": retained["operation_id"]}
-                and NATIVE.operator_arn(self.provider, records.account) == qualified.parameters["SetupOperatorArn"], "retirement-operation-prohibited")
+                and self.operator == qualified.parameters["SetupOperatorArn"], "retirement-operation-prohibited")
+            self._setup_gate(request, retained, deleting=qualified, store=store)
             return OWNER.SESSION_CLI.CLI.invoke_json(["aws", "cloudformation", "delete-stack", "--stack-name", qualified.stack_id,
                 "--client-request-token", retained["operation_id"], "--profile", self.configuration["profile"],
                 "--region", records.region, "--output", "json", "--no-cli-pager", "--no-cli-auto-prompt",
@@ -572,7 +636,7 @@ class Startup:
         OWNER.CHANGE_SETS.delete(send, store, phase="delete", request=request,
             arguments={"StackName": qualified.stack_id},
             precondition=lambda _: require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
-            observe=lambda _: None)
+            observe=lambda _: None, passthrough=(SetupFailure,))
         return False
 
 

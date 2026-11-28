@@ -342,6 +342,7 @@ class RepositoryContractTests(unittest.TestCase):
                           'scripts/04.deploy/operational-realization-gate/evidence.py',
                           'scripts/04.deploy/operational-realization-gate/script.py',
                           'infra/04.deploy/03.product/image/environment-session-controller/setup-realization-contract.v2.yml',
+                          'infra/04.deploy/03.product/image/environment-session-controller/runtime-realization-contract.v2.yml',
                           'scripts/04.deploy/shared/provider-adapters/aws/session_records.py'):
             self.assertTrue(any(reference == path or reference.startswith(path + '/') for path in check['inputs']))
         self.assertIn('scripts/04.deploy/operational-realization-gate/evidence.py',
@@ -350,15 +351,21 @@ class RepositoryContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='controller-dispatch-') as directory:
             root = Path(directory)
             executable, log = root / 'python3', root / 'dispatch'
-            executable.write_text('#!/bin/sh\\nprintf "%s\\n" "$@" > "$CONTROLLER_DISPATCH_LOG"\\nexit "$CONTROLLER_DISPATCH_STATUS"\\n'.replace('\\n', '\n'))
+            executable.write_text('#!/bin/sh\\nprintf "%s\\n" "$@" >> "$CONTROLLER_DISPATCH_LOG"\\nexit "$CONTROLLER_DISPATCH_STATUS"\\n'.replace('\\n', '\n'))
             executable.chmod(0o755)
             environment = {**os.environ, 'PATH': str(root) + os.pathsep + os.environ['PATH'],
                 'CONTROLLER_DISPATCH_LOG': str(log)}
             for status in (0, 37):
+                log.unlink(missing_ok=True)
                 result = subprocess.run(['/bin/bash', str(ROOT / wrapper), '--environment-controller-only'],
                     cwd=ROOT, env={**environment, 'CONTROLLER_DISPATCH_STATUS': str(status)}, capture_output=True, text=True)
                 self.assertEqual(result.returncode, status, result.stderr)
-                self.assertEqual(log.read_text().splitlines(), ['-B', str(ROOT / fixture), *expected])
+                calls = ['-B', str(ROOT / fixture), *expected]
+                if status == 0:
+                    calls += ['-B', str(ROOT / 'scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py'),
+                        'SessionHandoffTests.test_runtime_gate_handoff_retains_original_admission_and_blocks_missing_proof',
+                        'SessionHandoffTests.test_operation_gate_evidence_is_reserved_immutable_and_readable_after_restart']
+                self.assertEqual(log.read_text().splitlines(), calls)
 
     def test_environment_session_registration_dispatches_and_binds_actual_inputs(self):
         catalog = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())

@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-09"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -16,6 +16,15 @@
 #   used_by:
 #   - id: deploy.command.entity-smoke.task-plan.implementation
 #     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/implementation/task-route.py
+
+
+import importlib.util
+from pathlib import Path
+
+_SPEC = importlib.util.spec_from_file_location("task_completion_shared_evidence",
+    Path(__file__).resolve().parents[9] / "scripts/04.deploy/operational-realization-gate/evidence.py")
+EVIDENCE = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(EVIDENCE)
 
 
 def path(step): return step.with_name(step.stem + ".completion.json")
@@ -58,36 +67,10 @@ def controller_for(route, packet, completion, current):
 
 
 def validate_gate(route, declaration, retained, plan_sha256, expected, *, through="controlled-execution"):
-    """Validate captured sixth/seventh-gate custody without restamping freshness.
-
-    Current task completion supplies current source bindings; historical receipt
-    readers supply the immutable bindings captured with their selected graph.
-    """
-    C, require = route.C, route.STEPS.require
-    require(through in {"execution-preflight", "controlled-execution"}, "task-step-completion-stage-invalid")
-    count = C.GATE.GATE_ORDER.index(through) + 1
-    require(isinstance(retained, dict) and set(retained) == {"plan_sha256", "facts", "change_summary"}
-            and retained["plan_sha256"] == plan_sha256, "task-step-completion-gate-plan-mismatch")
-    facts = retained["facts"]
-    identity, known = C.GATE.ids(declaration)
-    require(isinstance(facts, dict) and facts.get("schema") == C.GATE.FACTS_SCHEMA and facts.get("contract_id") == declaration["id"], "task-step-completion-contract-mismatch")
-    gates, components, artifacts = (facts.get(name) for name in ("gate_evidence", "component_evidence", "artifact_bindings"))
-    require(isinstance(gates, list) and all(isinstance(row, dict) for row in gates)
-            and [row.get("gate") for row in gates] == list(C.GATE.GATE_ORDER[:count]), "task-step-completion-gates-incomplete")
-    require(isinstance(components, list) and len(components) == len(known) and all(isinstance(row, dict) for row in components)
-            and {row.get("component_id") for row in components} == set(known), "task-step-completion-components-incomplete")
-    require(isinstance(artifacts, list) and len(artifacts) == len(expected) and all(isinstance(row, dict) for row in artifacts)
-            and {row.get("component_id"): row.get("immutable_reference") for row in artifacts} == expected, "task-step-completion-artifacts-mismatch")
-    bindings = C.GATE.evidence_bindings(declaration, facts)
-    require(all(row.get("verdict") == "passed" and row.get("check_id") in declaration["gates"][index]["evidence"]
-                and row.get("input_sha256") == bindings["gates"][row["gate"]] for index, row in enumerate(gates))
-            and all(row.get("verdict") == "passed" and row.get("component_kind") == known[row["component_id"]]
-                    and row.get("input_sha256") == bindings["components"][row["component_id"]] for row in components)
-            and all(row.get("verdict") == "passed" for row in artifacts), "task-step-completion-facts-mismatch")
-    # These immutable bytes were validated by the actual gate producer. This
-    # linkage is historical custody, not a new current-state/freshness pass.
-    for row in gates + components + artifacts: C.GATE.safe_timestamp(row.get("timestamp"), "task-step-completion-timestamp-invalid")
-    return retained
+    return EVIDENCE.validate_retained(declaration, retained, plan_sha256, expected, through=through,
+        timestamp_reason="task-step-completion-timestamp-invalid",
+        compiler=route.C.GATE, require=lambda condition, reason:
+            route.STEPS.require(condition, reason.replace("retained-", "task-step-completion-", 1)))
 
 
 def retain(route, context, args, step, evidence):

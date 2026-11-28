@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-19"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-28"
 #   layer: 01.harness
 #   domain: governance
 #   disciplines:
@@ -111,18 +111,28 @@ is_scannable_path() {
   esac
 }
 
-APPROVED_SCRIPTS="$(bash scripts/01.harness/run-governed-script.sh --list \
-  | awk '$1 == "approved" { print $2 }' 2>/dev/null)" || { read_failed classification; exit 2; }
-
-if [ -z "${APPROVED_SCRIPTS// }" ]; then
-  echo "ERROR: governed runner returned no approved scripts." >&2
-  exit 1
-fi
-
 if [ "${#PATH_ARGS[@]}" -gt 0 ]; then
   PATHS="$(collect_paths_from_args)" || { read_failed paths; exit 2; }
 else
   PATHS="$(collect_default_paths)" || { read_failed paths; exit 2; }
+fi
+
+# No instruction document means no command references to classify. Preserve
+# path/read failures above, but do not build the whole catalogue for code files.
+HAS_SCANNABLE=false
+while IFS= read -r path; do
+  if is_scannable_path "$path"; then HAS_SCANNABLE=true; break; fi
+done <<< "$PATHS"
+if [ "$HAS_SCANNABLE" = false ]; then
+  echo "No governed script command drift found."
+  exit 0
+fi
+
+APPROVED_SCRIPTS="$(bash scripts/01.harness/run-governed-script.sh --list \
+  | awk '$1 == "approved" { print $2 }' 2>/dev/null)" || { read_failed classification; exit 2; }
+if [ -z "${APPROVED_SCRIPTS// }" ]; then
+  echo "ERROR: governed runner returned no approved scripts." >&2
+  exit 1
 fi
 
 FINDINGS=0

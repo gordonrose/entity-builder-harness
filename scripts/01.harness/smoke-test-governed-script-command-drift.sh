@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-19"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 01.harness
 #   domain: validation
 #   disciplines:
@@ -152,5 +152,21 @@ for stage in content scan; do
   fi
   [[ "$failure" == *"command-drift-$stage-read-failed"* && "$failure" != *private-command-drift-canary* && "$failure" != *No\ governed* ]] || fail "$stage safe failure lost"
 done
+
+# With no instruction input the classifier is irrelevant; with an instruction
+# input the same unavailable classifier must still fail closed.
+printf '#!/usr/bin/env bash\nexit 79\n' > "$TMP_ROOT/fault-bin/python3"
+chmod +x "$TMP_ROOT/fault-bin/python3"
+PATH="$TMP_ROOT/fault-bin:$PATH" bash scripts/01.harness/check-governed-script-command-drift.sh \
+  --paths scripts/00.chat/session-log/checkpoint-chat-session-log/script.sh > "$TMP_ROOT/code-only.out"
+if failure="$(PATH="$TMP_ROOT/fault-bin:$PATH" \
+    bash scripts/01.harness/check-governed-script-command-drift.sh \
+      --paths .agentic/00.chat/checklists/good.md 2>&1)"; then
+  fail "instruction input bypassed unavailable classification"
+else
+  [ "$?" -eq 2 ] || fail "classification failure status lost"
+fi
+[[ "$failure" == *command-drift-classification-read-failed* && "$failure" != *No\ governed* ]] \
+  || fail "classification safe failure lost"
 
 echo "governed script command drift smoke test passed"

@@ -597,7 +597,7 @@ class StartupTests(unittest.TestCase):
     def test_retirement_requires_completion_and_stops_original_execution_before_one_exact_delete(self):
         helper = self.setup
         startup, _, _ = self.fixture()
-        startup.root = startup.store.root
+        retirement_store = helper.SetupStore(startup.store.root / "retirement")
         startup.binding = {"target": "kanbien-core-platform", "session_id": "b" * 32}
         prefix = "s-" + "a" * 19
         stack_id = "arn:aws:cloudformation:eu-west-1:337159794548:stack/" + prefix + "-session-control/original"
@@ -620,6 +620,9 @@ class StartupTests(unittest.TestCase):
                     "StackStatus": phases["stack"]}]}
             if (service, operation) == ("iam", "get-role"):
                 raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+            if (service, operation) == ("iam", "simulate-principal-policy"):
+                return {"EvaluationResults": [{"EvalActionName": action, "EvalResourceName": stack_id,
+                    "EvalDecision": "allowed", "MissingContextValues": []} for action in arguments["ActionNames"]]}
             if (service, operation) == ("cloudformation", "get-template"):
                 return {"TemplateBody": {"Resources": {"Fixture": {"Type": "AWS::IAM::Role"}}}}
             if (service, operation) == ("stepfunctions", "describe-execution"):
@@ -639,6 +642,7 @@ class StartupTests(unittest.TestCase):
             self.fail("Unexpected retirement operation")
         startup.provider = provider
         qualified = SimpleNamespace(version=version, stack_id=stack_id,
+            fingerprint="f" * 64, actor="requester", resources={"Fixture": {"type": "AWS::IAM::Role"}},
             project={"name": prefix + "-cleanup"}, parameters={"SetupOperatorArn": startup.operator},
             activate=lambda actor: self.assertEqual(actor, "requester"),
             require_predecessor_stacks_deleted=lambda old: self.assertEqual(old, document))
@@ -648,6 +652,7 @@ class StartupTests(unittest.TestCase):
             sent.append(("delete", stack_id))
             raise helper.OWNER.SESSION_CLI.CLI.CliFailure("aws-command-timeout")
         with patch.object(helper.NATIVE, "NativeControl", return_value=qualified) as qualify, \
+                patch.object(helper, "SetupStore", return_value=retirement_store), \
                 patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=delete):
             with self.assertRaises(helper.SetupFailure) as incomplete:
                 startup.retire(records, document)
@@ -666,6 +671,14 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(qualify.call_args.kwargs["_original_fingerprint"], "f" * 64)
             phases["stack"] = "missing"
             self.assertTrue(startup.retire(records, document))
+            completion = list((retirement_store.root / "realization").glob("*/controlled-execution-*.json"))
+            self.assertEqual(len(completion), 1)
+            proof = json.loads(completion[0].read_text())
+            self.assertEqual(proof["facts"]["gate_evidence"][-1]["gate"], "controlled-execution")
+            self.assertEqual(proof["change_summary"]["operation_counts"]["delete"], 1)
+            retained = completion[0].read_bytes()
+            self.assertTrue(startup.retire(records, document))
+            self.assertEqual(completion[0].read_bytes(), retained)
 
     def test_start_command_waits_for_protection_and_preserves_functional_verdict(self):
         fixture = ControlledAssembly()
@@ -700,6 +713,22 @@ class NativeControlTests(unittest.TestCase):
             {"ResourceNamePrefix": "s-" + sid * 19}, {}, "fixture", account="337159794548", region="eu-west-1")
             for key, field in (("Cleanup", "Name"), ("Expiry", "StateMachineName"))} for sid in ("a", "b")]
         self.assertTrue(all(names[0][key] != names[1][key] for key in ("Cleanup", "Expiry")))
+        from fnmatch import fnmatchcase
+        owner = load("isolated_record_key_owner", root / "scripts/04.deploy/shared/provider-adapters/aws/session_records.py")
+        statement = next(row for row in source["Resources"]["SessionReads"]["Properties"]["PolicyDocument"]["Statement"]
+            if "s3:PutObject" in row["Action"])
+        bucket = "kanbien-session-records-337159794548-eu-west-1"
+        for index, sid in enumerate(("a" * 32, "b" * 32)):
+            allowed = runtime.runtime_resolve(statement["Resource"], {"Records": bucket, "SessionId": sid}, {},
+                "fixture", account="337159794548", region="eu-west-1")
+            store = owner.SessionRecords.__new__(owner.SessionRecords)
+            store.key, store._binding = controls[index]["record_key"], {"session_id": sid}
+            own = "arn:aws:s3:::" + bucket + "/" + store._child_key("f" * 64)
+            self.assertTrue(any(fnmatchcase(own, pattern) for pattern in allowed))
+            foreign = own.replace("/" + sid + "/", "/" + ("b" * 32 if index == 0 else "a" * 32) + "/")
+            self.assertFalse(any(fnmatchcase(foreign, pattern) for pattern in allowed))
+            self.assertTrue(any(fnmatchcase("arn:aws:s3:::" + bucket + "/" + store.key, pattern) for pattern in allowed))
+            self.assertFalse(any(fnmatchcase("arn:aws:s3:::" + bucket + "/sessions/foreign/current.json", pattern) for pattern in allowed))
         records = SimpleNamespace(binding={"session_id": "a" * 32}, region="eu-west-1", account="337159794548")
         operations = SimpleNamespace(records=records)
         prefix = "arn:aws:states:eu-west-1:337159794548:stateMachine:"
@@ -810,9 +839,65 @@ class NativeControlTests(unittest.TestCase):
         del source["Metadata"]
         qualified.activate("worker", environment={"CODEBUILD_BUILD_ARN": build_arn})
         qualified.guard("observe", binding)
+        from datetime import timedelta
+        expired = qualified._observed_at - timedelta(seconds=qualified.realization.GATE.CURRENT_EVIDENCE_MAX_AGE_SECONDS + 1)
+        qualified._observed_at = expired
+        qualified._runtime_current()
+        self.assertGreater(qualified._observed_at, expired)
+        self.assertEqual(qualified.actor, "worker")
         build["sourceVersion"] = "foreign-version"
         with self.assertRaises(ASSEMBLY.TaskAssemblyFailure): qualified.activate("worker", environment={"CODEBUILD_BUILD_ARN": build_arn})
         self.assertTrue(all(operation.startswith(("get-", "list-", "describe-", "batch-get-")) for _, operation in calls))
+
+        # The same observed native control must admit expiry before one launch;
+        # cold completion keeps the original six facts, not new timestamps.
+        helper = load("native_expiry_setup", HERE / "setup.py")
+        startup = helper.Startup.__new__(helper.Startup)
+        startup.root, startup.environment = root, {}
+        startup.configuration = {"account": account, "region": region, "profile": "fixture"}
+        startup.binding = qualified.binding = {**binding, "source_inputs_sha256": "f" * 64}
+        startup.operator = parameters["SetupOperatorArn"]
+        startup.source_files = (HERE / "setup.py",)
+        startup.realization = qualified.realization
+        startup.source_artifact = startup._source_artifact()
+        expiry = {"allowed": True, "sends": 0}
+        def requester(service, operation, **arguments):
+            if (service, operation) == ("sts", "get-caller-identity"):
+                return {"Account": account, "Arn": "arn:aws:sts::" + account + ":assumed-role/setup/fixture", "UserId": "AROASetup:fixture"}
+            if (service, operation) == ("iam", "get-role") and arguments["RoleName"] == "setup":
+                return {"Role": {"Arn": startup.operator, "RoleId": "AROASetup"}}
+            if (service, operation) == ("iam", "simulate-principal-policy"):
+                return {"EvaluationResults": [{"EvalActionName": action, "EvalResourceName": qualified.version,
+                    "EvalDecision": "allowed" if expiry["allowed"] else "explicitDeny", "MissingContextValues": []}
+                    for action in arguments["ActionNames"]]}
+            if (service, operation) == ("stepfunctions", "start-execution"):
+                expiry["sends"] += 1
+                return {}
+            if (service, operation) == ("stepfunctions", "describe-execution"):
+                return {"executionArn": arguments["executionArn"], "stateMachineVersionArn": qualified.version,
+                    "input": "{}", "status": "RUNNING"}
+            return provider(service, operation, **arguments)
+        startup.provider = requester
+        qualified.activate("requester", provider=requester)
+        request = {"stage": "expiry", "stateMachineArn": qualified.version,
+            "name": "expiry-" + binding["session_id"], "input": "{}"}
+        with tempfile.TemporaryDirectory(prefix="expiry-admission-") as directory:
+            startup.store = helper.SetupStore(Path(directory) / "denied")
+            expiry["allowed"] = False
+            with self.assertRaises(helper.SetupFailure):
+                startup._arm_expiry(qualified, request)
+            self.assertEqual(expiry["sends"], 0)
+            expiry["allowed"] = True
+            startup.store = helper.SetupStore(Path(directory) / "admitted")
+            startup._arm_expiry(qualified, request)
+            admission = next(startup.store.root.glob("runtime/*/execution-preflight.json"))
+            completed = admission.with_name("controlled-execution.json")
+            original, terminal = admission.read_bytes(), completed.read_bytes()
+            self.assertEqual(json.loads(original)["facts"]["gate_evidence"],
+                json.loads(terminal)["facts"]["gate_evidence"][:6])
+            startup._arm_expiry(qualified, request)
+            self.assertEqual(expiry["sends"], 1)
+            self.assertEqual((admission.read_bytes(), completed.read_bytes()), (original, terminal))
 
     def test_effective_worker_source_image_role_and_environment_cannot_be_overridden(self):
         control = ASSEMBLY.NativeControl.__new__(ASSEMBLY.NativeControl)

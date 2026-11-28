@@ -5,7 +5,7 @@
 #   version: 8
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -926,6 +926,7 @@ def renewal_protocols(provider, args, context, evidence, consumer):
         with patch.object(M.C, "ROOT", root), patch.dict(globals(), datetime=Later), \
              patch.object(M.C, "datetime", Later), patch.object(M, "datetime", Later), \
              patch.object(M.RUNNER, "datetime", Later), patch.object(M.RUNNER.CONTROL, "datetime", Later), \
+             patch.object(M.RUNNER.CONTROL.RESERVATIONS, "datetime", Later), \
              patch.object(M.C.GATE, "datetime", Later):
             before = sum(op == "run-task" for _, op, _ in remote.observed)
             initial = M.prepare(current, live())

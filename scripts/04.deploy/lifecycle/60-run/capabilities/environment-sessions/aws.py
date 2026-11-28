@@ -117,6 +117,11 @@ class NativeControl:
         self.owner, self.provider, self.actor = owner, provider, None
         self.account, self.region = configuration["account"], configuration["region"]
         self.runtime = module("session_control_runtime", Path(root) / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py")
+        self.realization = module("session_runtime_realization", self.root / "scripts/04.deploy/operational-realization-gate/evidence.py")
+        self.realization_contract = owner.CF.template((self.root /
+            "infra/04.deploy/03.product/image/environment-session-controller/runtime-realization-contract.v2.yml").read_text())
+        self._require(self.realization.GATE.validate_contract(self.realization_contract) ==
+            "environment-session-runtime", "realization-contract-unconfirmed")
         self._require((_source is None and _original_fingerprint is None)
             or isinstance(_source, dict) and isinstance(_original_fingerprint, str) and re.fullmatch(r"[a-f0-9]{64}", _original_fingerprint),
             "control-original-context-unconfirmed")
@@ -212,6 +217,8 @@ class NativeControl:
             "template": hashlib.sha256(owner.RESERVATIONS.canonical(source)).hexdigest(), "storage": self.storage_fingerprint,
             "roles": role_facts, "role_ids": self.role_ids, "policies": policy_facts}, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self._require(_original_fingerprint is None or self.fingerprint == _original_fingerprint, "control-original-context-changed")
+        self._gate_artifacts = self._runtime_artifacts()
+        self._observed_at = datetime.now(timezone.utc)
 
     def _require(self, condition, reason):
         if not condition:
@@ -249,6 +256,7 @@ class NativeControl:
         if actor == "requester":
             self._require(operator_arn(provider, self.account) == self.parameters["SetupOperatorArn"], "control-actor-unconfirmed")
             self.provider, self.actor = provider, actor
+            self._activation_environment = {}
             return
         identity = provider("sts", "get-caller-identity")
         role = "ForegroundRole" if actor == "foreground" else "WorkerRole"
@@ -266,6 +274,7 @@ class NativeControl:
                 and build.get("buildStatus") == "IN_PROGRESS", "control-build-unconfirmed")
             self._project_configuration(build, build=True)
         self.provider, self.actor = provider, actor
+        self._activation_environment = {"CODEBUILD_BUILD_ARN": (environment or {}).get("CODEBUILD_BUILD_ARN")} if actor == "worker" else {}
 
     def guard(self, action, binding):
         self._require(self.actor in ("foreground", "worker", "requester") and binding == self.binding, "control-context-unconfirmed")
@@ -286,6 +295,106 @@ class NativeControl:
             # Existing Backup selections need separate qualification; neither
             # app/CFN roles can create plans, snapshots or replication writers.
             self._require(self.no_backup_plans, "control-backup-policy-unqualified")
+        if context["action"] in {"creation-prepare", "creation-execute", "activation-prepare", "activation-execute",
+                "prepare-discard-prepare", "prepare-discard-execute", "delete"}:
+            self._runtime_gate(context)
+
+    def _runtime_artifacts(self):
+        contract = self.owner.CF.template((self.root /
+            "infra/04.deploy/03.product/image/environment-session-controller/image-contract.yml").read_text())
+        files = set()
+        for pattern in contract["source_paths"]:
+            for selected in self.root.glob(pattern):
+                self._require(not selected.is_symlink(), "realization-source-unconfirmed")
+                for path in selected.rglob("*") if selected.is_dir() else (selected,):
+                    self._require(not path.is_symlink(), "realization-source-unconfirmed")
+                    if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
+                        files.add(path)
+        return {"foreground-controller-source": self.realization.source_digest(self.root, files),
+            "cleanup-controller-image": self.parameters["WorkerImage"].split("@", 1)[1],
+            "expiry-definition": "sha256:" + hashlib.sha256(self.owner.RESERVATIONS.canonical(
+                self.resolve(self.source["Resources"]["Expiry"]["Properties"]["Definition"]))).hexdigest()}
+
+    def _runtime_book(self, context, *, artifacts=None, writer=None):
+        reservation, request = context["reservation"], context["request"]
+        self._require(isinstance(reservation, dict) and reservation["request"] == request,
+            "realization-reservation-unconfirmed")
+        contract = deepcopy(self.realization_contract)
+        kind = request.get("kind", "arm" if request.get("stage") == "expiry" and reservation.get("phase") == "arm" else None)
+        self._require(kind in ("creation", "activation", "prepare-discard", "delete", "arm"), "realization-operation-prohibited")
+        contract["id"] += "-" + kind
+        operation = "create" if kind in ("creation", "arm") else "delete" if kind == "delete" else "update"
+        contract["change_shape"].update(allowed_operation_classes=[operation],
+            forbidden_operation_classes=sorted({"create", "update", "delete", "replace", "broaden-permission"} - {operation}))
+        if kind in ("prepare-discard", "delete"):
+            contract["change_shape"]["temporary_session_cleanup"] = {"phase": kind,
+                **{name: True for name in ("explicit_temporary_discard_policy_required", "exact_session_binding_required",
+                    "durable_positive_ownership_required", "creation_admission_closed_required", "inflight_operations_reconciled_required",
+                    "explicit_execution_approval_required", "protected_resources_excluded", "owned_teardown_changes_only")}}
+        selected = self._gate_artifacts if artifacts is None else artifacts
+        if writer is None:
+            writer = lambda path, value: self.records.operation_evidence(reservation,
+                value["facts"]["gate_evidence"][-1]["gate"], value) == value
+        book = self.realization.GateBook(contract, selected, Path("session-operation") / reservation["operation_id"],
+            writer=writer,
+            clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            component_check_id="session-runtime-components")
+        expected = {"foreground-controller-source", "cleanup-controller-image", "expiry-definition", "foreground-actor",
+            "cleanup-actor", "expiry-actor", "session-inputs", "foreground-records", "foreground-control", "cleanup-records",
+            "cleanup-control", "session-records", "resource-control-state", "cleanup-requests", "expiry-requests",
+            "session-safe-reports", "session-reconciliation", "foreground-controller", "cleanup-controller", "expiry-controller"}
+        self._require(set(book.known) == expected, "realization-components-unsupported")
+        for name in sorted(expected):
+            book.component(name)
+            book.components[name] = self._observed_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+        book.bind_plan("sha256:" + hashlib.sha256(self.owner.RESERVATIONS.canonical({"artifacts": selected,
+            "binding": self.binding, "source_plan_sha256": context["source_plan_sha256"],
+            "request_sha256": reservation["request_sha256"], "operation_id": reservation["operation_id"],
+            "control_fingerprint": self.fingerprint})).hexdigest())
+        return book
+
+    def _runtime_current(self):
+        self._require(self._runtime_artifacts() == self._gate_artifacts, "realization-source-changed")
+        if (datetime.now(timezone.utc) - self._observed_at).total_seconds() >= self.realization.GATE.CURRENT_EVIDENCE_MAX_AGE_SECONDS - 30:
+            fresh = NativeControl(root=self.root, configuration=self.configuration, binding=self.binding, control=self.control,
+                owner=self.owner, provider=self.provider, _source=self.source, _original_fingerprint=self.fingerprint)
+            fresh.activate(self.actor, provider=self.provider, environment=self._activation_environment)
+            self.__dict__.update(fresh.__dict__)
+
+    def _runtime_gate(self, context, *, writer=None):
+        self._runtime_current()
+        facts = context.get("gate_facts")
+        self._require(isinstance(facts, dict), "realization-observations-unconfirmed")
+        book = self._runtime_book(context, writer=writer)
+        for gate in ("source", "artifact", "semantic-integration", "live-read"):
+            book.gate(gate)
+        through, count = "live-read", facts["change_count"]
+        if context["reservation"]["phase"] != "prepare":
+            self._require(type(count) is int and count >= 0, "realization-count-unconfirmed")
+            book.gate("change-set")
+            book.gate("execution-preflight")
+            through = "execution-preflight"
+        book.validate(through, count, operation_class=facts["operation_class"])
+        return book
+
+    def complete_operation(self, context):
+        self.guard("controlled-execution", context["binding"])
+        self._require(self.actor in ("foreground", "worker") and context["gate_facts"]["status"] in ("succeeded", "failed"),
+            "realization-completion-unconfirmed")
+        reservation = context["reservation"]
+        original = self.records.operation_evidence(reservation, "execution-preflight")
+        self._require(isinstance(original, dict), "realization-original-admission-required")
+        artifacts = {row["component_id"]: row["immutable_reference"] for row in original["facts"]["artifact_bindings"]}
+        self._require(all(artifacts.get(name) == value for name, value in self._gate_artifacts.items()
+            if name != "foreground-controller-source"), "realization-original-artifacts-changed")
+        book = self._runtime_book(context, artifacts=artifacts)
+        self.realization.validate_retained(book.contract, original, book.plan_digest, artifacts, through="execution-preflight")
+        completed = self.records.operation_evidence(reservation, "controlled-execution")
+        if completed is not None:
+            self.realization.validate_retained(book.contract, completed, book.plan_digest, artifacts)
+            return
+        completed = book.completed(original)
+        self.records.operation_evidence(reservation, "controlled-execution", completed)
 
     def admit_successor(self, old, document):
         self._require(self.actor == "foreground" and callable(self.setup_provider), "control-successor-prohibited")
@@ -441,7 +550,8 @@ def _command_assembly(*, root, document, environment, operation):
         raise TaskAssemblyFailure("command-source-changed")
     operations = owner.SessionOperations(plan, records, provider=provider, preflight=qualified.preflight,
         source_root=root, approved_max_duration_seconds=7200,
-        qualified_facts={"qualified-session-control/v1": qualified.fingerprint})
+        qualified_facts={"qualified-session-control/v1": qualified.fingerprint}, completion=qualified.complete_operation)
+    qualified.records = records
     if observed is not None:
         operations._base(observed["document"])
     choices, publications = document["choices"], document["publications"]

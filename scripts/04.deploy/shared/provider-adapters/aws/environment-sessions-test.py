@@ -2185,6 +2185,94 @@ class SessionHandoffTests(unittest.TestCase):
             self.assertEqual(invoked.call_count, 1)
         self.assertEqual(self.read()["calls"], calls)
 
+    def test_runtime_gate_handoff_retains_original_admission_and_blocks_missing_proof(self):
+        assembly = load("session_runtime_gate_fixture", ROOT /
+            "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py")
+        initial = self.read()
+        for fault in (None, "storage", "component"):
+            with self.subTest(fault=fault):
+                self.write(deepcopy(initial))
+                native = assembly.NativeControl.__new__(assembly.NativeControl)
+                native.root, native.owner, native.records = ROOT, OWNER, self.records
+                native.binding, native.control = deepcopy(self.binding), deepcopy(self.plan["control"])
+                native.roles = {"CreationRole": self.plan["execution_roles"]["creation"],
+                    "CleanupRole": self.plan["execution_roles"]["cleanup"]}
+                native.actor, native.no_backup_plans, native.fingerprint = "foreground", True, "a" * 64
+                native.require_expiry = lambda: None  # Native expiry qualification has its separate actual snapshot fixture.
+                native.realization = load("session_runtime_gate_evidence", ROOT / "scripts/04.deploy/operational-realization-gate/evidence.py")
+                native.realization_contract = OWNER.CF.template((ROOT /
+                    "infra/04.deploy/03.product/image/environment-session-controller/runtime-realization-contract.v2.yml").read_text())
+                native._gate_artifacts = {name: "sha256:" + digit * 64 for name, digit in
+                    (("foreground-controller-source", "a"), ("cleanup-controller-image", "b"), ("expiry-definition", "c"))}
+                native._runtime_artifacts = lambda: deepcopy(native._gate_artifacts)
+                native._observed_at = assembly.datetime.now(assembly.timezone.utc)
+                if fault == "component":
+                    native.realization_contract["identities"].append({"id": "unobserved-extra", "permissions": ["unobserved"]})
+                self.adapter = self.make_adapter(self.plan, self.records, provider=self.provider,
+                    preflight=native.preflight, completion=native.complete_operation)
+                self.initialize()
+                retained = self.records.operation_evidence
+                def store(reservation, phase, proof=None):
+                    if fault == "storage" and proof is not None:
+                        raise OWNER.RECORDS.SessionRecordFailure("session-operation-evidence-unavailable")
+                    return retained(reservation, phase, proof)
+                with patch.object(self.records, "operation_evidence", side_effect=store):
+                    if fault is not None:
+                        self.failed(lambda: self.adapter.prepare("creation", **self.inputs), "preflight-unconfirmed")
+                        self.assertEqual(self.read()["submissions"], [])
+                        continue
+                    self.adapter.prepare("creation", **self.inputs)
+                    self.assertEqual(self.adapter.execute("creation", **self.inputs)["status"], "succeeded")
+                    document = self.records.observe_existing()["document"]
+                    record = document["operations"]["creation:" + self.stack + ":execute"]
+                    original = retained(record, "execution-preflight")
+                    complete = retained(record, "controlled-execution")
+                    self.assertEqual(len(original["facts"]["gate_evidence"]), 6)
+                    self.assertEqual(len(complete["facts"]["gate_evidence"]), 7)
+                    native.records = self.make_records()
+                    self.adapter = self.make_adapter(self.plan, native.records, provider=self.provider,
+                        preflight=native.preflight, completion=native.complete_operation)
+                    self.assertEqual(self.adapter.execute("creation", **self.inputs)["status"], "succeeded")
+                    self.assertEqual(native.records.operation_evidence(record, "execution-preflight"), original)
+                    self.assertEqual(native.records.operation_evidence(record, "controlled-execution"), complete)
+                    self.assertEqual(len(self.read()["submissions"]), 2)
+                    self.adapter.seal()
+                    native.actor = "worker"
+                    self.adapter.prepare("prepare-discard", **self.inputs)
+                    self.assertEqual(self.adapter.execute("prepare-discard", **self.inputs)["status"], "succeeded")
+                    self.assertEqual(self.adapter.delete(**self.delete_inputs())["status"], "pending")
+                    self.confirm_fixture_delete(self.stack)
+                    self.assertEqual(self.adapter.delete(**self.delete_inputs())["status"], "succeeded")
+                    document = native.records.observe_existing()["document"]
+                    for kind, phase, operation in (("prepare-discard", "execute", "update"), ("delete", "delete", "delete")):
+                        reserved = document["operations"][kind + ":" + self.stack + ":" + phase]
+                        saved = native.records.operation_evidence(reserved, "controlled-execution")
+                        self.assertEqual(saved["facts"]["contract_id"], "environment-session-runtime-" + kind)
+                        counts = saved["change_summary"]["operation_counts"]
+                        self.assertGreaterEqual(counts[operation], 0)
+                        self.assertTrue(all(value == 0 for name, value in counts.items() if name != operation))
+                        if kind == "delete":
+                            self.assertEqual(counts[operation], len(document["physical_resources"][self.stack]))
+                    self.assertEqual(len(self.read()["submissions"]), 5)
+
+    def test_operation_gate_evidence_is_reserved_immutable_and_readable_after_restart(self):
+        self.initialize()
+        self.adapter.prepare("creation", **self.inputs)
+        document = self.records.observe_existing()["document"]
+        reservation = document["operations"]["creation:" + self.stack + ":prepare"]
+        before = deepcopy(self.read()["submissions"])
+        proof = {"plan_sha256": "sha256:" + "a" * 64, "facts": {"safe": "passed"}}
+        self.assertIsNone(self.records.operation_evidence(reservation, "live-read"))
+        self.assertEqual(self.records.operation_evidence(reservation, "live-read", proof), proof)
+        self.assertEqual(self.make_records().operation_evidence(reservation, "live-read"), proof)
+        self.assertEqual(self.records.operation_evidence(reservation, "live-read", proof), proof)
+        with self.assertRaises(OWNER.RECORDS.SessionRecordFailure):
+            self.records.operation_evidence(reservation, "live-read", {"different": "private-canary"})
+        with self.assertRaises(OWNER.RECORDS.SessionRecordFailure):
+            self.records.operation_evidence({**reservation, "operation_id": "foreign"}, "live-read", proof)
+        self.assertEqual(self.records.operation_evidence(reservation, "live-read"), proof)
+        self.assertEqual(self.read()["submissions"], before)
+
     def test_setup_preflight_reads_keep_closed_serialization_and_reject_overrides(self):
         owner = OWNER.SESSION_CLI
         for service, operation, arguments in (

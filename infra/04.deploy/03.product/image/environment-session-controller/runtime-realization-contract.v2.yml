@@ -1,0 +1,103 @@
+# agentic-artifact:
+#   schema: agentic-artifact/v3
+#   id: infra.image.environment-session-controller.runtime-realization
+#   version: 1
+#   status: draft
+#   created_on: "2026-11-28"
+#   updated_on: "2026-11-28"
+#   layer: 04.deploy
+#   domain: deployment.environment-lifecycle
+#   disciplines: [architecture, security, sre]
+#   kind: deployment-contract
+#   purpose: Bind temporary session creation and separately labelled teardown to original durable custody and independently qualified expiry.
+#   portability: {class: reusable, targets: [entity-builder]}
+#   used_by:
+#   - id: deploy.library.environment-sessions.aws
+#     path: scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py
+schema: operational-realization-contract/v2
+id: environment-session-runtime
+version: 1
+provider_boundary: normalized-facts-only
+artifacts:
+  - {"id":"foreground-controller-source","immutable_reference_mode":"runtime-bound-sha256","entrypoint":"scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/script.py","assertions":["current-source-closure","actual-controller-local-proof"]}
+  - {"id":"cleanup-controller-image","immutable_reference_mode":"runtime-bound-sha256","entrypoint":"scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/script.py","assertions":["qualified-image-custody","fixed-worker-no-overrides","actual-image-controller-smoke"]}
+  - {"id":"expiry-definition","immutable_reference_mode":"runtime-bound-sha256","entrypoint":"fixed-session-expiry","assertions":["exact-native-definition","original-session-invocation","independent-from-disposable-resources"]}
+identities:
+  - {"id":"foreground-actor","permissions":["inspect-session","create-reviewed-owned-resources","run-selected-functionality","request-fixed-cleanup"]}
+  - {"id":"cleanup-actor","permissions":["inspect-original-custody","quiesce-owned-resources","delete-owned-session-only","retain-original-results"]}
+  - {"id":"expiry-actor","permissions":["invoke-fixed-original-cleanup"]}
+configuration_inputs:
+  - {"id":"session-inputs","required_fields":["controller-source-hash","qualified-image-digest","source-plan-hash","session-binding-hash","original-request-hash","original-operation-hash","native-control-hash"],"optional_fields":[],"sensitivity":"secret-reference-only"}
+connections:
+  - {"id":"foreground-records","source":"foreground-controller","destination":"session-records","transport_security":"verified"}
+  - {"id":"foreground-control","source":"foreground-controller","destination":"resource-control-state","transport_security":"verified"}
+  - {"id":"cleanup-records","source":"cleanup-controller","destination":"session-records","transport_security":"verified"}
+  - {"id":"cleanup-control","source":"cleanup-controller","destination":"resource-control-state","transport_security":"verified"}
+state_stores:
+  - {"id":"session-records","semantics":["independent-versioned-state","immutable-original-intent","exclusive-reservation-before-effect","retained-gate-admission","closed-creation-admission","separate-functional-and-cleanup-results"]}
+  - {"id":"resource-control-state","semantics":["exact-owned-incarnation","matching-source-and-inputs","reconciled-inflight-effects","protected-resources-excluded","physical-terminal-readback"]}
+async_channels:
+  - {"id":"cleanup-requests","producer":"foreground-controller","consumers":["cleanup-controller"],"delivery":"at-least-once","acknowledgement":"after-durable-completion","idempotency_boundary":"session-records"}
+  - {"id":"expiry-requests","producer":"expiry-controller","consumers":["cleanup-controller"],"delivery":"at-least-once","acknowledgement":"after-durable-completion","idempotency_boundary":"session-records"}
+observability_profiles:
+  - {"id":"session-safe-reports","required_facts":["source-and-artifact-identity","session-and-operation-hash","known-or-uncertain-effect","finite-failure-code","functional-verdict-separate-from-cleanup"]}
+recovery_plans:
+  - {"id":"session-reconciliation","entry_condition":"original-reservation-observed-without-replay-or-separately-reviewed-terminal-predecessor-and-new-label","cleanup":"independently-proved-owned-session-only-after-admission-closure-and-inflight-reconciliation","rollback":"no-production-or-shared-mutation-no-automatic-recreation-no-application-database-reversal"}
+execution_units:
+  - {"id":"foreground-controller","artifact":"foreground-controller-source","identity":"foreground-actor","configuration_inputs":["session-inputs"],"connections":["foreground-records","foreground-control"],"state_stores":["session-records","resource-control-state"],"async_channels":["cleanup-requests"],"observability_profile":"session-safe-reports","recovery_plan":"session-reconciliation"}
+  - {"id":"cleanup-controller","artifact":"cleanup-controller-image","identity":"cleanup-actor","configuration_inputs":["session-inputs"],"connections":["cleanup-records","cleanup-control"],"state_stores":["session-records","resource-control-state"],"async_channels":["cleanup-requests","expiry-requests"],"observability_profile":"session-safe-reports","recovery_plan":"session-reconciliation"}
+  - {"id":"expiry-controller","artifact":"expiry-definition","identity":"expiry-actor","configuration_inputs":["session-inputs"],"connections":[],"state_stores":[],"async_channels":["expiry-requests"],"observability_profile":"session-safe-reports","recovery_plan":"session-reconciliation"}
+edges:
+  - {"from":"foreground-controller","to":"foreground-controller-source","purpose":"executes"}
+  - {"from":"foreground-controller","to":"foreground-actor","purpose":"assumes"}
+  - {"from":"foreground-controller","to":"session-inputs","purpose":"reads-configuration"}
+  - {"from":"foreground-controller","to":"foreground-records","purpose":"connects"}
+  - {"from":"foreground-controller","to":"foreground-control","purpose":"connects"}
+  - {"from":"foreground-controller","to":"session-records","purpose":"uses-state"}
+  - {"from":"foreground-controller","to":"resource-control-state","purpose":"uses-state"}
+  - {"from":"foreground-controller","to":"cleanup-requests","purpose":"participates"}
+  - {"from":"foreground-controller","to":"session-safe-reports","purpose":"reports"}
+  - {"from":"foreground-controller","to":"session-reconciliation","purpose":"reconciles"}
+  - {"from":"cleanup-controller","to":"cleanup-controller-image","purpose":"executes"}
+  - {"from":"cleanup-controller","to":"cleanup-actor","purpose":"assumes"}
+  - {"from":"cleanup-controller","to":"session-inputs","purpose":"reads-configuration"}
+  - {"from":"cleanup-controller","to":"cleanup-records","purpose":"connects"}
+  - {"from":"cleanup-controller","to":"cleanup-control","purpose":"connects"}
+  - {"from":"cleanup-controller","to":"session-records","purpose":"uses-state"}
+  - {"from":"cleanup-controller","to":"resource-control-state","purpose":"uses-state"}
+  - {"from":"cleanup-controller","to":"cleanup-requests","purpose":"participates"}
+  - {"from":"cleanup-controller","to":"expiry-requests","purpose":"participates"}
+  - {"from":"cleanup-controller","to":"session-safe-reports","purpose":"reports"}
+  - {"from":"cleanup-controller","to":"session-reconciliation","purpose":"reconciles"}
+  - {"from":"expiry-controller","to":"expiry-definition","purpose":"executes"}
+  - {"from":"expiry-controller","to":"expiry-actor","purpose":"assumes"}
+  - {"from":"expiry-controller","to":"session-inputs","purpose":"reads-configuration"}
+  - {"from":"expiry-controller","to":"expiry-requests","purpose":"participates"}
+  - {"from":"expiry-controller","to":"session-safe-reports","purpose":"reports"}
+  - {"from":"expiry-controller","to":"session-reconciliation","purpose":"reconciles"}
+  - {"from":"foreground-records","to":"session-records","purpose":"reaches-state"}
+  - {"from":"foreground-control","to":"resource-control-state","purpose":"reaches-state"}
+  - {"from":"cleanup-records","to":"session-records","purpose":"reaches-state"}
+  - {"from":"cleanup-control","to":"resource-control-state","purpose":"reaches-state"}
+  - {"from":"cleanup-requests","to":"cleanup-controller","purpose":"delivers"}
+  - {"from":"expiry-requests","to":"cleanup-controller","purpose":"delivers"}
+lifecycle:
+  states: ["prepared","running","succeeded","failed","stopped"]
+  terminal_states: ["succeeded","failed","stopped"]
+  transitions: [{"from":"prepared","to":"running"},{"from":"running","to":"succeeded"},{"from":"running","to":"failed"},{"from":"running","to":"stopped"}]
+  retry: {"mode":"reviewed-recovery-only","requires_new_label":true,"maximum_attempts":1,"permitted_from":["failed","stopped"]}
+change_shape:
+  reviewed_change_summary_required: true
+  allowed_operation_classes: ["create","update"]
+  forbidden_operation_classes: ["delete","replace","broaden-permission"]
+assumptions:
+  - {"id":"cleanup-is-not-functional-acceptance","statement":"separate-cleanup-label-preserves-the-original-failed-stopped-or-successful-functional-result","required_proof":"declared","actual_proof":"declared"}
+gates:
+  - {"id":"source","prerequisites":[],"may_mutate_live_target":false,"evidence":["session-runtime-source"]}
+  - {"id":"artifact","prerequisites":["source"],"may_mutate_live_target":false,"evidence":["session-runtime-artifact"]}
+  - {"id":"semantic-integration","prerequisites":["source","artifact"],"may_mutate_live_target":false,"evidence":["session-runtime-semantic-integration"]}
+  - {"id":"live-read","prerequisites":["source","artifact","semantic-integration"],"may_mutate_live_target":false,"evidence":["session-runtime-live-read"]}
+  - {"id":"change-set","prerequisites":["source","artifact","semantic-integration","live-read"],"may_mutate_live_target":false,"evidence":["session-runtime-change-set"]}
+  - {"id":"execution-preflight","prerequisites":["source","artifact","semantic-integration","live-read","change-set"],"may_mutate_live_target":false,"evidence":["session-runtime-execution-preflight"]}
+  - {"id":"controlled-execution","prerequisites":["source","artifact","semantic-integration","live-read","change-set","execution-preflight"],"may_mutate_live_target":true,"evidence":["session-runtime-controlled-execution"]}
+  - {"id":"recovery","prerequisites":["source","artifact","semantic-integration","live-read","change-set","execution-preflight","controlled-execution"],"may_mutate_live_target":true,"evidence":["session-runtime-recovery"]}

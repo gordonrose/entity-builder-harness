@@ -323,7 +323,9 @@ Resources:
               - !Sub 'arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/kanbien-environment-session-records/*'
           - Effect: Allow
             Action: [s3:GetObject, s3:GetObjectVersion, s3:PutObject]
-            Resource: !Sub 'arn:${AWS::Partition}:s3:::${Records}/sessions/*'
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:s3:::${Records}/sessions/kanbien-core-platform/current.json'
+              - !Sub 'arn:${AWS::Partition}:s3:::${Records}/session-children/*/${SessionId}/*'
   WorkloadBoundary:
     Type: AWS::IAM::ManagedPolicy
     Properties:
