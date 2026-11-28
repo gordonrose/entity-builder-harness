@@ -345,7 +345,10 @@ class Startup:
             self.recovery_deleted = True
             document = {"binding": self.binding, "base": {"provider_facts": {
                 "qualified-session-control/v1": retained["control_fingerprint"]}}}
-            return self.retire(self.records, document, unarmed=True)
+            completed = self.retire(self.records, document, unarmed=True)
+            if completed and getattr(self, "empty_review", False):
+                self._retain_recovered_setup()
+            return completed
         rows = observed.get("Stacks")
         require(isinstance(rows, list) and len(rows) == 1 and rows[0].get("StackName") == self.control["stack"],
             "recovery-stack-unconfirmed")
@@ -395,6 +398,26 @@ class Startup:
                 self._delete_setup(self.records, self.review_request, qualified, self.store, unused=True)
             return False
         return self.retire(self.records, document, unarmed=True)
+
+    def _retain_recovered_setup(self):
+        """Append closure evidence only after both original deletion gates."""
+        observed = self.records.observe_existing()
+        review = self.review_request
+        path = self.store.root / "retire-delete.json"
+        OWNER.RESERVATIONS.no_symlinks(path)
+        control = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+        require(review["record_version"] == observed["version_id"]
+            and review["record_sha256"] == OWNER._digest(observed["document"])
+            and control.get("original_setup_sha256") == self.original_creation["request_sha256"],
+            "recovery-custody-unconfirmed")
+        proof = {"record_version": observed["version_id"], "record_sha256": review["record_sha256"]}
+        for label, request in (("review", review), ("control", control)):
+            reserved = self.store.read("delete", request)
+            require(reserved is not None, "recovery-custody-unconfirmed")
+            self._completed_gate(request, reserved, **({"count": 1} if label == "review" else {}))
+            proof[label] = {"stack_id": request["stack_id"], "operation_id": reserved["operation_id"]}
+        NATIVE.require_recovered_setup_deleted(OWNER, self.provider, self.records, observed["document"], proof)
+        self.records.recovered_setup(proof, retain=True)
 
     def _qualify_operator_source(self):
         publisher = module("session_registry_publication", self.root /
@@ -841,7 +864,10 @@ class Startup:
             binding=old_binding, clock=self.clock,
             guard=lambda action, binding: require(binding == old_binding and action in ("read", "read-child"), "storage-action-prohibited"))
         checked = old.observe_existing()["document"]
-        require(checked == document and old.observe_cleanup_completion() is not None, "predecessor-not-completed")
+        require(checked == document, "predecessor-not-completed")
+        if old.observe_cleanup_completion() is None:
+            NATIVE.require_recovered_setup_deleted(OWNER, self.provider, old, checked)
+            return True
         return self.retire(old, checked)
 
     def _require_setup_open(self):

@@ -714,6 +714,19 @@ only after fresh eligibility and all normal gates, with an exclusive dispatch
 marker written before the call. Existing preflight or dispatch evidence without
 that exact no-send proof, uncertainty, or another failure cannot authorize replay.
 
+Under separately approved recovered-setup handoff authority, append an immutable
+setup-recovery receipt using the original prepare operation's existing evidence
+store, only after both original deletion gates complete. Bind the unchanged
+sealed failed root version/hash and both exact deletion ARNs/tokens. Do not
+rewrite the root or existing children, invent application cleanup completion, or
+grant application/legacy mutation authority. The existing predecessor readers
+may accept this receipt only with fresh same-token native terminal deletions,
+entirely resource-free review history, absent other application stacks, and
+absent old controller roles, cleanup project and state machine. Missing, changed,
+foreign, incomplete or unknown evidence rejects admission. Preserve the normal
+completed-cleanup route and the original ETag/version conditional successor
+write; failure history and its functional result remain historical evidence.
+
 ## Existing-resource retirement
 
 This separate boundary governs explicitly approved retirement of an existing

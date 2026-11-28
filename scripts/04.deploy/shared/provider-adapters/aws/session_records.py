@@ -596,8 +596,8 @@ class SessionRecords:
                 profile=self.profile, environment=self._environment, binding=document["binding"], guard=readonly, clock=self._clock)
             document = old._validate(document)
             if (document["binding"] == self.binding or document["binding"]["target"] != self.binding["target"]
-                    or document["state"] not in {"sealed", "deleting"} or document["cleanup_completion"] is None
-                    or old.observe_cleanup_completion() is None):
+                    or document["state"] not in {"sealed", "deleting"}
+                    or (old.observe_cleanup_completion() is None and old.recovered_setup() is None)):
                 raise SessionRecordFailure("session-predecessor-unfinished")
             if self._successor(old, copy.deepcopy(document)) is not None:
                 raise SessionRecordFailure("session-predecessor-unconfirmed")
@@ -836,9 +836,51 @@ class SessionRecords:
             raise SessionRecordFailure("session-operation-invalid")
         return _Storage(self, kind, reconciled_operations_sha256, physical_manifest_sha256)
 
+    def recovered_setup(self, proof=None, *, retain=False):
+        """Validate an additive metadata-recovery receipt, never cleanup success.
+
+        Supplying proof validates a candidate without writing unless retain is
+        explicit. Native deletion checks belong to the caller, not this store.
+        """
+        observed = self.observe_existing()
+        document = observed["document"]
+        eligible = (document["state"] == "sealed" and document["functional_result"] == {"status": "failed"}
+            and len(document["operations"]) == 1 and len(document["resolved"]) == 1
+            and not any(document[field] for field in ("incarnations", "creation_evidence", "creation_custody",
+                "operation_outcomes", "physical_resources", "cleanup_completion")))
+        if not eligible:
+            if proof is None and not retain:
+                return None
+            raise SessionRecordFailure("session-operation-evidence-invalid")
+        key, reservation = next(iter(document["operations"].items()))
+        kind, stack, phase = key.split(":")
+        if (kind != "creation" or phase != "prepare" or set(document["resolved"]) != {"creation:" + stack}
+                or not SHA.fullmatch(str(document["base"]["provider_facts"].get("qualified-session-control/v1", "")))):
+            raise SessionRecordFailure("session-operation-evidence-invalid")
+        candidate = self.operation_evidence(reservation, "setup-recovery") if proof is None else proof
+        if candidate is None and not retain:
+            return None
+        control = "s-" + self.binding["session_id"][:19] + "-session-control"
+        if not (isinstance(candidate, dict) and set(candidate) == {"record_version", "record_sha256", "review", "control"}
+                and candidate["record_version"] == observed["version_id"]
+                and candidate["record_sha256"] == hashlib.sha256(self._bytes(document)).hexdigest()
+                and all(isinstance(candidate[name], dict) and set(candidate[name]) == {"stack_id", "operation_id"}
+                    and self._stack_id(target, candidate[name]["stack_id"])
+                    and isinstance(candidate[name]["operation_id"], str)
+                    and re.fullmatch(r"session-setup-[a-f0-9]{32}", candidate[name]["operation_id"])
+                    for name, target in (("review", stack), ("control", control)))
+                and candidate["review"]["operation_id"] != candidate["control"]["operation_id"]):
+            raise SessionRecordFailure("session-operation-evidence-mismatch")
+        if retain:
+            self.operation_evidence(reservation, "setup-recovery", candidate)
+            current = self.observe_existing()
+            if current["document"] != document or current["version_id"] != observed["version_id"]:
+                raise SessionRecordFailure("session-predecessor-changed")
+        return copy.deepcopy(candidate)
+
     def operation_evidence(self, reservation, phase, proof=None):
         """Immutable gate custody belongs to an already reserved operation."""
-        if phase not in ("live-read", "execution-preflight", "controlled-execution") or not isinstance(reservation, dict):
+        if phase not in ("live-read", "execution-preflight", "controlled-execution", "setup-recovery") or not isinstance(reservation, dict):
             raise SessionRecordFailure("session-operation-evidence-invalid")
         document = self.observe_existing()["document"]
         if not any(value == reservation for value in document["operations"].values()):

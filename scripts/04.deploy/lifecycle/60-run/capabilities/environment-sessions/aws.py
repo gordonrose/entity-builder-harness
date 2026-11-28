@@ -62,6 +62,58 @@ def operator_arn(provider, account):
     return arn
 
 
+def require_recovered_setup_deleted(owner, provider, records, document, proof=None):
+    """One native handoff check for a closed, resource-free failed setup."""
+    require(document == records.observe_existing()["document"], "control-predecessor-observation-unconfirmed")
+    proof = records.recovered_setup(proof)
+    require(proof is not None, "control-predecessor-deletion-unconfirmed")
+    prefix = "s-" + document["binding"]["session_id"][:19]
+    def absent(service, operation, **arguments):
+        try:
+            provider(service, operation, **arguments)
+        except owner.SESSION_CLI.SessionProviderFailure as failure:
+            require(failure.code == "aws-resource-missing", "control-predecessor-observation-unconfirmed")
+            return
+        raise TaskAssemblyFailure("control-predecessor-authority-remains")
+    for stack in document["base"]["cleanup_shapes"]:
+        absent("cloudformation", "describe-stacks", StackName=stack)
+    for label, item in (("review", proof["review"]), ("control", proof["control"])):
+        arn = item["stack_id"]
+        name = arn.split(":stack/", 1)[1].split("/", 1)[0]
+        result = provider("cloudformation", "describe-stacks", StackName=arn)
+        rows = result.get("Stacks")
+        require(isinstance(rows, list) and len(rows) == 1 and not result.get("NextToken")
+            and rows[0].get("StackId") == arn and rows[0].get("StackName") == name
+            and rows[0].get("StackStatus") == "DELETE_COMPLETE", "control-predecessor-stacks-remain")
+        result = provider("cloudformation", "describe-stack-events", StackName=arn)
+        events = result.get("StackEvents")
+        require(isinstance(events, list) and bool(events) and all(isinstance(row, dict) for row in events)
+            and not result.get("NextToken"),
+            "control-predecessor-observation-unconfirmed")
+        roots = owner.CHANGE_SETS.execution_events(result, item["operation_id"], arn)
+        require(any(row.get("ResourceStatus") == "DELETE_COMPLETE" and row.get("LogicalResourceId") == name
+            and row.get("ResourceType") == "AWS::CloudFormation::Stack" for row in roots),
+            "control-predecessor-deletion-unconfirmed")
+        if label == "review":
+            members = provider("cloudformation", "list-stack-resources", StackName=arn)
+            require(members.get("StackResourceSummaries") == [] and not members.get("NextToken")
+                and all(row.get("StackId") == arn and row.get("PhysicalResourceId") == arn
+                    and row.get("LogicalResourceId") == name and row.get("ResourceType") == "AWS::CloudFormation::Stack"
+                    and (row.get("ResourceStatus") == "REVIEW_IN_PROGRESS" or
+                        row.get("ResourceStatus") in ("DELETE_IN_PROGRESS", "DELETE_COMPLETE")
+                        and row.get("ClientRequestToken") == item["operation_id"]) for row in events),
+                "control-predecessor-deletion-unconfirmed")
+    absent("cloudformation", "describe-stacks", StackName=prefix + "-session-control")
+    for suffix in ("foreground", "cleanup-worker", "cfn-create", "cfn-cleanup", "expiry-role"):
+        absent("iam", "get-role", RoleName=prefix + "-" + suffix)
+    absent("stepfunctions", "list-executions", stateMachineArn=
+        "arn:aws:states:" + records.region + ":" + records.account + ":stateMachine:" + prefix + "-expiry")
+    projects = provider("codebuild", "batch-get-projects", names=[prefix + "-cleanup"])
+    require(projects.get("projects") == [] and projects.get("projectsNotFound") == [prefix + "-cleanup"],
+        "control-predecessor-authority-remains")
+    return proof
+
+
 def storage_snapshot(*, root, control, owner, provider, configuration, setup_operator):
     """Qualify the permanent store before any controller or source upload exists."""
     root = Path(root)
@@ -401,6 +453,9 @@ class NativeControl:
         self._require(self.actor == "foreground" and callable(self.setup_provider), "control-successor-prohibited")
         self._require(document["binding"]["target"] == self.binding["target"]
             and document["binding"]["session_id"] != self.binding["session_id"], "control-successor-prohibited")
+        if document.get("cleanup_completion") is None and old is not None:
+            require_recovered_setup_deleted(self.owner, self.setup_provider, old, document)
+            return
         self.require_predecessor_stacks_deleted(document)
         prefix = "s-" + document["binding"]["session_id"][:19]
         self._require(prefix != "s-" + self.binding["session_id"][:19], "control-successor-prohibited")

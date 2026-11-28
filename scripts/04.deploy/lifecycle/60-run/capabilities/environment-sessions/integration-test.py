@@ -1539,6 +1539,137 @@ class ConnectedRecordsTests(unittest.TestCase):
         self.assertEqual(fixture.read()["submissions"], before["submissions"])
         self.assertTrue(all(call == ["s3api", "get-object"] for call in fixture.read()["calls"][len(before["calls"]):]))
 
+    def test_recovered_failure_handoff_keeps_history_and_requires_native_closure(self):
+        fixture = self.fixture()
+        owner = self.native.OWNER
+        fixture.adapter._qualified_facts = {"qualified-session-control/v1": "f" * 64}
+        fixture.initialize()
+        fixture.fault("lost-create-change-set")
+        with self.assertRaises(owner.SessionOperationFailure): fixture.adapter.prepare("creation", **fixture.inputs)
+        fixture.records.retain_functional({"status": "failed"})
+        fixture.adapter.seal()
+        original = fixture.read()
+        observed = fixture.records.observe_existing()
+        document = observed["document"]
+        prefix = "s-" + fixture.binding["session_id"][:19]
+        context = "arn:aws:cloudformation:" + fixture.records.region + ":" + fixture.records.account + ":stack/"
+        proof = {"record_version": observed["version_id"], "record_sha256": owner._digest(document),
+            "review": {"stack_id": context + fixture.stack + "/original", "operation_id": "session-setup-" + "1" * 32},
+            "control": {"stack_id": context + prefix + "-session-control/original", "operation_id": "session-setup-" + "2" * 32}}
+        StartupTests.setUpClass()
+        setup = StartupTests.setup
+        recovery = setup.Startup.__new__(setup.Startup)
+        directory = tempfile.TemporaryDirectory(prefix="recovered-handoff-")
+        self.addCleanup(directory.cleanup)
+        recovery.store = setup.SetupStore(Path(directory.name))
+        recovery.records = fixture.records
+        recovery.original_creation = {"request_sha256": "e" * 64}
+        recovery.review_request = {"stage": "empty-review", "stack_id": proof["review"]["stack_id"],
+            "record_version": proof["record_version"], "record_sha256": proof["record_sha256"]}
+        control_request = {"stage": "retire", "stack_id": proof["control"]["stack_id"], "original_setup_sha256": "e" * 64}
+        for label, request in (("review", recovery.review_request), ("control", control_request)):
+            reserved, _ = recovery.store.reserve("delete", request)
+            proof[label]["operation_id"] = reserved["operation_id"]
+        failure, calls = None, []
+        def provider(service, operation, **arguments):
+            calls.append((service, operation))
+            if failure == "unknown": raise owner.SESSION_CLI.SessionProviderFailure("aws-access-denied")
+            if service == "cloudformation":
+                selected = next((row for row in proof.values() if isinstance(row, dict)
+                    and row.get("stack_id") == arguments.get("StackName")), None)
+                if selected is None:
+                    if failure == "application": return {"Stacks": [{}]}
+                    raise owner.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+                arn = selected["stack_id"]; name = arn.split(":stack/", 1)[1].split("/", 1)[0]
+                if operation == "describe-stacks":
+                    return {"Stacks": [{"StackId": arn, "StackName": name,
+                        "StackStatus": "CREATE_COMPLETE" if failure == "status" else "DELETE_COMPLETE"}]}
+                if operation == "list-stack-resources":
+                    return {"StackResourceSummaries": [{}] if failure == "resource" else []}
+                self.assertEqual(operation, "describe-stack-events")
+                root = {"StackId": arn, "PhysicalResourceId": arn, "LogicalResourceId": name,
+                    "ResourceType": "AWS::CloudFormation::Stack", "ResourceStatus": "DELETE_COMPLETE",
+                    "ClientRequestToken": "foreign" if failure == "token" else selected["operation_id"]}
+                return {"StackEvents": [root] + ([{**root, "ResourceStatus": "CREATE_IN_PROGRESS"}]
+                    if failure == "history" and selected is proof["review"] else []),
+                    **({"NextToken": "unread"} if failure == "pagination" else {})}
+            if service in ("iam", "stepfunctions"):
+                if failure == "authority": return {}
+                raise owner.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+            self.assertEqual((service, operation), ("codebuild", "batch-get-projects"))
+            return {"projects": [{}] if failure == "project" else [], "projectsNotFound": [prefix + "-cleanup"]}
+        self.assertIsNone(fixture.records.recovered_setup())
+        premature = fixture.make_records(binding={**fixture.binding, "session_id": "b" * 32},
+            guard=lambda *_: None, successor=lambda *_: self.fail("Missing receipt reached native admission"))
+        with self.assertRaises(owner.RECORDS.SessionRecordFailure) as unfinished: premature.observe_initialization()
+        self.assertEqual(unfinished.exception.code, "session-predecessor-unfinished")
+        for field, value in (("state", "open"), ("functional_result", {"status": "succeeded"})):
+            changed = deepcopy(original)
+            altered = json.loads(changed["raw"]); altered[field] = value
+            changed["raw"] = json.dumps(altered); fixture.write(changed)
+            with self.assertRaises(owner.RECORDS.SessionRecordFailure):
+                fixture.records.recovered_setup({**proof, "record_sha256": owner._digest(altered)}, retain=True)
+        fixture.write(original)
+        for field, wrong in (("record_version", "foreign"), ("record_sha256", "0" * 64), ("review", {})):
+            with self.assertRaises(owner.RECORDS.SessionRecordFailure):
+                fixture.records.recovered_setup({**proof, field: wrong}, retain=True)
+        for failure in ("unknown", "application", "status", "resource", "token", "history", "pagination", "authority", "project"):
+            with self.subTest(failure=failure), self.assertRaises((ASSEMBLY.TaskAssemblyFailure, owner.SESSION_CLI.SessionProviderFailure)):
+                ASSEMBLY.require_recovered_setup_deleted(owner, provider, fixture.records, document, proof)
+            self.assertIsNone(fixture.records.recovered_setup())
+        failure = None
+        self.assertEqual(ASSEMBLY.require_recovered_setup_deleted(owner, provider, fixture.records, document, proof), proof)
+        self.assertIsNone(fixture.records.recovered_setup())  # candidate validation never writes
+        recovery.provider = provider
+        write = fixture.records._write_bytes
+        def lost_receipt(*args, **kwargs):
+            write(*args, **kwargs)
+            raise owner.RECORDS.CLI.CliFailure("aws-command-timeout", "process")
+        with patch.object(setup, "OWNER", owner), patch.object(setup, "NATIVE", ASSEMBLY), \
+                patch.object(recovery, "_completed_gate") as completed, \
+                patch.object(fixture.records, "_write_bytes", side_effect=lost_receipt) as retained:
+            with self.assertRaises(owner.RECORDS.SessionRecordFailure) as uncertain:
+                recovery._retain_recovered_setup()
+            self.assertEqual(uncertain.exception.code, "session-operation-evidence-unavailable")
+            self.assertEqual(retained.call_count, 1)
+            self.assertEqual([call.args[0] for call in completed.call_args_list], [recovery.review_request, control_request])
+        # Lost response is observed from the one immutable child, not replayed.
+        self.assertEqual(fixture.records.recovered_setup(), proof)
+        self.assertEqual(fixture.records.observe_existing()["document"], document)
+        self.assertEqual(fixture.records.observe_existing()["version_id"], observed["version_id"])
+        self.assertIsNone(fixture.records.observe_cleanup_completion())
+        control = ASSEMBLY.NativeControl.__new__(ASSEMBLY.NativeControl)
+        control.actor, control.owner, control.setup_provider = "foreground", owner, provider
+        control.binding = {**fixture.binding, "session_id": "b" * 32}
+        intent = {**fixture.session_document, "session_id": "b" * 32}
+        plan = fixture.preparation.load_session_plan(HERE.parents[5], intent["target"], intent["scope"], intent, 1000, 7200)
+        fixture.select_plan(plan)
+        startup = StartupTests.setup.Startup.__new__(StartupTests.setup.Startup)
+        startup.binding, startup.provider, startup.environment = fixture.binding, provider, fixture.environment
+        startup.clock = lambda: fixture.now
+        def admit(old, selected):
+            try: return control.admit_successor(old, selected)
+            except ASSEMBLY.TaskAssemblyFailure as error:
+                raise owner.RECORDS.SessionRecordFailure(error.code) from None
+        successor = fixture.make_records(successor=admit)
+        # Startup and foreground both consume the same receipt/native checker.
+        with patch.object(StartupTests.setup, "OWNER", owner):
+            self.assertTrue(startup.retire_predecessor(successor))
+        operations = fixture.make_adapter(plan, successor, provider=fixture.provider, preflight=fixture.preflight)
+        failure = "authority"
+        with self.assertRaises(owner.RECORDS.SessionRecordFailure) as rejected: fixture.initialize(operations)
+        self.assertEqual(rejected.exception.code, "environment-session-task-control-predecessor-authority-remains")
+        self.assertEqual(fixture.read()["raw"], original["raw"])
+        failure = None
+        initialized = fixture.initialize(operations)
+        self.assertEqual(initialized["binding"]["session_id"], "b" * 32)
+        self.assertIn(original["raw"], fixture.read()["history"])
+        self.assertEqual(json.loads(original["raw"])["functional_result"], {"status": "failed"})
+        self.assertIsNone(json.loads(original["raw"])["cleanup_completion"])
+        self.assertEqual(fixture.read()["submissions"], original["submissions"])
+        self.assertIn(("stepfunctions", "list-executions"), calls)
+        self.assertTrue(all(operation.startswith(("describe-", "get-", "list-", "batch-get-")) for _, operation in calls))
+
     def test_native_successor_rejects_live_or_unknown_previous_authority(self):
         owner = self.native.OWNER
         control = ASSEMBLY.NativeControl.__new__(ASSEMBLY.NativeControl)

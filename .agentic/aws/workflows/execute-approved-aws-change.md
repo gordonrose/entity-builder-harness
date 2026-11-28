@@ -183,6 +183,12 @@ unexecuted resource-free review placeholder under that same boundary. Retain
 all original records, stop the owned expiry first, and reconcile each separately
 reserved exact-ARN metadata deletion before controller removal.
 
+For separately approved recovered-setup succession, the same boundary permits
+an additive immutable recovery receipt after original metadata deletion gates
+complete. Existing startup and foreground predecessor admission must share its
+native deletion/absence checks and unchanged conditional record handoff. This
+does not convert failed functionality into cleanup or rehearsal success.
+
 Use the provider-owned [retirement boundary](../standards/operational-realization-applicability.md#existing-resource-retirement)
 only within recorded explicit retirement authority. Match each exact phase plan
 to the saved inventory, freshly proved ownership/dependencies and protected
