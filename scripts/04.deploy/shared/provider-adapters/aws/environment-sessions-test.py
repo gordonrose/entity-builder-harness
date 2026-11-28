@@ -150,7 +150,8 @@ request_path=pathlib.Path(source[7:]);assert request_path.stat().st_mode&0o777==
 assert request_path.parent.stat().st_mode&0o777==0o700
 assert ('--profile' not in args or option('--profile')=='fixture') and option('--region')==state['region']
 assert option('--output')=='json' and option('--cli-connect-timeout')=='10' and option('--cli-read-timeout')=='20'
-assert '--no-paginate' not in args and '--max-items' not in args and '--query' not in args
+assert ('--no-paginate' in args)==(service=='iam' and operation in ('list-role-policies','list-attached-role-policies'))
+assert '--max-items' not in args and '--query' not in args
 assert os.environ['AWS_MAX_ATTEMPTS']=='1' and os.environ['AWS_PAGER']==''
 assert os.environ['AWS_CLI_AUTO_PROMPT']=='off' and os.environ['AWS_IGNORE_CONFIGURED_ENDPOINT_URLS']=='true'
 submitted=json.loads(request_path.read_text());state.setdefault('transport_inputs',[]).append([service,operation,submitted])
@@ -2278,12 +2279,16 @@ class SessionHandoffTests(unittest.TestCase):
         for service, operation, arguments in (
             ("cloudformation", "validate-template", {"TemplateBody": "{}"}),
             ("iam", "simulate-principal-policy", {"PolicySourceArn": "arn:aws:iam::337159794548:role/setup",
-                "ActionNames": ["cloudformation:ExecuteChangeSet"], "ResourceArns": [self.stack]})):
+                "ActionNames": ["cloudformation:ExecuteChangeSet"], "ResourceArns": [self.stack]}),
+            ("iam", "list-role-policies", {"RoleName": "checked-role"}),
+            ("iam", "list-attached-role-policies", {"RoleName": "checked-role"})):
             def inspected(command, **options):
                 path = Path(command[command.index("--cli-input-json") + 1].removeprefix("file://"))
                 self.assertEqual(command[1:3], [service, operation])
                 self.assertEqual(json.loads(path.read_bytes()), arguments)
                 self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "1")
+                self.assertEqual("--no-paginate" in command,
+                    service == "iam" and operation in ("list-role-policies", "list-attached-role-policies"))
                 return {}
             with patch.object(owner.CLI, "invoke_json", side_effect=inspected) as invoked:
                 self.assertEqual(self.transport(service, operation, **arguments), {})
@@ -2294,6 +2299,14 @@ class SessionHandoffTests(unittest.TestCase):
                     self.assertEqual(blocked.exception.code, "session-provider-arguments-invalid")
                     self.assertNotIn("private-canary", str(blocked.exception))
                 self.assertEqual(invoked.call_count, 1)
+            if operation in ("list-role-policies", "list-attached-role-policies"):
+                for incomplete in ({"IsTruncated": True}, {"Marker": "private-canary"}):
+                    with patch.object(owner.CLI, "invoke_json", return_value=incomplete) as invoked:
+                        with self.assertRaises(owner.SessionProviderFailure) as rejected:
+                            self.transport(service, operation, **arguments)
+                    self.assertEqual(rejected.exception.code, "aws-response-invalid")
+                    self.assertNotIn("private-canary", str(rejected.exception))
+                    invoked.assert_called_once()
 
     def test_concrete_transport_response_policy_finite_causes_and_complete_ecr_handoff(self):
         owner = OWNER.SESSION_CLI

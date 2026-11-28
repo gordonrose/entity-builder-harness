@@ -136,7 +136,7 @@
       "sources": [
         {
           "path": "scripts/04.deploy/shared/provider-adapters/aws/session_cli.py",
-          "sha256": "ed92533ac63378f6b515c889bc50ccf25f175cd0c515dad1a734ccb3adc4b62d"
+          "sha256": "71cf0bdeb7f7f5e7a97fc59c233d9438490724308a8960035f7c22b9bf5337e6"
         }
       ]
     },

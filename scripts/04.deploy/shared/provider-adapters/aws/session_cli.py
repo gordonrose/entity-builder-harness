@@ -215,6 +215,11 @@ class SessionProvider:
                 raise SessionProviderFailure("session-provider-arguments-invalid")
         raw = _encoded(arguments)
         pagination = []
+        if selection in {("iam", "list-role-policies"), ("iam", "list-attached-role-policies")}:
+            # Role qualification requires the native explicit completeness bit.
+            # The response guard rejects a truncated page; never hide it through
+            # CLI aggregation, which omits IsTruncated even for a complete list.
+            pagination = ["--no-paginate"]
         if selection == ("ecr", "describe-image-scan-findings"):
             if arguments["maxResults"] != 1:
                 raise SessionProviderFailure("session-provider-arguments-invalid")
