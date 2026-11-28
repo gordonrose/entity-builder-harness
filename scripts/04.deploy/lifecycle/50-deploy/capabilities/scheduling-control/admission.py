@@ -373,10 +373,20 @@ def same_network_access(before, after):
 
     Every fresh interface is still authenticated by network_facts. Role,
     policy, group, subnet, route and queue changes remain comparison failures.
+    AWS may reorder a route table's associations without changing any binding;
+    compare those members in a stable order without rewriting either snapshot.
     """
+    def access(snapshot):
+        result = {key: value for key, value in snapshot.items() if key != "consumers"}
+        if "routes" in result:
+            result["routes"] = [
+                {**route, **({"Associations": sorted(route["Associations"],
+                    key=lambda row: json.dumps(row, sort_keys=True))} if "Associations" in route else {})}
+                for route in result["routes"]]
+        return result
+
     return (isinstance(before, dict) and isinstance(after, dict)
-        and {key: value for key, value in before.items() if key != "consumers"}
-        == {key: value for key, value in after.items() if key != "consumers"})
+        and access(before) == access(after))
 
 
 def network_facts(provider, binding, parameters, *, created=None, baseline=None):

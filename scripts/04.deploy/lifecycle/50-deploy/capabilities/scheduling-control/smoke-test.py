@@ -1568,6 +1568,42 @@ def network_fixture():
     return binding, parameters, provider, calls, mutations, role_documents
 
 
+def test_network_association_order():
+    binding, parameters, provider, calls, changes, documents = network_fixture()
+    associations = [{"Main": True}, *[{"SubnetId": "subnet-" + suffix,
+        "RouteTableAssociationId": "rtbassoc-" + suffix} for suffix in ("a", "b")]]
+    changes["describe-route-tables"] = lambda value, _: {"RouteTables": [
+        {**row, "Associations": copy.deepcopy(associations)} for row in value["RouteTables"]]}
+    before = M.ADMISSION.network_facts(provider, binding, parameters)["snapshot"]
+    saved = copy.deepcopy(before)
+    associations.reverse()
+    after = M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"]
+    assert before["routes"] != after["routes"]
+    assert M.ADMISSION.same_network_access(before, after)
+    intent = {"phase": "network-create", "template": {}, "parameters": parameters,
+        "source_revision": "a" * 40, "network_before": {"snapshot": before}}
+    original_intent = copy.deepcopy(intent)
+    with patch.object(M, "initial_phase_inputs", return_value=({}, parameters, "e" * 40)):
+        M.admit_initial_phase(provider, None, binding, intent, None)
+        assert intent == original_intent
+        associations[0]["RouteTableAssociationId"] = "rtbassoc-changed"
+        rejects(lambda: M.admit_initial_phase(provider, None, binding, intent, None), "network-before-create-changed")
+    for field, changed in (("SubnetId", "subnet-other"), ("RouteTableAssociationId", "rtbassoc-other")):
+        altered = copy.deepcopy(after)
+        altered["routes"][0]["Associations"][0][field] = changed
+        assert not M.ADMISSION.same_network_access(before, altered)
+    for replacement in (after["routes"][0]["Associations"][:-1],
+            after["routes"][0]["Associations"] + [after["routes"][0]["Associations"][0]]):
+        altered = copy.deepcopy(after)
+        altered["routes"][0]["Associations"] = replacement
+        assert not M.ADMISSION.same_network_access(before, altered)
+    altered = copy.deepcopy(after)
+    altered["routes"][0]["Routes"].reverse()
+    assert not M.ADMISSION.same_network_access(before, altered)
+    assert before == saved
+    assert M.ADMISSION.same_network_access(saved, after)
+
+
 def test_network_task_turnover():
     binding, parameters, provider, calls, changes, documents = network_fixture()
     original_documents = copy.deepcopy(documents)
@@ -2221,6 +2257,7 @@ def main():
     test_initial_inputs_without_upfront_cost()
     test_closed_admission()
     test_network_admission()
+    test_network_association_order()
     test_network_task_turnover()
     test_network_preservation()
     test_resource_policy_and_private_paths()
