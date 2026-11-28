@@ -1,4 +1,4 @@
-import {openDesign,selectChoice} from './fixtures/design-authoring';
+import {openDesign,selectChoice,waitForDesign} from './fixtures/design-authoring';
 import {test, expect} from "./fixtures/design-authoring";
 import AxeBuilder from "@axe-core/playwright";
 import {readFileSync, writeFileSync} from "node:fs";
@@ -37,6 +37,7 @@ test("complete collection: cumulative scrolling, category/search and sidebar ret
   await search.fill("not-a-real-colour-12345"); await expect(cards).toHaveCount(0); await expect(page.getByText("No colours match these filters.", {exact: false})).toBeVisible();
   await expect(page.getByRole("button", {name: "Load more colours", exact: true})).toBeDisabled();
   await page.getByRole('link',{name:'Colour composer',exact:true}).click();
+  await waitForDesign(page);
   await expect(page.getByRole("heading", {name: "Build a colour relationship", exact: true})).toBeVisible();
   expect(errors).toEqual([]);
 });

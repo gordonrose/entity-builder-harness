@@ -1051,7 +1051,8 @@ test('floating and disappearing labels preview, save and retain native names',as
 
 test('click-focus inspection preserves governed field rings and keyboard focus',async({page})=>{
  await openDesign(page,'/controls');await inspectControls(page);const input=page.locator('#controls-input'),toggle=page.getByRole('checkbox',{name:'Show focus rings on click',exact:true}),edit=page.getByRole('button',{name:'Edit',exact:true}),outline=(element:typeof input)=>element.evaluate(node=>getComputedStyle(node).outlineStyle);
- await expect(toggle).not.toBeChecked();await input.click();await expect.poll(()=>outline(input)).toBe('solid');await input.pressSequentially('Typing retains the governed ring');await input.press('ArrowLeft');await expect.poll(()=>outline(input)).toBe('solid');
+ // A few real keystrokes exercise editing focus without making this ring test a typing-throughput benchmark.
+ await expect(toggle).not.toBeChecked();await input.click();await expect.poll(()=>outline(input)).toBe('solid');await input.pressSequentially('Edit');await expect(input).toHaveValue('Edit');await expect(input).toBeFocused();await input.press('ArrowLeft');await expect.poll(()=>outline(input)).toBe('solid');
  await edit.click();await expect.poll(()=>outline(edit)).toBe('none');
  await toggle.check();await input.click();await expect.poll(()=>outline(input)).toBe('solid');await edit.click();await expect.poll(()=>outline(edit)).toBe('solid');
  await toggle.uncheck();await edit.click();await expect.poll(()=>outline(edit)).toBe('none');await input.click();await expect.poll(()=>outline(input)).toBe('solid');await input.press('Tab');await expect(edit).toBeFocused();await expect.poll(()=>outline(edit)).toBe('solid');

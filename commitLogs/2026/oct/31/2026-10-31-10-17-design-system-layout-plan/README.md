@@ -29,6 +29,54 @@ Analyse the Kanbien design system and plan scalable CSS and JavaScript design-sy
 
 ## Session Log
 
+- Nov28 01:21 UTC: registered real-database panel proof passed in126.5s with
+  current selectors, actual Save/publication and all isolation/restart checks.
+  The Forms/layout group completed after624.7s with one retained failure: its
+  click-focus test exceeded the existing10s action limit typing a31-character
+  sentence under the resource cap; snapshot retains focus and29 characters.
+  That test owns ring persistence while editing, not throughput. Replace only
+  its sample sentence with four real typed characters, add explicit value/focus
+  assertions and preserve all ring/keyboard assertions and deadlines. No runtime
+  change or performance claim. Prepare the four exact paths, run focused proof,
+  then requalify the complete owner and any declared dependent inputs. Existing
+  nine other browser receipts remain subject to final source-matched CI review.
+
+- Nov28 01:10 UTC: nine registered browser owners now pass, adding named-colours
+  (81.3s) and palette persistence (66.3s) to the seven below. The real-database
+  panel browser test still referenced retired navigation, property-opening and
+  verbose Save-status UI. Migrate only that existing proof to current settings,
+  shared selector/readiness/Save helpers and actual publication HTTP responses.
+  The imported helpers do not install mock routes; retain the disposable owned
+  database, random-port servers, actual Save/publication, design isolation,
+  failed-save retention, pinned consumers and restart assertions. No runtime
+  validator, diagnostic vocabulary, public projection or developer data changes.
+  Existing diagnostic review lists this file as proof, not reviewed source;
+  no runtime review hash is changed. Prepare these exact three task paths before
+  registered panel/layout proof, checkpoint once, then validate the complete CI
+  plan and receipts. Remaining proof budget:30min for these two owners, then
+  separately bounded complete integration/apply; the earlier90min target failed.
+
+- Nov28 00:50 UTC: seven registered browser owners have passed independently:
+  colour, surfaces (1097.6s), Showcase (133.3s), shell (122.0s), region (83.4s),
+  primitives (58.5s), complete colourway (49.7s). All required assertions/scans
+  remain. Source candidate1fac14c5 is clean except the following test-only
+  correction. Named-colours proof failed after90.5s: final real menu-link click
+  reached the lazy Composer loading fallback, while the immediate5s heading
+  assertion expired. Reuse existing waitForDesign after that click before the
+  unchanged heading assertion; do not inflate assertion deadlines or bypass
+  navigation. Runtime/review identities and developer data are unchanged.
+  Prepare the exact test/log paths, freeze their bytes through the remaining
+  named proof, then checkpoint once before full-CI validation. Existing selector
+  receipts bind actual dirty inputs as well as revision; committing identical
+  bytes does not waive later complete integration. Preserve the seven valid
+  browser receipts; this test file does not invalidate their declared inputs.
+  An automatic transition was initially denied as possible browser overlap;
+  read-only proof established the prior surfaces scope inactive/dead, exit0,
+  terminal passed report and free5178 port before the same action was retried.
+  All subsequent browser transitions verify the previous scope is stopped.
+  The corrected cold-navigation scenario passed1/1 in23.7s (15.9s test time),
+  preserving the real menu click, collection assertions and final heading.
+
 - Nov28 00:05 UTC: checkpoint a51d634f and bookkeeping f205d5d6 preserve the
   finalized42-path migration. Source archive v8 SHA256 is recorded below.
   Registered full-CI source-matched execution completed42 passes (21 executed,
