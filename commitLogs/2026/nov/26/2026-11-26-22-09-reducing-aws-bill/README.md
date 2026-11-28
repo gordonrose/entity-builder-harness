@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T13:02:27Z
-latest_commit_sha: HEAD
-chat_duration: 139982s (01:14:53:02)
+latest_commit_at_utc: 2026-11-28T14:50:52Z
+latest_commit_sha: c3e445ea6e5b8c442ef752242eafbc95dfc79633
+chat_duration: 146487s (01:16:41:27)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -100,6 +100,17 @@ reducing aws bill
   mutation or savings has occurred.
 
 ## Activity Log
+
+### 2026-11-28 - User resumes publication and authorizes retirement support
+
+- User explicitly replied: Approve the three publishing runs and add the retirement support; resume. Approved exactly controller46156784043, persistence46156784333 and entity46156780101 at c3e445ea through the existing protected-environment review endpoint. No reviewer/protection changes or redispatch. All three terminally failed qualification before image publication; no temporary application or retirement exists.
+- Controller failure reproduced with actual committed archive and Docker: the declared platform/*/contracts path selects no tracked files, so COPY platform fails. Correct the existing image contract and its exact verifier; extend its existing package fixture to assert actual archive contract membership. This is an ordinary payload-selection bug fix, not another executor/admission boundary. Both pinned public base digests are real amd64 manifests; no base change is justified.
+- Entity failure reproduced through the actual composition suite: retained historical endpoint-repair fixture reconstructs its pinned old template from today's template but does not remove later independent lifecycle additions. Correct only that historical projection; preserve the independently pinned source hash and exact repair-only comparison. Source owner, effects and execution lane unchanged. Persistent application qualification independently failed atomic-state-lineage-outbox; diagnosis pending, not a passing build.
+- Consumer inventory for this correction: controller image-contract source_paths -> git archive and qualification receipt -> Dockerfile COPY -> exact workflow verifier; existing WorkflowTests will reject omission using a real archive. Historical fixture -> actual alignment/composition consumer; pin and retired executor checks remain mandatory. No product behavior, AWS resources, policy, scheduling or source-file count changes in this increment. Focused exploratory budget two minutes excluding real image build; final source-matched registered proof follows stable corrections. Existing controller/task-route evidence is reused only while its inputs match.
+- Retirement support is now authorized, including its owning governance changes, but old resources remain protected until live create/test/remove/recreate passes and fresh dependency/ownership checks narrow the saved inventory. Prefer the existing operation reservation, evidence/compiler and AWS senders; no temporary-session adoption of legacy resources, no second execution engine. Its exact connected implementation/inventory remains pending after these package blockers.
+- Focused correction proof: all eight controller package cases pass6.803s, including real archive platform-contract membership; original pinned entity historical fixture passes. Actual public registry reads confirm both pinned bases amd64. Current Docker daemon is now available under escalation (29.9.2), superseding the old unavailable observation; actual controller build proves COPY platform missing, not an image-pin problem. Persistence source review establishes its schedule-storage proof already inserted schedule-handoff-proof before atomic assertion; scope that assertion to the atomic subject, independently require the earlier row and exact total2. Existing actual disposable PostgreSQL integration is its proving consumer; no production implementation or mutation lane changes. Named counterexamples: missing atomic row, removed earlier row, extra row all still fail. No runtime diagnostic contract changes; assertion-only fixture changes.
+- First real-engine correction run passed atomic-state-lineage-outbox, then exposed the same independent schedule fixture pre-empting the relay's intended oldest row. Keep its timezone-offset input but move its fixed date after the relay fixture clock; retain the actual relay publication/identity assertions and all other semantic checks. Next real-engine run19257 is pending; earlier failed result and completed fixture cleanup are retained, not called passing. No billable AWS resources were involved.
+- Consolidated self-review of the package correction: existing responsibilities/effects/callers/selection unchanged, so script-admission v4 ordinary-bug-fix rule does not reopen the previously completed admission review. Verifier retains exact contract match with only the corrected file glob. Archive regression checks real committed member bytes, not a mocked Docker success. Historical repair still binds the independent original hash and rejects unrelated deltas. PostgreSQL assertions reject missing new row, removed old row, extra rows and publishing the wrong relay identity. No ADR required: this corrects existing implementation/fixture assumptions, not an architectural decision. Zero script-source additions/removals/moves and zero new recurring checks/reviews.
 
 ### 2026-11-28 - Continue existing governed setup implementation
 
@@ -2017,6 +2028,27 @@ ADR impact: ADR 0044 unchanged; no production-default or application changes.
 - Actual read-only package discovery: core run46136708383 at7597001973fc4293e903069268df78251e1c2511 and entity run44728505415 at19b0fd3ff1a36dd247de4d820742d2e68bdc9727 are successful main publications, but current rehearsal acquisition explicitly selects the approved task branch. Both reject run-unconfirmed as expected; they are not admitted packages. Normal task-branch application publication is needed, not an acquisition bypass or changed application code. The first diagnostic probe passed an os.environ mapping instead of the provider's required dict and rejected before remote calls; corrected probe used the actual required mapping.
 - User explicitly answered the previously redundant CLI/setup-contract questions: approve isolated checksum-verified CLI setup and add missing setup contract without expanding AWS scope. These approvals are recorded now; no inferred answer or earlier chronology is invented. Isolated official GH2.106.0 and private ECR authentication are ready; system CLI/settings and application/production resources remain unchanged.
 
+
+### 2026-11-28T14:50:52Z - Commit recorded
+
+Commit: `c3e445ea6e5b8c442ef752242eafbc95dfc79633`
+
+Message: feat(deploy): retain runtime cleanup admission and completion evidence
+
+Summary: All five affected registered checks passed: infrastructure16.270263s, task-route1043.195366s, controller90.055179s; unchanged package and command-drift evidence reused. Staged gate and exact twenty-file index identities passed. Fixed publication infrastructure exists; no temporary app, legacy retirement or savings yet. Next: hosted task-branch controller/application publication and live rehearsal.
+
+ADR impact: ADR0044 retained; production defaults and application code unchanged.
+
+### 2026-11-28T14:51Z - Verified source published; protected image review pending
+
+- Source commit c3e445ea6e5b8c442ef752242eafbc95dfc79633 contains the exact twenty reviewed/staged paths (+758/-127), normally pushed25c40ff1→c3e445ea to the approved task branch only. No main merge, force push or unrelated mutation.
+- Final registered proof passed1189.94s wall: infrastructure16.270263s, full task-route1043.195366s, controller90.055179s; unchanged package and command-drift proof reused. Full task-route exceeded its720s estimate; it was allowed one complete corrected run and is not replayed. A direct actual task-completion sixth-gate/malformed-timestamp check also passed.
+- The first staged gate rejected preparation bindings because diagnostic hashes were refreshed after preparation. Refreshed only the preparation record on unchanged twenty-file source, then the full staged gate passed; every final index/worktree byte matched the reviewed manifest. No failed run or stale preparation was called passing proof.
+- Normal hosted publications dispatched exactly once at c3e445ea: controller46156784043, persistence46156784333, entity46156780101. All are waiting, not building or qualified. Exact pending-deployments observations show kanbien-core-platform reviewer gordonrose, can_approve=true, wait_timer0. Existing protections/reviewers are unchanged.
+- Requested explicit approval for exactly those three pending publishing deployments through the existing user-input mechanism. Do not self-approve or redispatch while waiting. No live temporary application exists, no legacy resource has been retired, and no savings are established. Fixed registry/publisher infrastructure remains the only AWS setup change.
+- Current increment adds/removes/moves zero script files and adds one declarative runtime graph; no new checks, schedules or recurring review requirement. Existing owners/fixtures are extended. The canonical post-commit record is intentionally local bookkeeping; published source is c3e445ea and all other task files are clean.
+- Resume after the review decision: approve only those exact deployments if authorized (or observe the user's direct approvals), monitor each normal hosted build to terminal results, acquire real signed custody, then perform one bounded two-hour-session rehearsal before exact inventoried legacy retirement. Do not claim all five milestones or billing proof at this source checkpoint.
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2060,6 +2092,13 @@ ADR impact: ADR 0044 unchanged; no production-default or application changes.
   Summary: Correct optional AWS CLI pagination handling; source-qualified repair requires original positive non-submission custody and preserves review/old records. Registered controller14.398272s passed with unchanged package proof reused; staged gate/exact reviewed index match passed. Original real pre-I/O failure witness retained truthfully now. No application mutation, resource retirement or savings.
   ADR impact: ADR 0044 unchanged; no production-default or application changes.
 
+
+- Commit: `c3e445ea6e5b8c442ef752242eafbc95dfc79633`
+  Time UTC: 2026-11-28T14:50:52Z
+  Message: feat(deploy): retain runtime cleanup admission and completion evidence
+  Summary: All five affected registered checks passed: infrastructure16.270263s, task-route1043.195366s, controller90.055179s; unchanged package and command-drift evidence reused. Staged gate and exact twenty-file index identities passed. Fixed publication infrastructure exists; no temporary app, legacy retirement or savings yet. Next: hosted task-branch controller/application publication and live rehearsal.
+  ADR impact: ADR0044 retained; production defaults and application code unchanged.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2073,9 +2112,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T13:02:27Z
-Latest commit SHA: 25c40ff178b93e0930bc5f77c97ecb10b17dbfb1
-Chat duration: 139982s (01:14:53:02)
+Latest commit at UTC: 2026-11-28T14:50:52Z
+Latest commit SHA: c3e445ea6e5b8c442ef752242eafbc95dfc79633
+Chat duration: 146487s (01:16:41:27)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

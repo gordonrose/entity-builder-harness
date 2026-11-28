@@ -29,7 +29,7 @@ source_paths:
   - scripts/repo/diagnostic-coverage/runtime_contract.py
   - infra/04.deploy
   - .github/workflows
-  - platform/*/contracts
+  - platform/*/contracts/*
   - packages/core/contracts
   - apps/platform-smoke/contracts
 qualification:

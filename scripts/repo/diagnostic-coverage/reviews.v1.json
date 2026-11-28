@@ -111,7 +111,7 @@
         },
         {
           "path": "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/environment-session-controller-package-custody/verify-workflow.py",
-          "sha256": "5fdfa39033acdd2e290837689b1dd7ec945c35b347694235c10346059eda20ab"
+          "sha256": "bfdacf5255698e86d0519ae39a21355272020717d9acae5c28667c6a0dc6773b"
         }
       ]
     },

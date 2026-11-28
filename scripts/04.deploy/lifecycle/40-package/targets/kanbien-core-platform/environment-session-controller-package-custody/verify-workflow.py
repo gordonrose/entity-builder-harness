@@ -140,7 +140,7 @@ def check(text=None):
         and contract["source_root"] == "/opt/controller" and contract["platform"] == "linux/amd64"
         and contract["runtime_user"] == "65532:65532" and "USER 65532:65532\n" in docker
         and contract["source_paths"] == ["scripts/04.deploy", "scripts/repo/diagnostic-coverage/runtime_contract.py",
-            "infra/04.deploy", ".github/workflows", "platform/*/contracts", "packages/core/contracts", "apps/platform-smoke/contracts"]
+            "infra/04.deploy", ".github/workflows", "platform/*/contracts/*", "packages/core/contracts", "apps/platform-smoke/contracts"]
         and "FROM " + contract["aws_cli_base"] + " AS awscli\n" in docker
         and "FROM " + contract["python_base"] + "\n" in docker
         and all(re.fullmatch(r"[A-Za-z0-9_./:-]+@sha256:[a-f0-9]{64}", contract[key]) for key in ("aws_cli_base", "python_base"))

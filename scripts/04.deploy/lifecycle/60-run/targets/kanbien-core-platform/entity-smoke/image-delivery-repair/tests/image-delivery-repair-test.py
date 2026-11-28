@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-10"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -36,6 +36,16 @@ CURRENT = C.DEPLOY.CF.template((C.ROOT / C.ALIGN.FOUNDATION).read_text())
 assert CURRENT["Parameters"]["ResourceNamePrefix"]["Default"] == "kanbien-core-platform"
 CURRENT = C.DEPLOY.CF.project_string_parameters(CURRENT, ["ResourceNamePrefix"])
 del CURRENT["Parameters"]["ResourceNamePrefix"]
+# Historical endpoint-repair proof must exclude independent later lifecycle
+# additions, without updating its independently pinned original-template hash.
+del CURRENT["Metadata"]
+del CURRENT["Parameters"]["EnableDeliveryRole"]
+del CURRENT["Conditions"]["CreateDeliveryRole"]
+del CURRENT["Resources"]["DeliveryRole"]["Condition"]
+del CURRENT["Resources"]["ContainerInsightsLogGroup"]
+del CURRENT["Resources"]["Cluster"]["DependsOn"]
+for output in ("VpcCidr", "NamespaceId", "EndpointSecurityGroupId", "S3ArtifactPrefixListId"):
+    del CURRENT["Outputs"][output]
 BEFORE = copy.deepcopy(CURRENT)
 # Reconstruct the exact pinned pre-repair fixture without requiring Git
 # history in hosted shallow checkouts. This hash was independently obtained

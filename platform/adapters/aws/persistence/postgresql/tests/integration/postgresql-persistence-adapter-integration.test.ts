@@ -109,7 +109,8 @@ async function main(): Promise<void> {
     integrationPhase = "schedule-storage";
     console.log("PostgreSQL disposable assertion phase: schedule storage.");
     const schedule = required(createPlatformSchedule({
-      jobName: required(platformJobName("entity-smoke.test-entity.purge-expired")), dueAt: "2026-09-23T13:30:00+01:00",
+      // Keep this independent handoff after the relay fixture's oldest row.
+      jobName: required(platformJobName("entity-smoke.test-entity.purge-expired")), dueAt: "2026-09-26T13:30:00+01:00",
     }, { generate: () => uuid("e1d06aac-3d17-4292-b9f3-1fe370772a5d") }));
     const scheduleStore = createPostgreSqlPlatformScheduleStore({ configuration, pool });
     const createdSchedule = await scheduleStore.create(schedule);
@@ -176,7 +177,10 @@ async function main(): Promise<void> {
     equal(accepted.ok, true, "The smoke capability must atomically write state, lineage, and an outbox obligation.");
     equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_smoke_work_item"`), 1);
     equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_record_change"`), 1);
-    equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_outbox"`), 1);
+    // The schedule-storage proof already owns one unrelated outbox row.
+    equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_outbox" WHERE subject_id = $1`, [String(atomicWorkItemId)]), 1);
+    equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_outbox" WHERE id = 'schedule-handoff-proof'`), 1);
+    equal(await count(rawPool, `SELECT COUNT(*)::integer AS count FROM "${schema}"."platform_outbox"`), 2);
 
     const rollbackId = "synthetic-work-item-rollback";
     integrationPhase = "atomic-rollback";

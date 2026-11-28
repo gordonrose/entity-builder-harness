@@ -25,6 +25,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tarfile
+import io
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +36,17 @@ SPEC.loader.exec_module(CONTROL)
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_real_archive_contains_every_declared_platform_contract(self):
+        contract = CONTROL.module("archive_contract_document", CONTROL.ROOT / "scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py").template(
+            (CONTROL.ROOT / CONTROL.IMAGE / "image-contract.yml").read_text())
+        selected = subprocess.run(["git", "archive", "HEAD", "--", *contract["source_paths"]],
+            cwd=CONTROL.ROOT, check=True, capture_output=True, timeout=30).stdout
+        with tarfile.open(fileobj=io.BytesIO(selected)) as archive:
+            members = set(archive.getnames())
+        expected = {str(path.relative_to(CONTROL.ROOT)) for path in CONTROL.ROOT.glob("platform/*/contracts/*.json")}
+        self.assertTrue(expected)
+        self.assertTrue(expected <= members, sorted(expected - members))
+
     @classmethod
     def setUpClass(cls):
         cls.text = (CONTROL.ROOT / CONTROL.WORKFLOW).read_text()
