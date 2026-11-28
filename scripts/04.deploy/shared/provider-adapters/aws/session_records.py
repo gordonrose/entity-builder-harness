@@ -20,7 +20,7 @@
 #     path: scripts/04.deploy/shared/provider-adapters/aws/environment_sessions.py
 #   - id: deploy.library.resource-retirement.aws
 #     path: scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py
-"""One conditional parent and versioned children, no retry or provider factory.
+"""One conditional parent and versioned children, no write retry or provider factory.
 
 The caller must check actual storage protection and operation authority in guard.
 This helper cannot establish IAM deadlines, lifecycle mode or cleanup completion.
@@ -408,7 +408,8 @@ class SessionRecords:
 
     def _invoke(self, arguments):
         return CLI.invoke_json(arguments, timeout=35, empty_body="reject", object_only=True,
-                               environment=self._environment)
+                               environment={**self._environment, "AWS_RETRY_MODE": "standard",
+                                   "AWS_MAX_ATTEMPTS": "3" if arguments[2] in ("get-object", "list-objects-v2") else "1"})
 
     def _read_bytes(self, *, key=None, limit=LIMIT, version_id=None, child=False):
         """One private byte transport; callers own binding and payload checks."""

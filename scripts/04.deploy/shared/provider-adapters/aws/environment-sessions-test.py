@@ -70,7 +70,8 @@ def metadata(raw):
 if service=='s3api':
  assert option('--expected-bucket-owner')==state['account']
  assert ('--profile' not in args or option('--profile')=='fixture') and option('--region')==state['region']
- assert os.environ['AWS_MAX_ATTEMPTS']=='1' and os.environ['AWS_PAGER']==''
+ assert os.environ['AWS_MAX_ATTEMPTS']==('3' if operation in ('get-object','list-objects-v2') else '1')
+ assert os.environ['AWS_RETRY_MODE']=='standard' and os.environ['AWS_PAGER']==''
  assert os.environ['AWS_IGNORE_CONFIGURED_ENDPOINT_URLS']=='true'
  key=option('--key')
  selected_version=next((arg.split('=',1)[1] for arg in args if arg.startswith('--version-id=')),None)
@@ -159,7 +160,9 @@ assert ('--profile' not in args or option('--profile')=='fixture') and option('-
 assert option('--output')=='json' and option('--cli-connect-timeout')=='10' and option('--cli-read-timeout')=='20'
 assert ('--no-paginate' in args)==(service=='iam' and operation in ('list-role-policies','list-attached-role-policies'))
 assert '--max-items' not in args and '--query' not in args
-assert os.environ['AWS_MAX_ATTEMPTS']=='1' and os.environ['AWS_PAGER']==''
+readonly=operation.startswith(('get-','batch-get-','describe-','list-')) or (service,operation) in (('cloudformation','validate-template'),('iam','simulate-principal-policy'))
+assert os.environ['AWS_MAX_ATTEMPTS']==('3' if readonly else '1')
+assert os.environ['AWS_RETRY_MODE']=='standard' and os.environ['AWS_PAGER']==''
 assert os.environ['AWS_CLI_AUTO_PROMPT']=='off' and os.environ['AWS_IGNORE_CONFIGURED_ENDPOINT_URLS']=='true'
 submitted=json.loads(request_path.read_text());state.setdefault('transport_inputs',[]).append([service,operation,submitted])
 native_key=json.dumps([service,operation,submitted],sort_keys=True,separators=(',',':'))
@@ -409,7 +412,7 @@ class SessionHandoffTests(unittest.TestCase):
             self.assertEqual(arguments[arguments.index("--region") + 1], self.records.region)
             self.assertNotIn("AWS_PROFILE", options["environment"])
             self.assertNotIn("AWS_DEFAULT_PROFILE", options["environment"])
-            self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "1")
+            self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "3")
             self.assertEqual(options["environment"]["AWS_IGNORE_CONFIGURED_ENDPOINT_URLS"], "true")
             return {"Vpcs": []}
         with patch.object(native.CLI, "invoke_json", side_effect=capture) as invoke:
@@ -2297,7 +2300,7 @@ class SessionHandoffTests(unittest.TestCase):
                 path = Path(command[command.index("--cli-input-json") + 1].removeprefix("file://"))
                 self.assertEqual(command[1:3], [service, operation])
                 self.assertEqual(json.loads(path.read_bytes()), arguments)
-                self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "1")
+                self.assertEqual(options["environment"]["AWS_MAX_ATTEMPTS"], "3")
                 self.assertEqual("--no-paginate" in command,
                     service == "iam" and operation in ("list-role-policies", "list-attached-role-policies"))
                 return {}

@@ -410,6 +410,48 @@ class StartupTests(unittest.TestCase):
         return startup, state, cli
 
 
+    def test_transport_uses_native_read_retries_but_never_replays_mutations(self):
+        native = self.setup.OWNER.SESSION_CLI
+        provider = native.SessionProvider(profile="fixture", region="eu-west-1",
+            environment={"AWS_MAX_ATTEMPTS": "99", "AWS_RETRY_MODE": "adaptive"})
+        cases = (("cloudformation", "describe-stacks", {"StackName": "owned"}, "3"),
+            ("cloudformation", "validate-template", {"TemplateBody": "{}"}, "3"),
+            ("iam", "simulate-principal-policy", {"PolicySourceArn": "role", "ActionNames": [], "ResourceArns": []}, "3"),
+            ("ecr", "batch-get-image", {"repositoryName": "owned", "imageIds": [], "acceptedMediaTypes": []}, "3"),
+            ("cloudformation", "delete-stack", {"StackName": "owned", "ClientRequestToken": "token", "RoleARN": "arn:aws:iam::337159794548:role/owned"}, "1"),
+            ("stepfunctions", "stop-execution", {"executionArn": "owned", "error": "UnusedSetupRecovery", "cause": "token"}, "1"),
+            ("sts", "assume-role", {"RoleArn": "role", "RoleSessionName": "owned", "DurationSeconds": 900}, "1"))
+        cli = native.CLI
+        def observe(command, **options):
+            self.assertEqual(options["timeout"], 35)
+            self.assertEqual(options["env"]["AWS_RETRY_MODE"], "standard")
+            self.assertEqual(options["env"]["AWS_MAX_ATTEMPTS"], attempts)
+            return cli.subprocess.CompletedProcess(command, 0, "{}", "")
+        for service, operation, arguments, attempts in cases:
+            with patch.object(cli.subprocess, "run", side_effect=observe) as process:
+                self.assertEqual(provider(service, operation, **arguments), {})
+                process.assert_called_once()
+        owner = self.setup.OWNER.RECORDS
+        records = owner.SessionRecords(bucket="fixture-records", key="targets/current.json", account="337159794548",
+            region="eu-west-1", profile=None, environment={"AWS_MAX_ATTEMPTS": "99", "AWS_RETRY_MODE": "adaptive"},
+            binding={"target": "fixture", "scope": "fixture", "session_id": "a" * 32,
+                "source_inputs_sha256": "f" * 64, "starts_at": 1000, "expires_at": 8200},
+            guard=lambda *_: None, clock=lambda: 1000)
+        record_cli = owner.CLI
+        for operation, attempts in (("get-object", "3"), ("list-objects-v2", "3"), ("put-object", "1")):
+            with patch.object(record_cli.subprocess, "run", side_effect=observe) as process:
+                self.assertEqual(records._invoke(records._arguments(operation)), {})
+                process.assert_called_once()
+        timeout = cli.subprocess.TimeoutExpired("private-canary", 35)
+        for operation, arguments in (("describe-stacks", {"StackName": "owned"}),
+                ("delete-stack", {"StackName": "owned", "ClientRequestToken": "token", "RoleARN": "arn:aws:iam::337159794548:role/owned"})):
+            with patch.object(cli.subprocess, "run", side_effect=timeout) as process:
+                with self.assertRaises(native.SessionProviderFailure) as failure:
+                    provider("cloudformation", operation, **arguments)
+                self.assertEqual(failure.exception.code, "aws-command-timeout")
+                self.assertNotIn("private-canary", str(failure.exception))
+                process.assert_called_once()
+
     def test_invalid_start_settings_are_rejected_before_provider_or_upload(self):
         helper = self.setup
         binding = SimpleNamespace(intent=SimpleNamespace(target="kanbien-core-platform", scope="entity-smoke",
@@ -841,6 +883,10 @@ class StartupTests(unittest.TestCase):
                 self.assertFalse(recovery.recover_unarmed())
                 self.assertEqual(len(stopped), 1)
                 self.assertIn((["states:StopExecution"], [execution]), simulations)
+                ordinary = helper.Startup.__new__(helper.Startup)
+                ordinary.store = store
+                with self.assertRaises(helper.SetupFailure) as closed: ordinary._require_setup_open()
+                self.assertEqual(closed.exception.code, "environment-session-setup-setup-admission-closed")
                 self.assertEqual(sent, [])
                 state["executions"][0]["status"] = state["expiry"]["status"] = "ABORTED"
                 state["expiry"].update(error="UnusedSetupRecovery", cause="foreign")

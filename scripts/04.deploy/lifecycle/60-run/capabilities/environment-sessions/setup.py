@@ -765,9 +765,11 @@ class Startup:
         return self.retire(old, checked)
 
     def _require_setup_open(self):
-        path = self.store.root / "retire-delete.json"
-        OWNER.RESERVATIONS.no_symlinks(path)
-        require(not getattr(self, "recovery_only", False) and not path.exists(), "setup-admission-closed")
+        require(not getattr(self, "recovery_only", False), "setup-admission-closed")
+        for name in ("expiry-stop.json", "retire-delete.json"):
+            path = self.store.root / name
+            OWNER.RESERVATIONS.no_symlinks(path)
+            require(not path.exists(), "setup-admission-closed")
 
     def retire(self, records, document, *, unarmed=False):
         """Source-qualified operator closes old execution and deletes exact control."""

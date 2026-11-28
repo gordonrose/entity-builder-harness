@@ -10,7 +10,7 @@
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
 #   kind: script
-#   purpose: Transport closed temporary-session AWS calls through existing invocation mechanics without granting authority or retrying.
+#   purpose: Transport closed temporary-session AWS calls with bounded read-only SDK retries and single-attempt mutations.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network, writes-files]
 #   used_by:
@@ -22,7 +22,8 @@
 
 Callers retain admission, evidence interpretation and reservation ownership.
 Automatic CLI pagination completes observations within one process deadline;
-that deadline does not bound buffered response bytes or the number of pages.
+that deadline also bounds native SDK read retries, not buffered bytes or page count.
+Mutations remain single-attempt; no failed invocation is replayed here.
 """
 import importlib.util
 import json
@@ -243,7 +244,9 @@ class SessionProvider:
                 try:
                     response = CLI.invoke_json(
                         command, timeout=35, empty_body="empty-string" if selection in _EMPTY else "reject",
-                        object_only=True, environment=self._environment,
+                        object_only=True, environment={**self._environment, "AWS_RETRY_MODE": "standard",
+                            "AWS_MAX_ATTEMPTS": "3" if operation.startswith(("get-", "batch-get-", "describe-", "list-"))
+                            or selection in {("cloudformation", "validate-template"), ("iam", "simulate-principal-policy")} else "1"},
                     )
                 except CLI.CliFailure as problem:
                     code = problem.code if problem.code in CLI_FAILURE_CODES else "aws-command-failed"
