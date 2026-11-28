@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.standard.operational-realization-applicability
-version: 22
+version: 23
 status: active
 created_on: "2026-10-24"
 updated_on: "2026-11-28"
@@ -659,6 +659,21 @@ runner or disposable network. Normal completion and expiry use the same cleanup
 controller/store; duplicate invocation does not grant duplicate effects. Failure
 to reconcile or finish records remaining resources and a bounded failure alert,
 not successful cleanup. These requirements add no scheduled job by themselves.
+
+### Explicitly approved unarmed setup recovery
+
+An independently approved recovery may retire only its original temporary
+control stack when setup stopped before expiry/application admission. This is
+not application-cleanup completion. Require original exclusive prepare/execute
+records, matching parameters/template and same-token successful creation on the
+exact stack ARN; freshly qualified operator source and native control; no local
+expiry/cleanup admission, application record, application stacks, executions or
+builds. Unknown, partial or failed observations block deletion. Reserve the
+normal exact deletion once before effect; that durable intent closes setup and
+expiry admission. Recheck unused state immediately before the gated send.
+Original intent survives uncertainty, selecting observation only. Preserve the
+permanent evidence store and all unnamed resources; prove physical absence
+separately. This route cannot adopt armed or application-bearing sessions.
 
 ## Existing-resource retirement
 

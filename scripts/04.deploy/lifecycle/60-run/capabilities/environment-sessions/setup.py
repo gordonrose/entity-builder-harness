@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.environment-sessions.setup
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -19,7 +19,8 @@
 """Trusted setup composition, not a general-purpose CloudFormation transport.
 
 Only this source's records/control stacks can be created; no updates. Retirement
-requires the original completed record, native control fingerprint and stack ARN.
+requires completed application cleanup or separately proved unused setup,
+original custody, native control fingerprint and exact stack ARN.
 Shared application transport still requires its exact delegated execution role.
 Every mutation uses existing retained intent and single-submission mechanics.
 """
@@ -157,6 +158,142 @@ class Startup:
         except self.realization.EvidenceFailure as failure:
             raise SetupFailure(failure.code.removeprefix("realization-evidence-")) from None
 
+    @classmethod
+    def recovery(cls, *, root, document, environment):
+        """Recover only original setup; backdated plan reading never admits work."""
+        self = cls.__new__(cls)
+        self.root, self.environment = Path(root), dict(environment)
+        require(isinstance(document, dict) and document.get("schema") == "deploy/environment-session-start/v1"
+            and isinstance(document.get("intent"), dict) and not environment.get("CODEBUILD_BUILD_ARN"), "input-invalid")
+        intent = document["intent"]
+        require(intent.get("target") == "kanbien-core-platform"
+            and intent.get("scope") in ("entity-smoke", "core-server-persistence"), "target-invalid")
+        self.recovery_only = True
+        self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
+        self.preparation = module("session_recovery_preparation", self.root /
+            "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
+        self.plan = self.preparation.load_session_plan(self.root, intent["target"], intent["scope"], intent, intent["starts_at"], 7200)
+        binding = self.plan["binding"]
+        self.binding = {name: getattr(binding.intent, name) for name in
+            ("target", "scope", "session_id", "starts_at", "expires_at")}
+        self.binding["source_inputs_sha256"] = binding.source_inputs_sha256
+        self.configuration = self.preparation.load(self.root, intent["target"], intent["scope"])
+        self.control = dict(self.plan["control"])
+        self.store = SetupStore(self.root / ".cache/environment-session-setup" / self.binding["session_id"])
+        self.realization = module("session_recovery_realization", self.root / "scripts/04.deploy/operational-realization-gate/evidence.py")
+        self.realization_contract = self.preparation.read_document(self.root,
+            "infra/04.deploy/03.product/image/environment-session-controller/setup-realization-contract.v2.yml")
+        require(self.realization.GATE.validate_contract(self.realization_contract) ==
+            "environment-session-setup-control", "realization-contract-unconfirmed")
+        path = self.store.root / "control-prepare.json"
+        OWNER.RESERVATIONS.no_symlinks(path)
+        original = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+        self.original_creation = self.store.read("execute", original)
+        require(self.store.read("prepare", original) is not None and self.original_creation is not None
+            and original.get("stage") == "control" and original.get("stack") == self.control["stack"]
+            and original.get("parameters", {}).get("SessionId") == self.binding["session_id"], "recovery-custody-unconfirmed")
+        self._qualify_operator_source()
+        require(original["parameters"].get("SetupOperatorArn") == self.operator, "setup-authority-unconfirmed")
+        self.records = OWNER.RECORDS.SessionRecords(bucket=original["parameters"]["Records"], key=self.control["record_key"],
+            account=self.configuration["account"], region=self.configuration["region"], profile=self.configuration["profile"],
+            environment=self.environment, binding=self.binding, guard=lambda *_: None, clock=self.clock)
+        return self
+
+    def _unarmed(self, records):
+        require(getattr(self, "recovery_only", False), "recovery-not-selected")
+        for name in ("expiry-arm.json", "cleanup-arm.json"):
+            path = self.store.root / name
+            OWNER.RESERVATIONS.no_symlinks(path)
+            require(not path.exists(), "recovery-admission-consumed")
+        require(records._read() is None, "recovery-application-record-present")
+        for stack in self.plan["stack_order"]:
+            require(self._missing("describe-stacks", StackName=stack) is None, "recovery-application-stack-present")
+        prefix = "s-" + self.binding["session_id"][:19]
+        def read(service, operation, **arguments):
+            try:
+                result = self.provider(service, operation, **arguments)
+                require(not getattr(self, "recovery_deleted", False), "recovery-control-resource-present")
+                return result
+            except OWNER.SESSION_CLI.SessionProviderFailure as failure:
+                require(getattr(self, "recovery_deleted", False) and failure.code == "aws-resource-missing",
+                    "recovery-work-observation-unconfirmed")
+                return {"executions": [], "ids": []}
+        executions = read("stepfunctions", "list-executions", stateMachineArn=
+            "arn:aws:states:" + records.region + ":" + records.account + ":stateMachine:" + prefix + "-expiry")
+        builds = read("codebuild", "list-builds-for-project", projectName=prefix + "-cleanup", sortOrder="ASCENDING")
+        require(executions.get("executions") == [] and builds.get("ids") == [], "recovery-work-started-or-unknown")
+        return True
+
+    def recover_unarmed(self):
+        original = self.original_creation
+        request = original["request"]
+        observed = self._missing("describe-stacks", StackName=self.control["stack"])
+        if observed is None:
+            path = self.store.root / "retire-delete.json"
+            OWNER.RESERVATIONS.no_symlinks(path)
+            retained = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+            reservation = self.store.read("delete", retained)
+            require(reservation is not None and retained.get("original_setup_sha256") == original["request_sha256"],
+                "recovery-custody-unconfirmed")
+            self.recovery_deleted = True
+            document = {"binding": self.binding, "base": {"provider_facts": {
+                "qualified-session-control/v1": retained["control_fingerprint"]}}}
+            return self.retire(self.records, document, unarmed=True)
+        rows = observed.get("Stacks")
+        require(isinstance(rows, list) and len(rows) == 1 and rows[0].get("StackName") == self.control["stack"],
+            "recovery-stack-unconfirmed")
+        stack = rows[0]
+        if stack.get("StackStatus") in ("DELETE_IN_PROGRESS", "DELETE_COMPLETE"):
+            path = self.store.root / "retire-delete.json"
+            OWNER.RESERVATIONS.no_symlinks(path)
+            retained = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+            require(self.store.read("delete", retained) is not None
+                and retained.get("stack_id") == stack.get("StackId")
+                and retained.get("original_setup_sha256") == original["request_sha256"], "recovery-custody-unconfirmed")
+            return False
+        self._unarmed(self.records)
+        source = self.provider("cloudformation", "get-template", StackName=stack["StackId"], TemplateStage="Original").get("TemplateBody")
+        require(stack.get("StackStatus") == "CREATE_COMPLETE" and not stack.get("RoleARN")
+            and OWNER.CHANGE_SETS.parameter_values(stack.get("Parameters")) == request["parameters"]
+            and hashlib.sha256(OWNER.RESERVATIONS.canonical(OWNER.CF.template(source))).hexdigest() == request["template_sha256"],
+            "recovery-original-stack-changed")
+        events = self.provider("cloudformation", "describe-stack-events", StackName=stack["StackId"])
+        require(any(row.get("ResourceStatus") == "CREATE_COMPLETE" and row.get("ResourceType") == "AWS::CloudFormation::Stack"
+            for row in OWNER.CHANGE_SETS.execution_events(events, original["operation_id"], stack["StackId"])),
+            "recovery-original-execution-unconfirmed")
+        qualified = NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=self.binding,
+            control=self.control, owner=OWNER, provider=self.provider)
+        self.recovery_qualified = qualified
+        document = {"binding": self.binding, "base": {"provider_facts": {"qualified-session-control/v1": qualified.fingerprint}}}
+        return self.retire(self.records, document, unarmed=True)
+
+    def _qualify_operator_source(self):
+        publisher = module("session_registry_publication", self.root /
+            "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/environment-session-controller-package-custody/publication.py").PUBLISHER
+        contract = self.preparation.read_document(self.root,
+            "infra/04.deploy/03.product/image/environment-session-controller/image-contract.yml")
+        paths = contract["source_paths"]
+        publisher.run(["git", "diff", "--quiet", "HEAD", "--", *paths])
+        require(not publisher.run(["git", "ls-files", "--others", "--exclude-standard", "--", *paths]), "source-uncommitted")
+        names = publisher.run(["git", "ls-files", "-z", "--", *paths]).split("\0")
+        self.source_files = tuple(self.root / name for name in names if name)
+        self.source_artifact = self._source_artifact()
+        # The ordinary private runner owns proof and trusted unchanged reuse.
+        # No supplied receipt, fake image smoke or bootstrap publication cycle.
+        try:
+            result = subprocess.run(["bash", "scripts/repo/check-selection/script.sh", "--checks",
+                "environment-session-controller", "environment-session-controller-package",
+                "--execute-local", "--json"], cwd=self.root, env=self.environment,
+                capture_output=True, timeout=180, check=False)
+        except (OSError, subprocess.SubprocessError):
+            raise SetupFailure("source-qualification-unconfirmed") from None
+        require(result.returncode == 0 and self._source_artifact() == self.source_artifact,
+            "source-qualification-unconfirmed")
+        self.source_qualification, self.custody = self.source_artifact, None
+        self.provider = OWNER.SESSION_CLI.SessionProvider(profile=self.configuration["profile"],
+            region=self.configuration["region"], environment=self.environment)
+        self.operator = NATIVE.operator_arn(self.provider, self.configuration["account"])
+
     def _setup_contract(self, retirement=False):
         contract = deepcopy(self.realization_contract)
         if retirement:
@@ -176,7 +313,8 @@ class Startup:
             and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
             "setup-authority-unconfirmed")
         if self.custody is None:
-            require(type(self) is PublicationStartup and self.source_qualification == self.source_artifact,
+            require((type(self) is PublicationStartup or getattr(self, "recovery_only", False))
+                and self.source_qualification == self.source_artifact,
                 "artifact-unconfirmed")
         else:
             receipt = self.custody["receipt"]
@@ -249,6 +387,7 @@ class Startup:
                 and row.get("EvalResourceName") == stack_id for row in rows), "execution-preflight-unconfirmed")
 
     def _arm_expiry(self, qualified, request):
+        self._require_setup_open()
         require(self._source_artifact() == self.source_artifact and qualified.actor == "requester"
             and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
             "setup-authority-unconfirmed")
@@ -336,6 +475,7 @@ class Startup:
 
     def _stack(self, stage, name, reference, parameters):
         """Only exact source-derived CREATE; never update or delete a stack."""
+        self._require_setup_open()
         require((stage, name, reference) in (
             ("records", self.control["records_stack"], self.control["records_template"]),
             ("control", self.control["stack"], self.control["template"])), "stack-selection-invalid")
@@ -542,13 +682,18 @@ class Startup:
         require(checked == document and old.observe_cleanup_completion() is not None, "predecessor-not-completed")
         return self.retire(old, checked)
 
-    def retire(self, records, document):
+    def _require_setup_open(self):
+        path = self.store.root / "retire-delete.json"
+        OWNER.RESERVATIONS.no_symlinks(path)
+        require(not getattr(self, "recovery_only", False) and not path.exists(), "setup-admission-closed")
+
+    def retire(self, records, document, *, unarmed=False):
         """Source-qualified operator closes old execution and deletes exact control."""
-        require(document == records.observe_existing()["document"]
+        require(self._unarmed(records) if unarmed else document == records.observe_existing()["document"]
             and records.observe_cleanup_completion() is not None, "cleanup-not-completed")
         prefix = "s-" + document["binding"]["session_id"][:19]
         control = {**self.control, "stack": prefix + "-session-control"}
-        store = SetupStore(self.root / ".cache/environment-session-setup" / document["binding"]["session_id"])
+        store = self.store if unarmed else SetupStore(self.root / ".cache/environment-session-setup" / document["binding"]["session_id"])
         stack = self._missing("describe-stacks", StackName=control["stack"])
         if stack is None:
             for suffix in ("foreground", "cleanup-worker", "cfn-create", "cfn-cleanup", "expiry-role"):
@@ -578,18 +723,21 @@ class Startup:
             + ":stack/" + control["stack"] + "/"), "retirement-stack-unconfirmed")
         request = {"stage": "retire", "stack_id": stack_id,
             "control_fingerprint": document["base"]["provider_facts"]["qualified-session-control/v1"]}
+        if unarmed:
+            request["original_setup_sha256"] = self.original_creation["request_sha256"]
         reserved = store.read("delete", request)
         if rows[0].get("StackStatus") in ("DELETE_IN_PROGRESS", "DELETE_COMPLETE"):
             require(reserved is not None, "retirement-custody-unconfirmed")
             return False
         source = self.provider("cloudformation", "get-template", StackName=stack_id, TemplateStage="Original").get("TemplateBody")
-        qualified = NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=document["binding"],
+        qualified = self.recovery_qualified if unarmed else NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=document["binding"],
             control=control, owner=OWNER, provider=self.provider, _source=OWNER.CF.template(source),
             _original_fingerprint=request["control_fingerprint"])
         qualified.activate("requester")
         qualified.setup_provider = self.provider
-        qualified.require_predecessor_stacks_deleted(document)
-        for stage, value in (("expiry", "{}"), ("cleanup", '{"cleanup_now":true}')):
+        if not unarmed:
+            qualified.require_predecessor_stacks_deleted(document)
+        for stage, value in (() if unarmed else (("expiry", "{}"), ("cleanup", '{"cleanup_now":true}'))):
             execution = qualified.version.rsplit(":", 1)[0].replace(":stateMachine:", ":execution:") + ":" + stage + "-" + document["binding"]["session_id"]
             try:
                 observed = self.provider("stepfunctions", "describe-execution", executionArn=execution)
@@ -636,7 +784,7 @@ class Startup:
                     "AWS_CLI_AUTO_PROMPT": "off", "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS": "true"})
         OWNER.CHANGE_SETS.delete(send, store, phase="delete", request=request,
             arguments={"StackName": qualified.stack_id},
-            precondition=lambda _: require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
+            precondition=lambda _: self._unarmed(records) if unarmed else require(records.observe_cleanup_completion() is not None, "cleanup-not-completed"),
             observe=lambda _: None, passthrough=(SetupFailure,))
         return False
 
@@ -663,36 +811,12 @@ class PublicationStartup(Startup):
         previous_store = SetupStore(self.root / ".cache/environment-session-setup/publication")
         self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
         self.binding = {"expires_at": self.clock() + 900}
-        publisher = module("session_registry_publication", self.root /
-            "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/environment-session-controller-package-custody/publication.py").PUBLISHER
-        contract = self.preparation.read_document(self.root,
-            "infra/04.deploy/03.product/image/environment-session-controller/image-contract.yml")
-        paths = contract["source_paths"]
-        publisher.run(["git", "diff", "--quiet", "HEAD", "--", *paths])
-        require(not publisher.run(["git", "ls-files", "--others", "--exclude-standard", "--", *paths]), "source-uncommitted")
-        names = publisher.run(["git", "ls-files", "-z", "--", *paths]).split("\0")
-        self.source_files = tuple(self.root / name for name in names if name)
-        self.source_artifact = self._source_artifact()
+        self._qualify_operator_source()
         self.store = SetupStore(previous_store.root / self.source_artifact.removeprefix("sha256:"))
         original = previous_store.root / "control-prepare.json"
         OWNER.RESERVATIONS.no_symlinks(original)
         if original.exists():
             self._read_predecessor(previous_store)
-        # The ordinary private runner owns proof and trusted unchanged reuse.
-        # No supplied receipt, fake image smoke or bootstrap publication cycle.
-        try:
-            result = subprocess.run(["bash", "scripts/repo/check-selection/script.sh", "--checks",
-                "environment-session-controller", "environment-session-controller-package",
-                "--execute-local", "--json"], cwd=self.root, env=self.environment,
-                capture_output=True, timeout=180, check=False)
-        except (OSError, subprocess.SubprocessError):
-            raise SetupFailure("source-qualification-unconfirmed") from None
-        require(result.returncode == 0 and self._source_artifact() == self.source_artifact,
-            "source-qualification-unconfirmed")
-        self.source_qualification, self.custody = self.source_artifact, None
-        self.provider = OWNER.SESSION_CLI.SessionProvider(profile=self.configuration["profile"],
-            region=self.configuration["region"], environment=self.environment)
-        self.operator = NATIVE.operator_arn(self.provider, self.configuration["account"])
 
     def _read_predecessor(self, previous_store):
         try:
@@ -724,20 +848,30 @@ class PublicationStartup(Startup):
 if __name__ == "__main__":
     import argparse
     import os
-    parser = argparse.ArgumentParser(description="Create only the fixed controller registry and publishing role.")
-    parser.add_argument("operation", choices=("publication",))
+    parser = argparse.ArgumentParser(description="Set up controller publication or recover an explicitly approved unused setup.")
+    parser.add_argument("operation", choices=("publication", "recover-setup"))
+    parser.add_argument("--input", type=Path)
     args = parser.parse_args()
     try:
-        startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
+        if args.operation == "publication":
+            startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
+            advance = startup.advance
+        else:
+            require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
+            document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
+            startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ))
+            advance = lambda: True if startup.recover_unarmed() else None
         deadline = time.monotonic() + 600
-        while startup.advance() is None:
+        while advance() is None:
             if time.monotonic() >= deadline:
-                print(json.dumps({"status": "pending", "reason": "environment-session-publication-pending"}))
+                print(json.dumps({"status": "pending", "reason": "environment-session-" +
+                    ("publication-pending" if args.operation == "publication" else "setup-recovery-pending")}))
                 raise SystemExit(2)
             time.sleep(5)
-        print(json.dumps({"status": "completed", "stage": "publication-infrastructure"}))
+        print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication" else "unarmed-setup-recovery"}))
     except Exception as failure:
-        code = getattr(failure, "code", "environment-session-publication-unconfirmed")
-        safe = code if re.fullmatch(r"[a-z][a-z0-9-]{1,100}", str(code)) else "environment-session-publication-unconfirmed"
+        fallback = "environment-session-" + ("publication-unconfirmed" if args.operation == "publication" else "setup-recovery-unconfirmed")
+        code = getattr(failure, "code", fallback)
+        safe = code if re.fullmatch(r"[a-z][a-z0-9-]{1,100}", str(code)) else fallback
         print(json.dumps({"status": "blocked", "reason": safe}))
         raise SystemExit(1)

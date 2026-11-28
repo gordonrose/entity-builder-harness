@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.aws.environment-sessions
-#   version: 7
+#   version: 8
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -964,6 +964,10 @@ class SessionHandoffTests(unittest.TestCase):
         return {"stack": stack, "stack_id": stack_id}
 
     def native_cleanup_fixture(self, *, whole_graph=False, cleanup=True):
+        # Cleanup decisions reuse the exact fake provider without repeated
+        # process/state serialization; dedicated transport cases stay native.
+        if not hasattr(self, "_in_process_state"):
+            self.enterContext(self.in_process_aws())
         if whole_graph:
             self.select_plan(self.entity_plan)
         stacks = self.plan["stack_order"] if whole_graph else (self.stack,)

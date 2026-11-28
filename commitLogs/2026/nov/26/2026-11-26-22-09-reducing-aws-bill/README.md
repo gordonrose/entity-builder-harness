@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T17:32:58Z
-latest_commit_sha: b33763ff0d651cc19b105d95be325b9e5e925da2
-chat_duration: 156213s (01:19:23:33)
+latest_commit_at_utc: 2026-11-28T18:06:24Z
+latest_commit_sha: e794113275642d6fd648bd25ba56a74690558925
+chat_duration: 158219s (01:19:56:59)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2136,6 +2136,17 @@ Summary: Approved retirement capability first source increment only: four operat
 
 ADR impact: none: approved folder and cohesive file-size admission; existing governance retained
 
+
+### 2026-11-28T18:06:24Z - Commit recorded
+
+Commit: `e794113275642d6fd648bd25ba56a74690558925`
+
+Message: fix(deploy): restore acceptance fixture and format-safe observability
+
+Summary: Correct two actual prerequisites exposed by integration: acceptance fixture now supplies exactly the initial sources named by the existing route reader; observability validator compares spacing-sensitive controls structurally through the existing CloudFormation projection. Remaining identity/alarm/security checks, production template/defaults and AWS state are unchanged. Existing tests correct old formatting assumptions and cover equivalent formatting plus exact counterexamples, not weaker expectations. Prepared registered observability regression passes4.783s and acceptance regression passes112.150s. Mandatory staged gate passes57.625s; all five exact index/worktree bytes match. Prior complete integration attempt timed out600s after one failed regression and two route passes; session check and remaining impact are incomplete. These corrections fix that recorded regression, not complete integration/promotion/live proof. No publication/AWS writes, apps, retirements or savings. Exact unarmed controller still awaits setup-failure recovery approval.
+
+ADR impact: none: ordinary compatibility corrections at existing owners; no new script/check/workflow
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2235,6 +2246,13 @@ ADR impact: none: approved folder and cohesive file-size admission; existing gov
   Summary: Approved retirement capability first source increment only: four operation/helper/test/wrapper sources reuse existing AWS CLI/template/parameter/serialization owners. Closed read-only stack incarnation and metadata comparison, importer count and safe finite failures; never deletion admission or native presence/consumer/quiescence proof. Bounded admission review pass_with_notes after one native timestamp correction. Prepared registered fixture passes0.253s/6.899s total; mandatory staged gate passes57.134s with no findings and all eight exact index/worktree identities match. Full affected integration/promotion remains pending, not claimed. No AWS writes, no app deployed, no old resources retired or savings. Exact unarmed session controller remains awaiting explicitly requested setup-failure recovery approval.
   ADR impact: none: approved folder and cohesive file-size admission; existing governance retained
 
+
+- Commit: `e794113275642d6fd648bd25ba56a74690558925`
+  Time UTC: 2026-11-28T18:06:24Z
+  Message: fix(deploy): restore acceptance fixture and format-safe observability
+  Summary: Correct two actual prerequisites exposed by integration: acceptance fixture now supplies exactly the initial sources named by the existing route reader; observability validator compares spacing-sensitive controls structurally through the existing CloudFormation projection. Remaining identity/alarm/security checks, production template/defaults and AWS state are unchanged. Existing tests correct old formatting assumptions and cover equivalent formatting plus exact counterexamples, not weaker expectations. Prepared registered observability regression passes4.783s and acceptance regression passes112.150s. Mandatory staged gate passes57.625s; all five exact index/worktree bytes match. Prior complete integration attempt timed out600s after one failed regression and two route passes; session check and remaining impact are incomplete. These corrections fix that recorded regression, not complete integration/promotion/live proof. No publication/AWS writes, apps, retirements or savings. Exact unarmed controller still awaits setup-failure recovery approval.
+  ADR impact: none: ordinary compatibility corrections at existing owners; no new script/check/workflow
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2248,15 +2266,18 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T17:32:58Z
-Latest commit SHA: b33763ff0d651cc19b105d95be325b9e5e925da2
-Chat duration: 156213s (01:19:23:33)
+Latest commit at UTC: 2026-11-28T18:06:24Z
+Latest commit SHA: e794113275642d6fd648bd25ba56a74690558925
+Chat duration: 158219s (01:19:56:59)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 bounded setup recovery is explicitly approved: remove only s-54c945debe914ac1bac-session-control after original setup custody and fresh proof no application resources, expiry executions or cleanup builds. Existing operator source qualification, NativeControl, GateBook and one-send deletion are reused. No fake application record/completion, new framework or packaging path. Recovery objects cannot create/arm; retained deletion intent also closes ordinary setup. Final focused recovery tests pass2cases/0.600s, including original identity, started-work refusals and lost-response no-replay. Registered controller/package qualification and live deletion remain pending. The aws-environment-sessions600s run ended incomplete599.917s/exit124, not a pass; do not repeat it unchanged. A malformed local ledger patch was stopped and repaired from its unchanged HEAD source plus the intended two review/hash updates; no user changes were replaced. The earlier30-minute checkpoint elapsed without AWS removal; no application deployed, legacy removal or savings claimed.
+- Nov28 session-cost measurement and bounded correction:180s diagnostic ended incomplete after ten captured passing case lines, not full suite proof. First two timing samples are reliable: absent-prerequisites0.253s; allocated-native-lineage113.639s. Later per-case values are unreliable because stderr can deliver completion and next start together; discard those timings rather than claim near-zero cases or unknown current test identity. Snapshot metadata observed662 fake-provider calls/history31 and roughly1.2MB state. The identical lineage case/all assertions with existing in_process_aws passes in22.608s total including class setup (diagnostic only). Reuse that exact helper at native_cleanup_fixture, which inspection shows has five cleanup-decision callers and no dedicated transport callers. No assertions, production operation, simulated provider program, source plan, gate policy or check scheduling changes; transport tests retain real subprocesses. Avoid nested context if a connected fixture already entered it. Source correction is four body lines plus version bump, no new helper/review/scheduler/check. Prepared registered aws-environment-sessions run budget600s now measures the changed owner, not an unchanged broad retry; complete integration remains pending regardless of this own-check result. No AWS writes; setup recovery approval remains absent.
+- Nov28 next integration bottleneck audit after e7941132: preceding goal turn made progress with two accepted prerequisite corrections, not complete promotion. Current source inspection finds the session suite already owns an in_process_aws fixture used by connected controller proof while transport cases intentionally retain real subprocesses. Do not blanket-mock the whole suite or add a scheduler/check to hide timeout. One180s performance diagnostic invokes existing environment-sessions-test.py -v (not final registered proof), projects only unittest case names/status/elapsed and finite error identities, and locates time cost before any source change. The earlier600s broad run is not repeated or stretched. New raw test output is neither printed nor retained as accepted proof. Original unarmed-controller recovery permission remains unanswered; no AWS mutation or second session.
 - Nov28 corrected prerequisite acceptance: registered observability-mvp-declaration-regression passes4.783s/9.694s total, including current source plus semantic-format equivalence, all earlier negative cases, eight new exact control mutations and four safe CLI loader failures. Registered acceptance-route-regression now passes112.150s/117.879s total after the two actual corrections. Both runs used prepared stable inputs; no source template/AWS changes, new check or altered expected failure. Five-path source checkpoint includes existing acceptance fixture, observability validator/test, owning diagnostic review and this log. Final mandatory commit gate pending. Complete affected integration remains unestablished after the600s interrupted run; aws-environment-sessions was incomplete, not passed/failed, and remaining local/controller/provider checks were not reached. No publication or live rehearsal was performed; setup recovery approval remains absent. Existing source checkpoints e92bdf09/b33763ff and new correction are local only, not accepted production or retirement execution.
 - Nov28 next acceptance prerequisite: corrected registered acceptance wrapper fails178.655s/186.464s total; smaller changed full_route probe64.009s now reaches downstream target declaration and exposes observability-mvp-declaration-invalid. Actual existing observability validator independently reports observability-provider-realization-invalid in0.042s. Source confirms spacing-sensitive literal checks contradict the compacted unchanged YAML; initial-source omission was real and is corrected, not proof of complete regression. Replace only formatting-sensitive EnableObservability/condition/collector registry/environment-control literals with exact structural comparisons through the already-used duplicate-safe CloudFormation projection. Remaining security/telemetry string guards, identities and alarms stay unchanged; no template or AWS edits. Existing test fixes seven old formatting assumptions, adds eight exact control counterexamples and equivalent compact/expanded-flow success with parser-confirmed equality. Finite failure codes and import boundaries remain unchanged; diagnostic source identity refreshed. Own registered observability check budget60s, then acceptance regression240s on changed inputs; no unchanged broad rerun. Existing adopted diagnostic scope remains static declaration proof, not live telemetry or promotion.
 - Nov28 failed acceptance owner diagnosis/correction: registered wrapper reproduced failure104.123s; safe traceback localized its duplicate-inventory fixture to prior route coverage rejection. Smaller existing full_route fixture probe30.624s reports acceptance-route-initial-source-missing (diagnostic only, not acceptance). Temporary root copied infra/image declarations but omitted sources newly required by existing initial_task_sources. Correct fixture at owner to copy exactly those declared source files using that existing reader, not bypass route validation, change expected failures, copy the whole repository or modify production promotion. No new script/admission/reviewer. Prepare changed source then run registered acceptance-route-regression once,240s budget; actual source mutation invalidates failed fixture evidence, not unrelated passed checks. This fixes a real prerequisite gap; complete integration/image/live acceptance remains pending.

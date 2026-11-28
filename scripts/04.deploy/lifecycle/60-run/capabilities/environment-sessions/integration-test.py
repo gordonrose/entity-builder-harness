@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -709,6 +709,107 @@ class StartupTests(unittest.TestCase):
             retained = completion[0].read_bytes()
             self.assertTrue(startup.retire(records, document))
             self.assertEqual(completion[0].read_bytes(), retained)
+
+    def test_unarmed_setup_uses_original_custody_and_never_replays_delete(self):
+        helper = self.setup
+        fixture, _, _ = self.fixture()
+        store = fixture.store
+        session = "a" * 32
+        name = "s-" + session[:19] + "-session-control"
+        arn = "arn:aws:cloudformation:eu-west-1:337159794548:stack/" + name + "/original"
+        source = helper.OWNER.CF.template((fixture.root / fixture.control["template"]).read_text())
+        parameters = {key: "fixture" for key in source["Parameters"]}
+        parameters.update(SessionId=session, SetupOperatorArn=fixture.operator, Records="session-fixture")
+        request = {"stage": "control", "stack": name, "parameters": parameters,
+            "template_sha256": hashlib.sha256(helper.OWNER.RESERVATIONS.canonical(source)).hexdigest(),
+            "source_artifact": fixture.source_artifact}
+        store.reserve("prepare", request)
+        original, _ = store.reserve("execute", request)
+        state = {"record": None, "app": False, "executions": [], "ids": [], "missing": False, "token": original["operation_id"]}
+        sent = []
+        def provider(service, operation, **arguments):
+            if (service, operation) == ("sts", "get-caller-identity"):
+                return {"Account": "337159794548", "Arn": fixture.operator, "UserId": "operator"}
+            if service == "cloudformation" and operation == "describe-stacks":
+                if arguments["StackName"] != name:
+                    if state["app"]: return {"Stacks": [{"StackId": "private-canary"}]}
+                    raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+                if state["missing"]: raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+                return {"Stacks": [{"StackName": name, "StackId": arn, "StackStatus": "CREATE_COMPLETE",
+                    "Parameters": [{"ParameterKey": key, "ParameterValue": value} for key, value in parameters.items()]}]}
+            if service == "cloudformation" and operation == "get-template": return {"TemplateBody": source}
+            if service == "cloudformation" and operation == "describe-stack-events":
+                return {"StackEvents": [{"PhysicalResourceId": arn, "ClientRequestToken": state["token"],
+                    "ResourceType": "AWS::CloudFormation::Stack", "ResourceStatus": "CREATE_COMPLETE"}]}
+            if service in ("stepfunctions", "codebuild") and state["missing"]:
+                raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+            if service == "stepfunctions" and operation == "list-executions": return {"executions": state["executions"]}
+            if service == "codebuild" and operation == "list-builds-for-project": return {"ids": state["ids"]}
+            if service == "iam" and operation == "get-role":
+                raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+            if service == "iam" and operation == "simulate-principal-policy":
+                return {"EvaluationResults": [{"EvalActionName": action, "EvalResourceName": arn,
+                    "EvalDecision": "allowed", "MissingContextValues": []} for action in arguments["ActionNames"]]}
+            self.fail("Unexpected recovery provider call")
+        def qualify(selected):
+            selected.source_files = fixture.source_files
+            selected.source_artifact = selected._source_artifact()
+            selected.source_qualification, selected.custody = selected.source_artifact, None
+            selected.provider, selected.operator = provider, fixture.operator
+        intent = {"schema": "deploy/environment-session-intent/v1", "target": "kanbien-core-platform",
+            "scope": "core-server-persistence", "session_id": session, "starts_at": 1000, "expires_at": 8200,
+            "environment_lifecycle": {"mode": "temporary", "data_retention": "discard", "max_duration_seconds": 7200}}
+        with patch.object(helper.Startup, "_qualify_operator_source", qualify), patch.object(helper, "SetupStore", return_value=store):
+            recovery = helper.Startup.recovery(root=fixture.root,
+                document={"schema": "deploy/environment-session-start/v1", "intent": intent}, environment={})
+        qualified = SimpleNamespace(stack_id=arn, fingerprint="f" * 64, actor="requester",
+            resources={"Fixture": {"type": "AWS::IAM::Role"}}, project={"name": "s-" + session[:19] + "-cleanup"},
+            parameters={"SetupOperatorArn": fixture.operator}, activate=lambda actor: self.assertEqual(actor, "requester"))
+        def delete(command, **options):
+            self.assertEqual(command[:5], ["aws", "cloudformation", "delete-stack", "--stack-name", arn])
+            self.assertNotIn("--role-arn", command)
+            sent.append(command)
+            raise helper.OWNER.SESSION_CLI.CLI.CliFailure("aws-command-timeout")
+        with patch.object(recovery.records, "_read", side_effect=lambda: state["record"]), \
+                patch.object(helper.NATIVE, "NativeControl", return_value=qualified), \
+                patch.object(helper.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=delete):
+            for key, value, reason in (("record", {}, "recovery-application-record-present"),
+                    ("app", True, "recovery-application-stack-present"),
+                    ("executions", [{}], "recovery-work-started-or-unknown"),
+                    ("ids", ["fixture:build"], "recovery-work-started-or-unknown"),
+                    ("token", "foreign", "recovery-original-execution-unconfirmed")):
+                previous = state[key]; state[key] = value
+                with self.assertRaises(helper.SetupFailure) as failure: recovery.recover_unarmed()
+                self.assertEqual(failure.exception.code, "environment-session-setup-" + reason)
+                self.assertEqual(sent, [])
+                state[key] = previous
+            with self.assertRaises(helper.SetupFailure): recovery._arm_expiry(qualified, {})
+            with self.assertRaises(helper.SetupFailure): recovery._stack("control", name, fixture.control["template"], parameters)
+            with self.assertRaises(helper.OWNER.CHANGE_SETS.ChangeSetFailure): recovery.recover_unarmed()
+            self.assertFalse(recovery.recover_unarmed())
+            self.assertEqual(len(sent), 1)
+            state["missing"] = True
+            self.assertTrue(recovery.recover_unarmed())
+            self.assertTrue(recovery.recover_unarmed())
+            self.assertEqual(len(sent), 1)
+            self.assertIsNone(state["record"])
+
+    def test_recovery_execution_list_uses_closed_complete_transport(self):
+        transport = self.setup.OWNER.SESSION_CLI
+        provider = transport.SessionProvider(profile="fixture", region="eu-west-1", environment={})
+        arn = "arn:aws:states:eu-west-1:337159794548:stateMachine:s-" + "a" * 19 + "-expiry"
+        def inspect(command, **options):
+            raw = Path(command[command.index("--cli-input-json") + 1].removeprefix("file://")).read_text()
+            self.assertEqual(json.loads(raw), {"stateMachineArn": arn})
+            self.assertNotIn("--no-paginate", command)
+            return {"executions": []}
+        with patch.object(transport.CLI, "invoke_json", side_effect=inspect) as invoke:
+            self.assertEqual(provider("stepfunctions", "list-executions", stateMachineArn=arn), {"executions": []})
+            with self.assertRaises(transport.SessionProviderFailure):
+                provider("stepfunctions", "list-executions", stateMachineArn=arn, statusFilter="RUNNING")
+            invoke.assert_called_once()
+        with patch.object(transport.CLI, "invoke_json", return_value={"executions": [], "nextToken": "private-canary"}):
+            with self.assertRaises(transport.SessionProviderFailure): provider("stepfunctions", "list-executions", stateMachineArn=arn)
 
     def test_start_command_waits_for_protection_and_preserves_functional_verdict(self):
         fixture = ControlledAssembly()

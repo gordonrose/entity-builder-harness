@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.aws.session-cli
-#   version: 3
+#   version: 4
 #   status: active
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -65,6 +65,7 @@ _ARGUMENTS = {
     ("stepfunctions", "start-execution"): {"stateMachineArn": str, "name": str, "input": str},
     ("stepfunctions", "describe-execution"): {"executionArn": str},
     ("stepfunctions", "describe-state-machine"): {"stateMachineArn": str},
+    ("stepfunctions", "list-executions"): {"stateMachineArn": str},
     ("stepfunctions", "stop-execution"): {"executionArn": str, "error": str, "cause": str},
     ("cloudformation", "create-change-set"): {
         "StackName": str, "ChangeSetName": str, "ChangeSetType": str,

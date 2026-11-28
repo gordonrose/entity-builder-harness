@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: aws.workflows.execute-approved-aws-change
-  version: 8
+  version: 9
   status: active
   created_on: "2026-06-19"
   updated_on: "2026-11-28"
@@ -168,6 +168,12 @@ cleanup outcome and remaining owned resources separately. This workflow addition
 does not itself provision or qualify the controller, worker or ownership store.
 
 ## Existing-resource retirement
+
+For an explicitly approved unarmed setup recovery, select the provider-owned
+[setup recovery boundary](../standards/operational-realization-applicability.md#explicitly-approved-unarmed-setup-recovery).
+Use the existing source qualification, original setup records and normal
+single-submission deletion gates; absent application work is not a fabricated
+cleanup-completion receipt. Keep the original failed setup outcome distinct.
 
 Use the provider-owned [retirement boundary](../standards/operational-realization-applicability.md#existing-resource-retirement)
 only within recorded explicit retirement authority. Match each exact phase plan
