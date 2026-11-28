@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: deploy.plan.disposable-test-environments
-version: 1
+version: 2
 status: draft
 created_on: "2026-11-26"
 updated_on: "2026-11-28"
@@ -59,7 +59,11 @@ Current source checkpoint (2026-11-28): settings and isolated source plans are i
 
 The controller image packaging folders were explicitly approved and their existing-image publication path is implemented. The bounded controller check is registered. Local proof covers setup recovery, worker qualification, task admission/stop uncertainty, successor CAS, actual reservation-to-runtime-gate-to-versioned-record handoff, expiry admission and original-admission completion without replay. The root remains v10 (reserved bound 65,283 / 65,536 bytes); its existing task-state child is v5. Measured results and remaining proof are kept in the canonical session record, not inferred from an earlier exploratory full-controller run.
 
-The fixed publication infrastructure exists in AWS: one controller image repository and one exact publisher role. Source checkpoint c3e445ea passed its five affected registered checks. Three hosted publications were dispatched and explicitly approved by the user; all stopped in qualification before publication. Current corrections address an omitted platform-contract archive glob and two interacting historical/local fixture assumptions. The local Docker daemon is now available under escalation, superseding the earlier unavailable observation. Remaining are successful package qualification/publication, protected session setup, live create/test/remove/recreate, and separately governed retirement. The user explicitly approved adding that missing retirement support. No temporary application has been created, no existing resource has been retired and no savings are established. GitHub retains main plus the exact approved task branch, with reviewers and protections unchanged.
+All three required image publications have succeeded, including strict security scans and signing. The controller's latest qualified source is0008b0c5; application packages are reused rather than rebuilt after controller-only corrections. Live setup created the permanent private versioned evidence store and one exact per-session controller. It stopped before expiry launch/application deployment at an IAM pagination-format mismatch. The transport correction is checkpointed locally as e92bdf09 with focused read-only evidence; full affected integration and publication remain pending. The current controller has zero expiry executions and cleanup builds. Its setup-failure retirement path is a real governance gap awaiting explicit approval; do not manufacture application cleanup completion to remove it.
+
+The user approved the reusable retirement capability home and necessary cohesive files. Its first source increment is read-only observation: exact stack incarnation, template/parameter/tag hashes, recorded resource identity and exported-output importers. It does not establish native resource presence, all consumers, quiescence, rehearsal acceptance or deletion permission. Existing-resource execution remains closed pending those connected gates and successful replacement rehearsal. No temporary application has been deployed, no existing resource has been retired and no savings are established. Exact results and identifiers belong to the canonical session record. GitHub retains main plus the exact approved task branch, with reviewers and protections unchanged.
+
+The initial command is `python3 -B scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py observe --profile <profile> --input <inventory.json>`. Its `deploy/resource-retirement-inventory/v1` input contains account/region, protected resource IDs and exact stack ARN/creation time/template, parameter and tag hashes/resource identity rows. It reads only those stacks and their exported-output importers. The input is a saved comparison baseline, not approval; a matched snapshot always reports `deletion_admitted: false`, native presence unproved and consumer/quiescence review required. No execute/delete command is available yet.
 
 | Milestone | What it delivers | Done when |
 | --- | --- | --- |

@@ -3,6 +3,35 @@
   "baseline": "d94da2b9401d3abcf86618b5d497e9b93903490a",
   "reviews": [
     {
+      "owner": "resource-retirement-observation",
+      "status": "partial",
+      "reason": "Reviewed first read-only retirement phase: closed inventory identities and five STS/CloudFormation read operations reuse existing CLI classification, template parsing, parameter and canonical serialization owners. Real command rejects duplicate/oversized/invalid input, wrong account/incarnation/source/parameters/tags/resources, protected overlap and incomplete observations; safe finite owner/AWS reasons and input-versus-observation processing fallbacks exclude raw values. Tests assert exact reasons, CLI no-write/no-replay restrictions, private canaries, importer counts and explicit absence of deletion/native-presence/consumer qualification. Matching metadata is never approval or owned physical-removal evidence.",
+      "remaining_debt": [
+        "Read-only snapshot comparison is not live resource presence, all-consumer/quiescence review, original approval authentication, rehearsal acceptance, deletion execution or billing proof; these later retirement boundaries remain closed.",
+        "Finite Python projection is partial Core/context/reporter adoption; bootstrap/import and all malformed native dependency permutations are not fully qualified."
+      ],
+      "definitions": [
+        "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py",
+        "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py"
+      ],
+      "tests": [
+        "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/test.py"
+      ],
+      "checks": [
+        "resource-retirement-observation"
+      ],
+      "sources": [
+        {
+          "path": "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/script.py",
+          "sha256": "416d8dd7aaefad4290fc3ab50b9eb13c86ec32014a2e7da1df5629c2fa0c3a8b"
+        },
+        {
+          "path": "scripts/04.deploy/lifecycle/50-deploy/capabilities/resource-retirement/aws.py",
+          "sha256": "22c6780f9b1677bb4a63ad00b3b60f492a69c3652ed8675c1f5d3caaea9ac2ac"
+        }
+      ]
+    },
+    {
       "owner": "shared-operational-realization-evidence",
       "status": "partial",
       "reason": "Extracted ordered gate/component/artifact/plan/count validation and immutable safe evidence writes from the existing real infrastructure route. Both the target wrapper and session setup use this same compiler-backed helper; it does not inspect providers, grant execution, produce actual component facts or retry effects. Existing target conditions remain compatible through its wrapper. Actual infrastructure-route proof and StartupTests cover missing components, wrong order/plan, native setup failures, retained intent and source/privacy boundaries. Runtime handoff extraction: historical sixth/seventh validation and completion now serve the actual target completion and native session readers. Original timestamps/artifacts/plan survive completion; provider observations and mutation authority remain caller-owned. Coupled create/cold/discard/delete and immutable evidence fixtures exercise the real compiler/store/sender handoff. The extracted timestamp check explicitly preserves the original task-step-completion-timestamp-invalid compiler reason. A direct actual-wrapper valid-six-gate/malformed-timestamp check passed; the broader renewal fixture clock now patches the actual shared reservation writer as well as the task clock, leaving the production sixty-second binding unchanged.",
