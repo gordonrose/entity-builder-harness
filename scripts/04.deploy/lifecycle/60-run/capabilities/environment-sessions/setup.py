@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.environment-sessions.setup
-#   version: 2
+#   version: 3
 #   status: draft
 #   created_on: "2026-11-28"
 #   updated_on: "2026-11-28"
@@ -431,9 +431,19 @@ class Startup:
         """Link terminal readback to the original admission, never recertify it."""
         store = self.store if store is None else store
         cache = store.root / "realization" / hashlib.sha256(OWNER.RESERVATIONS.canonical(request)).hexdigest()
-        plan = "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({"request": request,
-            "operation_id": reservation["operation_id"], "source": self.source_artifact, "operator": self.operator})).hexdigest()
         try:
+            candidates = sorted(cache.glob("execution-preflight-*.json"))
+            require(bool(candidates), "execution-admission-unconfirmed")
+            OWNER.RESERVATIONS.no_symlinks(candidates[-1])
+            admission = json.loads(candidates[-1].read_text())
+            source = admission["facts"]["artifact_bindings"][0]["immutable_reference"]
+            require(isinstance(source, str) and re.fullmatch(r"sha256:[a-f0-9]{64}", source),
+                "execution-admission-unconfirmed")
+            artifacts = {"infrastructure-controller-source": source}
+            plan = "sha256:" + hashlib.sha256(OWNER.RESERVATIONS.canonical({"request": request,
+                "operation_id": reservation["operation_id"], "source": source, "operator": self.operator})).hexdigest()
+            self.realization.validate_retained(self._setup_contract(request["stage"] == "retire"),
+                admission, plan, artifacts, through="execution-preflight")
             complete = cache / "completed.json"
             OWNER.RESERVATIONS.no_symlinks(complete)
             if complete.exists():
@@ -446,16 +456,12 @@ class Startup:
                 OWNER.RESERVATIONS.no_symlinks(retained)
                 require(hashlib.sha256(retained.read_bytes()).hexdigest() == value.get("evidence_sha256"),
                     "execution-custody-unconfirmed")
+                self.realization.validate_retained(self._setup_contract(request["stage"] == "retire"),
+                    json.loads(retained.read_text()), plan, artifacts)
                 return
-            candidates = sorted(cache.glob("execution-preflight-*.json"))
-            require(bool(candidates), "execution-admission-unconfirmed")
-            OWNER.RESERVATIONS.no_symlinks(candidates[-1])
-            admission = json.loads(candidates[-1].read_text())
-            require(admission.get("plan_sha256") == plan and
-                admission["facts"]["artifact_bindings"][0]["immutable_reference"] == self.source_artifact,
-                "execution-admission-unconfirmed")
+
             book = self.realization.GateBook(self._setup_contract(request["stage"] == "retire"),
-                {"infrastructure-controller-source": self.source_artifact}, cache,
+                artifacts, cache,
                 writer=OWNER.RESERVATIONS.write_exclusive,
                 clock=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 component_check_id="session-setup-components")

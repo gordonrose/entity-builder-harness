@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.aws.provisioning-recovery
-#   version: 6
+#   version: 7
 #   status: active
 #   created_on: "2026-10-26"
 #   updated_on: "2026-11-28"
@@ -133,6 +133,8 @@ class RecoveryCli(unittest.TestCase):
    ('servicediscovery','get-namespace','delete-namespace',('NamespaceNotFound',)),
    ('servicediscovery','get-service','delete-service',('ServiceNotFound',)),
    ('route53','get-hosted-zone','delete-hosted-zone',('NoSuchHostedZone',)),
+   ('stepfunctions','list-executions','start-execution',('StateMachineDoesNotExist',)),
+   ('codebuild','list-builds-for-project','start-build',('ResourceNotFoundException',)),
   ]
   for decoration in ('',' (reached max retries: 0)',' (reached max retries: 3)'):
    for service,operation,mutation,codes in selections:

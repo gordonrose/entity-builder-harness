@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T18:06:24Z
-latest_commit_sha: e794113275642d6fd648bd25ba56a74690558925
-chat_duration: 158219s (01:19:56:59)
+latest_commit_at_utc: 2026-11-28T18:57:00Z
+latest_commit_sha: 317f0de37a3fed31d6663398ff153fefb6e1f412
+chat_duration: 161255s (01:20:47:35)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -2147,6 +2147,17 @@ Summary: Correct two actual prerequisites exposed by integration: acceptance fix
 
 ADR impact: none: ordinary compatibility corrections at existing owners; no new script/check/workflow
 
+
+### 2026-11-28T18:57:00Z - Commit recorded
+
+Commit: `317f0de37a3fed31d6663398ff153fefb6e1f412`
+
+Message: fix(deploy): recover original unarmed session setup
+
+Summary: Approved original unused-controller recovery reuses source qualification and existing one-send deletion gates. Focused tests pass; registered controller and package pass43.46s total; mandatory nine-path gate passes63.224s. Full integration, live removal, application rehearsal, legacy retirement and billing proof remain pending.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2253,6 +2264,13 @@ ADR impact: none: ordinary compatibility corrections at existing owners; no new 
   Summary: Correct two actual prerequisites exposed by integration: acceptance fixture now supplies exactly the initial sources named by the existing route reader; observability validator compares spacing-sensitive controls structurally through the existing CloudFormation projection. Remaining identity/alarm/security checks, production template/defaults and AWS state are unchanged. Existing tests correct old formatting assumptions and cover equivalent formatting plus exact counterexamples, not weaker expectations. Prepared registered observability regression passes4.783s and acceptance regression passes112.150s. Mandatory staged gate passes57.625s; all five exact index/worktree bytes match. Prior complete integration attempt timed out600s after one failed regression and two route passes; session check and remaining impact are incomplete. These corrections fix that recorded regression, not complete integration/promotion/live proof. No publication/AWS writes, apps, retirements or savings. Exact unarmed controller still awaits setup-failure recovery approval.
   ADR impact: none: ordinary compatibility corrections at existing owners; no new script/check/workflow
 
+
+- Commit: `317f0de37a3fed31d6663398ff153fefb6e1f412`
+  Time UTC: 2026-11-28T18:57:00Z
+  Message: fix(deploy): recover original unarmed session setup
+  Summary: Approved original unused-controller recovery reuses source qualification and existing one-send deletion gates. Focused tests pass; registered controller and package pass43.46s total; mandatory nine-path gate passes63.224s. Full integration, live removal, application rehearsal, legacy retirement and billing proof remain pending.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2266,15 +2284,16 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T18:06:24Z
-Latest commit SHA: e794113275642d6fd648bd25ba56a74690558925
-Chat duration: 158219s (01:19:56:59)
+Latest commit at UTC: 2026-11-28T18:57:00Z
+Latest commit SHA: 317f0de37a3fed31d6663398ff153fefb6e1f412
+Chat duration: 161255s (01:20:47:35)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
 
 ## Notes
 
+- Nov28 live bounded recovery after317f0de3: registered controller/package passed43.460s total and exact nine-path mandatory gate passed63.224s. Recovery sent its one gated exact DeleteStack, observed DELETE_IN_PROGRESS, then stopped at terminal observation with finite aws-command-failed. Independent exact reads confirm controller stack missing (CloudFormation ValidationError), expiry state machine missing (StateMachineDoesNotExist), cleanup project missing (ResourceNotFoundException). No second delete is needed. Correct the existing response classifier for only those two reads, preserving mutation/unknown/permission failure behavior. Original-admission completion reuses its retained immutable source rather than current corrected source and validates that historical evidence through the existing owner; changed-source recovery test plus exact absence matrix pass3methods/0.311s. Final registered qualification/record reconciliation remain pending. Preserve original delete intent, evidence bucket and all unrelated resources. This is unused-controller removal, not application rehearsal, legacy retirement or bill savings.
 - Nov28 bounded setup recovery is explicitly approved: remove only s-54c945debe914ac1bac-session-control after original setup custody and fresh proof no application resources, expiry executions or cleanup builds. Existing operator source qualification, NativeControl, GateBook and one-send deletion are reused. No fake application record/completion, new framework or packaging path. Recovery objects cannot create/arm; retained deletion intent also closes ordinary setup. Final focused recovery tests pass2cases/0.600s, including original identity, started-work refusals and lost-response no-replay. Registered controller/package qualification and live deletion remain pending. The aws-environment-sessions600s run ended incomplete599.917s/exit124, not a pass; do not repeat it unchanged. A malformed local ledger patch was stopped and repaired from its unchanged HEAD source plus the intended two review/hash updates; no user changes were replaced. The earlier30-minute checkpoint elapsed without AWS removal; no application deployed, legacy removal or savings claimed.
 - Nov28 session-cost measurement and bounded correction:180s diagnostic ended incomplete after ten captured passing case lines, not full suite proof. First two timing samples are reliable: absent-prerequisites0.253s; allocated-native-lineage113.639s. Later per-case values are unreliable because stderr can deliver completion and next start together; discard those timings rather than claim near-zero cases or unknown current test identity. Snapshot metadata observed662 fake-provider calls/history31 and roughly1.2MB state. The identical lineage case/all assertions with existing in_process_aws passes in22.608s total including class setup (diagnostic only). Reuse that exact helper at native_cleanup_fixture, which inspection shows has five cleanup-decision callers and no dedicated transport callers. No assertions, production operation, simulated provider program, source plan, gate policy or check scheduling changes; transport tests retain real subprocesses. Avoid nested context if a connected fixture already entered it. Source correction is four body lines plus version bump, no new helper/review/scheduler/check. Prepared registered aws-environment-sessions run budget600s now measures the changed owner, not an unchanged broad retry; complete integration remains pending regardless of this own-check result. No AWS writes; setup recovery approval remains absent.
 - Nov28 next integration bottleneck audit after e7941132: preceding goal turn made progress with two accepted prerequisite corrections, not complete promotion. Current source inspection finds the session suite already owns an in_process_aws fixture used by connected controller proof while transport cases intentionally retain real subprocesses. Do not blanket-mock the whole suite or add a scheduler/check to hide timeout. One180s performance diagnostic invokes existing environment-sessions-test.py -v (not final registered proof), projects only unittest case names/status/elapsed and finite error identities, and locates time cost before any source change. The earlier600s broad run is not repeated or stretched. New raw test output is neither printed nor retained as accepted proof. Original unarmed-controller recovery permission remains unanswered; no AWS mutation or second session.

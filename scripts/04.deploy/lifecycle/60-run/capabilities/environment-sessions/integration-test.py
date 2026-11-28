@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.test.environment-session-controller
-#   version: 2
+#   version: 3
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -789,7 +789,11 @@ class StartupTests(unittest.TestCase):
             self.assertFalse(recovery.recover_unarmed())
             self.assertEqual(len(sent), 1)
             state["missing"] = True
+            original_source = recovery.source_artifact
+            recovery.source_artifact = "sha256:" + "9" * 64
             self.assertTrue(recovery.recover_unarmed())
+            completion = next(store.root.glob("realization/*/controlled-execution-*.json"))
+            self.assertEqual(json.loads(completion.read_text())["facts"]["artifact_bindings"][0]["immutable_reference"], original_source)
             self.assertTrue(recovery.recover_unarmed())
             self.assertEqual(len(sent), 1)
             self.assertIsNone(state["record"])

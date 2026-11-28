@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.provider.aws.response-classification
-#   version: 6
+#   version: 7
 #   status: active
 #   created_on: "2026-10-26"
 #   updated_on: "2026-11-28"
@@ -51,6 +51,8 @@ MISSING = {
     ("logs", "get-log-events"): {"ResourceNotFoundException"},
     ("s3api", "get-object"): {"NoSuchKey"},
     ("stepfunctions", "describe-execution"): {"ExecutionDoesNotExist"},
+    ("stepfunctions", "list-executions"): {"StateMachineDoesNotExist"},
+    ("codebuild", "list-builds-for-project"): {"ResourceNotFoundException"},
 }
 
 
