@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T21:09:13Z
-latest_commit_sha: 67a6b7300c8672e206226dbd64ce563c5fa32bf4
-chat_duration: 534521s (06:04:28:41)
+latest_commit_at_utc: 2026-11-28T22:13:09Z
+latest_commit_sha: df49b9e33400be7fbd49d0eb9813b267627986cf
+chat_duration: 538357s (06:05:32:37)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -969,6 +969,17 @@ Summary: Approved narrow route-association comparison correction; no new runtime
 
 Durable evidence: Direct controller tests and registered scheduling-provider-controls passed; actual caller admits reordered members, rejects changed identifiers, and preserves original intent. Diagnostic review remains partial; only reviewed admission.py hash changed. Full impact selection running; preserve original network intent rawSHA256fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2. Core maintenance update85a3053d is terminal; current automatic proof unproved. No architecture decision/ADR required: equivalent association comparison, not a new access or provider rule.
 
+
+### 2026-11-28T22:13:09Z - Commit recorded
+
+Commit: `df49b9e33400be7fbd49d0eb9813b267627986cf`
+
+Message: fix(deploy): compare route associations independently of order
+
+Summary: Approved four-file correction; route Associations sorted for comparison only, original snapshots unchanged. Actual caller tests admit reordered members and reject altered, missing and duplicate connections. Focused registered checks passed; complete affected integration9 passed,18 deferred,zero findings, report .cache/test-runs/20261128T221233Z-b981ae2c0f40473ba0e546f174a5402e/report.json. Staged gate passed. No new files, permissions, AGENTS edits, original-intent reset or AWS scheduler activation. First runtime proof remains pending.
+
+ADR impact: No new ADR: comparison of equivalent provider observations, unchanged access policy.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -1084,6 +1095,13 @@ Durable evidence: Direct controller tests and registered scheduling-provider-con
   Summary: Approved 30-file local checkpoint. Native execution/ownership-based cleanup and retained reporting facts; scoped acceptance/shared financial limits; read-only overrun worksheet. Complete declared affected local integration: 29 passed (21 executed/8 reused), zero findings, report .cache/test-runs/20261128T204734Z-c068bcef27b044a6863d0687441b7204/report.json. Staged commit gate passed with matching preparation. No push, merge, package, publication or AWS action; live scheduler proof remains unproved.
   ADR impact: No new ADR; corrects existing A2 ownership and realization policy.
 
+
+- Commit: `df49b9e33400be7fbd49d0eb9813b267627986cf`
+  Time UTC: 2026-11-28T22:13:09Z
+  Message: fix(deploy): compare route associations independently of order
+  Summary: Approved four-file correction; route Associations sorted for comparison only, original snapshots unchanged. Actual caller tests admit reordered members and reject altered, missing and duplicate connections. Focused registered checks passed; complete affected integration9 passed,18 deferred,zero findings, report .cache/test-runs/20261128T221233Z-b981ae2c0f40473ba0e546f174a5402e/report.json. Staged gate passed. No new files, permissions, AGENTS edits, original-intent reset or AWS scheduler activation. First runtime proof remains pending.
+  ADR impact: No new ADR: comparison of equivalent provider observations, unchanged access policy.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -1097,9 +1115,9 @@ Reason: This checkpoint corrects existing native-operation/reporting ownership a
 ## Session Metrics
 
 Raised at UTC: 2026-11-22T16:40:32Z
-Latest commit at UTC: 2026-11-28T21:09:13Z
-Latest commit SHA: 67a6b7300c8672e206226dbd64ce563c5fa32bf4
-Chat duration: 534521s (06:04:28:41)
+Latest commit at UTC: 2026-11-28T22:13:09Z
+Latest commit SHA: df49b9e33400be7fbd49d0eb9813b267627986cf
+Chat duration: 538357s (06:05:32:37)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
