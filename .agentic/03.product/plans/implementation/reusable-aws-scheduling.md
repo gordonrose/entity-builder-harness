@@ -19,28 +19,59 @@ used_by:
 
 ## Current task and authority
 
+Approved network-turnover correction (2026-11-28): change only the existing
+admission/controller/proof readers, their existing tests, owning workflow,
+diagnostic review and these progress records; no new files, checks, framework,
+AGENTS edits or staging repairs. First outcome remains the real automatic core
+job. Local correction/verification planning budget25minutes, then existing
+publication/deployment owners. Before editing: retain all live interface mapping,
+credential/policy/unknown-queue-consumer checks; include terminal ECS tasks only
+to authenticate an interface observed while that task was stopping. Re-read all
+roles, groups and subnets from the immutable baseline even when their task has
+gone. Compare access/network facts, not ephemeral consumer IDs. Existing finite
+admission failures still propagate through Failure/main without raw policies,
+credentials or automatic mutation replay. Planned tests exercise real fact
+composition, replacement/disappearance, retained-resource permission drift,
+unmapped interfaces and actual controller comparison. The shared network's
+original source is independent of later qualified application-image source;
+exact template/parameters and original execution lineage remain mandatory.
+Update the existing proof reader accordingly; do not rewrite the original intent
+or relax per-scope package/source/database binding. Existing scheduler registered
+checks own proof; live execution remains unproved until actual AWS results.
+Correction verification passed: normal metadata/process preparation completed;
+the three registered focused checks passed, then complete affected integration
+passed9/deferred18/zero findings in220.573seconds (151.940seconds commands),
+report `.cache/test-runs/20261128T145345Z-3cb859df61fa40e3a06521307dd8118b/report.json`.
+Preparation changed test-header dates only; reviewed executable hashes are
+unchanged. Next: normal task commit/promotion and fresh source-bound packages,
+then resume the same original network intent. No live proof is claimed.
+
 The user authorized continuing toward the first harmless live baseline and
 directed detailed cost checks to follow that bounded proof. Scope/image identity
 is now independent of upfront cost admission; final measured acceptance remains.
 The approved AGENTS marker and stale Entity test-fixture correction are complete.
 Complete affected local integration passed, and the verified source was normally
-fast-forwarded to remote main, most recently at `18dcffa41a678e2f78c6fca93deaa549adb0b86d`.
+fast-forwarded to remote main, most recently at `7597001973fc4293e903069268df78251e1c2511`.
 
 The lease-owner, real AWS response, generated-proof classification and Lambda
 manifest corrections are committed and verified. Both protected publications
-passed on that source: maintenance `46132085826` and all four managed images
-`46132087632`, including actual runtime container qualification, clean scans,
+passed on that source: maintenance `46136708383` and all four managed images
+`46136710458`, including actual runtime container qualification, clean scans,
 SBOMs and separate signed build records. Actual ECR observations show four direct
 Docker schema-2 image manifests; qualified/runtime image identities match their
 published digests. The existing native readers authenticated both scoped handler
 pairs and the maintenance package. This is package evidence, not live execution.
 
-Published package source is `18dcffa4`. Current artifacts are in the existing ignored
-`.cache/scheduler-live-proof/` directory: `core-maintenance-46132085826`,
-`core-dispatch-46132087632`, `core-worker-46132087632`,
-`entity-dispatch-46132087632` and `entity-worker-46132087632`. Each contains its
+Retain the earlier `75970019` artifacts as the authenticated historical checkpoint.
+The approved correction needs a new committed source and normal fresh publication;
+do not use older packages to admit a different current application source.
+Earlier artifacts are in the existing ignored
+`.cache/scheduler-live-proof/` directory: `core-maintenance-46136708383`,
+`core-dispatch-46136710458`, `core-worker-46136710458`,
+`entity-dispatch-46136710458` and `entity-worker-46136710458`. Each contains its
 actual `package-custody-receipt.json`; these paths satisfy the native owner's
-within-worktree requirement. Old incompatible index receipts remain untouched.
+within-worktree requirement. All earlier receipts, including the authentic
+`18dcffa4` packages and older incompatible indexes, remain untouched.
 After the capacity prerequisite below is approved, use the existing native
 owners for the first automatic harmless baseline; do not rebuild unchanged
 packages, rewrite receipts or replace original operations merely to resume.
@@ -58,14 +89,66 @@ initial status `PENDING`. Subsequent observation returned `CASE_OPENED`, support
 case `179586121500820`; this is not approval. The original intent and returned
 identity are retained under the active worktree Git directory's
 `service-quota-increase/`; never resubmit this operation. A separate read of
-that exact request confirmed `CASE_OPENED`; effective Lambda capacity remains
-10/unreserved 10. Request submission alone is not AWS approval or readiness.
-The first runtime deployment remains blocked until capacity is effective.
-The approved execution-workflow edit and existing plan/session notes must finish
-normal commit preparation. Resolve source-cleanliness and exact-source package
-admission through their existing owners before deployment; a documentation-only
-successor still cannot use a receipt whose source revision does not match.
-Do not claim the earlier package read admits a subsequently changed tree.
+that exact request still reports `CASE_OPENED`, but actual Lambda capacity
+changed to 1,000/unreserved 1,000 at 2026-11-28 13:31:49 UTC. The original
+read-only poller exited successfully on effective capacity; no request was
+resubmitted. Actual STS confirms account `337159794548`. The capacity
+prerequisite is satisfied, independently of the lagging request label.
+Resume the existing native first-baseline sequence on the authenticated source;
+this is not a completed deployment or live scheduler proof.
+The initial core image transition stopped before submission on expired SSO.
+The user renewed login; fresh STS verified account `337159794548` and Lambda
+capacity remained 1,000/unreserved 1,000. The existing budget read now succeeds.
+The same native command and receipt submitted and executed the original
+`kanbien-core-platform-persistence-update-447f6536ca38` update on 2026-11-28;
+its first result was `pending` (`persistence-update-executed-stack-pending`).
+The same original operation then returned `transitioned` with
+`persistence-update-operation-complete`: the maintenance update is complete.
+The native shared-network preparation is next; database tasks remain subsequent.
+Network preparation first stopped at offline coverage; its direct inventory
+then passed with zero gaps. The identical command subsequently timed out during
+read-only network compatibility collection, before retaining any network intent
+or submitting a change set. Bounded direct reads of all four existing queues
+then succeeded. Continue the same native preparation without changing guards or
+source; no endpoint or scheduler resources have been created.
+A subsequent native preparation also failed in reads (`aws-command-failed`),
+again before any intent. Fresh STS still matched the account. A read-only
+diagnostic using the existing Provider/network_parameters/network_facts owners
+then passed the complete actual compatibility check in 198.4 seconds. It printed
+only operation names/timings and introduced no file, alternate controller or
+permission. No policy incompatibility was found in that observation; the earlier
+transient failures' exact cause remains unestablished. Continue the identical
+native preparation, retaining all normal live admission and original-operation
+rules; do not substitute the diagnostic for its change-set review.
+That preparation retained the original network intent at 14:24:06 UTC, then
+stopped with `admission-unmapped-compute-interface` before any provider
+preparation reservation. AWS confirms the network stack does not exist; the
+private scheduling-control directory contains only that original intent.
+Read-only ECS evidence identifies original interface `eni-0c56c0f089eca93fd`
+as staging task `7115871edc994f37aee6d2b1b56692f9`, definition
+`kanbien-staging-platform-shell:24`, stopped with `TaskFailedToStart` at
+2026-11-28 14:27:38.756 UTC. Original inventory included this non-queue-capable
+consumer; the later actual interface inventory did not. Both existing staging
+HTTP services have desired1/running0 and recent failed starts; do not repair or
+scale them as part of this proof. The current exact-task snapshot comparison
+cannot establish a stable baseline across that turnover. Preserve the immutable
+intent; no blind retry, intent reset or gate bypass. The workflow originally
+lacked a governed repair route for this retained pre-submission baseline. The
+user subsequently approved the bounded existing-owner/workflow correction,
+described and verified above. That decision is resolved; normal publication and
+original-operation continuation are next. First automatic proof is unproved.
+Do not create a new label, alter guards or confuse pending with a live scheduler
+proof. No automatic scheduler control has been enabled.
+The approved execution-workflow edit finished normal commit preparation.
+Its handoff is committed at `7597001973fc4293e903069268df78251e1c2511`
+and normally fast-forwarded to remote main after both source and isolated
+integration gates passed. Both original new publications completed successfully,
+and the actual native readers authenticated both scoped pairs and maintenance.
+Actual ECR readback confirmed four direct Docker schema-2 manifests. No
+publication retry or package-reader exception was needed. Source cleanliness
+and exact-source admission remain mandatory: a later documentation-only commit
+still cannot use a receipt whose source revision does not match. Leave these
+progress notes uncommitted to preserve the current authenticated source.
 Do not remove the
 function caps, create resources knowing this prerequisite fails, or build later
 acceptance layers as a substitute for the missing first proof. Package
@@ -84,7 +167,7 @@ Reuse immutable phase records, native task owners and package custody; add no
 alternate engine, proof registry or budget runner. Unrelated work, changed
 identities, uncertain effects and unqualified packages remain rejected. Current
 run identities and exact evidence are in the existing session log. Preserve
-the checked source while its packages qualify; session/plan notes do not change
+the checked source for deployment admission; session/plan notes do not change
 runtime inputs. Calendar/timezone/DST work remains excluded.
 
 Use the active Nov22 scheduler worktree recorded in

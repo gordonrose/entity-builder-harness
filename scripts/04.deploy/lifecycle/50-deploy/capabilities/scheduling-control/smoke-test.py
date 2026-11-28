@@ -643,19 +643,22 @@ def test_initial_database_join():
     with tempfile.TemporaryDirectory() as scratch, patch.object(M, "phase_read", side_effect=lambda _store, _binding, phase: boundary if phase == "network-create" else intent), patch.object(M, "module", side_effect=owner):
         store = M.Store(Path(scratch))
         rejects(lambda: M.initial_database_readiness(store, binding, intent, selections), "initial-database-phase-invalid")
-        intent["network_before"] = {"snapshot": "original"}
+        intent["network_before"] = {"snapshot": {"roles": "original"}}
         with patch.object(M, "cost_intent", return_value={"source_revision": intent["source_revision"]}), \
                 patch.object(M, "initial_phase_inputs", return_value=({}, {}, intent["source_revision"])), \
-                patch.object(M.ADMISSION, "network_facts", return_value={"snapshot": "original"}) as network, \
+                patch.object(M.ADMISSION, "network_facts", return_value={"snapshot": {"roles": "original"}}) as network, \
                 patch.object(M, "initial_database_readiness", side_effect=AssertionError("network creation read database readiness")):
             intent.update(template={}, parameters={})
             M.admit_initial_phase(None, store, binding, intent, None)
             assert network.call_count == 1
-            intent["network_before"]["snapshot"] = "changed"
+            with patch.object(M, "initial_phase_inputs", return_value=({}, {}, "e" * 40)):
+                M.admit_initial_phase(None, store, binding, intent, None)
+            intent["network_before"]["snapshot"] = {"roles": "changed"}
             rejects(lambda: M.admit_initial_phase(None, store, binding, intent, None), "network-before-create-changed")
         assert not calls
         intent["phase"] = "scope-create-disabled"
         intent["created_at"] = "2026-11-27T00:01:00Z"
+        boundary["source_revision"] = "e" * 40
         assert set(M.initial_database_readiness(store, binding, intent, {"core-server-persistence": selections["core-server-persistence"]})) == {"core-server-persistence"}
         assert [call[0] for call in calls] == ["core-server-persistence"]
         rejects(lambda: M.initial_database_readiness(store, binding, intent, selections), "initial-database-selection-invalid")
@@ -1383,7 +1386,7 @@ def network_fixture():
         elif operation == "list-clusters":
             value = {"clusterArns": ["cluster"]}
         elif operation == "list-tasks":
-            value = {"taskArns": ["task"]}
+            value = {"taskArns": [] if arguments.get("desiredStatus") == "STOPPED" else ["task"]}
         elif operation == "describe-tasks":
             value = {"tasks": [{"taskArn": "task", "taskDefinitionArn": "definition", "attachments": [{"details": [{"name": "networkInterfaceId", "value": "eni-http"}]}]}]}
         elif operation == "describe-task-definition":
@@ -1396,6 +1399,74 @@ def network_fixture():
             raise AssertionError(operation)
         return mutations.get(operation, lambda result, _arguments: result)(value, arguments)
     return binding, parameters, provider, calls, mutations, role_documents
+
+
+def test_network_task_turnover():
+    binding, parameters, provider, calls, changes, documents = network_fixture()
+    original_documents = copy.deepcopy(documents)
+    before = M.ADMISSION.network_facts(provider, binding, parameters)["snapshot"]
+    changes["describe-tasks"] = lambda value, _: {"tasks": [{**value["tasks"][0], "taskArn": "replacement"}]}
+    changes["list-tasks"] = lambda value, args: {"taskArns": [] if args.get("desiredStatus") == "STOPPED" else ["replacement"]}
+    after = M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"]
+    assert after["consumers"] != before["consumers"]
+    assert M.ADMISSION.same_network_access(before, after)
+    intent = {"phase": "network-create", "template": {}, "parameters": parameters,
+        "source_revision": "a" * 40, "network_before": {"snapshot": before}}
+    original_intent = copy.deepcopy(intent)
+    with patch.object(M, "initial_phase_inputs", return_value=({}, parameters, "e" * 40)):
+        M.admit_initial_phase(provider, None, binding, intent, None)
+        assert intent == original_intent
+    # A stopped task can still own the EC2 interface observed earlier.
+    changes["list-tasks"] = lambda value, args: {"taskArns": ["task"] if args.get("desiredStatus") == "STOPPED" else []}
+    changes["describe-tasks"] = lambda value, _: {"tasks": [{**value["tasks"][0], "lastStatus": "STOPPED"}]}
+    assert M.ADMISSION.same_network_access(before,
+        M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"])
+    changes["describe-tasks"] = lambda value, _: value
+    rejects(lambda: M.ADMISSION.network_facts(provider, binding, parameters, baseline=before), "admission-task-observation-incomplete")
+    # Once its interface has gone, retain and re-read its access boundaries.
+    changes["list-tasks"] = lambda value, _: {"taskArns": []}
+    changes["describe-network-interfaces"] = lambda value, _: {"NetworkInterfaces": []}
+    calls.clear()
+    after = M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"]
+    assert after["consumers"] == [] and M.ADMISSION.same_network_access(before, after)
+    assert any(op == "get-role" and args["RoleName"] == "http" for _, op, args in calls)
+    assert any(op == "describe-security-groups" and "sg-http" in args["GroupIds"] for _, op, args in calls)
+    documents["http"] = {"Statement": [{"Effect": "Allow", "Action": "rds-db:connect", "Resource": "changed-user"}]}
+    assert not M.ADMISSION.same_network_access(before,
+        M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"])
+    with patch.object(M, "initial_phase_inputs", return_value=({}, parameters, "a" * 40)):
+        rejects(lambda: M.admit_initial_phase(provider, None, binding, intent, None), "network-before-create-changed")
+    documents["http"] = {"Statement": [{"Effect": "Allow", "Action": "sqs:SendMessage", "Resource": parameters["LegacyWorkerQueueArn"]}]}
+    rejects(lambda: M.ADMISSION.network_facts(provider, binding, parameters, baseline=before), "admission-unknown-queue-consumer")
+    documents.clear()
+    documents.update(copy.deepcopy(original_documents))
+    changes.clear()
+    changes["describe-network-interfaces"] = lambda value, _: {"NetworkInterfaces": [{**value["NetworkInterfaces"][0], "NetworkInterfaceId": "eni-unknown"}]}
+    rejects(lambda: M.ADMISSION.network_facts(provider, binding, parameters, baseline=before), "admission-unmapped-compute-interface")
+    changes.clear()
+    documents["new-http"] = documents["http"]
+    changes["describe-task-definition"] = lambda value, _: {"taskDefinition": {**value["taskDefinition"],
+        "taskRoleArn": "arn:aws:iam::337159794548:role/new-http"}}
+    assert not M.ADMISSION.same_network_access(before,
+        M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"])
+
+    # A departed task's subnet and group must still be checked live.
+    binding, parameters, provider, calls, changes, documents = network_fixture()
+    changes["describe-network-interfaces"] = lambda value, _: {"NetworkInterfaces": [{**value["NetworkInterfaces"][0], "SubnetId": "subnet-c"}]}
+    changes["describe-subnets"] = lambda value, args: {"Subnets": value["Subnets"] +
+        ([{"SubnetId": "subnet-c", "VpcId": "vpc-fixture", "CidrBlock": "10.0.2.0/24"}] if "subnet-c" in args["SubnetIds"] else [])}
+    changes["describe-network-acls"] = lambda value, _: {"NetworkAcls": [{**value["NetworkAcls"][0],
+        "Associations": value["NetworkAcls"][0]["Associations"] + [{"SubnetId": "subnet-c", "NetworkAclAssociationId": "aclassoc-c"}]}]}
+    before = M.ADMISSION.network_facts(provider, binding, parameters)["snapshot"]
+    changes["describe-network-interfaces"] = lambda value, _: {"NetworkInterfaces": []}
+    changes["list-tasks"] = lambda value, _: {"taskArns": []}
+    calls.clear()
+    assert M.ADMISSION.same_network_access(before,
+        M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"])
+    assert any(op == "describe-subnets" and "subnet-c" in args["SubnetIds"] for _, op, args in calls)
+    changes["describe-security-groups"] = lambda value, _: {"SecurityGroups": [{**row, "Description": "changed"} for row in value["SecurityGroups"]]}
+    assert not M.ADMISSION.same_network_access(before,
+        M.ADMISSION.network_facts(provider, binding, parameters, baseline=before)["snapshot"])
 
 
 def test_network_admission():
@@ -1981,6 +2052,7 @@ def main():
     test_initial_inputs_without_upfront_cost()
     test_closed_admission()
     test_network_admission()
+    test_network_task_turnover()
     test_network_preservation()
     test_resource_policy_and_private_paths()
     test_disabled_admission()

@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.workflow.kanbien-core-platform.disabled-scheduling
-version: 3
+version: 4
 status: active
 created_on: "2026-11-27"
-updated_on: "2026-11-27"
+updated_on: "2026-11-28"
 layer: 04.deploy
 domain: deployment.scheduling
 disciplines: [security, sre]
@@ -46,6 +46,24 @@ versions. Preserve the existing worker/relay groups, four legacy roles and two
 queues. Unknown consumers, indirect credentials, incompatible queue policies,
 external network dependencies or an unowned existing endpoint block creation.
 Do not send, receive or delete existing queue messages to test compatibility.
+
+Task turnover is not a network-permission change. Re-read every current compute
+interface and authenticate a lingering ECS interface against its actual running
+or terminal task; a terminal-list entry must describe a stopped task. Unmapped
+interfaces, alternate credentials and unknown queue-capable principals still
+block. Compare roles, effective policy documents, groups, subnets, routes, ACLs
+and queues, not transient task/interface identities. Re-read the original
+baseline's roles, groups and subnets even when their tasks have disappeared;
+new boundaries or changed saved access still block. Keep the full original
+observation unchanged and retain current task identities in each new observation.
+
+The shared network keeps its original source and immutable operation independently
+of later qualified application-image revisions. A corrected controller may resume
+the same operation only when its current rendered network template and parameters
+exactly match the retained intent and current access comparison passes. Never
+reset the intent or reservation. Per-scope package, database and runtime source
+matching remains exact. Canonical evidence validates the original network's own
+source, execution lineage and exact template separately from the application's.
 
 After proof work changes the pending-work inventory, refresh only the existing
 read-only `observe-scheduling-state` task. Its continuation identity must select

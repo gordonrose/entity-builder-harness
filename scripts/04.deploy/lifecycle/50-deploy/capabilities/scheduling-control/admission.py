@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.helper.scheduling-admission
-#   version: 1
+#   version: 2
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.scheduling
 #   disciplines: [security, sre]
@@ -226,13 +226,14 @@ def regional_queue_policies(provider, account, region, queues, roles, known_gran
     return {arn: document for arn, document in policies.items() if arn not in owned}
 
 
-def private_subnet_paths(provider, vpc, parameters, interfaces, routes):
+def private_subnet_paths(provider, vpc, parameters, interfaces, routes, *, retained_subnets=()):
     """Admit only directly local IPv4 routes and the bounded allow-all ACL shape.
 
     This is a compatibility check, not a general firewall evaluator. Any custom
     IPv4 ACL or overlapping nonlocal route needs a separately reviewed argument.
     """
-    subnet_ids = set(parameters["PrivateSubnetIds"].split(",")) | {row.get("SubnetId") for row in interfaces}
+    subnet_ids = (set(parameters["PrivateSubnetIds"].split(","))
+        | {row.get("SubnetId") for row in interfaces} | set(retained_subnets))
     require(all(isinstance(item, str) and item.startswith("subnet-") for item in subnet_ids), "admission-subnet-inventory-invalid")
     subnets = provider("ec2", "describe-subnets", SubnetIds=sorted(subnet_ids)).get("Subnets")
     require(isinstance(subnets, list) and len(subnets) == len(subnet_ids)
@@ -314,6 +315,11 @@ def compute_consumers(provider, binding, vpc, interfaces, known_grants, known_gr
     for cluster in collection(provider, "ecs", "list-clusters", "clusterArns"):
         tasks = collection(provider, "ecs", "list-tasks", "taskArns", cluster=cluster)
         require(len(tasks) == len(set(tasks)), "admission-task-inventory-invalid")
+        # EC2 can still expose an interface after its task leaves RUNNING.
+        # Authenticate it through ECS rather than ignoring an unmapped ENI.
+        stopped = collection(provider, "ecs", "list-tasks", "taskArns", cluster=cluster, desiredStatus="STOPPED")
+        require(len(stopped) == len(set(stopped)), "admission-task-inventory-invalid")
+        tasks = list(dict.fromkeys([*tasks, *stopped]))
         for offset in range(0, len(tasks), 100):
             value = provider("ecs", "describe-tasks", cluster=cluster, tasks=tasks[offset:offset + 100])
             actual = value.get("tasks")
@@ -323,6 +329,8 @@ def compute_consumers(provider, binding, vpc, interfaces, known_grants, known_gr
                 selected = ids & set(ecs_interfaces)
                 if not selected:
                     continue
+                require(task["taskArn"] not in stopped or task.get("lastStatus") == "STOPPED",
+                    "admission-task-observation-incomplete")
                 require(len(selected) == 1 and not selected & mapped, "admission-task-network-ambiguous")
                 definition = provider("ecs", "describe-task-definition", taskDefinition=task["taskDefinitionArn"]).get("taskDefinition")
                 require(isinstance(definition, dict) and definition.get("taskDefinitionArn") == task["taskDefinitionArn"]
@@ -360,13 +368,25 @@ def compute_consumers(provider, binding, vpc, interfaces, known_grants, known_gr
     return mapped, sorted(consumers, key=lambda row: row["interface"])
 
 
-def network_facts(provider, binding, parameters, *, created=None):
+def same_network_access(before, after):
+    """Task instances are observations, not stable network/access settings.
+
+    Every fresh interface is still authenticated by network_facts. Role,
+    policy, group, subnet, route and queue changes remain comparison failures.
+    """
+    return (isinstance(before, dict) and isinstance(after, dict)
+        and {key: value for key, value in before.items() if key != "consumers"}
+        == {key: value for key, value in after.items() if key != "consumers"})
+
+
+def network_facts(provider, binding, parameters, *, created=None, baseline=None):
     """Inspect the whole VPC before initial private-DNS endpoint creation.
 
     Returned fingerprints are observations, not an approval. Their retained
     original intent must later be compared with fresh observations.
     """
     account, region, vpc = binding["provider"]["account_id"], binding["provider"]["region"], parameters["VpcId"]
+    baseline = {} if baseline is None else baseline
     endpoints = collection(provider, "ec2", "describe-vpc-endpoints", "VpcEndpoints", Filters=[{"Name": "vpc-id", "Values": [vpc]}])
     queue_endpoints = [row for row in endpoints if row.get("ServiceName") == f"com.amazonaws.{region}.sqs"]
     if created is None:
@@ -397,6 +417,11 @@ def network_facts(provider, binding, parameters, *, created=None):
             known_groups[arn] = {parameters[group_key]}
             roles[arn] = role(provider, arn, account)
             require(roles[arn][1] == known_grants[arn], "admission-legacy-queue-permission-mismatch")
+    # Keep checking a retained principal even after its transient task stops.
+    for arn in baseline.get("roles", {}):
+        if arn not in roles:
+            roles[arn] = role(provider, arn, account)
+            require(not roles[arn][1], "admission-unknown-queue-consumer")
     mapped, consumers = compute_consumers(provider, binding, vpc, interfaces, known_grants, known_groups, roles, created=created)
     endpoint_interfaces = {item for endpoint in endpoints for item in endpoint.get("NetworkInterfaceIds", [])}
     for row in interfaces:
@@ -413,9 +438,11 @@ def network_facts(provider, binding, parameters, *, created=None):
             or row.get("RequesterId") == "amazon-elb" and str(row.get("Description", "")).startswith("ELB "))
         require(service_owned, "admission-unmapped-compute-interface")
     policies = regional_queue_policies(provider, account, region, queues, roles, known_grants, created=created)
-    subnet_paths = private_subnet_paths(provider, vpc, parameters, interfaces, routes)
+    subnet_paths = private_subnet_paths(provider, vpc, parameters, interfaces, routes,
+        retained_subnets=[row["SubnetId"] for row in baseline.get("subnets", [])])
     group_ids = ({parameters["LegacyWorkerSecurityGroupId"], parameters["LegacyRelaySecurityGroupId"]}
-        | {item["GroupId"] for row in interfaces for item in row.get("Groups", [])})
+        | {item["GroupId"] for row in interfaces for item in row.get("Groups", [])}
+        | {row["GroupId"] for row in baseline.get("security_groups", [])})
     if created is not None:
         group_ids -= {created["endpoint_group"], *[row["group"] for row in created["functions"].values()]}
     group_ids = sorted(group_ids)

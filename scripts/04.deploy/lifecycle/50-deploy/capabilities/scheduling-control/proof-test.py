@@ -5,7 +5,7 @@
 #   version: 2
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.scheduling
 #   disciplines: [security, sre]
@@ -104,7 +104,7 @@ def delivery_fixture(scope="core-server-persistence"):
     return {"scope": scope, "before": before, "after": after, "dispatches": [{"observation": dispatch}], "workers": [{"observation": worker}]}
 
 
-def release_fixture(scope="core-server-persistence", maintenance_selection=None):
+def release_fixture(scope="core-server-persistence", maintenance_selection=None, network_source=None):
     control = owner.control_owner()
     binding = control.load_binding("kanbien-core-platform", scope)
     expected = {"target": binding["target"], "scope": scope, "source_revision": "a" * 40,
@@ -145,7 +145,8 @@ def release_fixture(scope="core-server-persistence", maintenance_selection=None)
             intent = {"schema": "deploy/scheduling-phase-intent/v1", "target": binding["target"], "scope": "shared" if component == "network" else scope,
                 "phase": phase, "stack": stack, "mode": mode, "created_at": now(), "template": template, "parameters": parameters,
                 "parameter_inputs": inputs, "before": before, "predecessor_sha256": None if prior is None else control.digest(prior["intent"]),
-                "source_revision": expected["source_revision"], "network_before": {} if component == "network" else None,
+                "source_revision": (network_source or expected["source_revision"]) if component == "network" else expected["source_revision"],
+                "network_before": {} if component == "network" else None,
                 "maintenance_selection": None if component == "network" else maintenance_selection or
                     ({"qualified_path": "/controlled/core-package.json"} if scope == "core-server-persistence" else
                     {"receipt_path": "/controlled/entity-package.json", "proof_label": "entity-smoke-" + "a" * 24, "expected_predecessor": None})}
@@ -160,6 +161,22 @@ def release_fixture(scope="core-server-persistence", maintenance_selection=None)
 
 
 class ReleaseContextTests(unittest.TestCase):
+    def test_shared_network_keeps_its_original_independent_source(self):
+        for scope in ("core-server-persistence", "entity-smoke"):
+            phases, expected = release_fixture(scope, network_source="e" * 40)
+            original = copy.deepcopy(phases["network-create"])
+            result = owner.release_context(phases, expected=expected)
+            self.assertEqual(phases["network-create"], original)
+            self.assertEqual(result["runtime"]["dispatch"]["source_revision"], expected["source_revision"])
+            changed = copy.deepcopy(phases)
+            changed["scope-create-disabled"]["intent"]["source_revision"] = "e" * 40
+            with self.assertRaises((ValueError, owner.control_owner().Failure)):
+                owner.release_context(changed, expected=expected)
+            changed = copy.deepcopy(phases)
+            changed["network-create"]["intent"]["source_revision"] = "f" * 40
+            with self.assertRaises((ValueError, owner.control_owner().Failure)):
+                owner.release_context(changed, expected=expected)
+
     def test_original_control_chain_derives_immutable_runtime_and_scope(self):
         for scope in ("core-server-persistence", "entity-smoke"):
             phases, expected = release_fixture(scope)

@@ -2,7 +2,7 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.capability.scheduling-control
-#   version: 4
+#   version: 5
 #   status: draft
 #   created_on: "2026-11-27"
 #   updated_on: "2026-11-28"
@@ -955,7 +955,7 @@ def initial_database_readiness(store, binding, intent, selections):
     require(intent["phase"] == "scope-create-disabled"
         and phase_read(store, binding, intent["phase"]) == intent, "initial-database-phase-invalid")
     boundary = phase_read(store, binding, "network-create")
-    require(boundary is not None and boundary["source_revision"] == intent["source_revision"], "initial-database-boundary-invalid")
+    require(boundary is not None, "initial-database-boundary-invalid")
     required_after = boundary["created_at"]
     scopes = {binding["scope"]}
     require(isinstance(selections, dict) and set(selections) == scopes, "initial-database-selection-invalid")
@@ -1729,10 +1729,12 @@ def admit_initial_phase(provider, store, binding, intent, selections, package_pa
     """Only disabled resource creation; business-work activation stays closed."""
     require(intent["phase"] in {"network-create", "scope-create-disabled"}, "trusted-admission-required")
     template, parameters, revision = initial_phase_inputs(provider, store, binding, intent["phase"], package_paths)
-    require(template == intent["template"] and parameters == intent["parameters"] and revision == intent["source_revision"], "initial-phase-inputs-changed")
+    require(template == intent["template"] and parameters == intent["parameters"]
+        and (intent["phase"] == "network-create" or revision == intent["source_revision"]), "initial-phase-inputs-changed")
     if intent["phase"] == "network-create":
-        current = ADMISSION.network_facts(provider, binding, intent["parameters"])
-        require(current["snapshot"] == intent["network_before"]["snapshot"], "network-before-create-changed")
+        before = intent["network_before"]["snapshot"]
+        current = ADMISSION.network_facts(provider, binding, intent["parameters"], baseline=before)
+        require(ADMISSION.same_network_access(before, current["snapshot"]), "network-before-create-changed")
     else:
         require(intent["maintenance_selection"] == scope_maintenance_selection(binding, selections[binding["scope"]]),
             "proof-work-package-selection-mismatch")
@@ -1833,7 +1835,6 @@ def owned_scope_context(provider, store, binding, intent):
     require(all(maintenance.get(key) == value for key, value in native.items()), "proof-work-database-mismatch")
     network = capture_phase(provider, store, binding, "network-create")
     authenticate_phase_evidence(provider, store, binding, network)
-    require(network["intent"]["source_revision"] == intent["source_revision"], "proof-work-network-source-mismatch")
     key = "qualified_path" if binding["scope"] == "core-server-persistence" else "receipt_path"
     qualified = Path(selection[key]).absolute()
     require(qualified.is_relative_to(ROOT), "proof-work-package-path-invalid")
@@ -2413,10 +2414,9 @@ def network_preservation(provider, store, binding):
     original = phase_read(store, binding, "network-create")
     require(original is not None and isinstance(original["network_before"], dict), "network-original-observation-required")
     created = created_network(provider, store, binding, original)
-    current = ADMISSION.network_facts(provider, binding, original["parameters"], created=created)
     before = original["network_before"]
-    require(current["preservation_sha256"] == before["preservation_sha256"]
-        and current["snapshot"] == before["snapshot"], "network-legacy-preservation-mismatch")
+    current = ADMISSION.network_facts(provider, binding, original["parameters"], created=created, baseline=before["snapshot"])
+    require(ADMISSION.same_network_access(before["snapshot"], current["snapshot"]), "network-legacy-preservation-mismatch")
     return {key: value for key, value in current.items() if key != "snapshot"}
 
 

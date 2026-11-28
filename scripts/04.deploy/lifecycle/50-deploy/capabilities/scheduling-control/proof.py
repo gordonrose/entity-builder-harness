@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.library.scheduling-runtime-proof
-#   version: 2
+#   version: 3
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.scheduling
 #   disciplines: [security, sre]
@@ -335,8 +335,11 @@ def release_context(phases, *, expected, historical=False):
     checked = {}
     for phase, (previous, _) in control.CONTROL_PHASES.items():
         if phase not in selected: continue
+        intent = phases[phase].get("intent") if isinstance(phases[phase], dict) else None
+        revision = intent.get("source_revision") if phase == "network-create" and isinstance(intent, dict) else expected["source_revision"]
         checked[phase] = control.validate_phase_evidence(phases[phase], target=expected["target"],
-            scope="shared" if phase == "network-create" else expected["scope"], source_revision=expected["source_revision"],
+            scope="shared" if phase == "network-create" else expected["scope"],
+            source_revision=revision,
             predecessor_sha256=None if previous is None else checked[previous]["intent_sha256"])
         checked[phase]["intent_created_at"] = phases[phase]["intent"]["created_at"]
         require(checked[phase]["phase"] == phase and checked[phase]["stack"] == binding["network_stack" if phase == "network-create" else "stack"], "control-sequence-mismatch")
