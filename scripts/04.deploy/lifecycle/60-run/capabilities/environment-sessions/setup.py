@@ -89,8 +89,9 @@ class Startup:
         self.clock = lambda: int(datetime.now(timezone.utc).timestamp())
         self.plan = self.preparation.load_session_plan(self.root, raw["target"], raw["scope"], raw, self.clock(), 7200)
         binding = self.plan["binding"]
-        self.binding = {name: getattr(binding, name) for name in
-            ("target", "scope", "session_id", "starts_at", "expires_at", "source_inputs_sha256")}
+        self.binding = {name: getattr(binding.intent, name) for name in
+            ("target", "scope", "session_id", "starts_at", "expires_at")}
+        self.binding["source_inputs_sha256"] = binding.source_inputs_sha256
         self.configuration = self.preparation.load(self.root, raw["target"], raw["scope"])
         choices, selections, _ = OWNER.checked_session_inputs(self.plan,
             choices=document["choices"], publications=document["publications"])
@@ -109,7 +110,7 @@ class Startup:
         self.provider = OWNER.SESSION_CLI.SessionProvider(profile=self.configuration["profile"],
             region=self.configuration["region"], environment=self.environment)
         self.operator = NATIVE.operator_arn(self.provider, self.configuration["account"])
-        self.store = SetupStore(self.root / ".cache/environment-session-setup" / binding.session_id)
+        self.store = SetupStore(self.root / ".cache/environment-session-setup" / binding.intent.session_id)
         self.command = {"schema": "deploy/environment-session-command/v1", "intent": raw,
             "source_inputs_sha256": binding.source_inputs_sha256,
             "choices": choices, "publications": selections}

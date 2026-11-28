@@ -58,7 +58,7 @@
         },
         {
           "path": "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/setup.py",
-          "sha256": "a2e5c718ab2b91793ee67e8e6ee0ae28f6dcf45667a64fc8f4bb515ad5155d86"
+          "sha256": "d803127b419aa18dbb897e7424295793944d5e91bd795b1637ddb89c34f2463e"
         }
       ]
     },

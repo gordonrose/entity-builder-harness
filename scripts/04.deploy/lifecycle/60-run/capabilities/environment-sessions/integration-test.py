@@ -412,15 +412,15 @@ class StartupTests(unittest.TestCase):
 
     def test_invalid_start_settings_are_rejected_before_provider_or_upload(self):
         helper = self.setup
-        binding = SimpleNamespace(target="kanbien-core-platform", scope="entity-smoke", session_id="a" * 32,
-            starts_at=1000, expires_at=7200, source_inputs_sha256="f" * 64)
+        binding = SimpleNamespace(intent=SimpleNamespace(target="kanbien-core-platform", scope="entity-smoke",
+            session_id="a" * 32, starts_at=1000, expires_at=7200), source_inputs_sha256="f" * 64)
         plan = {"binding": binding, "execution_parameters": (("stack", "VpcCidr",
             (("kind", "choice"), ("contract", "private-network/v1"))),),
             "publication_selections": (("stack", (("pipeline", "fixture-pipeline"),)),)}
         preparation = SimpleNamespace(load_session_plan=lambda *_: plan,
             load=lambda *_: {"region": "eu-west-1"})
         valid = {"schema": "deploy/environment-session-start/v1",
-            "intent": {"target": binding.target, "scope": binding.scope},
+            "intent": {"target": binding.intent.target, "scope": binding.intent.scope},
             "choices": {"private-network/v1": {"vpc_cidr": "10.10.0.0/16", "subnet_one_cidr": "10.10.1.0/24",
                 "subnet_two_cidr": "10.10.2.0/24", "availability_zone_one": "eu-west-1a", "availability_zone_two": "eu-west-1b"}},
             "publications": {"fixture-pipeline": {"run_id": 1, "source_revision": "a" * 40}},
@@ -451,6 +451,36 @@ class StartupTests(unittest.TestCase):
                 helper.OWNER.FOUNDATION.private_network_choices(lambda *_a, **_k: self.fail("No provider before syntax"),
                     valid["choices"]["private-network/v1"], "eu-west-1")
         syntax.assert_called_once()
+
+    def test_real_source_binding_reaches_provider_with_exact_session_identity(self):
+        helper = self.setup
+        now = int(datetime.now(timezone.utc).timestamp())
+        intent = {"schema": "deploy/environment-session-intent/v1",
+            "target": "kanbien-core-platform", "scope": "entity-smoke", "session_id": "a" * 32,
+            "starts_at": now, "expires_at": now + 7200,
+            "environment_lifecycle": {"mode": "temporary", "data_retention": "discard",
+                "max_duration_seconds": 7200}}
+        preparation = load("startup_real_preparation", HERE.parents[5] /
+            "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
+        plan = preparation.load_session_plan(HERE.parents[5], intent["target"], intent["scope"], intent, now, 7200)
+        publications = {name: {"run_id": 1, "source_revision": "a" * 40}
+            for name in helper.OWNER.publication_bindings(plan)}
+        choices = {"private-network/v1": {"vpc_cidr": "10.42.0.0/16",
+            "subnet_one_cidr": "10.42.1.0/24", "subnet_two_cidr": "10.42.2.0/24",
+            "availability_zone_one": "eu-west-1a", "availability_zone_two": "eu-west-1b"}}
+        document = {"schema": "deploy/environment-session-start/v1", "intent": intent,
+            "choices": choices, "publications": publications,
+            "controller_publication": {"run_id": 1, "source_revision": "a" * 40}}
+        startup = helper.Startup.__new__(helper.Startup)
+        with patch.object(helper.OWNER.SESSION_CLI, "SessionProvider", side_effect=RuntimeError("provider-boundary")) as provider, \
+                patch.object(helper.OWNER.RECORDS.SessionRecords, "_write_bytes") as upload:
+            with self.assertRaisesRegex(RuntimeError, "^provider-boundary$"):
+                startup.__init__(root=HERE.parents[5], document=document, environment={})
+        provider.assert_called_once()
+        upload.assert_not_called()
+        self.assertEqual(startup.binding, {**{name: intent[name] for name in
+            ("target", "scope", "session_id", "starts_at", "expires_at")},
+            "source_inputs_sha256": plan["binding"].source_inputs_sha256})
 
     def test_source_bound_setup_resumes_uncertain_create_without_resubmission(self):
         for lost in (False, True):
