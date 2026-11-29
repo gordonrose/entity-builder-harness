@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T14:55:57Z
-latest_commit_sha: 57b6cd232c3d5ebc29df943a2b37f800f5d100ef
-chat_duration: 2522298s (29:04:38:18)
+latest_commit_at_utc: 2026-11-29T15:18:07Z
+latest_commit_sha: 236213613562f7936a3310b1b4d1651f557eb205
+chat_duration: 2523628s (29:05:00:28)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -8477,6 +8477,17 @@ Summary: Completed frontend performance delivery and approved font/token-referen
 
 ADR impact: Existing ADR0034 remains the architecture owner; no new architecture decision.
 
+
+### 2026-11-29T15:18:07Z - Commit recorded
+
+Commit: `236213613562f7936a3310b1b4d1651f557eb205`
+
+Message: fix(harness): separate local merges from deployment census
+
+Summary: User explicitly removed deployment-census dependency from local merges. Existing local merge and selector checks passed in 22.999 seconds; direct CLI/merge fixtures also passed. Local mode preserves complete committed diff, code-check selection, clean-tree and drift checks; CI/remote delivery census unchanged. No script files or checking framework added. Private recovery data and saved settings unchanged.
+
+ADR impact: No new ADR: clarifies existing local qualification versus CI/deployment ownership.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -8565,6 +8576,13 @@ ADR impact: Existing ADR0034 remains the architecture owner; no new architecture
   Message: feat(frontend): deliver performance reporting and remove redundant generated history
   Summary: Completed frontend performance delivery and approved font/token-reference cleanup. Commit gate passed with zero findings. Both private Design One recovery JSON files were moved without byte changes to /home/owner/.local/state/kanbien/design-authoring/commit-recovery-4rCrcjxZ; no saved settings changed. Local-main merge is next; no push approved.
   ADR impact: Existing ADR0034 remains the architecture owner; no new architecture decision.
+
+
+- Commit: `236213613562f7936a3310b1b4d1651f557eb205`
+  Time UTC: 2026-11-29T15:18:07Z
+  Message: fix(harness): separate local merges from deployment census
+  Summary: User explicitly removed deployment-census dependency from local merges. Existing local merge and selector checks passed in 22.999 seconds; direct CLI/merge fixtures also passed. Local mode preserves complete committed diff, code-check selection, clean-tree and drift checks; CI/remote delivery census unchanged. No script files or checking framework added. Private recovery data and saved settings unchanged.
+  ADR impact: No new ADR: clarifies existing local qualification versus CI/deployment ownership.
 
 ## Main Refresh Conflicts
 
@@ -9379,9 +9397,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-29T14:55:57Z
-Latest commit SHA: 57b6cd232c3d5ebc29df943a2b37f800f5d100ef
-Chat duration: 2522298s (29:04:38:18)
+Latest commit at UTC: 2026-11-29T15:18:07Z
+Latest commit SHA: 236213613562f7936a3310b1b4d1651f557eb205
+Chat duration: 2523628s (29:05:00:28)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
