@@ -118,14 +118,6 @@ class RepositoryContractTests(unittest.TestCase):
         for identity in retained:
             with self.subTest(check=identity):
                 self.assertEqual(catalog['checks'][identity].get('isolated_context'), 'kanbien-staging')
-        rag = [identity for identity, check in catalog['checks'].items()
-               if check['argv'][1].startswith('scripts/02.rag-rulebook/')
-               or identity == 'rag-retirement-regression']
-        self.assertEqual(len(rag), 15)
-        self.assertIn('rag-rulebook', contexts)
-        for identity in rag:
-            with self.subTest(check=identity):
-                self.assertEqual(catalog['checks'][identity].get('isolated_context'), 'rag-rulebook')
 
     def test_every_catalogue_check_declares_its_scheduling_boundary(self):
         checks = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())['checks']
@@ -1029,8 +1021,6 @@ class RepositoryContractTests(unittest.TestCase):
             'scripts/01.harness/check-artifact-metadata-headers.sh',
             '.agentic/01.harness/artifact-metadata/examples/markdown.v2.md',
             '.agentic/01.harness/artifact-metadata/examples/yaml.v2.yml',
-            'docs/02.rag-rulebook/rules/README.md',
-            'docs/02.rag-rulebook/rules/concerns/mcp-server-deployment-architecture.yml',
             'docs/03.product/rules/core/layers/packages-core.yml'})
         self.assertEqual(check['runtime'], {
             'tools': ['bash', 'python3', 'git'], 'node_packages': [],
