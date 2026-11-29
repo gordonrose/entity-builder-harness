@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T23:27:33Z
-latest_commit_sha: 1721e976
-chat_duration: 542821s (06:06:47:01)
+latest_commit_at_utc: 2026-11-29T00:34:10Z
+latest_commit_sha: 5c5b89a8fee4e5b8a62af9f40da9df539490374f
+chat_duration: 546818s (06:07:53:38)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -1011,6 +1011,17 @@ Summary: Eight existing paths; no added, removed or moved scripts, new checks/re
 
 ADR impact: No new architecture decision; bounded correction of existing provider owners.
 
+
+### 2026-11-29T00:34:10Z - Commit recorded
+
+Commit: `5c5b89a8fee4e5b8a62af9f40da9df539490374f`
+
+Message: fix(deploy): recover original absent-stack preparation
+
+Summary: Six existing files only; zero source files added, removed or moved and no new checks, reviews, permissions or AGENTS edits. Existing CREATE recovery now uses positive named-stack absence and the original immutable operation/token; UPDATE, execute, default consumers and unknown reads remain observation-only. Actual timeout/save/reload counterexample exposed and now rejects request-byte drift via canonical template serialization. Full affected local report .cache/test-runs/20261129T003122Z-355baa78d0794000a5c046504a5749d1/report.json passed13 with22 explicitly deferred, zero findings, complete declared impact and no pending required IDs. Commands532.627971s plus134.618570s overhead; focused report001322Z passed3, shared five recovery tests16.346s. Advisory15minute correction target missed; no widened scope or assertion weakening. Staged gate passed at003348UTC. Original intent rawSHA256fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2 unchanged; original preparation scheduling-fcc1531e66714e0d80b95fcb348577c4 has no submitted network create or execution. No scheduler deployment or automatic proof yet. Next normal clean promotion/publication then same original network operation; preserve both-scope full live goal.
+
+ADR impact: Existing ADR0044 sufficient; bounded correction of existing original-operation recovery, not a new architecture.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -1140,6 +1151,13 @@ ADR impact: No new architecture decision; bounded correction of existing provide
   Summary: Eight existing paths; no added, removed or moved scripts, new checks/reviews, permissions or AGENTS changes. Opt-in shared timeout classification preserves old callers; known scheduler reads use standard max3/process90seconds, mutations and Lambda invocations remain one attempt. Full affected local proof passed46,41 executed5 reused,22 deferred,zero findings in1960.212seconds: .cache/test-runs/20261128T232409Z-cc14cb77928c49fdbb8465e6aade95be/report.json. Exact installed-CLI loopback tests proved read recovery/exhaustion and mutation nonretry. Staged gate232646Z passed. No AWS mutation or new publication; first live execution remains unproved. Next governed promotion/publication and resume original native network intent.
   ADR impact: No new architecture decision; bounded correction of existing provider owners.
 
+
+- Commit: `5c5b89a8fee4e5b8a62af9f40da9df539490374f`
+  Time UTC: 2026-11-29T00:34:10Z
+  Message: fix(deploy): recover original absent-stack preparation
+  Summary: Six existing files only; zero source files added, removed or moved and no new checks, reviews, permissions or AGENTS edits. Existing CREATE recovery now uses positive named-stack absence and the original immutable operation/token; UPDATE, execute, default consumers and unknown reads remain observation-only. Actual timeout/save/reload counterexample exposed and now rejects request-byte drift via canonical template serialization. Full affected local report .cache/test-runs/20261129T003122Z-355baa78d0794000a5c046504a5749d1/report.json passed13 with22 explicitly deferred, zero findings, complete declared impact and no pending required IDs. Commands532.627971s plus134.618570s overhead; focused report001322Z passed3, shared five recovery tests16.346s. Advisory15minute correction target missed; no widened scope or assertion weakening. Staged gate passed at003348UTC. Original intent rawSHA256fa3761539309211f8e54cde35072653cae2314db595fd0f7eb8932eb03904cd2 unchanged; original preparation scheduling-fcc1531e66714e0d80b95fcb348577c4 has no submitted network create or execution. No scheduler deployment or automatic proof yet. Next normal clean promotion/publication then same original network operation; preserve both-scope full live goal.
+  ADR impact: Existing ADR0044 sufficient; bounded correction of existing original-operation recovery, not a new architecture.
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -1153,9 +1171,9 @@ Reason: This checkpoint corrects existing native-operation/reporting ownership a
 ## Session Metrics
 
 Raised at UTC: 2026-11-22T16:40:32Z
-Latest commit at UTC: 2026-11-28T23:27:33Z
-Latest commit SHA: 1721e976
-Chat duration: 542821s (06:06:47:01)
+Latest commit at UTC: 2026-11-29T00:34:10Z
+Latest commit SHA: 5c5b89a8fee4e5b8a62af9f40da9df539490374f
+Chat duration: 546818s (06:07:53:38)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable
