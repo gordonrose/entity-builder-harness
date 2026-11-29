@@ -44,16 +44,22 @@ Parameters:
     Type: String
     AllowedValues: ['true', 'false']
     Default: 'false'
+  EnableAwsEndpoints:
+    Type: String
+    Description: "'false' removes the private AWS service endpoints (~$32/month) while no tasks run. Set 'true' before starting any service."
+    AllowedValues: ['true', 'false']
+    Default: 'true'
 
 Conditions:
   CreateTargetBudget: !Equals [!Ref EnableTargetBudget, 'true']
+  AwsEndpointsEnabled: !Equals [!Ref EnableAwsEndpoints, 'true']
 
 Resources:
   Cluster:
     Type: AWS::ECS::Cluster
     Properties:
       ClusterName: kanbien-core-platform
-      ClusterSettings: [{ Name: containerInsights, Value: enabled }]
+      ClusterSettings: [{ Name: containerInsights, Value: disabled }]
       Tags: [{ Key: Target, Value: kanbien-core-platform }]
   LogGroup:
     Type: AWS::Logs::LogGroup
@@ -117,12 +123,14 @@ Resources:
     Properties: { GroupId: !Ref EndpointSecurityGroup, IpProtocol: tcp, FromPort: 443, ToPort: 443, SourceSecurityGroupId: !Ref VerifierSecurityGroup }
   EcrApiEndpoint:
     Type: AWS::EC2::VPCEndpoint
+    Condition: AwsEndpointsEnabled
     Properties:
       VpcId: !Ref VpcId
       VpcEndpointType: Interface
       ServiceName: !Sub 'com.amazonaws.${AWS::Region}.ecr.api'
       PrivateDnsEnabled: true
-      SubnetIds: !Ref PrivateSubnetIds
+      # One zone only: tasks in the other zone still reach it, at half the cost.
+      SubnetIds: [!Select [0, !Ref PrivateSubnetIds]]
       SecurityGroupIds: [!Ref EndpointSecurityGroup]
       PolicyDocument:
         Version: '2012-10-17'
@@ -140,12 +148,14 @@ Resources:
       Tags: [{ Key: Target, Value: kanbien-core-platform }]
   EcrDkrEndpoint:
     Type: AWS::EC2::VPCEndpoint
+    Condition: AwsEndpointsEnabled
     Properties:
       VpcId: !Ref VpcId
       VpcEndpointType: Interface
       ServiceName: !Sub 'com.amazonaws.${AWS::Region}.ecr.dkr'
       PrivateDnsEnabled: true
-      SubnetIds: !Ref PrivateSubnetIds
+      # One zone only: tasks in the other zone still reach it, at half the cost.
+      SubnetIds: [!Select [0, !Ref PrivateSubnetIds]]
       SecurityGroupIds: [!Ref EndpointSecurityGroup]
       PolicyDocument:
         Version: '2012-10-17'
@@ -159,12 +169,14 @@ Resources:
       Tags: [{ Key: Target, Value: kanbien-core-platform }]
   LogsEndpoint:
     Type: AWS::EC2::VPCEndpoint
+    Condition: AwsEndpointsEnabled
     Properties:
       VpcId: !Ref VpcId
       VpcEndpointType: Interface
       ServiceName: !Sub 'com.amazonaws.${AWS::Region}.logs'
       PrivateDnsEnabled: true
-      SubnetIds: !Ref PrivateSubnetIds
+      # One zone only: tasks in the other zone still reach it, at half the cost.
+      SubnetIds: [!Select [0, !Ref PrivateSubnetIds]]
       SecurityGroupIds: [!Ref EndpointSecurityGroup]
       PolicyDocument:
         Version: '2012-10-17'

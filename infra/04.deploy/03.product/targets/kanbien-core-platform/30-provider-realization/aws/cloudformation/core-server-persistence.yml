@@ -42,9 +42,15 @@ Parameters:
   # target-owned topic and awaits the recipient's normal SNS confirmation.
   ObservabilityAlertEmail: { Type: String, NoEcho: true, Default: '', AllowedPattern: '^$|^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$' }
   SourceRevision: { Type: String, AllowedPattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$' }
+  EnableAwsEndpoints:
+    Type: String
+    Description: "'false' removes the private AWS service endpoints (~$32/month) while no tasks run. Set 'true' before starting any service."
+    AllowedValues: ['true', 'false']
+    Default: 'true'
 
 Conditions:
   ObservabilityEnabled: !Equals [!Ref EnableObservability, 'true']
+  AwsEndpointsEnabled: !Equals [!Ref EnableAwsEndpoints, 'true']
 
 Resources:
   DatabaseSubnetGroup:
@@ -268,12 +274,14 @@ Resources:
 
   SecretsManagerEndpoint:
     Type: AWS::EC2::VPCEndpoint
+    Condition: AwsEndpointsEnabled
     Properties:
       VpcId: !Ref VpcId
       VpcEndpointType: Interface
       ServiceName: !Sub 'com.amazonaws.${AWS::Region}.secretsmanager'
       PrivateDnsEnabled: true
-      SubnetIds: !Ref PrivateSubnetIds
+      # One zone only: tasks in the other zone still reach it, at half the cost.
+      SubnetIds: [!Select [0, !Ref PrivateSubnetIds]]
       SecurityGroupIds: [!Ref EndpointSecurityGroupId]
       PolicyDocument:
         Version: '2012-10-17'
