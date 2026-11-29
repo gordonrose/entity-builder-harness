@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T15:18:07Z
-latest_commit_sha: 236213613562f7936a3310b1b4d1651f557eb205
-chat_duration: 2523628s (29:05:00:28)
+latest_commit_at_utc: 2026-11-29T15:31:33Z
+latest_commit_sha: 6a48fca7
+chat_duration: 2524434s (29:05:13:54)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -8529,6 +8529,17 @@ Summary: User explicitly removed deployment-census dependency from local merges.
 
 ADR impact: No new ADR: clarifies existing local qualification versus CI/deployment ownership.
 
+
+### 2026-11-29T15:31:33Z - Commit recorded
+
+Commit: `6a48fca7`
+
+Message: fix(harness): use focused proof for local promotion
+
+Summary: Approved focused local promotion uses existing named checks; full integration and delivery coverage remain with CI and remote promotion. Both affected registered regressions and staged commit preparation passed. Existing product and generator evidence is retained; the complete integration matrix is not claimed passed.
+
+ADR impact: No new ADR; existing local and CI verification ownership clarified.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -8624,6 +8635,13 @@ ADR impact: No new ADR: clarifies existing local qualification versus CI/deploym
   Message: fix(harness): separate local merges from deployment census
   Summary: User explicitly removed deployment-census dependency from local merges. Existing local merge and selector checks passed in 22.999 seconds; direct CLI/merge fixtures also passed. Local mode preserves complete committed diff, code-check selection, clean-tree and drift checks; CI/remote delivery census unchanged. No script files or checking framework added. Private recovery data and saved settings unchanged.
   ADR impact: No new ADR: clarifies existing local qualification versus CI/deployment ownership.
+
+
+- Commit: `6a48fca7`
+  Time UTC: 2026-11-29T15:31:33Z
+  Message: fix(harness): use focused proof for local promotion
+  Summary: Approved focused local promotion uses existing named checks; full integration and delivery coverage remain with CI and remote promotion. Both affected registered regressions and staged commit preparation passed. Existing product and generator evidence is retained; the complete integration matrix is not claimed passed.
+  ADR impact: No new ADR; existing local and CI verification ownership clarified.
 
 ## Main Refresh Conflicts
 
@@ -9438,9 +9456,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-29T15:18:07Z
-Latest commit SHA: 236213613562f7936a3310b1b4d1651f557eb205
-Chat duration: 2523628s (29:05:00:28)
+Latest commit at UTC: 2026-11-29T15:31:33Z
+Latest commit SHA: 6a48fca7
+Chat duration: 2524434s (29:05:13:54)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
