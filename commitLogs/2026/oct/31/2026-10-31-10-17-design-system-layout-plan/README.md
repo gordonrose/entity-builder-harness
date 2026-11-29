@@ -33,6 +33,30 @@ retain: yes
 
 ### Commit and local-main promotion request — 2026-11-29
 
+Commit phase completed: task commit
+`57b6cd232c3d5ebc29df943a2b37f800f5d100ef`, followed by clean bookkeeping
+checkpoint `971b1a54f03a1771115899afed9700baa6378afd`. The 452 approved paths
+passed preparation and the staged gate with zero findings; its only required
+behavioral execution was helper-catalogue-regression. Both private JSON files
+are preserved byte-for-byte in
+`/home/owner/.local/state/kanbien/design-authoring/commit-recovery-4rCrcjxZ/`.
+
+Promotion stopped before integration tests at the independent delivery census:
+five `delivery-command-relationship-unsupported` findings, all caused by
+`unsupported-vite-form`. The existing parser only accepts `vite build` or
+`vite build --config <path>`, while the frontend builds use the required
+`--configLoader runner` suffix. Affected build commands are in the authoring
+frontend, catalogue product, platform frontend and root colour:build /
+design:preview:build aliases. This is not five missing deployments or a failed
+application build. Reports: `/tmp/kanbien-local-main-promotion.log` and
+`/tmp/kanbien-promotion-delivery-details.json`.
+Main remains 2220763a and unmodified; no push, AWS/database operation or browser
+suite ran. Requested decision: extend only the existing inventory parser and
+its focused fixture to recognize that exact supported suffix while preserving
+unknown-flag rejection and config-path validation, then retry normal promotion.
+Do not silently expand into this separate checker correction under the prior
+two-path routing approval.
+
 User approved the narrow coverage repair. Extend only `checks.yml`: bind the
 two paths to the existing `harness-header-regression` input/selection owner.
 Mandatory staged header/process gates still inspect the real edited files.
