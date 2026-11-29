@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T01:09:10Z
-latest_commit_sha: c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad
-chat_duration: 183585s (02:02:59:45)
+latest_commit_at_utc: 2026-11-29T01:16:01Z
+latest_commit_sha: f969c20e0fc0dc97c2dac9d483d89858901a5f3c
+chat_duration: 183996s (02:03:06:36)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -44,6 +44,10 @@ reducing aws bill
 - The default sandbox fails at its full `/tmp` mount. Bounded local fixtures use approved escalation and their existing temporary-root support with `TMPDIR=/var/tmp`; no unrelated temporary data was deleted.
 
 ## Decisions Made
+
+- Completed failed-session root version after approved finalization: tT8gE2Rqls0shSFqaa1VC4U_4N65fDiy (native HeadObject, 14072 bytes), permanent protected records retained. Future-controller source review: template change is exactly ExpiryRole status/stop own-project Resource and Nov29 metadata, with one existing-class source counterexample; action set/other roles/application/production unchanged. Identical prior six-decision native simulation is reused for statement semantics only. Diagnostic producer definitions remain byte-identical to reviewed f969 source; hashes are checked, not restamped. Three paths frozen for final future-controller source qualification.
+
+- Nov29 live approved cleanup-record finalization41430 completed terminal0 at source f969c20e0fc0dc97c2dac9d483d89858901a5f3c, 01:18UTC. Original native/gate completion proofs were validated read-only as requester, all owned cleanup builds terminal, and normal whole-graph native cleanup validation retained its ordinary immutable child/root CAS. Functional result remains failed; no provider create/delete/start/stop or IAM changes occurred. Controller retirement remains normal predecessor retirement, not part of metadata repair. The failed session is not a successful app rehearsal and no legacy savings is claimed. Mandatory corrected gate passed52.618s; registered corrected trio passed39.019s with unchanged package proof reused. Reapply the already reviewed own-project BatchGetBuilds/StopBuild template correction and its exact NativeControlTests case now that the old original-configuration closure is complete; native statement simulation evidence remains valid for identical statement bytes, no repeat simulation needed. Prepare final future template/test bytes, run the existing trio and mandatory gate, commit/push exact task branch and publish one combined controller replacement under standing approvals.
 
 - Corrected requester completion composition passes actual existing compiler/store runtime handoff7.546s, including read-only original-proof validation and forbidden worker writes with unchanged root/child/provider history. Boundary/preflight pair passes0.459s; its mock now explicitly rejects the requester writer. Reviewed source and original actor fences; no template, permission, provider effect, schema or new check. Six changed paths frozen for prepared/source-matched proof and required gate, then the exact approved a0bb finalization can be retried because prior attempt stopped at actor check before any cleanup write.
 
@@ -2399,6 +2403,17 @@ Summary: Approved metadata-only cleanup finalization; normal native cleanup vali
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-29T01:16:01Z - Commit recorded
+
+Commit: `f969c20e0fc0dc97c2dac9d483d89858901a5f3c`
+
+Message: fix(deploy): validate recovery completion as readonly requester
+
+Summary: Preserve worker-only completion writer; validate original terminal proofs through shared compiler in approved operator metadata recovery.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2617,6 +2632,13 @@ ADR impact: covered by session ADR disposition
   Summary: Approved metadata-only cleanup finalization; normal native cleanup validation and original conditional records preserve failed verdict without provider replay.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `f969c20e0fc0dc97c2dac9d483d89858901a5f3c`
+  Time UTC: 2026-11-29T01:16:01Z
+  Message: fix(deploy): validate recovery completion as readonly requester
+  Summary: Preserve worker-only completion writer; validate original terminal proofs through shared compiler in approved operator metadata recovery.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2630,9 +2652,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-29T01:09:10Z
-Latest commit SHA: c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad
-Chat duration: 183585s (02:02:59:45)
+Latest commit at UTC: 2026-11-29T01:16:01Z
+Latest commit SHA: f969c20e0fc0dc97c2dac9d483d89858901a5f3c
+Chat duration: 183996s (02:03:06:36)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

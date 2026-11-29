@@ -1305,6 +1305,26 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(json.loads(output.getvalue())["stage"], "setup")
 
 class NativeControlTests(unittest.TestCase):
+    def test_cleanup_status_policy_uses_only_own_project_not_build_arns(self):
+        root = HERE.parents[5]
+        preparation = load("cleanup_status_policy_source", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")
+        runtime = load("cleanup_status_policy_runtime", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py")
+        source = preparation.read_document(root,
+            "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/environment-sessions.yml")
+        statements = [row for policy in source["Resources"]["ExpiryRole"]["Properties"]["Policies"]
+            for row in policy["PolicyDocument"]["Statement"]]
+        selected = [row for row in statements if row.get("Action") == ["codebuild:BatchGetBuilds", "codebuild:StopBuild"]]
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["Resource"], {"Fn::GetAtt": ["Cleanup", "Arn"]})
+        self.assertEqual(selected[0]["Effect"], "Allow")
+        project = "arn:aws:codebuild:eu-west-1:337159794548:project/s-" + "a" * 19 + "-cleanup"
+        rendered = runtime.runtime_resolve(selected[0], {}, {},
+            "fixture", account="337159794548", region="eu-west-1", _attributes={("Cleanup", "Arn"): project})
+        self.assertEqual(rendered["Resource"], project)
+        from fnmatch import fnmatchcase
+        self.assertFalse(fnmatchcase(project.replace("a" * 19, "b" * 19), rendered["Resource"]))
+        self.assertFalse(fnmatchcase(project.replace(":project/", ":build/") + ":id", rendered["Resource"]))
+
     def test_cleanup_record_preflight_is_metadata_only_and_preserves_normal_requester_fence(self):
         native = ASSEMBLY.NativeControl.__new__(ASSEMBLY.NativeControl)
         native.actor, native.binding, native.control = "requester", {"session_id": "a" * 32}, {"stack": "owned"}
