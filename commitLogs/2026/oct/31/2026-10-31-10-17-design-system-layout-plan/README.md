@@ -15,9 +15,9 @@ transcript_source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-20
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T08:23:44Z
-latest_commit_sha: 800ef245d7f2140d3cc18cd8d2081224fcd87ebd
-chat_duration: 2412365s (27:22:06:05)
+latest_commit_at_utc: 2026-11-29T14:55:57Z
+latest_commit_sha: 57b6cd232c3d5ebc29df943a2b37f800f5d100ef
+chat_duration: 2522298s (29:04:38:18)
 estimated_chat_tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 estimated_chat_cost: unavailable; no pricing profile selected
 estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
@@ -8428,6 +8428,17 @@ Summary: Checkpointed the exact two-path API-readiness test correction after gov
 
 ADR impact: No ADR change: test-only use of existing publication API contract.
 
+
+### 2026-11-29T14:55:57Z - Commit recorded
+
+Commit: `57b6cd232c3d5ebc29df943a2b37f800f5d100ef`
+
+Message: feat(frontend): deliver performance reporting and remove redundant generated history
+
+Summary: Completed frontend performance delivery and approved font/token-reference cleanup. Commit gate passed with zero findings. Both private Design One recovery JSON files were moved without byte changes to /home/owner/.local/state/kanbien/design-authoring/commit-recovery-4rCrcjxZ; no saved settings changed. Local-main merge is next; no push approved.
+
+ADR impact: Existing ADR0034 remains the architecture owner; no new architecture decision.
+
 ## Sub-Agent Activity
 
 - None recorded yet.
@@ -8509,6 +8520,13 @@ ADR impact: No ADR change: test-only use of existing publication API contract.
   Message: test(design): wait for missing-publication response before alert assertion
   Summary: Checkpointed the exact two-path API-readiness test correction after governed commit gates passed with no findings. Native captured registered failure identified only the final missing-publication UI assertion; require the exact GET404 before unchanged error text and zero-panel assertions. No timeout, production, diagnostic, saved/published-data or other browser-input change. Integration and final apply remain pending.
   ADR impact: No ADR change: test-only use of existing publication API contract.
+
+
+- Commit: `57b6cd232c3d5ebc29df943a2b37f800f5d100ef`
+  Time UTC: 2026-11-29T14:55:57Z
+  Message: feat(frontend): deliver performance reporting and remove redundant generated history
+  Summary: Completed frontend performance delivery and approved font/token-reference cleanup. Commit gate passed with zero findings. Both private Design One recovery JSON files were moved without byte changes to /home/owner/.local/state/kanbien/design-authoring/commit-recovery-4rCrcjxZ; no saved settings changed. Local-main merge is next; no push approved.
+  ADR impact: Existing ADR0034 remains the architecture owner; no new architecture decision.
 
 ## Main Refresh Conflicts
 
@@ -9323,9 +9341,9 @@ Reason: ADR0034 owns catalogue/runtime/product separation and frontend compositi
 ## Session Metrics
 
 Raised at UTC: 2026-10-31T10:17:39Z
-Latest commit at UTC: 2026-11-28T08:23:44Z
-Latest commit SHA: 800ef245d7f2140d3cc18cd8d2081224fcd87ebd
-Chat duration: 2412365s (27:22:06:05)
+Latest commit at UTC: 2026-11-29T14:55:57Z
+Latest commit SHA: 57b6cd232c3d5ebc29df943a2b37f800f5d100ef
+Chat duration: 2522298s (29:04:38:18)
 Estimated chat tokens: 1831367 estimated from chat transcript bytes (7325465 bytes; source: codex path: /home/owner/.codex/sessions/2026/11/21/rollout-2026-11-21T19-19-51-01a19172-e722-7b62-a7c4-088069457ec1_01a1ff8c-fb73-7170-84df-a2e194234a5c.jsonl)
 Estimated chat cost: unavailable; no pricing profile selected
 Estimated chat cost basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICING_FILE
