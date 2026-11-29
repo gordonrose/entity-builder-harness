@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-16"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-29"
 #   layer: 00.chat
 #   domain: local-merge
 #   disciplines:
@@ -359,8 +359,8 @@ PYTHON
 cat > "$worktree/scripts/repo/check-selection/script.sh" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-[[ "$*" == '--ci --changed-only --boundary integration --execute-local --json' ]]
-test -f "$(git rev-parse --git-path delivery-invoked)"
+[[ "$*" == '--ci --changed-only --local-promotion --boundary integration --execute-local --json' ]]
+test ! -f "$(git rev-parse --git-path delivery-invoked)"
 [[ "$(git rev-parse HEAD)" == "$HEAD_SHA" ]]
 git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"
 printf '%s\n' invoked > "$(git rev-parse --git-path integration-invoked)"
@@ -372,8 +372,9 @@ git -C "$worktree" commit -qm "Add fixture integration proof"
 run_expect_state "$repo" "$branch" "eligible" "yes"
 test -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)" || fail "integration proof was skipped"
 rm -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)"
-FIXTURE_DELIVERY_EXIT=1 run_expect_state "$repo" "$branch" "blocked-delivery-coverage" "no"
-test ! -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)" || fail "proof ran despite failed delivery census"
+FIXTURE_DELIVERY_EXIT=1 run_expect_state "$repo" "$branch" "eligible" "yes"
+test -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)" || fail "local integration proof was skipped"
+test ! -f "$(git -C "$worktree" rev-parse --git-path delivery-invoked)" || fail "local merge invoked the deployment census"
 FIXTURE_INTEGRATION_EXIT=1 run_expect_state "$repo" "$branch" "blocked-integration-proof" "no"
 
 # Exercise actual callers with failing observations, including valid-looking

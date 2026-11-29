@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 4
 #   status: active
 #   created_on: "2026-06-16"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-29"
 #   layer: 00.chat
 #   domain: local-merge
 #   disciplines:
@@ -451,10 +451,10 @@ if [ -f "$CALLER_ROOT/scripts/repo/check-selection/script.sh" ] || [ -f "$WORKTR
   fi
   base_head="$(observe base-head git -C "$REPO_ROOT" rev-parse "$BASE_REF")"
   target_head="$(observe target-head git -C "$REPO_ROOT" rev-parse "$TARGET_BRANCH")"
-  # Source registration is independent of reusable behavioural receipts, as
-  # it is in CI. Reconcile the current physical census before accepting reuse.
+  # Remote promotion retains delivery coverage. Local merges require affected
+  # code proof, not the independent deployment census enforced separately in CI.
   delivery_gate="scripts/04.deploy/inventory-deploy-control/script.py"
-  if [ -f "$CALLER_ROOT/$delivery_gate" ] || [ -f "$WORKTREE_PATH/$delivery_gate" ]; then
+  if [ -n "$REMOTE_NAME" ] && { [ -f "$CALLER_ROOT/$delivery_gate" ] || [ -f "$WORKTREE_PATH/$delivery_gate" ]; }; then
     if [ ! -f "$WORKTREE_PATH/$delivery_gate" ]; then
       block "blocked-missing-integration-gate" "delivery census is missing from the target branch" "Restore the repository delivery gate."
     fi
@@ -464,8 +464,10 @@ if [ -f "$CALLER_ROOT/scripts/repo/check-selection/script.sh" ] || [ -f "$WORKTR
   fi
   # The chat already contains main. Its tree is the exact code that a local
   # merge will promote, and its private receipts can be revalidated in place.
+  promotion_mode=()
+  if [ -z "$REMOTE_NAME" ]; then promotion_mode=(--local-promotion); fi
   if ! (cd "$WORKTREE_PATH" && BASE_SHA="$base_head" HEAD_SHA="$target_head" \
-    bash scripts/repo/check-selection/script.sh --ci --changed-only --boundary integration --execute-local --json); then
+    bash scripts/repo/check-selection/script.sh --ci --changed-only "${promotion_mode[@]}" --boundary integration --execute-local --json); then
     block "blocked-integration-proof" "required affected integration checks failed or are missing" "Repair the reported checks in the chat worktree, then rerun promotion verification."
   fi
   verified_base="$(observe final-base-head git -C "$REPO_ROOT" rev-parse "$BASE_REF")"

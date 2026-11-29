@@ -326,7 +326,11 @@ def delivery_inventory_required(args: argparse.Namespace, changed: list[str], ca
     required only where a change can alter that census, or by an explicit
     all-input/CI request. That avoids making a deployment topology scan a
     repeated prerequisite for local code qualification.
+    Explicit local promotion keeps full diff analysis but leaves this independent
+    census to CI; the CLI requires a clean committed local integration context.
     """
+    if getattr(args, 'local_promotion', False):
+        return False
     if args.all or getattr(args, 'ci', False) or catalog_ref in changed:
         return True
     return any(any(below(path, root) for root in DELIVERY_INVENTORY_ROOTS) for path in changed)
@@ -1351,7 +1355,7 @@ def plan(args: argparse.Namespace) -> dict[str, Any]:
     delivery_evidence = ({'status': 'deferred-to-integration'} if direct_commit else
                          {'source_revision': delivery['source_revision'], 'input_digest': delivery['input_digest'], 'summary': delivery['summary']} if delivery_inventory_needed else
                          {'status': 'deferred-to-ci-delivery-coverage'})
-    report = {'schema': 'repo/check-selection-report/v1', 'stage': args.stage, 'verdict': 'gap' if findings else ('passed' if args.execute_local or args.stage != 'local' else 'planned'), 'source_revision': revision, 'changed_inputs': [{'path': path, 'state': 'present' if (root / path).exists() else 'deleted'} for path in changed], 'affected_consumers': sorted(consumers - set(changed) | {path for report in impacted for path in report['consumers']}), 'impact_analysis': 'direct-preparation' if direct_preparation else 'direct-commit' if direct_commit else 'full', 'delivery_inventory': delivery_evidence, 'scopes': impacted, 'checks': results, 'execution_summary': execution_summary, 'non_applicable': non_applicable, 'findings': findings, 'limitations': ['Declared inputs, metadata consumers and workspace dependencies define supported impact; unmapped authoritative definitions remain gaps.', 'A local source plan defers the independent physical delivery census to its CI delivery-coverage route; deployment topology changes and CI still run that census.', 'Local cache trusts same-user private worktree Git metadata and declared runtime/config/environment inputs; it is not portable or live acceptance evidence.', 'Imported reports cannot qualify checks. Only unchanged successful local runner results are reused; all external proof remains with its owning stage controller.']}
+    report = {'schema': 'repo/check-selection-report/v1', 'stage': args.stage, 'verdict': 'gap' if findings else ('passed' if args.execute_local or args.stage != 'local' else 'planned'), 'source_revision': revision, 'changed_inputs': [{'path': path, 'state': 'present' if (root / path).exists() else 'deleted'} for path in changed], 'affected_consumers': sorted(consumers - set(changed) | {path for report in impacted for path in report['consumers']}), 'impact_analysis': 'direct-preparation' if direct_preparation else 'direct-commit' if direct_commit else 'full', 'delivery_inventory': delivery_evidence, 'scopes': impacted, 'checks': results, 'execution_summary': execution_summary, 'non_applicable': non_applicable, 'findings': findings, 'limitations': ['Declared inputs, metadata consumers and workspace dependencies define supported impact; unmapped authoritative definitions remain gaps.', 'Local promotion defers the independent physical delivery census to CI delivery coverage; ordinary CI, explicit all-input and deployment selections retain it.', 'Local cache trusts same-user private worktree Git metadata and declared runtime/config/environment inputs; it is not portable or live acceptance evidence.', 'Imported reports cannot qualify checks. Only unchanged successful local runner results are reused; all external proof remains with its owning stage controller.']}
     if record_preparation and cache and not findings:
         report['preparation_report_path'] = cache.save_preparation({
             **cache.read_preparation(),
@@ -1394,6 +1398,7 @@ def main() -> int:
     mode.add_argument('--all', action='store_true')
     mode.add_argument('--ci', action='store_true', help='Select the PR diff from BASE_SHA/HEAD_SHA, or all inputs for manual CI.')
     parser.add_argument('--changed-only', action='store_true', help='Retained CI spelling with full consumer analysis; direct inputs apply only to contained commit preparation.')
+    parser.add_argument('--local-promotion', action='store_true', help='Qualify a clean committed local merge diff; delivery census remains with CI and deployment.')
     mode.add_argument('--inventory', action='store_true', help='Read-only feedback declaration inventory; no proof or execution.')
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--catalog', type=Path)
@@ -1409,6 +1414,9 @@ def main() -> int:
     parser.add_argument('--development', action='store_true', help='Path-scoped local feedback only; full integration obligations remain pending.')
     parser.add_argument('--explain', action='store_true', help='Render a readable selection summary instead of JSON.')
     args = parser.parse_args()
+    if args.local_promotion and (not args.ci or args.stage != 'local' or args.boundary != 'integration'
+                                or not os.environ.get('BASE_SHA') or not os.environ.get('HEAD_SHA')):
+        parser.error('--local-promotion requires a local integration --ci diff with BASE_SHA and HEAD_SHA')
     if args.development and (not args.paths or args.stage != 'local' or args.boundary != 'integration' or args.record_preparation or args.require_preparation):
         parser.error('--development requires --paths at the local integration boundary, without preparation')
     if args.changed_only and not (args.ci or ((args.record_preparation or args.require_preparation) and (args.paths or args.staged) and args.stage == 'local' and args.boundary == 'commit')):

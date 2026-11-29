@@ -4,7 +4,7 @@
   version: 2
   status: active
   created_on: "2026-06-17"
-  updated_on: "2026-11-25"
+  updated_on: "2026-11-29"
   layer: 00.chat
   domain: local-merge
   disciplines:
@@ -65,10 +65,12 @@ and preservation requirements.
 
    It may inspect a session log from the chat branch before that log exists on
    root `main`. When the repository selector exists, it also requires affected
-   local integration proof and the independent delivery census from the combined
-   clean chat tree, reusing matching
+   local integration proof from the combined clean chat tree, reusing matching
    private receipts. Its declared effects include local check/cache writes;
    package and provider operations remain with their owning controllers.
+   Local promotion selects the complete committed diff using `--local-promotion`;
+   it does not run the independent delivery census. That census stays required
+   in the dedicated delivery-coverage CI workflow and remote promotion.
 
    When the gate/helper repair being promoted is not yet on main, the reviewed,
    committed candidate implementation may be invoked by absolute path from the

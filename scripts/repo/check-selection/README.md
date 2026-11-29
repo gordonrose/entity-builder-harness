@@ -260,9 +260,12 @@ the same direct-input rule for their explicit uncommitted/staged task paths.
 They record and reuse only the preparation evidence needed for those paths;
 they do not turn an ordinary commit into repository-wide analysis.
 Contained commit preparation does not build the full consumer graph or repeat
-the independent delivery census. Integration keeps consumer analysis and the
-existing mandatory delivery-registration route, which detects newly unregistered
-entrypoints. Broad regressions remain available through explicit requests;
+the independent delivery census. Integration keeps consumer analysis. Local
+main promotion uses `--ci --local-promotion` with exact BASE_SHA/HEAD_SHA and
+retains clean committed-input validation and all affected local code checks.
+The independent delivery-registration census remains required by the dedicated
+CI route and remote promotion, not as a local merge prerequisite.
+Broad regressions remain available through explicit requests;
 this change does not create a scheduler.
 
 The default is a plan, with pending checks and explicit later-stage obligations.

@@ -33,6 +33,20 @@ retain: yes
 
 ### Commit and local-main promotion request — 2026-11-29
 
+User explicitly rejected making local merging depend on the delivery checker
+and approved changing the harness instead. Remove that local promotion
+requirement, not the checker itself: CI and remote promotion retain the census.
+Affected owners are the existing local-merge gate, selector and their existing
+fixtures plus owner docs. The selector's explicit local-promotion flag requires
+a clean committed local integration diff with BASE_SHA/HEAD_SHA; ordinary CI,
+all-input and remote modes retain delivery coverage. Branch identity, clean-tree,
+ancestry, complete affected-code proof, cache validation and final drift checks
+are preserved. Diagnostics: remove only the local census failure prerequisite;
+retain real integration and source-observation failures. Focused proof is the
+existing local-merge smoke and delivery-boundary mechanics test; no new script,
+test framework or application/database/deployment change. This change removes
+duplicated local delivery scanning rather than teaching the census Vite flags.
+
 Commit phase completed: task commit
 `57b6cd232c3d5ebc29df943a2b37f800f5d100ef`, followed by clean bookkeeping
 checkpoint `971b1a54f03a1771115899afed9700baa6378afd`. The 452 approved paths
