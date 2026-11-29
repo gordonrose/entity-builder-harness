@@ -2318,6 +2318,23 @@ class SessionHandoffTests(unittest.TestCase):
                         if kind == "delete":
                             self.assertEqual(counts[operation], len(document["physical_resources"][self.stack]))
                     self.assertEqual(len(self.read()["submissions"]), 5)
+                    # Actual requester/compiled-proof composition, not a mock
+                    # that accidentally admits a worker-only writer.
+                    native.actor = "requester"
+                    before = self.read()
+                    retained_completion = native.records.operation_evidence
+                    def readonly_completion(reserved, phase, proof=None, **options):
+                        self.assertIsNone(proof, "Metadata finalization must only read existing worker proof")
+                        return retained_completion(reserved, phase, **options)
+                    with patch.object(native.records, "operation_evidence", side_effect=readonly_completion):
+                        for key in ("creation:" + self.stack + ":execute", "delete:" + self.stack + ":delete"):
+                            reserved = document["operations"][key]
+                            context = {"binding": self.binding, "reservation": reserved, "request": reserved["request"],
+                                "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}}
+                            self.assertIsNone(native.observe_operation_completion(context))
+                            with self.assertRaises(assembly.TaskAssemblyFailure): native.complete_operation(context)
+                    for field in ("raw", "history", "child_history", "submissions"):
+                        self.assertEqual(self.read().get(field), before.get(field))
 
     def test_operation_gate_evidence_is_reserved_immutable_and_readable_after_restart(self):
         self.initialize()

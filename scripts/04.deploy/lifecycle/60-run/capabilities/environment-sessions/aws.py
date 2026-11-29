@@ -447,6 +447,26 @@ class NativeControl:
         self.guard("controlled-execution", context["binding"])
         self._require(self.actor in ("foreground", "worker") and context["gate_facts"]["status"] in ("succeeded", "failed"),
             "realization-completion-unconfirmed")
+        book, original, artifacts = self._completion_admission(context)
+        def validate(completed):
+            self.realization.validate_retained(book.contract, completed, book.plan_digest, artifacts)
+        # Conditional retention never needs permission to distinguish an absent
+        # object from a denied GET. Conflicts validate original complete proof.
+        completed = self.records.operation_evidence(context["reservation"], "controlled-execution",
+            book.completed(original), validate_existing=validate)
+        validate(completed)
+
+    def observe_operation_completion(self, context):
+        """Validate original terminal proof without adopting a worker identity."""
+        self.guard("controlled-execution", context["binding"])
+        self._require(self.actor == "requester" and context["gate_facts"]["status"] == "succeeded",
+            "realization-completion-unconfirmed")
+        book, _, artifacts = self._completion_admission(context)
+        completed = self.records.operation_evidence(context["reservation"], "controlled-execution")
+        self._require(isinstance(completed, dict), "realization-original-admission-required")
+        self.realization.validate_retained(book.contract, completed, book.plan_digest, artifacts)
+
+    def _completion_admission(self, context):
         reservation = context["reservation"]
         original = self.records.operation_evidence(reservation, "execution-preflight")
         self._require(isinstance(original, dict), "realization-original-admission-required")
@@ -455,14 +475,7 @@ class NativeControl:
             if name != "foreground-controller-source"), "realization-original-artifacts-changed")
         book = self._runtime_book(context, artifacts=artifacts)
         self.realization.validate_retained(book.contract, original, book.plan_digest, artifacts, through="execution-preflight")
-        def validate(completed):
-            self.realization.validate_retained(book.contract, completed, book.plan_digest, artifacts)
-        # Conditional retention never needs permission to distinguish an absent
-        # object from a denied GET. Conflicts retain and validate the original
-        # complete proof, including its original timestamp, without overwrite.
-        completed = self.records.operation_evidence(reservation, "controlled-execution",
-            book.completed(original), validate_existing=validate)
-        validate(completed)
+        return book, original, artifacts
 
     def admit_successor(self, old, document):
         self._require(self.actor == "foreground" and callable(self.setup_provider), "control-successor-prohibited")

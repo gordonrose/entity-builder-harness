@@ -669,7 +669,8 @@ class StartupTests(unittest.TestCase):
                     guard=lambda *_: None,
                     project={"name": "own-cleanup"}, fingerprint="c" * 64, cleanup_record_preflight=lambda _: None,
                     roles={"ForegroundRole": "original-foreground"}, activate=lambda actor, **_: self.assertEqual(actor, "requester" if finalize else "foreground"),
-                    complete_operation=lambda context: completions.append(deepcopy(context)))
+                    observe_operation_completion=lambda context: completions.append(deepcopy(context)),
+                    complete_operation=lambda context: self.fail("Operator cannot write worker proof") if finalize else completions.append(deepcopy(context)))
                 before = deepcopy(document)
                 with patch.object(helper.NATIVE, "NativeControl", return_value=qualified) as native, \
                         patch.object(helper.OWNER.SESSION_CLI, "SessionProvider", return_value=provider), \

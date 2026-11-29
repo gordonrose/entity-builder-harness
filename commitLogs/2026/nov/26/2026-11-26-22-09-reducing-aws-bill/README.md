@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T00:41:29Z
-latest_commit_sha: e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd
-chat_duration: 181924s (02:02:32:04)
+latest_commit_at_utc: 2026-11-29T01:09:10Z
+latest_commit_sha: c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad
+chat_duration: 183585s (02:02:59:45)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -44,6 +44,10 @@ reducing aws bill
 - The default sandbox fails at its full `/tmp` mount. Bounded local fixtures use approved escalation and their existing temporary-root support with `TMPDIR=/var/tmp`; no unrelated temporary data was deleted.
 
 ## Decisions Made
+
+- Corrected requester completion composition passes actual existing compiler/store runtime handoff7.546s, including read-only original-proof validation and forbidden worker writes with unchanged root/child/provider history. Boundary/preflight pair passes0.459s; its mock now explicitly rejects the requester writer. Reviewed source and original actor fences; no template, permission, provider effect, schema or new check. Six changed paths frozen for prepared/source-matched proof and required gate, then the exact approved a0bb finalization can be retried because prior attempt stopped at actor check before any cleanup write.
+
+- Live metadata finalization23506 at c1d112bd stopped terminal1 before cleanup adoption: environment-session-task-realization-completion-unconfirmed. Source shows the new requester branch incorrectly called the foreground/worker-only complete_operation writer; the Startup boundary mock failed to enforce that actor contract. Correct at the original owner: share original compiler/admission validation, add an explicitly read-only requester completion observer and use it both before closure and during normal delete reconciliation. Do not loosen complete_operation's actor fence or assume worker identity. Extend the already selected actual runtime compiler/store fixture to exercise requester reads, worker-write refusal and unchanged parent/children/provider submissions. This is the same approved metadata scope; no new permission/provider effect. Source-matched preparation/trio and mandatory gate are invalidated only by these corrected source bytes, not repeated to manufacture confidence. Failed test result and original records remain authoritative; live cleanup is still unproved.
 
 - Cleanup-finalization final registered proof passed33.378s (27.539s commands): controller, image-package and retirement-observation all executed against final prepared bytes, no findings. Earlier focused storage pair4.354s and recovery/preflight pair0.440s cover the named metadata risks; broad historical600s integration remains unproved, and no successful live app cycle or savings is claimed. The required staged gate and committed-source exact a0bb recovery are next. Future own-project status-policy correction remains held at original template bytes until closure.
 
@@ -2384,6 +2388,17 @@ Summary: Approved exact two-record recovery, original native/gate proof, conditi
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-29T01:09:10Z - Commit recorded
+
+Commit: `c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad`
+
+Message: fix(deploy): finalize verified failed-session cleanup metadata
+
+Summary: Approved metadata-only cleanup finalization; normal native cleanup validation and original conditional records preserve failed verdict without provider replay.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2595,6 +2610,13 @@ ADR impact: covered by session ADR disposition
   Summary: Approved exact two-record recovery, original native/gate proof, conditional terminal retention with validated conflicts and no provider replay/new permissions. Recovery boundaries and coupled handoff tests passed; final focused trio53.385s, mandatory gate72.236s. Live repair and normal cleanup remain pending.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad`
+  Time UTC: 2026-11-29T01:09:10Z
+  Message: fix(deploy): finalize verified failed-session cleanup metadata
+  Summary: Approved metadata-only cleanup finalization; normal native cleanup validation and original conditional records preserve failed verdict without provider replay.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2608,9 +2630,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-29T00:41:29Z
-Latest commit SHA: e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd
-Chat duration: 181924s (02:02:32:04)
+Latest commit at UTC: 2026-11-29T01:09:10Z
+Latest commit SHA: c1d112bd2018f1ffcaa53d1eac6fb02ae2cf3fad
+Chat duration: 183585s (02:02:59:45)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

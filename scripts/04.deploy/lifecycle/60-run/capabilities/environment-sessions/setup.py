@@ -268,14 +268,14 @@ class Startup:
             qualified.records = records
             for key in keys[1:]:
                 reserved = document["operations"][key]
-                qualified.complete_operation({"binding": self.binding, "reservation": reserved, "request": reserved["request"],
+                qualified.observe_operation_completion({"binding": self.binding, "reservation": reserved, "request": reserved["request"],
                     "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}})
             def read(service, operation, **arguments):
                 require(operation.startswith(("get-", "describe-", "list-", "batch-get-")), "recovery-operation-prohibited")
                 return self.provider(service, operation, **arguments)
             operations = OWNER.SessionOperations(self.plan, records, provider=read, preflight=qualified.cleanup_record_preflight,
                 source_root=self.root, approved_max_duration_seconds=7200,
-                qualified_facts={"qualified-session-control/v1": qualified.fingerprint}, completion=qualified.complete_operation)
+                qualified_facts={"qualified-session-control/v1": qualified.fingerprint}, completion=qualified.observe_operation_completion)
             result = operations.complete_cleanup()
             require(result.get("status") == "completed", "cleanup-record-unconfirmed")
             return True
