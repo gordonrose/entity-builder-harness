@@ -144,3 +144,4 @@ export function ArtDirectionPage() {
     <footer className="preview-footer">All creative directions await user review. Nineteen anchors do not validate 1,953,125 possible combinations. The existing Typography page still uses its separate four-axis/625-profile engine.</footer>
   </main>;
 }
+import '@kanbien/design-catalogue/typography.css';

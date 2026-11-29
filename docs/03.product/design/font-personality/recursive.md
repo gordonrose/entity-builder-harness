@@ -4,7 +4,7 @@ id: product.design.review.font-personality.recursive
 version: 2
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -123,8 +123,8 @@ The audience, category, specimen copy, five role sizes and actual face are uncha
 Both [baseline](evidence/recursive-pass-1.png) and
 [changed neutral copy](evidence/recursive-pass-2.png) were reinspected.
 Capture identities and original report text are preserved in the
-[pre-migration collection](history/pre-nine-axis-2026-11-06.json) and
-[report archive](history/pre-nine-axis-reports-2026-11-06.json).
+pre-migration collection (available in Git history) and
+report archive (available in Git history).
 
 Visible construction: The inspected default has compact code-like rhythm and simple sans terminals.
 The source facts and author links recorded above remain the source context;

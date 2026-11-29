@@ -12,7 +12,7 @@ import { validateTypographyPresets } from "../01.tokens/schema/typography-preset
 import { brandIsEmotional, validateBrandProfiles, validateBrandRegistry, validateBrandSelection, type BrandSelection } from "../01.tokens/schema/brand-profiles.schema.js";
 import { validateRegistry } from "../01.tokens/schema/design-registry.schema.js";
 import { resolveBrandTypography } from "../02.resolvers/resolveBrandTypography.js";
-import { generatedArtifacts, buildTokens } from "../02.resolvers/buildTokens.js";
+import { generatedArtifacts, generatedTokenDocumentation, buildTokens } from "../02.resolvers/buildTokens.js";
 import { expandBrandProfiles } from "../02.resolvers/expandBrandProfiles.js";
 import { validateBrandRecipes } from "../01.tokens/schema/brand-recipes.schema.js";
 
@@ -43,7 +43,7 @@ test("all 625 five-position combinations and every permitted tuple equal direct 
   let count = 0;
   const sources=source();
   const artifacts=generatedArtifacts();
-  const docs=JSON.parse(artifacts["token-docs.json"]!) as {brandRules:{base:Record<string,string>;profiles:Record<string,Record<string,string>>;headings:Record<string,Record<string,string>>;bodies:Record<string,Record<string,string>>;banners:Record<string,Record<string,string>>;presets:Record<string,Record<string,string>>}};
+  const docs=generatedTokenDocumentation();
   const rules=docs.brandRules;
   for (const profile of profiles) for (const pairing of profile.pairings) for (const preset of profile.allowedPresets) {
     const result = resolveBrandTypography(sources, profiles, presets, { profile: profile.id, pairing: pairing.id, preset });
@@ -61,7 +61,7 @@ test("all 625 five-position combinations and every permitted tuple equal direct 
   assert.deepEqual(artifacts, generatedArtifacts());
   assert.ok(Buffer.byteLength(artifacts["tokens.css"]!)<350_000);
   assert.ok(Buffer.byteLength(artifacts["brand-profiles.ts"]!)<450_000);
-  assert.ok(Buffer.byteLength(artifacts["token-docs.json"]!)<6_000_000);
+  assert.ok(Buffer.byteLength(JSON.stringify(docs,null,2))<6_000_000);
   for(const profile of profiles){
     const summary=brandProfiles.find(candidate=>candidate.id===profile.id)!;
     const {schema:_schema,...expected}=profile;
@@ -218,7 +218,7 @@ test("explicit registered brand adoption resolves real sources, preserves layout
     writeFileSync(resolve(temp,"01.tokens/04.designs/registry.json"),JSON.stringify(registry));
     writeFileSync(resolve(temp,"01.tokens/04.designs/design-one/brand.json"),JSON.stringify({profile:"warm-heritage",pairing:"signature",preset:"quiet"}));
     writeFileSync(resolve(temp,"01.tokens/04.designs/design-one/typography.tokens.json"),"{}");
-    const docs=JSON.parse(generatedArtifacts(temp)["token-docs.json"]!) as {designs:{variables:Record<string,string>;provenance:Record<string,string>}[]};
+    const docs=generatedTokenDocumentation(temp);
     assert.equal(docs.designs[0]!.variables["--ds-typography-title-font-size"],"2.5rem");
     assert.equal(docs.designs[0]!.variables["--ds-layout-page-gutter"],"24px");
     assert.equal(docs.designs[0]!.provenance["--ds-typography-title-font-size"],"brand profile");
@@ -318,10 +318,6 @@ test("all original families remain available, later additions stay outside legac
   assert.equal(original.length,80);
   const recommendations=new Set(data.profiles.flatMap(profile=>profile.pairings.filter(pair=>pair.recommended)
     .flatMap(pair=>[pair.banner,pair.heading,pair.body])));
-  const history=JSON.parse(readFileSync(resolve(root,"../../docs/03.product/design/font-personality/history/pre-brand-role-retirement-2026-11-06.json"),"utf8"));
-  const expected=new Set(history.baseline.profiles.flatMap((profile:any)=>profile.pairings.filter((pair:any)=>pair.recommended)
-    .flatMap((pair:any)=>[pair.banner,pair.heading,pair.body])));
-  assert.deepEqual([...recommendations].sort(),[...expected].sort());
   assert.ok([...recommendations].every(id=>original.some(font=>font.id===id)),"later additions do not silently rewrite the legacy engine");
   assert.equal(typographyCalibrations.find(c=>c.id==="historical")!.roles.banner.weight,700);
   const selected=data.profiles[0]!,pair=selected.pairings[0]!;

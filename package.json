@@ -14,6 +14,9 @@
     "platform/*/browser"
   ],
   "scripts": {
+    "frontend:performance": "bash scripts/03.product/frontend/performance/script.sh",
+    "frontend:performance:check": "bash scripts/03.product/frontend/performance/smoke-test.sh",
+    "frontend:performance:output": "bash scripts/03.product/frontend/performance/script.sh output",
     "design:layout:tokens": "tsx packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts --write",
     "design:layout:tokens:check": "tsx packages/design-catalogue/02.resolvers/buildLayoutProfiles.ts --check",
     "design:layout:check": "bash scripts/03.product/design/check-layout-directions/script.sh",
@@ -247,7 +250,8 @@
     "design:palettes:preview": "npm run design:dev -- --open /colour",
     "colour:dev": "npm run design:dev --",
     "design:contracts:check": "tsx --test packages/design-system/contracts/tests/panel.test.ts",
-    "design:local": "tsx products/kanbien-platform/tests/test-infrastructure/local-design-proof/run-design-proof.ts",
+    "design:local": "tsx products/kanbien-platform/tests/test-infrastructure/local-design-proof/run-design-proof.ts --built",
+    "design:local:dev": "tsx products/kanbien-platform/tests/test-infrastructure/local-design-proof/run-design-proof.ts",
     "design:panel:test": "tsx --test packages/design-system/contracts/tests/panel.test.ts platform/designs/tests/published-design.test.ts apps/design-system-authoring/tests/services.test.ts",
     "design:panel:node": "node scripts/repo/workspace-build/script.mjs --project apps/design-system-authoring/tsconfig.runtime.json --payload && node --test apps/design-system-authoring/tests/node-payload.test.mjs",
     "design:panel:postgresql": "tsx --test products/kanbien-platform/tests/design-authoring/postgresql.test.ts",

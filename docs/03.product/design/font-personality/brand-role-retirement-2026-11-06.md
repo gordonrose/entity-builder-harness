@@ -4,7 +4,7 @@ id: product.design.review.brand-role-retirement-2026-11-06
 version: 1
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -25,7 +25,7 @@ implicit transfer of the removed identity fonts to Banner.
 
 ## Preserved history
 
-The [pre-retirement snapshot](history/pre-brand-role-retirement-2026-11-06.json)
+The pre-retirement snapshot (available in Git history)
 contains exact original bytes/hashes for eleven source files plus compiled
 designs, 625 profiles, permitted selection tuples, factored rules and all95
 treatments. Snapshot SHA-256:

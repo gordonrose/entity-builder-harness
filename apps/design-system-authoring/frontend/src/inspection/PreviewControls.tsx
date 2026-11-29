@@ -1,5 +1,6 @@
 import {containerWidths,containerPlacements,compositions,isComposition,type Composition,type ContainerWidth,type ContainerPlacement} from "@kanbien/design-system";
-import {designOptions,isDesignId,type DesignId,type BrandTypographySelection} from "@kanbien/design-catalogue";
+import {designOptions,isDesignId,type DesignId} from "@kanbien/design-catalogue/selection";
+import type {BrandTypographySelection} from "@kanbien/design-catalogue";
 import type {ReactNode} from "react";
 
 import type { RolePairings } from "./TypographyRolePreview";

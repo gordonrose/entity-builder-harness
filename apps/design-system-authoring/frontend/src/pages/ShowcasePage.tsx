@@ -115,3 +115,4 @@ export function ShowcasePage(){
   </main>
  </AuthoringPageLayout>;
 }
+import '@kanbien/design-catalogue/typography.css';

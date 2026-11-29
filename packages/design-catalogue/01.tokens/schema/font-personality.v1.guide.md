@@ -4,7 +4,7 @@ id: product.design.guide.font-personality-v1
 version: 8
 status: active
 created_on: "2026-11-05"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -46,8 +46,9 @@ structure, capabilities and freshness. The normal
 [generator](../../02.resolvers/buildTokens.ts) validates it against the installed
 asset manifest, then [verifies evidence](../../02.resolvers/verifyPersonalityEvidence.ts)
 before writing any output. It emits one additional
-[font-personality.ts](../generated/font-personality.ts) metadata file; fifteen
-artifacts exist. The initial addition preserved fourteen previous outputs; the
+[font-personality.ts](../generated/font-personality.ts) metadata file. Fourteen
+persisted artifacts now exist; resolved reference data is kept in memory rather
+than a committed JSON copy. The initial addition preserved fourteen previous outputs; the
 nine-axis migration intentionally updates art direction, calibration IDs/metadata/CSS
 and personality metadata. The ten other outputs remain unchanged.
 

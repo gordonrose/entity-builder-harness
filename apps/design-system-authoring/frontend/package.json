@@ -6,11 +6,14 @@
   "exports": {
     ".": "./src/app.manifest.ts",
     "./browser": "./src/App.tsx",
+    "./specimens": "./src/specimens/index.ts",
+    "./performance": "./src/inspection/performance/index.ts",
+    "./performance/operations": "./src/inspection/performanceOperations.ts",
     "./inspection.css": "./src/inspection/inspection.css"
   },
   "scripts": {
-    "dev": "vite --config ../../../products/design-system-catalogue/frontend/vite.config.ts --host 127.0.0.1",
-    "build": "tsc -p tsconfig.build.json && vite build --config ../../../products/design-system-catalogue/frontend/vite.config.ts",
+    "dev": "vite --config ../../../products/design-system-catalogue/frontend/vite.config.ts --configLoader runner --host 127.0.0.1",
+    "build": "tsc -p tsconfig.build.json && vite build --config ../../../products/design-system-catalogue/frontend/vite.config.ts --configLoader runner",
     "test": "playwright test",
     "test:capture": "playwright test tests/layout-visual.spec.ts",
     "test:comparison": "tsx --tsconfig tsconfig.json --test unit/font-comparison.test.ts"
@@ -24,6 +27,7 @@
     "@kanbien/design-system": "0.0.0",
     "@kanbien/design-catalogue": "0.0.0",
     "@kanbien/platform-contracts": "0.0.0",
+    "@kanbien/platform-frontend-browser": "0.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@kanbien/colour-catalogue": "0.0.0",

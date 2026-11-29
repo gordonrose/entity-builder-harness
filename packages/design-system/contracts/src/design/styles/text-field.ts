@@ -1,8 +1,9 @@
+import {textFieldSurfaceConstruction} from '../text-field';
 /** Fixed text-field construction v1. Editable appearance continues to consume
  * its existing policy tokens; standalone and accessibility requirements remain fixed. */
 export function textFieldStyles():string{
  return '/* Generated from @kanbien/design-system-contracts/construction-styles#textFieldStyles; do not edit. */\n'+String.raw`/* One native input survives every appearance change; labels never disappear. */
-.ds-text-field-surface {display:block;position:relative;min-inline-size:0;}
+${textFieldSurfaceConstruction.selector} {${textFieldSurfaceConstruction.declarations.map(({property,value})=>property+':'+value+';').join('')}}
 .ds-field[data-ds-field-kind="text"][data-ds-text-construction] {position:relative;inline-size:100%;}
 .ds-field[data-ds-field-kind="text"][data-ds-text-width="short"] {max-inline-size:min(100%,20ch);}
 .ds-field[data-ds-field-kind="text"][data-ds-text-width="medium"] {max-inline-size:min(100%,36ch);}

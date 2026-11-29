@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.compiler.check-selection
-#   version: 23
+#   version: 25
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -51,7 +51,7 @@ BOUNDARIES = {'commit': 0, 'integration': 1}
 CADENCES = {'candidate', 'hygiene', 'deferred'}
 STAGES = {'local': 0, 'package': 1, 'deploy': 2, 'acceptance': 3}
 CLASSES = {'local': {'static', 'local-runtime'}, 'package': {'container-qualification', 'ci'}, 'deploy': {'live'}, 'acceptance': {'live'}}
-LOCAL_EFFECTS = {'read-only', 'writes-files'}
+LOCAL_EFFECTS = {'read-only', 'writes-files', 'loopback-network'}
 PLACEHOLDERS = {'{scope_contract}', '{workload_binding}', '{target_root}', '{program_contract}'}
 ISOLATED_CONTEXT_NAME = re.compile(r'^[a-z][a-z0-9-]*$')
 
@@ -217,8 +217,11 @@ def governance_prose(root: Path, path: str) -> bool:
     authoritative = kind in {'schema', 'contract', 'deployment-contract', 'configuration', 'script', 'gate'}
     parts = path.split('/')
     skill_instruction = len(parts) == 4 and parts[:2] == ['.agents', 'skills'] and bool(parts[2]) and parts[3] == 'SKILL.md'
+    assistant_instruction = path == '.github/copilot-instructions.md' or (
+        len(parts) == 3 and parts[:2] == ['.cursor', 'rules']
+        and parts[2].endswith('.mdc') and len(parts[2]) > len('.mdc'))
     if authoritative or not coverage.safe_path(path): return False
-    if (path.endswith('.md') and path.startswith(('.agentic/', 'docs/', 'scripts/', 'infra/'))) or skill_instruction: return True
+    if (path.endswith('.md') and path.startswith(('.agentic/', 'docs/', 'scripts/', 'infra/'))) or skill_instruction or assistant_instruction: return True
     narrative = (kind == 'rule' and path.startswith('docs/') and 'rules' in parts[1:-1]) or (
         kind == 'implementation-plan' and path.startswith(('.agentic/', 'docs/', 'infra/')))
     if not narrative or not path.endswith(('.yml', '.yaml')): return False

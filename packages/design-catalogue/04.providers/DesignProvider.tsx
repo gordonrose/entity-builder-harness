@@ -1,7 +1,7 @@
 import {useRef,type HTMLAttributes} from "react";
 import {DesignProvider as SharedDesignProvider,useDesignRegistry,useDesignSettings} from "@kanbien/design-system";
 import {catalogueDesignRegistry} from "../registry.js";
-import { defaultDesign, isDesignId, type DesignId } from "../01.tokens/generated/design-ids.js";
+import { isDesignId, type DesignId } from "../01.tokens/generated/design-ids.js";
 import { LayoutInputError } from "../validation.js";
 import { isTypographyCalibrationId, type TypographyCalibrationId } from "../01.tokens/generated/typography-calibration-ids.js";
 import { brandTypographyOptions, type BrandTypographySelection } from "../01.tokens/generated/brand-profiles.js";
@@ -10,11 +10,6 @@ export type DesignProviderProps = Omit<HTMLAttributes<HTMLDivElement>, "style"> 
   { typography?: BrandTypographySelection | undefined; calibration?: undefined } |
   { calibration: TypographyCalibrationId; typography?: undefined }
 );
-export function useCatalogueDefaultDesign():DesignId {
-  const registry=useDesignRegistry()??catalogueDesignRegistry;
-  if(!isDesignId(registry.defaultDesign))throw new LayoutInputError("design.unsupported");
-  return registry.defaultDesign;
-}
 export function DesignProvider({ design:requestedDesign, typography, calibration, className, ...props }: DesignProviderProps) {
   const imported=useDesignSettings(),version=imported?imported.settings.id+':'+imported.revision:'';
   const first=useRef({version,calibration:imported?.settings.authoring.calibration??calibration,typography});if(first.current.version!==version)first.current={version,calibration:imported?.settings.authoring.calibration??calibration,typography};

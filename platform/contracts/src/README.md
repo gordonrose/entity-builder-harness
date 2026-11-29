@@ -1,8 +1,9 @@
 # Platform Contracts Source Map
 
 This directory implements the app-facing `@kanbien/platform-contracts` package.
-Apps and other packages use the package root import; they do not import these
-files by path. See the [package README](../README.md) for the public boundary,
+Apps and other packages use the package root or its declared `frontend` and
+`frontend-performance` entries; they do not import private files by path.
+See the [package README](../README.md) for the public boundary,
 dependency rules, and verification command.
 
 `index.ts` deliberately re-exports the supported contracts from the topic
@@ -33,9 +34,122 @@ exports only.
 ## Detailed guide to the files
 
 The filenames answer a maintainer's first question: “Where should I look?”
-They do not create nine public mini-packages. Code outside this directory still
-imports from `@kanbien/platform-contracts`; the examples use that public
-boundary deliberately.
+They do not each create a public package entry. Code outside this directory uses
+the declared package root or subpath, not private source files; the examples use
+those public boundaries deliberately.
+
+### `frontend-performance/` — shared measurement contracts
+
+This separate public entry lets a future browser recorder and server collector
+agree on what they exchange without loading server composition or browser APIs.
+The current consumers are the focused contract tests, not installed recording
+or collection tools. Use `@kanbien/platform-contracts/frontend-performance`.
+
+| File | Responsibility |
+| --- | --- |
+| [index.ts](frontend-performance/index.ts) | Re-exports the public API; no implementation or root-package re-export. |
+| [measurements.ts](frontend-performance/measurements.ts) | Measurement/context types, speed budgets and bounded admission limits. |
+| [reports.ts](frontend-performance/reports.ts) | Saved report, requirement, summary, comparison and receipt shapes. |
+| [validation.ts](frontend-performance/validation.ts) | Schema-directed inspection, reference checks, frozen snapshots and duration classification. |
+| [diagnostics.ts](frontend-performance/diagnostics.ts) | The two module-owned failure meanings and guarded record construction. |
+| [diagnostics.v1.json](frontend-performance/diagnostics.v1.json) | Generated module catalogue, also exposed through its declared package JSON subpath. Never edit separately. |
+
+#### One duration
+
+This example is consumer code, not an automatic measurement:
+
+```ts
+import {classifyFrontendDuration} from "@kanbien/platform-contracts/frontend-performance";
+
+const result = classifyFrontendDuration(401, "action");
+if (result.ok) {
+  // result.value is "above-maximum"; 400 would be "above-target".
+  const status = result.value;
+  void status;
+} else {
+  // Handle result.error; do not treat missing/invalid evidence as fast.
+}
+```
+
+`frontendPerformanceBudgets` owns immutable action target/maximum 200/400ms
+and page target/maximum 1000/2000ms. Equality is within the corresponding limit.
+`classifyFrontendDuration(ms, category)` returns `PerformanceResult<DurationClass>`:
+`within-target`, `above-target`, or `above-maximum`. Nonnumbers, negative or
+nonfinite values and the `remote` category fail; strings are not coerced.
+`frontendPerformanceLimits` separately bounds input collections and transport
+sizes. Those are admission limits, not measured sample sufficiency or speed.
+
+#### Several connected inputs
+
+The host supplies `PerformanceOperationDefinition` entries and validates them
+with `validateFrontendOperations`. Each fixed name binds a `TimingCategory`
+(`page`, `action`, `remote`) to a `TimingPrecision`. `validateFrontendTiming`
+also checks those supplied definitions before accepting a `FrontendTiming`;
+an incoming slow action cannot relabel itself as remote. A `TimingOutcome` of
+`complete` needs a numeric duration; `failed`, `cancelled` and `unsupported`
+need null. This relationship is checked at runtime, not by independent union
+fields alone. A 150ms interface response and 900ms server completion are two
+observations; only the interface response uses the action budget.
+
+A `FrontendPerformanceSource` identifies the app/code/measurement version and
+development or built-preview mode. `validateFrontendPerformanceSource` checks
+that response without reading Git or a server. `PerformanceContext` adds the
+logical environment/scenario, settings hash and navigation kind;
+`validatePerformanceContext` checks it without reading settings. Identifiers
+have closed syntax and bounds; these checks do not detect personal information
+hidden in a syntactically valid logical identifier.
+
+`validateFrontendVital` checks a `FrontendVital`: INP, LCP, FCP and TTFB use
+milliseconds, CLS uses a score. It retains the explicitly supplied comparison
+eligibility; it does not establish browser support or mixed-context correctness.
+`validateFrontendPerformanceBatch(raw, operations)` checks a
+`FrontendPerformanceBatch`, its document, contexts, observation identities and
+sequences. A valid loss-only empty batch is not evidence of a successful action.
+Its caller must enforce the byte limit before parsing transport JSON.
+
+The remaining public report types and validators have these roles:
+
+| Public names | Meaning and use |
+| --- | --- |
+| `ComparisonScope`, `RequiredPerformanceOperation`, `validateRequiredPerformanceOperations` | Identify comparable conditions and required scope/operation pairs, checked against fixed operation definitions. |
+| `PerformanceDocument`, `ReceivedTiming`, `ReceivedVital` | Retain per-document loss and collector receipt time separately from browser observation time. |
+| `PerformanceSampleSummary` | Outcome counts, source identities, statistics and observed budget status for one scope/operation; missing groups retain zero counts and null statistics. |
+| `FrontendPerformanceReport`, `validateFrontendPerformanceReport` | Check a provisional saved report's complete shape, references, group counts and loss totals. They do not recompute median/max/breaches from observations. |
+| `ComparisonReason`, `PerformanceOperationComparison`, `FrontendPerformanceComparison`, `validateFrontendPerformanceComparison` | Check bounded, unique provisional comparison rows and explicit reasons. Impact remains `inconclusive`; `policy-unqualified` is always present. Arithmetic and agreement with both source reports belong to the collector. |
+| `FrontendPerformanceReceipt` | Describes accepted, replaced, duplicate and evicted observations; this type alone is not delivery evidence or a receipt validator. |
+
+Accepted input is copied and recursively frozen. Inspection rejects unexpected
+keys/prototypes, accessors, sparse arrays, cycles and shared container references;
+it never calls supplied getters, iterators or `toJSON`. Reflection can execute a
+Proxy trap, so a thrown trap is reported as inspection failure, not as proof of
+an invalid field. Clock freshness, retained replay/collision history, permissions,
+statistics and actual diagnostic delivery stay with recorder/collector owners.
+
+#### Failure values and diagnostic exports
+
+`PerformanceResult<T>` is the existing Core success/error union with a
+`FrontendPerformanceError`. Invalid contents return code
+`FRONTEND_PERFORMANCE_INVALID` and fixed message “Performance record is invalid.”
+Thrown inspection returns `FRONTEND_PERFORMANCE_INSPECTION_FAILED` and
+“Performance record could not be inspected.” Neither copies supplied values or
+exception text into the error. The attached record identifies code-owned
+subject/field/condition, or honestly reports unknown inspection failure.
+
+`frontendPerformanceInputRejectedDefinition` and
+`frontendPerformanceInspectionFailedDefinition` define those diagnostic meanings;
+`frontendPerformanceDiagnosticCatalog` selects the two version-1 definitions.
+The package aggregate retains them without becoming a dependency of this module.
+Core's existing processing safeguard supplies a processing-failure record if
+record construction fails, while preserving the original failure result without
+replaying validation. Consumers select both this module's definitions and Core's
+processing definition, keep reports internal and expose only an approved safe
+public response. This module sends nothing.
+
+The [runtime tests](../tests/contract/frontend-performance-runtime.test.ts),
+[type tests](../tests/type-level/platform-contracts-types.test.ts) and
+[boundary checks](../tests/test-infrastructure/static-validation/platform-contracts-boundaries.test.mjs)
+cover the public entry and these contract boundaries through the existing
+Contracts runner. They do not prove a loaded page's speed or qualified improvement.
 
 ### `errors.ts` — a shared language for invalid declarations
 

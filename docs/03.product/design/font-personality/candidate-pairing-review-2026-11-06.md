@@ -4,7 +4,7 @@ id: product.design.review.candidate-pairing-breadth-2026-11-06
 version: 1
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -46,7 +46,7 @@ at every responsive size, language or weight/style.
 
 Calibration v4 permits 2..7 alternatives per reference; current data adds two
 beside each original/alternate/contrast trio. The
-[previous v3 source](history/pre-candidate-pairings-2026-11-06.json) is preserved.
+previous v3 source (available in Git history) is preserved.
 All 57 prior IDs, source recipes and resolved metrics are checked by preservation
 tests. Their old curated capability approvals are compatibility, not newly
 claimed assessment evidence. The legacy 625-profile engine remains unchanged.

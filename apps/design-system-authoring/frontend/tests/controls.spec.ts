@@ -241,6 +241,74 @@ test('shared control size scope balances all control families and preserves live
  await page.locator('#sized-check').focus();await page.locator('#sized-check').press('Space');await expect(page.locator('#sized-check')).toBeChecked();
  expect(errors).toEqual([]);expect(writes).toEqual([]);
 });
+test('text-field containers open settings while their fields retain native interaction',async({page})=>{
+ let writes=0;const errors:string[]=[];
+ page.on('request',request=>{if(request.url().includes('/authoring/')&&request.method()!=='GET')writes++;});
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.setViewportSize({width:1800,height:1000});await openDesign(page,'/forms?section=textField');
+ const live=page.locator('#controls-input');await live.fill('Keep this live value');
+ await page.getByText('All states — text field',{exact:true}).click();
+ const gallery=page.getByRole('group',{name:'Text Field state gallery',exact:true});
+ const target=(state:string)=>gallery.getByRole('button',{name:'Edit Text Field — '+state,exact:true});
+ const panel=page.locator('#controls-settings');
+ const close=async()=>{await panel.getByRole('button',{name:'Close text field settings',exact:true}).click();await expect(panel).toBeHidden();};
+ await close();
+ await live.click();await expect(live).toBeFocused();await expect(panel).toBeHidden();await live.fill('Keep this live value');
+ const mainTarget=page.getByRole('button',{name:'Edit Text Field — Sample 1',exact:true});
+ await mainTarget.focus();await mainTarget.press('Enter');await expect(panel).toBeVisible();
+ await close();await expect(mainTarget).toBeFocused();
+ const galleryInput=gallery.locator('#controls-state-rest');
+ await galleryInput.click();await expect(galleryInput).toBeFocused();await expect(panel).toBeHidden();
+ await galleryInput.fill('Editable gallery sample');await galleryInput.press('Home');await galleryInput.press('Shift+End');
+ expect(await galleryInput.evaluate(node=>(node as HTMLInputElement).selectionEnd!-(node as HTMLInputElement).selectionStart!)).toBe('Editable gallery sample'.length);
+ await target('Inactive / resting').click({position:{x:4,y:4}});await expect(panel).toBeVisible();
+ await expect(panel.locator('[data-css-declaration="border-radius"]')).toBeVisible();
+ await close();await expect(target('Inactive / resting')).toBeFocused();
+ await target('Hover').focus();await target('Hover').press('Enter');await expect(panel).toBeVisible();
+ await expect(panel.locator('[data-css-declaration="--field-hover-surface"]')).toBeVisible();
+ await close();await expect(target('Hover')).toBeFocused();
+ await target('Focus indicator').focus();await target('Focus indicator').press('Space');await expect(panel).toBeVisible();
+ await expect(panel.locator('[data-css-declaration="--field-focus-surface"]')).toBeVisible();
+ await close();await expect(target('Focus indicator')).toBeFocused();
+ await target('Disabled').click({position:{x:4,y:4}});await expect(panel).toBeVisible();
+ await expect(panel.locator('[data-css-declaration="--field-disabled-surface"]')).toBeVisible();
+ await close();await expect(target('Disabled')).toBeFocused();
+ await expect(gallery.locator('input:disabled')).toHaveCount(1);
+ await expect(gallery.locator('.ds-field-box.ds-action-target')).toHaveCount(6);
+ await expect(gallery.locator('.ds-action-target__content[inert]')).toHaveCount(0);
+ await expect(galleryInput).toHaveValue('Editable gallery sample');
+ await expect(gallery.locator('button input')).toHaveCount(0);
+ await expect(live).toHaveValue('Keep this live value');await live.fill('Still editable');
+ await expect(live).toHaveValue('Still editable');
+ expect(writes).toBe(0);expect(errors).toEqual([]);
+});
+test('text-field CSS inspector shows resolved values and locked construction without saving',async({page,savedDesigns})=>{
+ const settings=validateDesignSettings({...productTemplate,surfaces:{...productTemplate.surfaces,panel:{...productTemplate.surfaces.panel,width:'half'}},fields:{...defaultFieldPolicy,paddingInline:'1rem'}});
+ savedDesigns.set('design-one',{designSystemId:'design-one',revision:1,settings});
+ let writes=0;const errors:string[]=[];
+ page.on('request',request=>{if(request.url().includes('/authoring/')&&request.method()!=='GET')writes++;});
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.setViewportSize({width:1800,height:1000});await openDesign(page,'/forms?section=textField');
+ const panel=page.locator('#controls-properties-panel'),row=(property:string)=>panel.locator('[data-css-declaration="'+property+'"]');
+ const padding=row('padding-inline'),sample=page.locator('#controls-input');
+ await expect(padding).toContainText('Control · In use: 1rem · Inherited from Global form settings');
+ for(const [property,value]of [['display','block'],['position','relative'],['min-inline-size','0']]){
+  const locked=row(property!);await expect(locked).toHaveAttribute('data-css-locked','true');
+  await expect(locked).toContainText(value!+';');await expect(locked).toContainText('Locked · Field surface · Text-field surface contract');
+  await expect(locked.locator('select')).toHaveCount(0);await expect(locked.getByRole('combobox')).toHaveCount(0);
+ }
+ await row('min-inline-size').scrollIntoViewIfNeeded();
+ await panel.screenshot({path:test.info().outputPath('text-field-inspection-locked.png')});
+ const choose=async(value:string)=>{
+  await padding.getByRole('combobox',{name:'CSS value for padding-inline',exact:true}).click();
+  await page.getByRole('listbox',{name:'CSS value for padding-inline',exact:true}).getByRole('option',{name:value==='inherit'?/^inherit\b/:value,exact:true}).click();
+ };
+ await choose('1.5rem');await expect(sample).toHaveCSS('padding-inline-start','24px');
+ await expect(padding).toContainText('In use: 1.5rem · Text Field override');
+ await choose('inherit');await expect(sample).toHaveCSS('padding-inline-start','16px');
+ await expect(padding).toContainText('In use: 1rem · Inherited from Global form settings');
+ expect(writes).toBe(0);expect(errors).toEqual([]);
+});
 test('text-field CSS-only editor updates the preview immediately and rejects invalid selections',async({page})=>{
  const settings=validateDesignSettings({...productTemplate,surfaces:{...productTemplate.surfaces,panel:{...productTemplate.surfaces.panel,width:'half'}},fields:{...defaultFieldPolicy,motion:{control:{effect:'smooth',duration:150,easing:'ease-out'}},elements:{text:{radius:'0.3rem',paddingInline:'1.25rem',floatingLabel:true,sizes:{controlText:1.2},colours:{disabled:{surface:'surface.section'}}},checkbox:{radius:'0.25rem'}}}});
  let writes=0;const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

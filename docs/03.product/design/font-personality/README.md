@@ -4,7 +4,7 @@ id: product.design.review.font-personality.readme
 version: 8
 status: active
 created_on: "2026-11-05"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -76,17 +76,16 @@ change stored scores or generate mixed-profile pairings.
   supplementary targeted-review images and eighteen new paired-composition
   captures, plus the candidate-breadth slice's new paired inspection captures.
   These are real captures, not accepted visual regression baselines.
-- [history/pre-backfill-2026-11-06.json](history/pre-backfill-2026-11-06.json)
-  preserves the previous collection. history/evidence/ holds the 18 previous
-  nine-family captures; their hashes and prior decisions remain recoverable.
-- [Pre-nine-axis collection](history/pre-nine-axis-2026-11-06.json),
-  [report texts](history/pre-nine-axis-reports-2026-11-06.json) and
-  [brief/recipes](history/pre-nine-axis-brief-2026-11-06.json) preserve the complete
-  state before adding the six new endpoint judgments. The
+- Earlier collection, brief, recipe and report snapshots, plus the original
+  eighteen captures, are retained in Git history instead of a duplicate archive
+  in this folder. Use `git log -- docs/03.product/design/font-personality` to
+  find earlier versions, then `git show <commit>:<path>` to read a removed file.
+  Commit `1f77d2397f4bac06b3089aff35bb513e9d82d8b3` contains all 24 removed files.
+  The [removal record](../../../../commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/font-history-removal/README.md)
+  records the cleanup and checks.
+- The
   [paired-capture manifest](nine-axis-pairing-captures-2026-11-06.json) records the
   new compositions' actual requested faces, capture hashes and delivery evidence.
-- [Pre-candidate recipes](history/pre-candidate-pairings-2026-11-06.json) preserve
-  all 57 preceding coordinated selections before the v4 breadth extension.
 - [Candidate-pairing capture manifest](candidate-pairing-captures-2026-11-06.json)
   binds all 38 new canonical images, native-role metrics and actual delivery hashes.
 

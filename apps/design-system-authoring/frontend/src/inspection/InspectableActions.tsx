@@ -1,5 +1,5 @@
 import {Children,createContext,useContext,useId,useState,type ReactNode} from 'react';
-import {ActionsScope,Button as SharedButton,IconButton as SharedIconButton,Link as SharedLink,type ButtonProps,type IconButtonProps,type LinkProps,type ActionPolicy,type ActionVariant,type ActionSize} from '@kanbien/design-system';
+import {ActionTarget,ActionsScope,Button as SharedButton,IconButton as SharedIconButton,Link as SharedLink,type ButtonProps,type IconButtonProps,type LinkProps,type ActionPolicy,type ActionVariant,type ActionSize} from '@kanbien/design-system';
 
 export interface ActionElement {
   readonly id:string;
@@ -29,22 +29,19 @@ function useInspected(props:{children?:ReactNode;'aria-label'?:string|undefined;
   const element:ActionElement={id,label,kind,baseVariant:props.variant??'primary',baseSize:props.size??'medium',variant:override?.variant??props.variant??'primary',size:override?.size??props.size??'medium',disabled:props.disabled??false,loading:props.loading??false};
   return {ctx,element};
 }
-function Target({ctx,element,fullWidth,children}:{ctx:Inspection|null;element:ActionElement;fullWidth?:boolean|undefined;children:ReactNode}){
+function Target({ctx,element,children}:{ctx:Inspection|null;element:ActionElement;children:ReactNode}){
   const [pointerState,setPointerState]=useState<'hover'|'pressed'|undefined>();
   if(!ctx)return children;
-  return <div className={'controls-edit-target'+(fullWidth?' controls-edit-target--full':'')}
-    role="button" tabIndex={0} aria-label={`Edit ${element.label}`} aria-haspopup="dialog"
+  return <ActionTarget label={`Edit ${element.label}`} onActivate={trigger=>ctx.onSelect(element,trigger)}
     onPointerEnter={()=>setPointerState('hover')} onPointerLeave={()=>setPointerState(undefined)}
     onPointerDown={()=>setPointerState('pressed')} onPointerUp={e=>setPointerState(e.pointerType==='touch'?undefined:'hover')}
-    onPointerCancel={()=>setPointerState(undefined)}
-    onClick={e=>{e.preventDefault();ctx.onSelect(element,e.currentTarget);}}
-    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ctx.onSelect(element,e.currentTarget);}}}>
+    onPointerCancel={()=>setPointerState(undefined)}>
     <ActionsScope policy={ctx.policy} className="controls-action-scope" inert data-ds-preview-state={pointerState}>{children}</ActionsScope>
-  </div>;
+  </ActionTarget>;
 }
 export function Button(props:ButtonProps){
   const {ctx,element}=useInspected(props,'button');
-  return <Target ctx={ctx} element={element} fullWidth={props.fullWidth}><SharedButton {...props} variant={element.variant} size={element.size}/></Target>;
+  return <Target ctx={ctx} element={element}><SharedButton {...props} variant={element.variant} size={element.size}/></Target>;
 }
 export function IconButton(props:IconButtonProps){
   const {ctx,element}=useInspected(props,'icon');
@@ -53,5 +50,5 @@ export function IconButton(props:IconButtonProps){
 export function Link(props:LinkProps){
   const {ctx,element}=useInspected({...props,variant:props.variant==='inline'?undefined:props.variant},'link');
   if(props.variant===undefined||props.variant==='inline')return <SharedLink {...props}/>;
-  return <Target ctx={ctx} element={element} fullWidth={props.fullWidth}><SharedLink {...props} variant={element.variant} size={element.size}/></Target>;
+  return <Target ctx={ctx} element={element}><SharedLink {...props} variant={element.variant} size={element.size}/></Target>;
 }

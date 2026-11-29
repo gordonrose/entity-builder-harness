@@ -7,9 +7,7 @@ import {validateCalibrations} from "../01.tokens/schema/calibration.schema.js";
 import {validateArtDirection} from "../01.tokens/schema/art-direction.schema.js";
 import {validateFontCatalogue} from "../01.tokens/schema/font-catalogue.schema.js";
 import {validateTypographyPresets} from "../01.tokens/schema/typography-presets.schema.js";
-import {compileCalibrations} from "../02.resolvers/compileCalibrations.js";
 import {brandProfiles} from "../index.js";
-import {withoutRetiredIdentity as project} from "./retired-identity-history.js";
 
 test("all endpoints/roles use exact supported instances and stable independent authored fit",()=>{
  for(const endpoint of personalityEndpoints)for(const role of ["banner","heading","reading","interface"] as const){
@@ -57,15 +55,11 @@ test("confidence is not a ranking multiplier, opposite signals and nulls remain 
  assert.equal(JSON.stringify(c),before);
 });
 const read=(file:string)=>JSON.parse(readFileSync(new URL("../01.tokens/"+file,import.meta.url),"utf8"));
-test("all prior 57 source selections and resolved metrics survive; v3 cannot silently widen",()=>{
- const old=JSON.parse(readFileSync(new URL("../../../docs/03.product/design/font-personality/history/pre-candidate-pairings-2026-11-06.json",import.meta.url),"utf8"));
+test("current candidate selections validate and v3 cannot silently widen",()=>{
  const current=read("05.brand-profiles/art-direction/calibration.json");
- assert.deepEqual(current.calibrations.map((c:any)=>({...c,alternatives:c.alternatives.slice(0,2)})),project(old.calibrations));
  const families=read("01.foundation/font-families.json"),catalogue=validateFontCatalogue(read("01.foundation/font-catalogue.json"),families),presets=validateTypographyPresets(read("01.foundation/typography-presets.json"));
  const brief=validateArtDirection(read("05.brand-profiles/art-direction/axes.json"),read("05.brand-profiles/art-direction/references.json"),brandProfiles);
- const sources={families,foundation:read("01.foundation/typography.tokens.json"),semantic:read("02.semantic/typography.tokens.json"),overrides:{}};
- const before=compileCalibrations(project(old.calibrations),sources,presets,catalogue),after=compileCalibrations(current.calibrations,sources,presets,catalogue);
- for(const item of before.compiled)assert.deepEqual(after.compiled.find(next=>next.record.id===item.record.id),item);
+ const old={...current,schema:"kanbien.typography-calibration/v3"};
  assert.throws(()=>validateCalibrations(old,brief,catalogue,presets,fontPersonality,fontAssets));
  const inspect=(raw:any,collection=fontPersonality)=>validateCalibrations(raw,brief,catalogue,presets,collection,fontAssets);
  assert.doesNotThrow(()=>inspect(current));

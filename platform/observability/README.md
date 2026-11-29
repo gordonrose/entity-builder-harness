@@ -50,6 +50,64 @@ internal organisation, not public subpath APIs. A tracing adapter is still
 future work: no provider, exporter, external propagation format, sampling
 policy, retention decision, or trace store is selected here.
 
+## Local frontend performance reports
+
+To compare page speed before and after a change, keep the measurements separate
+from the browser that produced them. This package owns collection and comparison;
+the [browser recorder](../frontend/browser/README.md) owns measurement. Nothing
+here starts a browser, writes design settings or sends measurements to AWS.
+
+The public `@kanbien/platform-observability` entry exposes:
+
+- `createFrontendPerformanceCollector`, implemented in
+  [frontend-performance-collector.ts](src/frontend-performance-collector.ts).
+  The host supplies a fixed operation list, required measurement groups and a
+  clock. A successful result contains `accept`, `report` and `clear` methods.
+  Accepted batches retain their complete contexts and receipt times; repeated
+  batches do not become extra samples. Size, identity and retention limits are
+  checked before admitting records.
+- `validateSavedFrontendPerformanceReport`, implemented in
+  [frontend-performance-comparison.ts](src/frontend-performance-comparison.ts). It checks a
+  saved report and recomputes its summaries from the observations, rejecting
+  altered or inconsistent totals rather than trusting the stored summary.
+- `compareFrontendPerformance`, implemented in
+  [frontend-performance-comparison.ts](src/frontend-performance-comparison.ts).
+  It takes two validated reports and returns both summaries and any supported
+  time differences. Missing, mixed or overlapping evidence stays explicit.
+  [frontend-performance-statistics.ts](src/frontend-performance-statistics.ts)
+  is the internal shared calculation owner; callers do not calculate a second
+  version of the statistics.
+
+These functions return `{ ok: true, value }` or `{ ok: false, error }`.
+The host checks `ok` before using the value. Failed results carry the shared
+[performance diagnostic definitions](../contracts/src/frontend-performance/diagnostics.ts);
+they do not expose supplied payloads or native exception text.
+
+For example, an accepted 1,200ms page observation produces a median and worst
+time of 1,200ms, with one observation above the 1,000ms target and none above the
+2,000ms maximum. This is a description of that observation, not an accepted
+performance baseline: v1 reports remain provisional and comparisons inconclusive.
+The p95 statistic remains unavailable until its later qualification policy exists.
+The [command test](../../scripts/03.product/frontend/performance/command.test.mjs)
+uses that concrete case.
+
+Node hosts separately import `createFrontendPerformanceHttpHandler` from
+`@kanbien/platform-observability/frontend-performance-node`. Its implementation
+is [frontend-performance-http.ts](node/frontend-performance-http.ts); the Node
+entry is kept outside the provider-neutral source entry. The host supplies the
+collector, allowed loopback origins and checked code-version metadata. Passing
+`collector: null` deliberately exposes metadata only until an application
+supplies its operation definitions. Matching routes return bounded JSON; other
+routes return `false` so the host can handle them. This is local-only reporting,
+not a production endpoint deployment.
+
+The [reporting command](../../scripts/03.product/frontend/performance/report.mjs)
+reads that HTTP report, explicitly captures a new file without overwriting one,
+or compares two saved files. The current catalogue/consumer host installation is
+metadata-only; FP-04 still supplies real actions and document-to-code-version
+binding. Controlled recorder/HTTP/file tests do not establish real browser
+timing accuracy, measurement overhead, or complete diagnostic delivery.
+
 ## Configuration diagnostics
 
 `validatePlatformMetricSeries` and `validatePlatformReadinessConfiguration`

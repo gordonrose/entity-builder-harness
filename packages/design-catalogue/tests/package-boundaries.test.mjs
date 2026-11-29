@@ -6,6 +6,22 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const root=fileURLToPath(new URL("../",import.meta.url));
 function files(dir) { return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(resolve(dir,e.name)):[resolve(dir,e.name)]); }
+function browserDependencies(entry) {
+  const visited=new Set();
+  function visit(file) {
+    if(visited.has(file)) return;
+    visited.add(file);
+    const text=readFileSync(file,"utf8");
+    for(const match of text.matchAll(/(?:from\s*|import\s*)["']([^"']+)["']/g)) {
+      const target=match[1];
+      assert.ok(!target.startsWith("node:") && !target.includes("platform") && !target.includes("apps/") && !target.includes("resolvers") && !target.endsWith(".json"),target);
+      if(target.startsWith(".")) visit(resolve(dirname(file),target));
+      else assert.ok(["react","react/jsx-runtime","@kanbien/design-system"].includes(target),target);
+    }
+  }
+  visit(resolve(root,entry));
+  return visited;
+}
 test("numbered source layers and token folders provide the documented reading order",()=>{
   const layers=["01.tokens","02.resolvers","04.providers","06.patterns"];
   const directories=readdirSync(root,{withFileTypes:true}).filter(entry=>entry.isDirectory()).map(entry=>entry.name);
@@ -44,21 +60,46 @@ test("public stylesheet imports resolve through the numbered source layers",()=>
   }
   assert.doesNotMatch(faces,/https?:|@import|local\(/);
 });
+test('runtime and optional typography sheets preserve the full generated output without eager calibrations',()=>{
+ const runtime=readFileSync(resolve(root,'runtime.css'),'utf8'),optional=readFileSync(resolve(root,'typography.css'),'utf8');
+ assert.match(runtime,/font-faces\.css/);assert.match(runtime,/generated\/tokens\.css/);assert.doesNotMatch(runtime,/typography-calibrations/);
+ assert.match(optional,/generated\/typography-calibrations\.css/);assert.equal(readFileSync(resolve(root,'01.tokens/generated/typography-calibrations.css'),'utf8').length>500000,true);
+ const manifest=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
+ assert.equal(manifest.exports['./runtime.css'],'./runtime.css');assert.equal(manifest.exports['./typography.css'],'./typography.css');
+});
 test("browser dependency closure contains no build-only or product dependencies",()=>{
-  const visited=new Set();
-  function visit(file) {
-    if(visited.has(file)) return;
-    visited.add(file);
-    const text=readFileSync(file,"utf8");
-    for(const match of text.matchAll(/(?:from\s*|import\s*)["']([^"']+)["']/g)) {
-      const target=match[1];
-      assert.ok(!target.startsWith("node:") && !target.includes("platform") && !target.includes("apps/") && !target.includes("resolvers") && !target.endsWith(".json"),target);
-      if(target.startsWith(".")) visit(resolve(dirname(file),target));
-      else assert.ok(["react","react/jsx-runtime","@kanbien/design-system"].includes(target),target);
-    }
-  }
-  visit(resolve(root,"dist/index.js"));
+  const visited=browserDependencies("dist/index.js");
   assert.ok(visited.size>5);
+});
+test("selection, authoring and rendering entries exclude optional catalogue data",()=>{
+  const manifest=JSON.parse(readFileSync(resolve(root,"package.json"),"utf8"));
+  for(const entry of ["selection","authoring","rendering"]) {
+    const targets=manifest.exports["./"+entry];
+    assert.deepEqual(targets,{types:"./dist/"+entry+"/index.d.ts",default:"./dist/"+entry+"/index.js"});
+    assert.ok(readFileSync(resolve(root,targets.types),"utf8").length);
+    const visited=browserDependencies(targets.default);
+    for(const file of visited) {
+      assert.notEqual(file,resolve(root,"dist/index.js"),entry+" must not return through the root entry");
+      assert.doesNotMatch(file,/\/(?:font-personality|font-profiles|font-assets|art-direction|typography-calibrations|token-names)\.js$|\/fontCandidates\.js$/,entry);
+      if(entry!=="rendering")assert.doesNotMatch(file,/\/04\.providers\/|\/brand-profiles\.js$/,entry);
+    }
+    if(entry==="authoring")assert.deepEqual([...visited].sort(),["dist/authoring/index.js","dist/authoring/revisions.js"].map(file=>resolve(root,file)).sort());
+  }
+});
+test("narrow entries preserve the root exports and catalogue default selection",async()=>{
+  const [catalogue,selection,authoring,rendering,react,server,shared]=await Promise.all([
+    import("../dist/index.js"),import("../dist/selection/index.js"),import("../dist/authoring/index.js"),import("../dist/rendering/index.js"),
+    import("react"),import("react-dom/server"),import("@kanbien/design-system"),
+  ]);
+  for(const entry of [selection,authoring,rendering])for(const [name,value]of Object.entries(entry))assert.equal(catalogue[name],value,name);
+  function Probe(){return react.createElement("span",null,selection.useCatalogueDefaultDesign());}
+  assert.equal(server.renderToStaticMarkup(react.createElement(Probe)),"<span>"+selection.defaultDesign+"</span>");
+  function render(defaultDesign){
+    const registry=shared.defineDesignRegistry({schema:"kanbien.runtime-design-registry/v1",productId:"fixture",defaultDesign,designs:[{id:defaultDesign,label:"Fixture"}]});
+    return server.renderToStaticMarkup(react.createElement(shared.DesignRegistryProvider,{registry},react.createElement(Probe)));
+  }
+  assert.equal(render("design-two"),"<span>design-two</span>");
+  assert.throws(()=>render("unsupported"),error=>error instanceof catalogue.LayoutInputError&&error.message==="design.unsupported");
 });
 test("shared component source contains no design-specific forks",()=>{
   for(const area of ["05.primitives","07.components"]) for(const file of files(resolve(root,"../design-system",area)).filter(f=>f.endsWith(".tsx"))) {

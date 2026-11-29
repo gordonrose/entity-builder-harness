@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: harness.standards.artifact-path-migrations
-version: 2
+version: 3
 status: active
 created_on: "2026-06-20"
-updated_on: "2026-11-26"
+updated_on: "2026-11-29"
 layer: 01.harness
 domain: migration
 disciplines:
@@ -43,9 +43,9 @@ templates, bootstrap exports, and session metadata may name that path.
 
 - Plan before editing. Produce a reference inventory for the old path and, when
   relevant, the proposed new path.
-- Store any harness-built migration plan in a standalone committed plan
-  artifact. The session log records chat activity and links to the plan; it must
-  not be the only plan record.
+- Store any harness-built migration plan in a standalone durable plan artifact.
+  The session README records chat activity and links to it; the artifact may live
+  beneath that session. Commit only through separately authorised Git workflow.
 - Separate active references from historical references.
 - Keep old paths working when current sessions, public templates, bootstrap
   exports, or compatibility contracts still require them.
@@ -63,19 +63,10 @@ templates, bootstrap exports, and session metadata may name that path.
 
 ## Plan Artifact Placement
 
-Use `plans/migration/` for artifact-path migration plans and
-`plans/implementation/` for implementation plans.
-
-For `.agentic/` layer-owned plans, place the plan under the affected layer:
-
-```txt
-.agentic/<affected-layer>/plans/migration/<slug>.md
-.agentic/<affected-layer>/plans/implementation/<slug>.md
-```
-
-For a namespace rename, the affected layer is the proposed canonical layer path.
-Creating the new layer root only to hold the migration plan is allowed before
-moving the rest of the files.
+Follow [document placement](document-artifact-placement.md#chat-plan-placement).
+Chat-created migration plans live beneath the recorded session's `plans/<goal>/`
+folder; plans maintained independently of a chat retain their owner's location.
+Location does not change the affected domain or grant mutation authority.
 
 The migration-plan artifact may name the old path as evidence. That reference is
 not an old-path compatibility promise when the checker is run with the plan path
@@ -94,7 +85,7 @@ Classify old-path references into these buckets:
 | `bootstrap` | Public templates, bootstrap planners, export manifests, and readiness docs |
 | `architecture` | ADRs and architecture docs |
 | `retirement-record` | Governed audit records that intentionally name removed, renamed, superseded, or retained-retired paths |
-| `session-history` | `commitLogs/` and other audit history |
+| `session-history` | Dated session activity and other audit history; not active plans or current plan-index links |
 | `other` | Any remaining reference |
 
 Active references are every bucket except `session-history` and
@@ -103,7 +94,16 @@ artifact may stay as migration evidence when the checker is told which plan file
 owns them. Historical references may stay if they are clearly audit history and
 do not look like current runnable instructions.
 
-The planner and checker share the same historical classification. In a mixed
+The current planner and checker classify all `commitLogs/` references as history.
+Until that classification is updated, supplement their output with explicit
+inspection of active session plans and current plan-index links, including
+relative links and metadata paths. Record that inspection and any remaining
+limitation; passing the helper alone is not proof those references were checked.
+The `--plan` option exempts migration evidence; it does not enable inspection of
+active session plans.
+
+Outside that known limitation, the planner and checker share the same historical
+classification. In a mixed
 document, only the exact historical reference lines are excluded; the planner
 still reports their file and line under `session-history`. Supported evidence is:
 

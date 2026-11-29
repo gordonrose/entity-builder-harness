@@ -4,7 +4,7 @@ id: product.design.preview.readme
 version: 8
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -17,6 +17,18 @@ used_by:
 -->
 
 # Layout and typography preview
+
+## Current local preview
+
+Open http://127.0.0.1:5194/. The permanent service uses a prepared build;
+`npm run design:local:dev` retains source editing when the service is stopped.
+
+The public `/specimens` entry starts region and shell frames without the editor.
+`specimen-context.tsx` checks parent messages and applies current design settings,
+then acknowledges the committed version. `useSpecimenHost.ts` resends after frame
+reload and ignores stale/wrong-source acknowledgements. Live preview edits remain
+in the parent's working copy. The performance command records application-ready
+estimates and preserves missing/failed observations.
 
 ## Active roadmap and layout primitives
 

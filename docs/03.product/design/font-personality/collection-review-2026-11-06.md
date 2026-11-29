@@ -4,7 +4,7 @@ id: product.design.review.font-personality.collection-2026-11-06
 version: 1
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -88,8 +88,8 @@ geometry threshold or perception benchmark was used to raise confidence.
 
 All twelve scores/confidences and all five role decisions for Bodoni Moda,
 Caveat, Kablammo, Oi, Uncial Antiqua, Zen Dots, Quantico, Megrim and DM Sans are
-unchanged. Their reports retain earlier tables. The [pre-backfill snapshot](history/pre-backfill-2026-11-06.json)
-and the 18 original captures under history/evidence preserve their earlier
+unchanged. Their reports retain earlier tables. The pre-backfill snapshot (available in Git history)
+and the 18 original captures, also available in Git history, preserve their earlier
 collection and image identities. The six supplementary targeted-review captures
 also remain untouched. Historical audits are not a current coverage inventory.
 

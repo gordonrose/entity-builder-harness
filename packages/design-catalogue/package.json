@@ -10,6 +10,20 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
+    "./runtime.css": "./runtime.css",
+    "./typography.css": "./typography.css",
+    "./selection": {
+      "types": "./dist/selection/index.d.ts",
+      "default": "./dist/selection/index.js"
+    },
+    "./authoring": {
+      "types": "./dist/authoring/index.d.ts",
+      "default": "./dist/authoring/index.js"
+    },
+    "./rendering": {
+      "types": "./dist/rendering/index.d.ts",
+      "default": "./dist/rendering/index.js"
+    },
     "./fields": {
       "types": "./dist/fields/index.d.ts",
       "default": "./dist/fields/index.js"

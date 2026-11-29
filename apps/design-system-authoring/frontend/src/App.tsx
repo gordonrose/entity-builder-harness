@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo } from "react";
-import {validateDesignSettings} from '@kanbien/design-system/bundles';
+import {validateDesignSettings} from '@kanbien/design-system-contracts/settings';
 import {DesignSystemWorkspace} from './authoring/DesignSystemWorkspace';
 import {PreviewThemeProvider} from './authoring/PreviewTheme';
 import {PreviewDesignProvider,usePreviewDesign} from './colour/usePreviewDesign';

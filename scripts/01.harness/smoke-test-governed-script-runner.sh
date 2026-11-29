@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.script.smoke-test-governed-script-runner
-#   version: 2
+#   version: 4
 #   status: active
 #   created_on: "2026-06-19"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 01.harness
 #   domain: validation
 #   disciplines:
@@ -113,7 +113,7 @@ for style in block inline; do
   for effect in destructive aws-mutation push history-rewrite overwrites cloud database network-extra; do
     make_fixture "scripts/01.harness/blocked-$style-$effect.sh" "blocked-$style-$effect" "read-only $effect" "$style"
   done
-  for effect in writes-files stages-files commits branches worktrees network; do
+  for effect in writes-files stages-files commits branches worktrees loopback-network network; do
     make_fixture "scripts/01.harness/approved-$style-$effect.sh" "approved-$style-$effect" "read-only $effect" "$style"
   done
   make_fixture "scripts/01.harness/read-only-$style.sh" "read-only-$style" read-only "$style"
@@ -221,7 +221,7 @@ for style in block inline; do
     fi
     [[ "$(<"$TMP_ROOT/blocked.out")" != *"blocked-$style-$effect:"* ]] || fail "rejected child executed"
   done
-  for effect in writes-files stages-files commits branches worktrees network; do
+  for effect in writes-files stages-files commits branches worktrees loopback-network network; do
     path="scripts/01.harness/approved-$style-$effect.sh"
     [[ "$LIST" == *"approved $path"* ]] || fail "lost mixed read-only/$style/$effect classification"
     if bash scripts/01.harness/run-governed-script.sh "$path" >"$TMP_ROOT/approved.out" 2>&1; then
@@ -354,9 +354,15 @@ mv "$taxonomy" "$portable_taxonomy"
 OUT="$(bash scripts/01.harness/run-governed-script.sh scripts/00.chat/worktree/check-write-location/script.sh)"
 [ "$OUT" = canonical-check: ] || fail "portable taxonomy could not classify the same script"
 mv "$portable_taxonomy" "$TMP_ROOT/taxonomy.yml"
+for revision in 2 3 4; do
+  sed -E "s/^#   version: [0-9]+$/#   version: $revision/" "$TMP_ROOT/taxonomy.yml" > "$portable_taxonomy"
+  OUT="$(bash scripts/01.harness/run-governed-script.sh scripts/00.chat/worktree/check-write-location/script.sh)"
+  [ "$OUT" = canonical-check: ] || fail "supported taxonomy revision $revision could not classify the same script"
+done
+rm "$portable_taxonomy"
 for availability in missing unsupported; do
   if [ "$availability" = unsupported ]; then
-    sed 's/#   version: 2/#   version: 999/' "$TMP_ROOT/taxonomy.yml" > "$portable_taxonomy"
+    sed -E 's/^#   version: [0-9]+$/#   version: 999/' "$TMP_ROOT/taxonomy.yml" > "$portable_taxonomy"
   fi
   if output="$(bash scripts/01.harness/run-governed-script.sh --approved-action scripts/00.chat/worktree/check-write-location/script.sh 2>&1)"; then
     fail "$availability taxonomy permitted execution"

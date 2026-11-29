@@ -2,10 +2,10 @@
 // agentic-artifact:
 //   schema: agentic-artifact/v3
 //   id: repo.diagnostics.export-catalogs
-//   version: 6
+//   version: 7
 //   status: active
 //   created_on: "2026-10-27"
-//   updated_on: "2026-11-22"
+//   updated_on: "2026-11-28"
 //   layer: 06.shared
 //   domain: diagnostics
 //   disciplines: [architecture, security, sre]
@@ -47,6 +47,7 @@ const selections = [
   ["packages/core", "packages/core/src/diagnostic-catalog.js", "coreDiagnosticCatalog"],
   ["packages/core/src/config", "packages/core/src/config/index.js", "coreConfigDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["platform/contracts", "platform/contracts/src/registration-diagnostics.js", "platformContractDiagnosticCatalog"],
+  ["platform/contracts/src/frontend-performance", "platform/contracts/src/frontend-performance/diagnostics.js", "frontendPerformanceDiagnosticCatalog", "diagnostics.v1.json", undefined, "."],
   ["platform/config", "platform/config/src/diagnostics.js", "platformConfigDiagnosticCatalog"],
   ["platform/observability", "platform/observability/src/configuration.js", "platformObservabilityDiagnosticCatalog"],
   ["platform/health", "platform/health/src/diagnostics.js", "platformHealthDiagnosticCatalog"],

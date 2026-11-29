@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.architecture.rule-packs.create-entity
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-29"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -22,7 +22,7 @@
 #     path: .agentic/01.harness/workflows/change-harness.md
 id: pack.create-entity
 title: Create an entity through the entity-builder flow
-version: 1
+version: 2
 status: active
 
 description: >
@@ -71,6 +71,13 @@ agent_steps:
     instruction: >
       Follow the generated-code concern ruleset. Change generator inputs or
       generator code instead of hand-editing generated files.
+
+  - id: apply-selected-frontend-guidance
+    instruction: >
+      Only when frontend/UI implementation is separately selected, apply
+      .agentic/03.product/standards/frontend-performance.v1.md. This reference
+      does not require UI for backend entities or establish UI generation;
+      .agentic/03.product/entity/workflows/create-entity.md owns the supported entity workflow.
 
   - id: check-boundaries
     instruction: >

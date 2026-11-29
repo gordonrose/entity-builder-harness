@@ -40,7 +40,7 @@ export {typographyRoles,headingVariants,textVariants,type TypographyRole,type He
 export {validatePageLayout,pageLayoutVariables,defineRuntimePageLayout,pageDimensionKeys,pagePolicyKeys,pageLayoutFieldGuide,type PageLayoutPolicy,type RuntimePageLayoutDefinition,type PageDimension,type PageHero} from "./page-layout.js";
 export {PageLayoutScope,PageSection,PageCard} from "./06.patterns/PageLayout/PageLayout.js";
 export {ActionsScope} from './04.providers/ActionsScope.js';
-export {Button, IconButton, Link, type ButtonProps, type IconButtonProps, type LinkProps} from './07.components/Actions/Actions.js';
+export {Button, IconButton, Link, ActionTarget, type ActionTargetProps, type ButtonProps, type IconButtonProps, type LinkProps} from './07.components/Actions/Actions.js';
 export {actionVariants, actionSizes, type ActionVariant, type ActionSize} from './06.patterns/actions/actions.js';
 export {validateActions, defaultActionPolicy, actionDensities, actionHoverTypes, type ActionPolicy, type ActionDensity, type ActionHover} from './action-policy.js';
 export {actionUnavailableTypes, actionProcessingTypes, actionPressedTypes, type ActionUnavailable, type ActionProcessing, type ActionPressed} from './action-policy.js';

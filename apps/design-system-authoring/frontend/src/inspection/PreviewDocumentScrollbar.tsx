@@ -1,5 +1,9 @@
 import {useLayoutEffect,useRef} from 'react';
-import {defaultSurfacesPolicy,surfacesVariables} from '@kanbien/design-system';
+import {defaultSurfacesPolicy,surfacesVariables,useDesignSettings} from '@kanbien/design-system';
+import {useThemedPreviewColours} from '../authoring/PreviewTheme';
+import {usePreviewDesign} from '../colour/usePreviewDesign';
+import {ownDocumentScrollbar} from './document-scrollbar';
+import {usePreviewShadows} from './usePreviewShadows';
 import {usePreviewSurfaces} from './usePreviewSurfaces';
 
 const majorVariables=Object.keys(surfacesVariables(defaultSurfacesPolicy)).filter(key=>key.startsWith('--ds-scrollbar-major-'));
@@ -9,21 +13,21 @@ const majorVariables=Object.keys(surfacesVariables(defaultSurfacesPolicy)).filte
  * Render inside the active colour/surface scope, once per owning document.
  */
 export function PreviewDocumentScrollbar(){
- // Re-sample inherited DOM variables when the selected saved scope changes too.
- usePreviewSurfaces();
+ const {policy}=usePreviewSurfaces(),colours=useThemedPreviewColours();
+ const {registry,design}=usePreviewDesign(),{policy:shadowPolicy}=usePreviewShadows(registry.productId,design);
+ const tokens=useDesignSettings()?.settings.tokens;
  const source=useRef<HTMLSpanElement>(null);
+ const owner=useRef<ReturnType<typeof ownDocumentScrollbar>|null>(null);
  useLayoutEffect(()=>{
   const node=source.current;if(!node)return;
-  const root=node.ownerDocument.documentElement,view=node.ownerDocument.defaultView;
-  if(!view)return;
-  const computed=view.getComputedStyle(node),hadClass=root.classList.contains('ds-scrollbar--major');
-  const previous=majorVariables.map(key=>[key,root.style.getPropertyValue(key),root.style.getPropertyPriority(key)] as const);
-  for(const key of majorVariables){const value=computed.getPropertyValue(key).trim();if(value)root.style.setProperty(key,value);else root.style.removeProperty(key);}
-  root.classList.add('ds-scrollbar--major');
-  return()=>{
-   for(const [key,value,priority] of previous){if(value)root.style.setProperty(key,value,priority);else root.style.removeProperty(key);}
-   if(!hadClass)root.classList.remove('ds-scrollbar--major');
-  };
- });
+  if(!node.ownerDocument.defaultView)return;
+  const current=ownDocumentScrollbar(node.ownerDocument.documentElement,majorVariables);owner.current=current;
+  return()=>{current.restore();owner.current=null;};
+ },[]);
+ useLayoutEffect(()=>{
+  const node=source.current,view=node?.ownerDocument.defaultView;
+  if(!node||!view)return;
+  owner.current?.update(view.getComputedStyle(node));
+ },[policy,colours,shadowPolicy,tokens,design]);
  return <span ref={source} hidden aria-hidden="true" data-preview-document-scrollbar=""/>;
 }

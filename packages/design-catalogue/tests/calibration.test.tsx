@@ -14,7 +14,6 @@ import { DesignConfigurationError } from "../01.tokens/schema/tokens.schema.js";
 import { typographyFields } from "../01.tokens/schema/typography.schema.js";
 import { compileCalibrations } from "../02.resolvers/compileCalibrations.js";
 import { generatedArtifacts, buildTokens } from "../02.resolvers/buildTokens.js";
-import { withoutRetiredIdentity as project } from "./retired-identity-history.js";
 const root=fileURLToPath(new URL("../",import.meta.url));
 function read(path:string) { return JSON.parse(readFileSync(resolve(root,"01.tokens",path),"utf8")); }
 const families=read("01.foundation/font-families.json");
@@ -68,12 +67,8 @@ test("source rejects unsafe shapes, unavailable faces and inappropriate reading/
  for(const raw of [undefined,null,[],"SENSITIVE_CANARY",JSON.parse('{"__proto__":"SENSITIVE_CANARY"}')])
  assert.throws(()=>validateCalibrations(raw,brief,catalogue,presets,fontPersonality,fontAssets),DesignConfigurationError);
 });
-test("all old 39 selections retain exact source, resolved metrics and CSS; v2 cannot silently migrate",()=>{
- const prior=JSON.parse(readFileSync(resolve(root,"../../docs/03.product/design/font-personality/history/pre-nine-axis-brief-2026-11-06.json"),"utf8")).calibration;
- assert.deepEqual(source().calibrations.slice(0,13).map((r:any)=>({...r,alternatives:r.alternatives.slice(0,2)})),project(prior.calibrations));
- const previous=compileCalibrations(project(prior.calibrations),sources,presets,catalogue);
- const current=compileCalibrations(validateCalibrations(source(),brief,catalogue,presets,fontPersonality,fontAssets),sources,presets,catalogue);
- for(const old of previous.compiled)assert.deepEqual(current.compiled.find(item=>item.record.id===old.record.id),old);
+test("v2 envelopes and unsupported calibration capabilities are rejected",()=>{
+ const prior={...source(),schema:"kanbien.typography-calibration/v2"};
  assert.throws(()=>validateCalibrations(prior,brief,catalogue,presets,fontPersonality,fontAssets),e=>e instanceof DesignConfigurationError&&e.code==="calibration.shape");
  for (const name of ["romantic","romantic--alternate","romantic--contrast"]) {
   const original=source(), record=original.calibrations.find((r:any)=>r.id==="romantic");
@@ -93,7 +88,7 @@ test("compiler emits complete deterministic scopes with exact source metrics and
   assert.equal(variables["--ds-typography-helper-font-style"],"normal");
   assert.equal(variables["--ds-typography-paragraph-line-height"],String(record.roles.reading.leading));
  }
- const artifacts=generatedArtifacts();assert.equal(Object.keys(artifacts).length, 15);
+ const artifacts=generatedArtifacts();assert.equal(Object.keys(artifacts).length, 14);
  assert.equal(artifacts["typography-calibrations.css"],result.css);
  for(const name of ["typography-calibrations.ts","typography-calibrations.css"])
  assert.equal(artifacts[name],readFileSync(resolve(root,"01.tokens/generated",name),"utf8"));

@@ -2,6 +2,8 @@
 
 This repo uses the `llm-workbench` chat harness.
 
+Read and follow `AGENTS.md` for current operating layers and task workflows.
+
 At the start of a chat, follow `.agentic/00.chat/workflows/chat-start.md`.
 Use the current branch's `commitLogs/<session>/README.md` as the first source
 of truth for chat lifecycle, branch, worktree, context-packet references,

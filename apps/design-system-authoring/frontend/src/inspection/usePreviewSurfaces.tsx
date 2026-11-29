@@ -6,7 +6,7 @@ import {browserSession} from '../colour-session';
 import {usePreviewShadows} from './usePreviewShadows';
 import {ColourScope} from '@kanbien/design-system/colour/react';
 import {useThemedPreviewColours as usePreviewColours} from '../authoring/PreviewTheme';
-import {revisionedValue,saveRevision,type RevisionSave} from '@kanbien/design-catalogue';
+import {revisionedValue,saveRevision,type RevisionSave} from '@kanbien/design-catalogue/authoring';
 export const surfacesSessionKey=(product:string,design:string,preset:string)=>'kanbien.preview-surfaces/v1:'+JSON.stringify([product,design,preset]);
 export const surfacesSessionLimit=8192;
 const surfaceSessionSchema='kanbien.preview-surfaces/v2';

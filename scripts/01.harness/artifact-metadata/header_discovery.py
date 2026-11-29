@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.library.artifact-metadata.header-discovery
-#   version: 2
+#   version: 4
 #   status: active
 #   created_on: "2026-10-20"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 01.harness
 #   domain: metadata
 #   disciplines:
@@ -257,7 +257,8 @@ def script_effects() -> frozenset[str]:
     source = canonical if canonical.is_file() else Path(__file__).with_name('taxonomy.yml')
     text = source.read_text(encoding='utf-8')
     metadata = parse_header_text(text).get('agentic-artifact', {})
-    if metadata.get('id') != 'harness.taxonomy.artifact-metadata' or metadata.get('version') != 2:
+    # Revision 3 adds the planning layer; revision 4 distinguishes loopback networking.
+    if metadata.get('id') != 'harness.taxonomy.artifact-metadata' or metadata.get('version') not in (2, 3, 4):
         raise ValueError('unsupported script effects taxonomy')
     taxonomy = yaml.safe_load(text)
     values = taxonomy.get('script_effects') if isinstance(taxonomy, dict) else None

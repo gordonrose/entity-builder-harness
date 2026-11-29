@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
+import {isAbsolute} from 'node:path';
 import {Pool} from 'pg';
 import {createPostgreSqlFixture} from '@kanbien/platform-testing/postgresql-fixture';
 import {createPlatformTestMountDeps} from '@kanbien/platform-testing';
@@ -12,15 +13,19 @@ import {createKanbienDesignAuthoringApps} from '../../../src/design-authoring';
 import {publishedDesignReadPermission} from '@kanbien/platform-designs';
 import {resolvePanelOverrides} from '@kanbien/design-system-contracts';
 import {validateDesignSettings} from '@kanbien/design-system-contracts/settings';
-export interface LocalDesignDatabase{readonly host:'127.0.0.1';readonly port:number;readonly database:string;readonly username:string;readonly passwordFile:string}
+export type LocalDesignDatabase={readonly host:'127.0.0.1';readonly port:number;readonly database:string;readonly username:string}&(
+ {readonly passwordFile:string;readonly socketDirectory?:never}|{readonly socketDirectory:string;readonly passwordFile?:never});
 
 /** Local-only composition: the established disposable fixture, real adapter and public app interfaces. */
 export async function createLocalDesignProof(options:{readonly database?:LocalDesignDatabase}={}){
  const owned=options.database?undefined:createPostgreSqlFixture(),fixture=options.database??owned!,schema='design_authoring',token=randomBytes(24).toString('base64url'),consumerToken=randomBytes(24).toString('base64url');
  if(fixture.host!=='127.0.0.1'||!Number.isSafeInteger(fixture.port)||fixture.port<1||fixture.port>65535)throw Error('local.design-database-selection');
  const closeDatabase=()=>owned?.close();
- const password=readFileSync(fixture.passwordFile,'utf8').trim().replace(/^POSTGRES_PASSWORD=/,'');
- const poolFor=()=>nodePoolAdapter(new Pool({host:fixture.host,port:fixture.port,database:fixture.database,user:fixture.username,password,ssl:false,max:4,connectionTimeoutMillis:5000}));
+ const socket='socketDirectory' in fixture?fixture.socketDirectory:undefined;
+ if(socket!==undefined&&(!isAbsolute(socket)||socket.includes('\0')||fixture.passwordFile!==undefined))throw Error('local.design-database-selection');
+ if(socket===undefined&&typeof fixture.passwordFile!=='string')throw Error('local.design-database-selection');
+ const password=fixture.passwordFile===undefined?undefined:readFileSync(fixture.passwordFile,'utf8').trim().replace(/^POSTGRES_PASSWORD=/,'');
+ const poolFor=()=>nodePoolAdapter(new Pool({host:socket??fixture.host,port:fixture.port,database:fixture.database,user:fixture.username,...(password!==undefined?{password}:{}),ssl:false,max:4,connectionTimeoutMillis:5000}));
  let pool=poolFor();let handle:{port:number;close():Promise<void>}|undefined;
  const configuration=postgreSqlPersistenceConfiguration({host:fixture.host,port:fixture.port,database:fixture.database,schema,runtimeCredentialSecretReference:'arn:aws:secretsmanager:eu-west-1:000000000000:secret:local-design-fixture',maximumPoolSize:4,connectionTimeoutMs:5000,idleTimeoutMs:10000,statementTimeoutMs:5000,tls:{mode:'verify-full',certificateAuthoritySource:'injected'}});
  if(!configuration.ok){await pool.end();closeDatabase();throw new Error('local.design-configuration');}

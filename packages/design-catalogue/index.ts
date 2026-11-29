@@ -1,11 +1,11 @@
 export * from "@kanbien/design-system";
 export {catalogueDesignRegistry} from "./registry.js";
-export { DesignProvider, useCatalogueDefaultDesign, type DesignProviderProps } from "./04.providers/DesignProvider.js";
+export { DesignProvider, type DesignProviderProps } from "./rendering/index.js";
 export { artDirection, type ArtDirection, type ArtDirectionReference, type ArtDirectionAxis } from "./01.tokens/generated/art-direction.js";
-export { designIds, designOptions, defaultDesign, isDesignId, type DesignId } from "./01.tokens/generated/design-ids.js";
+export { designIds, designOptions, defaultDesign, isDesignId, useCatalogueDefaultDesign, type DesignId } from "./selection/index.js";
 export { tokenNames, type TokenName } from "./01.tokens/generated/token-names.js";
 export { LayoutInputError } from "./validation.js";
-export {revisionedValue,saveRevision,type RevisionedValue,type RevisionSave} from './authoring/revisions.js';
+export {revisionedValue,saveRevision,type RevisionedValue,type RevisionSave} from './authoring/index.js';
 export { fontProfiles, type FontProfileId } from "./01.tokens/generated/font-profiles.js";
 export { fontAssets, bundledFontFamilies, fontCurations, type BundledFontId, type BundledFontFamily, type FontCuration } from "./01.tokens/generated/font-assets.js";
 export { brandAxes, brandPositionLabels, brandProfiles, brandTypographyOptions, type BrandProfileId, type BrandTypographySelection } from "./01.tokens/generated/brand-profiles.js";

@@ -8,6 +8,9 @@
   },
   "include": [
     "index.ts",
+    "selection/**/*.ts",
+    "authoring/**/*.ts",
+    "rendering/**/*.ts",
     "colour/**/*.ts",
     "regions/**/*.ts",
     "shells/**/*.ts",

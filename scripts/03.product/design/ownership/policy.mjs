@@ -4,7 +4,7 @@
 //   version: 6
 //   status: active
 //   created_on: "2026-11-07"
-//   updated_on: "2026-11-27"
+//   updated_on: "2026-11-29"
 //   layer: 03.product
 //   domain: product-design-composition
 //   disciplines: [frontend, architecture]
@@ -123,12 +123,16 @@ export function sourceViolations(owner,file,text){
    continue;
   }
   if(owner==='product'&&!file.startsWith('products/design-system-catalogue/')&&specifier.startsWith('@kanbien/design-catalogue')&&specifier!=='@kanbien/design-catalogue/fonts.css')errors.push('catalogue payload in production bootstrap');
+  if(owner==='frontend-tooling'){
+   if(!/^(?:node:.*|vite|@kanbien\/platform-contracts\/frontend-performance|@kanbien\/platform-observability(?:\/frontend-performance-node)?)$/.test(specifier))errors.push('forbidden frontend tooling dependency: '+specifier);
+   continue;
+  }
   if(contractExports.has(specifier)&&['shared','colour','bundles','preview-authoring'].includes(owner)){if(owner!=='colour'||/\/(?:foundations|design\/(?:colour|02\.resolvers\/colour|01\.tokens(?:\/schema)?)\/[^/]+)$/.test(specifier))continue;}
   const allowed=owner==='colour'?/^@kanbien\/design-system-contracts\/foundations$/:owner==='shared'?/^(react(?:\/jsx-runtime)?|@kanbien\/design-system-contracts(?:\/(?:foundations|panel))?)$/:owner==='bundles'?/^(react(?:\/jsx-runtime)?|fflate)$/:owner==='brochure'?/^(react|@kanbien\/design-system(?:\/colour(?:\/react)?|\/bundles(?:\/react|\/styles\.css)?)?|@kanbien\/platform-contracts\/frontend)$/:
    owner==='colour-catalogue'?/^(node:.*|@kanbien\/design-system\/(?:compiler|colour))$/:
-   owner==='preview-authoring'?/^(react(?:\/jsx-runtime)?|@kanbien\/design-catalogue|@kanbien\/colour-catalogue(?:\/.*)?|@kanbien\/design-system(?:\/colour)?|@kanbien\/platform-contracts\/frontend)$/:
+   owner==='preview-authoring'?/^(react(?:\/jsx-runtime)?|@kanbien\/design-catalogue(?:\/(?:selection|authoring|rendering|typography\.css))?|@kanbien\/colour-catalogue(?:\/.*)?|@kanbien\/design-system(?:\/colour)?|@kanbien\/platform-contracts\/frontend(?:-performance)?|@kanbien\/platform-frontend-browser\/observability)$/:
    owner==='catalogue'?/^(react(?:\/jsx-runtime)?|node:.*|@kanbien\/colour-catalogue(?:\/palettes)?|@kanbien\/design-system(?:\/(?:compiler|colour))?)$/:
-   /^(?:@kanbien\/design-catalogue\/fonts\.css|@kanbien\/[a-z0-9-]+(?:\/(?:browser|frontend|styles\.css|inspection\.css))?|@kanbien\/product-[a-z0-9-]+-design\/(?:registry|colours|tokens\.css|fonts\.css)|react(?:-dom\/client)?)$/;
+   /^(?:@kanbien\/design-catalogue\/(?:fonts|runtime)\.css|@kanbien\/design-system-authoring-frontend\/(?:performance(?:\/operations)?|specimens)|@kanbien\/platform-frontend-browser\/observability|@kanbien\/platform-contracts\/frontend-performance|@kanbien\/[a-z0-9-]+(?:\/(?:browser|frontend|styles\.css|inspection\.css))?|@kanbien\/product-[a-z0-9-]+-design\/(?:registry|colours|tokens\.css|fonts\.css)|react(?:-dom\/client)?)$/;
   if(!allowed.test(specifier))errors.push('forbidden public dependency: '+specifier);
  }
  if(owner==='shared')errors.push(...ancestorPresentationViolations(file,text));
@@ -319,4 +323,10 @@ export function presentationSourceViolations(file,text,{readSource=path=>existsS
  }
  if(root.source.parseDiagnostics.length)return ['design.value.source-syntax at 1:1: cannot establish value ownership until component source parses'];
  visit(root.source);return [...errors];
+}
+
+/** Audit actual emitted imports so type-only catalogue references remain harmless. */
+export function frontendStartupViolations(file,text){
+ const emitted=ts.transpileModule(text,{fileName:file,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ESNext,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ return sourceImports(emitted,file).flatMap(path=>path===null?['startup imports must be literal']:path==='@kanbien/design-catalogue'?['startup must use a narrow catalogue entry']:[]);
 }

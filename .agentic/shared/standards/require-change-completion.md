@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: shared.standard.require-change-completion
-version: 15
+version: 17
 status: active
 created_on: "2026-10-24"
-updated_on: "2026-11-26"
+updated_on: "2026-11-29"
 layer: 06.shared
 domain: process.change-completion
 disciplines: [agentic, architecture, sre]
@@ -38,9 +38,9 @@ verification proportionate; this does not require unrelated documentation work.
 
 <!-- deterministic-check: allow reason="matching user intent, remaining work and genuine blockers requires judgment; repository checks do not intercept the client's final-response event" -->
 For an authorized execution task, continue until the requested outcome and its
-required verification are complete. Do not issue a final response while an
-authorized, actionable step remains. Use intermediate updates for progress;
-a checkpoint, passing stage or running command is not task completion.
+required verification are complete. Do not issue a final response while a
+required, authorized and actionable step remains. Use intermediate updates for
+progress; a checkpoint, passing stage or running command is not task completion.
 Monitor required commands and delegated work through terminal results, inspect
 those results, and take the next authorized step without another user prompt.
 Use bounded waits so progress remains visible. A process identifier or a running
@@ -53,7 +53,9 @@ Before issuing a final response, review the existing task/session record:
 - No required operation is still running or has an unread terminal result;
   failures and uncertain effects have been resolved through their owning flow.
 - No required authorized step is left as a recommendation for the user to ask
-  for again. Additional unrelated improvements are not completion requirements.
+  for again. Non-blocking discoveries are recorded for later decision under
+  [scope control](#new-discoveries-and-scope-control), not implementation
+  requirements for the current goal.
 - If work is incomplete, an actual external blocker needs user input, access,
   authority or a governance decision after safe in-scope alternatives and
   independent authorized work have been exhausted. Name the attempted checks,
@@ -86,6 +88,34 @@ completion. Any such guard must honor user stop/pause, genuine blockers and
 platform limits, and be tested through the actual client before being described
 as enforced. Reuse existing task/evidence and goal mechanisms rather than adding
 another scheduler. Record missing wiring honestly; do not imply it is installed.
+
+## New discoveries and scope control
+
+Discovering a repair or improvement does not authorise expanding the goal.
+Record newly discovered non-blocking work as brief proposed follow-ups in the
+existing implementation plan or session record. Keep it outside the approved
+delivery until the user chooses to include it. An instruction to continue
+autonomously does not itself authorise unrelated improvements.
+
+Treat a discovery as required now only when evidence connects it to current
+acceptance, safe delivery, required gates/proof, a required affected consumer or
+a regression introduced by the current change. Name the condition and what
+would fail if left unchanged. Age of a defect does not decide this: an existing
+defect can block a required gate, while related cleanup can still be optional.
+General improvement or convenience is not evidence of a blocker.
+
+If that connection is uncertain, bound investigation to the question needed to
+classify it. Do not assume an unresolved safety or required-proof concern is
+safe to defer. Continue independent authorised work while the affected action
+is blocked. A required correction beyond current authority needs the user's
+decision, not silent expansion or relabelling as optional.
+
+Recording a non-blocking finding is part of the handoff; implementing it is not
+part of current-goal completion. Keep its capture short rather than fully
+designing optional work during Phase 1. Report the delivered result and proposed
+follow-ups separately. Promotion into approved work requires the user's scope
+decision and refreshed prerequisites, acceptance and verification; deferral
+never waives a gate or leaves a required correction unresolved.
 
 ## Reuse, simplicity and normal delivery
 
@@ -269,18 +299,21 @@ or execution authority; do not import it to bypass existing custody checks.
 
 ## Correction and continuation
 
-After failure, retain safe evidence, repair the relevant owner, rerun affected
-checks and resume from the first incomplete stage. Broaden verification when
-changed impact or unresolved evidence warrants it. Continue independent
+After a failure affecting the current goal under
+[scope control](#new-discoveries-and-scope-control), retain safe evidence, repair
+the relevant owner within authority, rerun affected checks and resume from the
+first incomplete stage. Broaden verification when changed impact or unresolved
+evidence warrants it. Continue independent
 authorized work while another operation is blocked. Reconcile an interrupted
 operation before repeating a mutation or a completed task; pending, failed and
 uncertain outcomes must remain distinct.
 
-A genuine failure or newly discovered required consumer reopens the affected
-inventory and source review. Keep unrelated enhancements in a separate task;
-neither freeze nor a correction list permits leaving a required fix unresolved.
+A required failure correction or newly discovered required consumer reopens the
+affected inventory and source review. Record non-blocking repairs and
+improvements as proposed follow-ups; neither freeze nor a correction list
+permits leaving a required fix unresolved.
 
-For inadequately explained failures discovered during authorised work, use the
+For inadequately explained failures affecting the current goal, use the owning
 [diagnostic discovery procedure](../workflows/verify-diagnostic-coverage.md#when-work-uncovers-an-inadequately-explained-failure).
 It determines the correction or escalation path; recording necessary in-scope
 work in a backlog does not satisfy this completion requirement.

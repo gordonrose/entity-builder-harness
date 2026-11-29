@@ -4,7 +4,7 @@ id: product.design.plan.brand-art-direction-v1
 version: 2
 status: active
 created_on: "2026-11-04"
-updated_on: "2026-11-07"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -1592,7 +1592,8 @@ reviewed or a concrete per-font blocker is disclosed. No commit/push authority.
 - [x] Review actual baseline and changed-copy specimens for all 120 bundled families.
 - [x] Publish the 111 explicitly authored drafts; retain all twelve scores/confidences
   and five role decisions for the existing nine. Preserve the pre-backfill collection
-  and 18 old PNGs under docs/03.product/design/font-personality/history/.
+  and 18 old PNGs. The duplicate in-tree archive was removed on 2026-11-29;
+  Git history retains the original bytes.
 - [x] Store 120 dated reports and 240 current verified captures; index all twelve
   ten-family batches in collection-review-2026-11-06.md.
 - [x] Keep actual normal 400 requests except native UnifrakturCook 700. No asset,

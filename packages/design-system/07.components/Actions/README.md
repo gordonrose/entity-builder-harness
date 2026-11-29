@@ -4,7 +4,7 @@ id: product.design.actions.readme
 version: 2
 status: active
 created_on: "2026-11-14"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: design-actions
 disciplines: [frontend, architecture]
@@ -17,9 +17,9 @@ used_by:
 -->
 # Buttons and links
 
-Application retirement (2026-11-22): brochure/preview consumer examples and their
-browser results below are historical. Those apps have been removed; the shared
-APIs, catalogue data and package-level tests remain.
+The catalogue frontend is available again. Older brochure/retired-preview
+examples and their browser results below remain historical; they are distinct
+from the current catalogue consumers described here.
 
 Use a button to change something and a link to go somewhere. Both can look like
 a primary action, but they retain different native HTML behaviour. These controls
@@ -74,6 +74,44 @@ inline styles and raw HTML injection are not supported. Public enums/types
 [shared pattern](../../06.patterns/actions/actions.ts), not from individual designs.
 
 ## How appearance is configured
+
+### Activating visual content
+
+`ActionTarget` / `ActionTargetProps`, also implemented in [Actions.tsx](Actions.tsx),
+lets an app activate a container without taking over the controls inside it.
+Its separate native button covers the container's non-interactive space;
+inputs, labels, links and other native controls remain clickable, focusable and
+exposed to assistive technology. Their clicks do not activate the container.
+Supply a
+nonblank `label` naming the action and an `onActivate` callback; the callback
+receives that button so the app can restore focus after closing a panel.
+Click, Enter and Space use native button behaviour. Its own `disabled` prop
+disables activation; a disabled input displayed inside it does not disable the
+inspection action. It never submits a form. With `asChild`, supply one element
+that forwards `className` and `children` (for example `FieldBox`); that existing
+element becomes the target boundary, preserving its grid span, padding and border.
+Without `asChild`, the component supplies a plain container. Text or a fragment
+is not a valid `asChild` container and rejects with `actions.props`.
+
+The target inherits the container's radius, the surrounding action scope's
+hover/pressed shadow tokens and shared mandatory focus geometry. Feedback is on
+the container action, not the native field. Its fixed layering and hit-test CSS
+belongs to the [action construction contract](../../contracts/src/design/action-styles.ts).
+The app owns what activation does; no callback, panel destination or content is
+saved as design settings. Blank names, missing callbacks and arbitrary inline
+styles use the existing safe action errors.
+
+The catalogue's Text Field examples attach it to their outer `FieldBox`.
+Click a sample heading or its padding to inspect settings; click the input to
+edit or select text normally. Disabled fields remain disabled, while their
+container can still be inspected. The existing action inspector separately
+marks its visual-only specimen inert; `ActionTarget` does not impose that on
+other consumers. [Action tests](../../tests/actions.test.tsx) cover the
+sibling-button structure, existing-container composition and admission; the focused case in
+[controls tests](../../../../apps/design-system-authoring/frontend/tests/controls.spec.ts)
+covers pointer/keyboard inspection, native gallery editing and text selection.
+
+### Existing action appearance
 
 Optional `restInset` adds a normal-state inset edge: for example,
 `{...defaultActionPolicy,restInset:2}` draws a 2px stroke inside the button,
@@ -187,7 +225,7 @@ role, preset JSON, palette roles, border and independently selected inset colour
 do not change. Theme changes recalculate the foreground before rendering.
 Native and editable specimens use the same state variables; hover is not disabled.
 
-The pure [action-paint.ts](../../action-paint.ts) owns that pairing. An opaque
+The pure [action-paint.ts](../../contracts/src/design/action-paint.ts) owns that pairing. An opaque
 button fill is the contrast background; a transparent quiet action uses the
 scoped page surface. Custom underlays, images and gradients still require their
 own contrast review. Put ColourScope outside ActionsScope so the action builder

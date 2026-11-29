@@ -4,7 +4,7 @@ id: product.design.workflow.font-personality-assessment
 version: 8
 status: active
 created_on: "2026-11-05"
-updated_on: "2026-11-07"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, frontend, architecture]
@@ -79,7 +79,8 @@ owns the implemented fields/checks. Do not invent a second live score table.
 7. Store fit, assessor confidence, reason/caveat, role conditions and a named
    agent review/pass. High confidence means the visible cues and context make
    the recommendation clear; it is not a probability or empirical accuracy
-   claim. Leave genuine gaps draft/unknown. Preserve earlier decisions/history.
+   claim. Leave genuine gaps draft/unknown. Preserve earlier decisions through
+   Git history rather than duplicate snapshot folders.
 8. Validate the collection/evidence and generated freshness; run only affected
    consumer checks when code changes. Update assessed/pending coverage and the
    tracker. Explain the recommendation and its limits in plain language.

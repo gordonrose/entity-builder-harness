@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { resolveTypography } from "../02.resolvers/resolveTypography.js";
-import { buildTokens, generatedArtifacts } from "../02.resolvers/buildTokens.js";
+import { buildTokens, generatedArtifacts, generatedTokenDocumentation } from "../02.resolvers/buildTokens.js";
 import { DesignConfigurationError } from "../01.tokens/schema/tokens.schema.js";
 import { validateRegistry } from "../01.tokens/schema/design-registry.schema.js";
 import { typographyFields } from "../01.tokens/schema/typography.schema.js";
@@ -199,18 +199,21 @@ test("registry v2 requires layout 1 and typography 4 with confined sources", () 
   rejects(() => validateRegistry({ ...raw, designs: [{ ...entry, subsets: { ...entry.subsets, typography: { version: 1, source: "design-one/typography.tokens.json" } } }] }), "registry.subset");
   rejects(() => validateRegistry({ ...raw, designs: [{ ...entry, subsets: { ...entry.subsets, typography: { version: 4, source: "../SENSITIVE_CANARY" } } }] }), "registry.source");
 });
-test("actual generator emits fifteen deterministic artifacts and rejects invalid typography before writes", () => {
+test("actual generator emits fourteen deterministic artifacts and rejects invalid typography before writes", () => {
   const artifacts = generatedArtifacts();
-  assert.equal(Object.keys(artifacts).length, 15);
+  assert.equal(Object.keys(artifacts).length, 14);
+  assert.ok(!Object.hasOwn(artifacts, "token-docs.json"));
   assert.deepEqual(artifacts, generatedArtifacts());
   assert.match(artifacts["typography-roles.ts"]!, /headingVariants/);
-  const docs = JSON.parse(artifacts["token-docs.json"]!) as { schema: string; designs: { variables: Record<string, string> }[] };
+  const docs = generatedTokenDocumentation();
   assert.equal(docs.schema, "kanbien.resolved-design/v7");
   for (const design of docs.designs) assert.ok(Object.hasOwn(design.variables, "--ds-typography-helper-font-size"));
   const temp = mkdtempSync(resolve(tmpdir(), "typography-generation-"));
   try {
     cpSync(resolve(root, "01.tokens"), resolve(temp, "01.tokens"), { recursive: true });
     assert.equal(buildTokens("check", temp), 0);
+    assert.equal(buildTokens("write", temp), 0);
+    assert.equal(existsSync(resolve(temp, "01.tokens/generated/token-docs.json")), false);
     const css = readFileSync(resolve(temp, "01.tokens/generated/tokens.css"), "utf8");
     writeFileSync(resolve(temp, "01.tokens/04.designs/design-two/typography.tokens.json"), JSON.stringify({ "typography.title.font-size": token("dimension", "0rem") }));
     rejects(() => buildTokens("write", temp), "typography.bounds");

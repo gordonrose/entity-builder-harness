@@ -272,3 +272,4 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
    </DesignSettingsScope>
   </AuthoringPageLayout>;
 }
+import '@kanbien/design-catalogue/typography.css';

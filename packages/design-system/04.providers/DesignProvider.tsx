@@ -33,8 +33,9 @@ export function DesignProvider({registry,design,className,settingsTypography=def
   const initial=useRef({version,...maps});if(initial.current.version!==version)initial.current={version,...maps};
   const variables=useMemo(()=>({...imported?Object.fromEntries(Object.entries(settingsVariables(imported.settings,imported.fonts)).filter(([key])=>settingsTypography||!key.startsWith('--ds-typography-'))):{},...(layoutPrimitives?layoutPrimitivesVariables(layoutPrimitives):{})}),[imported,settingsTypography,layoutPrimitives]);
   const effective=useMemo(()=>imported?defineDesignRegistry({schema:'kanbien.runtime-design-registry/v3',productId:checked.productId,defaultDesign:checked.defaultDesign,designs:checked.designs.map(d=>({...d,regions:{...d.regions,...(d.id===id?unchangedEntries(imported.settings.regions,d.regions??{},initial.current.regions):{})},shells:{...d.shells,...(d.id===id?unchangedEntries(imported.settings.shells,d.shells??{},initial.current.shells):{})}}))}):checked,[checked,imported,id]);
+  const selection=useMemo(()=>({registry:effective,design:id}),[effective,id]);
   if(!checked.designs.some(option=>option.id===id))throw new LayoutInputError("design.unsupported");
-  return <RegistryContext.Provider value={effective}><SelectionContext.Provider value={{registry:effective,design:id}}><div {...props} style={variables as CSSProperties}
+  return <RegistryContext.Provider value={effective}><SelectionContext.Provider value={selection}><div {...props} style={variables as CSSProperties}
     className={["ds-design",className].filter(Boolean).join(" ")}
     data-ds-product={checked.productId} data-ds-design={id} data-ds-regions={JSON.stringify(effective.designs.find(d=>d.id===id)?.regions??{})} data-ds-shells={JSON.stringify(effective.designs.find(d=>d.id===id)?.shells??{})} data-ds-brand-identity={undefined}/></SelectionContext.Provider></RegistryContext.Provider>;
 }

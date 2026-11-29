@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.check-selection.catalog
-#   version: 42
+#   version: 44
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -905,6 +905,51 @@ checks:
     argv: [bash, scripts/repo/diagnostic-coverage/verify.sh, --unit, observability]
     inputs: [scripts/repo/diagnostic-coverage/verify.sh, platform/observability, packages/core/tests/test-infrastructure/helpers/runtime-runner-fixture.ts, package.json, package-lock.json]
     runtime: {<<: *package_runtime, node_packages: [typescript, '@types/node', '@kanbien/platform-observability']}
+  frontend-performance-output:
+    boundary: integration
+    argv: [bash, scripts/03.product/frontend/performance/check-output.sh, --directory, products/design-system-catalogue/frontend/dist, --max-javascript, '475000', --max-css, '560000', --json]
+    stage: local
+    evidence_class: local-runtime
+    effects: [read-only]
+    owner: product.frontend.performance.output-check
+    scope_inputs: false
+    inputs: [scripts/03.product/frontend/performance, products/design-system-catalogue/frontend/dist, products/design-system-catalogue/frontend/vite.config.ts, package.json, package-lock.json]
+    runtime:
+      tools: [bash, node]
+      node_packages: [tsx, '@kanbien/platform-observability', '@kanbien/platform-contracts']
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH]
+      config_inputs: [.npmrc, .node-version, .nvmrc]
+  frontend-performance-local:
+    boundary: integration
+    argv: [bash, scripts/03.product/frontend/performance/smoke-test.sh]
+    stage: local
+    evidence_class: local-runtime
+    effects: [read-only, writes-files, loopback-network]
+    owner: product.frontend.performance.smoke
+    scope_inputs: false
+    feedback:
+      development: true
+      expected_seconds: 20
+      isolation: disposable-fixture
+      rationale: Run report/capture/compare, checked frame/readiness, source transport and Vite dev/build fixtures with temporary loopback only; no browsers or external requests.
+    inputs:
+    - scripts/03.product/frontend/performance
+    - platform/observability
+    - platform/frontend/browser
+    - platform/contracts
+    - apps/design-system-authoring/frontend
+    - products/design-system-catalogue/frontend
+    - products/kanbien-platform/frontend
+    - packages/design-system
+    - packages/design-catalogue
+    - packages/core
+    - package.json
+    - package-lock.json
+    runtime:
+      tools: [bash, node]
+      node_packages: [tsx, vite, react, react-dom, '@kanbien/core', '@kanbien/platform-contracts', '@kanbien/platform-observability', '@kanbien/platform-frontend-browser', '@kanbien/design-system', '@kanbien/design-system-contracts', '@kanbien/design-catalogue', web-vitals]
+      environment: [PATH, LANG, LC_ALL, NODE_OPTIONS, NODE_PATH, TMPDIR]
+      config_inputs: [.npmrc, .node-version, .nvmrc]
   platform-health-runtime:
     <<: *package_unit
     argv: [bash, scripts/repo/diagnostic-coverage/verify.sh, --unit, health]
@@ -2914,6 +2959,8 @@ checks:
     inputs:
     - scripts/01.harness/artifact-metadata/check-headers
     - scripts/01.harness/artifact-metadata/header_discovery.py
+    - .agentic/01.harness/artifact-metadata/schema.v3.yml
+    - docs/03.product/rule-packs/apps/create-entity.yml
     - .agentic/00.chat/workflows/chat-start.md
     - .agentic/shared/standards/upstream-repo-bootstrap.md
     - docs/00.chat/README.md
@@ -9044,6 +9091,21 @@ checks:
       - requirements.txt
 repository_inputs:
 - inputs:
+  - .agentic/01.harness/artifact-metadata/schema.v3.yml
+  - docs/03.product/rule-packs/apps/create-entity.yml
+  checks:
+  - harness-header-regression
+- inputs:
+  - scripts/03.product/frontend/performance
+  - platform/observability/node
+  - platform/observability/src/frontend-performance-collector.ts
+  - platform/observability/src/frontend-performance-comparison.ts
+  - platform/observability/src/frontend-performance-statistics.ts
+  - platform/observability/tests/node
+  - platform/frontend/browser
+  - platform/contracts/src/frontend-performance
+  checks: [frontend-performance-local]
+- inputs:
   - scripts/03.product/design/check-colourway
   checks:
   - design-complete-colourway-contract
@@ -9655,6 +9717,7 @@ repository_inputs:
   - diagnostic-adoption
 - inputs:
   - scripts/repo/diagnostic-coverage/smoke-test.py
+  - scripts/repo/diagnostic-coverage/tsconfig.json
   checks:
   - diagnostic-catalog-readers
 - inputs:

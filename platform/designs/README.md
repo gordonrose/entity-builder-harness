@@ -43,6 +43,8 @@ values and contrast resolution rather than unresolved CSS variables. It never im
 to this workspace. Missing/incompatible versions render a safe error, not content
 styled with unapproved fallback settings.
 
+The whole-design `PublishedDesignSystemRoot` also exposes optional `onReady(settings)` and `onError(error)` callbacks after its matching load result commits. The consumer product uses these to record readiness; callbacks do not trigger requests or publication and existing consumers may omit them.
+
 ## Worked selection
 
 ```tsx

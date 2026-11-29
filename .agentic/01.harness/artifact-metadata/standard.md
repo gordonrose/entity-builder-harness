@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: harness.standard.artifact-metadata
-version: 5
+version: 6
 status: active
 created_on: "2026-06-24"
-updated_on: "2026-11-25"
+updated_on: "2026-11-29"
 layer: 01.harness
 domain: metadata
 disciplines:
@@ -327,7 +327,7 @@ artifact contract or guidance.
 `status` is required. V3 uses `draft`, `active`, `deprecated`, `superseded`, or
 `retired`. V2 retains its original statuses without `superseded`.
 
-`layer` is required. Use a numbered layer from `taxonomy.yml`.
+`layer` is required. Use an exact registered layer ID from `taxonomy.yml`.
 
 `domain` is required and extensible. Use dot-separated values for nested areas,
 such as `packages.design-system`, `apps.persistence`, or `infra.ci-cd`.

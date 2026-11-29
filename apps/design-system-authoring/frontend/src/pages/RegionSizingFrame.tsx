@@ -1,10 +1,12 @@
-import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
+import {useLayoutEffect,useMemo,useRef} from "react";
 import {DesignProvider,LayoutRegion,PageContainer,Grid,GridItem,useDesignRegistry,defineDesignRegistry,validateRegionSizing,isComposition,containerWidths,containerPlacements} from "@kanbien/design-system";
-import {DesignProvider as CatalogueDesignProvider,isDesignId} from "@kanbien/design-catalogue";
+import {DesignProvider as CatalogueDesignProvider} from "@kanbien/design-catalogue/rendering";
+import {isDesignId} from "@kanbien/design-catalogue/selection";
 import {regionTemplates} from "@kanbien/design-catalogue/regions";
 import {LayoutSpecimen} from "../specimens/LayoutSpecimen";
 import type {RegionLayoutSettings} from "../inspection/RegionSizingControls";
 import "./region-sizing.css";
+import {useSpecimenContext,useSpecimenApplied} from "../specimens/specimen-context";
 
 function validLayout(raw:unknown):raw is RegionLayoutSettings {
  if(!raw||typeof raw!=="object"||Array.isArray(raw))return false;
@@ -12,18 +14,23 @@ function validLayout(raw:unknown):raw is RegionLayoutSettings {
  return Object.keys(p).length===keys.length&&Object.keys(p).every(k=>keys.includes(k))&&isDesignId(p.design)&&isComposition(p.composition)&&containerWidths.some(v=>v===p.width)&&containerPlacements.some(v=>v===p.placement)&&typeof p.available==="number"&&Number.isInteger(p.available)&&p.available>=240&&p.available<=1920&&(p.direction==="ltr"||p.direction==="rtl")&&[p.overlay,p.compare,p.longContent,p.enlarged].every(v=>typeof v==="boolean");
 }
 export function RegionSizingFrame(){
- const supplied=useDesignRegistry()!,[settings,setSettings]=useState({template:"hero-half-screen",layout:{design:supplied.defaultDesign,composition:"three",width:"full",placement:"center",available:1920,overlay:false,compare:false,direction:"ltr",longContent:false,enlarged:false} as RegionLayoutSettings,percent:null as number|null,sizeRem:null as number|null}),host=useRef<HTMLElement>(null);
+ const context=useSpecimenContext();
+ const parameters=context.parameters as Record<string,unknown>|null;
+ let settings:{template:string;layout:RegionLayoutSettings;percent:number|null;sizeRem:number|null}|null=null;
+ if(parameters&&typeof parameters==='object'&&!Array.isArray(parameters)){
+  const p=parameters,t=regionTemplates.find(t=>t.id===p.template);
+  if(t&&validLayout(p.layout)&&p.layout.design===context.design&&
+   (p.percent===null||('percent' in t.policy&&Number.isInteger(p.percent)&&(p.percent as number)>=10&&(p.percent as number)<=100))&&
+   (p.sizeRem===null||('size' in t.policy&&Number.isInteger(p.sizeRem)&&(p.sizeRem as number)>=1&&(p.sizeRem as number)<=64)))
+   settings={template:t.id,layout:p.layout,percent:p.percent as number|null,sizeRem:p.sizeRem as number|null};
+ }
+ useSpecimenApplied(settings!==null);
+ return settings?<RegionContent settings={settings}/>:<p role="alert">Preview layout settings are invalid.</p>;
+}
+function RegionContent({settings}:{settings:{template:string;layout:RegionLayoutSettings;percent:number|null;sizeRem:number|null}}){
+ const supplied=useDesignRegistry()!,host=useRef<HTMLElement>(null);
  const template=regionTemplates.find(t=>t.id===settings.template)!;
  const registry=useMemo(()=>defineDesignRegistry({...supplied,schema:supplied.schema==="kanbien.runtime-design-registry/v3"?supplied.schema:"kanbien.runtime-design-registry/v2",designs:supplied.designs.map(d=>({...d,regions:{...d.regions,[template.id]:validateRegionSizing({...template.policy,...(settings.percent!==null?{percent:settings.percent}:{}),...(settings.sizeRem!==null?{size:settings.sizeRem+"rem"}:{})})}}))}),[supplied,template,settings.percent,settings.sizeRem]);
- useEffect(()=>{
-  const receive=(event:MessageEvent)=>{
-   if(event.origin!==location.origin||event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=="object")return;
-   const p=event.data,t=regionTemplates.find(t=>t.id===p.template);
-   if(p.type!=="kanbien.region-settings/v2"||!t||!validLayout(p.layout)||!supplied.designs.some(d=>d.id===p.layout.design)||
-    !(p.percent===null||("percent"in t.policy&&Number.isInteger(p.percent)&&p.percent>=10&&p.percent<=100))||!(p.sizeRem===null||("size"in t.policy&&Number.isInteger(p.sizeRem)&&p.sizeRem>=1&&p.sizeRem<=64)))return;
-   setSettings({template:p.template,layout:p.layout,percent:p.percent,sizeRem:p.sizeRem});
-  };window.addEventListener("message",receive);window.parent.postMessage({type:"kanbien.region-ready/v2"},location.origin);return()=>window.removeEventListener("message",receive);
- },[supplied]);
  useLayoutEffect(()=>{
   const region=host.current?.querySelector<HTMLElement>("[data-ds-region]");if(!region)return;
   const measure=()=>window.parent.postMessage({type:"kanbien.region-measurements/v1",template:settings.template,viewportWidth:innerWidth,viewportHeight:innerHeight,height:region.getBoundingClientRect().height,scrollHeight:region.scrollHeight},location.origin);

@@ -1,3 +1,7 @@
+export { createFrontendPerformanceCollector } from "./frontend-performance-collector";
+export type { FrontendPerformanceCollector, FrontendPerformanceCollectorOptions } from "./frontend-performance-collector";
+export { compareFrontendPerformance, validateSavedFrontendPerformanceReport } from "./frontend-performance-comparison";
+
 export { metricPreparationDiagnostic, metricRejectionDiagnostic, metricCreationDiagnostic, metricRecordingDiagnostic,
   metricPreparationRecord, metricRejectionRecord, metricCreationRecord, metricRecordingRecord,
   attachPlatformMetricDiagnostic, capturePlatformMetricDiagnostic, createPlatformMetricDiagnosticBinding, platformMetricDiagnosticLimit } from "./metric-diagnostics";

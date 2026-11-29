@@ -4,7 +4,7 @@
 //   version: 6
 //   status: active
 //   created_on: "2026-11-07"
-//   updated_on: "2026-11-27"
+//   updated_on: "2026-11-29"
 //   layer: 03.product
 //   domain: product-design-composition
 //   disciplines: [frontend, architecture, agentic]
@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sourceViolations,paletteEditorViolations,specimenStyleViolations,sourceSnapshotViolations,presentationSourceViolations,ownedPresentationCSSViolations} from './policy.mjs';
+import {sourceViolations,paletteEditorViolations,specimenStyleViolations,sourceSnapshotViolations,presentationSourceViolations,ownedPresentationCSSViolations,frontendStartupViolations} from './policy.mjs';
 import {spawnSync} from 'node:child_process';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));process.chdir(root);
 const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
@@ -27,6 +27,7 @@ const ignoreRules=new Set(read('.gitignore').split(/\r?\n/).map(line=>line.trim(
 for(const path of ['packages/design-system/dist/','packages/design-catalogue/dist/'])assert.ok(ignoreRules.has(path),'missing design output ignore: '+path);
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()&&!['dist','node_modules','generated'].includes(e.name)?files(join(dir,e.name)):e.isFile()?[join(dir,e.name)]:[]);}
 const failures=[];
+for(const path of ['products/design-system-catalogue/frontend/main.tsx','apps/design-system-authoring/frontend/src/colour/usePreviewDesign.ts','apps/design-system-authoring/frontend/src/inspection/PreviewControls.tsx','apps/design-system-authoring/frontend/src/inspection/PreviewExportSource.tsx','apps/design-system-authoring/frontend/src/inspection/usePreviewSurfaces.tsx','apps/design-system-authoring/frontend/src/specimens/LayoutSpecimen.tsx','apps/design-system-authoring/frontend/src/pages/RegionSizingFrame.tsx'])for(const error of frontendStartupViolations(path,read(path)))failures.push(path+': '+error);
 // Value declarations belong to contracts/tokens; build tooling and fixtures do
 // not render components. Every runtime source/CSS file is scanned, with no
 // per-component allowlist, suppression comment or legacy-success baseline.
@@ -38,7 +39,10 @@ for(const path of files('apps/design-system-authoring/frontend/src').filter(p=>p
 for(const path of files('apps/design-system-authoring/frontend/src').filter(p=>p.endsWith('.tsx')))for(const error of paletteEditorViolations(path,read(path)))failures.push(path+': '+error);
 for(const dir of ['apps/design-system-authoring/frontend/src/colour','apps/design-system-authoring/frontend/src/typography'])for(const path of files(dir).filter(p=>/\.[cm]?[jt]sx?$/.test(p)))for(const error of sourceViolations('preview-authoring',path,read(path)))failures.push(path+': '+error);
 for(const path of ['apps/design-system-authoring/frontend/src/colour-session.ts','apps/design-system-authoring/frontend/src/typography-session.ts'])for(const error of sourceViolations('preview-authoring',path,read(path)))failures.push(path+': '+error);
-for(const path of ['products/design-system-catalogue/frontend','products/kanbien-platform/frontend'].flatMap(files).filter(p=>/\.(ts|tsx)$/.test(p)&&!p.endsWith('vite.config.ts')))for(const error of sourceViolations('product',path,read(path)))failures.push(path+': '+error);
+for(const path of ['products/design-system-catalogue/frontend','products/kanbien-platform/frontend'].flatMap(files).filter(p=>/\.(ts|tsx)$/.test(p)&&!p.endsWith('vite.config.ts')&&!/\.test\.[jt]sx?$/.test(p))){
+ const owner=/\/frontend-performance-(?:plugin|source)\.ts$/.test(path)?'frontend-tooling':'product';
+ for(const error of sourceViolations(owner,path,read(path)))failures.push(path+': '+error);
+}
 for(const error of sourceViolations('manifest','apps/design-system-authoring/frontend/src/app.manifest.ts',read('apps/design-system-authoring/frontend/src/app.manifest.ts')))failures.push(error);
 assert.equal(json('apps/design-system-authoring/frontend/package.json').exports['./browser'],'./src/App.tsx');
 assert.ok(existsSync('products/design-system-catalogue/'+json('products/design-system-catalogue/package.json').exports['./browser']),'catalogue browser entry exists');

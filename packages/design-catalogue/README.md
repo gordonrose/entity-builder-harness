@@ -4,7 +4,7 @@ id: product.design.catalogue-package.readme
 version: 6
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -344,8 +344,10 @@ npm run design:tokens
 npm run design:check
 ```
 
-The first command maintains fifteen generated artifacts from validated sources,
-updating only changed outputs.
+The first command maintains fourteen generated artifacts from validated sources,
+updating only changed outputs. Resolved reference data is available to tests
+through `generatedTokenDocumentation()` in `02.resolvers/buildTokens.ts`, rather
+than a committed `token-docs.json` file.
 `design:tokens:check` is the read-only stale-output check. `design:check` builds,
 type-checks and tests shared rendering only. The catalogue's own focused
 generation/build/boundary proof is `bash scripts/03.product/design/check-catalogue/script.sh`.
@@ -698,7 +700,8 @@ plus typographyCalibrationIds, TypographyCalibrationId and the
 isTypographyCalibrationId guard. Data/types come from generated modules; the
 guard tests the small fixed ID list. The provider owns the scope attribute.
 Calibration generation added three artifacts to the preceding eleven, for
-fourteen at that slice; the font-assessment extension below adds a fifteenth.
+fourteen at that slice; the font-assessment extension below added a fifteenth.
+Removing the persisted reference JSON later returned the current total to fourteen.
 the original calibration slice preserved the old eleven values. The subsequent
 forty-family extension deliberately updates asset/catalogue/notice outputs;
 registered designs and legacy profile mappings remain unchanged.

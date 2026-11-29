@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: repo.check-selection.readme
-version: 20
+version: 21
 status: active
 created_on: '2026-10-24'
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 06.shared
 domain: validation
 disciplines:
@@ -346,8 +346,11 @@ promotion. The independent delivery census remains with its dedicated CI route.
 The structural selector regression binds repository-wide governance, metadata
 and script owners because its fixtures inspect the real graph.
 `--execute-local` runs only catalogued local checks whose effects agree with the
-command metadata and contain only `read-only` and/or `writes-files`. This flag
-requires task authorization for local execution. It never executes package,
+command metadata and contain only `read-only`, `writes-files` and/or
+`loopback-network`. The last permits numeric loopback connections/listeners,
+not DNS or external destinations. Generic `network` remains forbidden locally.
+These declarations classify reviewed effects; they are not an OS network sandbox.
+This flag requires task authorization for local execution. It never executes package,
 provider, secret, publication or acceptance operations, even when `--stage`
 selects a later boundary. Commands are argument arrays passed without a shell.
 

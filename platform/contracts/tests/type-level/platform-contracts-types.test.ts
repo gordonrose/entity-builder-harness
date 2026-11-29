@@ -15,6 +15,15 @@ import type {
 } from "@kanbien/core";
 import { tenantContext, tenantId } from "@kanbien/core/tenancy";
 import {
+  classifyFrontendDuration,
+  validateFrontendTiming,
+  type FrontendTiming,
+  type FrontendPerformanceReport,
+  type FrontendPerformanceComparison,
+  type PerformanceResult,
+  type PerformanceSampleSummary,
+} from "@kanbien/platform-contracts/frontend-performance";
+import {
   definePlatformApp,
   bindPlatformDiagnosticContext,
   featureFlagName,
@@ -313,3 +322,63 @@ void invalidMethod;
 
 // @ts-expect-error platform app ids must be explicitly created and branded.
 definePlatformApp({ ...app, id: "crm" });
+
+// Public performance consumers narrow the existing Core Result union.
+const durationResult = classifyFrontendDuration(200, "action");
+if (durationResult.ok) {
+  const classification: "within-target" | "above-target" | "above-maximum" = durationResult.value;
+  void classification;
+  // @ts-expect-error successful Results do not carry an error.
+  void durationResult.error;
+} else {
+  const code: "FRONTEND_PERFORMANCE_INVALID" | "FRONTEND_PERFORMANCE_INSPECTION_FAILED" = durationResult.error.code;
+  void code;
+  void durationResult.error.diagnosticRecord;
+  // @ts-expect-error rejected Results do not carry a checked value.
+  void durationResult.value;
+}
+const unsupportedTiming: FrontendTiming = {
+  id: "document:0", documentId: "document", operation: "save.feedback", category: "action",
+  outcome: "unsupported", durationMs: null, precision: "event-to-next-paint", sequence: 0,
+  observedAt: "2026-11-28T12:00:00.000Z", contextId: "context",
+};
+const checkedTiming: PerformanceResult<FrontendTiming> = validateFrontendTiming(unsupportedTiming, [
+  { name: "save.feedback", category: "action", precision: "event-to-next-paint" },
+]);
+void checkedTiming;
+const failedTiming: FrontendTiming = { ...unsupportedTiming, outcome: "failed", durationMs: null };
+void failedTiming;
+// The independent outcome/duration fields need runtime validation for their pairing.
+// @ts-expect-error duration cannot be omitted even when the measurement is unavailable.
+const missingDuration: FrontendTiming = { id: "document:0", documentId: "document", operation: "save.feedback", category: "action", outcome: "failed", precision: "event-to-next-paint", sequence: 0, observedAt: "2026-11-28T12:00:00.000Z", contextId: "context" };
+void missingDuration;
+// @ts-expect-error timings never carry a coerced textual duration.
+const textualDuration: FrontendTiming = { ...unsupportedTiming, durationMs: "150" };
+void textualDuration;
+// @ts-expect-error checked contract fields are readonly.
+unsupportedTiming.outcome = "complete";
+
+function provisionalPerformanceTypes(report: FrontendPerformanceReport, comparison: FrontendPerformanceComparison, summary: PerformanceSampleSummary): void {
+  const qualification: "provisional" = report.qualification;
+  const noP95: null = summary.p95Ms;
+  void qualification; void noP95;
+  // @ts-expect-error v1 reports cannot claim empirical qualification.
+  const qualifiedReport: FrontendPerformanceReport = { ...report, qualification: "qualified" };
+  // @ts-expect-error older/unknown schema versions require their own reader.
+  const unknownVersion: FrontendPerformanceReport = { ...report, schema: "kanbien.frontend-performance-report/v2" };
+  // @ts-expect-error v1 comparisons remain provisional.
+  const qualifiedComparison: FrontendPerformanceComparison = { ...comparison, qualification: "qualified" };
+  // @ts-expect-error a v1 summary has no qualified percentile estimate.
+  const claimedP95: PerformanceSampleSummary = { ...summary, p95Ms: 200 };
+  for (const row of comparison.operations) {
+    const impact: "inconclusive" = row.impact;
+    void impact;
+    // @ts-expect-error v1 cannot assert reliable improvement.
+    const claimedImprovement: typeof row = { ...row, impact: "improved" };
+    // @ts-expect-error comparison reasons use the supported vocabulary.
+    const inventedReason: typeof row = { ...row, reasons: ["fast-enough"] };
+    void claimedImprovement; void inventedReason;
+  }
+  void qualifiedReport; void unknownVersion; void qualifiedComparison; void claimedP95;
+}
+void provisionalPerformanceTypes;

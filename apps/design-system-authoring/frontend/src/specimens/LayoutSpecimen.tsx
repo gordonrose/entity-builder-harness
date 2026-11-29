@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {PageContainer,Grid,GridItem,compositions,type Composition,type ContainerWidth,type ContainerPlacement} from "@kanbien/design-system";
-import {DesignProvider,type DesignId,type BrandTypographySelection} from "@kanbien/design-catalogue";
+import {DesignProvider} from "@kanbien/design-catalogue/rendering";
+import type {DesignId} from "@kanbien/design-catalogue/selection";
+import type {BrandTypographySelection} from "@kanbien/design-catalogue";
 
 import { TrackOverlay, type GridMeasurements } from "../inspection/TrackOverlay";
 

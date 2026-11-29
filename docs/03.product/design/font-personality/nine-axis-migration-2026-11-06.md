@@ -4,7 +4,7 @@ id: product.design.review.nine-axis-migration-2026-11-06
 version: 1
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -31,11 +31,11 @@ use v3/briefRevision 3. Personality uses v2/briefRevision 3 and unchanged rubric
 the five anchored fit values have not changed meaning. Old envelopes reject
 rather than implicitly claiming eighteen-endpoint completeness.
 
-- [Prior v1 collection](history/pre-nine-axis-2026-11-06.json) preserves all
+- Prior v1 collection (available in Git history) preserves all
   240 earlier records, including the old brief basis and original twelve matches.
-- [Prior report texts](history/pre-nine-axis-reports-2026-11-06.json) preserve
+- Prior report texts (available in Git history) preserve
   every report before the new dated section; no earlier disagreement is erased.
-- [Prior brief and calibration](history/pre-nine-axis-brief-2026-11-06.json)
+- Prior brief and calibration (available in Git history)
   preserve six original axis definitions, thirteen references and 39 recipes.
 - The 480 canonical baseline/changed-copy PNGs, their hashes, exact inspected
   instances, sources, old twelve match objects and five role objects are retained.

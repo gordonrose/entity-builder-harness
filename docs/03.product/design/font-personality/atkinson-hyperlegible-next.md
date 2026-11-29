@@ -4,7 +4,7 @@ id: product.design.review.font-personality.atkinson-hyperlegible-next
 version: 2
 status: active
 created_on: "2026-11-06"
-updated_on: "2026-11-06"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [frontend, architecture]
@@ -123,8 +123,8 @@ The audience, category, specimen copy, five role sizes and actual face are uncha
 Both [baseline](evidence/atkinson-hyperlegible-next-pass-1.png) and
 [changed neutral copy](evidence/atkinson-hyperlegible-next-pass-2.png) were reinspected.
 Capture identities and original report text are preserved in the
-[pre-migration collection](history/pre-nine-axis-2026-11-06.json) and
-[report archive](history/pre-nine-axis-reports-2026-11-06.json).
+pre-migration collection (available in Git history) and
+report archive (available in Git history).
 
 Visible construction: Distinct counters and differentiated functional forms stay direct and open.
 The source facts and author links recorded above remain the source context;

@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.workflow.implementation
-version: 10
+version: 11
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-27"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-system
 disciplines: [agentic, architecture, frontend]
@@ -32,6 +32,9 @@ this workflow or its standards. The user's task defines write and execution
 authority; this workflow does not grant Git or deployment approval.
 
 ## Required context and boundaries
+
+For frontend components and preview work, apply the shared
+[frontend performance standard](../../standards/frontend-performance.v1.md).
 
 For every component addition or change, apply
 [mandatory value ownership](../standards/capability-authoring.v1.md#mandatory-ownership-of-component-values).
@@ -226,6 +229,112 @@ Network/sandbox retries follow the tool approval mechanism. Unavailable runtime
 contracts, undocumented substitutions, inaccessible sources, uncertain
 destructive recovery or required missing gates use the existing missing-governance
 procedure rather than an improvised bypass.
+
+## Permanent local authoring storage
+
+Use this procedure for a catalogue whose saved designs must survive stopping
+the preview. This is loopback-only development composition, not production auth,
+provider deployment, or permission to modify another application's database.
+
+1. Inventory existing stores read-only before choosing a database. Preserve any
+   browser working copy/export and validate recovery settings through the public
+   settings validator. Identify recovered sections versus approved defaults;
+   a browser revision number is provenance, not recovered server history.
+2. Require explicit approval for a new database/role or imported settings. Reuse
+   the installed PostgreSQL service with a separate, non-superuser-owned database.
+   Never repurpose an unrelated database, drop a store, or silently fall back to
+   a disposable database. An administrator may create the local OS user's LOGIN
+   role without a password and a dedicated database; use the local Unix socket
+   and existing peer authentication. Do not change authentication policy or
+   create/print credentials as a workaround for missing administrator access.
+   Stop at that access boundary and give the operator the exact bounded commands.
+3. Store a connection-only JSON file outside the worktree, normally
+   `~/.config/kanbien/design-authoring/database.json`. The existing local launcher
+   validates the closed configuration and loopback/socket selection before any
+   database operation. Keep password material out of JSON, arguments and logs;
+   TCP mode references a separately protected password file. No automatic
+   provisioning, credential rotation or source-template rewriting is permitted.
+4. Before starting against an existing nonempty authoring store, take a private
+   `pg_dump --format=custom` backup and verify it with `pg_restore --list`, using
+   the approved connection and a new explicit destination outside temporary
+   directories/the worktree. Never overwrite a backup. A new empty database
+   needs no pre-migration data backup. Startup applies only the existing ordered
+   app migrations; a failed/uncertain migration stops dependent work without
+   destructive repair or automatic replay. Source bytes are not a database backup.
+5. Start the existing `design:local` launcher with the persistent configuration.
+   Explicit `--disposable` remains available only for deliberate isolated proof.
+   Shutdown closes API/pools/frontends but does not own, stop, or delete the
+   external database. Use strict preview ports to avoid silently changing the
+   browser origin/storage; preserve occupied unrelated processes and select
+   another explicit port, or restart only the verified chat-owned preview.
+6. Import an approved recovery candidate only through the existing authoring API
+   with the current expected revision. Read before writing, refuse an occupied
+   design rather than overwriting it, and verify the returned settings by readback.
+   Preserve the new revision as new history; do not fabricate missing revision42
+   or publications. A failed/uncertain save requires read-only reconciliation,
+   never an automatic retry. After a verified import, preserve the browser-copy
+   backup before explicitly resetting only that design's stale local revision.
+7. Prove externally owned database survival across full API close/recreation and
+   retained settings through the registered PostgreSQL owner. Exercise missing,
+   malformed, remote and conflicting launcher configuration before effects.
+   Scope final proof to launcher/transport/lifetime and safe failure behavior;
+   unchanged frontend browser matrices are not a prerequisite for this increment.
+   Record the actual live connection separately from isolated proof. Keep the
+   persistent preview available, state any administrator/browser handoff still
+   needed, and never claim an unconnected API as a completed recovery.
+
+The [local guide](../../../../products/kanbien-platform/tests/test-infrastructure/local-design-proof/README.md)
+owns concrete startup examples; runtime validation and existing PostgreSQL
+transaction/migration contracts remain authoritative. This procedure adds no
+production deployment, reset/delete command, scheduler or parallel test runner.
+
+### Background preview service in WSL
+
+Use when the user explicitly asks to keep the local preview/API independent of
+the chat or terminal. Reuse `design:local` and its approved persistent connection;
+do not introduce a second server, disposable fallback or credential mechanism.
+
+1. Resolve the recorded chat worktree, installed Node/npm, actual PostgreSQL
+   cluster unit, OS account and available preview ports. Inventory any existing
+   service before changes; never overwrite or stop an unrelated unit/process.
+   Record the current saved revision/settings digest and a matching private
+   database backup before the handoff. No Save/Publish is part of service setup.
+2. Stage the machine-specific unit outside the worktree under the user's private
+   authoring configuration directory. Use a system-level unit with `User` and
+   `Group` set to the normal OS account, never root. Set `WorkingDirectory` to
+   the explicitly recorded checkout and `ExecStart` to the existing installed
+   npm command. Require/order after the actual PostgreSQL cluster system unit;
+   a user unit cannot order itself after a system manager's database unit.
+3. Keep loopback-only hosting and strict ports. Route output to the existing
+   journal, apply bounded CPU/memory limits, and stop only the service's process
+   group. Stopping the preview must not stop/delete the externally owned database.
+   Use `Restart=no`: boot startup is automatic, but a failed/uncertain migration
+   or startup requires inspection, not an automatic retry loop. No test runner,
+   source regeneration, package install or background Git operation is added.
+4. Validate the staged unit with `systemd-analyze verify`, inspect its exact
+   account/path/dependency/command and confirm the destination is absent. Any
+   replacement of an existing unit needs explicit review and preservation first.
+   Installation into `/etc/systemd/system`, daemon reload and enable/start require
+   administrator authority. If unavailable to the agent, provide the operator
+   the exact bounded install/enable commands; never obtain a password in chat,
+   alter sudo policy or substitute an untracked detached process.
+5. Once ready to start, stop only the verified chat-owned foreground launcher to
+   release its ports, then install/enable/start the approved unit. On failure,
+   retain status/journal evidence and reconcile before another start. A status of
+   active alone is not readiness: verify both preview HTTP and authoring JSON,
+   compare the saved revision/settings digest, and confirm the process belongs
+   to the system service and runs as the intended non-root account.
+6. Record installation, actual readiness, enablement and retained backup in the
+   session log. State that automatic startup applies when WSL/systemd starts,
+   not while Windows has stopped the distro. Do not reboot WSL merely to prove
+   a unit file. Record reboot behavior as configured but untested unless the
+   operator explicitly performs that test. Document start/stop/restart/status
+   and journal commands. Moving/deleting the checkout requires updating the
+   reviewed unit before worktree cleanup; never silently switch branches.
+
+This local operation changes no AWS deployment, database contents, production
+authentication, backup schedule or whole-machine journaling policy. System-level
+installation avoids enabling user lingering solely for this service.
 
 ## Completion
 

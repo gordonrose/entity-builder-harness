@@ -2,6 +2,15 @@
 /* Builder variables come from ActionsScope or a product's compileActions output.
    Inspection scopes can forward pointer state for inert specimens. :where keeps
    selector specificity identical; native and inspected states share declarations. */
+.ds-action-target {position:relative;isolation:isolate;min-inline-size:0;}
+.ds-action-target__content {position:relative;z-index:1;pointer-events:none;}
+.ds-action-target__content :is(input,textarea,select,button,a[href],label,summary,[contenteditable],[tabindex]) {pointer-events:auto;}
+.ds-action-target__trigger {position:absolute;z-index:0;inset:0;inline-size:100%;block-size:100%;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent;border-radius:inherit;cursor:var(--ds-cursor-pointer,pointer);}
+.ds-action-target__trigger:disabled {cursor:var(--ds-cursor-unavailable,not-allowed);}
+.ds-action-target__trigger:not(:disabled):hover {box-shadow:var(--ds-action-hover-shadow,none);}
+.ds-action-target__trigger:not(:disabled):active {box-shadow:var(--ds-action-pressed-shadow,none);}
+.ds-action-target__trigger:focus-visible {outline:var(--ds-action-focus-width) var(--ds-action-focus-style) var(--ds-colour-focus-ring,Highlight);outline-offset:var(--ds-action-focus-offset);}
+@media(forced-colors:active){.ds-action-target__trigger:focus-visible{outline-color:Highlight;}}
 .ds-action {
   --ds-action-rest-color:var(--ds-colour-text-primary,CanvasText);
   --ds-action-rest-background:var(--ds-colour-surface-raised,Canvas);

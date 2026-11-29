@@ -4,7 +4,7 @@
 //   version: 1
 //   status: active
 //   created_on: "2026-11-22"
-//   updated_on: "2026-11-27"
+//   updated_on: "2026-11-28"
 //   layer: 03.product
 //   domain: design-authoring
 //   disciplines: [architecture, frontend]
@@ -18,6 +18,60 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createLocalDesignProof} from '../test-infrastructure/local-design-proof/design-proof';
 import {panelBaselineReference} from '@kanbien/design-system-contracts';
+import {mkdtempSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname,join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createPostgreSqlFixture} from '@kanbien/platform-testing/postgresql-fixture';
+import {loadLocalDesignOptions,LocalDesignStartupError} from '../test-infrastructure/local-design-proof/local-design-options';
+
+test('local launcher requires explicit storage and rejects unsafe connection choices before startup',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'design-launcher-options-')),file=join(dir,'database.json');
+ const input={host:'127.0.0.1',port:5432,database:'catalogue',username:'local_author',socketDirectory:'/var/run/postgresql'};
+ const rejected=(reason:string)=>assert.throws(()=>loadLocalDesignOptions(['--database-config',file]),error=>error instanceof LocalDesignStartupError&&error.reason===reason&&!error.message.includes('SENSITIVE_CANARY'));
+ try{
+  assert.throws(()=>loadLocalDesignOptions([],file),error=>error instanceof LocalDesignStartupError&&error.reason==='missing');
+  assert.equal(loadLocalDesignOptions(['--disposable'],file).mode,'disposable');
+  for(const args of [['--disposable','--database-config',file],['--disposable','--disposable'],['--reset'],['--author-port','0'],['--author-port','5196'],['--database-config']])assert.throws(()=>loadLocalDesignOptions(args,file),LocalDesignStartupError);
+  writeFileSync(file,JSON.stringify(input));
+  assert.deepEqual(loadLocalDesignOptions([],file),{mode:'persistent',database:input,authorPort:5194,consumerPort:5196});
+  assert.equal(loadLocalDesignOptions(['--database-config',file,'--author-port','5294','--consumer-port','5296']).consumerPort,5296);
+  for(const bad of [null,[],{...input,host:'SENSITIVE_CANARY'},{...input,port:'5432'},{...input,port:65536},{...input,password:'SENSITIVE_CANARY'},{...input,passwordFile:'secret.txt'},{...input,socketDirectory:'relative'},{...input,username:'bad name'}]){
+   writeFileSync(file,JSON.stringify(bad));rejected('invalid');
+  }
+  writeFileSync(file,'{"SENSITIVE_CANARY":');rejected('invalid');
+  writeFileSync(file,'SENSITIVE_CANARY'.repeat(2000));rejected('invalid');
+  writeFileSync(file,JSON.stringify({...input,socketDirectory:undefined,passwordFile:'secret.txt'}));
+  assert.equal(loadLocalDesignOptions([],file).database?.passwordFile,join(dir,'secret.txt'));
+  const run=spawnSync(process.execPath,['--import','tsx','products/kanbien-platform/tests/test-infrastructure/local-design-proof/run-design-proof.ts','--database-config',join(dir,'absent.json')],{encoding:'utf8',timeout:20000});
+  assert.equal(run.status,1);assert.match(run.stderr,/Persistent database configuration is missing/);assert.doesNotMatch(run.stdout,/PostgreSQL disposable/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('externally owned database survives full API close and recreation without losing settings',async()=>{
+ const fixture=createPostgreSqlFixture();
+ const database={host:'127.0.0.1' as const,port:fixture.port,database:fixture.database,username:fixture.username,passwordFile:fixture.passwordFile};
+ let api:Awaited<ReturnType<typeof createLocalDesignProof>>|undefined;
+ const request=async(method='GET',body?:unknown)=>{
+  const response=await fetch('http://127.0.0.1:'+api!.port+'/authoring/design-systems/design-one',{method,signal:AbortSignal.timeout(10000),headers:{connection:'close',authorization:'Bearer '+api!.token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  assert.equal(response.status,200);return response.json();
+ };
+ try{
+  api=await createLocalDesignProof({database});const initial=await request();assert.equal(initial.revision,0);
+  const settings={...initial.settings,name:'External database lifetime proof'};
+  assert.equal((await request('PUT',{expectedRevision:0,settings})).revision,1);
+  await api.close();api=undefined;
+  api=await createLocalDesignProof({database});const saved=await request();assert.equal(saved.revision,1);assert.deepEqual(saved.settings,settings);
+  // Local engine fixtures expose a socket; Docker fixtures still prove the TCP lifetime.
+  const socketDirectory=join(dirname(fixture.passwordFile),'socket');
+  if(existsSync(socketDirectory)){
+   await api.close();api=undefined;
+   api=await createLocalDesignProof({database:{host:'127.0.0.1',port:fixture.port,database:fixture.database,username:fixture.username,socketDirectory}});
+   assert.deepEqual((await request()).settings,settings);
+  }
+ }finally{try{await api?.close();}finally{fixture.close();}}
+});
+
 test('real PostgreSQL authoring, immutable publication, concurrency, rollback and server restart',async()=>{
  const proof=await createLocalDesignProof();
  try{

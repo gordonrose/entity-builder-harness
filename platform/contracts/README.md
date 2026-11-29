@@ -29,10 +29,11 @@ registered contributions, not app-internal files.
 ## Source map
 
 The server contract import is `@kanbien/platform-contracts`. A separate pure
-`@kanbien/platform-contracts/frontend` entry owns [browser registrations](src/frontend-app.guide.md). Its
-`src/index.ts` barrel deliberately re-exports the approved contracts below; it
-does not create public topic subpath imports. The topic files make the internal
-responsibilities easier to scan while preserving that one package boundary.
+`@kanbien/platform-contracts/frontend` entry owns [browser registrations](src/frontend-app.guide.md).
+`@kanbien/platform-contracts/frontend-performance` separately exposes the
+[shared measurement contracts](src/README.md#frontend-performance--shared-measurement-contracts).
+The root `src/index.ts` barrel still re-exports the approved server contracts
+below; its topic files do not each create another public subpath.
 The [local source map](src/README.md) explains why those responsibilities stay
 separate.
 
@@ -57,6 +58,28 @@ validation after that; and the public barrel last. Internal topic files may use
 local relative imports or public `@kanbien/core` exports only.
 
 ## Operational Nomenclature
+
+### Shared frontend speed measurements
+
+An action taking 401ms exceeds the shared 400ms maximum even if a previous version
+took longer. Conversely, an improvement is not established merely because one
+sample was faster. The frontend-performance entry separates these questions:
+it supplies the 200/400ms action and 1000/2000ms page budgets, closed measurement
+formats, input validation and safe failure records. Remote server completion is
+recorded separately and has no invented action-speed deadline.
+
+Validators return a checked, frozen copy or a failed `Result`; callers must
+handle that failure before using a measurement. They neither read clocks nor
+collect browser events, save reports, compute statistics or send diagnostics.
+The initial report/comparison format is deliberately provisional: comparisons
+remain inconclusive until a later evidence-backed policy is implemented.
+
+Use the [source guide](src/README.md#frontend-performance--shared-measurement-contracts)
+for examples, exported names and the difference between shape checking and
+collector-owned statistics. Module diagnostic JSON is available at
+`@kanbien/platform-contracts/frontend-performance/diagnostics.v1.json`, derived
+from the same definitions retained in the package's aggregate catalogue.
+This does not change saved design-system settings or make existing pages faster.
 
 ### Diagnostic context supplied once by its owner
 

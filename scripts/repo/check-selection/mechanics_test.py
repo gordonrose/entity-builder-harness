@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.mechanics
-#   version: 20
+#   version: 22
 #   status: active
 #   created_on: "2026-10-29"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -2173,15 +2173,54 @@ used_by:
         self.assertIn('changed-input-uncovered', self.codes(self.run_plan(paths=[path])))
 
 
+    def test_assistant_instructions_are_prose_without_exempting_executable_inputs(self):
+        paths = ['.github/copilot-instructions.md', '.cursor/rules/llm-workbench.mdc',
+                 '.cursor/rules/project-guidance.mdc']
+        for path in paths:
+            artifact = self.root / path
+            artifact.parent.mkdir(parents=True, exist_ok=True)
+            artifact.write_text('Follow AGENTS.md.\n')
+        for boundary in ('commit', 'integration'):
+            with self.subTest(boundary=boundary):
+                report = self.run_plan(paths=paths, boundary=boundary)
+                self.assertEqual(report['verdict'], 'planned', report['findings'])
+                self.assertEqual({item['path'] for item in report['non_applicable']}, set(paths))
+                self.assertEqual(report['checks'], [])
+        for other in ('.github/copilot-instructions.py', '.github/workflows/check.yml',
+                      '.github/other.md', '.cursor/rules/check.py', '.cursor/rules/check.mdc.py',
+                      '.cursor/rules/nested/check.mdc', '.cursor/rules/.mdc', '.cursor/settings.json'):
+            with self.subTest(path=other):
+                self.assertIn('changed-input-uncovered', self.codes(self.run_plan(paths=[other])))
+        self.assertFalse(selection.governance_prose(self.root, '.cursor/rules/../outside.mdc'))
+        for path in paths[:2]:
+            for kind in ('schema', 'contract', 'deployment-contract', 'configuration', 'script', 'gate'):
+                with self.subTest(path=path, kind=kind):
+                    (self.root / path).write_text(f'<!-- agentic-artifact:\nid: fixture.authoritative\nkind: {kind}\n-->\n')
+                    self.assertIn('changed-input-uncovered', self.codes(self.run_plan(paths=[path])))
+            (self.root / path).write_text('Follow AGENTS.md.\n')
+        self.catalog['repository_inputs'] = [{'inputs': paths, 'checks': ['local']}]
+        self.save()
+        report = self.run_plan(paths=paths)
+        self.assertFalse(report['findings'], report['findings'])
+        self.assertEqual([item['check_id'] for item in report['checks']], ['local'])
+        self.assertEqual(report['non_applicable'], [])
+
+
     def test_effect_changes_and_wrong_stage_never_execute(self):
         self.catalog['checks']['local']['effects'] = ['network']; self.save()
         self.assertIn('check-effects-mismatch', self.codes(self.run_plan(execute=True)))
-        self.catalog['checks']['local']['effects'] = ['aws-mutation']
-        self.check_script('local', ['aws-mutation'], 'echo forbidden >> operations\n'); self.save()
-        self.assertIn('local-check-effects-forbidden', self.codes(self.run_plan(execute=True)))
+        for effect in ('network', 'aws-mutation'):
+            self.catalog['checks']['local']['effects'] = [effect]
+            self.check_script('local', [effect], 'echo forbidden >> operations\n'); self.save()
+            self.assertIn('local-check-effects-forbidden', self.codes(self.run_plan(execute=True)))
         self.assertFalse((self.root / 'operations').exists())
         self.catalog['checks']['local']['stage'] = 'deploy'; self.catalog['checks']['local']['evidence_class'] = 'live'; self.save()
         self.assertIn('requirement-proof-stage-invalid', self.codes(self.run_plan(execute=True)))
+        self.catalog['checks']['local'].update(stage='local', evidence_class='local-runtime', effects=['writes-files', 'loopback-network'])
+        self.check_script('local', ['writes-files', 'loopback-network'], 'echo loopback >> operations\n'); self.save()
+        report = self.run_plan(execute=True)
+        self.assertEqual(report['verdict'], 'passed', report['findings'])
+        self.assertEqual((self.root / 'operations').read_text(), 'loopback\n')
 
 
     def test_package_and_live_checks_stay_deferred_then_block_their_stage(self):

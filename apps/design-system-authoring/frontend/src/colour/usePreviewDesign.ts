@@ -1,6 +1,6 @@
 import {createContext,createElement,useContext,useMemo,useState,type ReactNode} from 'react';
 import {DesignSettingsScope,useDesignRegistry,type DesignSettings} from '@kanbien/design-system';
-import {isDesignId,useCatalogueDefaultDesign} from '@kanbien/design-catalogue';
+import {isDesignId,useCatalogueDefaultDesign} from '@kanbien/design-catalogue/selection';
 import {browserSession,selectedSessionDesign,selectSessionDesign} from '../colour-session';
 
 /** Registry is injected by the catalogue product; no private product imports. */

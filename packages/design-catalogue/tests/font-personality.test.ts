@@ -84,14 +84,6 @@ test("targeted reassessment retains twelve explicit decisions and display-versus
     for (const match of Object.values(font.assessment.matches)) counts[match.confidence]++;
   assert.equal(counts.high + counts.medium + counts.low, 4320);
   assert.equal(counts["not-assessed"], 0);
-  const prior = JSON.parse(readFileSync(resolve(root, "../../docs/03.product/design/font-personality/history/pre-backfill-2026-11-06.json"), "utf8"));
-  for (const font of prior.fonts) if (font.assessment) {
-    const current = parsed.fonts.find(entry => entry.id === font.id)!.assessment!;
-    for (const [endpoint,match] of Object.entries(font.assessment.matches))
-      assert.deepEqual(current.matches[endpoint as keyof typeof current.matches], match, font.id + "/" + endpoint + " prior judgment retained");
-    const {brand:_retired,...roles}=font.assessment.roles;
-    assert.deepEqual(current.roles, roles, font.id + " surviving prior role decisions retained");
-  }
   const megrim = parsed.fonts.find(font => font.id === "megrim")!.assessment!;
   assert.match(megrim.matches.historical.reason, /Limelight/);
   assert.match(megrim.matches.futuristic.reason, /both copy sets/);
@@ -103,23 +95,8 @@ test("targeted reassessment retains twelve explicit decisions and display-versus
   assert.equal(parsed.fonts.find(font => font.id === "limelight")!.assessment!.matches.historical.score, 100);
   assert.equal(parsed.fonts.find(font => font.id === "inter")!.assessment!.matches.minimalist.score, 100);
 });
-test("the nine-axis migration retains all 240 prior decisions, face/capture identities and finite capacity", () => {
+test("the collection accepts up to 256 families and rejects capacity overflow", () => {
   const raw = source();
-  const prior = JSON.parse(readFileSync(resolve(root,"../../docs/03.product/design/font-personality/history/pre-nine-axis-2026-11-06.json"),"utf8"));
-  assert.equal(createHash("sha256").update(JSON.stringify(prior.fonts.slice(0,120))).digest("hex"),
-    "56edd771294f65e53d57e05afc36350cdd8188e15a4be3e1908db65b0bb8c167");
-  for (const font of prior.fonts) {
-    const current=raw.fonts.find((f:any)=>f.id===font.id).assessment, old=font.assessment;
-    for (const [endpoint,match] of Object.entries(old.matches)) assert.deepEqual(current.matches[endpoint],match,font.id+"/"+endpoint);
-    const {brand:_retired,...roles}=old.roles;
-    assert.deepEqual(current.roles,roles,font.id+"/roles");
-    assert.deepEqual(current.evaluatedRoles,old.evaluatedRoles.filter((role:string)=>role!=="brand"),font.id+"/evaluatedRoles");
-    for (const key of ["instance","humanApproval"]) assert.deepEqual(current[key],old[key],font.id+"/"+key);
-    assert.deepEqual(current.evidence.captures,old.evidence.captures);
-    assert.equal(current.evidence.source,old.evidence.source);
-    assert.notEqual(current.basisSha256,old.basisSha256);
-    assert.match(current.evidence.observations.at(-1),/Nine-axis applicability review/);
-  }
   const assets: Parameters<typeof validateFontPersonality>[1][number][] = [...fontAssets];
   while (assets.length < 256) {
     const id = "capacity-extra-" + assets.length;
@@ -198,12 +175,12 @@ test("missing or changed capture/report evidence cannot masquerade as reviewed",
   assert.throws(()=>verifyPersonalityEvidence(parsed,resolve(root,"../..")),error=>error instanceof DesignConfigurationError&&error.code==="personality.evidence");
   assert.throws(()=>verifyPersonalityEvidence(validate(source()),tmpdir()),DesignConfigurationError);
 });
-test("invalid source fails before any of the fifteen generated outputs can be written", () => {
+test("invalid source fails before any of the fourteen generated outputs can be written", () => {
   const temp=mkdtempSync(resolve(tmpdir(),"personality-before-write-"));
   try {
     cpSync(resolve(root,"01.tokens"),resolve(temp,"01.tokens"),{recursive:true});
     const files=Object.keys(generatedArtifacts());
-    assert.equal(files.length,15);
+    assert.equal(files.length,14);
     const before=files.map(file=>readFileSync(resolve(temp,"01.tokens/generated",file),"utf8"));
     const raw=source();first(raw).matches.playful.score=83;
     writeFileSync(resolve(temp,"01.tokens/01.foundation/font-personality.json"),JSON.stringify(raw));

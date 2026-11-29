@@ -5,10 +5,32 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {resolveRuntimeColours,contrastRatio,colourRoles,type ColourRole,type HexColour} from '../colour/index.js';
 import {ColourScope} from '../04.providers/ColourScope.js';
 import {resolveActionInteraction, actionProcessingTypes} from '../index.js';
-import {ActionsScope, Button, IconButton, Link, defaultActionPolicy, actionHoverTypes, validateActions, actionVariables, compileActions, LayoutInputError} from '../index.js';
+import {ActionsScope, ActionTarget, Button, IconButton, Link, defaultActionPolicy, actionHoverTypes, validateActions, actionVariables, compileActions, LayoutInputError} from '../index.js';
 import {actionFocusGeometry,actionFocusVariables} from '../action-policy.js';
 import {actionVariables as contractActionVariables,compileActions as contractCompileActions} from '@kanbien/design-system-contracts/design/actions';
 import {actionStyles,actionStyleSchema} from '@kanbien/design-system-contracts/design/action-styles';
+
+test('action targets preserve child controls and can attach to their existing container',()=>{
+ let calls=0;
+ const html=renderToStaticMarkup(<ActionTarget label="Inspect disabled field" onActivate={()=>calls++}><input disabled defaultValue="Unchanged"/></ActionTarget>);
+ assert.match(html,/<div class="ds-action-target__content"><input/);
+ assert.doesNotMatch(html,/inert|aria-hidden/);
+ assert.match(html,/<button[^>]*aria-label="Inspect disabled field"[^>]*type="button"/);
+ assert.doesNotMatch(html,/<button[^>]*>[\s\S]*<input/);
+ assert.equal(calls,0);
+ const container=renderToStaticMarkup(<ActionTarget asChild label="Edit sample" onActivate={()=>{}}><section className="sample"><h2>Sample</h2><input defaultValue="Editable"/></section></ActionTarget>);
+ assert.match(container,/^<section class="sample ds-action-target">/);
+ assert.match(container,/<input value="Editable"/);
+ assert.doesNotMatch(container,/<button[^>]*>[\s\S]*<input/);
+ for(const child of ['text',<></>])assert.throws(()=>renderToStaticMarkup(<ActionTarget asChild label="Safe" onActivate={()=>{}}>{child}</ActionTarget>),error=>error instanceof LayoutInputError&&error.message==='actions.props');
+ const disabled=renderToStaticMarkup(<ActionTarget disabled label="Unavailable action" onActivate={()=>calls++}><span>Sample</span></ActionTarget>);
+ assert.match(disabled,/<button[^>]*disabled=""/);
+ for(const label of ['', ' ',null,42])assert.throws(()=>renderToStaticMarkup(<ActionTarget label={label as string} onActivate={()=>{}}>Sample</ActionTarget>),error=>error instanceof LayoutInputError&&error.message==='actions.label');
+ assert.throws(()=>renderToStaticMarkup(<ActionTarget label="Safe" onActivate={null as any}>Sample</ActionTarget>),error=>error instanceof LayoutInputError&&error.message==='actions.props');
+ assert.throws(()=>renderToStaticMarkup(<ActionTarget label="Safe" onActivate={()=>{}}>{null}</ActionTarget>),error=>error instanceof LayoutInputError&&error.message==='actions.props');
+ assert.match(renderToStaticMarkup(<ActionTarget label="Safe" onActivate={()=>{}} {...({type:'submit'} as any)}>Sample</ActionTarget>),/type="button"/);
+ assert.throws(()=>renderToStaticMarkup(<ActionTarget label="Safe" onActivate={()=>{}} {...({style:{color:'PRIVATE_CANARY'}} as any)}>Sample</ActionTarget>),error=>error instanceof LayoutInputError&&error.message==='actions.props');
+});
 
 test('the action renderer consumes the versioned fixed construction with policy token references',()=>{
   assert.equal(actionStyleSchema,'kanbien.action-construction/v1');

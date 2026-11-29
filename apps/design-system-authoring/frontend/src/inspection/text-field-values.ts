@@ -1,8 +1,28 @@
 import {defaultFieldLabelColumnWidth,resolveFieldAppearance,fieldVariables,fieldColourRequest,resolveFieldColours,defaultTextFieldAppearance,fieldMotionEffectsOf,type FieldPolicy,type FieldState} from '@kanbien/design-system';
 import type {ColourRole,HexColour} from '@kanbien/design-system/colour';
 import {formatFieldMotion,readTextFieldPath,textFieldDeclarationValue,textFieldColourParts,type TextFieldDeclaration} from './text-field-declarations';
+import {textFieldSurfaceConstruction} from '@kanbien/design-system-contracts/design/text-field';
 
-export interface TextFieldValue {readonly property:string;readonly label:string;readonly configured:string;readonly value:string;readonly source:string}
+export interface TextFieldValue {readonly property:string;readonly label:string;readonly configured:string;readonly value:string;readonly source:string;readonly target:string}
+/** These are the same immutable declarations used to generate the surface CSS. */
+export function describeTextFieldConstruction(){
+ const {part,selector,source,declarations}=textFieldSurfaceConstruction;
+ return declarations.map(declaration=>({...declaration,target:part,selector,source,locked:true as const}));
+}
+function declarationTarget({path,part}:TextFieldDeclaration):string{
+ const key=path[1];
+ if(part)return {surface:'Control surface',text:'Entered text',border:'Control border',placeholder:'Placeholder',label:'Label',helper:'Helper text',error:'Error text',focusRing:'Focus indicator',indicator:'Selection indicator',innerRing:'Inner ring',chevron:'Dropdown indicator'}[part];
+ if(path[0]==='motion')return {control:'Control',label:'Label',helper:'Helper text',error:'Error text'}[key as 'control'|'label'|'helper'|'error'];
+ if(path[0]==='sizes'){
+  const targets:Readonly<Record<string,string>>={controlText:'Entered text',label:'Label',placeholder:'Placeholder',helper:'Helper text',error:'Error text',gap:'Field layout'};
+  return targets[key!]??'Control';
+ }
+ if(['labelPlacement','floatingLabel','floatingLabelDuration','floatingLabelScale','disappearingLabel'].includes(path[0]!))return 'Label';
+ if(path[0]==='labelColumnWidth'||path[0]==='text'&&key==='width')return 'Field layout';
+ if(path[0]==='text'&&key==='labelPlacement')return 'Label';
+ if(path[0]==='text'&&key==='construction')return 'Field construction';
+ return 'Control';
+}
 /** Read-only projection of the same shared resolver used by the field, never saved values. */
 export function describeTextFieldValues(policy:FieldPolicy,roles:Readonly<Record<ColourRole,HexColour>>,receiver:string,declarations:readonly TextFieldDeclaration[]):readonly TextFieldValue[]{
  const effective=resolveFieldAppearance(policy,'text'),variables=fieldVariables(policy,'text');
@@ -39,6 +59,6 @@ export function describeTextFieldValues(policy:FieldPolicy,roles:Readonly<Record
     if(raw===undefined&&effective.text?.labelPlacement!==undefined)source=origin(['text','labelPlacement'])+' (construction label fallback)';
    }
   }
-  return {property:declaration.property,label:declaration.label,configured:textFieldDeclarationValue(policy,declaration),value,source};
+  return {property:declaration.property,label:declaration.label,configured:textFieldDeclarationValue(policy,declaration),value,source,target:declarationTarget(declaration)};
  });
 }

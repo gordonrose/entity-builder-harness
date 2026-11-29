@@ -4,7 +4,7 @@ id: product.design.tokens.schema.readme
 version: 2
 status: active
 created_on: "2026-11-02"
-updated_on: "2026-11-07"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: packages.design-catalogue
 disciplines: [frontend, architecture]
@@ -153,9 +153,14 @@ failure, invalid contents, stale output and output-write failure. It emits:
 - `font-faces.css`, `font-assets.ts` and `font-licenses.txt` with verified bundled
   face declarations, inspection metadata and original notices.
 - `brand-profiles.ts` with reviewed profile summaries and approved selection tuples.
-- `token-docs.json` with resolved values and shared/override/builder provenance.
 
-The docs schema is now kanbien.resolved-design/v7, including typographyVersion 4,
+Tests inspect resolved values and shared/override/builder provenance through
+`generatedTokenDocumentation()` in `02.resolvers/buildTokens.ts`. This returns
+reference data in memory; it is not written to `generated/token-docs.json` or
+loaded by application pages. `generatedArtifacts()` returns only the fourteen
+persisted files, which remain covered by the byte-for-byte freshness check.
+
+The reference schema is kanbien.resolved-design/v7, including typographyVersion 4,
 fontProfiles, fontAssets, catalogue, presets, brandProfiles, compact brandVariants and factored brandRules. Variables include both subsets in each design scope. Existing layout
 source formats, design IDs and layout resolver results remain unchanged.
 

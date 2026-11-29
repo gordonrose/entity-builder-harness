@@ -27,7 +27,1122 @@ estimated_chat_cost_basis: unavailable; set CHAT_COST_PROFILE or CHAT_COST_PRICI
 
 Analyse the Kanbien design system and plan scalable CSS and JavaScript design-system harness work
 
+retain: yes
+
+## Current Plans
+
+### Commit and local-main promotion request — 2026-11-29
+
+User approved the narrow coverage repair. Extend only `checks.yml`: bind the
+two paths to the existing `harness-header-regression` input/selection owner.
+Mandatory staged header/process gates still inspect the real edited files.
+This does not claim automated semantic proof of instruction text: source review
+confirms the schema edit changes field-guide wording only and the entity step
+applies existing frontend guidance only when UI work is separately selected.
+No new source file, command, checker, review requirement or general permission
+is introduced. Existing successful checks can be reused only with matching
+inputs; the new header input binding must be verified before commit.
+
+User now approves committing the accumulated work and merging to local main;
+no push is approved. Active HEAD is 037d4593910ad9818d858df194976f1920034f42.
+Local main is 2220763a, already contained in this branch (26 ahead, zero behind),
+and the root main checkout is clean. The existing 164-path staged candidate,
+font-history cleanup, token-reference cleanup and private recovery JSON remain
+preserved; nothing has been committed or merged by this request yet.
+Planning-only selector reconfirmed `changed-input-uncovered` for
+`.agentic/01.harness/artifact-metadata/schema.v3.yml` and
+`docs/03.product/rule-packs/apps/create-entity.yml`; report:
+`/tmp/kanbien-current-commit-coverage.json`. The earlier exclusion cannot bypass
+their consumed-input staging requirement. Stop for the required governance
+decision before changing coverage; no tests were rerun. Private recovery files
+must remain outside the commit and be preserved before the clean-tree merge gate.
+
+### Remove the generated token reference JSON — 2026-11-29
+
+User approved removing the tracked `01.tokens/generated/token-docs.json` and
+updating generation/tests, without changing CSS, TypeScript or saved settings.
+Owner: `packages/design-catalogue/02.resolvers/buildTokens.ts`. Separate its
+in-memory reference data from persisted artifacts; retain all existing validation,
+atomic writes and `output.stale`/source/write diagnostic meanings. Consumers:
+typography, brand-profile, retirement and artifact-list/count tests plus the
+schema README. No application reader or public package API consumes this JSON.
+Self-review must confirm all 14 retained outputs are byte-identical and tests
+still reject stale output, invalid sources and missing required values. Reuse
+the registered catalogue check's focused commands; budget five minutes for
+affected tests and freshness proof, no browsers/deployment/database operations.
+Existing staged changes remain untouched. No new script or check is needed.
+
+Consolidated self-review: the shared resolver still validates the same inputs
+before returning artifacts or in-memory documentation. No new diagnostic
+predicate, error code or application export is introduced. Artifact-name loops
+and counts now cover fourteen files; reference consumers retain their schema,
+value, profile, provenance and size assertions. The generation test explicitly
+rejects including or recreating `token-docs.json`. Related README/guide counts
+are reconciled, while historical source material remains historical. Freshness
+verification passed with zero updates and no retained generated file changed.
+Type review caught the deliberately malformed fixture's now-typed mutation and
+the earlier pairing-count union inference; both keep the original assertions.
+
+Result: deleted the 4,494,228-byte / 113,324-line JSON (recoverable in Git).
+All 73 tests in the eight affected generator/reference test files passed in
+267.35 seconds, within the five-minute verification budget. Catalogue typecheck
+passed; `tokens:check` passed with zero updates; `git diff --check` passed.
+Logs: `/tmp/kanbien-token-docs-removal-tests.log` and
+`/tmp/kanbien-token-docs-removal-types-final.log`. No other generated output
+differs. No script files or recurring checks/reviews were added, removed or
+rescheduled; the existing catalogue check retains its meaningful assertions.
+README source/reading review confirms saved versus in-memory outputs are clear.
+The cleanup remains unstaged, preserving the existing 164-file staged candidate.
+No commit, browser suite, deployment, database or saved-setting operation ran.
+
+- [Remove duplicate font-history snapshots](plans/font-history-removal/README.md)
+  — user-selected cleanup before resuming the pending commit. Delete only old
+  committed snapshots, retain current evidence and validation, preserve staging.
+
+- [Fast pages and responsive controls](plans/frontend-performance/README.md) —
+  one current implementation plan. The user retired the planning layer and
+  story/task document hierarchy on 2026-11-29 and authorised completion through
+  the permanent 5194 preview. Earlier entries below retain historical decisions;
+  references to retired child documents are historical, not current instructions.
+
+## 2026-11-29 — Simplified plan and complete frontend delivery
+
+Authority: remove this conversation's planning/story/task harness and complete
+the existing frontend performance work through http://127.0.0.1:5194/.
+Preserve saved/published settings, unrelated work and commit history. No new Git
+commit or provider operation is requested. The earlier two-hour slice is history,
+not the completion boundary of this new request.
+
+Removed 29 uncommitted planning documents after preserving an archive at
+`/tmp/kanbien-retired-planning.j2onBg/planning-before-removal.tar.gz`.
+Removed active layer/router/taxonomy references; retained domain execution,
+diagnostic, performance and scope-control owners. The single implementation plan
+replaces the child documents; no replacement planning framework is introduced.
+
+Verified backup before any restart:
+`/home/owner/.local/state/kanbien/design-authoring/backups/before-frontend-completion-2026-11-29T12-04-27-699Z.dump`.
+`pg_restore --list` includes table data. Saved Design One was revision 1 with
+settings SHA-256 `da9361f5dcfb5f9d21175257f358f70951262193500afd097e436c89368afe96`.
+Read-only API evidence and backup contain no new saved configuration.
+
+The permanent service is the recorded chat-owned unit. It runs as owner and
+retains PostgreSQL independently. Restart requires interactive administrator
+authentication: sudo and systemctl --no-ask-password both refused. Continue all
+independent implementation/proof first; request only the concrete service restart
+once the prepared build is ready. Do not substitute a temporary URL as completion.
+
+Completion: the user performed the authenticated restarts. The permanent unit
+is active, serves prepared builds on5194/5196, and5194 HTML/API/context/report
+all respond. Actual browser visits measured root1659ms, Forms880ms,
+Navigation819ms and Surfaces847ms at the harness boundary. Recorder samples,
+whose endpoint includes drawing, are retained in the current implementation
+plan: all exercised pages below2s and actions below400ms, not every stricter
+target. CSS padding changed14px→8px immediately. Region acknowledgement/reload
+and shell theme/typed-note preservation pass without browser errors or business
+data writes. Saved revision1 and SHA-256 above remain unchanged after restart.
+
+Removed the heavy repeated frame bootstrap, deferred optional typography
+calibration CSS/legacy export defaults, connected page/frame readiness and
+published consumer callbacks, and reused one checked browser loopback transport.
+Built source/HTML/output binding remains enforced. A real cross-page recording
+collision was found and repaired: context IDs now bind the entire measurement
+context rather than restarting catalogue-1 for each page. The focused regression
+passes; the final live collector reports zero rejected batches.
+
+Both product builds pass. Existing registered design-ownership,
+frontend-performance-local and frontend-performance-output pass with zero
+findings (28.86s command execution;60.01s total), recorded in
+`.cache/test-runs/20261129T124032Z-1a1f69e31ffe4e40a169af1ed9e8d70f/report.json`.
+Source-matched diagnostic review passes with zero findings; partial review stays
+partial rather than claiming universal diagnostic adoption. Test infrastructure
+excluded by the existing discovery rules is not registered as production source.
+The superseded product-private transport was removed in favor of its public
+shared owner. No new checker/template/planning engine was added.
+
+Real reports are retained in `.cache/frontend-performance/2026-11-29-final/`.
+The permanent report contains8documents/5contexts and29dropped/unattributed
+observations; comparison remains explicitly inconclusive rather than hiding loss.
+The absent original Windows baseline remains absent. Consumer failure for an
+unpublished version is truthful; success was proven using intercepted fixture
+data, never Publish. Reports and comparison are usable, but these observations
+do not qualify every scenario or prove a historical performance improvement.
+No broad browser suite, AWS/deployment or database test suite was run. No commit,
+push, branch operation, saved/published setting change or database replacement.
+
+### User-approved commit — 2026-11-29
+
+User: “good work. let's commit this.” Commit the accumulated chat-owned frontend
+delivery and supporting process changes. Exclude both private recovered Design
+One JSON files. Also leave metadata schema.v3.yml wording and the create-entity
+rule-pack guidance unstaged: preparation found no registered check coverage for
+those two paths; neither is needed by this running frontend. Do not expand the
+harness to admit them during this checkpoint. No push or publication authority.
+
+Script-admission confirmation for the completed output increment: product
+frontend performance owns `build-output.mjs` (helper) and `check-output.sh`
+(read-only wrapper). The existing report router directly consumes the helper;
+the existing selector consumes the fixed wrapper. Named risk: static imports
+and deferred assets must be counted separately, confined to the prepared build,
+without duplicate counting or accidental compilation/browser work. The helper
+extends the existing report capability; no other output-size owner existed.
+Inputs are the prepared manifest/assets, CLI/helper, Node runtime and declared
+limits. Changed inputs/runtime invalidate proof. Local/integration proof uses
+existing command fixtures; direct `output --directory ...` remains available.
+Effects are read-only output inspection; wrapper runtime was0.704s. Expanded
+smoke membership covers the actual coordinator, checked frame messages, shared
+transport and built Vite binding alongside existing HTTP/CLI fixtures. Its
+actual effects remain temporary files and numeric-loopback connections only;
+no browser, AWS, database or external destination. Actual serial run22.238s,
+within the existing60s budget. No new framework or general network permission.
+
+Creation-size provenance: the implementing agent confirms `report.mjs` was
+already present at the start of final delivery, with an approximately43-code-line
+router; output inspection was a later ordinary addition. Its current56code lines
+do not represent a new over-limit creation. The previously approved reader90/
+test160 limits cover their current37/157code lines. New helper22/wrapper4 do not
+cross the creation threshold. No cosmetic splitting or new size-checker added.
+
+Bounded admission review: Senior Prompt Engineer
+(`harness.agents.senior-prompt-engineer`), review mode, pass_with_notes after
+the two documentary confirmations above. Script-admissionv4,
+run-agent-reviewv2 and agent-contractsv1 govern this review. No code/effect/
+selection breach found. Scores: hierarchy4, deterministic boundary5, drift4,
+context budget4, human learnability4, testability5. First pass took about4min
+against the1min aim; only documentary resolution was then revisited. Creation
+provenance relies on the implementer's explicit confirmation; reports remain
+provisional. No further delegation, source changes or repeated suites.
+Final reviewed SHA-256s (first nine under scripts/03.product/frontend/performance):
+
+```text
+build-output.mjs 95ffd04f6f58111c4dbeff4daea291c8de826cba70626a2fed41f1dc4d59bbc4
+check-output.sh 58b8ba62bba91c8e32238527f86139514f38b88c77b05ca800e24790aac01863
+command.test.mjs 98da331103edfbaf3907861ecf86dce9e7d0dcc066b84394dba78747d0d08680
+format-report.mjs ee049cc2573a65593aa5d24f800c53bc9a02948fb8a5a3630e8b5915760f36e7
+report-files.mjs 55c30e7f056dd562022dedeb0317ff66340938a0cd17b2b072fe86f3a19e946c
+report-input.mjs 6f14e80204249f7ddb9da0f65cd37816b257d71266e66b6d72b9ac4296c7296e
+report.mjs 2fb624f043201425d1b8d4aa04e0b2bcf99a95af7b4b931931f2758c9203f127
+script.sh 46c73685ed96b286ea78758f342796ffb8444762094b65f3af7e136a13c1fa3d
+smoke-test.sh 5896467ab7108ed1496ab8f8ecb0d83ff18952ee1f276e8e6b40cdfef786ec66
+scripts/repo/check-selection/checks.yml 943b5d7d9d2c59d4eb051ea05bf28bd75a158f4c9d51b52ac5956faee7425326
+package.json 3e5cec5fc7638787aa0d5e2d264f168ec527c56e124d8d339e7326e606244203
+```
+
+Commit preparation updated lifecycle dates only in seven reviewed source files.
+The existing diagnostic ledger now binds those prepared bytes; semantic review
+and behavioral proof are retained unchanged. The eleven admission identities
+above were checked after those metadata writes and remain the final candidate.
+
+Final commit gate stopped before creating a commit. Its exact two findings are
+`selected-input-not-staged` for `.agentic/01.harness/artifact-metadata/schema.v3.yml`
+and `docs/03.product/rule-packs/apps/create-entity.yml`. Those excluded changes
+are consumed by the selected dependency closure, so narrowing task staging does
+not remove the requirement. Including them previously produced
+`changed-input-uncovered` because neither has registered coverage. Both files
+are preserved,164reviewed files remain staged, private recovery data remains
+untracked, and no commit/push occurred. Do not bypass the gate or hide changes
+in stash; request the governance decision required by AGENTS.md. Exact terminal
+evidence is `/tmp/kanbien-commit-gate.log`. No runtime or browser-test failure is
+claimed by this coverage/preparation blocker.
+
+Context carry-forward: current plan/results and the exact selected verification
+report remain authoritative. Saved revision1/digest are unchanged, permanent
+5194is active, and private reports/backups remain outside this commit. Prior
+session history is preserved. Existing ADR0034 owns browser/catalogue/product
+separation; this checkpoint adds no replacement architecture decision.
+
+### Font snapshot cleanup — 2026-11-29
+
+User selected this cleanup first, before resolving the pending commit:
+remove duplicate font-personality history snapshots because Git retains them.
+The [removal record](plans/font-history-removal/README.md) inventories the scope
+and proof. Deleted24committed files (6JSON/18PNG;15,362,344bytes); verified all
+original blobs at1f77d2397f4bac06b3089aff35bb513e9d82d8b3. Removed the obsolete
+archive projection helper and historical-parity assertions, retaining current
+validation and small rejected-old-format cases without a Git dependency in tests.
+Updated245assessment/index reports' archive links and current recovery guidance;
+current ratings, captures, assets and generated tokens are unchanged. The README
+skill kept the index correction scoped and source-backed.
+
+Token freshness passes (0outputs updated); path retirement has no active old
+references; metadata and whitespace pass. Initial tests41/47pass; six targeted
+cases pass after using the correct catalogue JSX configuration and correcting
+two replacement-fixture assumptions. Reused the41unchanged passing cases rather
+than repeating the full119s run. Exact logs: /tmp/kanbien-font-history-tests.log,
+/tmp/kanbien-font-history-recheck.log, /tmp/kanbien-font-history-tokens.log and
+/tmp/kanbien-font-history-migration-check.log. No runtime, browser, AWS, database
+or saved-design changes. Existing164-file staging remains untouched; cleanup is
+not staged/committed and does not resolve the earlier commit-gate blocker.
+
 ## Session Log
+
+- Nov28 planning-depth trial, started 23:13:08 UTC: user approved the four
+  existing planning-document corrections and proof. Scope: plan-goal workflow,
+  task/story/goal templates and this result record; no new tool or runtime work.
+  Whole-task estimate 8–12 minutes (source/required context 3–4, editing 2–3,
+  review/checks 2–3, handoff 1–2), including the already elapsed preparation.
+  Reuse existing prerequisite/scope rules; change only next-task planning depth
+  and delivery-result recording. Proving checks: independent scenario/source
+  review, existing path-selected obligations, metadata/links and whitespace.
+  Document-only: imports/builds/target facts are not applicable. No application,
+  database, deployment, saved-data, installation or commit actions.
+  Result recorded 2026-11-28 23:18:09 UTC: the four documents now explicitly
+  allow later required Phase 1 task outlines and record complete elapsed time,
+  repairs, repeated verification and corrective user interventions. Only these
+  four documents and this log changed in the increment; net 34 planning-document
+  lines added. Script files added/removed/moved/modified: 0. No new recurring
+  check or review schedule; result recording extends the existing handoff.
+  Headers passed for four artifacts; 39 relative links/anchors and whitespace
+  passed. One independent read-only review found no material contradiction.
+  Five interpretation cases passed: declared dependency versus installed tool;
+  complete estimate versus tests-only cost; missing prerequisites versus guessed
+  edits; optional cleanup versus Phase 2; required gates versus an overrun.
+  These five safeguards already existed: this replay does not prove the edits
+  prevent the historical failures. The changed default additionally allows an
+  unselected later task to remain an outline even when some inputs are known.
+  Existing selection ran once in 23.921 seconds with no findings and no suites
+  executed. Its stdout retained bootstrap/portability regressions as pending
+  integration obligations and repository-contracts as explicit-only; no full
+  integration/commit proof is claimed. The private latest-report file described
+  an older run and was not used as this trial's evidence.
+  Observed elapsed interval starts at 23:13:08 UTC above; no waiting exclusion.
+  Corrective user interventions: 0; functional repairs/scope expansion: 0.
+  Two avoidable read attempts (oversized output and an absent README lookup)
+  were corrected in scope; no verification suite was repeatedly executed.
+  Parent accepted the bounded document change, not a delivery-speed or autonomous
+  reliability claim. No comparable delivery baseline exists for this increment.
+  Non-blocking follow-up, awaiting approval: reconcile T2's historical phrase
+  “no new dependency” with T4's accurate declaration-only repair record; no
+  installation/version change occurred. The performance-guidance task remains
+  unexecuted. No further harness expansion is justified by this trial alone.
+
+- Nov28 bounded planning correction: removed only this chat's unused
+  `inspectPlannedWorkspaceImports` helper and its added tests. Both dependency
+  files exactly match their original indexed versions; no new checker remains.
+  Updated the existing task template, planning workflow and IMPL-05 v2 to check
+  actual consuming-package declarations, obtain existing check selection before
+  dispatch, and estimate the entire handoff rather than tests alone. Corrected
+  the affected catalogue/index status; no new jobs, scripts or recurring tests.
+  [T3](plans/frontend-performance/phase-1-current-goal/01-policy-and-contract/tasks/03-standard-and-adoption.md)
+  is refreshed against actual T2 output and one prospective selector run:
+  16.876 seconds, no findings, zero test execution; its existing classifier
+  fixture is required and has no measured runtime estimate. T3 implementation
+  remains unexecuted, with a labelled 15–25 minute whole-task estimate.
+  Scoped document metadata/links and whitespace passed; source review retained
+  pending integration/empirical work and Phase 2 boundaries. No application,
+  browser, database, AWS, installation or commit actions. No delivery speedup
+  or automatic planning enforcement is claimed. Existing selector work moves
+  earlier in planning; unchanged evidence is reused, not a new check framework.
+
+- Nov28 FP-01-T2 shared measurements and its approved focused test slice
+  implemented under the existing Contracts package. Added five TS module files,
+  public TS/JSON subpaths, safe diagnostics, generated local/aggregate catalogues
+  and connected documentation. Three existing/new test files cover runtime,
+  types and resolved browser-safe imports. Contracts type/build/runtime/boundary
+  checks passed; catalogue parity and 46 reader tests passed. Preparation found
+  a compiler-config routing gap; module checking found the test's undeclared
+  use of already-installed TypeScript. User approved both narrow declaration
+  corrections; no install/version change. Final preparation passed with no
+  findings. Module recheck retains only the unchanged product panel-browser
+  import finding; no unrelated repair or complete integration claim.
+  Verification/preparation window about10 minutes exceeded the five-minute
+  estimate. Existing passing code proof retained across declaration-only fixes.
+  The user challenged scope/time; no additional work or tests started after
+  their closure instruction. T3, connected handoff and T5 remain incomplete.
+  No UI, saved data, services, browser suites, AWS, installations or commits.
+  All launched commands finished. Details and evidence boundaries are in
+  [T4](plans/frontend-performance/phase-1-current-goal/01-policy-and-contract/tasks/04-verify-and-handoff.md#actual-result-and-parent-acceptance).
+  Script-library delta: one exporter modified; none added/removed/moved.
+
+- Nov28 approved FP-01-T1 bounded source review recorded. Confirmed Contracts
+  ownership, its separate public subpath, compiler globs and recursive runtime
+  discovery at HEAD 037d4593910ad9818d858df194976f1920034f42. Read current dirty
+  instruction inputs and preserved unrelated work. Two read-only delegated
+  reviews checked instruction/check owners and contract/diagnostic ownership;
+  parent inspected their material sources and reconciled the findings.
+  Updated six plan documents: T1 evidence, T2 module/export proposal, T3 current
+  instruction consumers, T4 supported check/preparation interfaces, story summary
+  and goal layout. T1 remains partial: exact error/report/validation decisions
+  are explicitly unresolved; no downstream implementation is declared ready.
+  New diagnostic meanings cannot reuse unrelated registration failures.
+  Existing compiler/test runners and Core diagnostic mechanisms remain owners.
+  Legacy entity-generation instruction reconciliation is a proposed Phase 2
+  follow-up, not authorisation to build generation or broaden the runtime task.
+  Final source/reading review confirmed unchanged user budgets, preserved
+  measurement-policy deferrals and no runtime-proof claims. Headers passed for
+  all six artifacts; 59 scoped link/metadata checks (6 metadata paths) and
+  whitespace checks passed. Metadata/link tools each took about 0.05 seconds;
+  investigation wall time was not separately measured against its ten-minute
+  estimate. No runtime/browser suites, selectors/preparation, dependency installs,
+  database/AWS access or commits. Script files added/removed/moved/modified 0;
+  recurring checks unchanged. Next smallest increment: close the six exact
+  report/error specification questions in T1/T2 before coding.
+
+- Nov28 approved FP-01 story/task restructuring completed. Moved the untracked
+  plans/frontend-performance/01-policy-and-contract.md into
+  plans/frontend-performance/01-policy-and-contract/README.md with the same
+  product artifact identity. Extracted six child task files: completed T0
+  investigation; planned T1 owner/prerequisite review, T2 contract definitions,
+  T3 standard/adoption, T4 focused proof/handoff and T5 later empirical policy.
+  The parent story retains acceptance/shared decisions and links task details.
+  Updated 11 incoming references across seven files, including direct links to
+  T0 from planning guidance; dated session entries remain historical evidence.
+  Old file disposition: retired in favour of the story folder, with no duplicate
+  pointer required by inspected consumers. This is an untracked document
+  relocation, not a layer/public bootstrap migration; no ADR or commit was made.
+  Preservation proof passed for acceptance, review history, T0 record, proposed
+  public definitions, provisional policy, prerequisite concerns, failure cases,
+  initial handoff and story identity (relative links normalised where moved).
+  The original source file is absent; its retained content is in the new story
+  and tasks. Active-reference search found no old filename consumers.
+  Independent read-only review found no consistency blocker. All 14 affected
+  artifact headers and 119 scoped link/metadata checks (14 metadata paths)
+  passed, along with whitespace checks. These lightweight checks and bounded
+  review stayed within the five-minute verification allowance; no runtime proof.
+  The migration helpers' commitLogs history exclusion was not relied on:
+  active plan links and metadata were inspected explicitly.
+  Initial T1–T4 handoff and required later T5 remain distinct; the existing
+  five-minute focused implementation-proof allowance is shared, not multiplied
+  by task count. T1–T5 remain planned, with missing exact-command/format evidence
+  named rather than guessed. Runtime execution was not authorised by this
+  restructure. T0's original definition version and evidence remain unchanged.
+  Growth/cost: one document moved and split into a summary plus six child files;
+  seven reference documents updated plus this log. Script files added/removed/
+  moved/modified 0; recurring checks unchanged. No browser suites, application
+  edits, saved-data access, deployment or commits. Next candidate work is T1.
+
+- Nov28 approved task-template extraction completed. Added
+  .agentic/BB.Planning/templates/task.md: one reusable assignment shape, informed
+  by the selected job definition, with actual prerequisites, authority, exact
+  work, checks, stop conditions, results and parent acceptance. Optional sections
+  cover code/configuration, investigation and target/recovery work; test-only
+  tasks use the same completion-check section. No per-job template family.
+  Simplified story.md to outcome/shared decisions, linked tasks and story-level
+  integration acceptance; passing each task alone does not complete the story.
+  Updated job-definition.md, goal-plan.md, plan-goal.md, job-catalogue.md,
+  maintain-job-catalogue.md and the planning README to remove conflicting
+  instructions about where concrete assignment details belong. New multi-task
+  stories use <goal>/<story>/README.md and child tasks/<task>.md. Existing plans
+  require approval before restructuring; FP-01 and its completed pilot history
+  were not moved or rewritten in this increment.
+  Reuse: existing placement, completion and domain execution owners retained.
+  Delegated-execution-state remains draft; no generic state machine, dispatcher,
+  registry or new metadata kind was introduced. The task records the selected
+  job version, not a copied procedure. Small-task and lightweight Phase 2 paths
+  remain available. The parent accepts evidence before dependent use and keeps
+  the story/commitLog summaries linked rather than duplicating detailed results.
+  Consolidated source review checked connected acceptance, missing prerequisites,
+  uncertain effects and optional-scope handling; independent bounded review
+  found no blocker. Final proof: metadata passed for all 8 affected artifacts;
+  165 scoped link/metadata-path checks (13 metadata paths) and whitespace passed.
+  Focused check orchestration took 0.434 seconds, within a five-minute allowance.
+  An initial tool-script syntax error ran no checks or writes; corrected once.
+  Growth/cost: one document added, seven other artifact documents updated plus
+  this log; script files added/removed/moved/modified 0. Existing task preparation
+  and parent review are reorganised, not new recurring gates or broad audits.
+  No application changes, browser suites, deployment, database access or commits.
+  Next smallest increment is applying the structure to FP-01 with preserved IDs,
+  history and links, not beginning performance runtime work.
+
+- Nov28 approved catalogue-maintenance/template/pilot increment completed.
+  Added BB.Planning/workflows/maintain-job-catalogue.md,
+  templates/job-definition.md and jobs/resolve-blocking-unknown.md. Connected
+  the existing planning README, job catalogue, plan-goal workflow and story
+  template. KNOW-06 covers maintenance itself; the catalogue now has 68 unique
+  job IDs. Other rows remain discovery summaries, not fully defined executors.
+  Existing domain workflows retain authority, checks and recovery. No new
+  metadata kind, task store, runner, dispatcher or scheduled scan was introduced.
+  Maintenance is triggered by affected owner changes, stale selected entries
+  or observed misses; optional repairs remain proposed Phase 2. Definitions
+  preserve job IDs, source/support limits and versions used by in-flight tasks.
+  Applied REQ-03 version 1 as FP-01-T0 in the existing performance story.
+  A delegated read-only review identified the sample-policy/recorder dependency
+  loop. Parent inspected the sources and edited six connected plan documents:
+  goal README, FP-01–FP-04 and implementation-review. Initial definitions and
+  focused fixtures precede exploratory observations; empirical qualification
+  then precedes formal baseline acceptance and speed-improvement claims.
+  P-02/P-03/P-06 remain open; user action/page budgets are unchanged.
+  This is a completed planning investigation, not performance implementation.
+  Consolidated review: bounded harness and plan reviewers found no material
+  blockers. Parent made task order explicit (FP-01 steps 1–7 initial handoff,
+  step 8 later qualification) and checked the insufficient-evidence case.
+  Final proof: all 13 affected artifact headers passed; 210 link/metadata-path
+  checks, including 17 metadata references, passed; 68 catalogue IDs are unique;
+  whitespace, unchanged-budget and open-evidence checks passed. The focused
+  check window was 26 seconds within the five-minute allowance. Investigation
+  time was not separately measured; no delivery-speed improvement is claimed.
+  One patch created the workflow/template but could not create the jobs folder.
+  Reconciled actual files, created only that approved directory and applied the
+  remaining job file; no uncertain operation was blindly repeated.
+  Growth/cost: 3 documents added, 10 other artifact documents updated, plus this
+  session record; script files added/removed/moved/modified 0. Recurring cost is
+  affected-entry review within existing planning/consumer review and a bounded
+  case/pilot review when strengthening a definition. No automatic gate or broad
+  audit was added. No browser tests, deployment, database or saved-design changes.
+  Lessons/evidence stay in FP-01-T0 and this log. Existing runtime work remains
+  untouched; future performance execution requires its own task authority.
+
+- Nov28 approved chat-plan placement and pilot relocation completed. New chat
+  plans use the recorded session's plans/<goal>/ folder; domain ownership remains
+  in artifact metadata. Reconciled the placement standard, migration standard and
+  workflow, chat-start guidance and BB.Planning README/workflow/goal template.
+  Added this session's current-plan index and retain: yes marker. No new session,
+  branch, commit authority or runtime execution is implied.
+  Moved all 11 untracked pilot documents from
+  .agentic/03.product/plans/implementation/frontend-performance/ to
+  commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/.
+  Old file paths are retired; no duplicate plan or compatibility pointer is
+  required by the inspected consumers. Updated the three incoming-reference
+  owners (product README, planning README and job catalogue), ten metadata
+  references and six outward relative links. Preserved sibling links, story IDs,
+  domain ownership, decisions, proposed code and dated review history. Historical
+  session entries retain their original paths. Source files were untracked, so
+  this relocation did not require a committed-path migration or a new commit.
+  No durable layer rename, public bootstrap change or ADR change was made.
+  Proof within the five-minute focused-check allowance: all 11 before/after
+  semantic hashes and artifact IDs matched after normalising only locations,
+  metadata versions and update dates; all 20 affected artifact headers passed;
+  232 scoped link/metadata-path checks (including 30 metadata paths) passed;
+  whitespace checks, retention/index checks and current-reference search passed.
+  Independent bounded review found no instruction-consistency blocker.
+  The existing migration helpers classify commitLogs as history; their output
+  was not claimed as proof of active-plan coverage. Explicit source/link
+  inspection supplies that proof for this move. Retention covers the existing
+  whole-session cleanup route, not every possible child-file deletion.
+  Growth/cost: 11 document moves, nine other artifact updates and this session
+  index/log; executable files added/changed/removed 0. No browser tests, deployment,
+  saved-design access or runtime performance claims. Unrelated changes preserved.
+  Next agreed subject: catalogue maintenance, reusable job definition and one
+  performance-plan job pilot; not performance implementation.
+
+- Phase 2 proposal, not authorised for execution: improve the existing
+  artifact-path migration classifier to distinguish active plans/current indexes
+  under commitLogs from dated history. Initial tasks: inspect its existing
+  classification owner and fixtures, define the active-plan distinction, and
+  test both active references and retained historical evidence. This is not
+  required for the completed move because explicit scoped inspection covers it;
+  retain that inspection requirement until executable coverage exists. Refresh
+  exact edits, risk and checks if the user approves; do not create a second tool.
+
+- Nov28 assistant-instruction correction completed with focused proof. The
+  existing governance_prose() now recognises canonical Copilot instructions and
+  direct nonempty Cursor .mdc rules, after the unchanged authoritative-kind and
+  safe-path guards. One existing mechanics case exercises actual plan() results
+  at commit/integration boundaries, eight executable/configuration/lookalike
+  counterexamples, unsafe traversal, both instruction formats with all six
+  authoritative kinds, and preservation of already-declared checks. Added that
+  case to the existing promotion dispatch; no new check identity. Parent source
+  review confirms public result/diagnostic shapes, gate effects and trusted reuse
+  semantics unchanged. Registered wrapper `bash scripts/repo/check-selection/
+  smoke-test.sh --unit mechanics-promotion` passed all 8 tests: 12.894 seconds
+  test time, 13.421 seconds wall time, within the 120-second focused allowance.
+  Metadata passed all 3 changed script headers; git diff --check and source-review
+  hash consistency passed. The real selector command for the two instruction
+  paths at commit boundary returned planned without findings. That is routing
+  evidence, not full affected integration; previous integration obligations
+  remain unclaimed. The existing diagnostic owner retains partial status/debt.
+  An initial whole-record ledger patch failed to match its trailing delimiter;
+  the corrected apply_patch preserved the delimiter and unrelated records.
+  Growth/cost: script files added 0, removed 0, moved 0, modified 3 (selector,
+  mechanics test, existing test dispatch). No new runner or recurring review.
+  Existing promotion/mechanics checks include one additional case when selected.
+  No repeated browser tests, application edits, deployment or saved-data changes.
+  Full integration and end-to-end delivery timing are not established here.
+  User's task model was assessed read-only: prefer bounded independently checked
+  results, actual dependency evidence, scoped context, effects/resources and
+  concise worker returns; parent accepts results and owns commitLog updates.
+  Reuse the existing draft delegated-execution-state owner and completion rules;
+  proposed next increment is task-family guidance plus a task template and story
+  links, not a new scheduler/status store or implemented dispatch engine.
+
+- Nov28 user approved the narrow assistant-instruction classification correction.
+  Scope: existing check-selector governance_prose(), disposable mechanics case,
+  existing promotion-test dispatch and this source owner's diagnostic review.
+  Canonical Copilot instructions and direct Cursor .mdc rule documents should use
+  the existing prose route; adjacent executables, nested lookalikes, unsafe paths
+  and authoritative metadata kinds must retain changed-input-uncovered unless
+  covered by ordinary checks. Already-declared checks must remain selected.
+  Completion assertion is the actual plan() result, not just the helper boolean.
+  No new check identity, source exception, application change, browser test,
+  deployment or data access. Reuse the registered mechanics-promotion wrapper;
+  focused check allowance 120 seconds. Full affected integration is a separate
+  unclaimed boundary. User's task-type/delegation proposal is read-only analysis
+  this turn; a delegated reviewer inspected existing owners without editing.
+
+- Nov28 BB.Planning first increment implemented, focused verification passed;
+  complete integration proof is not established. Added the layer README,
+  plan-goal workflow and goal/story templates; registered its exact layer ID;
+  linked AGENTS, existing placement/completion/capability guidance and the
+  Cursor/Copilot adapters. AGENTS remains 95 lines. Reconciled the capability
+  workflow's obsolete layer names and dormant router pointer with current
+  chat-start/AGENTS routing; did not activate RAG or modify the dormant router.
+  The README-writing guidance informed the source-backed examples and file map.
+  Plans remain with implementation owners; migration placement remains available.
+  Parent reviewed the connected changes and delegated review found no remaining
+  material issue in the new workflow/templates after that placement correction.
+  Performance walkthrough confirms exact edit/consumer descriptions, dated
+  context, baseline comparisons, story refresh and review history. It does not
+  close P-01 through P-07 or prove the performance implementation. Additional
+  pending start-review point: FP-01's timing/sample-policy decisions need recorder
+  observations from FP-04, which depends on FP-01. Separate the initial recording
+  contract from the later acceptance-policy freeze before dependent execution.
+  No performance runtime or saved design data was changed for this increment.
+  Focused proof: existing metadata command passed 13 header-bearing files;
+  registered wrapper `bash scripts/repo/check-selection/smoke-test.sh --unit
+  harness-governed-runner` passed, including compatible taxonomy revisions 2/3
+  and missing/unknown-source rejection before execution. This direct registered
+  wrapper result is not a trusted selector-cache receipt. Fifteen local links in
+  the four new documents resolve; shell syntax, reviewed-source hash and
+  `git diff --check` passed. Existing diagnostic owner remains explicitly partial.
+  Full path impact discovery returned `changed-input-uncovered` and a broad
+  integration list; it did not execute those checks. Narrow commit-boundary
+  discovery identifies schema.v3.yml plus .cursor/rules/llm-workbench.mdc and
+  .github/copilot-instructions.md as uncovered there. The two assistant adapters
+  are not handled as governance prose by the selector, so registration of this
+  coverage needs its owning workflow; no exception or silent bypass was added.
+  Full affected local integration remains pending, including the selected chat,
+  harness, design-system and entity-smoke checks. These were not run for this
+  conversational increment; no merge/promotion, deployment or live proof claimed.
+  Growth/cost: four documentation files added; script source added 0, removed 0,
+  moved 0, modified 2 (existing parser and runner smoke). No new runner, check
+  identity, scheduler or status store. Recurring preparation/review is now linked
+  for goals and dependent changes, scaled to the task; each dependent story must
+  reconcile actual upstream outputs before coding. Existing check timing gates
+  remain. The two-minute check allowance was not established end to end: impact
+  discovery took substantially longer than the focused metadata/link checks, and
+  no complete wall-clock delivery measurement was captured. No speedup claimed.
+  Next smallest proposed increment is the owning instruction-file coverage
+  correction; stop before expanding verification machinery without agreement.
+
+- Nov28 user approved the first BB.Planning increment: README, plan-goal workflow,
+  goal/story templates and existing layer/assistant/placement/completion links.
+  Active October31 worktree retained; write-location check returned chat-worktree.
+  Reused metadata taxonomy/checker, existing shared consumer/proof rules and
+  domain execution owners. Small plans stay in task records, domain plans stay
+  with their owners, readiness belongs to a named next story and target stage.
+  No separate runner, status store, deployment authority or RAG work is introduced.
+  Canonical README skill used for entry-page clarity. A read-only delegated review
+  checked integration and the performance-plan walkthrough; main agent owns edits.
+  Exact-name BB.Planning requires taxonomy version3. Existing script_effects()
+  pins version2, so the bounded companion edit admits known compatible2/3 only.
+  Predicate inventory: expected taxonomy ID plus supported revision yields the
+  unchanged effects list; wrong ID/unknown revision/missing source still fails
+  before child execution with the existing runner's safe metadata-read failure.
+  Existing portable fallback and runner approval semantics remain. Extend the
+  existing runner smoke for2/3 and unknown revision; reuse registered
+  harness-governed-runner-regression, not a new check. Refresh only that reviewed
+  source's diagnostic coverage and append this exact test reference.
+  Planning/check allowance: roughly15 minutes for this bounded increment, with
+  focused checks targeted below2 minutes; estimates, not delivery measurements.
+  An initial apply_patch could not create the new parent directories; explicit
+  approved mkdir succeeded, followed by apply_patch writes. No existing file was
+  lost or replaced. Remaining proof/results are recorded at completion.
+
+- Nov28 user authorised the second audit's four planning corrections. Updated
+  FP-01–FP-04 and implementation-review with full immutable context registration/
+  repeated batch records, a defined source metadata producer/address and dirty/
+  built-code identity, separate interface feedback versus remote Save/Publish
+  completion, and app-side per-declaration input-time capture without changing
+  shared control APIs. Reconciled bounded late-metadata timestamps with the
+  recorder completion API and named focused counterexamples for every connection.
+  Self-review reuses existing Contracts, recorder/collector, Vite-plugin and
+  fixture owners; no new runner or parallel evidence registry. These are proposed
+  code changes, not implemented runtime behaviour. P-01–P-07 remain open. Scope is
+  five plan documents plus this session record; source/service/database changes,
+  package installs and browser tests are deliberately excluded. Scoped metadata
+  passed for all five plan documents (0.07s); a one-off document check passed for
+  31 relative links, whitespace/fences, six TypeScript/TSX snippet syntaxes and
+  the four interface connections (1.0s). These are document/syntax results, not
+  semantic compilation or runtime proof. Final source review clarified event
+  dispatch lifetime and end-of-task cleanup so a capture microtask cannot erase
+  input time before the child runs. No script-source files or recurring checks/
+  reviews added, removed or moved; future fixture costs remain estimates.
+
+- Nov28 user asked to apply implementation-review feedback to the stories. Added
+  per-story dispositions and reconciled actual task/file lists, not just another
+  summary: pinned-version compatibility check, separate role compiler/tests,
+  development/built HTTP adapter, both baseline previews, pending CSS/generator
+  work, three bounded settings replacements and publication/readiness handling.
+  Removed generic tasks that could silently expand FP-06/FP-07. Review P-01–P-07
+  now name their story owners, waiting work and closure evidence. All remain open;
+  incorporated planning is not runtime completion or readiness. Root overview and
+  dated history point to corrected stories. Documentation-only scope; metadata,
+  links, required sections and decision references are the affected checks.
+  Scoped metadata passed for all11 documents; all nine feedback dispositions,
+  required sections, links, whitespace and references to seven owned open decisions
+  passed. A one-off checker initially read P-08 inside FP-08 as a decision ID;
+  corrected word boundaries and reran successfully. Reading review confirmed
+  generic tasks no longer contradict the detailed scope. No application code,
+  service, data or recurring verification machinery changed.
+
+- Nov28 user clarified browser infrastructure should be a separate workspace and
+  grouped by responsibility, with observability only one slice. Updated all planned
+  browser paths/imports to platform/frontend/browser/observability and the explicit
+  @kanbien/platform-frontend-browser/observability entry. No catch-all role export,
+  empty role directories or existing backend migration is planned. Added readable
+  runtime/responsibility layout, a concrete FP-06 import example and separate
+  JavaScript/CSS review stages. Every story now states actual earlier inputs to
+  check, updates needed before implementation, and outputs/evidence for later
+  stories. These notes reuse the plan, not a new runner/registry. Dependency review
+  found FP-04/FP-08 readiness loop: moved the context/applied protocol and its test
+  to FP-04 before baseline capture; FP-08 reuses it while changing startup. This
+  keeps timing semantics comparable. Changes remain documentation-only and preserve
+  previous decisions/history; no runtime folders or workspace packages were created.
+  Scoped metadata passed for all11 plan documents. Checks passed for nine story-start
+  notes, relative links, whitespace, ten code-example syntaxes, role-specific paths
+  and protocol definition ownership in FP-04 rather than FP-08. This is document/
+  syntax evidence only, not semantic compilation or runtime acceptance. No executable
+  source, recurring check or independent review mechanism was added.
+
+- Nov28 user authorised applying the auditable-change approach to the performance
+  plan. Read current source, package/compiler/import guards, actual editor and
+  specimen callers, selector flags and local target state. Added a proposed-code
+  section to each story and implementation-review.md with additions/removals,
+  signatures/replacement diffs, target facts, cheap checks, recovery and unresolved
+  design decisions. Reconciled browser dependencies into the already supported
+  separate browser workspace pattern, avoiding server payload growth; retained
+  current server CommonJS and exact public import rules. Corrected nonexistent
+  guessed files, stale preview-ready semantics, missing full design/theme messages,
+  CSS/generator uncertainty and speculative provider refactoring in the plan.
+  Node/npm and locked versions, service limits/status and GET-only API revision/hash
+  were inspected; no secret contents, service restart, database write, package
+  installation, browser suite, AWS operation or runtime edit occurred. First npm
+  metadata query hit read-only default cache; explicit /tmp task cache succeeded.
+  Web-vitals 6.2.3 metadata and official browser/Vite APIs were reviewed. Proposed
+  code remains a draft, not a compiled full patch or a 90% readiness claim; pending
+  conditions, CSS selection and timing precision are visible decisions. README
+  skill keeps business prose separate from the deeper technical audit sections.
+  Final document review reconciled browser/server package separation, temporary
+  collection versus protected report history, context submission and CLS score
+  units versus millisecond timings, compiled entry includes and selector flags.
+  Scoped metadata passed for11 plan files; section/link/whitespace checks and
+  syntax parsing of eight TypeScript/TSX proposal snippets passed. These are not
+  semantic compilation/runtime evidence. All24 reviewed runtime/source fingerprints
+  remained unchanged at handoff. One new review document was added; no executable
+  source or recurring verification machinery was added. Runtime proof and the
+  explicitly listed pending planning decisions remain unperformed, not passed.
+
+- Nov28 user requested a plain-English rewrite of the frontend performance plan
+  and stories without losing detail or history. Rewrote all10 documents, retaining
+  story IDs/filenames, dependencies, planned code paths, criteria, measurements,
+  before/after requirements and draft status. Explained technical terms where
+  needed, including baseline, frame, provider, median and p95; replaced compressed
+  process vocabulary in business-facing sections. Added dated decision history
+  to the overview, preserving original diagnostic timings and their limitations,
+  target decisions and the later baseline/comparison requirement. README-writing
+  skill guided a readable overview with technical detail still in tasks/file tables.
+  Updated the product index description. This is a wording/clarity change, not
+  runtime work, new engineering scope or approval to start the stories. Verification
+  is limited to document metadata, sections, links, whitespace and content review.
+  Reading review checked the revised requirements against the previous stories:
+  retained targets, sample/condition rules, original/latest comparisons, history,
+  privacy, failure handling, storage limits, code paths and planned status. Metadata
+  passed for all11 affected artifact documents. Section/link/whitespace checks passed;
+  the first one-off history check looked for the exact phrase previous version,
+  while the document says version immediately before. Corrected that phrase check
+  and it passed without changing the requirement. No executable files, recurring
+  reviews/checks, services or saved designs changed.
+
+- Nov28 user clarified that the frontend performance system must establish the
+  baseline and measure every subsequent improvement. Updated the plan and FP-01,
+  FP-03–FP-09 with a shared before/after protocol, retained raw snapshot provenance,
+  comparable conditions/sample adequacy, incremental and cumulative impact, and
+  relative outcome independent from absolute budgets. Reconciled disposable live
+  collection with immutable exported reports surviving restart; historical age
+  alone is not live staleness. Same recorder/command owns collection/comparison,
+  with no second runner, receipt cache or saved design storage. Runtime remains
+  unimplemented; this is an authorised plan clarification. Verification scope is
+  document metadata, relative links, sections, whitespace and reading review.
+  Scoped metadata passed for all10 plan documents; all required story sections,
+  relative links and whitespace checks passed. Reading review reconciled live
+  retention with saved baselines and separated comparison eligibility from current
+  freshness. No executable files, recurring checks, services or saved data changed.
+
+- Nov28 user requested a durable implementation folder for frontend performance,
+  including overall goal and nine stories with user story, objective, context,
+  acceptance criteria and planned code changes. Added the product-owned
+  frontend-performance plan/index and nine draft story documents, linked from
+  the product layer README. Scope is documentation only; no runtime work,
+  dependency installation, saved configuration, database, service or commit
+  change is authorised by this documentation handoff. README-writing skill
+  keeps the index source-backed and distinguishes proposed paths from installed
+  capability. Reuse existing observation, ownership, generator and check-selection
+  owners; retain the deferred telemetry backlog's wider scope. Planned verification
+  is scoped metadata, document/link/content review and whitespace, with a five-minute
+  verification budget and no browser suite. Prior dirty source changes remain intact.
+  Reading/source review confirmed proposed versus existing paths, meaningful
+  completion, frame coverage, disposable observations and unchanged wider telemetry
+  scope. Scoped metadata passed for all11 affected artifact documents; in-memory
+  checks passed index/nine-story count, required sections, relative links and
+  whitespace. Scoped git diff whitespace passed. The checks took under one second
+  each; no runtime checks, script-source additions or recurring checks/reviews were
+  introduced by this documentation-only increment. Goal implementation remains planned.
+
+- Nov28 container-target correction verified: ActionTarget now preserves native
+  child accessibility/interaction and optionally composes its supplied container
+  with asChild. Main/gallery targets are the existing FieldBoxes, retaining grid
+  spans, heading, border and padding. Their native sibling button handles only
+  non-control space and keyboard activation; child inputs/labels remain above it
+  for native hit testing. No role-button wraps an input, and the unrelated private
+  action inspector retains its explicit specimen-only inert scope. Generated
+  action CSS remains owned by the existing contract; no app CSS exception or
+  saved value was introduced. Matching state selection and close/return focus
+  remain connected to the existing panel machinery.
+  Shared build and action unit tests passed. Ownership check initially lacked the
+  TypeScript loader through the npm alias; its existing check with node --import
+  tsx passed all22 fixtures. The first browser assertion chose a main-sample corner
+  occupied by its native label in the unpadded default design: native interception
+  was correct, not a failure to bypass. The final regression uses main-container
+  keyboard activation and gallery background click, with native focus/edit/text
+  selection, rest/hover/focus/disabled editor state and return-focus assertions;
+  it passed in27.6s (59.7s including startup). A separate stable read-only browser
+  probe at5194 with real saved Design One passed active-sample input click, typing,
+  selection and Enter without opening settings; clicking its heading opened active
+  settings. It also proved the action button belongs directly to the FieldBox,
+  retained the edited sample and observed zero writes/page errors. Diagnostic
+  coverage passed; whitespace and changed README links passed. Existing partial
+  review/debt status remains; no full browser matrix, commit, service restart,
+  persisted configuration or publication was changed. README skill kept the
+  documentation correction confined to this API and actual consumers.
+
+- Nov28 approved container-target correction: user rejected inert field overlays.
+  Scope is shared ActionTarget admission/composition, its contract-owned fixed
+  layering, actual FieldBox consumers and existing unit/browser regressions.
+  Reuse the native sibling button for keyboard activation; interactive descendants
+  retain native semantics and do not invoke the container action. Optional asChild
+  uses an existing container rather than introducing another grid wrapper. Missing
+  labels/callbacks/content and invalid composition keep existing safe action errors;
+  no new diagnostic family, token value, persisted schema or API write is needed.
+  The app's old inert action specimen stays explicitly inert at its own caller.
+  Remove the ad hoc main FieldGrid click handler, attach the same target to actual
+  main/gallery FieldBoxes and retain matching state selection. Verification budget
+  is ten minutes: shared build/actions/style ownership plus one serial focused
+  browser case and read-only live preview probe; no full browser/WSL-heavy matrix.
+  README skill is used only to replace misleading inert-child API instructions.
+
+- Nov28 activation correction after user feedback: the previous gallery-only
+  target left the ordinary editable preview unwired and opened generic settings
+  without selecting the clicked appearance. ControlsPage now opens the existing
+  panel on native text-field clicks, preserving typing; gallery actions pass an
+  app-owned TextFieldScope to TextFieldSettings for matching group/state selection.
+  AuthoringPageLayout accepts either a native input or button as the return-focus
+  target. Click, not focus, activates a live field, preventing dismissal focus
+  from reopening the panel. No shared appearance values, contracts, settings
+  validation, working patch or Save/Publish transport changed. Existing partial
+  source-review ownership was refreshed for the three affected app consumers;
+  no new diagnostic outcome or parallel verification machinery was added.
+  Extended existing single browser regression passed (30.8s;1.0m with startup),
+  checking native input activation, live typing and actual rest/hover/focus/
+  disabled declarations, not merely an open panel. A separate read-only browser
+  check against running5194 with real saved Design One also passed: live clicks,
+  editable values, matching hover/focus/disabled settings, closed-panel stability
+  and return focus; zero attempted API writes and zero page errors. The first
+  live correction probe overlapped HMR and is not acceptance evidence; the final
+  stable-source probe supersedes it. Diagnostic coverage passed with no findings;
+  scoped whitespace check passed. Shared-package proofs from the preceding
+  increment remain applicable because shared inputs did not change. No commit,
+  database/save mutation, service restart or broad browser matrix was performed.
+
+- Nov28 ActionTarget/gallery handoff: shared native sibling-button target is
+  exported and documented, with inert visual children, inherited action feedback
+  and mandatory focus. The private app inspection target now delegates to it.
+  Only the Text Field state gallery adopts it; no images/pills/other galleries
+  or live input behaviours changed. Main Edit, gallery and global settings
+  activations record their actual opener for existing panel focus restoration.
+  Gallery controls omit cross-document aria-controls when viewport simulation
+  is enabled, matching the existing Edit rule; iframe interaction is not claimed
+  verified. The tested ordinary-viewport branch remains unchanged by that guard.
+  Shared package build passed; all18 action tests pass (12.199s), including safe
+  label/callback/content/style admission, non-submit native semantics and sibling
+  structure. Generated styles current23/23; ownership boundaries and all22
+  positive/negative fixtures pass (16.582s), diagnostic coverage passes with zero
+  findings. The one isolated browser case passed in34.8s (1.0m with startup),
+  proving click/Enter/Space, disabled-sample inspection, return focus, preserved
+  live typing and zero writes/page errors. No full frontend typecheck or browser
+  matrix ran. Source was reviewed at the three existing partial/support owners;
+  their debt remains, with no new recurring checks/reviews/scripts. README skill
+  kept API guidance bounded to inspection-only contents; corrected its single
+  stale private action-paint link to the existing contract owner. No commit,
+  saved/published design mutation, service restart or database operation occurred.
+  Earlier CSS-inspector/storage work remains preserved. Final scoped metadata,
+  links and whitespace checks accompany this development handoff; no broader
+  repository commit-readiness/preparation pass is asserted.
+
+- Nov28 approved ActionTarget/text-field gallery increment. Reuse NativeButton
+  for click/Enter/Space, existing action focus variables and configurable action
+  hover/pressed shadow/radius tokens; fixed overlay structure belongs in the
+  existing action CSS contract. Add the shared component to existing Actions.tsx
+  and public export, with inert/hidden visual content beside (not inside) its
+  native activation button. Replace InspectableActions' private role-button
+  mechanics with that target; retain its app-owned selection/pointer preview.
+  Only Text Field state-gallery specimens adopt it now. Live typing example,
+  other galleries, design settings schemas and saved/published data are unchanged.
+  ControlsPage owns opening Text Field settings and trigger focus restoration.
+  New guard predicates reuse actions.label/actions.props without submitted data;
+  existing native disabled handling remains the effect boundary. Consumers:
+  action contract -> generated CSS -> public shared component -> inspection
+  wrappers/Forms gallery. Prove SSR sibling semantics and rejected invalid props
+  in existing actions tests, plus one isolated mocked-API browser case for
+  click/Enter/Space/disabled-specimen inspection, close-focus, live typing and
+  zero writes. Build only changed shared renderer, generate owned CSS, run the
+  focused tests; no full frontend typecheck/browser matrix or commit-readiness
+  expansion. Ten-minute working budget, source-review existing diagnostic owners
+  and record real limitations; do not reopen the earlier main-refresh goal.
+
+- Nov28 text-field inspection draft handoff: existing CSS editor now shows target
+  part, resolved value and override/inheritance source. Size and spacing includes
+  three explained read-only field-surface rules, sourced from design/text-field
+  and used verbatim by CSS generation. Public construction-styles remains unchanged.
+  Source-only frontend typecheck passed (bounded300s command); all7 field unit
+  tests pass (6.523s), generated styles are current23/23, ownership boundaries and
+  all22 negative/positive fixtures pass (8.491s fixture process), diagnostic
+  coverage passes with zero findings. The focused isolated browser case passed
+  in15.6s (45.9s including startup), asserting live override/inherit updates,
+  locked rows, no API writes and no page errors; its locked-row screenshot was
+  inspected. Its earlier failure was an exact-name test locator ignoring the
+  inherit option's explanatory accessible text; corrected only that locator.
+  Broader frontend/test and original long-browser timeouts remain non-passing
+  historical observations, not current proof. No full integration/commit-ready
+  assertion. First preparation returned workspace-context-observation-unavailable;
+  after the user's explicit objection to20+ minutes, stopped only the verified
+  owned final-preparation process group42948 with TERM, before its unrelated
+  repository-wide work expanded further. Metadata and deterministic drift had
+  passed; this cancelled preparation is not a pass. No further suites started.
+  All actual focused implementation checks above completed. Elapsed work exceeded
+  the estimate because of over-broad verification and corrected implementation/
+  test-selection mistakes; do not attribute the overrun to the UI's complexity.
+  No scripts/runners/check registrations or recurring reviews added. Saved and
+  published data, original template, preview service and permanent-storage edits
+  remain untouched. Current changes remain uncommitted. Open5194/forms?section=textField;
+  broader repository preparation remains unqualified for any later commit.
+
+- Nov28 text-field draft correction/review: the ownership regression exposed that
+  construction-styles is a function-only public entry. Moved the inspection data
+  to the existing design/text-field contract, imported by both its CSS producer
+  and inspector; restored styles/index.ts exactly, without weakening the guard.
+  Affected foundation/rendering/catalogue review records retain partial debt;
+  unchanged index support review is restored. Generated CSS remains unchanged.
+  Seven focused field tests pass; generated-style freshness passes all23 outputs.
+  The first full frontend type check and later source-only check each exceeded
+  a180s resource-capped limit without a compiler diagnosis; not passes. Browser
+  selection first matched no tests (anchored title), then the corrected long
+  editor case reached the new locked-row assertions/screenshot but was interrupted
+  at150s during an existing keyboard-edit step. Stopped its exact owned scope
+  to release remaining test/server children; preview service is untouched.
+  Existing controls suite now has a short inspection-only case for inherited
+  source -> live override -> inherit, fixed rows, no writes/errors and screenshot;
+  removed our duplicate assertions from its longer editor case. No new runner,
+  script, check registration or recurring review requirement. First normal
+  preparation passed metadata/process checks, then returned workspace-context-
+  observation-unavailable from its existing30s observation boundary; no checks
+  executed and no final preparation pass is claimed. Review source records and
+  preparation must match the corrected metadata location before completion.
+  Final bounded source compilation runs alone before browser retry. The original
+  ten-minute verification estimate has been exceeded; preserve failed evidence
+  rather than broadening into unrelated suites or changing deadlines in gates.
+
+- Nov28 text-field inspection draft approved. Scope: expose the existing field
+  surface's display:block, position:relative and min-inline-size:0 as immutable
+  contract declarations consumed by both textFieldStyles and the CSS inspector;
+  generated CSS must remain byte-identical. Export through the existing
+  construction-styles entry, not a new package/module/registry. Extend existing
+  text-field-values resolution and TextFieldSettings rows with target part,
+  effective value and provenance. Fixed rows are read-only, explained and shown
+  under Size and spacing; this is a bounded draft, not every field CSS rule.
+  Existing allowed preset admission, immediate validated working updates and
+  global Save remain; no new tokens, saved schema, data write or field behaviour.
+  Consumers: contract producer/public entry -> CSS build and catalogue inspector;
+  existing field-session unit and controls browser editor case own regressions.
+  Diagnostic predicates remain the existing section/preset rejection results,
+  shown by the editor alert; fixed declarations never enter that write vocabulary.
+  No external calls, persistence changes, sensitive input or new error families.
+  Review existing rendering/construction and catalogue ledger owners after the
+  connected source change; preserve partial debt. Proof budget: ten minutes of
+  focused checks after implementation, no full browser/profile matrix. Prove
+  unchanged generated output, inherited/override sources, immutable definitions
+  and rejected fixed overrides; compile affected consumers and inspect the UI
+  if available. Earlier permanent-startup changes remain untouched/uncommitted.
+
+- Nov28 background-service handoff complete: user confirmed the three administrator
+  installation commands completed. Installed and reviewed unit SHA256 match
+  aa80e6ba1032915b5cbb6c66707827bf6936d6ca3d851cb7de2460f3d13b4a56.
+  systemd reports loaded, enabled, active/running; User/Group are owner and the
+  unit Requires/After the existing postgresql@18-main.service. The npm parent
+  has PPID1 and both npm/node belong to the service's system.slice control group,
+  independent of the terminal. Ports5194/5196 listen on loopback. Read-only HTTP
+  checks return200 for authoring /navigation, /main.tsx and consumer /; the
+  authoring GET returns design-one revision1 with unchanged settings SHA256
+  da9361f5dcfb5f9d21175257f358f70951262193500afd097e436c89368afe96.
+  No saved/published data was written, no replacement store was initialized and
+  PostgreSQL was not restarted. Startup after an actual WSL reboot and browser
+  rendering were not tested. Restart=no remains deliberate; unexpected failures
+  need journal inspection and an explicit restart, not automatic migration retries.
+  Unit remains pinned to this recorded worktree; review/update it before moving
+  or removing that worktree. Current changes remain uncommitted.
+
+- Nov28 background-service administrator handoff: staged unit passes native
+  systemd-analyze verify; scoped artifact headers, deterministic process drift,
+  all41 README/workflow relative links and whitespace pass. No application
+  runtime/test source changed in this service increment and no suites ran.
+  Read-only live baseline before handoff is revision1, settings digest
+  da9361f5dcfb5f9d21175257f358f70951262193500afd097e436c89368afe96,
+  matching the retained private recovered database backup. sudo -n install
+  failed with interactive-authentication-required, before any installation;
+  target system unit remains absent. Stopped only owned foreground session72100
+  intentionally to free5194/5196 for the operator's enable --now step. Ports are
+  confirmed free; direct PostgreSQL read still shows design-one revision1.
+  Requested exact sudo install, daemon-reload, enable --now commands through
+  asynchronous user input. Current preview is paused for that handoff, not
+  running as a managed service yet. Wait for operator completion/error, then
+  verify the installed file matches the reviewed staging bytes, loaded unit
+  enabled/active, intended owner/checkout/cluster dependency/control group, and
+  preview plus JSON API readiness with unchanged saved revision/digest. Do not
+  claim completed installation or reboot proof before those observations. No
+  database write, migration/source change, publication, credentials, user linger,
+  sudo policy, system journaling policy or Git operation occurred in this step.
+
+- Nov28 background-preview increment approved by user. Reuse the unchanged
+  permanent design:local launcher and installed systemd/PostgreSQL; no new goal,
+  runtime source, script, runner, detached shell, database or credentials. Read-only
+  checks verified system PostgreSQL18-main active/forking, normal account owner,
+  npm/node at /usr/bin and absent target/staging preview units. User manager is
+  present but Linger=no; choose a system unit running as owner so After/Requires
+  can name the actual system PostgreSQL cluster without a user/system-manager
+  ordering mistake or lingering change. Staged a new create-only machine-specific
+  unit at /home/owner/.config/kanbien/design-authoring/kanbien-design-preview.service;
+  target /etc/systemd/system/kanbien-design-preview.service is operator-installed.
+  Source remains the recorded active worktree; command reuses npm run design:local.
+  Restart=no prevents implicit replay after startup/migration failure; boot
+  enablement and normal long-running lifetime solve terminal dependence. Logs
+  use the existing journal, process control is scoped to this unit, CPU100%,
+  RAM1536MiB/swap512MiB, no root app process. Update only existing workflow/guide
+  and this session record; earlier launcher/recovery changes remain untouched.
+  Review risks: wrong worktree/account/cluster, occupied ports/unrelated process,
+  hidden startup failure, unsafe auto-retry or data loss. Planned proof is native
+  systemd unit verification, scoped metadata/links/whitespace and real service
+  ownership plus HTTP/API/read-only saved-state comparison. Five-minute focused
+  machine-validation budget excluding administrator handoff; do not rerun the
+  unchanged PostgreSQL/browser suites. Whole-WSL reboot and automatic crash
+  recovery are deliberately not claimed or part of this increment.
+
+- Nov28 live permanent recovery completed after the operator confirmed the
+  approved createuser/createdb commands. Read-only peer connection verified
+  current user owner, dedicated kanbien_design_authoring database and zero user
+  tables before startup. Stopped only the conversation-owned UI-only preview
+  (session48619), then started the approved persistent design:local launcher with
+  its existing migrations/API/proxies on5194/5196. Authoring list and design-one
+  reads returned200 JSON; design-one had revision0. A single conditional PUT with
+  expectedRevision0 saved the validated recovery candidate as new revision1;
+  response and independent readback exactly matched the candidate. No retry,
+  occupied-design overwrite, fabricated revision42/history or publication.
+  Settings JSON SHA256 da9361f5dcfb5f9d21175257f358f70951262193500afd097e436c89368afe96
+  matches before and after complete API/frontend process stop and recreation.
+  While API ports were stopped, direct read-only PostgreSQL showed design-one
+  revision1 still present and zero published system versions. Restarted through
+  normal design:local, not the disposable path; current live session72100 serves
+  http://127.0.0.1:5194/ and consumer5196. After restart API returns200 JSON with
+  exact recovered settings; navigation HTML and main module return200. Browser
+  visual rendering is not claimed by those HTTP probes; isolated owner proof
+  from the preceding increment remains passed and no browser suites reran.
+  Created a unique private custom-format pg_dump backup, then successfully read
+  its archive with pg_restore --list (not a full restore rehearsal):
+  /home/owner/.local/share/kanbien/design-authoring/backups/recovered-design-one-20261128.gcXv9M.dump
+  Size20244 bytes, mode0600; directory0700, outside /tmp and the worktree. This
+  backs up the newly recovered database, not the unavailable original history.
+  No service_platform data, original repository template, browser storage or
+  publications changed. Template hash remains6cabba946ca6bdef96a75fa94acccebbbd03be5f48327cfd4c180b31eeae56f3.
+  Recovery contains browser Surfaces/Fields plus the explicitly approved default
+  sections. The old tab may retain stale revision42; open a genuinely new browser
+  tab (not Duplicate Tab) to load the server's new revision1 without deleting the
+  original browser backup. No stale local revision is silently rewritten.
+  Future normal npm run design:local reuses the private persistent connection
+  file. New launcher/workflow/data artifacts remain uncommitted; no new Git
+  operation or broad integration acceptance is implied by this local handoff.
+
+- Nov28 11:02 UTC permanent-startup proof: normal before-verification preparation
+  passed for the exact nine task paths, including lifecycle/header/process and
+  governed-command checks, with no findings. Existing registered
+  design-panel-postgresql completed passed, no findings, in60.104424s total
+  (37.995359s command); retained report /var/tmp/design-persistent-local-check.json.
+  Three native test cases retain old transaction/concurrency/publication proof
+  and add closed-config/actual CLI rejection plus full externally owned API
+  close/recreate/readback. It ran alone under CPU100%, RAM1536MiB/swap512MiB,
+  five-minute bound; no browser suites or user's databases were used. The new
+  test source and helper were reviewed together: no create/drop/provision code
+  in startup, only established migrations on the explicitly selected connection;
+  fixed failure text omits submitted values and credentials. --help executes
+  successfully without a database. README source/ownership review and all40
+  relative links pass after correcting one new workflow link; whitespace passes.
+  Only that documentation link changed after the runtime proof, not its inputs.
+  Created the previously absent /home/owner/.config/kanbien/design-authoring/database.json
+  with credential-free local socket selection, private0700 directory/0600 file;
+  normal option loading accepts it. This is connection configuration, not a DB
+  backup or a restored design. Read-only actual-service probe still reports that
+  role owner does not exist. Requested the operator's bounded createuser/createdb
+  commands through asynchronous input; no admin password is available to this
+  session. Existing UI-only preview remains available on5194, not replaced with
+  a failing/disposable API. Remaining external handoff: create only the approved
+  non-superuser owner role and separate kanbien_design_authoring database; then
+  inspect it, start the persistent launcher, conditionally import the approved
+  recovery candidate into an empty design and read back. No actual recovery
+  import, saved/publication write, new role/database, commit or full integration
+  has occurred. Original template/source-recovery files remain unchanged.
+
+- Nov28 permanent local-storage increment: user chose the workflow-plus-launcher
+  fix and approved execution in an ordinary prompt; no new goal or commit is
+  requested. Reuse createLocalDesignProof's existing external database ownership,
+  app migrations/API/proxies and the installed PostgreSQL service. Extend only
+  run-design-proof.ts, its small local-design-options.ts helper, design-proof.ts,
+  the existing PostgreSQL test, local guide and existing design workflow. No new
+  script/check/runner, provider operation, production contract or browser UI.
+  Normal startup requires an external connection JSON; disposable lifetime is
+  explicit --disposable. Strict ports preserve origin rather than silently move.
+  Local socket transport supports the existing OS/peer identity without creating,
+  printing or rotating credentials. A dedicated database/role still requires the
+  operator's administrator authentication; service_platform remains untouched.
+  Source/consumer review: CLI -> closed config reader -> existing local API/pool
+  -> existing app repositories/migrations; same Vite proxies and consumer.
+  Failure predicates: missing/unreadable/oversized/malformed config, unknown keys,
+  invalid host/port/SQL identifiers, mixed or absent auth selection, relative
+  socket, duplicate/conflicting/unknown arguments and occupied ports. Fixed
+  startup messages never print submitted values, raw causes or credentials;
+  configuration failures precede database effects and no fallback/retry occurs.
+  Borrowed databases are never closed/deleted by fixture cleanup; API/pool and
+  frontend cleanup remain owned. Existing app/provider diagnostics and partial
+  review debt are unchanged; test-infrastructure under tests is excluded from
+  runtime source adoption by the existing coverage owner's source_file rule,
+  not by a new exception. No script admission under scripts/ is added.
+  Proof plan: existing design-panel-postgresql owner, five-minute final budget,
+  for safe option rejection plus actual save/full API close/recreate/readback
+  on its separately owned disposable fixture. Local-engine socket branch proves
+  transport, not the installed service's peer authentication. Existing rollback,
+  concurrency, permission and publication assertions remain. Scoped metadata,
+  whitespace and README link/source review supplement this; no unchanged browser
+  matrices or whole-repository integration claim. README-writing skill clarifies
+  persistent versus disposable ownership, exact setup inputs and restart limits.
+  Actual administrator provisioning, recovery import/readback and stale browser
+  revision reset remain pending and must not be reported completed by unit proof.
+
+- Nov28 post-merge design recovery: user explicitly approved combining the
+  recovered browser working copy with repository defaults for unrecovered
+  sections. Preserved recovery/design-one.browser-working-copy.json and
+  recovery/design-one.recovered.settings.json beside this session log, using
+  create-only destinations. Attachment62bcaeff-01a6-4fdd-adb0-e3651c381261's
+  trimmed source SHA256 is dbef9dfd19f5f673b7da17c5bd7a16017380b01a4943e1f91d1efccd09d26fca.
+  Its recorded revision42 is provenance, not a restored database revision.
+  The complete candidate passes the current public validateDesignSettings;
+  deep equality proves recovered surfaces/fields unchanged and all remaining
+  sections equal the existing repository template. Validation reordered surface
+  keys but changed no recovered values. This is partial browser recovery plus
+  approved defaults, not a claim of complete revision42 or publication recovery.
+  Original template, browser storage, service_platform and saved/published stores
+  remain unchanged; no database, role, migration, API seed, commit or publication
+  was created. User's PostgreSQL inventory finds only the standard18/main cluster
+  and no design-authoring tables in service_platform. Current local proof guide
+  explicitly supports disposable lifetime only; its public external-database
+  composition input is not a permanent startup/provisioning/recovery workflow.
+  Stop only that affected API reconnection step under the missing-governance
+  standard. Request the smallest permanent-storage workflow/launcher extension;
+  do not run the disposable launcher or improvise manual database provisioning.
 
 - Nov28 10:10 UTC: main-refresh handoff complete. The user explicitly chose to
   finish the rehearsed main snapshot2220763a974580eb37d3c14f7e38075a4a9e47c7
@@ -11773,3 +12888,534 @@ All requested ordinary authoring pages now consume the same app composition.
 Existing low-level fixture routes and specimen/editor internals were not
 redesigned; this completion is not a claim that every historical native editor
 input or specimen-specific style has been migrated. No commit or push made.
+
+## 2026-11-28 — Planning responsibility map and reusable-job inventory
+
+User approved continuing the planning-harness classification increment. The
+recorded October 31 worktree remains active; the tool's November 21 cwd was not
+used as the task worktree. Source basis: HEAD
+`037d4593910ad9818d858df194976f1920034f42` plus existing uncommitted work, preserved.
+
+Added `.agentic/BB.Planning/job-catalogue.md`: 67 recurring jobs across 15 areas,
+linked to existing product/design, harness, build/deployment and operations owners.
+Read-only delegated inventories supplied source paths and concrete limits; no
+worker performed provider reads, tests or writes for this inventory. Source
+presence, guidance, proposals and unconfirmed coverage are explicitly distinct.
+This is an initial inventory, not an exhaustive audit or current live readiness.
+
+Connected the catalogue through the planning README, workflow and story template.
+Tasks can reference relevant jobs but must supply concrete inputs, bounded outputs
+and proof; delegation returns evidence for parent acceptance. No mandatory
+all-job checklist, runtime registry, runner, dispatcher or new status store was
+created. Existing domain owners retain implementation and permission authority.
+README-writing guidance kept the entry page source-backed and explained the new
+file's limited role. Existing deployment/accessibility documentation mismatches
+are recorded for focused reconciliation, not silently treated as missing code.
+
+Verification budget: five minutes for scoped metadata, links/IDs, source/clarity
+review and whitespace; no broad integration/browser suites. Results follow after
+these checks. Saved designs, preview services, executables and existing dirty
+changes are untouched; no commit, push, database or cloud action is authorised by
+this increment. Growth: one documentation file and three planning-document edits;
+zero scripts added, removed or moved. Benefit is selective owner discovery, not a
+claim of measured delivery acceleration or guaranteed task completion.
+
+Verification completed within the five-minute allowance (approximately 46
+seconds including the bounded independent review). Metadata passed for all four
+planning documents. Read-only link/shape checks passed: 111 distinct-per-file
+local links/anchors, 15 areas and 67 unique job IDs; whitespace passed, including
+the new untracked documents. The independent harness review found no material
+mandatory-checklist, authority, lifecycle-status or task-handoff issues. Branch
+and HEAD are unchanged. This is document/source evidence only, not a claim that
+the indexed implementations were executed or their live targets verified.
+
+Increment complete. Next smallest candidate, requiring its own agreed scope:
+pilot one selected job as a concrete story task, with actual inputs and an
+evidence-based handback, before introducing a generic task executor.
+
+## 2026-11-28 — Keep non-blocking discoveries out of current-goal delivery
+
+User approved the four-file scope-control increment proposed in the preceding
+reply. The recorded October 31 worktree remains active; write-location check
+returned chat-worktree. Prior planning and completion-standard edits were
+inspected and preserved. No goal, branch, commit, provider or saved-data action.
+
+The shared completion standard owns the rule: newly discovered non-blocking
+repairs and improvements, including related work, become proposed Phase 2 stories
+and tasks rather than new current-goal implementation. Required acceptance,
+safety, affected-consumer corrections, gates/proof and our introduced regressions
+remain obligations. Required expansion beyond authority needs the user's decision.
+The final-response, correction and diagnostic-routing wording now respects that
+boundary; no executable gate or required proof was weakened.
+
+The planning workflow owns classification/capture and later readiness refresh.
+Goal/story templates separate approved delivery from lightweight proposals with
+evidence, owners, initial tasks, deferral reasons and approval status. Phase 2
+does not auto-start after Phase 1 or under general autonomous-continuation
+instructions. Exact patches and detailed verification planning wait until the
+user chooses the work. Existing phase/story IDs and the existing plan/log are
+retained; no new tracker or execution-state model.
+
+Focused verification stayed within a five-minute allowance (approximately
+73 seconds through source review and the initial checks). Metadata passed
+for all four documents; 24 distinct-per-file local links/anchors and whitespace
+passed. Parent source review and bounded independent review covered optional
+related cleanup (defer), an existing defect blocking required proof (correct),
+our introduced regression (correct), uncertain safety (bounded investigation,
+block only the affected action), missing authority (seek decision), and general
+autonomy (no Phase 2 approval). No material contradiction or loophole was found.
+Final changes only clarified line wrapping and the words “verification plan”;
+metadata/link and scenario evidence remains applicable.
+
+This is instruction/template verification, not automatic enforcement or proof
+of improved delivery times. No application, browser, integration or deployment
+tests were run or needed for this docs-only increment. Script files added,
+removed and moved: zero. Four existing planning/completion documents changed,
+plus this session record. Recurring work is a short classification/capture when
+a new finding arises; no new mandatory test or specialist-review cycle.
+Increment complete; proposed follow-up implementation still requires approval.
+
+## 2026-11-28 — Finish planning through resolution, not just findings
+
+The user clarified that authorised planning must resolve in-scope gaps,
+contradictions and issues without another prompt for every correction. The
+planning workflow now owns that continuity rule; goal/story/task/job templates,
+the REQ-03 pilot definition and planning README link it. Internal worker
+timeboxes are checkpoints, not parent termination. Genuine authority/access/
+scope decisions remain stops, and optional discoveries remain unapproved Phase 2.
+A blocker preventing planning acceptance is not reported as completed planning.
+
+Applied the rule to the performance pilot rather than leaving it theoretical.
+FP-01-T1's six initial format/error questions are resolved in T2: existing Core
+Result, safe module diagnostics, complete exchanged records, bounded validation,
+operation/precision binding, receipt/loss ownership and provisional comparisons.
+Dependent recorder, receiver, catalogue and verification/qualification proposals
+are reconciled. Earlier incomplete sketches/findings remain labelled history.
+Review caught and corrected document-loss double counting, missing-side summary
+construction and non-finite percentage arithmetic. The initial contract is now
+specified for authorised implementation; actual runtime/empirical proof remains
+scheduled, not claimed.
+
+The recorded October 31 worktree/branch remains the source of truth; HEAD remains
+037d4593910ad9818d858df194976f1920034f42. Prior dirty work is preserved.
+No runtime code, service, database, cloud resource, saved/published design or
+Git commit changed. No new runner, gate, registry or script was introduced.
+The existing README guidance kept summaries readable and detailed types in T2.
+Delegated reviews and consumer-document edits were bounded; the parent accepted
+and reconciled their outputs.
+
+Focused verification completed in about 90 seconds, within the five-minute
+allowance: metadata passed for 18 artifacts; links/anchors/metadata references
+and whitespace passed across 19 documents (171 references); the current T2
+TypeScript excerpt parsed in memory without syntax errors. Parsing is not
+typechecking or runtime proof. The first preparation pass flagged two intentional
+planning-judgment instructions; its documented reason annotations were added at
+those owners. The second preparation passed metadata and deterministic/governed
+command drift checks. The existing selector reported no pending immediate checks;
+repository-contracts remains deferred by its registered cadence, not waived.
+No runtime suite ran. Preparation wrote only its normal index/private evidence;
+no task metadata values needed changing. Branch and HEAD stayed unchanged.
+
+Total planning follow-through was approximately 17 minutes, including the full
+initial format specification and consumer refresh, not 17 minutes of tests.
+No measured implementation speedup is claimed. Lesson applied at the workflow
+owner: bounded discovery is not completion while ordinary authorised design
+decisions are still resolvable. Initial specification planning is complete;
+runtime implementation and later empirical qualification remain unexecuted.
+This final evidence-only session addition does not change the verified task
+content; any later commit must use source-matched preparation as usual.
+
+## 2026-11-28 — Visible phase folders for the performance pilot
+
+User approved the proposed documentation-only organisation. Moved the nine
+current-goal stories (15 files including FP-01's six tasks) beneath
+plans/frontend-performance/phase-1-current-goal/. Added its scope/approval/story
+index, and phase-2-follow-ups/ with an index and FP-F01's legacy entity-guidance
+proposal. Extracted that existing finding from T1, retaining its provenance link;
+required later FP-01-T5 proof stays in Phase 1. Root acceptance and shared review
+remain at the goal root. Planning authority does not imply runtime approval.
+
+Updated the planning workflow, goal/story/task templates, planning README and
+six external pilot links across the README, job catalogue and REQ-03 definition.
+No new template family, script, registry, execution machinery or runtime changes.
+The README skill shaped the short purpose/status indexes; one story table moved
+from the root into Phase 1 instead of being copied.
+
+All moved sources were untracked; the committed-path migration workflow therefore
+was not invoked. Explicit approval covered the move. Old file disposition is
+retired with one canonical new copy; IDs, source hashes, code examples, accepted
+task history and dated session history remain. Existing open tabs may need to
+open the new path. No ADR is needed for this plan-local folder organisation.
+Read-only source/reference inventory identified the six incoming harness links;
+active plan relative links and metadata were checked separately, without relying
+on the migration helper's commitLogs history exclusion.
+
+Exact reviewed-content proof passed for 27 artifacts, all 15 old files are absent,
+and 315 local link/anchor/metadata references plus whitespace passed. Independent
+bounded review found no missing current-goal work, authority change or competing
+index. Initial preparation found one pre-existing descriptive catalogue row
+matching the process-drift heuristic; its supported reason annotation documents
+the linked existing selector rather than creating new machinery. Final focused
+preparation follows that annotation; no browser, deployment or runtime tests.
+The user flagged excessive elapsed time: repeated governance reading/preparation
+was disproportionate to a folder move. Reuse established context and keep the
+remaining verification bounded. No claimed performance or iteration speedup.
+
+Final focused preparation passed: 27 artifact headers, deterministic-process
+and governed-command checks. A second supported reason annotation explains the
+existing task-description paragraph's judgment-dependent completion evidence.
+The phase move and link checks are complete; no application code changed and
+no browser, deployment or runtime suite was run for this documentation change.
+
+## 2026-11-28 — Minimum job coverage and worker handoff for FP-01-T2
+
+User approved preparing the next implementation task, not executing its runtime
+changes. Reused the job template and catalogue-maintenance workflow. A bounded
+read-only delegated review confirmed ARCH-02/ARCH-04 describe T2's accepted
+design decisions, while existing IMPL-01 requires product-operation wiring.
+Added one reusable IMPL-05 definition for shared-contract implementation, linked
+to the existing platform, module, configuration, diagnostic and completion owners.
+No duplicate implementation workflow, dispatcher, registry or template family.
+
+Updated the catalogue and short README index; the README skill kept the entry
+source-backed and explicit about the unexecuted pilot. T2 v5 pins IMPL-05 v1,
+T1 v4 decisions and T4 v5 proof ownership, lists permitted files, protects dirty
+work and separates a candidate return from accepted downstream use. T2's old
+instruction to edit T4's tests was reconciled: T2 owns code/generated outputs,
+T4 owns tests, and the parent owns the existing shared diagnostic review ledger
+and acceptance records. The story summary links the prepared handoff. Existing
+specification, budgets, historical proposals and Phase 2 scope are unchanged.
+
+All six T1 source SHA-256 anchors match; their owner findings were reused rather
+than reinvestigated. The focused in-memory check passed 162 link/anchor/metadata
+references across six artifacts; whitespace passed. The independent document
+review covers candidate-with-tests-pending and missing-authority/unsafe-generation
+cases; its final result and preparation outcome follow below. No runtime, browser,
+database, service, installation, commit or external work was performed.
+
+Growth/cost: one job-definition document added; no script-source files added,
+removed or moved. No new recurring check or independent review gate. The job
+packages existing owner requirements for selected shared-contract tasks; those
+tasks still incur their normal review/proof costs. The focused link check took
+about 0.09 seconds; total delivery improvement is unmeasured. No speedup claim.
+
+Final outcome: independent scenario review passed with all five handoff gaps
+resolved and no authority expansion or competing writers. The parent verified
+the six source anchors; the reviewer did not independently repeat that check.
+Focused preparation passed six artifact headers and the deterministic-process
+and governed-command checks. The selector has no immediate runtime check for
+these documents; repository-contract proof remains deferred to integration.
+The prepared handoff is accepted for planning only. Runtime execution is still
+unapproved and untested; no implementation worker remains running.
+
+## 2026-11-28 — Authorised multi-story performance implementation batch
+
+The later user instruction “continue with this” approves the proposed FP-01
+initial handoff, FP-02 browser recorder and FP-03 collector/reporting batch.
+This supersedes the earlier planning-only statement for these slices, not for
+FP-04 application instrumentation, FP-01-T5 empirical qualification or Phase 2.
+The recorded October 31 worktree remains active. No commit, preview-service
+restart, database/design mutation, AWS work or browser-suite launch is authorised.
+
+Batch preparation began at 23:21 UTC. The disclosed provisional end-to-end
+estimate is 2–3 hours, including implementation and focused verification; the
+story's five-minute test allowance is not an implementation estimate. User
+accepted separation by cohesive responsibility, not a file per function. The
+250-line CLI source request was not approved; settle actual responsibilities
+and seek a justified size decision before creating any script over 50 lines.
+
+Current owners and consumer inventory: existing Contracts performance validators
+own exchanged representation and fixed safe errors; its public index needs the
+two existing error constructors exposed. Browser observability owns measurement,
+timing and bounded delivery, consumed later by FP-04. Backend Observability owns
+collection, saved-report recomputation and comparison; its separate Node entry
+owns HTTP handling. Product-local preview code owns source/build identity and
+Vite wiring. CLI handlers only read/display, capture and compare through those
+public interfaces. Package declarations and existing check routes cover the new
+browser/Node boundaries; no independent runner or statistical schema is added.
+
+Readiness found three concrete API omissions and resolved their direction before
+implementation: web-vitals needs explicit context/eligibility selection; ambiguous
+Event Timing matching must yield unsupported rather than estimated precision;
+HTTP handling must explicitly return handled/unhandled for Vite fall-through.
+Saved-report validation/recomputation is a public backend operation shared by
+the command and comparison. These refine the approved capabilities, not new work.
+
+Diagnostic predicates to prove: invalid bounded options and unknown operation/
+context, immutable identity collisions, malformed/replayed/conflicting batches,
+storage/sequence exhaustion, clock invalidity/reversal, changed saved summaries
+and unsafe HTTP origin/host/body inputs. Reuse fixed Contracts records only where
+their facts apply; do not relabel sender/network failures as invalid content.
+Browser recording/sender failure must not fail the user action. HTTP/CLI expose
+fixed safe messages, not supplied payloads/native errors/paths. Existing runtime,
+boundary and temporary HTTP/file fixtures own proof; empirical browser timing
+accuracy remains later work. Parent owns plan/status/manifest/ledger updates;
+delegates have disjoint implementation paths and return evidence, not acceptance.
+
+## 2026-11-29 — Performance batch handoff and integration blockers
+
+The approved local implementation now exists: FP-01 definitions/guidance, FP-02
+browser recorder and FP-03 collector, HTTP adapter, reporting command and preview
+host plumbing. The batch is **not fully accepted**. The connected fixture passes,
+but build/check integration remains blocked. No deployment was attempted.
+
+Focused proof at the current implementation:
+
+- Recorder: 18 tests passed in 1.944 seconds; browser compiler and import boundary
+  passed. Controlled clocks establish behaviour, not real browser accuracy.
+- Collector: runtime, neutral/Node compilers and import boundary passed.
+- HTTP: six tests passed in 7.347 seconds. The connected case sends an actual
+  recorder batch, captures reports around collector replacement, checks distinct
+  document/report/source IDs and compares saved files after closing the server.
+  It also verifies unavailable delivery cannot create a capture.
+- Reporting command: seven child cases passed in 8.276 seconds; JavaScript/shell
+  syntax and six script metadata checks passed. Existing files are not overwritten.
+- Preview source/plugin: eight tests passed in 6.862 seconds, strict targeted
+  TypeScript passed. Both actual Vite configs import the public plugin and retain
+  loopback binding. Endpoint-local handling preserves ordinary route CORS.
+- Guidance: the existing classifier fixture passed in 1.253 seconds, with scoped
+  metadata/links/whitespace proof. No new enforcement framework was built.
+
+Two actual blockers, not optional follow-ups:
+
+1. The diagnostic payload includes public package exports and now encounters the
+   Vite plugin's modern type graph under its existing CommonJS/Node10 resolution.
+   The existing compiler fails with codes 2307/2339/7006/18046. A read-only
+   resolution-mode experiment clears local errors but exposes 17 unresolved Vite
+   dependency declarations; it is not a fix and was not applied. Catalogue export
+   is therefore not regenerated for the new unavailable diagnostic. Existing
+   source-level tests do not substitute for this required build.
+2. The check selector requires Bash entry points and prohibits network effects
+   in its local lane. The loopback HTTP fixture truthfully has network effects.
+   The attempted invalid registration was removed, preserving prior changes.
+   Direct checks passed; automatic registration and final diagnostic-ledger
+   adoption remain pending. No effects were concealed or gates weakened.
+
+Resolving these requires an approved boundary/workflow decision, not another
+unplanned repair loop. No further harness expansion was undertaken. These
+integration prerequisites should have been identified during planning.
+
+No actual-page instrumentation, accepted baseline, empirical policy qualification
+or page-speed fix is claimed. Current application hosts expose metadata only;
+FP-04 supplies operation definitions and document/source binding later. Saved
+designs, database, running preview services and AWS were untouched. No browser
+suite, commit or deployment occurred. Earlier unrelated worktree changes remain.
+Source/proof reuse is valid only while the tested implementation, transitive
+imports, manifests and tool versions remain unchanged; metadata-only edits do
+not invalidate behavioural proof.
+
+## 2026-11-29 — Approved two-repair closeout
+
+User approved only the Vite build-boundary repair and loopback fixture
+registration, with existing proof reused. Planning machinery is frozen; no
+browser suites, deployment, AWS, database or application instrumentation.
+The build repair relocates the four new Vite files into the existing product
+frontend workspace and updates public imports/manifests without changing bodies.
+
+Script admission: scripts/03.product/frontend/performance/smoke-test.sh is a
+fixed wrapper owned by product frontend performance, consumed by the existing
+selector. It runs the two existing HTTP fixtures that require a Bash entry.
+The production report entry and general diagnostic wrapper have different
+effects and cannot be repurposed. No new assertion engine or framework.
+Proof lane: local change/integration. Boundary: temporary files and numeric
+loopback listeners/connections only, never external requests or DNS. Existing
+taxonomy/parser/selector classify reviewed effects; this is not an OS sandbox.
+Generic network permission remains forbidden locally. Imports, test bodies,
+manifests and Node/tsx changes invalidate proof; metadata-only edits do not.
+Expected fixture runtime: 20 seconds; budget: 60 seconds. Direct tests remain
+available. Existing metadata consumer tests and the diagnostic compiler/catalogue
+check provide affected proof; no broader suites are authorised.
+
+Result: **both approved integration repairs are complete**. The preceding
+blocker entry is retained as history, not the current status.
+
+- The Vite source/plugin and their two tests moved byte-for-byte into the
+  existing `products/kanbien-platform/frontend/` workspace. Its public plugin
+  export replaces the backend product export; manifests, lockfile entries and
+  the three consumers now use that owner. No compiler suppression or runtime
+  behaviour change was needed.
+- The existing diagnostic compiler passed; generated catalogues were refreshed
+  by their producer and its `--check` passed. The diagnostic reader suite passed
+  46/46 cases in 168.914 seconds. Strict targeted frontend TypeScript, actual
+  config/public imports and the launcher's help-only path passed.
+- `frontend-performance-local` is registered through the five-line Bash wrapper.
+  Its existing HTTP/report fixtures passed through the selector: 45.001 seconds
+  execution, 82.940 seconds total. The report is
+  `.cache/test-runs/20261129T002941Z-b61bbf8b409c4617adac49a8268ba14f/report.json`.
+  This exceeded the 20-second estimate but stayed within the 60-second fixture
+  budget. Selector planning alone took 28.980 seconds; no runner optimisation
+  or estimate adjustment was added to this task.
+- Two affected selector assertions passed in 7.618 seconds; the governed runner
+  fixture passed in 32.478 seconds. Matching loopback effects are accepted;
+  general network/AWS effects and mismatched declarations still reject before
+  execution. The declaration is not an operating-system network sandbox.
+- Eleven affected script headers, wrapper syntax/argument rejection, source
+  review hashes and whitespace passed. The generated-catalogue consumer's
+  focused Contracts runtime fixture also passed after using the existing
+  compiled-runtime asset preparation. Earlier direct TSX/unprepared-cache
+  invocations were unsuitable test setups, not application fixes.
+
+The recorder's 18-test result and relocated plugin/source's eight-test result
+were reused against unchanged bodies. Collector, report and comparison code
+was preserved. The only new script is the fixed five-line wrapper; existing
+effect consumers/tests were updated rather than adding a checking framework.
+Existing diagnostic review entries retain their prior partial status: this
+closeout does not claim full-batch ledger adoption or full preflight acceptance.
+
+Planning templates/workflows remain frozen. No browser suite, deployment, AWS,
+database, saved-design change, preview-service restart or commit occurred.
+No real-page measurement, accepted baseline or speed improvement is claimed.
+Other existing worktree changes were preserved. There is no remaining blocker
+to these two repairs; later performance-plan work remains outside this turn.
+
+## 2026-11-29 — Two-hour catalogue improvement run
+
+Approved run: 00:56:24–02:56:24 UTC, progress checkpoint at 01:26:24.
+The user approved measurement integration and the highest-impact existing
+performance fixes within that cap, not completion of all original Phase 1 work.
+No planning-harness expansion, reporting-format upgrade, second-app adoption,
+browser suite, deployment, AWS, database or saved-design mutation. No commit.
+The user is unavailable for normal-browser sampling during this run. Real Windows
+page/action timings and a comparable browser baseline therefore remain missing;
+structural work and controlled fixtures cannot substitute for those observations.
+
+Bounded consumer/predicate inventory before editing:
+
+- App-owned performance adapter and fixed operation list consume the existing
+  browser recorder/Contracts. The catalogue bootstrap supplies checked source
+  metadata and bounded same-origin delivery; its Vite configuration supplies
+  the same operations to the existing collector. Four initial operations are
+  page readiness, settings opening, Text Field CSS selection and design choice.
+  Only supported committed-content readiness is reported; region/shell frame
+  readiness remains absent until its actual acknowledgement is connected.
+  Source/register/start rejection preserves the existing safe Result error;
+  missing timestamps, unavailable context, supersession and bounded buffer loss
+  cannot become successful measurements. Original app handlers still run once.
+  No new logging service, diagnostic vocabulary or report endpoint is introduced.
+- PreviewDocumentScrollbar owns its current document styles. Separate original
+  ownership/restoration from appearance updates; collect reads before writes,
+  avoid unchanged mutations, retain important priorities and pre-existing class.
+  Current source performs 17 computed reads and up to 34 declaration mutations
+  per completed subsequent render (restore plus reapply), not an observed time.
+  A private style-transaction helper and focused fake-document unit fixture prove
+  ordering, reuse and restoration; actual browser lifecycle is not claimed.
+- Three existing object allocations are narrowed: empty fonts in
+  DesignSettingsScope, selection context in DesignProvider, and baseline/patch
+  merge in DesignSystemWorkspace. Real settings/revision/design changes retain
+  their invalidation and existing validation/failure semantics; save/update
+  control flow is not changed.
+- Three public catalogue entries (selection, authoring, rendering) reuse existing
+  definitions. Seven root consumers move to their actual narrow owners; root
+  compatibility remains. Registry default fallback and design.unsupported,
+  authoring revision/conflict/validation and capture readiness are preserved.
+  Existing manifests/compiler includes/import guards and boundary fixtures own
+  proof. CSS generation, typography routes and lazy legacy capture are deferred.
+
+Parent owns manifests/lockfile, host/bootstrap integration, review ledger and
+handoff. Delegates own disjoint measurement, style/memoisation and import slices.
+Existing dirty changes are preserved. Focused Node fixtures, current compiler
+and package-boundary checks prove affected code only; no new DOM test framework.
+Check cost is bounded within the two-hour run and unchanged proof is reused.
+
+### Bounded-run handoff
+
+Implementation is complete for this run's selected slices, not for the whole
+performance plan. The work stopped well before the two-hour cap rather than
+expanding into missing browser qualification or older test repairs.
+
+1. Forms now consumes the existing browser recorder for initial normal-page
+   readiness, opening settings, Text Field CSS selection and design switching.
+   Original event times and starting settings context survive delayed metadata;
+   superseded/failed/unavailable operations cannot become successful observations.
+   Independent review corrected iframe eligibility, initial-route attribution
+   and optional timing failures. Native app handlers still run once.
+2. Development HTML now supplies the source identity used by the page. The
+   catalogue transport validates it against the current metadata response and
+   refuses stale/missing/built identities. Reads/writes are bounded numeric
+   loopback requests without authoring credentials. Existing v1 reports remain
+   provisional, and no invented observations were inserted into the live report.
+3. Document-scrollbar ownership no longer restores/reapplies all declarations on
+   every render. Its private helper batches computed reads, skips unchanged writes
+   and restores original priorities/class on release.
+4. Empty fonts, design selection and the workspace settings merge now reuse their
+   unchanged inputs. Validation, Save/Publish, in-flight edits and saved data are
+   unchanged. No state-store rewrite.
+5. Catalogue selection/authoring/rendering entries replace seven broad imports.
+   Root compatibility and eager capture remain. The seven consumers' compiled
+   catalogue-only graph changed from 22 modules / 4,953,082 bytes to 15 modules /
+   403,939 bytes. It excludes external packages, CSS, Vite transformations and
+   browser/network time. Remaining brand profiles account for 375,847 bytes.
+   This is structural evidence, not a user-visible speedup measurement.
+
+Graph source inventory identifiers (sorted path/content SHA-256 pairs):
+
+- Before, reconstructed from HEAD `037d4593910ad9818d858df194976f1920034f42` for
+  the seven initially clean consumers:
+  `228ff48beaabeef6d0889910f57fe9ce501003cc204a2672bc1bb20d724991af`.
+- After:
+  `0a6af86bafce2e29bc557ff4dbbea448b0dcfeb0678461760eaa9848bf896f2c`.
+- These are not complete build fingerprints. The live development source at
+  handoff was
+  `480773933aad2112dcf616108a70fd915edbba9429ca597a06a26de3abe5c42c`.
+
+Focused verification, with unchanged earlier recorder/collector/report proof
+reused:
+
+| Decision/risk | Evidence |
+| --- | --- |
+| Scrollbar ordering/restoration and settings compatibility | 65 scoped tests passed in 3.677s, including 7 scrollbar and 3 settings fixtures; design-system no-emit check passed in 23.75s and package build passed |
+| Narrow exports preserve behavior and reject broad/private imports | Catalogue build passed; first combined boundary/policy run 30/30 in 2.979s; updated exact policy fixtures 24/24 in 2.252s; 9 existing template/session fixtures in 1.445s |
+| Original timing, missing evidence and app effects | Final 13 coordinator/input/action fixtures passed in 1.297s after review corrections |
+| Bounded transport and stale document rejection | 7/7 fixtures passed in 0.680s |
+| Real Vite metadata injection/invalidation and built exclusion | Existing 3 isolated plugin fixtures passed in 2.366s; no browser used |
+| Production consumer and new test types | Existing catalogue TypeScript configuration plus the three new unit files: zero diagnostics, 24.044s |
+| Live host/polling availability | GET Forms/main module/context/report all 200; source meta present; bootstrap transformed; existing report command succeeded in 0.651s and reported no operation evidence |
+
+The recorded HTTP times are command/availability observations, not page-ready
+measurements. Unit tests use controlled dependencies and SSR, not a real DOM or
+Windows browser. There is no accepted baseline and no claim against the page or
+action latency targets.
+
+Integration findings and their bounded resolution:
+
+- A fresh plain Vite command rejected the public TypeScript plugin dependency.
+  Using Vite's installed `--configLoader runner` succeeded; the existing catalogue
+  dev/build commands now select it. No new loader package was installed.
+- Earlier package/test invocations during unfinished compilation were unsuitable
+  setups; corrected invocations passed. Final source/type proof is listed above.
+- The full app/test type-check also reports pre-existing errors in
+  `tests/controls.spec.ts`, `tests/surfaces.spec.ts` and
+  `unit/field-session.test.ts`. New test typing and the touched optional inspection
+  prop were corrected. The older test files were not repaired or suppressed.
+  This run does not claim a full app test type-check or repository preflight pass.
+- Existing diagnostic reviews retain partial debt. Changed source hashes, exact
+  proof references and two scoped adoption records were updated; the existing
+  semantic validator and new operational source hashes passed. Two rejected
+  ledger patch attempts changed no files before the ordered patch succeeded.
+  Direct focused tests were not turned into new registered check machinery.
+
+Runtime handoff:
+
+- Updated frontend: **http://127.0.0.1:5198/forms** (terminal-owned process).
+  The existing 5194 service was preserved; it still uses its older host
+  configuration and does not provide the new measurement endpoints. No shared
+  service/API/PostgreSQL restart was performed.
+- 5198 proxies the existing local authoring API through 5194. No authoring API
+  write was issued during proof. A different port is a different browser origin:
+  unsaved tab/session settings from 5194 are not copied into 5198.
+- Poll without a browser suite:
+  `bash scripts/03.product/frontend/performance/script.sh report --origin http://127.0.0.1:5198`.
+- Real Windows sampling, initial root/layout readiness, embedded-frame
+  acknowledgement, gallery/Save/Publish coverage, built-mode recording,
+  instrumentation overhead, lazy capture, selected CSS and FP-08/09 remain open.
+  The user was unavailable for sampling; do not manufacture a baseline or claim
+  every original story is finished.
+
+Planning harness/templates/checkers remain frozen. No browser suite, deployment,
+AWS, database work, saved/published design modification, commit or unrelated
+repair occurred. Existing user changes remain intact.
+
+Finished at approximately 01:25 UTC, about 29 minutes after the approved run
+started. Final scoped whitespace check passed. The live host also transformed
+the new measurement module, actual ControlsPage and narrow selection entry with
+HTTP 200 JavaScript responses. This is module availability, not browser execution.

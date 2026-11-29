@@ -1,5 +1,5 @@
-import {createContext, useContext, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction} from 'react';
-import {DesignProvider, Surface, Button, ActionsScope, FieldsScope, Checkbox, Flex, TextInput, TextArea, SimpleSelect, SimpleSelectThumbnail, MultiSelectSimple, MultiSelectPanel, defaultTextAreaSettings, FieldGrid, FieldBox, Heading, validateFields, useDesignSettings, type FieldPolicy} from '@kanbien/design-system';
+import {createContext, useContext, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type Dispatch, type ReactElement, type ReactNode, type SetStateAction} from 'react';
+import {DesignProvider, Surface, Button, ActionTarget, ActionsScope, FieldsScope, Checkbox, Flex, TextInput, TextArea, SimpleSelect, SimpleSelectThumbnail, MultiSelectSimple, MultiSelectPanel, defaultTextAreaSettings, FieldGrid, FieldBox, Heading, validateFields, useDesignSettings, type FieldPolicy} from '@kanbien/design-system';
 import {ColourScope} from '@kanbien/design-system/colour/react';
 import {browserSession, loadSessionColours, sessionColourDefinition, validateSessionColours} from '../colour-session';
 import {usePreviewDesign} from '../colour/usePreviewDesign';
@@ -13,6 +13,8 @@ import {FieldGlobalSettings,controlStateLabels,fieldGlobalSections,type FieldGlo
 import {FieldElementSettings} from '../inspection/FieldElementSettings';
 import {CheckboxSettings} from '../inspection/CheckboxSettings';
 import {TextFieldSettings} from '../inspection/TextFieldSettings';
+import {catalogueInputTime,useCataloguePerformance} from '../inspection/FrontendPerformance';
+import type {TextFieldScope} from '../inspection/text-field-declarations';
 import {LayoutViewport} from '../inspection/LayoutViewport';
 import {ViewportSettings,type ViewportState} from '../inspection/ViewportSettings';
 import {LayoutPrimitivesScope,SurfacesScope,resolveSurfaceColours,surfaceToneRoles} from '@kanbien/design-system';
@@ -60,9 +62,11 @@ export function ControlsPage() {
   return <FormSamplesState><ControlsWorkbench/></FormSamplesState>;
 }
 function ControlsWorkbench() {
+  const performance=useCataloguePerformance();
   const requestedSection=new URLSearchParams(window.location.search).get('section');
   const initialSection=[...elementSections,...fieldGlobalSections].some(([key])=>key===requestedSection)?requestedSection as FormSection:undefined;
   const [panelOpen,setPanelOpen]=useState(initialSection!==undefined);
+  const [textFieldInspection,setTextFieldInspection]=useState<TextFieldScope>();
   const [section,setSection]=useState<FormSection>(initialSection??'textField');
   const globalSection=fieldGlobalSections.some(([key])=>key===section);
   const isCheckbox=section==='checkbox';
@@ -70,10 +74,11 @@ function ControlsWorkbench() {
   const isMulti=section==='multiSelectSimple'||section==='multiSelectPanel';
   const isSelect=section==='simpleSelect'||section==='simpleSelectThumbnail'||isMulti;
   const sectionTitle=[...elementSections,...fieldGlobalSections].find(([key])=>key===section)![1];
-  const openSection=(value:FormSection)=>{setSection(value);setPanelOpen(true);const url=new URL(window.location.href);url.searchParams.set('section',value);window.history.replaceState(null,'',url.pathname+url.search+url.hash);};
-  const sectionLink=(value:FormSection,title:string)=><Link key={value} className="ds-menu-link" href={'/forms?section='+value} aria-current={section===value?'page':undefined} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSection(value);}}}>{title}</Link>;
+  const openSection=(value:FormSection,startedAt?:number|null)=>{if(startedAt!==undefined&&(!panelOpen||value!==section))performance?.start('settings.open',startedAt,'controls:'+value);setSection(value);setPanelOpen(true);const url=new URL(window.location.href);url.searchParams.set('section',value);window.history.replaceState(null,'',url.pathname+url.search+url.hash);};
+  const sectionLink=(value:FormSection,title:string)=><Link key={value} className="ds-menu-link" href={'/forms?section='+value} aria-current={section===value?'page':undefined} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSection(value,catalogueInputTime(event));}}}>{title}</Link>;
   const [showClickFocus,setShowClickFocus]=useState(false);
-  const editButton=useRef<HTMLButtonElement>(null);
+  const settingsTrigger=useRef<HTMLElement>(null);
+  const inspectFieldBox=(container:ReactElement,title:string,appearance?:TextFieldScope['state'])=>section!=='textField'?container:<ActionTarget key={container.key} asChild label={'Edit Text Field'+(title?' — '+title:'')} aria-controls={viewport.enabled?undefined:'controls-settings'} aria-expanded={panelOpen} onActivate={trigger=>{settingsTrigger.current=trigger;if(appearance)setTextFieldInspection({group:appearance==='rest'?'Background and borders':'Interaction states',state:appearance});openSection('textField');}}>{container}</ActionTarget>;
   const {registry,design,selectDesign,template}=usePreviewDesign();
   const fields=usePreviewFields(),actions=usePreviewActions(registry.productId,design);
   const spacing=usePreviewLayoutPrimitives(),surfaces=usePreviewSurfaces();
@@ -135,7 +140,7 @@ function ControlsWorkbench() {
   </LayoutViewport>;
   const savedShells=settings?.settings.shells??registry.designs.find(d=>d.id===design)?.shells??{};
   const scope=(content:ReactNode)=><DesignProvider registry={registry} design={design} settingsTypography={!applySessionType} data-ds-calibration={applySessionType?typography!.pairing:undefined}><div style={typeStyles as CSSProperties}><ControlsColourScope definition={colours} theme={theme??colours.selection.theme} settings="local" dir={direction} className="controls-workbench" showClickFocus={showClickFocus}><ActionsScope policy={actions.policy} settings="local">{content}</ActionsScope></ControlsColourScope></div></DesignProvider>;
-  return <AuthoringPageLayout id="controls" title="Forms" direction={direction} settingsTitle={sectionTitle+' settings'} settingsOpen={panelOpen} onSettingsOpenChange={setPanelOpen}
+  return <AuthoringPageLayout id="controls" title="Forms" direction={direction} settingsTitle={sectionTitle+' settings'} settingsVersion={section} measurementEligible={!viewport.enabled&&!isMulti} settingsOpen={panelOpen} onSettingsOpenChange={setPanelOpen} settingsTriggerRef={settingsTrigger}
    menu={<><MenuSection title="Global form settings">{fieldGlobalSections.map(([key,title])=>sectionLink(key,title))}</MenuSection><MenuSection title="Form elements">{elementSections.map(([key,title])=>sectionLink(key,title))}</MenuSection></>}
    settings={<FieldsScope policy={previewPolicy} settings="local"><details className="controls-inspection"><summary>Design and inspection</summary>
               <label>Reading direction<select aria-label="Reading direction" value={direction} onChange={e=>setDirection(e.target.value as 'ltr'|'rtl')}><option value="ltr">LTR</option><option value="rtl">RTL</option></select></label>
@@ -149,7 +154,7 @@ function ControlsWorkbench() {
             </details>
             <div id="controls-properties-panel">
               {section!=='textField'&&<p>Element class <code>ds-field__control</code><br/>Container class <code>ds-field-box</code></p>}
-              {section==='textField'&&<TextFieldSettings key={fields.identity} policy={policy} change={edit} roles={roles} receiver={receiver}/>}
+              {section==='textField'&&<TextFieldSettings key={fields.identity} policy={policy} change={edit} roles={roles} receiver={receiver} {...(textFieldInspection?{inspection:textFieldInspection}:{})}/>}
               {section!=='textField'&&<>
                 {isCheckbox?<CheckboxSettings policy={policy} change={edit} roles={roles} receiver={receiver}/>:globalSection?<FieldGlobalSettings section={section as FieldGlobalSection} policy={policy} change={edit} roles={roles} receiver={receiver}/>:<FieldElementSettings kind={section as 'textArea'|'simpleSelect'|'simpleSelectThumbnail'|'multiSelectSimple'|'multiSelectPanel'} policy={policy} change={edit} roles={roles}/>}
               </>}
@@ -177,23 +182,24 @@ function ControlsWorkbench() {
               {globalSection&&<p>Text field example · these rules apply to all form controls.</p>}
               <FieldsScope policy={previewPolicy} settings="local" className="controls-field-scope">
                 <FieldGrid outlines={outlines} aria-label={globalSection?'Text field samples':sectionTitle+' samples'}>
-                  {Array.from({length:sampleCount},(_,i)=><FieldBox key={i} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} {...(override&&i===sampleCount-1?{span:24}:{} )}>
+                  {Array.from({length:sampleCount},(_,i)=>inspectFieldBox(<FieldBox key={i} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} {...(override&&i===sampleCount-1?{span:24}:{} )}>
                     {specimen(i)}
-                  </FieldBox>)}
+                  </FieldBox>,'Sample '+(i+1)))}
                 </FieldGrid>
               </FieldsScope>
-              <Button ref={editButton} variant="secondary" className="controls-edit" aria-expanded={panelOpen} aria-controls={viewport.enabled||isMulti?undefined:'controls-settings'} onClick={()=>openSection(section)}>Edit</Button>
+              <Button variant="secondary" className="controls-edit" aria-expanded={panelOpen} aria-controls={viewport.enabled||isMulti?undefined:'controls-settings'} onClick={event=>{settingsTrigger.current=event.currentTarget;openSection(section,catalogueInputTime(event));}}>Edit</Button>
             </Surface>
             <Surface as="section" className="controls-states" aria-label={(globalSection?'Text field':sectionTitle)+' states'}>
               <details onToggle={e=>setShowStates(e.currentTarget.open)}><summary>All states — {globalSection?'text field':sectionTitle.toLowerCase()}</summary>
-                <p>Appearance samples of the same shared field. Hover, focus-indicator and active/editing samples show their paint without moving keyboard focus. Disabled and error use native semantics.</p>
-                {showStates&&<FieldsScope policy={previewPolicy} settings="local"><FieldGrid aria-label={(globalSection?'Text field':sectionTitle)+' state gallery'}>{galleryStates.map(([key,title])=><FieldBox key={key} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} data-field-preview-state={key}>
+                <p>{section==='textField'?'Select a sample heading or its surrounding space to open settings. Fields remain interactive; the named appearance is shown without changing keyboard focus. Disabled samples keep their native disabled behaviour.':'Appearance samples of the same shared field. Hover, focus-indicator and active/editing samples show their paint without moving keyboard focus. Disabled and error use native semantics.'}</p>
+                {showStates&&<FieldsScope policy={previewPolicy} settings="local"><FieldGrid aria-label={(globalSection?'Text field':sectionTitle)+' state gallery'}>{galleryStates.map(([key,title])=>inspectFieldBox(<FieldBox key={key} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} data-field-preview-state={key}>
                   <p className="controls-state-label">{title}</p>
                   {specimen(0,key,true)}
-                </FieldBox>)}</FieldGrid></FieldsScope>}
+                </FieldBox>,title,key==='mixed'?'checked':key))}</FieldGrid></FieldsScope>}
               </details>
             </Surface></>)}
             {savedColours.notice&&<p role="status">{savedColours.notice}</p>}
           </main>)}
   </AuthoringPageLayout>;
 }
+import '@kanbien/design-catalogue/typography.css';

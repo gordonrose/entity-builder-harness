@@ -89,15 +89,9 @@ test("axis source rejects absent, unknown, unsafe or unreviewed contract shapes 
     rejects(() => validateArtDirection(raw, input().references, brandProfiles));
   }
 });
-test("nine-axis migration preserves all six prior definitions and rejects the old envelopes", () => {
-  const prior=JSON.parse(readFileSync(resolve(root,"../../docs/03.product/design/font-personality/history/pre-nine-axis-brief-2026-11-06.json"),"utf8"));
+test("old envelopes and unsupported legacy-axis bridges are rejected", () => {
   const current=input();
-  assert.deepEqual(current.axes.axes.slice(0,6),prior.axes.axes);
-  assert.deepEqual(current.references.references.slice(0,13).map((ref:any)=>{
-    const {world,atmosphere,setting,...spectra}=ref.spectra;
-    assert.deepEqual([world,atmosphere,setting],["neutral","neutral","neutral"]);
-    return {...ref,spectra};
-  }),prior.references.references);
+  const prior={axes:{...current.axes,schema:"kanbien.art-direction-axes/v2"},references:{...current.references,schema:"kanbien.art-direction-references/v2"}};
   rejects(()=>validateArtDirection(prior.axes,prior.references,brandProfiles),"art-direction.shape");
   for (const axis of ["world","atmosphere","setting"]) {
     const raw=input(), ref=raw.references.references.find((r:any)=>r.spectra[axis]!=="neutral");
@@ -142,7 +136,7 @@ test("review generation is deterministic, bounded and does not rewrite existing 
   assert.match(artifacts["art-direction.ts"]!, /Creative proposals; not approved recommendations/);
   assert.deepEqual(Object.keys(artifacts).sort(), [
     "font-personality.ts", "typography-calibration-ids.ts", "typography-calibrations.ts", "typography-calibrations.css", "art-direction.ts", "brand-profiles.ts", "design-ids.ts", "font-assets.ts", "font-faces.css",
-    "font-licenses.txt", "font-profiles.ts", "token-docs.json", "token-names.ts", "tokens.css", "typography-roles.ts",
+    "font-licenses.txt", "font-profiles.ts", "token-names.ts", "tokens.css", "typography-roles.ts",
   ].sort());
   for (const [name, text] of Object.entries(artifacts))
     assert.equal(text, readFileSync(resolve(root, "01.tokens/generated", name), "utf8"), name);

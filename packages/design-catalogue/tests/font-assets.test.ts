@@ -38,12 +38,12 @@ function dependencies(target:string) {
     }
   }
 }
-test("installed pinned fonts produce 240 families with verified static and variable Latin faces, fifteen deterministic artifacts and original notices",()=>{
+test("installed pinned fonts produce 240 families with verified static and variable Latin faces, fourteen deterministic artifacts and original notices",()=>{
   const result=buildFontAssets(catalogue(),families());
   assert.equal(result.fontAssets.length,240);
   assert.equal(result.fontAssets.flatMap(font=>font.faces).length,294);
   assert.equal(fontAssets.length,240);
-  assert.equal(Object.keys(generatedArtifacts()).length, 15);
+  assert.equal(Object.keys(generatedArtifacts()).length, 14);
   assert.deepEqual(generatedArtifacts(),generatedArtifacts());
   assert.doesNotMatch(result.css,/https?:|local\(|@import/);
   for(const font of result.fontAssets) {

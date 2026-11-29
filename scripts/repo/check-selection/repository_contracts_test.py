@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.repository-contracts
-#   version: 33
+#   version: 34
 #   status: active
 #   created_on: "2026-10-29"
-#   updated_on: "2026-11-27"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -877,7 +877,7 @@ class RepositoryContractTests(unittest.TestCase):
                 'scripts/00.chat/metrics/data/chat-pricing.json'}, common_environment + metrics_environment),
         }
         wrapper = (ROOT / 'scripts/repo/check-selection/smoke-test.sh').read_text()
-        self.assertEqual(selection.LOCAL_EFFECTS, {'read-only', 'writes-files'})
+        self.assertEqual(selection.LOCAL_EFFECTS, {'read-only', 'writes-files', 'loopback-network'})
         for identity, (unit, child, inputs, environment) in expected.items():
             with self.subTest(identity=identity):
                 check = checks[identity]

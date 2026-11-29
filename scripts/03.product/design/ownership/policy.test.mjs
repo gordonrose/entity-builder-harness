@@ -4,7 +4,7 @@
 //   version: 6
 //   status: active
 //   created_on: "2026-11-07"
-//   updated_on: "2026-11-27"
+//   updated_on: "2026-11-29"
 //   layer: 03.product
 //   domain: product-design-composition
 //   disciplines: [frontend, architecture]
@@ -230,10 +230,44 @@ test('preview authoring is permitted while all brochure entries stay catalogue-f
  assert.ok(sourceViolations('brochure','apps/design-system-brochure/src/BrochureArticle.tsx',"import x from './colour/NamedColoursPage';").length);
  assert.ok(sourceViolations('brochure','apps/design-system-brochure/src/DesignSystemBrochure.tsx',"import('./colour/ComposerRoute');").length);
 });
+test('preview authoring admits the named small catalogue entries without private subpaths',()=>{
+ const file='apps/design-system-authoring/frontend/src/colour/usePreviewDesign.ts';
+ for(const entry of ['selection','authoring','rendering'])assert.deepEqual(sourceViolations('preview-authoring',file,`import x from '@kanbien/design-catalogue/${entry}';`),[]);
+ for(const entry of ['selection/private','authoring/revisions','rendering/private','dist/index.js'])assert.ok(sourceViolations('preview-authoring',file,`import x from '@kanbien/design-catalogue/${entry}';`).length);
+});
+test('performance consumers admit only their named public runtime entries',()=>{
+ const app='apps/design-system-authoring/frontend/src/inspection/FrontendPerformance.tsx',product='products/design-system-catalogue/frontend/main.tsx';
+ for(const specifier of ['@kanbien/platform-frontend-browser/observability','@kanbien/platform-contracts/frontend-performance'])
+  assert.deepEqual(sourceViolations('preview-authoring',app,`import x from '${specifier}';`),[]);
+ for(const specifier of ['@kanbien/design-system-authoring-frontend/performance','@kanbien/design-system-authoring-frontend/performance/operations','@kanbien/platform-contracts/frontend-performance'])
+  assert.deepEqual(sourceViolations('product',product,`import x from '${specifier}';`),[]);
+ for(const specifier of ['@kanbien/platform-frontend-browser/observability/private','@kanbien/platform-frontend-browser/performance','@kanbien/platform-contracts/frontend-performance/private'])
+  for(const [owner,file]of [['preview-authoring',app],['product',product]])assert.ok(sourceViolations(owner,file,`import x from '${specifier}';`).length);
+ for(const specifier of ['@kanbien/design-system-authoring-frontend/performance/private','@kanbien/design-system-authoring-frontend/performance/operations/private','@kanbien/another-frontend/performance','@kanbien/platform-frontend-browser/observability/private'])
+  assert.ok(sourceViolations('product',product,`import x from '${specifier}';`).length);
+});
 test('archive tools stay isolated from rendering and catalogue dependencies',()=>{
  assert.deepEqual(sourceViolations('bundles','packages/design-system/bundles/archive.ts',"import {zipSync} from 'fflate';"),[]);
  assert.ok(sourceViolations('shared','packages/design-system/settings.ts',"import {zipSync} from 'fflate';").length);
  for(const specifier of ['@kanbien/design-catalogue','node:fs','@kanbien/app-design-system-brochure/browser'])assert.ok(sourceViolations('bundles','packages/design-system/bundles/archive.ts',`import x from '${specifier}';`).length);
  assert.deepEqual(sourceViolations('brochure','apps/design-system-brochure/src/DesignSystemBrochure.tsx',"import {DesignBundleWorkspace} from '@kanbien/design-system/bundles/react';"),[]);
  assert.ok(sourceViolations('brochure','apps/design-system-brochure/src/DesignSystemBrochure.tsx',"import x from '@kanbien/design-system/bundles/private';").length);
+});
+
+test('startup guard rejects broad runtime and computed loads but permits erased types',async()=>{
+ const {frontendStartupViolations}=await import('./policy.mjs');
+ const file='startup.tsx';
+ assert.deepEqual(frontendStartupViolations(file,"import type {DesignId} from '@kanbien/design-catalogue'; const value:DesignId='design-one';"),[]);
+ assert.deepEqual(frontendStartupViolations(file,"import {isDesignId} from '@kanbien/design-catalogue/selection'; isDesignId('one');"),[]);
+ assert.ok(frontendStartupViolations(file,"import {isDesignId} from '@kanbien/design-catalogue'; isDesignId('one');").length);
+ assert.ok(frontendStartupViolations(file,'import(target);').length);
+});
+test('frontend Node tooling does not grant browser startup access to Node or authoring payloads',()=>{
+ const tooling='products/kanbien-platform/frontend/frontend-performance-plugin.ts',runtime='products/kanbien-platform/frontend/main.tsx';
+ for(const name of ['node:fs','vite','@kanbien/platform-observability/frontend-performance-node']){
+  assert.deepEqual(sourceViolations('frontend-tooling',tooling,`import x from '${name}';`),[]);
+  assert.ok(sourceViolations('product',runtime,`import x from '${name}';`).length);
+ }
+ assert.ok(sourceViolations('frontend-tooling',tooling,"import x from '@kanbien/design-catalogue';").length);
+ assert.deepEqual(sourceViolations('product',runtime,"import x from '@kanbien/platform-frontend-browser/observability';"),[]);
 });

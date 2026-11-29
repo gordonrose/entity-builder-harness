@@ -4,9 +4,36 @@ import {defaultFieldPolicy,defaultDropdownSettings} from '@kanbien/design-system
 import {fieldSessionKey,loadSessionFields,saveSessionFields} from '../src/field-session';
 import {validateFields,fieldNumericRanges,fieldMotionRanges,type FieldPolicy} from '@kanbien/design-system';
 import {applyTextFieldDeclarations,updateTextFieldDeclaration,formatTextFieldDeclarations,textFieldDeclarations,textFieldDeclarationOptions,readTextFieldPath,type TextFieldScope} from '../src/inspection/text-field-declarations';
-import {describeTextFieldValues} from '../src/inspection/text-field-values';
+import {describeTextFieldValues,describeTextFieldConstruction} from '../src/inspection/text-field-values';
+import {textFieldSurfaceConstruction} from '@kanbien/design-system-contracts/design/text-field';
+import {textFieldStyles} from '@kanbien/design-system-contracts/construction-styles';
+import {readFileSync} from 'node:fs';
 import {colourRoles,type ColourRole,type HexColour} from '@kanbien/design-system/colour';
 import {resolveFieldColours} from '@kanbien/design-system';
+test('locked text-field inspection uses the CSS producer without admitting overrides',()=>{
+ const {selector,declarations}=textFieldSurfaceConstruction,before=JSON.stringify(defaultFieldPolicy);
+ assert.equal(Object.isFrozen(textFieldSurfaceConstruction),true);
+ assert.equal(Object.isFrozen(declarations),true);
+ const rows=describeTextFieldConstruction();
+ assert.equal(rows.length,3);
+ for(const [i,row]of rows.entries()){
+  const rule=declarations[i]!;
+  assert.equal(Object.isFrozen(rule),true);
+  assert.equal(row.property,rule.property);assert.equal(row.value,rule.value);
+  assert.equal(row.description,rule.description);assert.equal(row.reason,rule.reason);
+  assert.equal(row.target,'Field surface');assert.equal(row.selector,selector);
+  assert.equal(row.source,'Text-field surface contract');assert.equal(row.locked,true);
+  assert.match(row.reason,/^Locked/);
+  assert.equal(textFieldDeclarations.some(d=>d.property===row.property),false);
+  assert.deepEqual(updateTextFieldDeclaration(defaultFieldPolicy,row.property,'inherit',{group:'Size and spacing'}),{ok:false,message:'This property is not in the selected section.'});
+  assert.equal(applyTextFieldDeclarations(defaultFieldPolicy,row.property+': '+row.value+';').ok,false);
+ }
+ assert.ok(textFieldStyles().includes(selector+' {display:block;position:relative;min-inline-size:0;}'));
+ assert.equal(textFieldStyles(),readFileSync(new URL('../../../../packages/design-system/06.patterns/fields/text-field.css',import.meta.url),'utf8'));
+ Reflect.set(rows[0]!, 'value','not-a-contract-value');
+ assert.equal(describeTextFieldConstruction()[0]!.value,'block');
+ assert.equal(JSON.stringify(defaultFieldPolicy),before);
+});
 test('every CSS editor property has a contextual tooltip without changing its allowed values',()=>{
  for(const declaration of textFieldDeclarations){assert.ok(declaration.description.length>50,declaration.property);assert.match(declaration.description,/inherit/);assert.ok(textFieldDeclarationOptions(defaultFieldPolicy,declaration).includes('inherit'));}
  const description=(property:string)=>textFieldDeclarations.find(d=>d.property===property)!.description;
@@ -70,6 +97,9 @@ test('expanded text field declarations reuse shared admission and roundtrip ever
  const bytes=JSON.stringify(inspected),rows=describeTextFieldValues(inspected,roles,'#FFFFFF',textFieldDeclarations),row=(property:string)=>rows.find(row=>row.property===property)!;
  assert.equal(row('border-radius').configured,'0.5rem');assert.equal(row('border-radius').value,'0.5rem');assert.equal(row('border-radius').source,'Text Field override');
  assert.equal(row('padding-inline').configured,'inherit');assert.equal(row('padding-inline').value,defaultFieldPolicy.paddingInline);assert.equal(row('padding-inline').source,'Inherited from Global form settings');
+ assert.equal(row('padding-inline').target,'Control');assert.equal(row('--field-label-font-size').target,'Label');
+ assert.equal(row('--field-width').target,'Field layout');assert.equal(row('--field-rest-placeholder').target,'Placeholder');
+ assert.equal(row('--field-helper-motion').target,'Helper text');
  assert.equal(row('min-height').value,'2.5rem');assert.match(row('min-height').source,/Global form settings.*density/);
  assert.equal(row('border-style').value,'solid');assert.match(row('border-style').source,/shared component defaults/);
  assert.equal(row('--field-label-column-width').value,'half');assert.match(row('--field-label-column-width').source,/shared component defaults/);
@@ -83,6 +113,8 @@ test('expanded text field declarations reuse shared admission and roundtrip ever
  const first=updateTextFieldDeclaration(scoped,'padding-inline','1.5rem',sizeScope);assert.equal(first.ok,true);
  if(first.ok){
   assert.equal(first.policy.elements?.text?.paddingInline,'1.5rem');assert.equal(JSON.stringify(scoped),snapshot);
+  const resolved=describeTextFieldValues(first.policy,roles,'#FFFFFF',textFieldDeclarations).find(row=>row.property==='padding-inline')!;
+  assert.equal(resolved.configured,'1.5rem');assert.equal(resolved.value,'1.5rem');assert.equal(resolved.source,'Text Field override');
   const second=updateTextFieldDeclaration(first.policy,'--field-width','medium',sizeScope);assert.equal(second.ok,true);
   if(second.ok){
    assert.equal(second.policy.elements?.text?.paddingInline,'1.5rem');assert.equal(second.policy.elements?.text?.text?.width,'medium');

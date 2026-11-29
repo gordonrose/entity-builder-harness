@@ -1,20 +1,22 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {ApplicationShell,DesignProvider,defineDesignRegistry,useDesignRegistry,validateShellLayout,shellPanelSlots,type ShellPanelSlot,type ShellSlot,type ShellContent} from "@kanbien/design-system";
 import "./shell-lab.css";
+import {useSpecimenContext,useSpecimenApplied} from "../specimens/specimen-context";
 import {normaliseShellEdit} from "../inspection/shellEditing";
 export function ShellFrame(){
+ const context=useSpecimenContext();
  const registry=useDesignRegistry()!,initial=registry.designs.find(d=>d.id===registry.defaultDesign)!;
- const [current,setCurrent]=useState({template:"dashboard",policy:initial.shells!.dashboard!,design:initial.id,direction:"ltr" as "ltr"|"rtl",longContent:false});
+ const [current,setCurrent]=useState({template:"dashboard",policy:initial.shells!.dashboard!,design:initial.id,direction:"ltr" as "ltr"|"rtl",longContent:false,version:0});
  const notes=useRef<HTMLInputElement>(null);
  useEffect(()=>{
-  const receive=(event:MessageEvent)=>{
-   if(event.origin!==location.origin||event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=="object"||Array.isArray(event.data))return;
-   const p=event.data,keys=["type","template","policy","design","direction","longContent"];
-   const available=typeof p.design==="string"?registry.designs.find(d=>d.id===p.design)?.shells:undefined;
-   if(Object.keys(p).length!==keys.length||Object.keys(p).some(k=>!keys.includes(k))||p.type!=="kanbien.shell-settings/v1"||typeof p.template!=="string"||!available||!Object.hasOwn(available,p.template)||!["ltr","rtl"].includes(p.direction)||typeof p.longContent!=="boolean")return;
-   try{const policy=validateShellLayout(p.policy);setCurrent({template:p.template,policy,design:p.design,direction:p.direction,longContent:p.longContent});}catch{}
-  };window.addEventListener("message",receive);window.parent.postMessage({type:"kanbien.shell-ready/v1"},location.origin);return()=>window.removeEventListener("message",receive);
- },[registry]);
+  const p=context.parameters as Record<string,unknown>|null;
+  if(!p||typeof p!=='object'||Array.isArray(p))return;
+  const available=registry.designs.find(d=>d.id===context.design)?.shells;
+  if(typeof p.template!=='string'||!available||!Object.hasOwn(available,p.template)||p.design!==context.design||
+   (p.direction!=='ltr'&&p.direction!=='rtl')||typeof p.longContent!=='boolean')return;
+  try{const policy=validateShellLayout(p.policy);setCurrent({template:p.template,policy,design:context.design,direction:p.direction,longContent:p.longContent,version:context.version});}catch{/* Invalid values are never applied. */}
+ },[context,registry]);
+ useSpecimenApplied(current.version===context.version);
  const scoped=useMemo(()=>defineDesignRegistry({...registry,schema:"kanbien.runtime-design-registry/v3",designs:registry.designs.map(d=>({...d,regions:d.regions??{},shells:{...d.shells,[current.template]:current.policy}}))}),[registry,current.policy,current.template]);
  const dismiss=(slot:ShellPanelSlot)=>{
   setCurrent(s=>({...s,policy:validateShellLayout(normaliseShellEdit({...s.policy,sides:{...s.policy.sides,[slot]:null}}))}));

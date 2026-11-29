@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.design.workflow.product-design-composition
-version: 2
+version: 3
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-22"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: product-design-composition
 disciplines: [frontend, architecture, agentic]
@@ -24,6 +24,9 @@ browser frontend composition. This is not the server-runtime bootstrap workflow
 and does not grant deployment, Git publication or backend feature authority.
 
 ## Required context
+
+For browser composition and preview work, apply the shared
+[frontend performance standard](../../standards/frontend-performance.v1.md).
 
 For named ZIP preset portability follow the portable-settings section of
 [product-owned designs](../standards/product-owned-designs.v1.md) and the named

@@ -1,10 +1,25 @@
 import {actionComponentDefaults} from '../../actions.js';
-import type {ReactNode} from 'react';
+import {cloneElement,Fragment,isValidElement,type ReactElement,type ReactNode} from 'react';
 import {NativeButton, NativeLink, type NativeButtonProps, type NativeLinkProps} from '../../05.primitives/Action/Action.js';
 import {actionClass, type ActionVariant, type ActionSize} from '../../06.patterns/actions/actions.js';
 import {LayoutInputError} from '../../validation.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {defaultControlSizingPolicy} from '@kanbien/design-system-contracts/foundations';
+
+export type ActionTargetProps=Omit<NativeButtonProps,'children'|'onClick'|'aria-label'|'loading'|'type'>&{
+ label:string;children:ReactNode;asChild?:boolean;onActivate:(trigger:HTMLButtonElement)=>void;
+};
+/** The container action and native controls inside it remain independent. */
+export function ActionTarget({label,children,asChild=false,onActivate,className,...props}:ActionTargetProps){
+ if(typeof label!=='string'||!label.trim())throw new LayoutInputError('actions.label');
+ if(typeof onActivate!=='function'||children==null||typeof asChild!=='boolean'||(asChild&&(!isValidElement(children)||children.type===Fragment)))throw new LayoutInputError('actions.props');
+ const container=asChild?children as ReactElement<{className?:string;children?:ReactNode}>:undefined;
+ const content=<>
+  <div className="ds-action-target__content">{container?container.props.children:children}</div>
+  <NativeButton {...props} type="button" className={['ds-action-target__trigger',className].filter(Boolean).join(' ')} aria-label={label} onClick={event=>onActivate(event.currentTarget)}/>
+ </>;
+ return container?cloneElement(container,{className:[container.props.className,'ds-action-target'].filter(Boolean).join(' '),children:content}):<div className="ds-action-target">{content}</div>;
+}
 
 type Appearance = {variant?: ActionVariant; size?: ActionSize; fullWidth?: boolean};
 export type ButtonProps = NativeButtonProps & Appearance & {children: ReactNode; startIcon?: ReactNode; endIcon?: ReactNode};

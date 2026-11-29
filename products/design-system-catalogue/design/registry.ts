@@ -1,5 +1,5 @@
 import {defineDesignRegistry} from "@kanbien/design-system";
-import {designOptions} from "@kanbien/design-catalogue";
+import {designOptions} from "@kanbien/design-catalogue/selection";
 import {regionTemplates} from "@kanbien/design-catalogue/regions";
 import {shellTemplates} from "@kanbien/design-catalogue/shells";
 // Product-owned selection of the catalogue's current layout fixtures.

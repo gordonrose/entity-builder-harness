@@ -25,6 +25,10 @@
       "types": "./dist/bundles/index.d.ts",
       "default": "./dist/bundles/index.js"
     },
+    "./bundles/capture": {
+      "types": "./dist/bundles/capture.d.ts",
+      "default": "./dist/bundles/capture.js"
+    },
     "./colour": {
       "types": "./dist/colour/index.d.ts",
       "default": "./dist/colour/index.js"
