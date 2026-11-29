@@ -2331,7 +2331,9 @@ class SessionHandoffTests(unittest.TestCase):
                             reserved = document["operations"][key]
                             context = {"binding": self.binding, "reservation": reserved, "request": reserved["request"],
                                 "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}}
-                            self.assertIsNone(native.observe_operation_completion(context))
+                            for terminal_status in ("succeeded", "failed"):
+                                self.assertIsNone(native.observe_operation_completion(
+                                    {**context, "gate_facts": {"status": terminal_status}}))
                             with self.assertRaises(assembly.TaskAssemblyFailure): native.complete_operation(context)
                     for field in ("raw", "history", "child_history", "submissions"):
                         self.assertEqual(self.read().get(field), before.get(field))
@@ -2729,6 +2731,59 @@ class SessionHandoffTests(unittest.TestCase):
             self.assertEqual(self.read()["history"], valid["history"])
             self.assertEqual(self.read()["submissions"], valid["submissions"])
         self.write(valid)
+
+    def test_unknown_discovery_allocation_requires_complete_source_name_absence(self):
+        facts = self.native_cleanup_fixture(whole_graph=True, cleanup=False)
+        foundation = dict(self.plan["stack_names"])["foundation"]
+        identifier = self.delete_inputs(foundation)["stack_id"]
+        state = self.read()
+        selected = {logical for (stack, logical), fact in facts.items() if stack == foundation
+            and fact["kind"] in ("AWS::ServiceDiscovery::PrivateDnsNamespace", "AWS::ServiceDiscovery::Service")}
+        for row in state["resources"][identifier]:
+            if row["LogicalResourceId"] in selected:
+                row.pop("PhysicalResourceId", None)
+        document = json.loads(state["raw"])
+        manifest = document["physical_resources"][foundation]
+        for position, (logical, _) in enumerate(self.adapter._resource_index(foundation)):
+            if logical in selected:
+                manifest["slots"][position] = "unknown"
+        manifest["namespaces"] = ["unknown"]
+        manifest["observation_sha256"] = OWNER._digest({key: value for key, value in manifest.items()
+            if key not in ("observation_sha256", "observed_at")})
+        state["raw"] = json.dumps(document)
+        self.write(state)
+        self.adapter.seal()
+        for stack in reversed(self.plan["stack_order"]):
+            self.adapter.delete(**self.delete_inputs(stack)); self.confirm_fixture_delete(stack)
+        baseline = self.read()
+        values = json.loads(baseline["raw"])["resolved"]["creation:" + foundation]["inputs"]["values"]
+        name = values["ResourceNamePrefix"] + ".internal"
+        namespace_call = json.dumps(["servicediscovery", "list-namespaces", {}], sort_keys=True, separators=(",", ":"))
+        zone_call = json.dumps(["route53", "list-hosted-zones-by-name", {"DNSName": name + "."}], sort_keys=True, separators=(",", ":"))
+        variants = (
+            ({"Namespaces": []}, {"HostedZones": [], "IsTruncated": False}, "absent"),
+            ({"Namespaces": [{"Name": name}]}, {"HostedZones": [], "IsTruncated": False}, "unknown"),
+            ({"Namespaces": []}, {"HostedZones": [{"Name": name.upper() + "."}], "IsTruncated": False}, "unknown"),
+            ({"Namespaces": [], "NextToken": "private-canary"}, {"HostedZones": [], "IsTruncated": False}, "unknown"),
+            ({"Namespaces": []}, {"HostedZones": [], "IsTruncated": True}, "unknown"),
+            ({"Namespaces": []}, {"HostedZones": []}, "unknown"),
+            ({"Namespaces": [{}]}, {"HostedZones": [], "IsTruncated": False}, "unknown"),
+        )
+        for namespaces, zones, status in variants:
+            with self.subTest(status=status, namespaces=namespaces, zones=zones):
+                state = deepcopy(baseline)
+                state["native_replies"][namespace_call] = {"response": namespaces}
+                state["native_replies"][zone_call] = {"response": zones}
+                self.write(state)
+                report = self.adapter.observe_resource_cleanup(stack=foundation, stack_id=identifier)
+                rows = [row for row in report["resources"] if row["logical_id"] in selected]
+                self.assertEqual(len(rows), 2)
+                self.assertTrue(all(row["status"] == status for row in rows), rows)
+                self.assertEqual(next(row for row in rows if "artifacts" in row)["artifacts"][0]["status"], status)
+                self.assertEqual(json.loads(self.read()["raw"]), json.loads(baseline["raw"]))
+                self.assertEqual(self.read()["history"], baseline["history"])
+                self.assertEqual(self.read()["submissions"], baseline["submissions"])
+                self.assertNotIn("private-canary", json.dumps(report))
 
     def test_native_cleanup_reads_complete_graph_without_confusing_inactive_or_scheduled_deletion(self):
         facts = self.native_cleanup_fixture(whole_graph=True)

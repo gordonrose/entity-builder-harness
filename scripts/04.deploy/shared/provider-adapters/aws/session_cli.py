@@ -5,7 +5,7 @@
 #   version: 4
 #   status: active
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -96,6 +96,7 @@ _ARGUMENTS = {
     ("rds", "describe-db-snapshots"): {"SnapshotType": str, "IncludePublic": bool, "IncludeShared": bool},
     ("rds", "describe-db-instance-automated-backups"): {},
     ("route53", "get-hosted-zone"): {"Id": str},
+    ("route53", "list-hosted-zones-by-name"): {"DNSName": str},
     ("iam", "get-role"): {"RoleName": str},
     ("iam", "tag-role"): {"RoleName": str, "Tags": list},
     ("iam", "list-role-policies"): {"RoleName": str},
@@ -108,6 +109,7 @@ _ARGUMENTS = {
     ("ecs", "describe-task-definition"): {"taskDefinition": str},
     ("ecs", "describe-services"): {"cluster": str, "services": list},
     ("servicediscovery", "get-namespace"): {"Id": str},
+    ("servicediscovery", "list-namespaces"): {},
     ("servicediscovery", "get-service"): {"Id": str},
     ("logs", "describe-log-groups"): {"logGroupIdentifiers": list},
     ("ecr", "describe-repositories"): {"repositoryNames": list},

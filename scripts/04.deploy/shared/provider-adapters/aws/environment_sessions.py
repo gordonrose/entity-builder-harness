@@ -5,7 +5,7 @@
 #   version: 6
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [architecture, security, sre]
@@ -1771,6 +1771,45 @@ class SessionOperations:
         reference = self.records.retain_cleanup_completion(evidence)
         return {"status": "completed", "reference": reference, "stacks": stacks}
 
+    def _absent_discovery(self, stack, values):
+        """Prove present absence by source name, never invent allocation history."""
+        reference = dict(self._pairs)[stack]
+        prefix = "s-" + self.records.binding["session_id"][:19]
+        _require(values.get("ResourceNamePrefix") == prefix, "cleanup-namespace-lineage-unconfirmed")
+        resources = CF.project_string_parameters(self._templates[reference],
+            ("ResourceNamePrefix",), {"ResourceNamePrefix": prefix})["Resources"]
+        namespaces = {logical: row for logical, row in resources.items()
+            if row["Type"] == "AWS::ServiceDiscovery::PrivateDnsNamespace"}
+        if not namespaces:
+            return set()
+        response = self._provider("servicediscovery", "list-namespaces")
+        rows = response.get("Namespaces")
+        _require(isinstance(rows, list) and not response.get("NextToken")
+            and all(isinstance(row, dict) and isinstance(row.get("Name"), str) and row["Name"] for row in rows),
+            "cleanup-resource-response-invalid")
+        absent = set()
+        for logical, resource in namespaces.items():
+            name = resource.get("Properties", {}).get("Name")
+            _require(isinstance(name, str) and name.startswith(prefix + ".")
+                and re.fullmatch(r"[a-z0-9.-]{1,253}", name), "cleanup-namespace-lineage-unconfirmed")
+            if any(row["Name"].rstrip(".").lower() == name.rstrip(".").lower() for row in rows):
+                continue
+            zones = self._provider("route53", "list-hosted-zones-by-name", DNSName=name.rstrip(".") + ".")
+            hosted = zones.get("HostedZones")
+            _require(isinstance(hosted, list) and zones.get("IsTruncated") is False
+                and not zones.get("NextDNSName") and not zones.get("NextHostedZoneId")
+                and all(isinstance(row, dict) and isinstance(row.get("Name"), str) and row["Name"] for row in hosted),
+                "cleanup-resource-response-invalid")
+            if any(row["Name"].rstrip(".").lower() == name.rstrip(".").lower() for row in hosted):
+                continue
+            absent.add(logical)
+            # Cloud Map refuses namespace deletion while any service remains.
+            # Only a source-bound service in this exact namespace inherits proof.
+            absent.update(key for key, row in resources.items()
+                if row["Type"] == "AWS::ServiceDiscovery::Service"
+                and row.get("Properties", {}).get("DnsConfig", {}).get("NamespaceId") == {"Ref": logical})
+        return absent
+
     def observe_resource_cleanup(self, **inputs):
         """Read safe per-resource states; never write, delete or claim completion."""
         _require(set(inputs) == {"stack", "stack_id"}, "operation-inputs-invalid")
@@ -1805,13 +1844,23 @@ class SessionOperations:
         resources = {logical: resource for rows in bindings.values() for logical, resource in rows}
         raw = {row["logical_id"]: row["physical_id"] for row in retained["resources"] if row["allocation"] == "allocated"}
         values = document["resolved"]["creation:" + stack]["inputs"]["values"]
+        absent_discovery = set()
+        if any(row["allocation"] == "unknown" and row["resource_type"] in
+                ("AWS::ServiceDiscovery::PrivateDnsNamespace", "AWS::ServiceDiscovery::Service") for row in retained["resources"]):
+            try:
+                absent_discovery = self._absent_discovery(stack, values)
+            except (SessionOperationFailure, SESSION_CLI.SessionProviderFailure):
+                pass  # Incomplete or denied observations never become absence.
         result = []
         for row in retained["resources"]:
             observed = {"logical_id": row["logical_id"], "resource_type": row["resource_type"]}
             if row["allocation"] == "never-allocated":
                 observed["status"] = "never-allocated"
             elif row["allocation"] == "unknown":
-                observed.update(status="unknown", reason="environment-session-operation-physical-allocation-unknown")
+                if row["logical_id"] in absent_discovery:
+                    observed["status"] = "absent"
+                else:
+                    observed.update(status="unknown", reason="environment-session-operation-physical-allocation-unknown")
             else:
                 try:
                     if row["logical_id"] in positions["relationships"]:
@@ -1836,6 +1885,8 @@ class SessionOperations:
                 known = manifest[key][positions[key][row["logical_id"]]]
                 if row["allocation"] == "never-allocated":
                     observed["artifacts"] = [{"kind": artifact, "status": "never-allocated"}]
+                elif key == "namespaces" and row["logical_id"] in absent_discovery:
+                    observed["artifacts"] = [{"kind": artifact, "status": "absent"}]
                 else:
                     try:
                         _require(known != "unknown", "cleanup-artifact-lineage-unconfirmed")

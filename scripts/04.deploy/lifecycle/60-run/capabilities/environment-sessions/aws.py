@@ -459,7 +459,7 @@ class NativeControl:
     def observe_operation_completion(self, context):
         """Validate original terminal proof without adopting a worker identity."""
         self.guard("controlled-execution", context["binding"])
-        self._require(self.actor == "requester" and context["gate_facts"]["status"] == "succeeded",
+        self._require(self.actor == "requester" and context["gate_facts"]["status"] in ("succeeded", "failed"),
             "realization-completion-unconfirmed")
         book, _, artifacts = self._completion_admission(context)
         completed = self.records.operation_evidence(context["reservation"], "controlled-execution")

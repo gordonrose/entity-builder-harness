@@ -609,10 +609,11 @@ class StartupTests(unittest.TestCase):
     def test_completion_recovery_requires_original_terminal_events_and_never_replays(self):
         helper = self.setup
         from itertools import product
-        for finalize, fault in product((False, True), (None, "open", "extra", "application", "member", "pagination", "token", "outcome",
+        for finalize, prefix, fault in product((False, True), (False, True), (None, "open", "extra", "application", "member", "pagination", "token", "outcome",
                 "control-source", "parameters", "source", "admission", "build-active", "build-foreign", "build-pagination", "residual")):
+            if prefix and not finalize: continue
             if not finalize and fault in {"build-active", "build-foreign", "build-pagination", "residual"}: continue
-            with self.subTest(finalize=finalize, fault=fault):
+            with self.subTest(finalize=finalize, prefix=prefix, fault=fault):
                 startup, _, _ = self.fixture()
                 startup.recovery_only = True
                 startup.binding.update(session_id="a" * 32, source_inputs_sha256="f" * 64)
@@ -628,6 +629,18 @@ class StartupTests(unittest.TestCase):
                         for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE"))},
                     "base": {"cleanup_shapes": {stack: {"resource_count": 1}}, "source_plan_sha256": "b" * 64,
                         "provider_facts": {"qualified-session-control/v1": "c" * 64}}}
+                if prefix:
+                    second = stack.replace("-private-network", "-foundation")
+                    startup.plan = {"stack_order": (stack, second, "s-next-dependency")}
+                    document["incarnations"][second] = arn.replace("-private-network", "-foundation")
+                    document["base"]["cleanup_shapes"][second] = {"resource_count": 1}
+                    for key in keys:
+                        changed = key.replace(stack, second)
+                        operations[changed] = deepcopy(operations[key])
+                        operations[changed]["operation_id"] += "-second"
+                        if key in document["operation_outcomes"]:
+                            document["operation_outcomes"][changed] = deepcopy(document["operation_outcomes"][key])
+                    document["operation_outcomes"]["creation:" + second + ":execute"]["status"] = "CREATE_FAILED"
                 if fault == "extra": document["operations"]["foreign"] = {}
                 if fault == "outcome": document["operation_outcomes"][keys[1]]["status"] = "CREATE_FAILED"
                 startup.records = SimpleNamespace(observe_existing=lambda: {"document": deepcopy(document)},
@@ -647,18 +660,22 @@ class StartupTests(unittest.TestCase):
                         return {"builds": [{"id": "own-cleanup:original", "projectName": "foreign" if fault == "build-foreign" else "own-cleanup",
                             "buildComplete": fault != "build-active"}]}
                     if operation == "describe-stacks":
-                        if arguments["StackName"] != arn:
+                        if arguments["StackName"] not in document["incarnations"].values():
                             if fault == "application": return {"Stacks": [{}]}
                             raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
-                        return {"Stacks": [{"StackId": arn, "StackName": stack, "StackStatus": "DELETE_COMPLETE"}]}
+                        own = next(key for key, value in document["incarnations"].items() if value == arguments["StackName"])
+                        return {"Stacks": [{"StackId": arguments["StackName"], "StackName": own, "StackStatus": "DELETE_COMPLETE"}]}
                     if operation == "list-stack-resources":
                         return {"StackResourceSummaries": [{"ResourceStatus": "CREATE_COMPLETE" if fault == "member" else "DELETE_COMPLETE"}],
                             **({"NextToken": "private-canary"} if fault == "pagination" else {})}
                     if operation == "describe-stack-events":
-                        return {"StackEvents": [{"PhysicalResourceId": arn, "LogicalResourceId": stack,
+                        own = next(key for key, value in document["incarnations"].items() if value == arguments["StackName"])
+                        return {"StackEvents": [{"PhysicalResourceId": arguments["StackName"], "LogicalResourceId": own,
                             "ResourceType": "AWS::CloudFormation::Stack", "ResourceStatus": status,
                             "ClientRequestToken": "foreign" if fault == "token" else operations[key]["operation_id"]}
-                            for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE"))]}
+                            for key, status in (("creation:" + own + ":execute",
+                                "CREATE_FAILED" if prefix and own != stack else "CREATE_COMPLETE"),
+                                ("delete:" + own + ":delete", "DELETE_COMPLETE"))]}
                     if operation == "get-template": return {"TemplateBody": {} if fault == "control-source" else control_source}
                     if (service, operation) == ("sts", "assume-role"):
                         return {"Credentials": {name: "private-canary" for name in ("AccessKeyId", "SecretAccessKey", "SessionToken")}}
@@ -679,7 +696,9 @@ class StartupTests(unittest.TestCase):
                             complete_cleanup=lambda: {"status": "unknown" if fault == "residual" else "completed"})) as operations_factory:
                     if fault is None:
                         self.assertTrue(startup.recover_completion_records(finalize_cleanup=finalize))
-                        self.assertEqual([row["reservation"] for row in completions], [operations[key] for key in keys[1:]])
+                        self.assertEqual([row["reservation"] for row in completions], [operations[key]
+                            for owner in startup.plan["stack_order"] if owner in document["incarnations"]
+                            for key in ("creation:" + owner + ":execute", "delete:" + owner + ":delete")])
                         self.assertEqual(native.call_args.kwargs["_original_fingerprint"], "c" * 64)
                     else:
                         with self.assertRaises(helper.SetupFailure): startup.recover_completion_records(finalize_cleanup=finalize)

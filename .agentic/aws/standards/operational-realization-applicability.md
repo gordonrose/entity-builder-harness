@@ -743,6 +743,21 @@ not stopped or rewritten here; controller retirement remains its separate
 normal gated operation. This records verified cleanup, never successful tests,
 provider replay authority or legacy retirement.
 
+For separately approved failed-prefix cleanup finalization, the started stacks
+may be an exact dependency-order prefix with only original prepare/create/delete
+reservations. Only its last creation may have failed; every original same-token
+creation/deletion outcome and controlled-execution record remains mandatory.
+Unstarted application stacks must be absent and task/activation reservations
+reject this recovery. A CREATE_FAILED member without a physical ID is not proof
+of absence. The normal resource observer may instead prove current absence of
+an unknown Cloud Map namespace by its exact source-derived session DNS name:
+require a complete namespace census and an independent complete hosted-zone
+census, with no exact-name match. Only source-bound services referencing that
+namespace inherit absence because Cloud Map cannot remove a namespace that
+still contains services. Retained allocation history/unknown IDs stay unchanged.
+Matching names, truncated/malformed/denied observations remain nonterminal.
+This evidence permits normal metadata finalization only, not deletion or replay.
+
 A separately approved controller-setup retry may make exactly one additional
 ExecuteChangeSet request with the original reservation/token and unchanged
 template, parameters, signed worker image and absolute session deadline. This

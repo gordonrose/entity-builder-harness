@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T01:16:01Z
-latest_commit_sha: f969c20e0fc0dc97c2dac9d483d89858901a5f3c
-chat_duration: 183996s (02:03:06:36)
+latest_commit_at_utc: 2026-11-29T01:21:21Z
+latest_commit_sha: f9fd3fc5e31b6c2e84a0222107424b14e517ecf1
+chat_duration: 184316s (02:03:11:56)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -28,6 +28,22 @@ estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
 reducing aws bill
 
 ## Session Log
+
+### Paused checkpoint / Claude handoff — 2026-11-29T11:56Z
+
+- User explicitly paused this work and requested a benchmark/checkpoint commit so Claude can assess and repair deployment machinery before any resumption. Persistent goal status is paused. Do not continue implementation, publication, AWS repair, retirement or rehearsal without a new instruction. This checkpoint is incomplete work, not a deployment-ready or goal-completion claim.
+- Worktree and branch remain the recorded Nov26 worktree and exact task branch above. Base before this checkpoint is f9fd3fc5e31b6c2e84a0222107424b14e517ecf1, also the last published controller source (successful GitHub run 46210793091). No replacement publication or live use of the new local repair occurred.
+- Checkpoint delta: existing shared AWS resource observer can prove current absence of unknown Cloud Map namespace/service allocations using original source-derived exact session DNS name, complete namespace census and independent complete hosted-zone census. Original unknown IDs/allocation history remain unchanged. Existing metadata-only recovery supports an exact started dependency prefix, allowing only its final creation to have failed; original same-token terminal native events and original controlled-execution records remain required. Requester completion observation now accepts original success/failure terminal proofs without gaining writer identity. Existing local and image checks include the connected absence regression. No new source files, folders, checks, executors or journals were added; eight existing script/helper/test files changed. No production defaults or live IAM changes.
+- Consolidated self-review: reviewed original source/plan/native lineage, exact-prefix operation set, closed failed admission, absent unstarted stacks, read-only provider wrapper, original completion reader, normal whole-graph cleanup validator and conditional record writer. Kept the normal terminal-owned-build fence; no need to weaken it now that workers finished. Existing diagnostic owners retain partial status/debt and source-matched reviews. Earlier synthetic fixture incorrectly removed IDs while retaining known identity hashes; corrected the fixture to represent original unknown slots, rather than weakening lineage checks.
+- Local proof: extended recovery regression passed (0.748s); connected unknown-discovery and actual compiler/store/requester regressions passed together (12.438s). Existing registered final selection environment-session-controller, environment-session-controller-package and resource-retirement-observation passed with no findings in 54.819s wall time (45.871s execution). Earlier broad session aggregate timeout remains not-passed; no actual replacement container build/publication or new live rehearsal was run. Preparation passed. Commit-boundary gate is recorded below when completed. No new recurring checks/reviews; existing controller/image check now includes one focused shared case. End-to-end delivery budget is not achieved.
+- Current AWS obligation: session 7dac20b0ac8e4a54939712f74681d1c4, input .cache/environment-session-inputs/7dac20b0ac8e4a54939712f74681d1c4.json, absolute expiry 2026-11-29T03:26:00Z. At latest bounded read (~11:49Z), root remained deleting, functional_result failed, cleanup_completion absent. Original network CREATE_COMPLETE, foundation CREATE_FAILED, both original deletions DELETE_COMPLETE; no persistence/entity, activation or test reservations. Both owned cleanup and expiry Step Functions executions are FAILED. Original foreground handle 96307 is gone; final process result unavailable, so do not infer success. No live processes/checks remain owned by this turn after the final focused selection completed.
+- Failure requiring architectural review: current controller creation role incorrectly grants Cloud Map CreatePrivateDnsNamespace/TagResource only on namespace/service ARNs, while AWS requires unscoped resources for these actions. Foundation failed AccessDenied. Independent cleanup removed the two started stacks but could not certify unknown IDs for Namespace and BootstrapServiceDiscovery, leaving cleanup metadata incomplete. Latest local repair addresses observation/recovery only; it has not been used live. Controller stack s-7dac20b0ac8e4a54939-session-control has not been retired by this work.
+- Previously approved but UNIMPLEMENTED future correction: split Cloud Map namespace creation/tagging to Resource '*' constrained to exact session request tag (disclosed residual tagging risk approved), fence service creation by session tags and owned namespace, preserve cleanup ownership; add read-only ListNamespaces for future worker observation. HOLD changes to environment-sessions.yml until original-session record recovery is complete, because that template participates in the original captured source/plan identity. No live-role patch is authorized by metadata recovery.
+- Next incomplete action if later resumed: source-qualified existing setup.py recover-cleanup --input .cache/environment-session-inputs/7dac20b0ac8e4a54939712f74681d1c4.json using this committed source, only after review confirms the approach; normal gated controller retirement stays separate. Protected evidence bucket/key: kanbien-session-records-337159794548-eu-west-1 / sessions/kanbien-core-platform/current.json. Retain every original root version, child and local setup record. Do not replay create/delete operations or fabricate successful functional proof.
+- Overall goal remains unfinished: no successful full application create/test/delete/recreate cycle, no admitted legacy-resource retirement, and no verified savings. Milestone 3 is partial. Remaining milestones must be reassessed rather than represented as completed. Implementation plan: docs/04.deploy/plans/disposable-test-environments.md. Retained private .cache environment-session-inputs and environment-session-setup evidence are not tracked in Git; preserve this worktree for recovery. No main merge, branch deletion or new push is part of this pause/checkpoint request.
+
+- 2026-11-29T11:47Z: User  approves both pending decisions: future controller Cloud Map creation/tagging IAM correction (including disclosed request-tag-only residual risk), and bounded normal cleanup-record finalization for failed session 7dac20b0ac8e4a54939712f74681d1c4, allowing existing cleanup workers to finish independently. No live permission change, provider replay, manual failure rewrite or legacy deletion is authorized by metadata repair. Goal resumed. Existing cleanup execution is now FAILED; original foreground process handle no longer exists.
+- Approved repair inventory: extend existing shared environment_sessions.py resource observer and closed session_cli.py read calls; setup.py existing recover-cleanup plus aws.py original completion observer; existing integration/shared fixtures and controller image fixture selection; owning AWS recovery standard and diagnostic review ledger. No new capability, folder, check, executor or journal. Normal resource absence must follow original source-derived exact names, complete Cloud Map census and independent Route53 census; unknown IDs stay unknown historically. Any matching resource, malformed/incomplete/denied read remains nonterminal. Recovery requires closed failed admission, exact original prefix of provisioned stacks, original same-token terminal create/delete and controlled-execution proof, no task/activation effects, all remaining stacks absent, and normal graph validator/CAS. Keep normal retirement's terminal-build fence. Budget: focused local proof <=180s; unchanged package/app publication evidence reused until affected source changes. Future template bytes held unchanged until current metadata closes because original plan/source identity must match.
 
 - Session started.
 - Branch created.
@@ -44,6 +60,12 @@ reducing aws bill
 - The default sandbox fails at its full `/tmp` mount. Bounded local fixtures use approved escalation and their existing temporary-root support with `TMPDIR=/var/tmp`; no unrelated temporary data was deleted.
 
 ## Decisions Made
+
+- Third consecutive goal-turn authority audit at02:10UTC Nov29: prior turn was a verified wait (original foreground96307 confirmed live), not implementation progress. Same two pending user decisions remain unanswered; automatic goal continuation is not their approval. Fresh typed root83708 is unchanged at HSAhB.Zu.1xllUPQ3q6gTdQ33uOuzPDU: failed/deleting, both original delete outcomes DELETE_COMPLETE, cleanup completion absent. Native owned builds: first9e641798 and seconddefeed56 terminal FAILED; thirdb0a21985-e1f2-4616-b041-63a2f511fd0f confirmed IN_PROGRESS. Foreground96307 also remains live; do not restart or describe either as stopped. Existing bounded retries and03:26UTC expiry are not cancelled. Read-only review confirms retirement stays closed pending successful replacement proof; changing the active runtime payload would invalidate its original source qualification. No independent authorized critical-path implementation or AWS mutation resolves the current scope/evidence gaps. Record the goal blocked on the two explicit approvals, not complete or user-paused; preserve the entire five-milestone objective, current source f9fd3fc5 and all records. No new deployment, IAM widening, metadata finalization or legacy deletion occurred during these continuations. Resume from exact owned runtime state after an explicit user decision; never infer permission from goal continuation.
+
+- Nov29 fresh live rehearsal7dac20b0ac8e4a54939712f74681d1c4 at signed source f9fd3fc5 advanced past the repaired network boundary: original a0bb controller retired through normal predecessor startup; new controller CREATE_COMPLETE, native expiry RUNNING on its own version1 until03:26UTC, private-network CREATE_COMPLETE and foundation execution reached AWS. Foundation failed only Namespace with native AccessDenied for servicediscovery:CreatePrivateDnsNamespace: its IAM action has no supported resource ARN scope (official service authorization reference https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html). Both deployed creation/removal policies returned zero Access Analyzer findings; that did not establish effective API authorization and did not catch this error. Existing automatic cleanup has retained same-token DELETE_COMPLETE for both foundation and private-network, original functional failed unchanged. Normal read-only resource observer42716 found foundation24 members with exactly two unproved unknown-ID resources (Namespace and BootstrapServiceDiscovery), plus unknown hosted-zone lineage; private-network8 members all terminal. Exact native account/region namespace-name census returned none for s-7dac20b0ac8e4a54939.internal; exact hosted-zone-name census returned none and IsTruncated false. Namespace absence excludes its dependent services under AWS DeleteNamespace contract (https://docs.aws.amazon.com/cloud-map/latest/api/API_DeleteNamespace.html), but current normal validator cannot yet consume that evidence. Root remains deleting/failed/cleanup_completion null, last read version HSAhB.Zu.1xllUPQ3q6gTdQ33uOuzPDU. First owned cleanup build9e641798-c6d5-4d74-b927-497443d2221a hard-timed-out after10min with no command verdict; workflow history then confirmed TaskFailed and next TaskSubmitted, proving native status observation and automatic cold retry rather than manual restart. Timeouts are secondary to unresolved allocation lineage: raising the limit alone cannot resolve it. Original foreground command96307 remains the owner; input expiry03:26UTC and3300s foreground bound are unchanged. No new run, live IAM edit, provider replay, legacy deletion or verified savings. Two explicit scope decisions requested asynchronously: (1) future Cloud Map unscoped create/tag APIs with exact session-tag fence, disclosing IAM cannot alone prevent tagging an existing Cloud Map resource; (2) existing validator/source-qualified metadata recovery for this exact failed session using fresh source-derived name absence and original gate/native evidence, preserving unknown original IDs and failed history, permitting metadata CAS while the existing cleanup worker finishes, and authorizing no provider create/delete/stop or live permission change. No such policy/recovery implementation has been made pending those approvals. Keep runtime source fixed at f9fd3fc5; any subsequent source change must account for original foreground retirement source qualification. All five original milestones remain in scope; no successful full app cycle or retirement qualification exists.
+
+- Combined corrected controller publication46210793091 succeeded3m13s at source f9fd3fc5e31b6c2e84a0222107424b14e517ecf1: actual image tests, strict clean ECR scan, SBOM, provenance/SBOM attestations and safe custody receipt all passed; no security exception. Exact task branch/source/workflow/attempt1/environment24801436210 were verified before the standing approved review. Final local future-controller preparation3.562s, registered trio36.124s, mandatory gate47.668s all passed. No application image rebuilt. Fresh entity-smoke session 7dac20b0ac8e4a54939712f74681d1c4 starts1795915560 and expires1795922760; exact immutable input .cache/environment-session-inputs/7dac20b0ac8e4a54939712f74681d1c4.json preserves original choices and two app publications, selecting only this corrected controller publication. Normal start owns predecessor controller retirement, source/image acquisition and new application create/test/delete. Prior a0bb remains failed with verified cleanup; no successful app cycle, legacy retirement or savings is claimed.
 
 - Completed failed-session root version after approved finalization: tT8gE2Rqls0shSFqaa1VC4U_4N65fDiy (native HeadObject, 14072 bytes), permanent protected records retained. Future-controller source review: template change is exactly ExpiryRole status/stop own-project Resource and Nov29 metadata, with one existing-class source counterexample; action set/other roles/application/production unchanged. Identical prior six-decision native simulation is reused for statement semantics only. Diagnostic producer definitions remain byte-identical to reviewed f969 source; hashes are checked, not restamped. Three paths frozen for final future-controller source qualification.
 
@@ -2414,6 +2436,17 @@ Summary: Preserve worker-only completion writer; validate original terminal proo
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-29T01:21:21Z - Commit recorded
+
+Commit: `f9fd3fc5e31b6c2e84a0222107424b14e517ecf1`
+
+Message: fix(deploy): scope cleanup status polling to owned project
+
+Summary: Verified failed-run cleanup is closed; future controller status/stop actions now target the exact owned CodeBuild project.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2639,6 +2672,13 @@ ADR impact: covered by session ADR disposition
   Summary: Preserve worker-only completion writer; validate original terminal proofs through shared compiler in approved operator metadata recovery.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `f9fd3fc5e31b6c2e84a0222107424b14e517ecf1`
+  Time UTC: 2026-11-29T01:21:21Z
+  Message: fix(deploy): scope cleanup status polling to owned project
+  Summary: Verified failed-run cleanup is closed; future controller status/stop actions now target the exact owned CodeBuild project.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2652,9 +2692,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-29T01:16:01Z
-Latest commit SHA: f969c20e0fc0dc97c2dac9d483d89858901a5f3c
-Chat duration: 183996s (02:03:06:36)
+Latest commit at UTC: 2026-11-29T01:21:21Z
+Latest commit SHA: f9fd3fc5e31b6c2e84a0222107424b14e517ecf1
+Chat duration: 184316s (02:03:11:56)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

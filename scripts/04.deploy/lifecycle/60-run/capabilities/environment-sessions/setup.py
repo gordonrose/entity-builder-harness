@@ -218,35 +218,47 @@ class Startup:
         """Recover original terminal metadata; never replay an application effect."""
         require(getattr(self, "recovery_only", False) and type(finalize_cleanup) is bool, "recovery-not-selected")
         document = self.records.observe_existing()["document"]
-        stack = self.plan["stack_order"][0]
-        keys = ("creation:" + stack + ":prepare", "creation:" + stack + ":execute", "delete:" + stack + ":delete")
+        selected = tuple(stack for stack in self.plan["stack_order"] if stack in document["incarnations"])
+        require(selected and selected == tuple(self.plan["stack_order"][:len(selected)])
+            and (finalize_cleanup or len(selected) == 1), "recovery-custody-unconfirmed")
+        keys = tuple(key for stack in selected for key in
+            ("creation:" + stack + ":prepare", "creation:" + stack + ":execute", "delete:" + stack + ":delete"))
+        terminal = []
         require(document["functional_result"] == {"status": "failed"}
             and document["state"] in ("sealed", "deleting", "completed")
             and set(document["operations"]) == set(keys)
-            and set(document["incarnations"]) == {stack}, "recovery-custody-unconfirmed")
-        arn = document["incarnations"][stack]
-        current = self.provider("cloudformation", "describe-stacks", StackName=arn)
-        require(not current.get("NextToken") and len(current.get("Stacks", [])) == 1
-            and current["Stacks"][0].get("StackId") == arn
-            and current["Stacks"][0].get("StackName") == stack
-            and current["Stacks"][0].get("StackStatus") == "DELETE_COMPLETE", "recovery-review-unconfirmed")
-        for other in self.plan["stack_order"][1:]:
+            and set(document["incarnations"]) == set(selected), "recovery-custody-unconfirmed")
+        for other in self.plan["stack_order"][len(selected):]:
             require(self._missing("describe-stacks", StackName=other) is None, "recovery-application-stack-present")
-        members = self.provider("cloudformation", "list-stack-resources", StackName=arn)
-        rows = members.get("StackResourceSummaries")
-        require(isinstance(rows, list) and len(rows) == document["base"]["cleanup_shapes"][stack]["resource_count"]
-            and not members.get("NextToken") and all(isinstance(row, dict)
-                and row.get("ResourceStatus") == "DELETE_COMPLETE" for row in rows), "recovery-review-unconfirmed")
-        events = self.provider("cloudformation", "describe-stack-events", StackName=arn)
-        require(not events.get("NextToken"), "recovery-review-unconfirmed")
-        for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE")):
-            reserved = document["operations"][key]
-            outcome = document["operation_outcomes"].get(key)
-            require(isinstance(outcome, dict) and outcome.get("status") == status
-                and outcome.get("request_sha256") == reserved["request_sha256"]
-                and any(row.get("ResourceStatus") == status and row.get("LogicalResourceId") == stack
-                    and row.get("ResourceType") == "AWS::CloudFormation::Stack" for row in
-                    OWNER.CHANGE_SETS.execution_events(events, reserved["operation_id"], arn)), "execution-unconfirmed")
+        for stack in selected:
+            arn = document["incarnations"][stack]
+            current = self.provider("cloudformation", "describe-stacks", StackName=arn)
+            require(not current.get("NextToken") and len(current.get("Stacks", [])) == 1
+                and current["Stacks"][0].get("StackId") == arn
+                and current["Stacks"][0].get("StackName") == stack
+                and current["Stacks"][0].get("StackStatus") == "DELETE_COMPLETE", "recovery-review-unconfirmed")
+            members = self.provider("cloudformation", "list-stack-resources", StackName=arn)
+            rows = members.get("StackResourceSummaries")
+            require(isinstance(rows, list) and len(rows) == document["base"]["cleanup_shapes"][stack]["resource_count"]
+                and not members.get("NextToken") and all(isinstance(row, dict)
+                    and (row.get("ResourceStatus") == "DELETE_COMPLETE" or finalize_cleanup
+                        and row.get("ResourceStatus") == "CREATE_FAILED" and not row.get("PhysicalResourceId"))
+                    for row in rows), "recovery-review-unconfirmed")
+            events = self.provider("cloudformation", "describe-stack-events", StackName=arn)
+            require(not events.get("NextToken"), "recovery-review-unconfirmed")
+            creation = "creation:" + stack + ":execute"
+            created = document["operation_outcomes"].get(creation, {}).get("status")
+            require(created == "CREATE_COMPLETE" or finalize_cleanup and stack == selected[-1]
+                and created == "CREATE_FAILED", "execution-unconfirmed")
+            for key, status in ((creation, created), ("delete:" + stack + ":delete", "DELETE_COMPLETE")):
+                reserved = document["operations"][key]
+                outcome = document["operation_outcomes"].get(key)
+                require(isinstance(outcome, dict) and outcome.get("status") == status
+                    and outcome.get("request_sha256") == reserved["request_sha256"]
+                    and any(row.get("ResourceStatus") == status and row.get("LogicalResourceId") == stack
+                        and row.get("ResourceType") == "AWS::CloudFormation::Stack" for row in
+                        OWNER.CHANGE_SETS.execution_events(events, reserved["operation_id"], arn)), "execution-unconfirmed")
+                terminal.append((key, "failed" if status == "CREATE_FAILED" else "succeeded"))
         control_source = self.provider("cloudformation", "get-template", StackName=self.control["stack"],
             TemplateStage="Original").get("TemplateBody")
         control_source = OWNER.CF.template(control_source) if isinstance(control_source, str) else control_source
@@ -266,10 +278,10 @@ class Startup:
                 account=self.configuration["account"], region=self.configuration["region"], profile=self.configuration["profile"],
                 environment=self.environment, binding=self.binding, guard=qualified.guard, clock=self.clock)
             qualified.records = records
-            for key in keys[1:]:
+            for key, status in terminal:
                 reserved = document["operations"][key]
                 qualified.observe_operation_completion({"binding": self.binding, "reservation": reserved, "request": reserved["request"],
-                    "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}})
+                    "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": status}})
             def read(service, operation, **arguments):
                 require(operation.startswith(("get-", "describe-", "list-", "batch-get-")), "recovery-operation-prohibited")
                 return self.provider(service, operation, **arguments)
