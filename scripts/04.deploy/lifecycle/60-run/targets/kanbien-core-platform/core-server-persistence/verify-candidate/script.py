@@ -329,8 +329,9 @@ def load_operation(path: Path, mode: str) -> dict:
     try:
         value = task_journal().read(path)
         fields = {"schema", "mode", "operation_id", "predecessor", "request", "task_arn", "proof_receipt", "proof_sha256", "integrity"}
-        if not isinstance(value, dict) or set(value) != fields or value["schema"] != "deploy/private-persistence-verifier-operation/v1" or value["mode"] != mode:
+        if not isinstance(value, dict) or set(value) not in (fields, fields | {"reserved_at"}) or value["schema"] != "deploy/private-persistence-verifier-operation/v1" or value["mode"] != mode:
             raise ValueError()
+        if "reserved_at" in value and parsed(value["reserved_at"]) is None: raise ValueError()
         if re.fullmatch(r"kp-[a-f0-9]{32}", value["operation_id"]) is None or (value["predecessor"] is not None and re.fullmatch(r"kp-[a-f0-9]{32}", value["predecessor"]) is None):
             raise ValueError()
         if not isinstance(value["request"], dict) or set(value["request"]) != {"task_definition", "network", "overrides", "deadline_seconds"}:
@@ -431,9 +432,11 @@ def execute_reserved(args, seconds: int, task_definition: str, network: str, ove
     journal, tasks = task_journal(), task_execution()
     with locked_operation(args.mode) as (path, descriptor, value):
         try:
-            reserved, fresh = journal.reserve(path, descriptor, value, schema="deploy/private-persistence-verifier-operation/v1",
-                marker=b"private-persistence-verifier-operation/v1\n", mode=args.mode, request=request,
-                new_operation=args.new_operation, expected=expected, completed=retained_completion)
+            def reserve():
+                return journal.reserve(path, descriptor, value, schema="deploy/private-persistence-verifier-operation/v1",
+                    marker=b"private-persistence-verifier-operation/v1\n", mode=args.mode, request=request,
+                    new_operation=args.new_operation, expected=expected, completed=retained_completion)
+            reserved, fresh = reserve()
         except journal.JournalFailure as error:
             return report("blocked", "private-persistence-verifier-" + str(error), facts={"operation_id": value["operation_id"]} if value is not None else None)
         value = reserved

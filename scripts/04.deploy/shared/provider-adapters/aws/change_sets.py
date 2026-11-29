@@ -5,7 +5,7 @@
 #   version: 4
 #   status: draft
 #   created_on: "2026-11-15"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -22,9 +22,11 @@
 #     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/transition-qualified-release/script.py
 """Single-submission change-set protocol; callbacks retain workload proof rules.
 
-The provider must already be gated by its owning command. A retained reservation
-always selects observation, never another submission. No retries, wait loops,
-resource inference, automatic approval or missing-object adoption live here.
+The provider must already be gated by its owning command. Retained reservations
+select observation by default. An owning CREATE-preparation recovery may opt in
+to one submission with the original token after proving resource absence and
+revalidating its exact inputs. Execution never gains that option. No retry loop,
+resource inference, automatic approval or missing-object adoption lives here.
 """
 
 
@@ -106,13 +108,17 @@ def retained_execution(store, *, preparation_phase, preparation_request,
 
 
 def _run(provider, store, *, phase, request, operation, token_field, arguments,
-         precondition, observe, passthrough):
+         precondition, observe, passthrough, reserve=None, resume_preparation=False):
     # The durable operation owns the provider idempotency token. Workload policy
     # cannot silently replace it with a different or non-durable identity.
     if token_field in arguments or operation == "create-change-set" and "Description" in arguments:
         raise ChangeSetFailure("operation-token-conflict")
-    reservation, fresh = store.reserve(phase, request)
-    if fresh:
+    previous = store.read(phase, request) if reserve is not None else None
+    reservation, fresh = (store.reserve(phase, request) if reserve is None else reserve())
+    if reserve is not None and (type(fresh) is not bool or previous is not None and fresh
+            or store.read(phase, request) != reservation):
+        raise ChangeSetFailure("reservation-not-retained")
+    if fresh or operation == "create-change-set" and resume_preparation is True and arguments.get("ChangeSetType") == "CREATE":
         precondition(reservation)
         try:
             identity = {token_field: reservation["operation_id"]}
@@ -124,13 +130,13 @@ def _run(provider, store, *, phase, request, operation, token_field, arguments,
     return observe(reservation)
 
 
-def prepare(provider, store, *, phase, request, arguments, precondition, observe, passthrough=()):
+def prepare(provider, store, *, phase, request, arguments, precondition, observe, passthrough=(), resume_preparation=False):
     return _run(provider, store, phase=phase, request=request, operation="create-change-set",
                 token_field="ClientToken", arguments=arguments, precondition=precondition,
-                observe=observe, passthrough=passthrough)
+                observe=observe, passthrough=passthrough, resume_preparation=resume_preparation)
 
 
-def execute(provider, store, *, phase, request, arguments, precondition, observe, passthrough=()):
+def execute(provider, store, *, phase, request, arguments, precondition, observe, passthrough=(), reserve=None):
     return _run(provider, store, phase=phase, request=request, operation="execute-change-set",
                 token_field="ClientRequestToken", arguments=arguments, precondition=precondition,
-                observe=observe, passthrough=passthrough)
+                observe=observe, passthrough=passthrough, reserve=reserve)

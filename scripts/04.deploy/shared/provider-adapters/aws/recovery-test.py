@@ -5,7 +5,7 @@
 #   version: 3
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -22,6 +22,8 @@
 #     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/foundation/provision-target-budget/smoke-test.sh
 import importlib.util,json,os,shutil,subprocess,sys,tempfile,unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[5]
 AUTH_FAKE='''#!/usr/bin/env python3
 import json,os,pathlib,sys
@@ -71,7 +73,37 @@ def fixture_root(root):
  inventory=root/'scripts/04.deploy/inventory-deploy-control/script.py';inventory.parent.mkdir(parents=True);inventory.write_text('print("covered synthetic fixture")\n')
 
 class RecoveryCli(unittest.TestCase):
+ def _check_known_reads_exclude_unknown_or_effectful_lookalikes(self):
+  response=load(ROOT/'scripts/04.deploy/shared/provider-adapters/aws/response.py')
+  for service,operation in [('iam','get-role-policy'),('ec2','describe-security-groups'),('sts','get-caller-identity'),('cloudformation','describe-change-set')]:
+   self.assertTrue(response.read_only_operation(service,operation))
+  for service,operation in [('iam','get-private-canary'),('sts','get-session-token'),('lambda','invoke'),('sqs','receive-message'),('cloudformation','execute-change-set'),('private-canary','describe-stacks')]:
+   self.assertFalse(response.read_only_operation(service,operation))
+ def _check_exact_transport_timeout_is_safe_and_not_absence(self):
+  response=load(ROOT/'scripts/04.deploy/shared/provider-adapters/aws/response.py')
+  for prefix in ('','aws: [ERROR]: '):
+   for kind in ('Connect','Read'):
+    error=f'{prefix}{kind} timeout on endpoint URL: "https://private-canary.amazonaws.com/"'
+    self.assertTrue(response.transport_timeout(error))
+    self.assertEqual(response.classify_error('iam','get-role-policy',error),'aws-command-failed')
+    for malformed in (error+' extra',error+'\nprivate-canary',error.replace('https://','http://'),error.replace('.com/','.com/?token=private-canary')):
+     self.assertFalse(response.transport_timeout(malformed))
+     self.assertEqual(response.classify_error('iam','get-role-policy',malformed),'aws-command-failed')
+  self.assertEqual(response.classify_error('iam','get-role-policy','An error occurred (AccessDenied) when calling the GetRolePolicy operation: Connect timeout private-canary'),'aws-access-denied')
+  cli=load(ROOT/'scripts/04.deploy/shared/provider-adapters/aws/cli.py')
+  for enabled,classified,expected in ((False,True,'aws-command-failed'),(True,True,'aws-command-timeout'),(True,False,'aws-command-failed')):
+   error='aws: [ERROR]: Connect timeout on endpoint URL: "https://private-canary.amazonaws.com/"'
+   with patch.object(cli.subprocess,'run',return_value=SimpleNamespace(returncode=255,stdout='',stderr=error)) as transport:
+    with self.assertRaises(cli.CliFailure) as caught:
+     cli.invoke_json(['aws','iam','get-role-policy'],timeout=30,empty_body='reject',object_only=True,
+      timeout_endpoint='https://private-canary.amazonaws.com',classify_timeouts=enabled,classify_errors=classified)
+   self.assertEqual(caught.exception.code,expected)
+   self.assertTrue(caught.exception.transport_timeout)
+   self.assertEqual(transport.call_count,1)
+   self.assertNotIn('private-canary',str(caught.exception))
  def test_cli_retry_decoration_preserves_typed_errors_not_retry_authority(self):
+  self._check_known_reads_exclude_unknown_or_effectful_lookalikes()
+  self._check_exact_transport_timeout_is_safe_and_not_absence()
   response=load(ROOT/'scripts/04.deploy/shared/provider-adapters/aws/response.py')
   for decoration in ('',' (reached max retries: 0)',' (reached max retries: 3)'):
    for service,operation,code,reason,expected in [

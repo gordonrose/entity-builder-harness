@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-08"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.entity-smoke
 #   disciplines: [security, sre]
@@ -151,6 +151,7 @@ def validate_request(phase, request):
         "restore-change-set": {"binding", "parameters_sha256", "template_sha256"},
         "execute-restore": {"binding", "parameters_sha256", "template_sha256", "change_set_arn", "stack_arn"},
         "delete-restore": {"binding", "stack_arn", "restored_resource_id", "resources_sha256", "reader_task_arn", "reader_receipt_sha256"},
+        "delete-failed-restore": {"binding", "stack_arn", "restored_resource_id", "resources_sha256", "reader_task_arn", "reader_receipt_sha256"},
         "deploy-create-change-set": {"binding", "parameters_sha256", "template_sha256"},
         "deploy-activate-change-set": {"binding", "parameters_sha256", "template_sha256"},
         "deploy-execute-create": {"binding", "parameters_sha256", "template_sha256", "change_set_arn", "stack_arn"},
@@ -159,7 +160,11 @@ def validate_request(phase, request):
     for action in ("update", "rollback"):
         fields["deploy-" + action + "-change-set"] = {"binding", "parameters_sha256", "template_sha256", "delivery", "previous_parameters_sha256"}
         fields["deploy-execute-" + action] = fields["deploy-" + action + "-change-set"] | {"change_set_arn", "stack_arn"}
-    require(isinstance(phase, str) and phase in fields and isinstance(request, dict) and set(request) == fields[phase], "resource-request-invalid")
+    require(isinstance(phase, str) and phase in fields and isinstance(request, dict), "resource-request-invalid")
+    allowed = (fields[phase], fields[phase] | {"database_facts"}) if phase in {"delete-restore", "delete-failed-restore"} else (fields[phase],)
+    require(set(request) in allowed, "resource-request-invalid")
+    if "database_facts" in request:
+        require(SNAPSHOTS.valid_database_facts(request["database_facts"]) and request["database_facts"]["resource_id"] == request["restored_resource_id"], "resource-request-invalid")
     deployment = phase.startswith("deploy-")
     validate_binding(request["binding"], record_required=not deployment)
     for key in ("parameters_sha256", "previous_parameters_sha256", "template_sha256", "resources_sha256", "reader_receipt_sha256"):
@@ -193,7 +198,7 @@ def validate_request(phase, request):
         stack = "kanbien-core-platform-entity-smoke" if deployment else "kanbien-core-platform-entity-smoke-restore-" + request["binding"]["proof_label"].removeprefix("entity-smoke-")
         if not deployment: stack = "kanbien-core-platform-entity-smoke-restore-" + resource_label(request["binding"]).removeprefix("entity-smoke-")
         require(isinstance(request["stack_arn"], str) and re.fullmatch(r"arn:aws:cloudformation:" + REGION + ":" + ACCOUNT + ":stack/" + stack + r"/[A-Za-z0-9-]+", request["stack_arn"]) is not None, "resource-request-invalid")
-    if phase == "delete-restore":
+    if phase in {"delete-restore", "delete-failed-restore"}:
         require(isinstance(request["restored_resource_id"], str) and re.fullmatch(r"db-[A-Za-z0-9]+", request["restored_resource_id"]) is not None and isinstance(request["reader_task_arn"], str) and re.fullmatch(task_pattern, request["reader_task_arn"]) is not None, "resource-request-invalid")
 
 
@@ -214,6 +219,57 @@ class ResourceStore(RESERVATIONS.ImmutableReservationStore):
         path = self.root / (request["binding"]["proof_label"] + "-" + phase + ".json")
         CONTROL.no_symlinks(path)
         return path
+
+
+def scheduling_resource_census(proof_label):
+    """Read original resources from the same fixed namespaces as task custody."""
+    try:
+        route = module("entity_resource_namespace", Path(__file__).resolve().parents[2] / "task-execution/implementation/task-route.py")
+        root = route.C.delivery_cache(proof_label)
+        CONTROL.no_symlinks(root)
+        namespaces = [root]
+        releases = root / "releases"
+        CONTROL.no_symlinks(releases)
+        if releases.exists():
+            paths = sorted(releases.iterdir())
+            require(len(paths) <= 4096, "resource-cost-census-limit")
+            for path in paths:
+                CONTROL.no_symlinks(path)
+                require(path.is_dir() and re.fullmatch(r"[a-f0-9]{64}", path.name), "resource-cost-namespace-invalid")
+                namespaces.append(path)
+        originals = {}
+        for namespace in namespaces:
+            for value in ResourceStore(namespace / "attempts").records():
+                identity = value["operation_id"]
+                require(identity not in originals or originals[identity] == value, "resource-cost-census-conflict")
+                originals[identity] = value
+        require(len(originals) <= 4096, "resource-cost-census-limit")
+        return [value for _, value in sorted(originals.items()) if value["phase"] in {"create-recovery-point", "execute-restore"}]
+    except ResourceFailure: raise
+    except Exception: raise ResourceFailure("resource-cost-census-not-confirmed") from None
+
+
+def resource_cleanup_admission(store, binding, stack_arn):
+    """Native creation custody is required even when financial records are absent."""
+    values = [value for value in store.records() if value["phase"] == "execute-restore"
+        and value["request"]["binding"] == binding and value["request"]["stack_arn"] == stack_arn]
+    require(len(values) == 1, "resource-cleanup-original-required")
+    return values[0]
+
+
+def scheduling_resource_facts(original):
+    request = original["request"]
+    validate_request("execute-restore", request)
+    route = module("entity_resource_facts_namespace", Path(__file__).resolve().parents[2] / "task-execution/implementation/task-route.py")
+    binding = request["binding"]
+    namespace = route.C.delivery_cache(binding["proof_label"])
+    if "recovery_id" in binding: namespace = namespace / "releases" / binding["recovery_id"]
+    store = ResourceStore(namespace / "attempts")
+    require(store.read("execute-restore", request) == original, "resource-cleanup-original-required")
+    values = [value for value in store.records() if value["phase"] in {"delete-restore", "delete-failed-restore"}
+        and value["request"]["binding"] == binding and value["request"]["stack_arn"] == request["stack_arn"]]
+    require(len(values) <= 1, "resource-cleanup-original-required")
+    return values[0]["request"].get("database_facts") if values else None
 
 def only(response, field):
     values = response.get(field) if isinstance(response, dict) else None
@@ -375,6 +431,6 @@ def create_recovery_point(provider, store, binding, resource_id, original_commit
         return SNAPSHOTS.create(provider, store, phase="create-recovery-point", request=request,
             arguments=lambda reservation: {"DBInstanceIdentifier": SOURCE_DATABASE, "DBSnapshotIdentifier": snapshot, "Tags": tags},
             precondition=precondition, validate_reservation=validate_reservation, observe=observe,
-            passthrough=(SubmissionNotStarted,))
+            passthrough=(SubmissionNotStarted,), reserve=lambda: store.reserve("create-recovery-point", request))
     except SNAPSHOTS.SnapshotFailure:
         raise ResourceFailure("resource-submission-uncertain-reconcile-only") from None

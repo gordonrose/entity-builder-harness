@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: deploy.standard.operational-realization-gate
-  version: 6
+  version: 7
   status: active
   created_on: "2026-09-27"
-  updated_on: "2026-11-19"
+  updated_on: "2026-11-27"
   layer: 04.deploy
   domain: deployment.realization
   disciplines:
@@ -150,6 +150,13 @@ exactly four true fields: `original_readback_required`,
 `[delete]`; forbidden classes exactly `[create, update, replace, broaden-permission]`.
 Malformed or partial opt-ins fail closed. Existing v1 admission is unchanged.
 
+The exact alternative terminal-failure variant replaces
+`original_readback_required` with `original_terminal_failure_required` and
+`no_unresolved_dependents_required`, both true. The other three fields and
+delete-only classes stay unchanged. It requires separately authorized cleanup,
+authenticated original failure and complete owned resources; unknown outcomes
+remain blocked and this variant cannot establish successful recovery acceptance.
+
 This declaration permits validation of the truthful cleanup shape, not execution.
 An applicable provider-owned rule and actual controller must separately require
 the original successful readback, positive disposable-resource ownership and
@@ -205,6 +212,17 @@ retroactively upgraded. Changed-capability execution remains separately selected
 not an implicit effect of collection. Other routes keep their declared proof sets.
 Any further selective policy must migrate its declaration, validator, collector
 and tests together. These local controls do not establish live delivery timing.
+
+## Incremental end-to-end realization
+
+Apply the [shared lean sequence](../../shared/standards/require-change-completion.md#lean-end-to-end-first)
+to the smallest useful deployed path before adding behaviors or consumers.
+The complete execution graph below is the graph of that current increment,
+including its safety and recovery dependencies. It is not an instruction to
+implement the entire goal before obtaining its first deployed proof.
+Each increment follows every applicable gate and existing acceptance rule.
+A bounded proof cannot substitute for final release acceptance, and this
+sequencing rule grants no exception, live authority or evidence waiver.
 
 ## Mandatory Gate Sequence
 

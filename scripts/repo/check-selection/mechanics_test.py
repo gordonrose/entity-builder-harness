@@ -3229,3 +3229,7 @@ used_by:
         with self.assertRaises(local_cache.LocalCheckError) as failure:
             local_cache.node_installation_identity(self.root, names)
         self.assertEqual(failure.exception.code, 'node-installation-package-bound-exceeded')
+
+    def test_direct_catalog_interpreters_execute_and_bind_runtime_identity(self):
+
+    def test_direct_interpreter_rejections_preserve_closed_command_boundaries(self):

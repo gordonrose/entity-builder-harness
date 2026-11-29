@@ -1635,3 +1635,15 @@ print('Foreign ' + sys.argv[1] + ' import passed without executing suites.')
                         cwd=directory, capture_output=True, text=True)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.strip(), 'Foreign ' + surface + ' import passed without executing suites.')
+
+    def test_scheduler_contract_inputs_and_foundation_effects_are_owned(self):
+
+    def test_scheduler_proof_inputs_cover_native_and_provider_dependencies(self):
+
+    def test_managed_payload_inputs_cover_actual_fixture_reads(self):
+
+    def test_catalog_configuration_selects_its_reader_and_invalidates_consumed_inputs(self):
+
+    def test_scheduling_proofs_are_local_owned_and_select_their_actual_sources(self):
+
+    def test_scheduler_preparation_binds_direct_real_consumers(self):

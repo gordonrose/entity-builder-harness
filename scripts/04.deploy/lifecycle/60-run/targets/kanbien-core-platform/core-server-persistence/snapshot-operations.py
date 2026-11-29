@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-15"
-#   updated_on: "2026-11-15"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: deployment.core-persistence
 #   disciplines: [security, sre]
@@ -37,6 +37,7 @@ RESERVATIONS = module("persistence_snapshot_reservations", SHARED / "resource_re
 SNAPSHOTS = module("persistence_snapshot_execution", SHARED / "snapshots.py")
 DATABASE = "kanbien-core-platform-persistence"
 PATTERN = re.compile(r"^kanbien-core-platform-persistence-recovery-[0-9]{8}(?:-[a-z0-9]{1,8})?$")
+ROOT = Path(__file__).resolve().parents[7]
 
 
 class OperationFailure(Exception):
@@ -84,6 +85,10 @@ def store(root):
         raise OperationFailure("persistence-recovery-point-store-unavailable") from None
 
 
+def scheduling_resource_census():
+    return store(ROOT).records()
+
+
 def create(m, root, snapshot, resource_id, emit, observe):
     request = {"database": DATABASE, "snapshot": snapshot, "source_resource_id": resource_id}
     facts = {"snapshot": snapshot}
@@ -107,9 +112,11 @@ def create(m, root, snapshot, resource_id, emit, observe):
         if fresh: return emit("pending", "persistence-recovery-point-submitted", facts=facts)
         return observe(m, snapshot, reservation=reservation)
     try:
-        return SNAPSHOTS.create(provider, store(root), phase="create-recovery-point", request=request,
+        owned = store(root)
+        return SNAPSHOTS.create(provider, owned, phase="create-recovery-point", request=request,
             arguments=arguments, precondition=precondition,
-            validate_reservation=lambda reservation: None, observe=observation)
+            validate_reservation=lambda reservation: None, observe=observation,
+            reserve=lambda: owned.reserve("create-recovery-point", request))
     except OperationFailure as failure:
         return emit("blocked", failure.code, facts=facts)
     except SNAPSHOTS.SnapshotFailure as failure:

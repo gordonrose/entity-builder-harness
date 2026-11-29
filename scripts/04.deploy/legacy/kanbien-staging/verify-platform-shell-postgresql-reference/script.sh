@@ -4,7 +4,7 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.script.verify-platform-shell-postgresql-reference
-#   version: 3
+#   version: 4
 #   status: active
 #   created_on: "2026-09-26"
 #   updated_on: "2026-11-27"

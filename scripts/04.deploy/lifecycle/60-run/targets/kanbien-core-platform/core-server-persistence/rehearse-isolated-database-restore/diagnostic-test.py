@@ -5,7 +5,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-10-27"
+#   updated_on: "2026-11-28"
 #   layer: 04.deploy
 #   domain: persistence.diagnostics
 #   disciplines: [security, sre]
@@ -18,6 +18,7 @@
 #     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/rehearse-isolated-database-restore/smoke-test.sh
 from __future__ import annotations
 import contextlib
+import copy
 import importlib.util
 import io
 import json
@@ -36,6 +37,7 @@ RID='kanbien-core-platform-persistence-restore-20261024-d1'
 CANARY='password=synthetic-canary postgres://user:canary@private.invalid secret-token'
 FAILURE='KANBIEN_CORE_PERSISTENCE_RESTORE_AUTHENTICATION_REJECTED'
 IMAGE='sha256:'+'a'*64
+DEFINITION='arn:aws:ecs:eu-west-1:337159794548:task-definition/kanbien-core-platform-persistence-restoration-verifier:1'
 
 def load(path, name='test_controller'):
  spec=importlib.util.spec_from_file_location(name,path); value=importlib.util.module_from_spec(spec); spec.loader.exec_module(value); return value
@@ -77,7 +79,7 @@ class Provider:
   if operation=='lookup-events':return True,{'Events':[{'EventTime':'2020-01-01T00:00:00Z','CloudTrailEvent':json.dumps({'requestParameters':{'roleName':'fixture-role','policyName':'kanbien-core-platform-restoration-verifier-current-instance'}})}]},'ok'
   if operation=='run-task':
    identity=args[args.index('--started-by')+1];overrides=json.loads(args[args.index('--overrides')+1])
-   self.tasks=[{'taskArn':'arn:aws:ecs:eu-west-1:337159794548:task/kanbien-core-platform/'+'a'*32,'startedBy':identity,'taskDefinitionArn':'fixture-definition:1','lastStatus':'RUNNING','createdAt':datetime.now(timezone.utc).isoformat(),'startedAt':'2026-10-26T02:00:00Z','stoppedAt':'2026-10-26T02:00:01Z','overrides':overrides,'containers':[{'exitCode':0,'imageDigest':IMAGE}]}]
+   self.tasks=[{'taskArn':'arn:aws:ecs:eu-west-1:337159794548:task/kanbien-core-platform/'+'a'*32,'startedBy':identity,'taskDefinitionArn':args[args.index('--task-definition')+1],'lastStatus':'RUNNING','createdAt':datetime.now(timezone.utc).isoformat(),'startedAt':'2026-10-26T02:00:00Z','stoppedAt':'2026-10-26T02:00:01Z','overrides':overrides,'containers':[{'exitCode':0,'imageDigest':IMAGE}]}]
    return (False,None,'aws-command-timeout') if self.lost_response else (True,{},'ok')
   if operation=='stop-task':return True,{},'ok'
   if operation=='get-log-events':return logs([event(self.result)])
@@ -88,6 +90,10 @@ class Provider:
 class DiagnosticTests(unittest.TestCase):
  def setUp(self):
   self.m=load(HERE/'script.py');self.directory=tempfile.TemporaryDirectory();self.m.OPERATION_DIAGNOSTICS=Path(self.directory.name)/'diagnostics';self.m.ROOT=Path(self.directory.name)
+  subprocess.run(['git','init','--quiet',str(self.m.ROOT)],check=True)
+  self.native=self.m.native_task_owner();self.native.reserve_task_cost=lambda request,reserve,**_options:reserve()
+  self.m.native_task_owner=lambda:self.native
+  self.m.diagnostic_cost_admission_supported=lambda:True
  def tearDown(self):self.directory.cleanup()
  def capture(self,function,*args,**kwargs):
   out=io.StringIO()
@@ -137,16 +143,58 @@ class DiagnosticTests(unittest.TestCase):
   self.m.OPERATION_DIAGNOSTICS=Path(self.directory.name)/'file';self.m.OPERATION_DIAGNOSTICS.write_text('owned fixture')
   self.assertEqual(self.m.retain_verifier_rejection(provider,'kanbien-restore-fixture',FAILURE,RID,task),('persistence-diagnostic-report-write-failed',))
  def target(self):
-  src={'DBInstanceIdentifier':self.m.DATABASE,'DbiResourceId':'db-SOURCE','InstanceCreateTime':'2020-01-01T00:00:00Z','DBSubnetGroup':{'DBSubnetGroupName':'fixture-subnets'}}
+  src={'DBInstanceIdentifier':self.m.DATABASE,'DbiResourceId':'db-SOURCE','InstanceCreateTime':'2020-01-01T00:00:00Z','DBInstanceClass':'db.t4g.micro','DBSubnetGroup':{'DBSubnetGroupName':'fixture-subnets'},'AllocatedStorage':20,'BackupRetentionPeriod':7}
   point={'DBSnapshotIdentifier':SID,'DBInstanceIdentifier':self.m.DATABASE,'DbiResourceId':'db-SOURCE','SnapshotCreateTime':'2026-10-24T00:00:00Z','Status':'available','Encrypted':True}
-  proof={'task':{'started_at':'2026-10-23T00:00:00Z','stopped_at':'2026-10-23T00:00:01Z'},'integrity':{'payload_sha256':'b'*64}}
+  proof={'task':{'started_at':'2026-10-23T00:00:00Z','stopped_at':'2026-10-23T00:00:01Z'},'integrity':{'payload_sha256':'sha256:'+'b'*64}}
   tags,_=self.m.recovery_point_binding(src,point,SID,RID,proof)[0]
   restored={**src,'DBInstanceIdentifier':RID,'DbiResourceId':'db-RESTORED','DBInstanceStatus':'available','PubliclyAccessible':False,'StorageEncrypted':True,'IAMDatabaseAuthenticationEnabled':True,'Engine':'postgres','VpcSecurityGroups':[{'VpcSecurityGroupId':'sg-restored'}],'EnabledCloudwatchLogsExports':['postgresql','iam-db-auth-error'],'Endpoint':{'Address':'fixture.invalid'},'TagList':[{'Key':k,'Value':v} for k,v in tags.items()]}
-  controls={'CoreServerPersistenceRestorationVerifierTaskDefinitionArn':'fixture-definition:1','PersistenceRestoredDatabaseSecurityGroupId':'sg-restored','PersistenceRestorationVerifierTaskRoleName':'fixture-role','PrivateSubnetIds':'subnet-fixture','PersistenceRestorationVerifierSecurityGroupId':'sg-verifier'}
+  controls={'CoreServerPersistenceRestorationVerifierTaskDefinitionArn':DEFINITION,'PersistenceRestoredDatabaseSecurityGroupId':'sg-'+'a'*17,'PersistenceRestorationVerifierTaskRoleName':'fixture-role','PrivateSubnetIds':'subnet-fixture','PersistenceRestorationVerifierSecurityGroupId':'sg-verifier'}
+  restored['VpcSecurityGroups']=[{'VpcSecurityGroupId':controls['PersistenceRestoredDatabaseSecurityGroupId']}]
   provider=Provider(self.m);provider.restored=restored
   stack=contextlib.ExitStack();stack.enter_context(patch.object(self.m,'source',return_value=(src,'ok')));stack.enter_context(patch.object(self.m,'controls',return_value=(controls,'ok')));stack.enter_context(patch.object(self.m,'db',return_value=(restored,'ok')));stack.enter_context(patch.object(self.m,'snapshot',return_value=(point,'ok')));stack.enter_context(patch.object(self.m,'read_record_proof',return_value=(proof,'ok')))
   return provider,stack
  def run_diagnostic(self,provider,**kwargs):return self.capture(self.m.diagnose_connection,provider,SID,RID,record_proof_path=Path('fixture-proof.json'),**kwargs)
+ def test_restore_budget_reserves_original_and_never_replays_lost_task(self):
+  provider,stack=self.target()
+  with stack:
+   calls=[]
+   def refuse(request,reserve,**options):
+    calls.append(request);raise self.native.OperationFailure('task-cost-admission-not-confirmed')
+   self.native.reserve_task_cost=refuse
+   operation=self.m.restore_run_identity(provider.restored);path=self.m.restore_reservation_path(operation)
+   self.assertFalse(path.exists());self.assertFalse(any(call[1]=='run-task' for call in provider.calls))
+   provider.lost_response=True
+   _,lost=self.capture(self.m.verify,provider,SID,RID)
+   self.assertEqual(lost['verdict'],'uncertain');original=self.m.read_restore_reservation(path)
+   self.assertEqual(original['operation_id'],operation)
+   self.assertEqual(self.m.scheduling_reservation_census([DEFINITION])[0]['operation_id'],operation)
+   self.native.reserve_task_cost=refuse
+   _,pending=self.capture(self.m.verify,provider,SID,RID,True)
+   self.assertEqual(pending['verdict'],'pending');self.assertEqual(calls,[])
+   self.assertEqual(sum(call[1]=='run-task' for call in provider.calls),1)
+   provider.tasks=[]
+   _,missing=self.capture(self.m.verify,provider,SID,RID)
+   self.assertEqual(missing['findings'][0]['code'],'persistence-restoration-verifier-reserved-reconcile-only')
+   _,cleanup=self.capture(self.m.cleanup,provider,SID,RID)
+   self.assertEqual(cleanup['verdict'],'uncertain')
+   self.assertFalse(any(call[1]=='delete-db-instance' for call in provider.calls))
+   self.assertEqual(sum(call[1]=='run-task' for call in provider.calls),1)
+   self.assertFalse(self.m.absent_database_reservations_resolved(provider,RID,DEFINITION),"missing native task is not resolved by database absence or elapsed time")
+   changed=dict(original['request'],network='different')
+   with self.assertRaises(self.native.JOURNAL.JournalFailure):self.m.reserve_restore_verifier(operation,changed)
+ def test_optional_diagnostic_does_not_consult_scheduler_finance(self):
+  provider,stack=self.target()
+  with stack:
+   self.m.diagnostic_cost_admission_supported=lambda:False
+   _,blocked=self.run_diagnostic(provider)
+   self.assertEqual(blocked['findings'][0]['code'],'persistence-connection-diagnostic-submitted')
+   self.assertEqual(sum(call[1]=='run-task' for call in provider.calls),1)
+   self.m.diagnostic_cost_admission_supported=lambda:True
+   self.run_diagnostic(provider)
+   self.m.diagnostic_cost_admission_supported=lambda:False
+   _,observed=self.run_diagnostic(provider)
+   self.assertEqual(observed['verdict'],'pending')
+   self.assertEqual(sum(call[1]=='run-task' for call in provider.calls),1)
  def test_repeated_interrupted_and_retention_lost(self):
   provider,stack=self.target()
   with stack:
@@ -157,6 +205,92 @@ class DiagnosticTests(unittest.TestCase):
    provider.tasks=[]
    _,result=self.run_diagnostic(provider);self.assertEqual(result['findings'][0]['code'],'persistence-connection-diagnostic-reserved-reconcile-only')
    self.assertEqual(sum(call[1]=='run-task' for call in provider.calls),1)
+ def test_clone_creation_retains_original_when_submission_response_is_lost(self):
+  provider,stack=self.target()
+  with stack,patch.object(self.m,'db',return_value=(None,'aws-resource-missing')):
+   proof=self.m.read_record_proof(Path('fixture-proof.json'))[0]
+   for digest in ('b'*64,'sha256:'+'B'*64,'sha256:'+'b'*63,'SHA256:'+'b'*64,None,{}):
+    malformed=copy.deepcopy(proof);malformed['integrity']['payload_sha256']=digest
+    with patch.object(self.m,'read_record_proof',return_value=(malformed,'ok')):
+     _,blocked=self.capture(self.m.restore,provider,SID,RID,record_proof_path=Path('fixture-proof.json'))
+    self.assertEqual(blocked['findings'][0]['code'],'persistence-restore-original-resource-not-confirmed')
+    self.assertEqual(self.m.scheduling_resource_census(),[])
+    self.assertFalse(any(call[1]=='restore-db-instance-from-db-snapshot' for call in provider.calls))
+   invoke=provider.aws
+   def lost(*args):
+    if args[1]=='restore-db-instance-from-db-snapshot':
+     provider.calls.append(args);return False,None,'aws-command-timeout'
+    return invoke(*args)
+   provider.aws=lost
+   status,first=self.capture(self.m.restore,provider,SID,RID,record_proof_path=Path('fixture-proof.json'))
+   self.assertEqual(first['verdict'],'uncertain',first)
+   originals=self.m.scheduling_resource_census()
+   self.assertEqual(len(originals),1)
+   original=originals[0]
+   self.assertEqual(original['request']['database'],RID)
+   self.assertEqual(original['request']['instance_class'],'db.t4g.micro')
+   self.assertEqual(original['request']['record_proof_sha256'],'b'*64)
+   self.assertIn('Key=ResourceOperation,Value='+original['operation_id'],provider.calls[-1])
+   self.assertIn('Key=RecordProofDigest,Value=sha256:'+'b'*64,provider.calls[-1])
+   status,second=self.capture(self.m.restore,provider,SID,RID,record_proof_path=Path('fixture-proof.json'))
+   self.assertEqual(second['findings'][0]['code'],'persistence-restore-reserved-reconcile-only')
+   self.assertEqual(len([call for call in provider.calls if call[1]=='restore-db-instance-from-db-snapshot']),1)
+   self.assertEqual(self.m.scheduling_resource_census(),originals)
+
+ def test_new_clone_cleanup_requires_terminal_original_and_never_replays_delete(self):
+  provider,stack=self.target()
+  with stack,patch.object(self.m,'verifier_tasks',return_value=([],'ok')),patch.object(self.m,'remove_temporary_restore_identity_policy',return_value='ok'):
+   src=self.m.source(provider)[0];proof=self.m.read_record_proof(Path('fixture'))[0];ctl=self.m.controls(provider)[0]
+   request=self.m.restore_resource_request(src,SID,RID,proof,ctl)
+   original,_=self.m.restore_resource_store().reserve('restore-database',request)
+   provider.restored['TagList'].append({'Key':'ResourceOperation','Value':original['operation_id']})
+   # An available copy with no resolved verifier is not terminal proof.
+   _,blocked=self.capture(self.m.cleanup,provider,SID,RID)
+   self.assertEqual(blocked['verdict'],'blocked')
+   self.assertFalse(any(call[1]=='delete-db-instance' for call in provider.calls))
+   provider.restored['DBInstanceStatus']='failed'
+   digest_tag=next(item for item in provider.restored['TagList'] if item['Key']=='RecordProofDigest')
+   for digest in ('b'*64,'sha256:'+'c'*64):
+    digest_tag['Value']=digest
+    _,blocked=self.capture(self.m.cleanup,provider,SID,RID)
+    self.assertEqual(blocked['findings'][0]['code'],'persistence-restore-cleanup-terminal-ownership-not-confirmed')
+    self.assertFalse(any(call[1] in {'delete-role-policy','delete-db-instance'} for call in provider.calls))
+   digest_tag['Value']=proof['integrity']['payload_sha256']
+   _,plan=self.capture(self.m.cleanup,provider,SID,RID,observe_only=True)
+   self.assertEqual(plan['findings'][0]['code'],'persistence-restore-cleanup-approval-required')
+   self.assertFalse(any(call[1]=='delete-db-instance' for call in provider.calls))
+   _,wrong=self.capture(self.m.cleanup,provider,SID,RID,approved_plan='sha256:'+'0'*64)
+   self.assertEqual(wrong['findings'][0]['code'],'persistence-restore-cleanup-approval-required')
+   self.assertFalse(any(call[1]=='delete-db-instance' for call in provider.calls))
+   _,first=self.capture(self.m.cleanup,provider,SID,RID,approved_plan=plan['facts']['plan_sha256'])
+   self.assertEqual(first['verdict'],'pending',first)
+   retained=self.m.restore_cleanup_store().records()
+   self.assertEqual(retained[0]['request']['terminal'],{'outcome':'restore-failed','tasks':[]})
+   _,again=self.capture(self.m.cleanup,provider,SID,RID)
+   self.assertEqual(again['findings'][0]['code'],'persistence-restore-deletion-reserved-reconcile-only')
+   self.assertEqual(len([call for call in provider.calls if call[1]=='delete-db-instance']),1)
+   with patch.object(self.m,'db',return_value=(None,'aws-resource-missing')),patch.object(self.m,'absent_database_reservations_resolved',return_value=True):
+    _,done=self.capture(self.m.cleanup,provider,SID,RID,observe_only=True)
+   self.assertEqual(done['verdict'],'cleaned-up',done)
+   completed=json.loads((self.m.restore_cleanup_store().root/'completed'/(RID+'.json')).read_text())
+   self.assertEqual(completed['creation'],original)
+   self.assertEqual(completed['deletion'],retained[0])
+   self.assertEqual(completed['database'],'absent')
+   self.assertNotIn(CANARY,json.dumps(completed))
+   self.assertEqual(self.m.scheduling_resource_cleanup(original),completed)
+   self.assertEqual(self.m.scheduling_resource_facts(original)['allocated_gib'],20)
+   controller=load(HERE.parents[4]/'50-deploy/capabilities/scheduling-control/script.py')
+   intent={'started_at':original['reserved_at'].replace('+00:00','Z'),'scopes':{'core-server-persistence':{'maintenance':{}}}}
+   with tempfile.TemporaryDirectory() as report_root,patch.object(controller,'recovery_resource_owner',return_value=self.m),patch.object(controller,'recovery_lookup',return_value=None):
+    rows=controller.recovery_cost_rows(None,controller.Store(Path(report_root)),intent,[{'scope':'core-server-persistence','original':original}])
+   self.assertEqual(rows[0]['allocated_gib'],20)
+   self.assertEqual(rows[0]['source_resource_id'],'db-SOURCE')
+   self.assertEqual(rows[0]['absent_at'],completed['observed_at'].replace('+00:00','Z'))
+   malformed=copy.deepcopy(completed);malformed['observed_at']='2020-01-01T00:00:00Z'
+   target=self.m.restore_cleanup_store().root/'completed'/(RID+'.json')
+   target.write_text(json.dumps(malformed))
+   with self.assertRaises(ValueError):self.m.scheduling_resource_cleanup(original)
+
  def test_uncertain_launch_blocks_cleanup_and_policy_ownership(self):
   provider,stack=self.target()
   with stack:
