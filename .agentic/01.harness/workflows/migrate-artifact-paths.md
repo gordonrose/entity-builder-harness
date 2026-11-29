@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: harness.workflows.migrate-artifact-paths
-version: 1
+version: 2
 status: active
 created_on: "2026-06-20"
-updated_on: "2026-11-04"
+updated_on: "2026-11-29"
 layer: 01.harness
 domain: migration
 disciplines:
@@ -37,7 +37,8 @@ namespace and the matching `scripts/` namespace in the migration plan.
 
 Migration plans are durable artifacts. Session logs should reference those plan
 artifacts and record chat activity against them; they should not be the only
-place where a harness-built plan lives.
+place where a harness-built plan lives. A separate plan artifact may live beneath
+the recorded session's plan folder.
 
 ## Required Gates
 
@@ -55,24 +56,10 @@ Consult:
 
 ## Step 2: Create Or Update The Plan Artifact
 
-Create or update a committed `kind: migration-plan` artifact before changing
-active references.
-
-Use this location for `.agentic/` layer-owned migration plans:
-
-```txt
-.agentic/<affected-layer>/plans/migration/<slug>.md
-```
-
-For implementation plans, use the sibling implementation folder:
-
-```txt
-.agentic/<affected-layer>/plans/implementation/<slug>.md
-```
-
-For a layer namespace rename, the affected layer is the proposed canonical layer
-path. It is acceptable to create the new layer root first only to hold the
-migration plan.
+Create or update a durable `kind: migration-plan` artifact before changing active
+references. Follow [document placement](../standards/document-artifact-placement.md#chat-plan-placement)
+for its location. Preserve domain ownership in metadata. Commit preparation and
+commits require their own Git authority; creating a plan does not grant it.
 
 ## Step 3: Plan References
 
@@ -85,6 +72,10 @@ bash scripts/01.harness/plan-artifact-path-migration.sh <old-path> <new-path>
 Record the planner output, compatibility choice, affected reference buckets,
 validation checks, and rollback or recovery approach in the migration plan
 artifact.
+
+Also inspect active session plans and current plan-index links explicitly, as
+required by the standard: the helper currently treats all `commitLogs/` content
+as history and does not establish coverage of these active references.
 
 For a layer namespace rename, run one plan for the process path and one for the
 script owner path.
@@ -137,6 +128,9 @@ the approved compatibility plan:
 ```bash
 bash scripts/01.harness/check-artifact-path-migration.sh --allow-active-old-path <old-path> <new-path>
 ```
+
+Validate active session-plan references separately, including relative links and
+metadata paths; `--plan` does not remove the helper's coverage limitation.
 
 Then run any affected workflow, classifier, bootstrap, smoke, and metadata
 checks named by the migration plan.

@@ -91,3 +91,5 @@ export { postgreSqlSecurityDiagnosticRecords } from "./errors";
 
 export { postgreSqlPersistenceRequirements, assemblePostgreSqlPersistenceConfiguration } from "./configuration/index";
 export type { PostgreSqlPersistenceConfigurationPolicy } from "./configuration/index";
+
+export {nodePoolAdapter} from './connection';

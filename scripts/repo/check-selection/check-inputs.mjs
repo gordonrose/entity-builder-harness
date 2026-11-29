@@ -5,7 +5,7 @@
 //   version: 2
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-26"
+//   updated_on: "2026-11-27"
 //   layer: 06.shared
 //   domain: validation.inputs
 //   disciplines: [architecture, security]
@@ -22,7 +22,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { deriveWorkspaceInputs, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
+import { observeWorkspaceDependencies, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
 import { workspaceCompilerOptions } from "../workspace-build/script.mjs";
 import { WorkspaceCompilationError } from "../workspace-build/compile.mjs";
 
@@ -63,7 +63,7 @@ export function workspaceCheckInputs(repository, scripts) {
     const references = new Set(["package.json", "package-lock.json", "scripts/repo/workspace-build"]), packages = new Set(), pending = new Set();
     let projects = 0;
     function project(path, selection) {
-      const absolute = checkedPath(path), inputs = deriveWorkspaceInputs(graph, selection);
+      const absolute = checkedPath(path), inputs = observeWorkspaceDependencies(graph, selection);
       const host = { ...ts.sys, readFile(file) {
         const relativeFile = relative(graph.root, file).split(sep).join("/");
         checkedPath(relativeFile); references.add(relativeFile); return ts.sys.readFile(file);

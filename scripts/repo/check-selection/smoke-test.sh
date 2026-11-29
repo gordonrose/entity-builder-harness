@@ -6,7 +6,7 @@ set -euo pipefail
 #   version: 6
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -33,6 +33,7 @@ fi
 # Literal dispatch preserves the old fixture-only execution boundary, not general
 # permission to forward a command or mutate this repository.
 case "$2" in
+  helper-catalogue) exec python3 -B scripts/helpers/catalog-test.py ;;
   workspace-inputs) exec node --test scripts/repo/check-selection/check-inputs-test.mjs ;;
   chat-startup) exec bash scripts/00.chat/startup/start-chat-session/smoke-test.sh ;;
   chat-log-writers) exec bash scripts/00.chat/session-log/update-chat-log/smoke-test.sh ;;

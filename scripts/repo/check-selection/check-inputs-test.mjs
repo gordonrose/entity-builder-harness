@@ -4,7 +4,7 @@
 //   version: 2
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-26"
+//   updated_on: "2026-11-27"
 //   layer: 06.shared
 //   domain: testing
 //   disciplines: [architecture, security]
@@ -57,6 +57,22 @@ test("actual nested compiler command derives runtime and root-test closure witho
   assert.equal(record.references.includes("packages/unrelated"), false);
   assert.equal(record.references.includes("packages/unrelated/src/index.ts"), false);
   assert(observed.discoveryInputs.includes("packages/unrelated/package.json"));
+  assert.equal(readFileSync(join(f.root, "packages/ledger/check.mjs"), "utf8").includes("MUST_NOT_EXECUTE"), true);
+});
+
+test("project observation includes browser dependencies and required installed peers without compiling them", t => {
+  const f = fixture(t);
+  f.pkg("direct", {
+    exports: { ".": { types: "./dist/index.d.ts", default: "./dist/index.js" }, "./styles.css": "./styles.css" },
+    peerDependencies: { "external-view": "^2.0.0" },
+    dependencies: { "@renamed/transitive": "0.0.0", "driver": "1.0.0" },
+  });
+  const record = f.observe().contexts["ledger:check|hooks"];
+  assert.deepEqual(record.nodePackages,
+    ["@renamed/direct", "@renamed/ledger", "@renamed/testing", "@renamed/transitive", "driver", "external-view"]);
+  assert(record.references.includes("packages/direct"));
+  assert(record.references.includes("packages/direct/package.json"));
+  assert(!record.references.includes("packages/unrelated"));
   assert.equal(readFileSync(join(f.root, "packages/ledger/check.mjs"), "utf8").includes("MUST_NOT_EXECUTE"), true);
 });
 

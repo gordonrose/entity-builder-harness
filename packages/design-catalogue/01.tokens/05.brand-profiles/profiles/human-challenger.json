@@ -1,0 +1,53 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "human-challenger",
+  "label": "Human Challenger",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "emotional",
+    "expression": "minimalist",
+    "relationship": "accessible"
+  },
+  "description": "Human Challenger: challenger typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — sans / serif",
+      "heading": "system-sans",
+      "body": "system-serif"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — serif / serif",
+      "heading": "system-serif",
+      "body": "system-serif"
+    },
+    {
+      "id": "space-grotesk-with-lora",
+      "label": "Space Grotesk / Lora",
+      "heading": "space-grotesk",
+      "body": "lora"
+    },
+    {
+      "id": "inter-with-lora",
+      "label": "Inter / Lora",
+      "heading": "inter",
+      "body": "lora"
+    }
+  ],
+  "defaultPreset": "balanced",
+  "allowedPresets": [
+    "quiet",
+    "balanced",
+    "expressive"
+  ],
+  "headingWeight": 600,
+  "allowedHeadingWeights": [
+    500,
+    600,
+    700
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.7
+}

@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: chat.workflows.chat-start
-  version: 1
+  version: 2
   status: active
   created_on: "2026-06-17"
-  updated_on: "2026-11-21"
+  updated_on: "2026-11-29"
   layer: 00.chat
   domain: startup
   disciplines:
@@ -155,6 +155,15 @@ If latest context-packet metadata is missing, leave it blank until a governed
 context-router query returns a packet. Record only the latest context packet ID,
 routing summary, and timestamp as continuity references. Do not copy the
 packet's prompt route into chat session `layer`, `mode`, or `workflow` fields.
+
+## Plans Within This Session
+
+For chat-created plans, follow
+[document placement](../../01.harness/standards/document-artifact-placement.md#chat-plan-placement).
+Use the recorded session's `plans/<goal>/` folder, link it from the session README
+and add the required retention marker. The root README remains the chat lifecycle
+record; a plan README is not a new session. Do not relocate existing plans without
+approval or infer task-write permission from this placement rule.
 
 ## Existing Changes
 

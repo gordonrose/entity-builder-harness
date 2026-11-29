@@ -1,0 +1,667 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "disruptive",
+  "defaultFamily": "disruptive-acid",
+  "families": [
+    {
+      "palette": {
+        "id": "disruptive-acid",
+        "label": "Acid interruption",
+        "primaryAnchors": [
+          "#D4F400"
+        ],
+        "secondaryAnchors": [
+          "#85CB20"
+        ],
+        "accentAnchors": [
+          "#9A1FE8"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#D4F400"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces make acid yellow feel deliberately interruptive; violet supplies a sharp counterpoint."
+    },
+    {
+      "palette": {
+        "id": "disruptive-signal",
+        "label": "Signal red",
+        "primaryAnchors": [
+          "#FA3238"
+        ],
+        "secondaryAnchors": [
+          "#FF7925"
+        ],
+        "accentAnchors": [
+          "#00C9D2"
+        ],
+        "neutral": "#FFF0DB",
+        "surfaces": {
+          "page": "#FFF0DB",
+          "section": "#FFD2A8",
+          "raised": "#FFF9EF",
+          "banner": "#FA3238"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Red identity on broad warm fields is deliberately conspicuous, balanced with a cyan accent."
+    },
+    {
+      "palette": {
+        "id": "disruptive-ultraviolet",
+        "label": "Ultraviolet poster",
+        "primaryAnchors": [
+          "#7A00FF"
+        ],
+        "secondaryAnchors": [
+          "#BB1BDF"
+        ],
+        "accentAnchors": [
+          "#D4F400"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#7A00FF"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Dark violet surfaces carry an intense ultraviolet identity with a concentrated acid highlight."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "disruptive-signal",
+      "request": "#DC2626",
+      "palette": {
+        "id": "disruptive-signal-red",
+        "label": "Signal red / Blackout poster",
+        "primaryAnchors": [
+          "#D23D3B"
+        ],
+        "secondaryAnchors": [
+          "#863800"
+        ],
+        "accentAnchors": [
+          "#00787D"
+        ],
+        "neutral": "#FFF0DB",
+        "surfaces": {
+          "page": "#FFF0DB",
+          "section": "#FFD2A8",
+          "raised": "#FFF9EF",
+          "banner": "#D23D3B"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Red identity on broad warm fields is deliberately conspicuous, balanced with a cyan accent. Blackout poster uses a deeper ink-weight primary with signal red reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-signal",
+      "request": "#EA580C",
+      "palette": {
+        "id": "disruptive-signal-orange",
+        "label": "Signal red / Signal cutout",
+        "primaryAnchors": [
+          "#FF5C56"
+        ],
+        "secondaryAnchors": [
+          "#AA4900"
+        ],
+        "accentAnchors": [
+          "#009096"
+        ],
+        "neutral": "#FFF0DB",
+        "surfaces": {
+          "page": "#FFF0DB",
+          "section": "#FFD2A8",
+          "raised": "#FFF9EF",
+          "banner": "#FF5C56"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-urban",
+        "figma-neon"
+      ],
+      "rationale": "Red identity on broad warm fields is deliberately conspicuous, balanced with a cyan accent. Signal cutout uses a deeper ink-weight primary with signal red reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-signal",
+      "request": "#D97706",
+      "palette": {
+        "id": "disruptive-signal-amber",
+        "label": "Signal red / Neon sign",
+        "primaryAnchors": [
+          "#FFA097"
+        ],
+        "secondaryAnchors": [
+          "#CF5A00"
+        ],
+        "accentAnchors": [
+          "#00A8B0"
+        ],
+        "neutral": "#FFF0DB",
+        "surfaces": {
+          "page": "#FFF0DB",
+          "section": "#FFD2A8",
+          "raised": "#FFF9EF",
+          "banner": "#FFA097"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-urban",
+        "figma-neon"
+      ],
+      "rationale": "Red identity on broad warm fields is deliberately conspicuous, balanced with a cyan accent. Neon sign uses a lighter illuminated primary with signal red reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-acid",
+      "request": "#EAB308",
+      "palette": {
+        "id": "disruptive-acid-yellow",
+        "label": "Acid interruption / Blackout poster",
+        "primaryAnchors": [
+          "#728500"
+        ],
+        "secondaryAnchors": [
+          "#3A5F00"
+        ],
+        "accentAnchors": [
+          "#8A2FCC"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#728500"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces make acid yellow feel deliberately interruptive; violet supplies a sharp counterpoint. Blackout poster uses a deeper ink-weight primary with acid interruption reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-acid",
+      "request": "#65A30D",
+      "palette": {
+        "id": "disruptive-acid-lime",
+        "label": "Acid interruption / Signal cutout",
+        "primaryAnchors": [
+          "#92A800"
+        ],
+        "secondaryAnchors": [
+          "#4C7900"
+        ],
+        "accentAnchors": [
+          "#A53DF1"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#92A800"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neon",
+        "figma-urban"
+      ],
+      "rationale": "Near-black olive surfaces make acid yellow feel deliberately interruptive; violet supplies a sharp counterpoint. Signal cutout uses a deeper ink-weight primary with acid interruption reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-acid",
+      "request": "#16A34A",
+      "palette": {
+        "id": "disruptive-acid-green",
+        "label": "Acid interruption / Neon sign",
+        "primaryAnchors": [
+          "#B2CD00"
+        ],
+        "secondaryAnchors": [
+          "#5E9500"
+        ],
+        "accentAnchors": [
+          "#B863FF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#B2CD00"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces make acid yellow feel deliberately interruptive; violet supplies a sharp counterpoint. Neon sign uses a lighter illuminated primary with acid interruption reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-acid",
+      "request": "#0D9488",
+      "palette": {
+        "id": "disruptive-acid-teal",
+        "label": "Acid interruption / Lightbox",
+        "primaryAnchors": [
+          "#D3F300"
+        ],
+        "secondaryAnchors": [
+          "#71B100"
+        ],
+        "accentAnchors": [
+          "#C68BFF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#D3F300"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Near-black olive surfaces make acid yellow feel deliberately interruptive; violet supplies a sharp counterpoint. Lightbox uses a lighter illuminated primary with acid interruption reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-ultraviolet",
+      "request": "#0891B2",
+      "palette": {
+        "id": "disruptive-ultraviolet-cyan",
+        "label": "Ultraviolet poster / Blackout poster",
+        "primaryAnchors": [
+          "#834FF6"
+        ],
+        "secondaryAnchors": [
+          "#80009A"
+        ],
+        "accentAnchors": [
+          "#627200"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#834FF6"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Dark violet surfaces carry an intense ultraviolet identity with a concentrated acid highlight. Blackout poster uses a deeper ink-weight primary with ultraviolet poster reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-ultraviolet",
+      "request": "#2563EB",
+      "palette": {
+        "id": "disruptive-ultraviolet-blue",
+        "label": "Ultraviolet poster / Signal cutout",
+        "primaryAnchors": [
+          "#A082FF"
+        ],
+        "secondaryAnchors": [
+          "#A200C3"
+        ],
+        "accentAnchors": [
+          "#768900"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#A082FF"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Dark violet surfaces carry an intense ultraviolet identity with a concentrated acid highlight. Signal cutout uses a deeper ink-weight primary with ultraviolet poster reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-ultraviolet",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "disruptive-ultraviolet-indigo",
+        "label": "Ultraviolet poster / Neon sign",
+        "primaryAnchors": [
+          "#BFB1FF"
+        ],
+        "secondaryAnchors": [
+          "#C50DEC"
+        ],
+        "accentAnchors": [
+          "#8BA000"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#BFB1FF"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neon",
+        "figma-urban"
+      ],
+      "rationale": "Dark violet surfaces carry an intense ultraviolet identity with a concentrated acid highlight. Neon sign uses a lighter illuminated primary with ultraviolet poster reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-ultraviolet",
+      "request": "#9333EA",
+      "palette": {
+        "id": "disruptive-ultraviolet-purple",
+        "label": "Ultraviolet poster / Lightbox",
+        "primaryAnchors": [
+          "#E1DCFF"
+        ],
+        "secondaryAnchors": [
+          "#DB52FF"
+        ],
+        "accentAnchors": [
+          "#A0B900"
+        ],
+        "neutral": "#100D20",
+        "surfaces": {
+          "page": "#100D20",
+          "section": "#211635",
+          "raised": "#312149",
+          "banner": "#E1DCFF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Dark violet surfaces carry an intense ultraviolet identity with a concentrated acid highlight. Lightbox uses a lighter illuminated primary with ultraviolet poster reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "disruptive-signal",
+      "request": "#DB2777",
+      "palette": {
+        "id": "disruptive-signal-pink",
+        "label": "Signal red / Lightbox",
+        "primaryAnchors": [
+          "#FFD6D2"
+        ],
+        "secondaryAnchors": [
+          "#F56D00"
+        ],
+        "accentAnchors": [
+          "#00C2CB"
+        ],
+        "neutral": "#FFF0DB",
+        "surfaces": {
+          "page": "#FFF0DB",
+          "section": "#FFD2A8",
+          "raised": "#FFF9EF",
+          "banner": "#FFD6D2"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Red identity on broad warm fields is deliberately conspicuous, balanced with a cyan accent. Lightbox uses a lighter illuminated primary with signal red reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

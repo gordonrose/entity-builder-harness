@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "02.resolvers/buildColourways.ts",
+    "02.resolvers/productDesigns.ts",
+    "tests/colourway.test.ts",
+    "../design-system/tests/colourway.test.tsx"
+  ]
+}

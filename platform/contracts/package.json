@@ -4,12 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./frontend": "./src/frontend-app.ts",
+    "./frontend-performance": "./src/frontend-performance/index.ts",
+    "./frontend-performance/diagnostics.v1.json": "./src/frontend-performance/diagnostics.v1.json"
   },
   "files": [
     "src"
   ],
   "dependencies": {
     "@kanbien/core": "0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

@@ -3,18 +3,25 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "Backend observability, including bounded frontend report collection and comparison.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./frontend-performance-node": "./node/index.ts"
   },
   "files": [
-    "src"
+    "src",
+    "node"
   ],
   "dependencies": {
     "@kanbien/core": "0.0.0",
     "@kanbien/platform-contracts": "0.0.0"
   },
   "devDependencies": {
+    "@kanbien/platform-frontend-browser": "0.0.0",
     "@kanbien/platform-persistence": "0.0.0",
-    "@kanbien/platform-security": "0.0.0"
+    "@kanbien/platform-security": "0.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
   }
 }

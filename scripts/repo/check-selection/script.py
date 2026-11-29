@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.compiler.check-selection
-#   version: 23
+#   version: 25
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -51,7 +51,7 @@ BOUNDARIES = {'commit': 0, 'integration': 1}
 CADENCES = {'candidate', 'hygiene', 'deferred'}
 STAGES = {'local': 0, 'package': 1, 'deploy': 2, 'acceptance': 3}
 CLASSES = {'local': {'static', 'local-runtime'}, 'package': {'container-qualification', 'ci'}, 'deploy': {'live'}, 'acceptance': {'live'}}
-LOCAL_EFFECTS = {'read-only', 'writes-files'}
+LOCAL_EFFECTS = {'read-only', 'writes-files', 'loopback-network'}
 PLACEHOLDERS = {'{scope_contract}', '{workload_binding}', '{target_root}', '{program_contract}'}
 ISOLATED_CONTEXT_NAME = re.compile(r'^[a-z][a-z0-9-]*$')
 
@@ -217,8 +217,11 @@ def governance_prose(root: Path, path: str) -> bool:
     authoritative = kind in {'schema', 'contract', 'deployment-contract', 'configuration', 'script', 'gate'}
     parts = path.split('/')
     skill_instruction = len(parts) == 4 and parts[:2] == ['.agents', 'skills'] and bool(parts[2]) and parts[3] == 'SKILL.md'
+    assistant_instruction = path == '.github/copilot-instructions.md' or (
+        len(parts) == 3 and parts[:2] == ['.cursor', 'rules']
+        and parts[2].endswith('.mdc') and len(parts[2]) > len('.mdc'))
     if authoritative or not coverage.safe_path(path): return False
-    if (path.endswith('.md') and path.startswith(('.agentic/', 'docs/', 'scripts/', 'infra/'))) or skill_instruction: return True
+    if (path.endswith('.md') and path.startswith(('.agentic/', 'docs/', 'scripts/', 'infra/'))) or skill_instruction or assistant_instruction: return True
     narrative = (kind == 'rule' and path.startswith('docs/') and 'rules' in parts[1:-1]) or (
         kind == 'implementation-plan' and path.startswith(('.agentic/', 'docs/', 'infra/')))
     if not narrative or not path.endswith(('.yml', '.yaml')): return False
@@ -1348,7 +1351,7 @@ def plan(args: argparse.Namespace) -> dict[str, Any]:
     delivery_evidence = ({'status': 'deferred-to-integration'} if direct_commit else
                          {'source_revision': delivery['source_revision'], 'input_digest': delivery['input_digest'], 'summary': delivery['summary']} if delivery_inventory_needed else
                          {'status': 'deferred-to-ci-delivery-coverage'})
-    report = {'schema': 'repo/check-selection-report/v1', 'stage': args.stage, 'verdict': 'gap' if findings else ('passed' if args.execute_local or args.stage != 'local' else 'planned'), 'source_revision': revision, 'changed_inputs': [{'path': path, 'state': 'present' if (root / path).exists() else 'deleted'} for path in changed], 'affected_consumers': sorted(consumers - set(changed) | {path for report in impacted for path in report['consumers']}), 'impact_analysis': 'direct-preparation' if direct_preparation else 'direct-commit' if direct_commit else 'full', 'delivery_inventory': delivery_evidence, 'scopes': impacted, 'checks': results, 'execution_summary': execution_summary, 'non_applicable': non_applicable, 'findings': findings, 'limitations': ['Declared inputs, metadata consumers and workspace dependencies define supported impact; unmapped authoritative definitions remain gaps.', 'A local source plan defers the independent physical delivery census to its CI delivery-coverage route; deployment topology changes and CI still run that census.', 'Local cache trusts same-user private worktree Git metadata and declared runtime/config/environment inputs; it is not portable or live acceptance evidence.', 'Imported reports cannot qualify checks. Only unchanged successful local runner results are reused; all external proof remains with its owning stage controller.']}
+    report = {'schema': 'repo/check-selection-report/v1', 'stage': args.stage, 'verdict': 'gap' if findings else ('passed' if args.execute_local or args.stage != 'local' else 'planned'), 'source_revision': revision, 'changed_inputs': [{'path': path, 'state': 'present' if (root / path).exists() else 'deleted'} for path in changed], 'affected_consumers': sorted(consumers - set(changed) | {path for report in impacted for path in report['consumers']}), 'impact_analysis': 'direct-preparation' if direct_preparation else 'direct-commit' if direct_commit else 'full', 'delivery_inventory': delivery_evidence, 'scopes': impacted, 'checks': results, 'execution_summary': execution_summary, 'non_applicable': non_applicable, 'findings': findings, 'limitations': ['Declared inputs, metadata consumers and workspace dependencies define supported impact; unmapped authoritative definitions remain gaps.', 'Local promotion defers the independent physical delivery census to CI delivery coverage; ordinary CI, explicit all-input and deployment selections retain it.', 'Local cache trusts same-user private worktree Git metadata and declared runtime/config/environment inputs; it is not portable or live acceptance evidence.', 'Imported reports cannot qualify checks. Only unchanged successful local runner results are reused; all external proof remains with its owning stage controller.']}
     if record_preparation and cache and not findings:
         report['preparation_report_path'] = cache.save_preparation({
             **cache.read_preparation(),

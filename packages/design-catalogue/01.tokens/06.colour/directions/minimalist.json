@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "minimalist",
+  "defaultFamily": "minimalist-sage",
+  "families": [
+    {
+      "palette": {
+        "id": "minimalist-sage",
+        "label": "Quiet sage",
+        "primaryAnchors": [
+          "#425F59"
+        ],
+        "secondaryAnchors": [
+          "#53674B"
+        ],
+        "accentAnchors": [
+          "#9B6953"
+        ],
+        "neutral": "#FAFAF7",
+        "surfaces": {
+          "page": "#FAFAF7",
+          "section": "#F0F1ED",
+          "raised": "#FFFFFF",
+          "banner": "#425F59"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-tranquil"
+      ],
+      "rationale": "Near-white surfaces carry minimal colour area; sage is an ink choice, not a decorative wash."
+    },
+    {
+      "palette": {
+        "id": "minimalist-slate",
+        "label": "Reduced slate",
+        "primaryAnchors": [
+          "#52667D"
+        ],
+        "secondaryAnchors": [
+          "#426E73"
+        ],
+        "accentAnchors": [
+          "#A37D4C"
+        ],
+        "neutral": "#F8FAFB",
+        "surfaces": {
+          "page": "#F8FAFB",
+          "section": "#EDF1F4",
+          "raised": "#FFFFFF",
+          "banner": "#52667D"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "An almost-white cool canvas makes slate identity deliberately quiet and reduces competing accent coverage."
+    },
+    {
+      "palette": {
+        "id": "minimalist-sand",
+        "label": "Sand and ink",
+        "primaryAnchors": [
+          "#8E6C51"
+        ],
+        "secondaryAnchors": [
+          "#8B8058"
+        ],
+        "accentAnchors": [
+          "#526B82"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#8E6C51"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "minimalist-sand",
+      "request": "#DC2626",
+      "palette": {
+        "id": "minimalist-sand-red",
+        "label": "Sand and ink / Ink plane",
+        "primaryAnchors": [
+          "#583F2B"
+        ],
+        "secondaryAnchors": [
+          "#5E5225"
+        ],
+        "accentAnchors": [
+          "#1F6DA9"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#583F2B"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail. Ink plane uses a deeper ink-weight primary with sand and ink reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sand",
+      "request": "#EA580C",
+      "palette": {
+        "id": "minimalist-sand-orange",
+        "label": "Sand and ink / Reduced mark",
+        "primaryAnchors": [
+          "#70533C"
+        ],
+        "secondaryAnchors": [
+          "#706437"
+        ],
+        "accentAnchors": [
+          "#337EBB"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#70533C"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-neutral",
+        "figma-tranquil"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail. Reduced mark uses a deeper ink-weight primary with sand and ink reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sand",
+      "request": "#D97706",
+      "palette": {
+        "id": "minimalist-sand-amber",
+        "label": "Sand and ink / Quiet field",
+        "primaryAnchors": [
+          "#8A684D"
+        ],
+        "secondaryAnchors": [
+          "#827648"
+        ],
+        "accentAnchors": [
+          "#458FCD"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#8A684D"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail. Quiet field uses a middle-weight pigment primary with sand and ink reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sand",
+      "request": "#EAB308",
+      "palette": {
+        "id": "minimalist-sand-yellow",
+        "label": "Sand and ink / Pale field",
+        "primaryAnchors": [
+          "#A47E5F"
+        ],
+        "secondaryAnchors": [
+          "#95885A"
+        ],
+        "accentAnchors": [
+          "#56A0E0"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#A47E5F"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail. Pale field uses a lighter illuminated primary with sand and ink reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sage",
+      "request": "#65A30D",
+      "palette": {
+        "id": "minimalist-sage-lime",
+        "label": "Quiet sage / Ink plane",
+        "primaryAnchors": [
+          "#274D46"
+        ],
+        "secondaryAnchors": [
+          "#415B37"
+        ],
+        "accentAnchors": [
+          "#A04F27"
+        ],
+        "neutral": "#FAFAF7",
+        "surfaces": {
+          "page": "#FAFAF7",
+          "section": "#F0F1ED",
+          "raised": "#FFFFFF",
+          "banner": "#274D46"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-tranquil"
+      ],
+      "rationale": "Near-white surfaces carry minimal colour area; sage is an ink choice, not a decorative wash. Ink plane uses a deeper ink-weight primary with quiet sage reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sage",
+      "request": "#16A34A",
+      "palette": {
+        "id": "minimalist-sage-green",
+        "label": "Quiet sage / Quiet field",
+        "primaryAnchors": [
+          "#537971"
+        ],
+        "secondaryAnchors": [
+          "#647F59"
+        ],
+        "accentAnchors": [
+          "#C46F49"
+        ],
+        "neutral": "#FAFAF7",
+        "surfaces": {
+          "page": "#FAFAF7",
+          "section": "#F0F1ED",
+          "raised": "#FFFFFF",
+          "banner": "#537971"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-tranquil",
+        "figma-neutral"
+      ],
+      "rationale": "Near-white surfaces carry minimal colour area; sage is an ink choice, not a decorative wash. Quiet field uses a middle-weight pigment primary with quiet sage reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sage",
+      "request": "#0D9488",
+      "palette": {
+        "id": "minimalist-sage-teal",
+        "label": "Quiet sage / Paper light",
+        "primaryAnchors": [
+          "#80A8A0"
+        ],
+        "secondaryAnchors": [
+          "#89A57D"
+        ],
+        "accentAnchors": [
+          "#E9916A"
+        ],
+        "neutral": "#FAFAF7",
+        "surfaces": {
+          "page": "#FAFAF7",
+          "section": "#F0F1ED",
+          "raised": "#FFFFFF",
+          "banner": "#80A8A0"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-tranquil",
+        "figma-neutral"
+      ],
+      "rationale": "Near-white surfaces carry minimal colour area; sage is an ink choice, not a decorative wash. Paper light uses a lighter illuminated primary with quiet sage reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-slate",
+      "request": "#0891B2",
+      "palette": {
+        "id": "minimalist-slate-cyan",
+        "label": "Reduced slate / Ink plane",
+        "primaryAnchors": [
+          "#33475D"
+        ],
+        "secondaryAnchors": [
+          "#1B5D64"
+        ],
+        "accentAnchors": [
+          "#95576F"
+        ],
+        "neutral": "#F8FAFB",
+        "surfaces": {
+          "page": "#F8FAFB",
+          "section": "#EDF1F4",
+          "raised": "#FFFFFF",
+          "banner": "#33475D"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "An almost-white cool canvas makes slate identity deliberately quiet and reduces competing accent coverage. Ink plane uses a deeper ink-weight primary with reduced slate reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-slate",
+      "request": "#2563EB",
+      "palette": {
+        "id": "minimalist-slate-blue",
+        "label": "Reduced slate / Reduced mark",
+        "primaryAnchors": [
+          "#4F637B"
+        ],
+        "secondaryAnchors": [
+          "#36757C"
+        ],
+        "accentAnchors": [
+          "#A97116"
+        ],
+        "neutral": "#F8FAFB",
+        "surfaces": {
+          "page": "#F8FAFB",
+          "section": "#EDF1F4",
+          "raised": "#FFFFFF",
+          "banner": "#4F637B"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "An almost-white cool canvas makes slate identity deliberately quiet and reduces competing accent coverage. Reduced mark uses a deeper ink-weight primary with reduced slate reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-slate",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "minimalist-slate-indigo",
+        "label": "Reduced slate / Matte plane",
+        "primaryAnchors": [
+          "#6B819B"
+        ],
+        "secondaryAnchors": [
+          "#508E95"
+        ],
+        "accentAnchors": [
+          "#C18734"
+        ],
+        "neutral": "#F8FAFB",
+        "surfaces": {
+          "page": "#F8FAFB",
+          "section": "#EDF1F4",
+          "raised": "#FFFFFF",
+          "banner": "#6B819B"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neutral",
+        "figma-tranquil"
+      ],
+      "rationale": "An almost-white cool canvas makes slate identity deliberately quiet and reduces competing accent coverage. Matte plane uses a lighter illuminated primary with reduced slate reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-slate",
+      "request": "#9333EA",
+      "palette": {
+        "id": "minimalist-slate-purple",
+        "label": "Reduced slate / Paper light",
+        "primaryAnchors": [
+          "#87A1BF"
+        ],
+        "secondaryAnchors": [
+          "#69A7AE"
+        ],
+        "accentAnchors": [
+          "#D99E4D"
+        ],
+        "neutral": "#F8FAFB",
+        "surfaces": {
+          "page": "#F8FAFB",
+          "section": "#EDF1F4",
+          "raised": "#FFFFFF",
+          "banner": "#87A1BF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "An almost-white cool canvas makes slate identity deliberately quiet and reduces competing accent coverage. Paper light uses a lighter illuminated primary with reduced slate reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "minimalist-sand",
+      "request": "#DB2777",
+      "palette": {
+        "id": "minimalist-sand-pink",
+        "label": "Sand and ink / Paper light",
+        "primaryAnchors": [
+          "#C09472"
+        ],
+        "secondaryAnchors": [
+          "#A99B69"
+        ],
+        "accentAnchors": [
+          "#67B1F2"
+        ],
+        "neutral": "#FAF8F3",
+        "surfaces": {
+          "page": "#FAF8F3",
+          "section": "#F1EBE0",
+          "raised": "#FFFFFF",
+          "banner": "#C09472"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral",
+        "figma-tranquil"
+      ],
+      "rationale": "Warm off-white and sand retain a small tonal vocabulary with a subdued blue detail. Paper light uses a lighter illuminated primary with sand and ink reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

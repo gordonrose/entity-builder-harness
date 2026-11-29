@@ -3,10 +3,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.session-log.paths.lib
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-06-15"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: session-log
 #   disciplines:
@@ -35,6 +35,71 @@ chat_session_id_from_branch() {
       return 1
       ;;
   esac
+}
+
+# Commit-only ownership resolution. Startup still accepts chat branches only.
+# Reuse the rehearsal's existing branch name, pinned base and Git registrations;
+# no caller-supplied branch override or second ownership registry is trusted.
+chat_commit_owner_branch() {
+  local branch="$1" root registered base tag stamp source_head branches candidate prefix
+  local owner="" count=0 source_path log recorded_path status primary
+  case "$branch" in
+    chat/*) printf '%s\n' "$branch"; return 0 ;;
+    agentic/preflight/*) ;;
+    *) echo 'ERROR: commit-owner-not-chat-or-rehearsal' >&2; return 1 ;;
+  esac
+  root="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo 'ERROR: refresh-owner-root-read-failed' >&2; return 2; }
+  root="$(cd "$root" && pwd -P)" || return 2
+  source "$root/scripts/00.chat/worktree/paths/lib.sh"
+  primary="$(chat_worktree_primary_path "$root")" || return "$?"
+  [ "$root" != "$primary" ] || { echo 'ERROR: refresh-owner-root-worktree-refused' >&2; return 1; }
+  registered="$(chat_worktree_registered_path_for_branch "$root" "$branch")" || return "$?"
+  [ "$registered" = "$root" ] || { echo 'ERROR: refresh-owner-registration-mismatch' >&2; return 1; }
+  tag="${branch#agentic/preflight/}"; stamp="${tag#*/}"; tag="${tag%%/*}"
+  source_head="${tag##*-}"
+  if [[ ! "$stamp" =~ ^[0-9]{14}$ || ! "$source_head" =~ ^[0-9a-f]{12}$ ]]; then
+    echo 'ERROR: refresh-owner-name-invalid' >&2; return 1
+  fi
+  if base="$(git config --local --get "branch.${branch}.agenticRefreshBase" 2>/dev/null)"; then :
+  else
+    status=$?
+    [ "$status" -eq 1 ] || { echo 'ERROR: refresh-owner-base-read-failed' >&2; return 2; }
+    echo 'ERROR: refresh-owner-base-missing' >&2; return 1
+  fi
+  [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo 'ERROR: refresh-owner-base-invalid' >&2; return 1; }
+  for candidate in "$base" "$source_head"; do
+    if git merge-base --is-ancestor "$candidate" HEAD 2>/dev/null; then :
+    else
+      status=$?
+      [ "$status" -eq 1 ] || { echo 'ERROR: refresh-owner-history-read-failed' >&2; return 2; }
+      echo 'ERROR: refresh-owner-history-mismatch' >&2; return 1
+    fi
+  done
+  branches="$(git worktree list --porcelain 2>/dev/null)" || { echo 'ERROR: refresh-owner-registration-read-failed' >&2; return 2; }
+  while IFS= read -r candidate; do
+    case "$candidate" in 'branch refs/heads/chat/'*) candidate="${candidate#branch refs/heads/}" ;; *) continue ;; esac
+    prefix="$(printf '%s' "$candidate" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-48 | sed -E 's/[-.]+$//')" || return 2
+    [ "$tag" = "${prefix}-${source_head}" ] || continue
+    if git merge-base --is-ancestor "$source_head" "refs/heads/$candidate" 2>/dev/null; then :
+    else
+      status=$?
+      [ "$status" -eq 1 ] && continue
+      echo 'ERROR: refresh-owner-history-read-failed' >&2; return 2
+    fi
+    owner="$candidate"; count=$((count + 1))
+  done <<< "$branches"
+  [ "$count" -eq 1 ] || { echo 'ERROR: refresh-owner-missing-or-ambiguous' >&2; return 1; }
+  source_path="$(chat_worktree_registered_path_for_branch "$root" "$owner")" || return "$?"
+  [ "$source_path" != "$primary" ] || { echo 'ERROR: refresh-owner-root-worktree-refused' >&2; return 1; }
+  log="$(chat_log_file_for_session "${owner#chat/}")" || return "$?"
+  # Both copies must still identify the same real chat worktree.
+  for candidate in "$root/$log" "$source_path/$log"; do
+    [ "$(chat_log_metadata_value "$candidate" branch)" = "$owner" ] || { echo 'ERROR: refresh-owner-session-mismatch' >&2; return 2; }
+    recorded_path="$(chat_log_metadata_value "$candidate" worktree)" || return "$?"
+    recorded_path="$(cd "$recorded_path" 2>/dev/null && pwd -P)" || { echo 'ERROR: refresh-owner-session-unavailable' >&2; return 2; }
+    [ "$recorded_path" = "$source_path" ] || { echo 'ERROR: refresh-owner-session-mismatch' >&2; return 1; }
+  done
+  printf '%s\n' "$owner"
 }
 
 chat_log_month_name() {

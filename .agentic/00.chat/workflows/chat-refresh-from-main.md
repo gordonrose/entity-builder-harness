@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: chat.workflows.chat-refresh-from-main
-  version: 3
+  version: 4
   status: active
   created_on: "2026-06-17"
-  updated_on: "2026-11-26"
+  updated_on: "2026-11-27"
   layer: 00.chat
   domain: main-refresh
   disciplines:
@@ -181,6 +181,21 @@ refresh should be rehearsed before mutating the active chat worktree.
 
    Do not apply the rehearsed refresh until the session log records the audit
    trail for every conflicted path.
+
+   Required corrections may be committed in the registered rehearsal with user
+   commit approval. Run normal before-verification preparation, required checks,
+   staged preparation and commit recording there. Their commit-only owner
+   lookup verifies the original registered chat, source/base ancestry and both
+   session-log copies; it does not turn arbitrary temporary branches into chats
+   or waive any gate. Keep the active chat unchanged until application.
+
+   For an older rehearsal missing only its pinned-base Git configuration, stop
+   for explicit repair approval. After approval, inspect the original merge's
+   parents and the existing session record. Only when both identify the same
+   exact incoming commit may that value be restored to the rehearsal's existing
+   `branch.<preflight-branch>.agenticRefreshBase` key. Record the inspected merge,
+   source and incoming SHAs. Ambiguity requires a decision; never infer the old
+   base from today's main or alter commit ancestry to satisfy this check.
 4. If the user already approved the main-refresh preflight, and the preflight
    branch is clean, fully resolved, tested, and contains the intended merge
    result, verify the session-log audit trail, then apply it back to the chat

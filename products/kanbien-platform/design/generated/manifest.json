@@ -1,0 +1,2299 @@
+{
+  "schema": "kanbien.compiled-product-designs/v2",
+  "productId": "kanbien-platform",
+  "sourceSha256": "d2ade8a59ecfefd39c9872a2a65a1ef690d7179edffddd69ce17bda24b1e48d4",
+  "designs": [
+    {
+      "id": "kanbien-default",
+      "label": "Kanbien — clear product",
+      "recipe": "neutral",
+      "colour": {
+        "recipe": "neutral--same-hue",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#2563EB",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#2563EB",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#395D7B",
+          "secondary": "#395D7B",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "neutral-slate-blue",
+          "anchorFamily": "neutral-slate",
+          "composition": "neutral-slate-blue",
+          "direction": "neutral",
+          "hueDistance": 17.240969343714482,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #2563EB maps to #395D7B in Slate and copper / Slate glaze.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Slate and copper; approved composition Slate and copper / Slate glaze selected by original request hue within that family.",
+          "33 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 18.6670450483923
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 10.797397696314446
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 10.877440719700452
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 10.90348032366475
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 10.815374992711385
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 16.485462660275623
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.535526168672748
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.60621471470801
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.62921111921279
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.551402492307053
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 21
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 12.146826186725887
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 12.236872762750563
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 12.266166723408645
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 12.167050235221886
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 5.029424227375985
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 17.103041238259816
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.318674020487407
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 15.784954879532203
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 6.940488031944719
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 7.917568801452304
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 16.34842986926869
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 9.571302217439506
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 9.528635058821047
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 9.903351317898059
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 9.490706027611452
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-editorial",
+      "label": "Kanbien — expressive editorial",
+      "recipe": "emotional",
+      "colour": {
+        "recipe": "emotional--nearby-hue",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#9333EA",
+        "secondary": "#D97706",
+        "theme": "light",
+        "requested": {
+          "primary": "#9333EA",
+          "secondary": "#D97706",
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#DD94D3",
+          "secondary": "#D475B9",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "emotional-plum-purple",
+          "anchorFamily": "emotional-plum",
+          "composition": "emotional-plum-purple",
+          "direction": "emotional",
+          "hueDistance": 29.664473828217638,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #9333EA maps to #DD94D3 in Plum and honey / Soft bloom.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Requested secondary #D97706 maps to #D475B9 within the selected family.",
+          "Closest accepted hue family Plum and honey; approved composition Plum and honey / Soft bloom selected by original request hue within that family.",
+          "primary: darker stop 800 selected for 4.5:1 contrast.",
+          "39 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 16.629244569267996
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 6.463251197865292
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 6.716622446242129
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 6.3850666239248275
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 6.697282012283576
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 13.392087945083937
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 5.205072791637415
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 5.409121149149043
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 5.142108134054913
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 5.393545649529073
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 19.53141681260434
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 7.591231975947066
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 7.888822130434507
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 7.4994024586418
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 7.866106361512614
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 8.481989111625264
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 15.303163942493033
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.420605122856326
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 17.211638616289967
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 9.251021974109623
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 4.7349160324752475
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 17.95082175556906
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 6.740195738339804
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 7.022056658089123
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 7.576383003685633
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 7.0491700372667925
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-minimalist",
+      "label": "Minimalist — quiet clarity",
+      "recipe": "minimalist",
+      "colour": {
+        "recipe": "minimalist--muted-accent",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#2563EB",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#2563EB",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#4F637B",
+          "secondary": "#36757C",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "minimalist-slate-blue",
+          "anchorFamily": "minimalist-slate",
+          "composition": "minimalist-slate-blue",
+          "direction": "minimalist",
+          "hueDistance": 10.662313687875866,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #2563EB maps to #4F637B in Reduced slate / Reduced mark.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Reduced slate; approved composition Reduced slate / Reduced mark selected by original request hue within that family.",
+          "32 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 20.058541504240335
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.703542260165456
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.69041593038415
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.716257824734475
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.660201875840368
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 18.489354481284277
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 10.78796987752801
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 10.775870425316416
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 10.799690698839797
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 10.748020027287291
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 21
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 12.252854346938355
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 12.239111925768343
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 12.266166723408645
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 12.207479758230873
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 5.062417073086286
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 17.15918752917425
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.300784452296714
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 15.787346338448437
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 6.17066092304161
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 7.962824168325442
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 16.320418963075973
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 9.571302217439506
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 9.528635058821047
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 9.903351317898059
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 9.490706027611452
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-authoritative",
+      "label": "Authoritative — institutional confidence",
+      "recipe": "authoritative",
+      "colour": {
+        "recipe": "authoritative--contrasting-accent",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#0891B2",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#0891B2",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#14273E",
+          "secondary": "#1A5D62",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "authoritative-oxford-cyan",
+          "anchorFamily": "authoritative-oxford",
+          "composition": "authoritative-oxford-cyan",
+          "direction": "authoritative",
+          "hueDistance": 31.68215363435891,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #0891B2 maps to #14273E in Oxford ink / Seal ink.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Oxford ink; approved composition Oxford ink / Seal ink selected by original request hue within that family.",
+          "36 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 16.66029472071841
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.574096012336463
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.526113745979666
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.541774956697939
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.608076700782851
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 13.735038822920774
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.541887507665821
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.502330086727596
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.515241463196942
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.569901782494965
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 19.922293368584985
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 13.840243531057633
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 13.782866587679738
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 13.801594181618917
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 13.880877460735574
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 7.720394907971156
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 18.035409913062182
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.285336114719566
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 15.049695165979012
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 15.113217383470177
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 10.869689007931164
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 15.529449128243632
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 11.04863380694281
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 10.751412759731895
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 11.046205262795947
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 10.816109136466107
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-historical",
+      "label": "Historical — manuscript and folio",
+      "recipe": "historical",
+      "colour": {
+        "recipe": "historical--nearby-hue",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#DC2626",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#DC2626",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#611C2A",
+          "secondary": "#754338",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "historical-manuscript-red",
+          "anchorFamily": "historical-manuscript",
+          "composition": "historical-manuscript-red",
+          "direction": "historical",
+          "hueDistance": 15.778105784325419,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #DC2626 maps to #611C2A in Manuscript and gold / Archive ink.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Manuscript and gold; approved composition Manuscript and gold / Archive ink selected by original request hue within that family.",
+          "36 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 15.987603520612712
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.142117253627287
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 11.319489291753975
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.075753762167938
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 11.159843097460325
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 13.49204305295608
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.40290553823184
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 9.552590959921863
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.346900954257785
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 9.41786449363982
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 19.687734289165885
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 13.72082086132055
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 13.939243438066573
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 13.639098370224966
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 13.742649129890394
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 7.9993941186496995
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 18.351403040936923
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.398436758367065
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 14.912617615305733
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 12.296432475330146
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 10.97956684232137
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 15.466160668445696
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 11.04863380694281
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 10.751412759731895
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 11.046205262795947
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 10.816109136466107
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-futuristic",
+      "label": "Futuristic — extended systems",
+      "recipe": "futuristic--extended-systems",
+      "colour": {
+        "recipe": "futuristic--high-contrast-accent",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#0D9488",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#0D9488",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#008397",
+          "secondary": "#03519D",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "futuristic-cyan-teal",
+          "anchorFamily": "futuristic-cyan",
+          "composition": "futuristic-cyan-teal",
+          "direction": "futuristic",
+          "hueDistance": 28.97609725180837,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #0D9488 maps to #008397 in Cryogenic cyan / Reactor core.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Cryogenic cyan; approved composition Cryogenic cyan / Reactor core selected by original request hue within that family.",
+          "40 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 17.35244883454225
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 9.527680628230822
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 9.665986547763955
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 9.537486371857657
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 9.11285285644804
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 13.93894237673416
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 7.653432234675083
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 7.764531149941496
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 7.661309030433352
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 7.320207773834785
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 10.887516468026588
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 5.977990814499203
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 6.064768651500806
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 5.984143271494547
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 5.7177137642831415
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 7.598361665125535
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 17.986480386945644
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.29427707874766
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 15.001335007992676
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 8.312804523481223
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 8.312804523481223
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 15.244293311242107
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 11.04863380694281
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 10.751412759731895
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 11.046205262795947
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 10.816109136466107
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-playful",
+      "label": "Playful — storybook colour",
+      "recipe": "playful--storybook-confection",
+      "colour": {
+        "recipe": "playful--contrasting-accent",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#65A30D",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#65A30D",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#FFDF7C",
+          "secondary": "#EC7600",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "playful-lemon-lime",
+          "anchorFamily": "playful-lemon",
+          "composition": "playful-lemon-lime",
+          "direction": "playful",
+          "hueDistance": 39.917312072303446,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #65A30D maps to #FFDF7C in Lemon and violet / Confetti light.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Lemon and violet; approved composition Lemon and violet / Confetti light selected by original request hue within that family.",
+          "primary: darker stop 800 selected for 4.5:1 contrast.",
+          "43 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 18.526257109481136
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 7.12244920221925
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 7.209142053843468
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 7.113455180917165
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 7.413968224846687
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 15.981538573410054
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 6.144128087489797
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 6.218913034286326
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 6.136369461582798
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 6.395604814681438
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 20.216111149956827
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 7.772116293166264
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 7.8667167466731405
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 7.76230189119324
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 8.090225932309025
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 8.1717522452625
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 14.863392431311473
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.322771669974163
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 17.310521537401893
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 16.09811771756425
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 4.793556276327007
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 17.953281862451497
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 6.740195738339804
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 7.022056658089123
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 7.576383003685633
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 7.0491700372667925
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    },
+    {
+      "id": "kanbien-romantic",
+      "label": "Romantic — lyrical garden",
+      "recipe": "romantic--lyrical-serif",
+      "colour": {
+        "recipe": "romantic--muted-accent",
+        "version": 4,
+        "engineVersion": "oklch-srgb-v7",
+        "themes": {
+          "supported": [
+            "light",
+            "dark",
+            "desert"
+          ],
+          "default": "light"
+        },
+        "primary": "#DB2777",
+        "secondary": null,
+        "theme": "light",
+        "requested": {
+          "primary": "#DB2777",
+          "secondary": null,
+          "theme": "light"
+        },
+        "resolved": {
+          "primary": "#D66C94",
+          "secondary": "#AD5863",
+          "theme": "light"
+        },
+        "mapping": {
+          "family": "romantic-rose-pink",
+          "anchorFamily": "romantic-rose",
+          "composition": "romantic-rose-pink",
+          "direction": "romantic",
+          "hueDistance": 3.0538684387930743,
+          "usedGreyFallback": false
+        },
+        "adjustments": [
+          "Requested primary #DB2777 maps to #D66C94 in Rose and garden / Garden wash.",
+          "Closest accepted primary hue selected; approved anchor lightness and chroma replace the request.",
+          "Closest accepted hue family Rose and garden; approved composition Rose and garden / Garden wash selected by original request hue within that family.",
+          "primary: darker stop 700 selected for 4.5:1 contrast.",
+          "34 swatches required chroma reduction to fit sRGB.",
+          "Primary action uses a contrast-validated derivative, not the exact seed.",
+          "Selected default theme; direction and request routing retained."
+        ],
+        "pairs": [
+          {
+            "label": "text.primary / surface.page",
+            "foreground": "text.primary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 16.759656331554755
+          },
+          {
+            "label": "text.secondary / surface.page",
+            "foreground": "text.secondary",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 8.92020327209882
+          },
+          {
+            "label": "text.link / surface.page",
+            "foreground": "text.link",
+            "background": "surface.page",
+            "minimum": 4.5,
+            "ratio": 9.216548597381305
+          },
+          {
+            "label": "border.control / surface.page",
+            "foreground": "border.control",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 8.803616259162919
+          },
+          {
+            "label": "focus.ring / surface.page",
+            "foreground": "focus.ring",
+            "background": "surface.page",
+            "minimum": 3,
+            "ratio": 8.696491447521439
+          },
+          {
+            "label": "text.primary / surface.section",
+            "foreground": "text.primary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 13.145252317039416
+          },
+          {
+            "label": "text.secondary / surface.section",
+            "foreground": "text.secondary",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 6.9964634364397975
+          },
+          {
+            "label": "text.link / surface.section",
+            "foreground": "text.link",
+            "background": "surface.section",
+            "minimum": 4.5,
+            "ratio": 7.228898636586411
+          },
+          {
+            "label": "border.control / surface.section",
+            "foreground": "border.control",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 6.905019693703445
+          },
+          {
+            "label": "focus.ring / surface.section",
+            "foreground": "focus.ring",
+            "background": "surface.section",
+            "minimum": 3,
+            "ratio": 6.820997524597789
+          },
+          {
+            "label": "text.primary / surface.raised",
+            "foreground": "text.primary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 19.680873754295806
+          },
+          {
+            "label": "text.secondary / surface.raised",
+            "foreground": "text.secondary",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 10.474999665136163
+          },
+          {
+            "label": "text.link / surface.raised",
+            "foreground": "text.link",
+            "background": "surface.raised",
+            "minimum": 4.5,
+            "ratio": 10.822998145485627
+          },
+          {
+            "label": "border.control / surface.raised",
+            "foreground": "border.control",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 10.338091470982931
+          },
+          {
+            "label": "focus.ring / surface.raised",
+            "foreground": "focus.ring",
+            "background": "surface.raised",
+            "minimum": 3,
+            "ratio": 10.212294745073988
+          },
+          {
+            "label": "Primary action / background",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.background",
+            "minimum": 4.5,
+            "ratio": 7.140818394408495
+          },
+          {
+            "label": "Primary action / hover",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.hover",
+            "minimum": 4.5,
+            "ratio": 16.992968783682596
+          },
+          {
+            "label": "Primary action / active",
+            "foreground": "action.primary.foreground",
+            "background": "action.primary.active",
+            "minimum": 4.5,
+            "ratio": 20.382033699436366
+          },
+          {
+            "label": "Secondary action",
+            "foreground": "action.secondary.foreground",
+            "background": "action.secondary.background",
+            "minimum": 4.5,
+            "ratio": 16.0588178073396
+          },
+          {
+            "label": "Banner",
+            "foreground": "banner.foreground",
+            "background": "banner.background",
+            "minimum": 4.5,
+            "ratio": 6.431876799867808
+          },
+          {
+            "label": "Accent",
+            "foreground": "accent.foreground",
+            "background": "accent.background",
+            "minimum": 4.5,
+            "ratio": 6.665117159808474
+          },
+          {
+            "label": "Subtle accent",
+            "foreground": "accent.on-subtle",
+            "background": "accent.subtle",
+            "minimum": 4.5,
+            "ratio": 16.76231314318857
+          },
+          {
+            "label": "success",
+            "foreground": "status.success.foreground",
+            "background": "status.success.background",
+            "minimum": 4.5,
+            "ratio": 8.82620919570096
+          },
+          {
+            "label": "warning",
+            "foreground": "status.warning.foreground",
+            "background": "status.warning.background",
+            "minimum": 4.5,
+            "ratio": 8.871104038537808
+          },
+          {
+            "label": "error",
+            "foreground": "status.error.foreground",
+            "background": "status.error.background",
+            "minimum": 4.5,
+            "ratio": 9.355544034246222
+          },
+          {
+            "label": "info",
+            "foreground": "status.info.foreground",
+            "background": "status.info.background",
+            "minimum": 4.5,
+            "ratio": 8.853393786809681
+          }
+        ]
+      },
+      "regions": {
+        "hero": {
+          "template": "hero-half-screen",
+          "version": 1,
+          "policy": {
+            "mode": "viewport-minimum",
+            "padding": "2rem",
+            "viewport": "small",
+            "percent": 50,
+            "floor": "20rem",
+            "cap": "60rem"
+          }
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "id": "lora",
+      "package": "@fontsource-variable/lora",
+      "version": "5.3.0",
+      "licenseSha256": "948aed765160f7b974105606c21994715a171f89fca48e57bf1e0a23aca0bef1",
+      "faces": [
+        {
+          "file": "lora-latin-wght-normal.woff2",
+          "sha256": "ddb8c66035104e233fc024669183aad3738b6daa16deee2ebb1241bd0f98ace1",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 700
+        },
+        {
+          "file": "lora-latin-wght-italic.woff2",
+          "sha256": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
+          "style": "italic",
+          "minimumWeight": 400,
+          "maximumWeight": 700
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "package": "@fontsource-variable/inter",
+      "version": "5.3.0",
+      "licenseSha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "faces": [
+        {
+          "file": "inter-latin-wght-normal.woff2",
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+          "style": "normal",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        },
+        {
+          "file": "inter-latin-wght-italic.woff2",
+          "sha256": "7291b5970da2237441273c03b424a504b70b18f09791473fab99687dcc314720",
+          "style": "italic",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "source-sans-3",
+      "package": "@fontsource-variable/source-sans-3",
+      "version": "5.3.1",
+      "licenseSha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "faces": [
+        {
+          "file": "source-sans-3-latin-wght-normal.woff2",
+          "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5",
+          "style": "normal",
+          "minimumWeight": 200,
+          "maximumWeight": 900
+        },
+        {
+          "file": "source-sans-3-latin-wght-italic.woff2",
+          "sha256": "5fbc14d56cea35e60596c72ca969b349443c6a536f74e11748eed8b3a396e61d",
+          "style": "italic",
+          "minimumWeight": 200,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-mono",
+      "package": "@fontsource-variable/jetbrains-mono",
+      "version": "5.3.0",
+      "licenseSha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "faces": [
+        {
+          "file": "jetbrains-mono-latin-wght-normal.woff2",
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+          "style": "normal",
+          "minimumWeight": 100,
+          "maximumWeight": 800
+        }
+      ]
+    },
+    {
+      "id": "bodoni-moda",
+      "package": "@fontsource-variable/bodoni-moda",
+      "version": "5.3.0",
+      "licenseSha256": "6c64f717433eadd29b058d6254fe25c1ee2d249ce3772f843bb21f73285779c2",
+      "faces": [
+        {
+          "file": "bodoni-moda-latin-wght-normal.woff2",
+          "sha256": "192ae876c21d9258d096a526dad5bddf37f0daa69cfe943cae5f6be5a52adda2",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "eb-garamond",
+      "package": "@fontsource-variable/eb-garamond",
+      "version": "5.3.0",
+      "licenseSha256": "f03c8eda63076cd52317dcd40aa04db8472d4cb592dfaafa385129dfdafc7f9c",
+      "faces": [
+        {
+          "file": "eb-garamond-latin-wght-normal.woff2",
+          "sha256": "88603384163d301aebd5bd769832a8bfe3c9004ec24178417b9817f0ad32c63b",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 800
+        },
+        {
+          "file": "eb-garamond-latin-wght-italic.woff2",
+          "sha256": "c664773f7e1d42d36326aa457becf7674236168c74cf7d74e87e5778ef7640f9",
+          "style": "italic",
+          "minimumWeight": 400,
+          "maximumWeight": 800
+        }
+      ]
+    },
+    {
+      "id": "literata",
+      "package": "@fontsource-variable/literata",
+      "version": "5.3.0",
+      "licenseSha256": "9895ebc015226accf416b758ac1ca02a2fb4f83a89d316791ef697c3dc0852aa",
+      "faces": [
+        {
+          "file": "literata-latin-wght-normal.woff2",
+          "sha256": "9adbeac5b167fe5ad6c49d9e29aa0c76e2f1bb3b46bf4ebf12a9eca7d3525384",
+          "style": "normal",
+          "minimumWeight": 200,
+          "maximumWeight": 900
+        },
+        {
+          "file": "literata-latin-wght-italic.woff2",
+          "sha256": "ab198d6616c7cc966f26a4a5b28a3977dc47439640f09d9b3361226bd465c404",
+          "style": "italic",
+          "minimumWeight": 200,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "italiana",
+      "package": "@fontsource/italiana",
+      "version": "5.3.0",
+      "licenseSha256": "660ba7b883357ad0e8d8293e8eb1b418949a3c94520b9e746a9f444050b4b8d2",
+      "faces": [
+        {
+          "file": "italiana-latin-400-normal.woff2",
+          "sha256": "5079c87a4e86c58e8cd4f18ec2d3255918b7d565708ed934b15c4710301f838c",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "unifrakturcook",
+      "package": "@fontsource/unifrakturcook",
+      "version": "5.3.0",
+      "licenseSha256": "5188ea5703a25a2fee0f17586c473b3cf6018810146b021ce4bb7a2eb6499802",
+      "faces": [
+        {
+          "file": "unifrakturcook-latin-700-normal.woff2",
+          "sha256": "3304757748716ececd1b87999cb92d61ff5332aefbe8331d5155bbb68218e588",
+          "style": "normal",
+          "minimumWeight": 700,
+          "maximumWeight": 700
+        }
+      ]
+    },
+    {
+      "id": "stalinist-one",
+      "package": "@fontsource/stalinist-one",
+      "version": "5.3.0",
+      "licenseSha256": "57174b53ec7559c988cf5fce9e2e2f8e70d6c4463ef2d4fccaa2a0aad56019fa",
+      "faces": [
+        {
+          "file": "stalinist-one-latin-400-normal.woff2",
+          "sha256": "f602383e7d0a2da8590e00b0661d702edcab7378d321d1d112b0bc6f713f3d73",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "emilys-candy",
+      "package": "@fontsource/emilys-candy",
+      "version": "5.3.0",
+      "licenseSha256": "f7132ded62c88c14a6e459daf5f9deb1cd6b3510844d75b73fa0c49811dda57a",
+      "faces": [
+        {
+          "file": "emilys-candy-latin-400-normal.woff2",
+          "sha256": "2c255dab9758ba6028ad5cf4d5a85b0f55e8f9f64f394906caf4b8e1bdf83e19",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "bellefair",
+      "package": "@fontsource/bellefair",
+      "version": "5.3.0",
+      "licenseSha256": "b6205cabf6868f1240b2378a33d4e83a489b65b1033ef902448f58acd615739f",
+      "faces": [
+        {
+          "file": "bellefair-latin-400-normal.woff2",
+          "sha256": "8ab33f207ba2d9ff4a6437c0298643dbd2012e7c7eb776f260b303e5b2b1cdd9",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "electrolize",
+      "package": "@fontsource/electrolize",
+      "version": "5.3.0",
+      "licenseSha256": "5498075085f3ca2fa2b721769c2b4ba7ca460f7b492ad2881f3590dbf5ea803d",
+      "faces": [
+        {
+          "file": "electrolize-latin-400-normal.woff2",
+          "sha256": "821b2ac55948ff3d568ec4b472b2c241cc41fa52df6a9484076f30ad92a09636",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "exo-2",
+      "package": "@fontsource-variable/exo-2",
+      "version": "5.3.0",
+      "licenseSha256": "7644b74e07215f62af4ebbfcf2b0f06a428d70d32c41e751fba93763a683c3f5",
+      "faces": [
+        {
+          "file": "exo-2-latin-wght-normal.woff2",
+          "sha256": "4a259dde317e08aa5d37e6eb684e222ae833516b2a0fccba36ee5e36224f16be",
+          "style": "normal",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        },
+        {
+          "file": "exo-2-latin-wght-italic.woff2",
+          "sha256": "26a4dc84a13ae17366fcd188e354530db070234c038370df9ee47f1b0d611a7a",
+          "style": "italic",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "bubblegum-sans",
+      "package": "@fontsource/bubblegum-sans",
+      "version": "5.3.0",
+      "licenseSha256": "01937ca6de77092f7ba38863c3bf51470763ba0324f10be9b36238d1d09299a2",
+      "faces": [
+        {
+          "file": "bubblegum-sans-latin-400-normal.woff2",
+          "sha256": "eb8731f38a9a42823804fa2f0feb96eece36750e313edf31ea7203dcc8292b47",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "lato",
+      "package": "@fontsource/lato",
+      "version": "5.3.0",
+      "licenseSha256": "9648253641ec1d1f8ba2fbe8997909f7bfc48cc38537946f6272321788465b84",
+      "faces": [
+        {
+          "file": "lato-latin-400-normal.woff2",
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537",
+          "style": "normal",
+          "minimumWeight": 400,
+          "maximumWeight": 400
+        }
+      ]
+    },
+    {
+      "id": "figtree",
+      "package": "@fontsource-variable/figtree",
+      "version": "5.3.0",
+      "licenseSha256": "ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d",
+      "faces": [
+        {
+          "file": "figtree-latin-wght-normal.woff2",
+          "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd",
+          "style": "normal",
+          "minimumWeight": 300,
+          "maximumWeight": 900
+        },
+        {
+          "file": "figtree-latin-wght-italic.woff2",
+          "sha256": "7242fa62d13d46172816b266f03c027999faa3755a52c2124bc2c440f6f4b983",
+          "style": "italic",
+          "minimumWeight": 300,
+          "maximumWeight": 900
+        }
+      ]
+    },
+    {
+      "id": "petrona",
+      "package": "@fontsource-variable/petrona",
+      "version": "5.3.0",
+      "licenseSha256": "8704b3542a1db36b035fd50e40c6743c4433f8c83e3b7ec791bff638ceaebe49",
+      "faces": [
+        {
+          "file": "petrona-latin-wght-normal.woff2",
+          "sha256": "16ffbbb1cc89702991e58dce6a0a0b09e3ae6ddd7b71947ebfde9148996c4874",
+          "style": "normal",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        },
+        {
+          "file": "petrona-latin-wght-italic.woff2",
+          "sha256": "7ef5c01d9e188aaf55349d3d000c275fee0c9606d18a99411be2364e45ecfe66",
+          "style": "italic",
+          "minimumWeight": 100,
+          "maximumWeight": 900
+        }
+      ]
+    }
+  ]
+}

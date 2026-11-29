@@ -1,0 +1,1925 @@
+{
+  "schema": "kanbien.brand-recipes/v4",
+  "axisIntent": {
+    "character": [
+      "Invoke inherited authority through recognizably classical letterforms.",
+      "Keep a heritage accent within a contemporary presentation.",
+      "Avoid either a heritage costume or a futuristic signal.",
+      "Suggest forward movement with a distinctive contemporary accent.",
+      "Challenge familiar category typography with conspicuous, unconventional display forms."
+    ],
+    "motivation": [
+      "Lead with evidence, utility and precise, unembellished reading text.",
+      "Prioritize useful information while allowing some editorial warmth.",
+      "Balance clear explanation with a human voice.",
+      "Let narrative and feeling support a still-clear message.",
+      "Foreground feeling, identity and storytelling, including genuine italic reading faces."
+    ],
+    "expression": [
+      "Use a quiet hierarchy and restrained scale; distinctiveness comes from form rather than visual volume.",
+      "Keep the page spare, with modest hierarchy contrast.",
+      "Give content a measured hierarchy without deliberately quiet or theatrical emphasis.",
+      "Create richer editorial hierarchy and more pronounced headline contrast.",
+      "Make a conspicuous typographic statement with dramatic scale and assertive display headings."
+    ],
+    "relationship": [
+      "Present a formal, high-status expert voice; preserve readable supporting text.",
+      "Sound assured and professional without complete ceremonial distance.",
+      "Balance expertise and approachability rather than implying either extreme.",
+      "Invite participation through warmer reading forms and generous leading.",
+      "Address the reader as a welcoming peer, with friendly forms and open reading rhythm."
+    ]
+  },
+  "fontIntent": {
+    "system-serif": "Device-dependent serif fallback, retained for legacy selections.",
+    "system-sans": "Device-dependent sans fallback, retained for legacy selections.",
+    "system-mono": "Device-dependent monospace fallback, retained for legacy selections.",
+    "lora": "Brushed serif details introduce modest literary warmth without theatrical contrast.",
+    "playfair-display": "High-contrast editorial forms create a polished, familiar magazine voice.",
+    "inter": "Restrained contemporary grotesque forms keep the message clear and visually quiet.",
+    "source-sans-3": "Open humanist forms support long reading with an approachable, workmanlike tone.",
+    "space-grotesk": "Geometric forms and unusual details suggest contemporary technical character.",
+    "jetbrains-mono": "Fixed-width rhythm gives headings an unmistakable coding and engineering signal.",
+    "cinzel": "Roman inscriptional capitals make heritage and ceremonial status conspicuous.",
+    "bodoni-moda": "Sharp thick-thin contrast and didone construction suggest formal, high-fashion poise.",
+    "eb-garamond": "Old-style book forms and a genuine italic supply scholarly, literary heritage.",
+    "cormorant-garamond": "Calligraphic curves and delicate contrast create an expressive, literary display voice.",
+    "literata": "Contemporary book typography combines reading rhythm with an editorial sense of authority.",
+    "newsreader": "Supple editorial serifs give narrative text a warm, conversational reading rhythm.",
+    "unbounded": "Very wide geometric forms deliberately interrupt the familiar product-interface voice.",
+    "syne": "Unexpected display proportions give headings an experimental, art-directed character.",
+    "bricolage-grotesque": "Irregular humanist details create a playful, deliberately unconventional personality.",
+    "anybody": "Assertive display forms give headlines the energy of a poster rather than an interface label.",
+    "orbitron": "Squared, futuristic letterforms make the technical or science-fiction signal explicit.",
+    "recursive": "Structured contemporary forms add a technical accent without pretending custom axes are selected.",
+    "nunito": "Rounded terminals introduce an overtly friendly, soft-spoken character.",
+    "atkinson-hyperlegible-next": "Distinctive reading forms support a clear, humane voice; the name alone is not an accessibility guarantee.",
+    "archivo": "Sturdy industrial grotesque forms keep information robust and practical.",
+    "caveat": "Lively handwritten strokes make a personal, spontaneous heading voice; keep them out of sustained reading text.",
+    "dancing-script": "Connected, flowing script gives headings an overtly personal or celebratory character, not a body-text substitute.",
+    "abril-fatface": "High-contrast editorial drama with a heavy serif silhouette.",
+    "alfa-slab-one": "Monumental slab-serif weight for emphatic, confident declarations.",
+    "fraunces": "Soft, characterful serif curves with an expressive editorial voice.",
+    "dm-serif-display": "Elegant contrasting serif forms for a composed identity.",
+    "italiana": "Fine, poised letterforms for restrained fashion-led statements.",
+    "marcellus": "Inscription-inspired forms for quiet classical authority.",
+    "gloock": "Dark editorial contrast with a substantial serif presence.",
+    "gravitas-one": "Broad, imposing slab forms that make short statements feel monumental.",
+    "bevan": "Heavy slab lettering for forceful, heritage-led display.",
+    "yeseva-one": "Decorative serif detail for an individual, story-led identity.",
+    "rye": "Western woodtype detail for highly specific heritage storytelling.",
+    "sancreek": "Ornamented woodtype shapes for theatrical, maximal heritage.",
+    "anton": "Tall, compressed impact for assertive, economical headlines.",
+    "archivo-black": "Dense grotesque weight for direct, high-impact public statements.",
+    "bebas-neue": "Clean condensed capitals for disciplined, spacious campaigns.",
+    "bungee": "Blocky sign-painter energy with a monumental street-level presence.",
+    "bungee-inline": "Inline signage detail for a crafted and expressive display voice.",
+    "bungee-shade": "Dimensional sign lettering for spectacular, playful campaigns.",
+    "limelight": "Geometric Art Deco contrast for theatrical elegance.",
+    "monoton": "Repeated-line display lettering with a distinctive retro rhythm.",
+    "graduate": "Collegiate slab lettering for structured sporting or institutional identity.",
+    "russo-one": "Squared geometric forms for direct, technical confidence.",
+    "righteous": "Rounded geometric lettering with an optimistic retro-futurist character.",
+    "vast-shadow": "Shadowed slab forms for expansive poster-like statements.",
+    "monsieur-la-doulaise": "Highly flourished calligraphy for ceremonial signatures and ornate identity.",
+    "italianno": "Flowing calligraphic gestures for graceful personal expression.",
+    "lobster": "Bold joined lettering with an approachable, recognisable signature.",
+    "oleo-script": "Rounded connected lettering for warm, informal brand expression.",
+    "sedgwick-ave-display": "Bold graffiti-inspired strokes for informal, outspoken campaigns.",
+    "covered-by-your-grace": "Loose hand-lettering for personal, unpolished expression.",
+    "kalam": "Natural handwritten movement for familiar, human identity.",
+    "amatic-sc": "Narrow irregular capitals for modest, handmade character.",
+    "unifrakturcook": "Dense blackletter structure for an unmistakably historical identity.",
+    "pirata-one": "Simplified blackletter sharpness for rebellious heritage display.",
+    "modak": "Inflated, tightly packed forms for exuberant, playful display.",
+    "shrikhand": "Soft, heavy brush-like curves for generous and expressive identity.",
+    "lilita-one": "Rounded heavy lettering for boisterous, approachable campaigns.",
+    "changa-one": "Heavy rounded forms for warm, energetic public statements.",
+    "fascinate": "Eccentric geometric curves for theatrical, decorative identity.",
+    "fascinate-inline": "Decorated geometric curves for especially exuberant poster lettering.",
+    "henny-penny": "Irregular storybook lettering for whimsical, deliberately theatrical expression.",
+    "rubik-glitch": "Fragmented, distorted forms for deliberate visual disruption.",
+    "rubik-dirt": "Rough eroded forms for gritty, tactile campaign statements.",
+    "rubik-wet-paint": "Dripping painted forms for raw, rebellious display.",
+    "rubik-puddles": "Open, liquid-like outlines for playful visual experimentation.",
+    "rubik-moonrocks": "Pitted, textured forms for eccentric and tactile display.",
+    "rubik-vinyl": "Layered graphic strokes for energetic, unconventional campaigns.",
+    "rubik-mono-one": "Wide monospaced display forms for forceful mechanical statements.",
+    "press-start-2p": "Bitmap-like lettering for explicit arcade and early-computing references.",
+    "wallpoet": "Angular segmented forms for a constructed, technical identity.",
+    "stalinist-one": "Rigid monumental geometry for an intentionally forceful display voice.",
+    "black-ops-one": "Stencil-cut forms for industrial, tactical campaign language.",
+    "fredericka-the-great": "Sketch-like outlined serif lettering for crafted theatrical expression.",
+    "frijole": "Irregular distressed forms for loud, unruly short statements.",
+    "jolly-lodger": "Jagged hand-cut lettering for mischievous, eccentric identity.",
+    "nosifer": "Dripping heavy capitals for deliberately extreme genre-led display.",
+    "courier-prime": "Typewriter forms for clear archival and mechanical storytelling.",
+    "kablammo": "Cartoon-like silhouettes and protruding ornaments make short words feel illustrated.",
+    "oi": "Extremely heavy slab-derived forms and tiny counters create a broad, deliberately excessive word shape.",
+    "almendra-display": "Calligraphic gothic-influenced strokes and decorative terminals give large words a pen-drawn historical texture.",
+    "almendra-sc": "Small-cap calligraphic forms offer an inscription-like rhythm without a blackletter skeleton.",
+    "uncial-antiqua": "Uncial and half-uncial forms create a manuscript-derived identity distinct from modern book serifs.",
+    "medievalsharp": "Angular gothic inscription forms create rough-cut historical texture rather than polished editorial type.",
+    "im-fell-english-sc": "Small capitals and irregular old-style details recall early printed books.",
+    "astloch": "Sharp angles and curling fraktur-derived monoline forms offer a distinctive blackletter interpretation.",
+    "metal-mania": "Jagged cut-out metal-poster shapes create an abrasive illustrated signature.",
+    "new-rocker": "Blackletter, tattoo and heavy-metal influences make a loud pointed silhouette.",
+    "zen-dots": "Extended science-fiction-inspired forms make constructed geometry conspicuous.",
+    "oxanium": "Squared proportions and angled cuts create a compact engineered rhythm.",
+    "audiowide": "Wide tubular forms and soft corners offer a rounded technological interpretation.",
+    "iceland": "Modular square shapes and diagonal cuts give display text a crisp machine-built appearance.",
+    "quantico": "Straight strokes and angular cuts produce structured military-lettering-inspired forms.",
+    "stardos-stencil": "Visible stencil interruptions in serif forms give words a utilitarian stamped appearance.",
+    "silkscreen": "Chunky pixel construction and regular grid rhythm reference bitmap lettering.",
+    "sixtyfour": "Raster-derived pixel shapes evoke CRT-era home computers rather than generic futuristic styling.",
+    "jersey-10": "Compact knitted-grid forms give words a sporty bitmap silhouette and stepped edges.",
+    "jacquard-12": "Needlepoint-derived historical alphabet forms combine ornament with coarse pixel-like construction.",
+    "barrio": "Irregular amateur-sign-like forms and rhythmic contrast feel hand-assembled and lively.",
+    "bagel-fat-one": "Very heavy rounded forms and pinched counters give short text a plump confection-like silhouette.",
+    "bangers": "Slanted comic-cover lettering gives headlines concentrated illustrated energy.",
+    "dynapuff": "Puffy hand-drawn rounded shapes are visibly informal, not merely a rounded neutral sans.",
+    "rammetto-one": "Broad heavy forms and unusual curves give large words a dense distinctive rhythm.",
+    "spicy-rice": "Heavy rounded lettering and festive flourishes create a buoyant retro gesture.",
+    "emilys-candy": "Curved ornamental details create an overtly confectionery display voice.",
+    "ribeye-marrow": "Outlined cartoon-tattoo-like forms give playful contrast without a solid black word mass.",
+    "londrina-sketch": "Sketch-like outlined forms recall informal street-poster lettering.",
+    "monofett": "Bold enclosed decal-like letters make an emphatically constructed technical identity.",
+    "megrim": "Experimental linear geometry leaves conspicuous gaps and unusual letter skeletons.",
+    "poiret-one": "Light circular forms and slender lines create an economical Art-Deco-inflected rhythm.",
+    "manrope": "Contemporary proportional sans forms provide a restrained reading and interface companion.",
+    "dm-sans": "Low-contrast proportional geometric forms provide a quiet small-text companion.",
+    "work-sans": "Simplified grotesque forms and practical middle weights give text a workmanlike rhythm.",
+    "public-sans": "Neutral sans forms provide an unobtrusive interface, heading and reading companion.",
+    "spectral": "Editorial serif forms offer screen-reading text a more literary texture than a neutral sans.",
+    "crimson-pro": "Garamond-related serif forms and open rounded details provide a bookish reading companion.",
+    "alegreya": "Calligraphic rhythm gives reading text literary character without display ornament.",
+    "ibm-plex-sans": "Proportional grotesque forms provide technical character without monospaced reading text.",
+    "cinzel-decorative": "Cinzel Decorative is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "cormorant-infant": "Cormorant Infant is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "cormorant-unicase": "Cormorant Unicase is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "im-fell-dw-pica": "IM Fell DW Pica is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "im-fell-double-pica": "IM Fell Double Pica is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "im-fell-great-primer": "IM Fell Great Primer is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "im-fell-french-canon": "IM Fell French Canon is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "unifrakturmaguntia": "UnifrakturMaguntia is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "metal": "Metal is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "caudex": "Caudex is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "forum": "Forum is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bellefair": "Bellefair is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "prata": "Prata is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "vidaloka": "Vidaloka is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rozha-one": "Rozha One is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "dm-serif-text": "DM Serif Text is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "cormorant-sc": "Cormorant SC is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "libre-bodoni": "Libre Bodoni is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "old-standard-tt": "Old Standard TT is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "cardo": "Cardo is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "michroma": "Michroma is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "anta": "Anta is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "electrolize": "Electrolize is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "exo-2": "Exo 2 is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rajdhani": "Rajdhani is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "chakra-petch": "Chakra Petch is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "turret-road": "Turret Road is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "genos": "Genos is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bruno-ace": "Bruno Ace is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bruno-ace-sc": "Bruno Ace SC is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "goldman": "Goldman is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "geostar": "Geostar is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "geostar-fill": "Geostar Fill is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "geo": "Geo is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "nova-square": "Nova Square is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "nova-flat": "Nova Flat is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "nova-mono": "Nova Mono is an additional monospace candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "train-one": "Train One is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "zen-tokyo-zoo": "Zen Tokyo Zoo is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "stick": "Stick is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "londrina-solid": "Londrina Solid is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "sour-gummy": "Sour Gummy is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "fredoka": "Fredoka is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bubblegum-sans": "Bubblegum Sans is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "baloo-2": "Baloo 2 is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bowlby-one": "Bowlby One is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "cherry-bomb-one": "Cherry Bomb One is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "dela-gothic-one": "Dela Gothic One is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "mochiy-pop-one": "Mochiy Pop One is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "potta-one": "Potta One is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "knewave": "Knewave is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rubik-marker-hatch": "Rubik Marker Hatch is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rubik-beastly": "Rubik Beastly is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rubik-bubbles": "Rubik Bubbles is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "creepster": "Creepster is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "eater": "Eater is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "butcherman": "Butcherman is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "flavors": "Flavors is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "mystery-quest": "Mystery Quest is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "griffy": "Griffy is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "great-vibes": "Great Vibes is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "allura": "Allura is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "alex-brush": "Alex Brush is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "pinyon-script": "Pinyon Script is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "tangerine": "Tangerine is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "parisienne": "Parisienne is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "sacramento": "Sacramento is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "lobster-two": "Lobster Two is an additional display candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "pacifico": "Pacifico is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "courgette": "Courgette is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "leckerli-one": "Leckerli One is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "norican": "Norican is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "berkshire-swash": "Berkshire Swash is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "kaushan-script": "Kaushan Script is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "marck-script": "Marck Script is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "nothing-you-could-do": "Nothing You Could Do is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "reenie-beanie": "Reenie Beanie is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "gloria-hallelujah": "Gloria Hallelujah is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "architects-daughter": "Architects Daughter is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "patrick-hand": "Patrick Hand is an additional handwriting candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "roboto": "Roboto is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "open-sans": "Open Sans is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "lato": "Lato is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "montserrat": "Montserrat is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "raleway": "Raleway is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "poppins": "Poppins is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "plus-jakarta-sans": "Plus Jakarta Sans is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "outfit": "Outfit is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "urbanist": "Urbanist is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "onest": "Onest is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "figtree": "Figtree is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "assistant": "Assistant is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "barlow": "Barlow is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "barlow-condensed": "Barlow Condensed is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "oswald": "Oswald is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "teko": "Teko is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "sora": "Sora is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "red-hat-display": "Red Hat Display is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "red-hat-text": "Red Hat Text is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "chivo": "Chivo is an additional sans-serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "merriweather": "Merriweather is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "libre-baskerville": "Libre Baskerville is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "libre-caslon-text": "Libre Caslon Text is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "libre-caslon-display": "Libre Caslon Display is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "bitter": "Bitter is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "arvo": "Arvo is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "rokkitt": "Rokkitt is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "slabo-27px": "Slabo 27px is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "zilla-slab": "Zilla Slab is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "petrona": "Petrona is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "vollkorn": "Vollkorn is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "noto-serif": "Noto Serif is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "source-serif-4": "Source Serif 4 is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "domine": "Domine is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "gelasio": "Gelasio is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "ibm-plex-mono": "IBM Plex Mono is an additional monospace candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "space-mono": "Space Mono is an additional monospace candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "fira-code": "Fira Code is an additional monospace candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "inconsolata": "Inconsolata is an additional monospace candidate; use its individual assessment and native capability limits, not its family name, before selecting it.",
+    "ibm-plex-serif": "IBM Plex Serif is an additional serif candidate; use its individual assessment and native capability limits, not its family name, before selecting it."
+  },
+  "headingRecipes": [
+    {
+      "character": "traditional",
+      "relationship": "authoritative",
+      "quiet": [
+        "cinzel",
+        "bodoni-moda",
+        "eb-garamond"
+      ],
+      "display": [
+        "cinzel",
+        "bodoni-moda",
+        "playfair-display"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "bodoni-moda",
+        "eb-garamond",
+        "literata"
+      ],
+      "display": [
+        "bodoni-moda",
+        "cinzel",
+        "playfair-display"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "neutral",
+      "quiet": [
+        "eb-garamond",
+        "newsreader",
+        "lora"
+      ],
+      "display": [
+        "playfair-display",
+        "bodoni-moda",
+        "cormorant-garamond"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "cormorant-garamond",
+        "eb-garamond",
+        "lora"
+      ],
+      "display": [
+        "cormorant-garamond",
+        "playfair-display",
+        "bodoni-moda"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "accessible",
+      "quiet": [
+        "cormorant-garamond",
+        "lora",
+        "newsreader"
+      ],
+      "display": [
+        "cormorant-garamond",
+        "playfair-display",
+        "lora"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "authoritative",
+      "quiet": [
+        "literata",
+        "eb-garamond",
+        "playfair-display"
+      ],
+      "display": [
+        "bodoni-moda",
+        "playfair-display",
+        "literata"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "literata",
+        "newsreader",
+        "playfair-display"
+      ],
+      "display": [
+        "playfair-display",
+        "bodoni-moda",
+        "newsreader"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "neutral",
+      "quiet": [
+        "newsreader",
+        "lora",
+        "inter"
+      ],
+      "display": [
+        "playfair-display",
+        "newsreader",
+        "lora"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "lora",
+        "newsreader",
+        "source-sans-3"
+      ],
+      "display": [
+        "newsreader",
+        "playfair-display",
+        "cormorant-garamond"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "accessible",
+      "quiet": [
+        "lora",
+        "nunito",
+        "newsreader"
+      ],
+      "display": [
+        "cormorant-garamond",
+        "newsreader",
+        "lora"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "authoritative",
+      "quiet": [
+        "inter",
+        "literata",
+        "recursive"
+      ],
+      "display": [
+        "archivo",
+        "inter",
+        "recursive"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "inter",
+        "source-sans-3",
+        "literata"
+      ],
+      "display": [
+        "inter",
+        "archivo",
+        "literata"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "neutral",
+      "quiet": [
+        "inter",
+        "source-sans-3",
+        "literata"
+      ],
+      "display": [
+        "archivo",
+        "literata",
+        "inter"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "source-sans-3",
+        "nunito",
+        "newsreader"
+      ],
+      "display": [
+        "bricolage-grotesque",
+        "newsreader",
+        "nunito"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "accessible",
+      "quiet": [
+        "atkinson-hyperlegible-next",
+        "nunito",
+        "source-sans-3"
+      ],
+      "display": [
+        "nunito",
+        "bricolage-grotesque",
+        "atkinson-hyperlegible-next"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "authoritative",
+      "quiet": [
+        "space-grotesk",
+        "recursive",
+        "archivo"
+      ],
+      "display": [
+        "unbounded",
+        "orbitron",
+        "space-grotesk"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "space-grotesk",
+        "inter",
+        "archivo"
+      ],
+      "display": [
+        "unbounded",
+        "space-grotesk",
+        "syne"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "neutral",
+      "quiet": [
+        "space-grotesk",
+        "bricolage-grotesque",
+        "inter"
+      ],
+      "display": [
+        "syne",
+        "space-grotesk",
+        "bricolage-grotesque"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "space-grotesk",
+        "nunito"
+      ],
+      "display": [
+        "bricolage-grotesque",
+        "syne",
+        "anybody"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "nunito",
+        "atkinson-hyperlegible-next"
+      ],
+      "display": [
+        "bricolage-grotesque",
+        "anybody",
+        "nunito"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "authoritative",
+      "quiet": [
+        "unbounded",
+        "orbitron",
+        "jetbrains-mono"
+      ],
+      "display": [
+        "orbitron",
+        "unbounded",
+        "anybody"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "orbitron",
+        "unbounded",
+        "syne"
+      ],
+      "display": [
+        "unbounded",
+        "syne",
+        "orbitron"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "neutral",
+      "quiet": [
+        "syne",
+        "unbounded",
+        "recursive"
+      ],
+      "display": [
+        "syne",
+        "anybody",
+        "unbounded"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "syne",
+        "anybody"
+      ],
+      "display": [
+        "anybody",
+        "syne",
+        "bricolage-grotesque"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "anybody",
+        "syne"
+      ],
+      "display": [
+        "anybody",
+        "bricolage-grotesque",
+        "syne"
+      ]
+    }
+  ],
+  "bodyRecipes": [
+    {
+      "motivation": "rational",
+      "relationship": "authoritative",
+      "fonts": [
+        "source-sans-3",
+        "inter",
+        "archivo"
+      ]
+    },
+    {
+      "motivation": "rational",
+      "relationship": "leans-authoritative",
+      "fonts": [
+        "inter",
+        "source-sans-3",
+        "archivo"
+      ]
+    },
+    {
+      "motivation": "rational",
+      "relationship": "neutral",
+      "fonts": [
+        "inter",
+        "source-sans-3",
+        "atkinson-hyperlegible-next"
+      ]
+    },
+    {
+      "motivation": "rational",
+      "relationship": "leans-accessible",
+      "fonts": [
+        "source-sans-3",
+        "atkinson-hyperlegible-next",
+        "inter"
+      ]
+    },
+    {
+      "motivation": "rational",
+      "relationship": "accessible",
+      "fonts": [
+        "atkinson-hyperlegible-next",
+        "source-sans-3",
+        "nunito"
+      ]
+    },
+    {
+      "motivation": "leans-rational",
+      "relationship": "authoritative",
+      "fonts": [
+        "literata",
+        "source-sans-3",
+        "inter"
+      ]
+    },
+    {
+      "motivation": "leans-rational",
+      "relationship": "leans-authoritative",
+      "fonts": [
+        "source-sans-3",
+        "literata",
+        "inter"
+      ]
+    },
+    {
+      "motivation": "leans-rational",
+      "relationship": "neutral",
+      "fonts": [
+        "inter",
+        "literata",
+        "source-sans-3"
+      ]
+    },
+    {
+      "motivation": "leans-rational",
+      "relationship": "leans-accessible",
+      "fonts": [
+        "source-sans-3",
+        "newsreader",
+        "atkinson-hyperlegible-next"
+      ]
+    },
+    {
+      "motivation": "leans-rational",
+      "relationship": "accessible",
+      "fonts": [
+        "atkinson-hyperlegible-next",
+        "nunito",
+        "source-sans-3"
+      ]
+    },
+    {
+      "motivation": "neutral",
+      "relationship": "authoritative",
+      "fonts": [
+        "literata",
+        "source-sans-3",
+        "inter"
+      ]
+    },
+    {
+      "motivation": "neutral",
+      "relationship": "leans-authoritative",
+      "fonts": [
+        "source-sans-3",
+        "literata",
+        "newsreader"
+      ]
+    },
+    {
+      "motivation": "neutral",
+      "relationship": "neutral",
+      "fonts": [
+        "source-sans-3",
+        "literata",
+        "inter"
+      ]
+    },
+    {
+      "motivation": "neutral",
+      "relationship": "leans-accessible",
+      "fonts": [
+        "newsreader",
+        "source-sans-3",
+        "nunito"
+      ]
+    },
+    {
+      "motivation": "neutral",
+      "relationship": "accessible",
+      "fonts": [
+        "atkinson-hyperlegible-next",
+        "newsreader",
+        "nunito"
+      ]
+    },
+    {
+      "motivation": "leans-emotional",
+      "relationship": "authoritative",
+      "fonts": [
+        "newsreader",
+        "lora",
+        "literata"
+      ]
+    },
+    {
+      "motivation": "leans-emotional",
+      "relationship": "leans-authoritative",
+      "fonts": [
+        "literata",
+        "newsreader",
+        "lora"
+      ]
+    },
+    {
+      "motivation": "leans-emotional",
+      "relationship": "neutral",
+      "fonts": [
+        "newsreader",
+        "lora",
+        "source-sans-3"
+      ]
+    },
+    {
+      "motivation": "leans-emotional",
+      "relationship": "leans-accessible",
+      "fonts": [
+        "newsreader",
+        "nunito",
+        "lora"
+      ]
+    },
+    {
+      "motivation": "leans-emotional",
+      "relationship": "accessible",
+      "fonts": [
+        "nunito",
+        "newsreader",
+        "lora"
+      ]
+    },
+    {
+      "motivation": "emotional",
+      "relationship": "authoritative",
+      "fonts": [
+        "eb-garamond",
+        "lora",
+        "newsreader"
+      ]
+    },
+    {
+      "motivation": "emotional",
+      "relationship": "leans-authoritative",
+      "fonts": [
+        "eb-garamond",
+        "literata",
+        "lora"
+      ]
+    },
+    {
+      "motivation": "emotional",
+      "relationship": "neutral",
+      "fonts": [
+        "lora",
+        "newsreader",
+        "eb-garamond"
+      ]
+    },
+    {
+      "motivation": "emotional",
+      "relationship": "leans-accessible",
+      "fonts": [
+        "newsreader",
+        "nunito",
+        "lora"
+      ]
+    },
+    {
+      "motivation": "emotional",
+      "relationship": "accessible",
+      "fonts": [
+        "nunito",
+        "newsreader",
+        "eb-garamond"
+      ]
+    }
+  ],
+  "expressionMetrics": [
+    {
+      "defaultPreset": "quiet",
+      "allowedPresets": [
+        "quiet",
+        "balanced"
+      ],
+      "headingWeight": 400
+    },
+    {
+      "defaultPreset": "quiet",
+      "allowedPresets": [
+        "quiet",
+        "balanced"
+      ],
+      "headingWeight": 500
+    },
+    {
+      "defaultPreset": "balanced",
+      "allowedPresets": [
+        "quiet",
+        "balanced",
+        "expressive"
+      ],
+      "headingWeight": 600
+    },
+    {
+      "defaultPreset": "expressive",
+      "allowedPresets": [
+        "balanced",
+        "expressive",
+        "dramatic"
+      ],
+      "headingWeight": 700
+    },
+    {
+      "defaultPreset": "dramatic",
+      "allowedPresets": [
+        "expressive",
+        "dramatic"
+      ],
+      "headingWeight": 700
+    }
+  ],
+  "relationshipMetrics": [
+    {
+      "headingTracking": "0.035em",
+      "bodyLeading": 1.55
+    },
+    {
+      "headingTracking": "0.015em",
+      "bodyLeading": 1.6
+    },
+    {
+      "headingTracking": "0em",
+      "bodyLeading": 1.65
+    },
+    {
+      "headingTracking": "-0.01em",
+      "bodyLeading": 1.7
+    },
+    {
+      "headingTracking": "-0.02em",
+      "bodyLeading": 1.75
+    }
+  ],
+  "emotionalHeadingRecipes": [
+    {
+      "character": "traditional",
+      "relationship": "authoritative",
+      "quiet": [
+        "bodoni-moda",
+        "cormorant-garamond",
+        "dancing-script"
+      ],
+      "display": [
+        "bodoni-moda",
+        "playfair-display",
+        "dancing-script"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "cormorant-garamond",
+        "bodoni-moda",
+        "dancing-script"
+      ],
+      "display": [
+        "bodoni-moda",
+        "cormorant-garamond",
+        "dancing-script"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "traditional",
+      "relationship": "neutral",
+      "quiet": [
+        "cormorant-garamond",
+        "dancing-script",
+        "lora"
+      ],
+      "display": [
+        "playfair-display",
+        "dancing-script",
+        "cormorant-garamond"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "cormorant-garamond",
+        "dancing-script",
+        "lora"
+      ],
+      "display": [
+        "dancing-script",
+        "cormorant-garamond",
+        "playfair-display"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "traditional",
+      "relationship": "accessible",
+      "quiet": [
+        "cormorant-garamond",
+        "dancing-script",
+        "caveat"
+      ],
+      "display": [
+        "dancing-script",
+        "cormorant-garamond",
+        "caveat"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "authoritative",
+      "quiet": [
+        "literata",
+        "newsreader",
+        "dancing-script"
+      ],
+      "display": [
+        "bodoni-moda",
+        "playfair-display",
+        "dancing-script"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "newsreader",
+        "lora",
+        "dancing-script"
+      ],
+      "display": [
+        "playfair-display",
+        "newsreader",
+        "dancing-script"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "neutral",
+      "quiet": [
+        "lora",
+        "newsreader",
+        "dancing-script"
+      ],
+      "display": [
+        "dancing-script",
+        "newsreader",
+        "lora"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "newsreader",
+        "dancing-script",
+        "nunito"
+      ],
+      "display": [
+        "dancing-script",
+        "newsreader",
+        "cormorant-garamond"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "accessible",
+      "quiet": [
+        "lora",
+        "dancing-script",
+        "caveat"
+      ],
+      "display": [
+        "dancing-script",
+        "caveat",
+        "newsreader"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "neutral",
+      "relationship": "authoritative",
+      "quiet": [
+        "literata",
+        "newsreader",
+        "lora"
+      ],
+      "display": [
+        "bodoni-moda",
+        "literata",
+        "dancing-script"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "newsreader",
+        "literata",
+        "lora"
+      ],
+      "display": [
+        "literata",
+        "dancing-script",
+        "newsreader"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "neutral",
+      "relationship": "neutral",
+      "quiet": [
+        "newsreader",
+        "lora",
+        "nunito"
+      ],
+      "display": [
+        "dancing-script",
+        "bricolage-grotesque",
+        "nunito"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "nunito",
+        "newsreader",
+        "caveat"
+      ],
+      "display": [
+        "caveat",
+        "dancing-script",
+        "nunito"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "neutral",
+      "relationship": "accessible",
+      "quiet": [
+        "nunito",
+        "newsreader",
+        "caveat"
+      ],
+      "display": [
+        "caveat",
+        "nunito",
+        "bricolage-grotesque"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "authoritative",
+      "quiet": [
+        "space-grotesk",
+        "bricolage-grotesque",
+        "caveat"
+      ],
+      "display": [
+        "syne",
+        "bricolage-grotesque",
+        "caveat"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "bricolage-grotesque",
+        "space-grotesk",
+        "caveat"
+      ],
+      "display": [
+        "syne",
+        "bricolage-grotesque",
+        "caveat"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "neutral",
+      "quiet": [
+        "bricolage-grotesque",
+        "caveat",
+        "syne"
+      ],
+      "display": [
+        "syne",
+        "caveat",
+        "bricolage-grotesque"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "caveat",
+        "nunito"
+      ],
+      "display": [
+        "anybody",
+        "caveat",
+        "bricolage-grotesque"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "caveat",
+        "nunito"
+      ],
+      "display": [
+        "caveat",
+        "bricolage-grotesque",
+        "anybody"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "disruptive",
+      "relationship": "authoritative",
+      "quiet": [
+        "syne",
+        "unbounded",
+        "anybody"
+      ],
+      "display": [
+        "syne",
+        "unbounded",
+        "anybody"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-authoritative",
+      "quiet": [
+        "syne",
+        "bricolage-grotesque",
+        "caveat"
+      ],
+      "display": [
+        "syne",
+        "anybody",
+        "unbounded"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "disruptive",
+      "relationship": "neutral",
+      "quiet": [
+        "syne",
+        "caveat",
+        "bricolage-grotesque"
+      ],
+      "display": [
+        "syne",
+        "caveat",
+        "anybody"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "caveat",
+        "syne"
+      ],
+      "display": [
+        "anybody",
+        "caveat",
+        "bricolage-grotesque"
+      ],
+      "headingTracking": "0em"
+    },
+    {
+      "character": "disruptive",
+      "relationship": "accessible",
+      "quiet": [
+        "bricolage-grotesque",
+        "caveat",
+        "anybody"
+      ],
+      "display": [
+        "anybody",
+        "caveat",
+        "syne"
+      ],
+      "headingTracking": "0em"
+    }
+  ],
+  "pairingOrderPreference": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      0
+    ]
+  ],
+  "marketingWeights": {
+    "lora": 600,
+    "playfair-display": 600,
+    "inter": 600,
+    "source-sans-3": 600,
+    "space-grotesk": 600,
+    "jetbrains-mono": 600,
+    "cinzel": 600,
+    "bodoni-moda": 600,
+    "eb-garamond": 600,
+    "cormorant-garamond": 600,
+    "literata": 600,
+    "newsreader": 600,
+    "unbounded": 600,
+    "syne": 600,
+    "bricolage-grotesque": 600,
+    "anybody": 600,
+    "orbitron": 600,
+    "recursive": 600,
+    "nunito": 600,
+    "atkinson-hyperlegible-next": 600,
+    "archivo": 600,
+    "caveat": 600,
+    "dancing-script": 600,
+    "abril-fatface": 400,
+    "alfa-slab-one": 400,
+    "fraunces": 600,
+    "dm-serif-display": 400,
+    "italiana": 400,
+    "marcellus": 400,
+    "gloock": 400,
+    "gravitas-one": 400,
+    "bevan": 400,
+    "yeseva-one": 400,
+    "rye": 400,
+    "sancreek": 400,
+    "anton": 400,
+    "archivo-black": 400,
+    "bebas-neue": 400,
+    "bungee": 400,
+    "bungee-inline": 400,
+    "bungee-shade": 400,
+    "limelight": 400,
+    "monoton": 400,
+    "graduate": 400,
+    "russo-one": 400,
+    "righteous": 400,
+    "vast-shadow": 400,
+    "monsieur-la-doulaise": 400,
+    "italianno": 400,
+    "lobster": 400,
+    "oleo-script": 400,
+    "sedgwick-ave-display": 400,
+    "covered-by-your-grace": 400,
+    "kalam": 400,
+    "amatic-sc": 400,
+    "unifrakturcook": 700,
+    "pirata-one": 400,
+    "modak": 400,
+    "shrikhand": 400,
+    "lilita-one": 400,
+    "changa-one": 400,
+    "fascinate": 400,
+    "fascinate-inline": 400,
+    "henny-penny": 400,
+    "rubik-glitch": 400,
+    "rubik-dirt": 400,
+    "rubik-wet-paint": 400,
+    "rubik-puddles": 400,
+    "rubik-moonrocks": 400,
+    "rubik-vinyl": 400,
+    "rubik-mono-one": 400,
+    "press-start-2p": 400,
+    "wallpoet": 400,
+    "stalinist-one": 400,
+    "black-ops-one": 400,
+    "fredericka-the-great": 400,
+    "frijole": 400,
+    "jolly-lodger": 400,
+    "nosifer": 400,
+    "courier-prime": 400,
+    "kablammo": 400,
+    "oi": 400,
+    "almendra-display": 400,
+    "almendra-sc": 400,
+    "uncial-antiqua": 400,
+    "medievalsharp": 400,
+    "im-fell-english-sc": 400,
+    "astloch": 700,
+    "metal-mania": 400,
+    "new-rocker": 400,
+    "zen-dots": 400,
+    "oxanium": 700,
+    "audiowide": 400,
+    "iceland": 400,
+    "quantico": 700,
+    "stardos-stencil": 700,
+    "silkscreen": 700,
+    "sixtyfour": 400,
+    "jersey-10": 400,
+    "jacquard-12": 400,
+    "barrio": 400,
+    "bagel-fat-one": 400,
+    "bangers": 400,
+    "dynapuff": 700,
+    "rammetto-one": 400,
+    "spicy-rice": 400,
+    "emilys-candy": 400,
+    "ribeye-marrow": 400,
+    "londrina-sketch": 400,
+    "monofett": 400,
+    "megrim": 400,
+    "poiret-one": 400,
+    "manrope": 700,
+    "dm-sans": 700,
+    "work-sans": 700,
+    "public-sans": 700,
+    "spectral": 700,
+    "crimson-pro": 700,
+    "alegreya": 700,
+    "ibm-plex-sans": 700,
+    "cinzel-decorative": 400,
+    "cormorant-infant": 400,
+    "cormorant-unicase": 400,
+    "im-fell-dw-pica": 400,
+    "im-fell-double-pica": 400,
+    "im-fell-great-primer": 400,
+    "im-fell-french-canon": 400,
+    "unifrakturmaguntia": 400,
+    "metal": 400,
+    "caudex": 400,
+    "forum": 400,
+    "bellefair": 400,
+    "prata": 400,
+    "vidaloka": 400,
+    "rozha-one": 400,
+    "dm-serif-text": 400,
+    "cormorant-sc": 400,
+    "libre-bodoni": 400,
+    "old-standard-tt": 400,
+    "cardo": 400,
+    "michroma": 400,
+    "anta": 400,
+    "electrolize": 400,
+    "exo-2": 400,
+    "rajdhani": 400,
+    "chakra-petch": 400,
+    "turret-road": 400,
+    "genos": 400,
+    "bruno-ace": 400,
+    "bruno-ace-sc": 400,
+    "goldman": 400,
+    "geostar": 400,
+    "geostar-fill": 400,
+    "geo": 400,
+    "nova-square": 400,
+    "nova-flat": 400,
+    "nova-mono": 400,
+    "train-one": 400,
+    "zen-tokyo-zoo": 400,
+    "stick": 400,
+    "londrina-solid": 400,
+    "sour-gummy": 400,
+    "fredoka": 400,
+    "bubblegum-sans": 400,
+    "baloo-2": 400,
+    "bowlby-one": 400,
+    "cherry-bomb-one": 400,
+    "dela-gothic-one": 400,
+    "mochiy-pop-one": 400,
+    "potta-one": 400,
+    "knewave": 400,
+    "rubik-marker-hatch": 400,
+    "rubik-beastly": 400,
+    "rubik-bubbles": 400,
+    "creepster": 400,
+    "eater": 400,
+    "butcherman": 400,
+    "flavors": 400,
+    "mystery-quest": 400,
+    "griffy": 400,
+    "great-vibes": 400,
+    "allura": 400,
+    "alex-brush": 400,
+    "pinyon-script": 400,
+    "tangerine": 400,
+    "parisienne": 400,
+    "sacramento": 400,
+    "lobster-two": 400,
+    "pacifico": 400,
+    "courgette": 400,
+    "leckerli-one": 400,
+    "norican": 400,
+    "berkshire-swash": 400,
+    "kaushan-script": 400,
+    "marck-script": 400,
+    "nothing-you-could-do": 400,
+    "reenie-beanie": 400,
+    "gloria-hallelujah": 400,
+    "architects-daughter": 400,
+    "patrick-hand": 400,
+    "roboto": 400,
+    "open-sans": 400,
+    "lato": 400,
+    "montserrat": 400,
+    "raleway": 400,
+    "poppins": 400,
+    "plus-jakarta-sans": 400,
+    "outfit": 400,
+    "urbanist": 400,
+    "onest": 400,
+    "figtree": 400,
+    "assistant": 400,
+    "barlow": 400,
+    "barlow-condensed": 400,
+    "oswald": 400,
+    "teko": 400,
+    "sora": 400,
+    "red-hat-display": 400,
+    "red-hat-text": 400,
+    "chivo": 400,
+    "merriweather": 400,
+    "libre-baskerville": 400,
+    "libre-caslon-text": 400,
+    "libre-caslon-display": 400,
+    "bitter": 400,
+    "arvo": 400,
+    "rokkitt": 400,
+    "slabo-27px": 400,
+    "zilla-slab": 400,
+    "petrona": 400,
+    "vollkorn": 400,
+    "noto-serif": 400,
+    "source-serif-4": 400,
+    "domine": 400,
+    "gelasio": 400,
+    "ibm-plex-mono": 400,
+    "space-mono": 400,
+    "fira-code": 400,
+    "inconsolata": 400,
+    "ibm-plex-serif": 400
+  },
+  "marketingRecipes": [
+    {
+      "character": "traditional",
+      "relationship": "authoritative",
+      "quietBanner": [
+        "graduate",
+        "cinzel",
+        "bebas-neue"
+      ],
+      "displayBanner": [
+        "alfa-slab-one",
+        "gravitas-one",
+        "bevan"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-authoritative",
+      "quietBanner": [
+        "gloock",
+        "dm-serif-display",
+        "graduate"
+      ],
+      "displayBanner": [
+        "vast-shadow",
+        "abril-fatface",
+        "gravitas-one"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "neutral",
+      "quietBanner": [
+        "newsreader",
+        "gloock",
+        "marcellus"
+      ],
+      "displayBanner": [
+        "fredericka-the-great",
+        "bevan",
+        "bungee-inline"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "leans-accessible",
+      "quietBanner": [
+        "fraunces",
+        "lora",
+        "newsreader"
+      ],
+      "displayBanner": [
+        "sancreek",
+        "limelight",
+        "vast-shadow"
+      ]
+    },
+    {
+      "character": "traditional",
+      "relationship": "accessible",
+      "quietBanner": [
+        "lora",
+        "fraunces",
+        "amatic-sc"
+      ],
+      "displayBanner": [
+        "fredericka-the-great",
+        "shrikhand",
+        "bevan"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "authoritative",
+      "quietBanner": [
+        "bebas-neue",
+        "archivo-black",
+        "anton"
+      ],
+      "displayBanner": [
+        "gravitas-one",
+        "alfa-slab-one",
+        "vast-shadow"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-authoritative",
+      "quietBanner": [
+        "source-sans-3",
+        "archivo",
+        "inter"
+      ],
+      "displayBanner": [
+        "bungee-inline",
+        "bevan",
+        "limelight"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "neutral",
+      "quietBanner": [
+        "inter",
+        "source-sans-3",
+        "atkinson-hyperlegible-next"
+      ],
+      "displayBanner": [
+        "bungee",
+        "changa-one",
+        "abril-fatface"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "leans-accessible",
+      "quietBanner": [
+        "nunito",
+        "source-sans-3",
+        "lora"
+      ],
+      "displayBanner": [
+        "bungee-shade",
+        "lilita-one",
+        "righteous"
+      ]
+    },
+    {
+      "character": "leans-traditional",
+      "relationship": "accessible",
+      "quietBanner": [
+        "nunito",
+        "atkinson-hyperlegible-next",
+        "fraunces"
+      ],
+      "displayBanner": [
+        "changa-one",
+        "lilita-one",
+        "fredericka-the-great"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "authoritative",
+      "quietBanner": [
+        "inter",
+        "archivo",
+        "source-sans-3"
+      ],
+      "displayBanner": [
+        "bungee",
+        "graduate",
+        "russo-one"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-authoritative",
+      "quietBanner": [
+        "atkinson-hyperlegible-next",
+        "inter",
+        "archivo"
+      ],
+      "displayBanner": [
+        "anton",
+        "bungee-inline",
+        "limelight"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "neutral",
+      "quietBanner": [
+        "source-sans-3",
+        "inter",
+        "nunito"
+      ],
+      "displayBanner": [
+        "bungee-shade",
+        "fascinate",
+        "abril-fatface"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "leans-accessible",
+      "quietBanner": [
+        "nunito",
+        "source-sans-3",
+        "inter"
+      ],
+      "displayBanner": [
+        "modak",
+        "changa-one",
+        "fascinate-inline"
+      ]
+    },
+    {
+      "character": "neutral",
+      "relationship": "accessible",
+      "quietBanner": [
+        "atkinson-hyperlegible-next",
+        "nunito",
+        "lora"
+      ],
+      "displayBanner": [
+        "henny-penny",
+        "bungee-shade",
+        "shrikhand"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "authoritative",
+      "quietBanner": [
+        "archivo-black",
+        "anton",
+        "bebas-neue"
+      ],
+      "displayBanner": [
+        "rubik-mono-one",
+        "press-start-2p",
+        "stalinist-one"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-authoritative",
+      "quietBanner": [
+        "archivo",
+        "source-sans-3",
+        "inter"
+      ],
+      "displayBanner": [
+        "rubik-vinyl",
+        "bungee",
+        "rubik-moonrocks"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "neutral",
+      "quietBanner": [
+        "source-sans-3",
+        "nunito",
+        "inter"
+      ],
+      "displayBanner": [
+        "rubik-puddles",
+        "bungee-shade",
+        "fascinate-inline"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "leans-accessible",
+      "quietBanner": [
+        "nunito",
+        "recursive",
+        "atkinson-hyperlegible-next"
+      ],
+      "displayBanner": [
+        "rubik-dirt",
+        "frijole",
+        "lilita-one"
+      ]
+    },
+    {
+      "character": "leans-disruptive",
+      "relationship": "accessible",
+      "quietBanner": [
+        "nunito",
+        "kalam",
+        "atkinson-hyperlegible-next"
+      ],
+      "displayBanner": [
+        "rubik-moonrocks",
+        "rubik-puddles",
+        "henny-penny"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "authoritative",
+      "quietBanner": [
+        "archivo-black",
+        "anton",
+        "bebas-neue"
+      ],
+      "displayBanner": [
+        "rubik-glitch",
+        "press-start-2p",
+        "rubik-dirt"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-authoritative",
+      "quietBanner": [
+        "archivo",
+        "inter",
+        "source-sans-3"
+      ],
+      "displayBanner": [
+        "rubik-vinyl",
+        "rubik-mono-one",
+        "wallpoet"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "neutral",
+      "quietBanner": [
+        "recursive",
+        "inter",
+        "source-sans-3"
+      ],
+      "displayBanner": [
+        "rubik-glitch",
+        "rubik-moonrocks",
+        "monoton"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "leans-accessible",
+      "quietBanner": [
+        "nunito",
+        "recursive",
+        "atkinson-hyperlegible-next"
+      ],
+      "displayBanner": [
+        "rubik-wet-paint",
+        "frijole",
+        "rubik-dirt"
+      ]
+    },
+    {
+      "character": "disruptive",
+      "relationship": "accessible",
+      "quietBanner": [
+        "nunito",
+        "kalam",
+        "atkinson-hyperlegible-next"
+      ],
+      "displayBanner": [
+        "rubik-puddles",
+        "nosifer",
+        "rubik-wet-paint"
+      ]
+    }
+  ]
+}

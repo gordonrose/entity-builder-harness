@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.schema.artifact-metadata-v3
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-10-20"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-29"
 #   layer: 01.harness
 #   domain: metadata
 #   disciplines: [agentic]
@@ -71,7 +71,7 @@ fields:
     values_from: taxonomy.layers[].id
     field_guide:
       what: Owning governance layer
-      does: Routes ownership using the numbered taxonomy.
+      does: Routes ownership using the registered layer taxonomy.
       rules: Follow the field constraints and the companion standard.
   domain:
     type: string

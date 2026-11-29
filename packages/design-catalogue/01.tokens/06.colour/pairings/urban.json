@@ -1,0 +1,144 @@
+{
+  "direction": "urban",
+  "intent": "High-impact accent opposition and comparatively neutral street/editorial fields.",
+  "watchFor": "Reference is metropolitan posters and wayfinding, not an assertion that cities have one palette.",
+  "recipes": [
+    {
+      "id": "urban--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a strong single-ink hierarchy with crisp tonal organisation. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "urban--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a neighbouring companion like a second editorial ink, with controlled coverage. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "urban--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Introduce a distant accent as a compact wayfinding or poster detail. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "urban--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use subdued annotations so the main primary retains the strongest identity. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "urban--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a sharp poster-like accent in a small bounded area rather than everywhere. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "urban--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Make the primary a full colour field while keeping reading and control layers sharply organised. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "urban--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "urban",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "urban--quiet",
+      "label": "Editorial accent",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "High-impact accent opposition and comparatively neutral street/editorial fields. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.1755,
+        "secondaryChroma": 0.1365,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 150,
+        "referenceHue": 255,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "urban--tinted",
+      "label": "City colour blocks",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "High-impact accent opposition and comparatively neutral street/editorial fields. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.2295,
+        "secondaryChroma": 0.1785,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 150,
+        "referenceHue": 255,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "urban--contrast",
+      "label": "Street poster",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "High-impact accent opposition and comparatively neutral street/editorial fields. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.27,
+        "secondaryChroma": 0.21,
+        "neutralChroma": 0.006,
+        "secondaryHueOffset": 150,
+        "referenceHue": 255,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

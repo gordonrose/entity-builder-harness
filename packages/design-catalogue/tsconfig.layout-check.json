@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "layouts/**/*.ts",
+    "02.resolvers/buildLayoutProfiles.ts",
+    "02.resolvers/productDesigns.ts",
+    "tests/page-layout.test.ts",
+    "../design-system/tests/page-layout.test.tsx"
+  ]
+}

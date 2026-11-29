@@ -1,0 +1,5 @@
+{
+ "extends":"../../tsconfig.design.json",
+ "compilerOptions":{"noEmit":true},
+ "include":["regions/**/*.ts","02.resolvers/buildRegionTemplates.ts","02.resolvers/productDesigns.ts","tests/region-templates.test.ts","tests/product-designs.test.ts","../design-system/tests/region-sizing.test.tsx"]
+}

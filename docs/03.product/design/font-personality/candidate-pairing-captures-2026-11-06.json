@@ -1,0 +1,3076 @@
+{
+  "kind": "actual Chromium inspection; not accepted baselines",
+  "desktop": {
+    "width": 1440,
+    "height": 1200,
+    "deviceScaleFactor": 1
+  },
+  "narrow": {
+    "width": 320,
+    "height": 900,
+    "rootFontSize": "200%",
+    "direction": "rtl"
+  },
+  "captures": [
+    {
+      "id": "approachable--handwritten-welcome",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Covered By Your Grace",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Covered By Your Grace",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Kalam",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "d2e1a521cf22027d0bb0651f2e6fff548320c18482dd8d52bc4e785563136050"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/kalam/files/kalam-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-approachable--handwritten-welcome.png",
+      "sha256": "8c864444ac75611b86333420c86dcc935a8d355e0e6574a08e9cf63ed89caf32",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/approachable--handwritten-welcome.png",
+      "fullSha256": "3524507e4db84345089ecd93a9aeb289422f16cbfab085566dbfbdfad5a1761c",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/approachable--handwritten-welcome.png",
+      "narrowSha256": "d0420dc5683325eb969a180330501cb4757a6439767170c1b63c3447621c9d98"
+    },
+    {
+      "id": "approachable--rounded-conversation",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Baloo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Baloo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Baloo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Outfit Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Outfit Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "26fb4610d4bc976d2584ca15e66c11465dbc1f267a10dca668fcb3080dfe59c1"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-approachable--rounded-conversation.png",
+      "sha256": "a0973f9f9dbe6da9cdb1a94e48571c254ecab508923e91055739b47565b0aa6a",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/approachable--rounded-conversation.png",
+      "fullSha256": "5cbda91cace913027a3400078f443486e18ee3dd4587f8b46331df238db0d033",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/approachable--rounded-conversation.png",
+      "narrowSha256": "e9b5b6522b3009a6c629c64b13cde2d7b33cad4125e4ac2a1aacff46c6faa79b"
+    },
+    {
+      "id": "authoritative--editorial-stature",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Playfair Display Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Playfair Display Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Libre Baskerville Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Libre Baskerville Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "22219fb90e3b9bd28debd1825fe8d9a0154a0e31f8b3fa601ac1a0a5aa5e6d1b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "1203eb6186789060d1376ca7ab20734b179e241c85ddc2d84502c818afb63210"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-authoritative--editorial-stature.png",
+      "sha256": "7b2fcfaad9c158a8a1586c8f992302c0d237cd7791d751f7a96c9df545bd2422",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/authoritative--editorial-stature.png",
+      "fullSha256": "cd58bc10f60b7d595220d6ee64e1891a1b2dc1ca6540e06d82ff0a2366f920eb",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/authoritative--editorial-stature.png",
+      "narrowSha256": "61aa46196ec9f26ab2619ef5ec8b7d41bf2266cb988a40bd79d7b1f5021f800c"
+    },
+    {
+      "id": "authoritative--inscribed-literary",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Marcellus",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Marcellus",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Cardo",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Cardo",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "8a539799d12e3a144273288055490f57e1eee84da7a9145f085bc522e80719c3"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/cardo/files/cardo-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ab263141cb65f2da12f079f3bc226eceff3c05fb48f6fe820b045d8b2094e09a"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-authoritative--inscribed-literary.png",
+      "sha256": "c063bcbbb489966668ae0c31631c01838ab9e4751fcbb2721d9cd586f1b067c9",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/authoritative--inscribed-literary.png",
+      "fullSha256": "55ab5a4626bb126ddada63288c01d7b6e64d3b21413827f255c8c44392c85a6d",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/authoritative--inscribed-literary.png",
+      "narrowSha256": "d68147b036eb6870e9350953353e5ff2728f6a84c9bee962491de45fb526f651"
+    },
+    {
+      "id": "conventional--established-editorial",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Libre Caslon Text",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Libre Caslon Text",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "29310efc1007f608549e29ff78fa5ce8dffe0c1aa82c21b082d1de9dfc7334f0"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-conventional--established-editorial.png",
+      "sha256": "98ca9bd1450e5d37bcb7064ebcfce895aa0491f2f582465eada0408214dd881f",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/conventional--established-editorial.png",
+      "fullSha256": "68e41cfc9c527b2e0bb9e7c9bd208ad537de5b866dedc227fc2e2ece64087896",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/conventional--established-editorial.png",
+      "narrowSha256": "dd9307574e58ab058bffc30f7b39d3ee1fa562802ffc20c1dbcfeb7e7f3f1eef"
+    },
+    {
+      "id": "conventional--humanist-product",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Open Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Open Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d8e4fe0452aa2076429a9bb5d8757d00a994dd95986cf950e9a1a371b9a072a0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "186836b74ceac07b2764c07c0379420e3014efb30fe918461c235e0ef6cbc4a2"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-conventional--humanist-product.png",
+      "sha256": "cc1cef55083a4f50efc02ef39289d18afd1d5c74c08d74f51f59f0de139588a0",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/conventional--humanist-product.png",
+      "fullSha256": "d1d46f468394a8f98d53c0c9166fa7cadbb202e38f4293639cb751dabe8a1750",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/conventional--humanist-product.png",
+      "narrowSha256": "fe38730b58ead7496926fc917904533593f49e6ebac3923660aa7d4227a2457a"
+    },
+    {
+      "id": "disruptive--counterculture-poster",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Pirata One",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Rubik Wet Paint",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Oswald Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Bitter Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Open Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/pirata-one/files/pirata-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "44b3b2295b8458efd2772a35dad4060f7bd6c434b6c39b31181ca9dff2175576"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "0efe0fbe6068354f3fad5a88bf31384051206652468eaa22232119354e7ea423"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d8e4fe0452aa2076429a9bb5d8757d00a994dd95986cf950e9a1a371b9a072a0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-wet-paint/files/rubik-wet-paint-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "421022208340d77a40611ac1a447b2063cb0d23dd1360097fa6fe439a5912655"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "46f805476f0bc693b935a7c7bd891736321fd48ae24c4887526d89d8de09cdd0"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-disruptive--counterculture-poster.png",
+      "sha256": "0c915a2f212176dd3d9471b26bf5c8d5022662f3a334427a0c415b1920ffba92",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/disruptive--counterculture-poster.png",
+      "fullSha256": "0afcd7204dac00c2398aae0fc77deb2b5964448986e30199152d523d0b1ee022",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/disruptive--counterculture-poster.png",
+      "narrowSha256": "a272d25cee7bcd94c74b1979fc478c4eb94bce15ddf15ce5bd061a86c1af40bc"
+    },
+    {
+      "id": "disruptive--fractured-machine",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Rubik Glitch",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Stalinist One",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Barlow Condensed",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/stalinist-one/files/stalinist-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "f602383e7d0a2da8590e00b0661d702edcab7378d321d1d112b0bc6f713f3d73"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-glitch/files/rubik-glitch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ce7442b4b24dec89c46dee8926494d916d16c42ad038b9a14dceb96293773a5c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "264b30b2fbf6c2e064b53c4daed9e341bbe66f23dcd1b7e9920d1fdc212186cb"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-disruptive--fractured-machine.png",
+      "sha256": "231764eba2b9338d039ad30820c70f3bda2cb645e9fd37551a2300375b912788",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/disruptive--fractured-machine.png",
+      "fullSha256": "0a475647feb577728912931559c25425f2279d3de7012e9c26fdd7de75f9c523",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/disruptive--fractured-machine.png",
+      "narrowSha256": "2179b1b0f9b74633a21f595656666b83fc6bef5026d77af6cfc6ac8b4f4affb3"
+    },
+    {
+      "id": "emotional--ornamental-warmth",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Shrikhand",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "72px"
+        },
+        {
+          "role": "banner",
+          "family": "Yeseva One",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "120px"
+        },
+        {
+          "role": "heading",
+          "family": "Petrona Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Petrona Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Figtree Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ae958e0da508cb9c0094ce2a2cd2ce142756cc434d88ecd3f353c3f80749da9d"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "593184b5936b6c88f68a1ac5d03e1e505478de7f61caaa2f8377a50a804c211b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/petrona/files/petrona-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "16ffbbb1cc89702991e58dce6a0a0b09e3ae6ddd7b71947ebfde9148996c4874"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/petrona/files/petrona-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "7ef5c01d9e188aaf55349d3d000c275fee0c9606d18a99411be2364e45ecfe66"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-emotional--ornamental-warmth.png",
+      "sha256": "2a1b51e9283c80de5b236cb24f48b59cb26a3cc0bd93d8a576eb9128a428e8c5",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/emotional--ornamental-warmth.png",
+      "fullSha256": "5e437d0d03f9915bb1c930f5f1e6b00fd22c341c7389a6ccb786c3bf80d1a69c",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/emotional--ornamental-warmth.png",
+      "narrowSha256": "82e14c21051d3ca04b1482ea3fc22ae78973e47b9022de6fe46eb96e9e52693a"
+    },
+    {
+      "id": "emotional--personal-flourish",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Italianno",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "84px"
+        },
+        {
+          "role": "banner",
+          "family": "Italianno",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "144px"
+        },
+        {
+          "role": "heading",
+          "family": "Libre Caslon Text",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Libre Caslon Text",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/italianno/files/italianno-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "518325fe367d195cd5e8e120a219f5d83440eddd4c9b6be9321a8c44f7450a9b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "29310efc1007f608549e29ff78fa5ce8dffe0c1aa82c21b082d1de9dfc7334f0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-emotional--personal-flourish.png",
+      "sha256": "ea2064d2b06c19ab58008a67137eae903aad253e5cfa2e371b5202d3a9c96a3e",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/emotional--personal-flourish.png",
+      "fullSha256": "a5b1f4561c1a41494edd2c54e8fad1d3ecbe245f7cdbd431d1951cefe3051cf4",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/emotional--personal-flourish.png",
+      "narrowSha256": "4aa37e6e9340fdb5b909c8fbf107702d98b6a9337890fee7d89e70e408b4fe21"
+    },
+    {
+      "id": "fantasy--dark-manuscript",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Astloch",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Astloch",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Caudex",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Caudex",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Assistant Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/caudex/files/caudex-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "147510446b87525abce664ef6e4c28252380db6b0785c6b830ec11e4bb119b5c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/astloch/files/astloch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "8ce9b50228c80e083face55bbd2b07269316e9b9037062fe94ad7ae3c54751c5"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/assistant/files/assistant-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "26b77cc3179a17ab4cf970985d5e51f06c472abcc6415f9bff6651e9285f21c2"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-fantasy--dark-manuscript.png",
+      "sha256": "f49b9366b98f9852ee440c8170e75d8573ea247f16f568d65f9276c4ebafb0cc",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/fantasy--dark-manuscript.png",
+      "fullSha256": "181a53f061edfbeb6b8c43e2f440d9496a6a4121ad9eb9a583b546bc852e2c19",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/fantasy--dark-manuscript.png",
+      "narrowSha256": "eef8dc22e357a7062e181c7203df8e38e519b24f3602548d0ec3cfa8d2078b48"
+    },
+    {
+      "id": "fantasy--enchanted-illustration",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Mystery Quest",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Griffy",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "IM Fell DW Pica",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Cardo",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/cardo/files/cardo-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ab263141cb65f2da12f079f3bc226eceff3c05fb48f6fe820b045d8b2094e09a"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/mystery-quest/files/mystery-quest-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "cff3f0c2032a90d1a7e9f33858f9eea974bb636bda9a9a7f8786e67fe3111007"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/griffy/files/griffy-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "f1f5e5e8b780fd222504f4df5b2aa565872625864f716252c86ff2eca17f58b0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/im-fell-dw-pica/files/im-fell-dw-pica-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "c04c08f367c5ff164f084fc8d748ae8827132a460939fe78c8986c9e673f2434"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-fantasy--enchanted-illustration.png",
+      "sha256": "5bbffdcac197f004a2bc182f7a759ff8c2bad0f6fb51405eaa9a51d190c8cb06",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/fantasy--enchanted-illustration.png",
+      "fullSha256": "9e940698de645ba3686e644b127e11de55474215465ef2e1a656abfd2d5f89a1",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/fantasy--enchanted-illustration.png",
+      "narrowSha256": "778345c1519fd5f96a410594e0aca30f12dc5286f39813a0cd4b7aea905cd866"
+    },
+    {
+      "id": "futuristic--corrupted-terminal",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Wallpoet",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Rubik Glitch",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Chakra Petch",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Sora Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Fira Code Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/wallpoet/files/wallpoet-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "aa66e36ba9357f72549de4e06c9a4d506cfdeb86c2c9737e981c3c0d1b5f9107"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "fa26406eeda9a3c6ec3d9ea8813c3045d6dc755e30c716d5c094e8ef43be5a7f"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "7d75be85dd1627e27ec151e9a3701e661bc4f8c2a93611bdd92f3a05d6bbd942"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "771bf4b79a97fc005d12866168bd39d868a9dd3d5903008fe8b796723c8a56f4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-glitch/files/rubik-glitch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ce7442b4b24dec89c46dee8926494d916d16c42ad038b9a14dceb96293773a5c"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-futuristic--corrupted-terminal.png",
+      "sha256": "023364f301f1a9c86b07dac9b078b0b82ef9d372bb8b474fba1e549dc9d6b868",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/futuristic--corrupted-terminal.png",
+      "fullSha256": "cb42bd99b792313f5a187d1a5beb62171592eec4d6739ac4f9b6f7d8f8b6eb83",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/futuristic--corrupted-terminal.png",
+      "narrowSha256": "7926c19820d1014fa19a5476ceb4d46cbeb37cb548078214b4a834447c1d7f98"
+    },
+    {
+      "id": "futuristic--extended-systems",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Stalinist One",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Stalinist One",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Electrolize",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Exo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Exo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/stalinist-one/files/stalinist-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "f602383e7d0a2da8590e00b0661d702edcab7378d321d1d112b0bc6f713f3d73"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/electrolize/files/electrolize-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "821b2ac55948ff3d568ec4b472b2c241cc41fa52df6a9484076f30ad92a09636"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4a259dde317e08aa5d37e6eb684e222ae833516b2a0fccba36ee5e36224f16be"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "26a4dc84a13ae17366fcd188e354530db070234c038370df9ee47f1b0d611a7a"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-futuristic--extended-systems.png",
+      "sha256": "4c268c85fbff3114c9a3fd6e80083db839dbcf1c4edf5e12b20ee3a80bade454",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/futuristic--extended-systems.png",
+      "fullSha256": "26e375d211501f46678da41144cf9361c50beecb302c8436274265f0ffabd71b",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/futuristic--extended-systems.png",
+      "narrowSha256": "b660335546ad4e31b3b1e396b0ee2a4f5eb371ad15be00526c3525e2c31158a9"
+    },
+    {
+      "id": "historical--deco-editorial",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Limelight",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Limelight",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Old Standard TT",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Old Standard TT",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "52d24e5960257c67b198c2e9098fc9663dbced0e0e2fc3f305987cdfa350caaf"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/limelight/files/limelight-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "ba3e86ecc0e1ce145784f4eb7fb593af683e88568336ea2ae9c26a486ffe0dfc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-historical--deco-editorial.png",
+      "sha256": "645ba8b869917a52006ed5a33aec746286c436d7b51aa701069f42a904d45474",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/historical--deco-editorial.png",
+      "fullSha256": "29c4c63984a2f80cc68b81db451407a6c28281d1955d71c94d980773c37360ef",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/historical--deco-editorial.png",
+      "narrowSha256": "c8a54e185a4126b06078f2ecdcb055ed0f95d7e938b0eb40a2ebc6990a1c3745"
+    },
+    {
+      "id": "historical--dimensional-poster",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Gravitas One",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Vast Shadow",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Arvo",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Arvo",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Open Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/arvo/files/arvo-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/gravitas-one/files/gravitas-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "fa51975623660ec9fa3d378d51058fe5555f0fd3ab44188f7e8efde77a91e4d0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/vast-shadow/files/vast-shadow-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "bae1dbfab505d72d9688862505e839638b4169021305679a52855867489d339f"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d8e4fe0452aa2076429a9bb5d8757d00a994dd95986cf950e9a1a371b9a072a0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-historical--dimensional-poster.png",
+      "sha256": "7b5b6854f202f5c20b2a7030e50ce4de7d2f82540b59814a94a2563c83fa6282",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/historical--dimensional-poster.png",
+      "fullSha256": "f29f9d62ff61b9b6f955013969c30c8f47fbda7278b2fea98ef802d55c2170bc",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/historical--dimensional-poster.png",
+      "narrowSha256": "131cb0b105316c582372c299f86385e4327836ce50c5c4f30d6777062bdfbccf"
+    },
+    {
+      "id": "horror--shredded-poster",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Butcherman",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Butcherman",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Dela Gothic One",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Bitter Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/butcherman/files/butcherman-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "f03f14218539996d8ec2ca41799216dbdaf3f84297e6c84fabcec34dc721b4b9"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "00ffa61fea9edb126e8e4fd3cf2b46e96ad158a0c1078b3cd22a3f6964993a88"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "0efe0fbe6068354f3fad5a88bf31384051206652468eaa22232119354e7ea423"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "46f805476f0bc693b935a7c7bd891736321fd48ae24c4887526d89d8de09cdd0"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-horror--shredded-poster.png",
+      "sha256": "f9722701334fcb2a2104955f7e9165b4c496f231af3dbfd86aa58ab8cd4f5e39",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/horror--shredded-poster.png",
+      "fullSha256": "7eb00040f2bc83b2dc5d71d1e095dfe19a5fbb7468e5501432bf56d2cef26491",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/horror--shredded-poster.png",
+      "narrowSha256": "d8a900a9bdc323b5f489a9ce0a73f594704d883884c69772960f614dccd92373"
+    },
+    {
+      "id": "horror--witching-paint",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Jolly Lodger",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Rubik Wet Paint",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Oswald Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Gelasio Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/jolly-lodger/files/jolly-lodger-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "05ef2ba685cf9ca242623122c5dc2bde0ef178aad4deb5db31a05532edc9d545"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/gelasio/files/gelasio-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "ba5b902e472cfe3456eba6b2d8fcf2d237988ff181d8da3cb5cf839de989ab15"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-wet-paint/files/rubik-wet-paint-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "421022208340d77a40611ac1a447b2063cb0d23dd1360097fa6fe439a5912655"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/gelasio/files/gelasio-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "ed0963db68abeaf30b52fbadc14ecfe912fc0b247055f063da0d491d41072050"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-horror--witching-paint.png",
+      "sha256": "a98d100ba28fc685487186407df25f1bd4d4fbaece2cdbac0b69607944c8cafd",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/horror--witching-paint.png",
+      "fullSha256": "5ac988ac99d7deb482922e375461e0dc4246e47599b06d664ea4bcf02086548d",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/horror--witching-paint.png",
+      "narrowSha256": "118d35e5d40cda551682bbfd06604250c1ccbb6c75ef2a4dc2c9ec5689089f3a"
+    },
+    {
+      "id": "maximalist--illuminated-poster",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Monoton",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Monoton",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Montserrat Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Merriweather Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Plus Jakarta Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/monoton/files/monoton-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "54dd0ac1cf6c02e094ad114d3cc038baddc42e5d6ba1c0b74566cedaed765c4c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4fbe8dd9c23b1fd62a988bb8a69b8e692d810f773d9ef6ebca2ba2760c7b11ee"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "caa1da88ecea68d5d4b79881792675c76e691f5141ae3fef85bd472920436053"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-maximalist--illuminated-poster.png",
+      "sha256": "59b2a50763b6cf871eb2b6a33cbf5306f5e4eb3872f45cc0d09117aef1c625fe",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/maximalist--illuminated-poster.png",
+      "fullSha256": "1744570c8b92b1c98fa992810fe2f122d3c5c20a58c36f8bf19705b4be5eacc1",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/maximalist--illuminated-poster.png",
+      "narrowSha256": "2bc962d4577fef0dcba70d90ddace5dd6d24bb4d4fa5b584913ef1a19a0b795c"
+    },
+    {
+      "id": "maximalist--outlined-sculpture",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Londrina Sketch",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Rubik Moonrocks",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Barlow Condensed",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Domine Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Figtree Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/londrina-sketch/files/londrina-sketch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "fe8567a96c1458f6832869c56ab26040e9f637e321de0bf8f537a399b239bc97"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-moonrocks/files/rubik-moonrocks-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "049c4f011d83f645884bfcaea6c25e19c37441f33c92525f62044e74f86a80a9"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/domine/files/domine-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d0531fda200ea312e58435464c89a12f50ce52fff1961d8967df2db515f460cf"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-maximalist--outlined-sculpture.png",
+      "sha256": "41d3ad3aa98315de0d51a85fd1c3129f11347a8d03e1c79c37b6b6fa9f0efdff",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/maximalist--outlined-sculpture.png",
+      "fullSha256": "2ce92000d39ea767088acfeb071e4e4e71ea54d32275e5e58a0b102679f40fbf",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/maximalist--outlined-sculpture.png",
+      "narrowSha256": "5b38010d0aa7c16d4692e2906d0e1d4ad7e0ce35a17cd15ee05abf1c71b8139b"
+    },
+    {
+      "id": "minimalist--compressed-reduction",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Bebas Neue",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "44.8px"
+        },
+        {
+          "role": "banner",
+          "family": "Bebas Neue",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "heading",
+          "family": "Barlow Condensed",
+          "weight": "400",
+          "style": "normal",
+          "size": "26px",
+          "leading": "33.8px"
+        },
+        {
+          "role": "reading",
+          "family": "Assistant Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Assistant Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/assistant/files/assistant-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "26b77cc3179a17ab4cf970985d5e51f06c472abcc6415f9bff6651e9285f21c2"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-minimalist--compressed-reduction.png",
+      "sha256": "e849a210a001c8656c1cfbc964a319e11f248e4cc2f225aef8bac441a36842e4",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/minimalist--compressed-reduction.png",
+      "fullSha256": "da7f3aac74a75b430eb758014d8cf00a63f9797e53b4cf4eee9220186c8e9193",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/minimalist--compressed-reduction.png",
+      "narrowSha256": "b712de17828df0c784543d09cd278b73d73ba18ed68725bf0b2316e5c35b4d0f"
+    },
+    {
+      "id": "minimalist--inscriptional-restraint",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Marcellus",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "44.8px"
+        },
+        {
+          "role": "banner",
+          "family": "Marcellus",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "heading",
+          "family": "Forum",
+          "weight": "400",
+          "style": "normal",
+          "size": "26px",
+          "leading": "33.8px"
+        },
+        {
+          "role": "reading",
+          "family": "Outfit Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Outfit Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "8a539799d12e3a144273288055490f57e1eee84da7a9145f085bc522e80719c3"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/forum/files/forum-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "21eb0ef1c5f416bd7837e9bcf5c0ba1b026a9d56e5aed213871957ff442cae1d"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-minimalist--inscriptional-restraint.png",
+      "sha256": "f09126b8560f7587685b04d4510b1d3fe07fcb1122aa19bc0ea48924337a2e81",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/minimalist--inscriptional-restraint.png",
+      "fullSha256": "e018d5e08d2d3fbc49e5d627469d5d4dc637b270b5a76ad95a03723100a7af8c",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/minimalist--inscriptional-restraint.png",
+      "narrowSha256": "db176ca12bd983328a793bc4f55127ace9e7eb1facb6a6251a472a4b88a2841f"
+    },
+    {
+      "id": "neutral--editorial-baseline",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Red Hat Display Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "44.8px"
+        },
+        {
+          "role": "banner",
+          "family": "Red Hat Display Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "heading",
+          "family": "Red Hat Text Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "26px",
+          "leading": "33.8px"
+        },
+        {
+          "role": "reading",
+          "family": "Source Serif 4 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Red Hat Text Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "f7a7830b81e351f89b91f0201de71c8d937e25df5a3e31ecca9b4ee877abedb7"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "59826f39dcb265c6aa94d978cc0941a083df5acc7f447324ecf6f58ad19d6b7c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "b4f56ddc9873487f1c9a3ad5bbce31982fe89b951f57e4604f62b4c8a540fb19"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-neutral--editorial-baseline.png",
+      "sha256": "547cfecd7286e5a6747f3966008058d1be7fa962389cd6bc56ad644e5c86a126",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/neutral--editorial-baseline.png",
+      "fullSha256": "7329ee0fe06db9814abc247f749d9ee375c6d0971245e20803083b72e00f27ba",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/neutral--editorial-baseline.png",
+      "narrowSha256": "64166573b7f8f561892900ce7200454019fecee81f48828ddbe0d48eb9fc5965"
+    },
+    {
+      "id": "neutral--text-baseline",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Figtree Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-neutral--text-baseline.png",
+      "sha256": "b11e1fd8bf53e362d02b393ecf47dbfbbb5d9cd8f986e6ffa316e7ef99d300e0",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/neutral--text-baseline.png",
+      "fullSha256": "a5ae553b14d669d261f5abf932daeb04f846ec8d8431878e77a6ebd282d2333a",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/neutral--text-baseline.png",
+      "narrowSha256": "bc8972546b3b02b3c46fa9b23a98bd1fd8649fbdb474b2807fb19f5b37b0f7b0"
+    },
+    {
+      "id": "playful--pixel-game",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Press Start 2P",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Press Start 2P",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Nova Mono",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Plus Jakarta Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Plus Jakarta Sans Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "afec86997fdaf54af1f59358fa2c1e2a0f1d04146edad18e5cd141d0384a7548"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/nova-mono/files/nova-mono-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "062481de36d84836d2aaf450896e7e6f443536101bdb842eca3ae8ca0ad73dd7"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "bb113d8f5be89636a9a31ffa0966762126546b98be171d6fa81115abb2cd5352"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-playful--pixel-game.png",
+      "sha256": "165b9f76fbaf36cc9fed9df6728e6f09241a7d8d8ad381ad1b2591b333d5a05f",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/playful--pixel-game.png",
+      "fullSha256": "1098112614f978ced102897d4dec29d324737c0a7fba636afd619ee8afb07f40",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/playful--pixel-game.png",
+      "narrowSha256": "9b8aa572e29fe59b71688daf32ef588349619173271506beb3019ffc788d6353"
+    },
+    {
+      "id": "playful--storybook-confection",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Henny Penny",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Emilys Candy",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Bubblegum Sans",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Figtree Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Figtree Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/henny-penny/files/henny-penny-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "2a18c0a4554fd35b393b609bb3fd60be72e773d57600baeb2be1252e30919e26"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bubblegum-sans/files/bubblegum-sans-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "eb8731f38a9a42823804fa2f0feb96eece36750e313edf31ea7203dcc8292b47"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "7242fa62d13d46172816b266f03c027999faa3755a52c2124bc2c440f6f4b983"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/emilys-candy/files/emilys-candy-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "2c255dab9758ba6028ad5cf4d5a85b0f55e8f9f64f394906caf4b8e1bdf83e19"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-playful--storybook-confection.png",
+      "sha256": "1c8382b0708c2dc3d011832dc5e42042fd73886ba924b1eec3bdb6bd916a24a3",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/playful--storybook-confection.png",
+      "fullSha256": "6138d978261d5121c154f14527c7897a3075b41bfccb655021148d1b3a4ac091",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/playful--storybook-confection.png",
+      "narrowSha256": "eada1f0979c6a023e2640aaeb81760321ff64d01546e3f3e92773de0238a9929"
+    },
+    {
+      "id": "rational--evidence-led-reading",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Newsreader Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "44.8px"
+        },
+        {
+          "role": "banner",
+          "family": "Newsreader Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "heading",
+          "family": "Newsreader Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "26px",
+          "leading": "33.8px"
+        },
+        {
+          "role": "reading",
+          "family": "Newsreader Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-rational--evidence-led-reading.png",
+      "sha256": "1b0c43f5a2b5539f177df53fbb3fd6509b97836e8dbe872af8b116bfdd919595",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/rational--evidence-led-reading.png",
+      "fullSha256": "784727e22f06ee34a52d9645203703eb5019e04890a31f5ecd918eff88da8fc0",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/rational--evidence-led-reading.png",
+      "narrowSha256": "40b9ffdcaf3a8fec704a7643575d5532b0454c2feedc6c7aaaf41cc21229301a"
+    },
+    {
+      "id": "rational--technical-editorial",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "IBM Plex Mono",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "IBM Plex Mono",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "IBM Plex Serif",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "IBM Plex Serif",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Fira Code Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "cb2c5eee2c0a43ff30d2365407c7bc8b20e3bd90720a4a64102ba0b328022a02"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "771bf4b79a97fc005d12866168bd39d868a9dd3d5903008fe8b796723c8a56f4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-rational--technical-editorial.png",
+      "sha256": "d81541c807346c0018cb3a086ff02b77c8141ae5b59f4b20a5a2d9bd82359dbd",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/rational--technical-editorial.png",
+      "fullSha256": "30724c6112c9c50b447a882031e94b9f96bde3718aa006c0bd1daf3bdf35d771",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/rational--technical-editorial.png",
+      "narrowSha256": "7220306be85247c28314c70090da2225c86d72fc7067677728e39878e0e62252"
+    },
+    {
+      "id": "romantic--brushed-invitation",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Alex Brush",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "84px"
+        },
+        {
+          "role": "banner",
+          "family": "Alex Brush",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "144px"
+        },
+        {
+          "role": "heading",
+          "family": "DM Serif Text",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Gelasio Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Onest Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/alex-brush/files/alex-brush-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "461b4c649c372f274cbea95758990e3a6e98524fe7fcbab22dcd9809a1715c49"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/dm-serif-text/files/dm-serif-text-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "48e7fea6f9e3a88cd98ccffbebca2d5bf32cf6e668e52096d984239a343f76aa"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/gelasio/files/gelasio-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "ba5b902e472cfe3456eba6b2d8fcf2d237988ff181d8da3cb5cf839de989ab15"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/gelasio/files/gelasio-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "ed0963db68abeaf30b52fbadc14ecfe912fc0b247055f063da0d491d41072050"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-romantic--brushed-invitation.png",
+      "sha256": "6c2c5529d7f12f7549889e1d14e1e5e3b6a7695f9832ba1e4ecd9c98e755173e",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/romantic--brushed-invitation.png",
+      "fullSha256": "0eb00e2a24b48e2c00bd9ea3afd71e23bc73130f6f9b38a4babfdef40fe30626",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/romantic--brushed-invitation.png",
+      "narrowSha256": "7659b2f82b8f3a1ca519de29091d46cd294f0b071c1388d17bb99197efe89013"
+    },
+    {
+      "id": "romantic--lyrical-serif",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Cormorant Infant Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "72px"
+        },
+        {
+          "role": "banner",
+          "family": "Italiana",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "120px"
+        },
+        {
+          "role": "heading",
+          "family": "Bellefair",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Petrona Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/cormorant-infant/files/cormorant-infant-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d28047768addeacb934bb9a238cd8a1e9415f0b8f711900d575dc2042e34d988"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/italiana/files/italiana-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "5079c87a4e86c58e8cd4f18ec2d3255918b7d565708ed934b15c4710301f838c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bellefair/files/bellefair-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "8ab33f207ba2d9ff4a6437c0298643dbd2012e7c7eb776f260b303e5b2b1cdd9"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/petrona/files/petrona-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "16ffbbb1cc89702991e58dce6a0a0b09e3ae6ddd7b71947ebfde9148996c4874"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/petrona/files/petrona-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "7ef5c01d9e188aaf55349d3d000c275fee0c9606d18a99411be2364e45ecfe66"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-romantic--lyrical-serif.png",
+      "sha256": "6b61a13a0c554d70621eb90a1601f22ad5a3d3a4e3a5c3c9d09e4db73cf117b7",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/romantic--lyrical-serif.png",
+      "fullSha256": "3f0e5a20bfd5d840b1f7a165c3b8aba013d14df2c12533faac18ca4ea21ba508",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/romantic--lyrical-serif.png",
+      "narrowSha256": "0cdaebff4af7b75d83457f920fa1f469a2f06b2e44f1a1d562007785cd0250fd"
+    },
+    {
+      "id": "rural--country-slab",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Bevan",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Rye",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Arvo",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Arvo",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Lato",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bevan/files/bevan-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "b2f840ba287ab2e6d74139b9646d6decd2548a24da7cf8519e828d31f5a6ca84"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/arvo/files/arvo-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rye/files/rye-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "00de26ff9e435fb8f9e3ad15877f9deb4b70f3945ae0abcf7f0ed278d593014b"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-rural--country-slab.png",
+      "sha256": "c68b367b556613011d4eb798edef42f3d100ed6b2442de47bfdb4c756791fc7b",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/rural--country-slab.png",
+      "fullSha256": "49d12705cebddb5404656e0a48570ff795c7d1be3f848c9ca17101a299725657",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/rural--country-slab.png",
+      "narrowSha256": "5b8f17301083e9aee7115e4612ca7b65b4167804935f37ad9c0974a6b54c096a"
+    },
+    {
+      "id": "rural--workshop-letter",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Amatic SC",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Rye",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Domine Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Domine Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Assistant Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/amatic-sc/files/amatic-sc-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "9ee1dd0b37fcea476e4142696cb034a466ad84101dff157b5dde311a02c8c35b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rye/files/rye-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "00de26ff9e435fb8f9e3ad15877f9deb4b70f3945ae0abcf7f0ed278d593014b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/assistant/files/assistant-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "26b77cc3179a17ab4cf970985d5e51f06c472abcc6415f9bff6651e9285f21c2"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/domine/files/domine-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "d0531fda200ea312e58435464c89a12f50ce52fff1961d8967df2db515f460cf"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-rural--workshop-letter.png",
+      "sha256": "7dc446dfe7014f42f22a9514e4c662a312adde9522ce70c810f3d7dba212f36a",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/rural--workshop-letter.png",
+      "fullSha256": "44b8e1c95b60207d136a8f7a81ace88f85b628ae244bd038c9c02bab9f8061e9",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/rural--workshop-letter.png",
+      "narrowSha256": "4dba7a9e452591001ff97b93f6ccfc3559755e0c2a58047975c80048fae79b37"
+    },
+    {
+      "id": "sci-fi--flight-control",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Goldman",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Michroma",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Rajdhani",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Sora Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Fira Code Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "754fdb31c9906e82cf9c0ecb1d0b528073818fc2c418a39932c83a34cca027b6"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/goldman/files/goldman-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "47db53f64d844538346de9daa4200026033bebc71ea7024c9b57c6879adc5299"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rajdhani/files/rajdhani-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "759a9000e47b028799d7a4ca602634a7ac7adf415775df070a335d18d9b66f38"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "fa26406eeda9a3c6ec3d9ea8813c3045d6dc755e30c716d5c094e8ef43be5a7f"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "771bf4b79a97fc005d12866168bd39d868a9dd3d5903008fe8b796723c8a56f4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-sci-fi--flight-control.png",
+      "sha256": "8524ae0d2d8c7e9151817ea54d7b0edcaedf87bc24933607ff109e3da452c216",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/sci-fi--flight-control.png",
+      "fullSha256": "9f78b40a2d2c5b5ae72aa1f1373bd7c47a3a399a446599403fdb17c4a54e914a",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/sci-fi--flight-control.png",
+      "narrowSha256": "9c0e5256089a13f5a0f5fed4f3c1f2ef4fcdd609e47bd16aacbd08a2fffe59f8"
+    },
+    {
+      "id": "sci-fi--orbital-architecture",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Bruno Ace SC",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Geostar Fill",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Anta",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Exo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Exo 2 Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bruno-ace-sc/files/bruno-ace-sc-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "e34c9f11ac7a4ab3405a421a3d9c68a2ec632674861740fa9427a416d94841e9"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/geostar-fill/files/geostar-fill-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "d8000f6666c1358fe6f1d09168af7488c04dbe443e3858bd72748e910159e375"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "4a259dde317e08aa5d37e6eb684e222ae833516b2a0fccba36ee5e36224f16be"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/anta/files/anta-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "f9ade076fedfdbe84bf33b952c796e8dd8144b85e3a79f9f5cfa128ac2fc06cc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "26a4dc84a13ae17366fcd188e354530db070234c038370df9ee47f1b0d611a7a"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-sci-fi--orbital-architecture.png",
+      "sha256": "eb6b900e8cfcdfd1ab86162f4cc8c36c3c6fdb5c7ab4ce1901c36e05cbbdb5bf",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/sci-fi--orbital-architecture.png",
+      "fullSha256": "e1084e1c2acdfc446f3f105d334ed65386a59a433ec33c9efdf713d2b1e9fe83",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/sci-fi--orbital-architecture.png",
+      "narrowSha256": "b4cdccb64848b2011a793896653094ea792dd254285963c2cc3abe2b984887a7"
+    },
+    {
+      "id": "serious--composed-literature",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Gloock",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "56px"
+        },
+        {
+          "role": "banner",
+          "family": "Gloock",
+          "weight": "400",
+          "style": "normal",
+          "size": "64px",
+          "leading": "89.6px"
+        },
+        {
+          "role": "heading",
+          "family": "Noto Serif Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "32px",
+          "leading": "41.6px"
+        },
+        {
+          "role": "reading",
+          "family": "Noto Serif Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Red Hat Text Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "9389ada8d35754635432c5565f03e8e3ce0f37f529207356426d1d9983b1bc29"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "59826f39dcb265c6aa94d978cc0941a083df5acc7f447324ecf6f58ad19d6b7c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/noto-serif/files/noto-serif-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "46281456234014ceb2a79bff447245de0f76b8d803be0738972ed374c3206c5b"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/noto-serif/files/noto-serif-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "a1a6ebee6d69b2628ac102f55cb447135643a5401ae92eb77f4e2c6888dfce22"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-serious--composed-literature.png",
+      "sha256": "3be8ce0bde2607c3439a933b8b8486b6a1d34b230f23b1ce8f51a51bfa5f680d",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/serious--composed-literature.png",
+      "fullSha256": "5db5b07a8263117f721d6a92a6d75767ea636adbd4fc781e1744757f9669d040",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/serious--composed-literature.png",
+      "narrowSha256": "b7bc95a8e0d5b1508fb07764d2a74acb0ca06a695e1440a7fc2882e12ee7c5fb"
+    },
+    {
+      "id": "serious--stencilled-purpose",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Black Ops One",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Black Ops One",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Oswald Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Bitter Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "0efe0fbe6068354f3fad5a88bf31384051206652468eaa22232119354e7ea423"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/black-ops-one/files/black-ops-one-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "6e4c5eb97c2b5a41ebe33f4462385d551dabef7aa28cae7b3d6b77e63529eee5"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "46f805476f0bc693b935a7c7bd891736321fd48ae24c4887526d89d8de09cdd0"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-serious--stencilled-purpose.png",
+      "sha256": "b958a679eab7c940cca065736e6bec8734d971598c0d44d3f5e5ffdfea6614be",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/serious--stencilled-purpose.png",
+      "fullSha256": "7b7760c001b5cc11190a2905ba972b00f905b9791d1e11d317d9e8f58ec71e7c",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/serious--stencilled-purpose.png",
+      "narrowSha256": "2cada5dcb5ff2d53e3723be02754390dc7c468d6c86044f68d0f4b3bd400d3d4"
+    },
+    {
+      "id": "urban--drawn-street-print",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Londrina Sketch",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "67.2px"
+        },
+        {
+          "role": "banner",
+          "family": "Rubik Vinyl",
+          "weight": "400",
+          "style": "normal",
+          "size": "80px",
+          "leading": "112px"
+        },
+        {
+          "role": "heading",
+          "family": "Barlow Condensed",
+          "weight": "400",
+          "style": "normal",
+          "size": "40px",
+          "leading": "52px"
+        },
+        {
+          "role": "reading",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Roboto Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "14f23757c6b41b4b6c0b967ca3fa74ff47a868728158373461c4e6e4b6368f19"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/rubik-vinyl/files/rubik-vinyl-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "1b6f4b4c64f4d76413604d364db2e26b24a478f1216002f79f2a035b7fd7d7e4"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/londrina-sketch/files/londrina-sketch-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "fe8567a96c1458f6832869c56ab26040e9f637e321de0bf8f537a399b239bc97"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-urban--drawn-street-print.png",
+      "sha256": "1e63be2aa749a4cd1917c5a368b4d970b14f3551ab8a1635bfd3f0e76506384f",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/urban--drawn-street-print.png",
+      "fullSha256": "47dcccafd862fc353d1e06194cc751c5e6434cb5d4a33f0c5cb2cc15f8c7b9b8",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/urban--drawn-street-print.png",
+      "narrowSha256": "eb368d88e2493f01b4d87d1dfbdaf5e687caa812e7c0d5f572353a352efc4f6e"
+    },
+    {
+      "id": "urban--layered-city-sign",
+      "metrics": [
+        {
+          "role": "brand",
+          "family": "Bungee Inline",
+          "weight": "400",
+          "style": "normal",
+          "size": "56px",
+          "leading": "78.4px"
+        },
+        {
+          "role": "banner",
+          "family": "Monoton",
+          "weight": "400",
+          "style": "normal",
+          "size": "96px",
+          "leading": "134.4px"
+        },
+        {
+          "role": "heading",
+          "family": "Montserrat Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "48px",
+          "leading": "62.4px"
+        },
+        {
+          "role": "reading",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "16px",
+          "leading": "26.4px"
+        },
+        {
+          "role": "interface",
+          "family": "Chivo Variable",
+          "weight": "400",
+          "style": "normal",
+          "size": "14px",
+          "leading": "21px"
+        }
+      ],
+      "overflow": 0,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/monoton/files/monoton-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "54dd0ac1cf6c02e094ad114d3cc038baddc42e5d6ba1c0b74566cedaed765c4c"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource/bungee-inline/files/bungee-inline-latin-400-normal.woff2",
+          "status": 200,
+          "sha256": "a81c6c1edfd956186d361c78330e5984cd2a8e0e9a8bcd77b137e6bc36839a73"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-italic.woff2",
+          "status": 200,
+          "sha256": "264b30b2fbf6c2e064b53c4daed9e341bbe66f23dcd1b7e9920d1fdc212186cb"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/chivo/files/chivo-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+        },
+        {
+          "url": "http://127.0.0.1:5178/@fs/home/owner/projects/.chat-worktrees/entity-builder-harness-restart-3842312794/chat_2026-10-31-10-17-analyse-the-kanbien-design-system-and-plan-scalable-css-and--4061989418/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2",
+          "status": 200,
+          "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+        }
+      ],
+      "errors": [],
+      "capture": "docs/03.product/design/font-personality/evidence/candidate-urban--layered-city-sign.png",
+      "sha256": "80bffc4872a906052260e1b90bbc6a750649d17d345c41906ac4a0d3c627089d",
+      "fullCapture": ".cache/font-candidates-2026-11-06/full/urban--layered-city-sign.png",
+      "fullSha256": "671f4bbb312a815a21b69d324ca137e48fbc574dbf59b6f1989d2e031968f548",
+      "narrowCapture": ".cache/font-candidates-2026-11-06/narrow/urban--layered-city-sign.png",
+      "narrowSha256": "3926eb252a8270fe3f7e863453f8a51e0f54123e29149365160a5597dc3b1cee"
+    }
+  ]
+}

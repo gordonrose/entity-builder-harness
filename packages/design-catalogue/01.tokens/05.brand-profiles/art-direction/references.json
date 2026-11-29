@@ -1,0 +1,1349 @@
+{
+  "schema": "kanbien.art-direction-references/v4",
+  "revision": 4,
+  "references": [
+    {
+      "id": "neutral",
+      "label": "Neutral / considered baseline",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "No axis should dominate: a measured reference against which an extreme must demonstrate a visible difference.",
+      "encourage": [
+        "Keep the display vocabulary deliberate and balanced; do not introduce a dominant period, status or comic cue.",
+        "Use steady reading typography with balanced rhythm."
+      ],
+      "avoid": [
+        "A neutral baseline is not the required font choice for every functional role."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Keep the display vocabulary deliberate and balanced; do not introduce a dominant period, status or comic cue."
+          ],
+          "mayUse": [
+            "A coordinated, non-dominant display vocabulary."
+          ],
+          "mustNot": [
+            "A neutral baseline is not the required font choice for every functional role."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use steady reading typography with balanced rhythm."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep interface labels matter-of-fact and quickly recognisable."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Keep the display vocabulary deliberate and balanced; do not introduce a dominant period, status or comic cue.",
+        "colour": "A balanced palette relationship; no hue is mandated.",
+        "shape": "Consistent geometry without deliberately ceremonial or playful cues.",
+        "layout": "Clear rhythm with neither extreme sparseness nor theatrical layering.",
+        "motion": "Purposeful feedback without a dominant expressive signature."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish neutral from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2222"
+      }
+    },
+    {
+      "id": "conventional",
+      "label": "Conventional / category fluency",
+      "status": "proposed",
+      "spectra": {
+        "convention": "conventional",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Look unmistakably at home in the category before looking novel.",
+      "encourage": [
+        "Use familiar category headline construction, proportions and emphasis; do not import historical costume unless era requests it.",
+        "Use a familiar companion and predictable text hierarchy."
+      ],
+      "avoid": [
+        "A distinctive but entirely standard corporate sans may fit this pole; familiarity must be intentional."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use familiar category headline construction, proportions and emphasis; do not import historical costume unless era requests it."
+          ],
+          "mayUse": [
+            "Use familiar headline construction and predictable emphasis."
+          ],
+          "mustNot": [
+            "A distinctive but entirely standard corporate sans may fit this pole; familiarity must be intentional."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a familiar companion and predictable text hierarchy."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Use conventional label forms and stable numeric presentation."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use familiar category headline construction, proportions and emphasis; do not import historical costume unless era requests it.",
+        "colour": "Explore contextually familiar palette relationships, not a compulsory brown or navy scheme.",
+        "shape": "Use established, consistent forms; historical decoration is optional.",
+        "layout": "Familiar ordering and repetition; keep density and track behavior unchanged.",
+        "motion": "Predictable transitions; heritage does not imply slow or absent feedback."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish conventional from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-0222"
+      }
+    },
+    {
+      "id": "disruptive",
+      "label": "Disruptive / visible departure",
+      "status": "proposed",
+      "spectra": {
+        "convention": "disruptive",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "A viewer should notice a deliberate challenge to category expectations before reading the explanation.",
+      "encourage": [
+        "Name and visibly overturn an expected display construction or proportion; an interchangeable corporate heading is insufficient.",
+        "Contrast the display experiment with a dependable reading companion."
+      ],
+      "avoid": [
+        "Do not spread disruption into task behaviour or mistake futuristic styling for the only form of disruption."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Name and visibly overturn an expected display construction or proportion; an interchangeable corporate heading is insufficient."
+          ],
+          "mayUse": [
+            "Use an unexpected display construction, proportion or typographic relationship."
+          ],
+          "mustNot": [
+            "Do not spread disruption into task behaviour or mistake futuristic styling for the only form of disruption."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Contrast the display experiment with a dependable reading companion."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep functional text conventional enough to recognise immediately."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Name and visibly overturn an expected display construction or proportion; an interchangeable corporate heading is insufficient.",
+        "colour": "Explore an unexpected relationship within valid semantic contrasts, not novelty hue alone.",
+        "shape": "Consider a distinctive silhouette or geometric contrast without changing control meaning.",
+        "layout": "Challenge expected visual emphasis while preserving reading order and the 24-track system.",
+        "motion": "Explore distinctive feedback only if its purpose and reduced-motion alternative are clear."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish disruptive from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-4222"
+      }
+    },
+    {
+      "id": "rational",
+      "label": "Rational / analytical precision",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "rational",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Display and hierarchy should look exact, deliberate and explanatory rather than atmospheric.",
+      "encourage": [
+        "Use visibly controlled rhythm, crisp distinctions and precise emphasis; show a treatment distinguishable from the neutral baseline.",
+        "Prioritise an orderly reading rhythm and clear distinction of explanatory information."
+      ],
+      "avoid": [
+        "The typography supports evidence-led communication; it cannot manufacture evidence from unchanged specimen copy."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use visibly controlled rhythm, crisp distinctions and precise emphasis; show a treatment distinguishable from the neutral baseline."
+          ],
+          "mayUse": [
+            "Use disciplined display rhythm, crisp distinctions and orderly emphasis."
+          ],
+          "mustNot": [
+            "The typography supports evidence-led communication; it cannot manufacture evidence from unchanged specimen copy."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Prioritise an orderly reading rhythm and clear distinction of explanatory information."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Prioritise recognisable labels and distinguishable numeric forms without decorative ambiguity."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use visibly controlled rhythm, crisp distinctions and precise emphasis; show a treatment distinguishable from the neutral baseline.",
+        "colour": "Use colour to distinguish meaning and comparison rather than inventing emotional proof.",
+        "shape": "Consistent forms can support comparison; squareness is not a requirement.",
+        "layout": "Make relationships and evidence easy to scan without forcing high data density.",
+        "motion": "Use feedback to explain state and consequence; avoid decorative delays."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish rational from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2022"
+      }
+    },
+    {
+      "id": "emotional",
+      "label": "Emotional / felt expression",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "emotional",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "The dominant identity and banner should carry an unmistakable human or evocative gesture.",
+      "encourage": [
+        "Make expressive rhythm, contrast, gesture or intimate character visible in brand and banner, not just in a smaller heading.",
+        "Use a comfortable companion that supports rather than competes with the narrative."
+      ],
+      "avoid": [
+        "Do not assume emotional means handwritten, warm-coloured, sentimental or playful."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Make expressive rhythm, contrast, gesture or intimate character visible in brand and banner, not just in a smaller heading."
+          ],
+          "mayUse": [
+            "Use strongly expressive rhythm, contrast, gesture or intimate character in brand and banner."
+          ],
+          "mustNot": [
+            "Do not assume emotional means handwritten, warm-coloured, sentimental or playful."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a comfortable companion that supports rather than competes with the narrative."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep instructions direct and calm; emotional display is not an excuse for ambiguous labels."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Make expressive rhythm, contrast, gesture or intimate character visible in brand and banner, not just in a smaller heading.",
+        "colour": "Explore a palette that supports the intended feeling for this audience; hue alone is not the story.",
+        "shape": "Choose forms that support the narrative; neither softness nor ornament is mandatory.",
+        "layout": "Give the story a visible beginning and emphasis without hiding practical information.",
+        "motion": "Motion may reinforce continuity or anticipation, but it is optional and must not impede tasks."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish emotional from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2422"
+      }
+    },
+    {
+      "id": "minimalist",
+      "label": "Minimalist / deliberate reduction",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "minimalist",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "The reduction in repertoire and competing emphasis should be apparent before the brief is read.",
+      "encourage": [
+        "Limit weight, scale and decorative variation to a few precise decisions; one strong form can carry the identity.",
+        "Keep a steady, unembellished reading rhythm and purposeful space."
+      ],
+      "avoid": [
+        "Do not confuse minimalism with weak contrast, tiny type or hiding required content."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Limit weight, scale and decorative variation to a few precise decisions; one strong form can carry the identity."
+          ],
+          "mayUse": [
+            "Use few weights and restrained scale relationships."
+          ],
+          "mustNot": [
+            "Do not confuse minimalism with weak contrast, tiny type or hiding required content."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Keep a steady, unembellished reading rhythm and purposeful space."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Use a clear, limited hierarchy without removing useful labels or guidance."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Limit weight, scale and decorative variation to a few precise decisions; one strong form can carry the identity.",
+        "colour": "A disciplined palette with clear semantic roles; monochrome is optional.",
+        "shape": "Limit competing treatments; restraint is not a fixed corner radius.",
+        "layout": "Use space purposefully while preserving content and responsive behavior.",
+        "motion": "Use only feedback that serves orientation or state; retain necessary cues."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish minimalist from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2202"
+      }
+    },
+    {
+      "id": "maximalist",
+      "label": "Maximalist / typographic spectacle",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "maximalist",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Coordinated variety, conspicuous hierarchy and abundant expression should be unmistakable.",
+      "encourage": [
+        "Use theatrical scale relationships, contrasting display constructions or coordinated layers rather than weight alone.",
+        "Provide a steady companion that gives the eye a place to rest."
+      ],
+      "avoid": [
+        "Do not make every role compete for attention or equate expressive richness with task density."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use theatrical scale relationships, contrasting display constructions or coordinated layers rather than weight alone."
+          ],
+          "mayUse": [
+            "Use conspicuous scale shifts, contrasting display constructions or layered emphasis."
+          ],
+          "mustNot": [
+            "Do not make every role compete for attention or equate expressive richness with task density."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Provide a steady companion that gives the eye a place to rest."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep interface text orderly even beside a rich display treatment."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use theatrical scale relationships, contrasting display constructions or coordinated layers rather than weight alone.",
+        "colour": "A richer coordinated palette can distribute emphasis without weakening semantic contrasts.",
+        "shape": "Explore layered or varied forms as a family, not unrelated decoration.",
+        "layout": "Allow layered focal areas and repetition; preserve reading order and the shared grid.",
+        "motion": "Expressive motion is optional, bounded and subordinate to task feedback and reduced-motion needs."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish maximalist from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2242"
+      }
+    },
+    {
+      "id": "authoritative",
+      "label": "Authoritative / expert distance",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "authoritative",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "The identity should establish formal status and controlled professional distance.",
+      "encourage": [
+        "Use composed proportions, decisive hierarchy and formal rhythm; avoid casual or comic gestures unless tone deliberately complicates them.",
+        "Keep reading precise, controlled and comfortable rather than ceremonial."
+      ],
+      "avoid": [
+        "Authority is a social register, not a requirement for serif fonts or inaccessible controls."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use composed proportions, decisive hierarchy and formal rhythm; avoid casual or comic gestures unless tone deliberately complicates them."
+          ],
+          "mayUse": [
+            "Use composed display proportions, decisive hierarchy and controlled rhythm."
+          ],
+          "mustNot": [
+            "Authority is a social register, not a requirement for serif fonts or inaccessible controls."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Keep reading precise, controlled and comfortable rather than ceremonial."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Communicate actions clearly without intimidation or needless ceremony."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use composed proportions, decisive hierarchy and formal rhythm; avoid casual or comic gestures unless tone deliberately complicates them.",
+        "colour": "Use palette relationships to support assurance; dark colours are not automatic authority.",
+        "shape": "Use consistent, assured forms without requiring sharp corners.",
+        "layout": "Keep alignment and information relationships disciplined, not artificially rigid.",
+        "motion": "Feedback should feel controlled and clear rather than ceremonial or slow."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish authoritative from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2220"
+      }
+    },
+    {
+      "id": "approachable",
+      "label": "Approachable / peer invitation",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "approachable",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "The identity should feel visibly open and peer-level rather than institutional.",
+      "encourage": [
+        "Use informal, open or human display character and inviting rhythm; status-signalling ceremony should recede.",
+        "Keep a straightforward conversational reading rhythm without sacrificing precision."
+      ],
+      "avoid": [
+        "Do not use rounded lettering alone as proof of approachability, and do not claim accessibility certification."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use informal, open or human display character and inviting rhythm; status-signalling ceremony should recede."
+          ],
+          "mayUse": [
+            "Use visibly informal, open or human display character without institutional ceremony."
+          ],
+          "mustNot": [
+            "Do not use rounded lettering alone as proof of approachability, and do not claim accessibility certification."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Keep a straightforward conversational reading rhythm without sacrificing precision."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Use clear, considerate labels; warmth must not hide actions or guidance."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use informal, open or human display character and inviting rhythm; status-signalling ceremony should recede.",
+        "colour": "Use relationships that feel inviting in context while preserving required contrast.",
+        "shape": "Explore friendly details without making every control bubbly or changing its affordance.",
+        "layout": "Make the next step easy to find; openness need not mean excessive spacing.",
+        "motion": "Supportive feedback can acknowledge action without becoming distracting or compulsory."
+      },
+      "reviewQuestion": "Without reading the label, which visible display cues distinguish approachable from neutral? Separately: do the reading and interface constraints preserve function?",
+      "sample": {
+        "kind": "legacy-four-axis",
+        "profile": "voice-2224"
+      }
+    },
+    {
+      "id": "historical",
+      "label": "Historical / unmistakable heritage",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "historical",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "A coherent historical or classical reference should be recognisable in the display before its label is read.",
+      "encourage": [
+        "Make one coherent classical or historical construction unmistakable in brand and banner. Inscriptional, engraved, blackletter, ornamental or historic-print forms are eligible; a mildly bookish contemporary face is insufficient.",
+        "Choose a readable companion with restrained historical echoes, not decorative lettering for paragraphs."
+      ],
+      "avoid": [
+        "Classical/historical styling can be playful or disruptive; it does not automatically mean serious or conventional."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Make one coherent classical or historical construction unmistakable in brand and banner. Inscriptional, engraved, blackletter, ornamental or historic-print forms are eligible; a mildly bookish contemporary face is insufficient."
+          ],
+          "mayUse": [
+            "Explore inscriptional, engraved, blackletter, ornamental or historic-print constructions."
+          ],
+          "mustNot": [
+            "Classical/historical styling can be playful or disruptive; it does not automatically mean serious or conventional."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Choose a readable companion with restrained historical echoes, not decorative lettering for paragraphs."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels and numbers dependable; period ornament must not enter functional text."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Make one coherent classical or historical construction unmistakable in brand and banner. Inscriptional, engraved, blackletter, ornamental or historic-print forms are eligible; a mildly bookish contemporary face is insufficient.",
+        "colour": "Explore a coherent historical colour reference without requiring faux ageing.",
+        "shape": "Explore historically referenced contours or ornament in expressive roles.",
+        "layout": "Keep the shared 24-track structure; explore the requested era or tone in composition rather than changing task order.",
+        "motion": "Any future motion must support the brief without delaying tasks, hiding information or overriding reduced-motion needs."
+      },
+      "reviewQuestion": "Before choosing fonts, are these historical requirements specific and strong enough to author a visibly distinct display treatment? Which cue must a future sample demonstrate while reading and interface text remain dependable?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The existing 625-profile typography engine has no era or tone axis. No font treatment is supplied or inferred for this new anchor."
+      }
+    },
+    {
+      "id": "futuristic",
+      "label": "Futuristic / speculative construction",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "futuristic",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "A coherent speculative or engineered future-world should be unmistakable in brand and banner.",
+      "encourage": [
+        "Make a speculative, engineered silhouette unmistakable in brand and banner through conspicuous modular, extended, angular, segmented or synthetic construction. A routine geometric sans is insufficient.",
+        "Use a steady readable companion that can echo engineered rhythm without fragmented letterforms."
+      ],
+      "avoid": [
+        "Futuristic need not be disruptive within its category, and it need not be glitchy or maximalist."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Make a speculative, engineered silhouette unmistakable in brand and banner through conspicuous modular, extended, angular, segmented or synthetic construction. A routine geometric sans is insufficient."
+          ],
+          "mayUse": [
+            "Explore visibly modular, extended, angular, segmented or synthetic constructions."
+          ],
+          "mustNot": [
+            "Futuristic need not be disruptive within its category, and it need not be glitchy or maximalist."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a steady readable companion that can echo engineered rhythm without fragmented letterforms."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep labels and numeric values intact and instantly recognisable; avoid simulated terminal effects as a default."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Make a speculative, engineered silhouette unmistakable in brand and banner through conspicuous modular, extended, angular, segmented or synthetic construction. A routine geometric sans is insufficient.",
+        "colour": "Explore a coherent speculative palette; neon is optional, not the definition.",
+        "shape": "Explore constructed, modular or speculative contours without changing control meaning.",
+        "layout": "Keep the shared 24-track structure; explore the requested era or tone in composition rather than changing task order.",
+        "motion": "Any future motion must support the brief without delaying tasks, hiding information or overriding reduced-motion needs."
+      },
+      "reviewQuestion": "Before choosing fonts, are these futuristic requirements specific and strong enough to author a visibly distinct display treatment? Which cue must a future sample demonstrate while reading and interface text remain dependable?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The existing 625-profile typography engine has no era or tone axis. No font treatment is supplied or inferred for this new anchor."
+      }
+    },
+    {
+      "id": "serious",
+      "label": "Serious / solemn purpose",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "serious",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "The identity should communicate unmistakable composure and gravity, without comic or whimsical gestures.",
+      "encourage": [
+        "Use disciplined silhouettes, stable rhythm and deliberate emphasis; seriousness must be visible even when another axis supplies ornament or futuristic forms.",
+        "Keep reading settled and unforced rather than sombre at the cost of comfort."
+      ],
+      "avoid": [
+        "Serious can be emotional, approachable or maximalist; it is not a synonym for authoritative."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use disciplined silhouettes, stable rhythm and deliberate emphasis; seriousness must be visible even when another axis supplies ornament or futuristic forms."
+          ],
+          "mayUse": [
+            "Use disciplined display silhouettes, stable rhythm and deliberate emphasis."
+          ],
+          "mustNot": [
+            "Serious can be emotional, approachable or maximalist; it is not a synonym for authoritative."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Keep reading settled and unforced rather than sombre at the cost of comfort."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep actions clear and direct without intimidating or scolding people."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use disciplined silhouettes, stable rhythm and deliberate emphasis; seriousness must be visible even when another axis supplies ornament or futuristic forms.",
+        "colour": "Explore deliberate, composed colour relationships without requiring monochrome.",
+        "shape": "Prefer deliberate, composed contours; gravity does not require sharp corners.",
+        "layout": "Keep the shared 24-track structure; explore the requested era or tone in composition rather than changing task order.",
+        "motion": "Any future motion must support the brief without delaying tasks, hiding information or overriding reduced-motion needs."
+      },
+      "reviewQuestion": "Before choosing fonts, are these serious requirements specific and strong enough to author a visibly distinct display treatment? Which cue must a future sample demonstrate while reading and interface text remain dependable?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The existing 625-profile typography engine has no era or tone axis. No font treatment is supplied or inferred for this new anchor."
+      }
+    },
+    {
+      "id": "playful",
+      "label": "Playful / unmistakable visual play",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "playful",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Brand and banner should visibly play with letterforms, not rely on cheerful copy to supply the effect.",
+      "encourage": [
+        "Make visual play unmistakable through exaggerated shape or rhythm in brand and banner. Illustrated, bubbly, comic-like, bouncy or deliberately irregular constructions are eligible; a standard friendly sans is insufficient.",
+        "Use a comfortable companion with only restrained playful echoes; do not set paragraphs in cartoon display lettering."
+      ],
+      "avoid": [
+        "Playful can be restrained, historical or rational; cartoon-like construction is allowed, not compulsory."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Make visual play unmistakable through exaggerated shape or rhythm in brand and banner. Illustrated, bubbly, comic-like, bouncy or deliberately irregular constructions are eligible; a standard friendly sans is insufficient."
+          ],
+          "mayUse": [
+            "Permit illustrated, bubbly, comic-like, bouncy or deliberately irregular display lettering."
+          ],
+          "mustNot": [
+            "Playful can be restrained, historical or rational; cartoon-like construction is allowed, not compulsory."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a comfortable companion with only restrained playful echoes; do not set paragraphs in cartoon display lettering."
+          ],
+          "mayUse": [
+            "A quieter companion, including a different family, related by proportion or rhythm."
+          ],
+          "mustNot": [
+            "Uncritically inheriting decorative display lettering into sustained reading."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep labels, helpers and numbers steady; no comic distortion of functional text."
+          ],
+          "mayUse": [
+            "Subtle personality only where compact recognition and numeric clarity remain dependable."
+          ],
+          "mustNot": [
+            "Treating this brief as permission to obscure labels, change behaviour or claim certified accessibility."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Make visual play unmistakable through exaggerated shape or rhythm in brand and banner. Illustrated, bubbly, comic-like, bouncy or deliberately irregular constructions are eligible; a standard friendly sans is insufficient.",
+        "colour": "Explore playful colour relationships without requiring high saturation.",
+        "shape": "Allow exaggerated or illustrated contours in expressive roles while controls retain clear affordances.",
+        "layout": "Keep the shared 24-track structure; explore the requested era or tone in composition rather than changing task order.",
+        "motion": "Any future motion must support the brief without delaying tasks, hiding information or overriding reduced-motion needs."
+      },
+      "reviewQuestion": "Before choosing fonts, are these playful requirements specific and strong enough to author a visibly distinct display treatment? Which cue must a future sample demonstrate while reading and interface text remain dependable?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The existing 625-profile typography engine has no era or tone axis. No font treatment is supplied or inferred for this new anchor."
+      }
+    },
+    {
+      "id": "fantasy",
+      "label": "Fantasy / myth and invented lore",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "fantasy",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Make myth, magic and invented lore immediately visible in display construction.",
+      "encourage": [
+        "Use distinctive manuscript capitals, cut-inscription forms or organic storybook ornament."
+      ],
+      "avoid": [
+        "Do not classify every old serif or classical inscription as fantasy."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use distinctive manuscript capitals, cut-inscription forms or organic storybook ornament."
+          ],
+          "mayUse": [
+            "A coherent short/large brand and banner construction with a separately inspected companion."
+          ],
+          "mustNot": [
+            "Do not classify every old serif or classical inscription as fantasy."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use distinctive manuscript capitals, cut-inscription forms or organic storybook ornament.",
+        "colour": "Explore relationships supporting fantasy without mandatory hues or installed palette values.",
+        "shape": "Invented emblems and lore-like motifs; not compulsory medieval-European costume.",
+        "layout": "Keep the shared track structure and readable hierarchy; lore does not require clutter.",
+        "motion": "Potential organic narrative rhythm; no actual durations or motion tokens installed."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Fantasy from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve world. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    },
+    {
+      "id": "sci-fi",
+      "label": "Sci-fi / fabricated technological worlds",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "sci-fi",
+        "atmosphere": "neutral",
+        "setting": "neutral"
+      },
+      "intent": "Make an imagined technological system immediately visible.",
+      "encourage": [
+        "Use distinctive modular glyphs, squared machine bowls or extended instrument construction."
+      ],
+      "avoid": [
+        "Do not substitute release date, a blue colour or an ordinary enterprise sans for world-building."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use distinctive modular glyphs, squared machine bowls or extended instrument construction."
+          ],
+          "mayUse": [
+            "A coherent short/large brand and banner construction with a separately inspected companion."
+          ],
+          "mustNot": [
+            "Do not substitute release date, a blue colour or an ordinary enterprise sans for world-building."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use distinctive modular glyphs, squared machine bowls or extended instrument construction.",
+        "colour": "Explore relationships supporting sci-fi without mandatory hues or installed palette values.",
+        "shape": "Manufactured modules and instrument relationships, not fictional unusable controls.",
+        "layout": "Keep the shared 24-track structure and clear task ordering.",
+        "motion": "Potential precise system feedback; reduced-motion needs take precedence."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Sci-fi from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve world. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    },
+    {
+      "id": "horror",
+      "label": "Horror / unsettling menace",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "horror",
+        "setting": "neutral"
+      },
+      "intent": "Make menace, unease or unsettling genre distortion unmistakable.",
+      "encourage": [
+        "Use visibly threatening drips, bitten edges, disturbed contours or ominous rhythm."
+      ],
+      "avoid": [
+        "Do not infer horror from blackletter, weight, black/red colour or every cartoon irregularity."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use visibly threatening drips, bitten edges, disturbed contours or ominous rhythm."
+          ],
+          "mayUse": [
+            "A coherent short/large brand and banner construction with a separately inspected companion."
+          ],
+          "mustNot": [
+            "Do not infer horror from blackletter, weight, black/red colour or every cartoon irregularity."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use visibly threatening drips, bitten edges, disturbed contours or ominous rhythm.",
+        "colour": "Explore relationships supporting horror without mandatory hues or installed palette values.",
+        "shape": "Disturbed edges or visual tension; no forced gore or low-contrast reading.",
+        "layout": "Ominous space may be explored without hiding required content.",
+        "motion": "No compulsory startling motion; reduced-motion and predictable controls prevail."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Horror from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve atmosphere. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    },
+    {
+      "id": "romantic",
+      "label": "Romantic / lyrical intimacy",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "romantic",
+        "setting": "neutral"
+      },
+      "intent": "Make affectionate, intimate or sensually lyrical gesture immediately visible.",
+      "encourage": [
+        "Use flowing linked rhythm, embracing curves and deliberate invitation-like flourishes."
+      ],
+      "avoid": [
+        "Do not rely on gender stereotypes, pink colour or generic elegance as the evidence."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use flowing linked rhythm, embracing curves and deliberate invitation-like flourishes."
+          ],
+          "mayUse": [
+            "A coherent short/large brand and banner construction with a separately inspected companion."
+          ],
+          "mustNot": [
+            "Do not rely on gender stereotypes, pink colour or generic elegance as the evidence."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use flowing linked rhythm, embracing curves and deliberate invitation-like flourishes.",
+        "colour": "Explore relationships supporting romantic without mandatory hues or installed palette values.",
+        "shape": "Flowing relationships and lyrical forms, without gender coding.",
+        "layout": "A softer visual cadence may frame clear product information.",
+        "motion": "Potential flowing transitions; do not delay tasks or override reduced-motion needs."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Romantic from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve atmosphere. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    },
+    {
+      "id": "rural",
+      "label": "Rural / qualified country vernacular",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "rural"
+      },
+      "intent": "Make a named country/craft vernacular the dominant display association.",
+      "encourage": [
+        "Use regionally grounded country-poster or material-lettering cues; Rye illustrates an American-West route."
+      ],
+      "avoid": [
+        "Do not present roughness, woodtype or handwriting as universal countryside provenance."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use regionally grounded country-poster or material-lettering cues; Rye illustrates an American-West route."
+          ],
+          "mayUse": [
+            "Rye as a qualified American-West/country-poster route; Sancreek is a boundary, not proof of countryside."
+          ],
+          "mustNot": [
+            "Do not present roughness, woodtype or handwriting as universal countryside provenance."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use regionally grounded country-poster or material-lettering cues; Rye illustrates an American-West route.",
+        "colour": "Explore relationships supporting rural without mandatory hues or installed palette values.",
+        "shape": "Name local materials and country vernacular; do not universalize the American-West reference.",
+        "layout": "Material accents do not change shared grids or imply unsophisticated users.",
+        "motion": "Potential tactile feedback, not compulsory slowness or rustic behaviour."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Rural from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve setting. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    },
+    {
+      "id": "urban",
+      "label": "Urban / metropolitan signs and streets",
+      "status": "proposed",
+      "spectra": {
+        "convention": "neutral",
+        "motivation": "neutral",
+        "expression": "neutral",
+        "relationship": "neutral",
+        "era": "neutral",
+        "tone": "neutral",
+        "world": "neutral",
+        "atmosphere": "neutral",
+        "setting": "urban"
+      },
+      "intent": "Make metropolitan sign, street or editorial vocabulary immediately visible.",
+      "encourage": [
+        "Use clear architectural-sign modules, dense commercial letter shapes or a named street-lettering tradition."
+      ],
+      "avoid": [
+        "Do not equate city design with cold corporate geometry; handmade and warm city signs are valid."
+      ],
+      "typography": {
+        "display": {
+          "mustShow": [
+            "Use clear architectural-sign modules, dense commercial letter shapes or a named street-lettering tradition."
+          ],
+          "mayUse": [
+            "A coherent short/large brand and banner construction with a separately inspected companion."
+          ],
+          "mustNot": [
+            "Do not equate city design with cold corporate geometry; handmade and warm city signs are valid."
+          ]
+        },
+        "reading": {
+          "mustShow": [
+            "Use a quieter companion with stable spacing, open counters and a sustained reading rhythm."
+          ],
+          "mayUse": [
+            "A related serif or sans companion from the code-owned curated reading set."
+          ],
+          "mustNot": [
+            "Inheriting decorative brand/banner lettering into paragraphs because its direction fit is strong."
+          ]
+        },
+        "interface": {
+          "mustShow": [
+            "Keep compact labels, numbers, errors and navigation immediately recognizable."
+          ],
+          "mayUse": [
+            "A restrained companion from the code-owned curated interface set."
+          ],
+          "mustNot": [
+            "Treating narrative direction as permission to change behaviour, hide focus or obscure required information."
+          ]
+        }
+      },
+      "domains": {
+        "typography": "Use clear architectural-sign modules, dense commercial letter shapes or a named street-lettering tradition.",
+        "colour": "Explore relationships supporting urban without mandatory hues or installed palette values.",
+        "shape": "Named city-sign systems, architecture and street-lettering references; handmade is permitted.",
+        "layout": "Public-sign rhythm may frame the shared grid without compulsory crowding.",
+        "motion": "Potential direct metropolitan-sign feedback; no compulsory speed or flashing."
+      },
+      "reviewQuestion": "Which visible brand/banner forms distinguish Urban from neutral and the other end, without relying on the label or copy? Do reading and interface companions preserve function?",
+      "sample": {
+        "kind": "uncalibrated",
+        "reason": "The separate legacy four-axis engine does not resolve setting. Use the explicitly authored coordinated calibration, not a neutral legacy substitute."
+      }
+    }
+  ]
+}

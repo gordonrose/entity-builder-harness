@@ -356,6 +356,190 @@
             }
           }
         }
+      },
+      {
+        "code": "platform-contracts.frontend-performance.input-rejected",
+        "version": 1,
+        "classification": {
+          "failureKind": "validation",
+          "failureSource": "platform",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false,
+          "action": "none"
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "enum",
+              "values": [
+                "operations",
+                "requirements",
+                "context",
+                "source",
+                "timing",
+                "vital",
+                "batch",
+                "report",
+                "comparison",
+                "duration"
+              ]
+            },
+            "field": {
+              "type": "enum",
+              "values": [
+                "root",
+                "keys",
+                "identity",
+                "app",
+                "version",
+                "mode",
+                "timestamp",
+                "count",
+                "duration",
+                "category",
+                "precision",
+                "outcome",
+                "operation",
+                "metric",
+                "unit",
+                "context",
+                "collection",
+                "reference",
+                "summary",
+                "loss",
+                "qualification"
+              ]
+            },
+            "condition": {
+              "type": "enum",
+              "values": [
+                "object-required",
+                "exact-fields-required",
+                "data-fields-required",
+                "array-required",
+                "dense-array-required",
+                "invalid-format",
+                "out-of-range",
+                "unsupported",
+                "duplicate-identity",
+                "reference-missing",
+                "definition-mismatch",
+                "inconsistent-fields"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "rejected"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "platform-contracts.frontend-performance.inspection-failed",
+        "version": 1,
+        "classification": {
+          "failureKind": "unknown",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false,
+          "action": "none"
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "enum",
+              "values": [
+                "operations",
+                "requirements",
+                "context",
+                "source",
+                "timing",
+                "vital",
+                "batch",
+                "report",
+                "comparison",
+                "duration"
+              ]
+            },
+            "phase": {
+              "type": "enum",
+              "values": [
+                "snapshot-inspection"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "value-not-produced"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "platform-contracts.frontend-performance.unavailable",
+        "version": 1,
+        "classification": {
+          "failureKind": "unknown",
+          "failureSource": "unknown",
+          "severity": "error",
+          "recovery": "manual_investigation",
+          "retryable": false,
+          "userCorrectable": false,
+          "action": "none"
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "enum",
+              "values": [
+                "operations",
+                "requirements",
+                "context",
+                "source",
+                "timing",
+                "vital",
+                "batch",
+                "report",
+                "comparison",
+                "duration"
+              ]
+            },
+            "phase": {
+              "type": "enum",
+              "values": [
+                "setup",
+                "clock",
+                "context-selection",
+                "delivery",
+                "lifecycle"
+              ]
+            },
+            "condition": {
+              "type": "enum",
+              "values": [
+                "dependency-failed",
+                "not-active",
+                "capacity-exhausted"
+              ]
+            },
+            "effect": {
+              "type": "enum",
+              "values": [
+                "value-not-produced"
+              ]
+            }
+          }
+        }
       }
     ]
   }

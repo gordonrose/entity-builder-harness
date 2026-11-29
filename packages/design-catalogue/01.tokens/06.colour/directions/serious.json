@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "serious",
+  "defaultFamily": "serious-navy",
+  "families": [
+    {
+      "palette": {
+        "id": "serious-navy",
+        "label": "Sober navy",
+        "primaryAnchors": [
+          "#183248"
+        ],
+        "secondaryAnchors": [
+          "#25494D"
+        ],
+        "accentAnchors": [
+          "#9C7432"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#183248"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Stone reading surfaces and sombre navy remove celebratory colour while keeping clear information hierarchy."
+    },
+    {
+      "palette": {
+        "id": "serious-wine",
+        "label": "Reserved wine",
+        "primaryAnchors": [
+          "#683447"
+        ],
+        "secondaryAnchors": [
+          "#60465F"
+        ],
+        "accentAnchors": [
+          "#617042"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#683447"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like."
+    },
+    {
+      "palette": {
+        "id": "serious-green",
+        "label": "Measured deep green",
+        "primaryAnchors": [
+          "#284A3E"
+        ],
+        "secondaryAnchors": [
+          "#3E5141"
+        ],
+        "accentAnchors": [
+          "#9B6541"
+        ],
+        "neutral": "#E0E6DF",
+        "surfaces": {
+          "page": "#E0E6DF",
+          "section": "#C8D3C7",
+          "raised": "#EFF3EB",
+          "banner": "#284A3E"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Muted grey-green surfaces and deep green identity avoid both neon and playful pastels."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "serious-wine",
+      "request": "#DC2626",
+      "palette": {
+        "id": "serious-wine-red",
+        "label": "Reserved wine / Charcoal ink",
+        "primaryAnchors": [
+          "#401A29"
+        ],
+        "secondaryAnchors": [
+          "#664565"
+        ],
+        "accentAnchors": [
+          "#5B7414"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#401A29"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like. Charcoal ink uses a deeper ink-weight primary with reserved wine reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-wine",
+      "request": "#EA580C",
+      "palette": {
+        "id": "serious-wine-orange",
+        "label": "Reserved wine / Pressed pigment",
+        "primaryAnchors": [
+          "#5B2D3E"
+        ],
+        "secondaryAnchors": [
+          "#785777"
+        ],
+        "accentAnchors": [
+          "#6B8429"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#5B2D3E"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like. Pressed pigment uses a deeper ink-weight primary with reserved wine reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-wine",
+      "request": "#D97706",
+      "palette": {
+        "id": "serious-wine-amber",
+        "label": "Reserved wine / Sober panel",
+        "primaryAnchors": [
+          "#764154"
+        ],
+        "secondaryAnchors": [
+          "#8B688A"
+        ],
+        "accentAnchors": [
+          "#7B953C"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#764154"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like. Sober panel uses a middle-weight pigment primary with reserved wine reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-green",
+      "request": "#EAB308",
+      "palette": {
+        "id": "serious-green-yellow",
+        "label": "Measured deep green / Charcoal ink",
+        "primaryAnchors": [
+          "#0D3025"
+        ],
+        "secondaryAnchors": [
+          "#385D3F"
+        ],
+        "accentAnchors": [
+          "#9D5216"
+        ],
+        "neutral": "#E0E6DF",
+        "surfaces": {
+          "page": "#E0E6DF",
+          "section": "#C8D3C7",
+          "raised": "#EFF3EB",
+          "banner": "#0D3025"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Muted grey-green surfaces and deep green identity avoid both neon and playful pastels. Charcoal ink uses a deeper ink-weight primary with measured deep green reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-green",
+      "request": "#65A30D",
+      "palette": {
+        "id": "serious-green-lime",
+        "label": "Measured deep green / Pressed pigment",
+        "primaryAnchors": [
+          "#2B4D41"
+        ],
+        "secondaryAnchors": [
+          "#4F7555"
+        ],
+        "accentAnchors": [
+          "#B46831"
+        ],
+        "neutral": "#E0E6DF",
+        "surfaces": {
+          "page": "#E0E6DF",
+          "section": "#C8D3C7",
+          "raised": "#EFF3EB",
+          "banner": "#2B4D41"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Muted grey-green surfaces and deep green identity avoid both neon and playful pastels. Pressed pigment uses a deeper ink-weight primary with measured deep green reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-green",
+      "request": "#16A34A",
+      "palette": {
+        "id": "serious-green-green",
+        "label": "Measured deep green / Quiet stone",
+        "primaryAnchors": [
+          "#476C5F"
+        ],
+        "secondaryAnchors": [
+          "#678D6D"
+        ],
+        "accentAnchors": [
+          "#CD7E48"
+        ],
+        "neutral": "#E0E6DF",
+        "surfaces": {
+          "page": "#E0E6DF",
+          "section": "#C8D3C7",
+          "raised": "#EFF3EB",
+          "banner": "#476C5F"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Muted grey-green surfaces and deep green identity avoid both neon and playful pastels. Quiet stone uses a lighter illuminated primary with measured deep green reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-green",
+      "request": "#0D9488",
+      "palette": {
+        "id": "serious-green-teal",
+        "label": "Measured deep green / Reserved light",
+        "primaryAnchors": [
+          "#628E7E"
+        ],
+        "secondaryAnchors": [
+          "#7FA786"
+        ],
+        "accentAnchors": [
+          "#E5955F"
+        ],
+        "neutral": "#E0E6DF",
+        "surfaces": {
+          "page": "#E0E6DF",
+          "section": "#C8D3C7",
+          "raised": "#EFF3EB",
+          "banner": "#628E7E"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Muted grey-green surfaces and deep green identity avoid both neon and playful pastels. Reserved light uses a lighter illuminated primary with measured deep green reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-navy",
+      "request": "#0891B2",
+      "palette": {
+        "id": "serious-navy-cyan",
+        "label": "Sober navy / Charcoal ink",
+        "primaryAnchors": [
+          "#152B3E"
+        ],
+        "secondaryAnchors": [
+          "#1B5D63"
+        ],
+        "accentAnchors": [
+          "#854655"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#152B3E"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Stone reading surfaces and sombre navy remove celebratory colour while keeping clear information hierarchy. Charcoal ink uses a deeper ink-weight primary with sober navy reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-navy",
+      "request": "#2563EB",
+      "palette": {
+        "id": "serious-navy-blue",
+        "label": "Sober navy / Sober panel",
+        "primaryAnchors": [
+          "#3C576F"
+        ],
+        "secondaryAnchors": [
+          "#438188"
+        ],
+        "accentAnchors": [
+          "#B17E22"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#3C576F"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Stone reading surfaces and sombre navy remove celebratory colour while keeping clear information hierarchy. Sober panel uses a middle-weight pigment primary with sober navy reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-navy",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "serious-navy-indigo",
+        "label": "Sober navy / Reserved light",
+        "primaryAnchors": [
+          "#6587A6"
+        ],
+        "secondaryAnchors": [
+          "#69A7AE"
+        ],
+        "accentAnchors": [
+          "#D5A04A"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#6587A6"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Stone reading surfaces and sombre navy remove celebratory colour while keeping clear information hierarchy. Reserved light uses a lighter illuminated primary with sober navy reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-wine",
+      "request": "#9333EA",
+      "palette": {
+        "id": "serious-wine-purple",
+        "label": "Reserved wine / Cool paper",
+        "primaryAnchors": [
+          "#93556B"
+        ],
+        "secondaryAnchors": [
+          "#9E7B9D"
+        ],
+        "accentAnchors": [
+          "#8BA64D"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#93556B"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like. Cool paper uses a lighter illuminated primary with reserved wine reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "serious-wine",
+      "request": "#DB2777",
+      "palette": {
+        "id": "serious-wine-pink",
+        "label": "Reserved wine / Reserved light",
+        "primaryAnchors": [
+          "#B06B83"
+        ],
+        "secondaryAnchors": [
+          "#B28DB0"
+        ],
+        "accentAnchors": [
+          "#9CB75E"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#B06B83"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Reserved wine and linen keep supporting colours sober rather than candy-like. Reserved light uses a lighter illuminated primary with reserved wine reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

@@ -1,0 +1,1411 @@
+{
+  "schema": "kanbien.colour-theme-sets/v2",
+  "sets": [
+    {
+      "direction": "neutral",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted neutral family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "neutral-slate",
+          "neutral": "#07090B",
+          "surfaces": {
+            "page": "#07090B",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "neutral-sage",
+          "neutral": "#070A08",
+          "surfaces": {
+            "page": "#070A08",
+            "section": "#0F1310",
+            "raised": "#171C18",
+            "banner": "#111512"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "neutral-clay",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15110F",
+            "raised": "#1F1917",
+            "banner": "#171311"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "neutral-slate",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "neutral-sage",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "neutral-clay",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "conventional",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted conventional family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "conventional-navy",
+          "neutral": "#07090C",
+          "surfaces": {
+            "page": "#07090C",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "conventional-wine",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151011",
+            "raised": "#1F191A",
+            "banner": "#181213"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "conventional-forest",
+          "neutral": "#070A08",
+          "surfaces": {
+            "page": "#070A08",
+            "section": "#0F1310",
+            "raised": "#171C19",
+            "banner": "#101512"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "conventional-navy",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "conventional-wine",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "conventional-forest",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "disruptive",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted disruptive family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "disruptive-acid",
+          "neutral": "#090907",
+          "surfaces": {
+            "page": "#090907",
+            "section": "#11120E",
+            "raised": "#1A1B16",
+            "banner": "#131410"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "disruptive-signal",
+          "neutral": "#0B0808",
+          "surfaces": {
+            "page": "#0B0808",
+            "section": "#151010",
+            "raised": "#1F1918",
+            "banner": "#181212"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "disruptive-ultraviolet",
+          "neutral": "#09090B",
+          "surfaces": {
+            "page": "#09090B",
+            "section": "#121115",
+            "raised": "#1B1A1F",
+            "banner": "#141318"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "disruptive-acid",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "disruptive-signal",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "disruptive-ultraviolet",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "rational",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted rational family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "rational-blue",
+          "neutral": "#07090B",
+          "surfaces": {
+            "page": "#07090B",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "rational-teal",
+          "neutral": "#070A0A",
+          "surfaces": {
+            "page": "#070A0A",
+            "section": "#0E1312",
+            "raised": "#151C1C",
+            "banner": "#0F1515"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "rational-slate",
+          "neutral": "#08090C",
+          "surfaces": {
+            "page": "#08090C",
+            "section": "#0F1215",
+            "raised": "#181B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "rational-blue",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "rational-teal",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "rational-slate",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "emotional",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted emotional family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "emotional-rose",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151012",
+            "raised": "#1F191A",
+            "banner": "#171214"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "emotional-terracotta",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15100F",
+            "raised": "#1F1917",
+            "banner": "#181211"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "emotional-plum",
+          "neutral": "#0B080A",
+          "surfaces": {
+            "page": "#0B080A",
+            "section": "#141013",
+            "raised": "#1D191D",
+            "banner": "#161216"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "emotional-rose",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "emotional-terracotta",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "emotional-plum",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "minimalist",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted minimalist family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "minimalist-sage",
+          "neutral": "#070A09",
+          "surfaces": {
+            "page": "#070A09",
+            "section": "#0E1312",
+            "raised": "#161C1B",
+            "banner": "#101514"
+          },
+          "primaryLightness": 0.405,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "minimalist-slate",
+          "neutral": "#08090C",
+          "surfaces": {
+            "page": "#08090C",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "minimalist-sand",
+          "neutral": "#0B0907",
+          "surfaces": {
+            "page": "#0B0907",
+            "section": "#14110E",
+            "raised": "#1E1A16",
+            "banner": "#171310"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "minimalist-sage",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "minimalist-slate",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "minimalist-sand",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "maximalist",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted maximalist family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "maximalist-fuchsia",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151011",
+            "raised": "#1F191A",
+            "banner": "#171214"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "maximalist-peacock",
+          "neutral": "#070A0A",
+          "surfaces": {
+            "page": "#070A0A",
+            "section": "#0E1313",
+            "raised": "#151C1D",
+            "banner": "#0F1516"
+          },
+          "primaryLightness": 0.405,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "maximalist-royal",
+          "neutral": "#09090B",
+          "surfaces": {
+            "page": "#09090B",
+            "section": "#121115",
+            "raised": "#1B1A1F",
+            "banner": "#141317"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "maximalist-fuchsia",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "maximalist-peacock",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "maximalist-royal",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "authoritative",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted authoritative family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "authoritative-oxford",
+          "neutral": "#08090C",
+          "surfaces": {
+            "page": "#08090C",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "authoritative-burgundy",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151011",
+            "raised": "#1F191A",
+            "banner": "#181213"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "authoritative-evergreen",
+          "neutral": "#070A09",
+          "surfaces": {
+            "page": "#070A09",
+            "section": "#0E1311",
+            "raised": "#161C1A",
+            "banner": "#101513"
+          },
+          "primaryLightness": 0.405,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "authoritative-oxford",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "authoritative-burgundy",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "authoritative-evergreen",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "approachable",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted approachable family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "approachable-sage",
+          "neutral": "#070A08",
+          "surfaces": {
+            "page": "#070A08",
+            "section": "#0F1310",
+            "raised": "#171C18",
+            "banner": "#111512"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "approachable-sunny",
+          "neutral": "#0A0907",
+          "surfaces": {
+            "page": "#0A0907",
+            "section": "#13110E",
+            "raised": "#1D1A15",
+            "banner": "#16140F"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "approachable-coral",
+          "neutral": "#0B0808",
+          "surfaces": {
+            "page": "#0B0808",
+            "section": "#15100F",
+            "raised": "#1F1918",
+            "banner": "#181211"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "approachable-sage",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "approachable-sunny",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "approachable-coral",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "historical",
+      "rationale": "Default retains parchment and folio surfaces. Dark is near-black throughout, with only restrained manuscript, botanical or antique-metal tint. Reading, raised and hero surfaces stay quiet; colour is reserved for compact controls and accents, never full-field inversion. These are authored editorial treatments, not measured audience responses.",
+      "families": [
+        {
+          "family": "historical-manuscript",
+          "neutral": "#100D0E",
+          "surfaces": {
+            "page": "#100D0E",
+            "section": "#171316",
+            "raised": "#201B1D",
+            "banner": "#191316"
+          },
+          "primaryLightness": 0.38,
+          "highlightChroma": 0.2,
+          "shadowChroma": 0.5
+        },
+        {
+          "family": "historical-botanical",
+          "neutral": "#0C100E",
+          "surfaces": {
+            "page": "#0C100E",
+            "section": "#131815",
+            "raised": "#1B221E",
+            "banner": "#131A16"
+          },
+          "primaryLightness": 0.38,
+          "highlightChroma": 0.18,
+          "shadowChroma": 0.5
+        },
+        {
+          "family": "historical-metal",
+          "neutral": "#100F0C",
+          "surfaces": {
+            "page": "#100F0C",
+            "section": "#181612",
+            "raised": "#221F19",
+            "banner": "#1A1712"
+          },
+          "primaryLightness": 0.38,
+          "highlightChroma": 0.2,
+          "shadowChroma": 0.55
+        }
+      ],
+      "desert": [
+        {
+          "family": "historical-manuscript",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "historical-botanical",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "historical-metal",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "futuristic",
+      "rationale": "Default already uses dark instrument-like canvases. Dark uses near-black page, panel and hero surfaces with a faint cyan, violet or green tint. Luminous colours stay in compact controls and accents; even high-contrast and inverse relationships cannot flood the canvas. Theme changes tone without changing science-fiction direction or font selection.",
+      "families": [
+        {
+          "family": "futuristic-cyan",
+          "neutral": "#080D0F",
+          "surfaces": {
+            "page": "#080D0F",
+            "section": "#10181B",
+            "raised": "#172024",
+            "banner": "#101A1E"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.4,
+          "shadowChroma": 0.8
+        },
+        {
+          "family": "futuristic-plasma",
+          "neutral": "#0D0B11",
+          "surfaces": {
+            "page": "#0D0B11",
+            "section": "#151319",
+            "raised": "#201C25",
+            "banner": "#17141C"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.4,
+          "shadowChroma": 0.8
+        },
+        {
+          "family": "futuristic-lime",
+          "neutral": "#0D0F0C",
+          "surfaces": {
+            "page": "#0D0F0C",
+            "section": "#151813",
+            "raised": "#1E221B",
+            "banner": "#151912"
+          },
+          "primaryLightness": 0.39,
+          "highlightChroma": 0.4,
+          "shadowChroma": 0.8
+        }
+      ],
+      "desert": [
+        {
+          "family": "futuristic-cyan",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "futuristic-plasma",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "futuristic-lime",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "serious",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted serious family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "serious-navy",
+          "neutral": "#07090B",
+          "surfaces": {
+            "page": "#07090B",
+            "section": "#0F1215",
+            "raised": "#171B1F",
+            "banner": "#111418"
+          },
+          "primaryLightness": 0.405,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "serious-wine",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151012",
+            "raised": "#1F191A",
+            "banner": "#171214"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "serious-green",
+          "neutral": "#070A09",
+          "surfaces": {
+            "page": "#070A09",
+            "section": "#0E1311",
+            "raised": "#161C1A",
+            "banner": "#101513"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "serious-navy",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "serious-wine",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "serious-green",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "playful",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted playful family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "playful-lemon",
+          "neutral": "#0A0907",
+          "surfaces": {
+            "page": "#0A0907",
+            "section": "#13120E",
+            "raised": "#1C1B15",
+            "banner": "#15140F"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "playful-pink",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151012",
+            "raised": "#1F191B",
+            "banner": "#171214"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "playful-turquoise",
+          "neutral": "#070A0A",
+          "surfaces": {
+            "page": "#070A0A",
+            "section": "#0E1313",
+            "raised": "#151C1D",
+            "banner": "#0F1516"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "playful-lemon",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "playful-pink",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "playful-turquoise",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "fantasy",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted fantasy family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "fantasy-amethyst",
+          "neutral": "#0A090B",
+          "surfaces": {
+            "page": "#0A090B",
+            "section": "#121114",
+            "raised": "#1C191E",
+            "banner": "#151317"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "fantasy-emerald",
+          "neutral": "#070A09",
+          "surfaces": {
+            "page": "#070A09",
+            "section": "#0E1311",
+            "raised": "#161C1A",
+            "banner": "#101513"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "fantasy-twilight",
+          "neutral": "#08090C",
+          "surfaces": {
+            "page": "#08090C",
+            "section": "#101115",
+            "raised": "#191A1F",
+            "banner": "#121418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "fantasy-amethyst",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "fantasy-emerald",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "fantasy-twilight",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "sci-fi",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted sci-fi family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "sci-fi-cyan",
+          "neutral": "#070A0A",
+          "surfaces": {
+            "page": "#070A0A",
+            "section": "#0E1313",
+            "raised": "#151C1D",
+            "banner": "#0F1516"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "sci-fi-acid",
+          "neutral": "#090907",
+          "surfaces": {
+            "page": "#090907",
+            "section": "#11120E",
+            "raised": "#1A1B16",
+            "banner": "#131410"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "sci-fi-orange",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15110F",
+            "raised": "#1F1917",
+            "banner": "#171310"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "sci-fi-cyan",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "sci-fi-acid",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "sci-fi-orange",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "horror",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted horror family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "horror-blood",
+          "neutral": "#0B0808",
+          "surfaces": {
+            "page": "#0B0808",
+            "section": "#151010",
+            "raised": "#1F1919",
+            "banner": "#181212"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "horror-sickly",
+          "neutral": "#090907",
+          "surfaces": {
+            "page": "#090907",
+            "section": "#11120E",
+            "raised": "#1A1B16",
+            "banner": "#131410"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "horror-bruise",
+          "neutral": "#0A080B",
+          "surfaces": {
+            "page": "#0A080B",
+            "section": "#131014",
+            "raised": "#1D191D",
+            "banner": "#161316"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "horror-blood",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "horror-sickly",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "horror-bruise",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "romantic",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted romantic family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "romantic-rose",
+          "neutral": "#0B0809",
+          "surfaces": {
+            "page": "#0B0809",
+            "section": "#151012",
+            "raised": "#1F191B",
+            "banner": "#171214"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "romantic-peach",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15100F",
+            "raised": "#1F1917",
+            "banner": "#171311"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "romantic-mauve",
+          "neutral": "#0A080A",
+          "surfaces": {
+            "page": "#0A080A",
+            "section": "#141013",
+            "raised": "#1D191D",
+            "banner": "#161216"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "romantic-rose",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "romantic-peach",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "romantic-mauve",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "rural",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted rural family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "rural-woodland",
+          "neutral": "#080A08",
+          "surfaces": {
+            "page": "#080A08",
+            "section": "#0F1310",
+            "raised": "#181C18",
+            "banner": "#111512"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "rural-wheat",
+          "neutral": "#0A0907",
+          "surfaces": {
+            "page": "#0A0907",
+            "section": "#14110E",
+            "raised": "#1D1A15",
+            "banner": "#16130F"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "rural-clay",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15100F",
+            "raised": "#1F1917",
+            "banner": "#171311"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "rural-woodland",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "rural-wheat",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "rural-clay",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    },
+    {
+      "direction": "urban",
+      "rationale": "Near-black page, panel, raised and hero surfaces carry a restrained tint from each accepted urban family anchor. Explicit HEX drafts use project lightness/chroma bounds, not inverted requested colours. Accepted companions and compact semantic colours retain the direction vocabulary; visual interpretation remains an authored proposal.",
+      "families": [
+        {
+          "family": "urban-cobalt",
+          "neutral": "#08090C",
+          "surfaces": {
+            "page": "#08090C",
+            "section": "#101215",
+            "raised": "#181B1F",
+            "banner": "#121418"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "urban-orange",
+          "neutral": "#0B0807",
+          "surfaces": {
+            "page": "#0B0807",
+            "section": "#15100F",
+            "raised": "#1F1917",
+            "banner": "#171311"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        },
+        {
+          "family": "urban-violet",
+          "neutral": "#0A090B",
+          "surfaces": {
+            "page": "#0A090B",
+            "section": "#121114",
+            "raised": "#1C191E",
+            "banner": "#151317"
+          },
+          "primaryLightness": 0.4,
+          "highlightChroma": 0.3,
+          "shadowChroma": 0.6
+        }
+      ],
+      "desert": [
+        {
+          "family": "urban-cobalt",
+          "neutral": "#F7F0E4",
+          "surfaces": {
+            "page": "#F7F0E4",
+            "section": "#EDE0CB",
+            "raised": "#FFFBF4"
+          }
+        },
+        {
+          "family": "urban-orange",
+          "neutral": "#F6EDDF",
+          "surfaces": {
+            "page": "#F6EDDF",
+            "section": "#EFE2CF",
+            "raised": "#FEF8EF"
+          }
+        },
+        {
+          "family": "urban-violet",
+          "neutral": "#F8F1E7",
+          "surfaces": {
+            "page": "#F8F1E7",
+            "section": "#EDE1D0",
+            "raised": "#FFFAF2"
+          }
+        }
+      ]
+    }
+  ]
+}

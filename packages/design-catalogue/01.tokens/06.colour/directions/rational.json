@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "rational",
+  "defaultFamily": "rational-blue",
+  "families": [
+    {
+      "palette": {
+        "id": "rational-blue",
+        "label": "Blueprint blue",
+        "primaryAnchors": [
+          "#204E75"
+        ],
+        "secondaryAnchors": [
+          "#2D6874"
+        ],
+        "accentAnchors": [
+          "#B87535"
+        ],
+        "neutral": "#EAF1F7",
+        "surfaces": {
+          "page": "#EAF1F7",
+          "section": "#D4E2ED",
+          "raised": "#F7FBFF",
+          "banner": "#204E75"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Pale technical-blue surfaces prioritise information; blue ink and copper annotations remain clearly separated."
+    },
+    {
+      "palette": {
+        "id": "rational-teal",
+        "label": "Measured teal",
+        "primaryAnchors": [
+          "#246B68"
+        ],
+        "secondaryAnchors": [
+          "#31694C"
+        ],
+        "accentAnchors": [
+          "#A55F3F"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#246B68"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-tranquil"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition."
+    },
+    {
+      "palette": {
+        "id": "rational-slate",
+        "label": "Technical slate",
+        "primaryAnchors": [
+          "#52647C"
+        ],
+        "secondaryAnchors": [
+          "#496D76"
+        ],
+        "accentAnchors": [
+          "#94783B"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#52647C"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "rational-slate",
+      "request": "#DC2626",
+      "palette": {
+        "id": "rational-slate-red",
+        "label": "Technical slate / Technical ink",
+        "primaryAnchors": [
+          "#2B3C52"
+        ],
+        "secondaryAnchors": [
+          "#1E5B69"
+        ],
+        "accentAnchors": [
+          "#856300"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#2B3C52"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Technical ink uses a deeper ink-weight primary with technical slate reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-slate",
+      "request": "#EA580C",
+      "palette": {
+        "id": "rational-slate-orange",
+        "label": "Technical slate / Blueprint",
+        "primaryAnchors": [
+          "#3B4C63"
+        ],
+        "secondaryAnchors": [
+          "#2E6A77"
+        ],
+        "accentAnchors": [
+          "#956F00"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#3B4C63"
+        },
+        "lightness": [
+          0.99,
+          0.908333,
+          0.826667,
+          0.745,
+          0.663333,
+          0.581667,
+          0.5,
+          0.405,
+          0.31,
+          0.215,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.14,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Blueprint uses a deeper ink-weight primary with technical slate reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-teal",
+      "request": "#D97706",
+      "palette": {
+        "id": "rational-teal-amber",
+        "label": "Measured teal / Technical ink",
+        "primaryAnchors": [
+          "#0A4441"
+        ],
+        "secondaryAnchors": [
+          "#305E45"
+        ],
+        "accentAnchors": [
+          "#A04F27"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#0A4441"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-tranquil"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition. Technical ink uses a deeper ink-weight primary with measured teal reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-teal",
+      "request": "#EAB308",
+      "palette": {
+        "id": "rational-teal-yellow",
+        "label": "Measured teal / Measured grid",
+        "primaryAnchors": [
+          "#1B5A57"
+        ],
+        "secondaryAnchors": [
+          "#3F7056"
+        ],
+        "accentAnchors": [
+          "#B25F38"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#1B5A57"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-tranquil",
+        "figma-neutral"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition. Measured grid uses a deeper ink-weight primary with measured teal reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-teal",
+      "request": "#65A30D",
+      "palette": {
+        "id": "rational-teal-lime",
+        "label": "Measured teal / Data sheet",
+        "primaryAnchors": [
+          "#2B716E"
+        ],
+        "secondaryAnchors": [
+          "#4C8465"
+        ],
+        "accentAnchors": [
+          "#C46F48"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#2B716E"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-tranquil",
+        "figma-neutral"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition. Data sheet uses a middle-weight pigment primary with measured teal reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-teal",
+      "request": "#16A34A",
+      "palette": {
+        "id": "rational-teal-green",
+        "label": "Measured teal / Clear diagram",
+        "primaryAnchors": [
+          "#3C8A86"
+        ],
+        "secondaryAnchors": [
+          "#599876"
+        ],
+        "accentAnchors": [
+          "#D78059"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#3C8A86"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-tranquil"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition. Clear diagram uses a lighter illuminated primary with measured teal reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-teal",
+      "request": "#0D9488",
+      "palette": {
+        "id": "rational-teal-teal",
+        "label": "Measured teal / Lab paper",
+        "primaryAnchors": [
+          "#4CA39E"
+        ],
+        "secondaryAnchors": [
+          "#67AD87"
+        ],
+        "accentAnchors": [
+          "#E9916A"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#4CA39E"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-tranquil",
+        "figma-neutral"
+      ],
+      "rationale": "Muted green-grey reading surfaces support teal structure without colourful competition. Lab paper uses a lighter illuminated primary with measured teal reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-blue",
+      "request": "#0891B2",
+      "palette": {
+        "id": "rational-blue-cyan",
+        "label": "Blueprint blue / Data sheet",
+        "primaryAnchors": [
+          "#3B6991"
+        ],
+        "secondaryAnchors": [
+          "#44808D"
+        ],
+        "accentAnchors": [
+          "#BC7733"
+        ],
+        "neutral": "#EAF1F7",
+        "surfaces": {
+          "page": "#EAF1F7",
+          "section": "#D4E2ED",
+          "raised": "#F7FBFF",
+          "banner": "#3B6991"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Pale technical-blue surfaces prioritise information; blue ink and copper annotations remain clearly separated. Data sheet uses a middle-weight pigment primary with blueprint blue reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-slate",
+      "request": "#2563EB",
+      "palette": {
+        "id": "rational-slate-blue",
+        "label": "Technical slate / Measured grid",
+        "primaryAnchors": [
+          "#4B5D75"
+        ],
+        "secondaryAnchors": [
+          "#3D7886"
+        ],
+        "accentAnchors": [
+          "#A37C12"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#4B5D75"
+        },
+        "lightness": [
+          0.99,
+          0.918333,
+          0.846667,
+          0.775,
+          0.703333,
+          0.631667,
+          0.56,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.16,
+        "shadowChroma": 0.45
+      },
+      "references": [
+        "figma-neutral",
+        "figma-tranquil"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Measured grid uses a middle-weight pigment primary with technical slate reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-slate",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "rational-slate-indigo",
+        "label": "Technical slate / Instrument panel",
+        "primaryAnchors": [
+          "#5C6F88"
+        ],
+        "secondaryAnchors": [
+          "#4D8796"
+        ],
+        "accentAnchors": [
+          "#B18927"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#5C6F88"
+        },
+        "lightness": [
+          0.99,
+          0.928333,
+          0.866667,
+          0.805,
+          0.743333,
+          0.681667,
+          0.62,
+          0.495,
+          0.37,
+          0.245,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.18,
+        "shadowChroma": 0.5
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Instrument panel uses a middle-weight pigment primary with technical slate reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-slate",
+      "request": "#9333EA",
+      "palette": {
+        "id": "rational-slate-purple",
+        "label": "Technical slate / Clear diagram",
+        "primaryAnchors": [
+          "#6C819D"
+        ],
+        "secondaryAnchors": [
+          "#5C97A5"
+        ],
+        "accentAnchors": [
+          "#BF9738"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#6C819D"
+        },
+        "lightness": [
+          0.99,
+          0.938333,
+          0.886667,
+          0.835,
+          0.783333,
+          0.731667,
+          0.68,
+          0.54,
+          0.4,
+          0.26,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.2,
+        "shadowChroma": 0.55
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Clear diagram uses a lighter illuminated primary with technical slate reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "rational-slate",
+      "request": "#DB2777",
+      "palette": {
+        "id": "rational-slate-pink",
+        "label": "Technical slate / Lab paper",
+        "primaryAnchors": [
+          "#7D94B3"
+        ],
+        "secondaryAnchors": [
+          "#6BA6B5"
+        ],
+        "accentAnchors": [
+          "#CEA448"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#7D94B3"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral",
+        "figma-tranquil"
+      ],
+      "rationale": "Cool stone surfaces and slate identity concentrate emphasis into a small ochre detail. Lab paper uses a lighter illuminated primary with technical slate reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

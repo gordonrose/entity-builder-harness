@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
   schema: agentic-artifact/v3
   id: chat.script.worktree.check-write-location.readme
-  version: 1
+  version: 2
   status: active
   created_on: "2026-06-19"
-  updated_on: "2026-10-20"
+  updated_on: "2026-11-27"
   layer: 00.chat
   domain: worktree
   disciplines:
@@ -45,7 +45,7 @@ The script verifies:
 
 - the current repository path is not the primary/root worktree, unless explicit
   root maintenance is allowed
-- the current branch is a `chat/*` branch
+- the current branch is a `chat/*` branch or a verified main-refresh rehearsal
 - the current path matches the unique Git-registered worktree for that branch
 - the session log records the same branch and worktree
 
@@ -57,6 +57,16 @@ On success it prints:
 ```txt
 chat-worktree
 ```
+
+For corrections made in an approved merge rehearsal, the same gate prints
+`chat-refresh-rehearsal-worktree`. The commit-only helper
+[`chat_commit_owner_branch`](../../session-log/paths/lib.sh) identifies the
+original chat using the registered worktrees, rehearsal source commit, pinned
+main commit and both copies of the session log. Missing or ambiguous ownership,
+unmerged history and mismatched metadata are refusals, not permission to use
+another branch. Commit preparation and recording use that original session;
+startup still accepts only ordinary chat branches. This check neither grants
+commit approval nor skips preparation or verification.
 
 ## Root Maintenance Escape Hatch
 
@@ -82,12 +92,4 @@ This is for intentional root/integration maintenance, not ordinary task work.
 - It does not decide that root work is safe.
 - It does not commit anything.
 
-## Compatibility
-
-The old shared path remains available:
-
-```bash
-scripts/00.chat/worktree/check-write-location/script.sh
-```
-
-That file is now a compatibility wrapper around the canonical implementation.
+`script.sh` is the canonical implementation, not a compatibility wrapper.

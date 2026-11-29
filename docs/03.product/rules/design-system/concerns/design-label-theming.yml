@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.architecture.rules.concerns.design-label-theming
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-21"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -22,7 +22,7 @@
 #     path: .agentic/01.harness/workflows/change-harness.md
 id: concern.design-label-theming
 title: Design-label theming rules
-version: 1
+version: 2
 status: active
 
 description: >
@@ -38,6 +38,8 @@ applies_to:
   paths:
     - "apps/**"
     - "packages/design-system/**"
+    - "packages/design-catalogue/**"
+    - "products/*/design/**"
 
 rules:
   - id: design-label.visual-system-not-product-behavior
@@ -50,6 +52,7 @@ rules:
       - "Use design labels such as kanbien-core, kanbien-compact, or partner-acme to select visual systems."
       - "Keep the same component API across design labels."
       - "Make behavioral differences explicit in product code instead of hiding them behind a design label."
+      - "Supported presentation policies such as panel squeeze/overlay are explicit shared contracts, not business-behavior forks; apply .agentic/03.product/design/standards/capability-authoring.v1.md and retain each mode's required accessibility semantics."
     must_not:
       - "Do not render a different special component only because a design label is active."
       - "Do not make one design label submit a form while another opens an approval modal."

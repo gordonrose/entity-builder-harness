@@ -1,0 +1,22 @@
+{
+  "schema": "kanbien.brand-profile-sources/v2",
+  "profiles": [
+    "trusted-institution",
+    "clear-advisor",
+    "reference-authority",
+    "practical-publisher",
+    "quiet-heritage",
+    "warm-heritage",
+    "grand-storyteller",
+    "familiar-storyteller",
+    "precise-challenger",
+    "open-engineer",
+    "technical-vanguard",
+    "bold-explainer",
+    "quiet-provocateur",
+    "human-challenger",
+    "cultural-manifesto",
+    "expressive-collective"
+  ],
+  "recipes": "spectrum-recipes.json"
+}

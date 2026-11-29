@@ -1,0 +1,36 @@
+import {defaultScrollbarVariant,dividerComponentDefaults} from '../../surfaces.js';
+import {useContext,useId,useRef,type CSSProperties,type ReactNode,type RefObject} from 'react';
+import {useSurfacesPolicy,useSurfaceVariables,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
+import {ColourContext} from '../../04.providers/colourContext.js';
+import {defaultModalPolicy,surfaceToneRoles,modalPresentationStyles} from '../../surfaces.js';
+import {LayoutInputError} from '../../validation.js';
+import {shadowClass} from '../../shadows.js';
+import {PanelHeaderFrame,PanelDismissAction} from '../../06.patterns/PanelHeader/PanelHeader.js';
+import {defaultPanelHeaderVisible} from '@kanbien/design-system-contracts';
+import {Divider} from '../../05.primitives/Surface/Surface.js';
+import {ScrollArea} from '../../05.primitives/ScrollArea/ScrollArea.js';
+import {useSurfaceOverlay} from '../../06.patterns/overlays/useSurfaceOverlay.js';
+
+export interface DialogProps{
+ readonly open:boolean;readonly onOpenChange:(open:boolean)=>void;readonly title:string;
+ readonly children:ReactNode;readonly description?:string;readonly footer?:ReactNode;
+ readonly id?:string;readonly className?:string;readonly nonce?:string;
+ readonly triggerRef?:RefObject<HTMLElement|null>;readonly initialFocusRef?:RefObject<HTMLElement|null>;
+}
+/** Controlled native modal; the app owns content/values, the design owns appearance. */
+export function Dialog({open,onOpenChange,title,description,children,footer,id,className,nonce,triggerRef,initialFocusRef,...rest}:DialogProps){
+ const surfaces=useSurfacesPolicy(),policy=surfaces.modal??defaultModalPolicy,colours=useContext(ColourContext),uid=useId();
+ const resolved=useResolvedSurface(policy,surfaceToneRoles[policy.tone]);
+ const dialog=useRef<HTMLDialogElement>(null),root=useRef<HTMLElement>(null),heading=useRef<HTMLHeadingElement>(null);
+ if(Object.keys(rest).length||typeof open!=='boolean'||typeof onOpenChange!=='function'||typeof title!=='string'||!title.trim()||title.length>120||description!==undefined&&(typeof description!=='string'||!description.trim()||description.length>500)||nonce!==undefined&&(typeof nonce!=='string'||!nonce.trim()||nonce.length>256)||id!==undefined&&(typeof id!=='string'||!id.trim()||id.length>120)||className!==undefined&&typeof className!=='string')throw new LayoutInputError('surfaces.policy');
+ const native=useSurfaceOverlay({open,modal:true,root,dialog,heading,triggerRef,initialFocusRef,onOpenChange});
+ const {instance,rules}=modalPresentationStyles(uid,policy,colours);
+ const variables={...useSurfaceVariables(surfaces),'--ds-surface-paint':'var(--ds-modal-paint)','--ds-surface-ink':'var(--ds-modal-ink)','--ds-surface-link':'var(--ds-modal-link)','--ds-surface-focus':'var(--ds-modal-focus)','--ds-surface-effective-radius':'var(--ds-surface-radius)'};
+ const headerVisible=policy.showHeader??defaultPanelHeaderVisible,hasFooter=footer!==undefined&&footer!==null&&footer!==false;
+ return <dialog ref={node=>{dialog.current=node;root.current=node;}} id={id} className={['ds-surface','ds-dialog','ds-scrollbar--major',shadowClass(policy.shadow),className].filter(Boolean).join(' ')} style={variables as CSSProperties} data-modal-instance={instance} data-modal-height={policy.height} data-modal-mobile={policy.mobile} data-surface-tone={policy.tone} aria-labelledby={uid+'-title'} aria-describedby={description?uid+'-description':undefined} aria-modal="true" {...native}>
+  <SurfacePaintContext.Provider value={resolved?.paint.hex}><style nonce={nonce}>{rules}</style>
+  <PanelHeaderFrame title={title} id={uid+'-title'} headingRef={heading} visible={policy.showHeader??defaultPanelHeaderVisible} onClose={()=>onOpenChange(false)}/>
+  <ScrollArea label={title} variant={defaultScrollbarVariant} className="ds-dialog-body">{description&&<p id={uid+'-description'} className="ds-type ds-type--paragraph" data-typography-role="paragraph">{description}</p>}{children}</ScrollArea>
+  {(hasFooter||!headerVisible)&&<>{policy.dividers&&<Divider variant={dividerComponentDefaults.container}/>}<footer className="ds-dialog-footer">{footer}{!headerVisible&&<PanelDismissAction title={title} onClose={()=>onOpenChange(false)}/>}</footer></>}
+ </SurfacePaintContext.Provider></dialog>;
+}

@@ -1,0 +1,1 @@
+{"extends":"../../tsconfig.design.json","compilerOptions":{"noEmit":true},"include":["colour/palettes/**/*.ts","colour/composer.ts","02.resolvers/buildPaletteIndex.ts","02.resolvers/paletteCli.ts","tests/palettes.test.ts","tests/composer.test.ts"]}

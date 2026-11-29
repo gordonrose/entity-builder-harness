@@ -1,0 +1,31 @@
+{
+  "name": "@kanbien/product-kanbien-platform-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./product.manifest.ts",
+    "./browser": "./main.tsx",
+    "./frontend-performance-plugin": "./frontend-performance-plugin.ts"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts --configLoader runner",
+    "build": "vite build --config vite.config.ts --configLoader runner"
+  },
+  "dependencies": {
+    "@kanbien/platform-frontend-browser": "0.0.0",
+    "@kanbien/design-catalogue": "0.0.0",
+    "@kanbien/app-entity-smoke-frontend": "0.0.0",
+    "@kanbien/design-system": "0.0.0",
+    "@kanbien/design-system-contracts": "0.0.0",
+    "@kanbien/platform-contracts": "0.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@kanbien/product-kanbien-platform-design": "0.0.0"
+  },
+  "devDependencies": {
+    "@kanbien/platform-observability": "0.0.0",
+    "vite": "8.3.5",
+    "@vitejs/plugin-react": "5.2.0"
+  }
+}

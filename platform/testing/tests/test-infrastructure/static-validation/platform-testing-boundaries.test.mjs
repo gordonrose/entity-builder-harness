@@ -76,7 +76,7 @@ for (const file of sourceFiles) {
       }
 
       assert.ok(
-        allowedImportPattern.test(specifier),
+        (allowedImportPattern.test(specifier)||(relative==="platform/testing/src/fixtures/postgresql.ts"&&/^node:(?:crypto|child_process|fs|os|path)$/.test(specifier))),
         `${relative} may only import relative modules, @kanbien/core, or @kanbien/platform-contracts, found ${specifier}`,
       );
     }

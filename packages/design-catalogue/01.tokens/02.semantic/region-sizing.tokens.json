@@ -1,0 +1,11 @@
+{
+  "region.height.navigation": {"$type":"dimension","$value":"4rem"},
+  "region.height.dashboard": {"$type":"dimension","$value":"16rem"},
+  "region.height.hero-floor": {"$type":"dimension","$value":"20rem"},
+  "region.height.hero-cap": {"$type":"dimension","$value":"60rem"},
+  "region.height.overlay-cap": {"$type":"dimension","$value":"40rem"},
+  "region.padding.none": {"$type":"dimension","$value":"0rem"},
+  "region.padding.compact": {"$type":"dimension","$value":"0.5rem"},
+  "region.padding.section": {"$type":"dimension","$value":"2rem"},
+  "region.gutter.overlay": {"$type":"dimension","$value":"1rem"}
+}

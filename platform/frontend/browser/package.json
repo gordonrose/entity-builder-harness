@@ -1,0 +1,14 @@
+{
+  "name": "@kanbien/platform-frontend-browser",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Browser-only frontend capabilities, exposed by responsibility.",
+  "exports": { "./observability": "./observability/index.ts" },
+  "files": ["observability"],
+  "dependencies": {
+    "@kanbien/platform-contracts": "0.0.0",
+    "web-vitals": "6.2.3"
+  },
+  "devDependencies": { "tsx": "4.23.15", "typescript": "5.9.3" }
+}

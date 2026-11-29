@@ -49,11 +49,13 @@ for (const file of sourceFiles) {
 }
 
 const disposableIntegrationRunner = await readFile(disposableIntegrationRunnerPath, "utf8");
-assert.match(disposableIntegrationRunner, /startDockerFixture/, "The real-engine proof must retain its Docker fixture.");
-assert.match(disposableIntegrationRunner, /startLocalFixture/, "The real-engine proof must have an isolated local-engine fallback.");
-assert.match(disposableIntegrationRunner, /127\.0\.0\.1/, "Every disposable engine must bind only to loopback.");
-assert.match(disposableIntegrationRunner, /socketDirectory/, "The local fixture must own its Unix-socket directory rather than use host-wide state.");
-assert.match(disposableIntegrationRunner, /rmSync\(fixtureDirectory, \{ recursive: true, force: true \}\)/, "The disposable fixture must remove its generated directory.");
-assert.match(disposableIntegrationRunner, /AWS_ACCESS_KEY_ID/, "The disposable fixture must remove cloud credentials from child environments.");
+assert.match(disposableIntegrationRunner, /@kanbien\/platform-testing\/postgresql-fixture/, "The runner must consume the shared fixture through its public entry.");
+const disposableFixture=await readFile(path.join(repositoryRoot,'platform/testing/src/fixtures/postgresql.ts'),'utf8');
+assert.match(disposableFixture, /startDockerFixture/, "The real-engine proof must retain its Docker fixture.");
+assert.match(disposableFixture, /startLocalFixture/, "The real-engine proof must have an isolated local-engine fallback.");
+assert.match(disposableFixture, /127\.0\.0\.1/, "Every disposable engine must bind only to loopback.");
+assert.match(disposableFixture, /socketDirectory/, "The local fixture must own its Unix-socket directory rather than use host-wide state.");
+assert.match(disposableFixture, /rmSync\(fixtureDirectory,\{recursive:true,force:true\}\)/, "The disposable fixture must remove its generated directory.");
+assert.match(disposableFixture, /AWS_ACCESS_KEY_ID/, "The disposable fixture must remove cloud credentials from child environments.");
 
 console.log("PostgreSQL persistence adapter boundary check passed for " + sourceFiles.length + " source file(s).");

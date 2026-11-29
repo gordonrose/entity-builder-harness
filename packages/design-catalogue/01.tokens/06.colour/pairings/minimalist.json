@@ -1,0 +1,144 @@
+{
+  "direction": "minimalist",
+  "intent": "Quiet near-neutral fields and tightly restrained colour strength.",
+  "watchFor": "Minimalism is restraint of application, not permission for faint text or missing states.",
+  "recipes": [
+    {
+      "id": "minimalist--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Reduce hue variety; let space and tonal differences establish hierarchy. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "minimalist--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the neighbouring hue almost incidental to a restrained reading surface. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "minimalist--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Allow one small counterpoint, with a very limited chroma budget. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "minimalist--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Make the accent recede into a barely coloured supporting note. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "minimalist--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Concentrate the available emphasis into one small mark rather than multiplying colour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "minimalist--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use one primary field with minimal surface changes and an uncompromised reading layer. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "minimalist--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "minimalist",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "minimalist--quiet",
+      "label": "Single accent",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Quiet near-neutral fields and tightly restrained colour strength. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.052,
+        "secondaryChroma": 0.039,
+        "neutralChroma": 0.002,
+        "secondaryHueOffset": 15,
+        "referenceHue": 240,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "minimalist--tinted",
+      "label": "Barely tinted",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Quiet near-neutral fields and tightly restrained colour strength. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.068,
+        "secondaryChroma": 0.051,
+        "neutralChroma": 0.002,
+        "secondaryHueOffset": 15,
+        "referenceHue": 240,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "minimalist--contrast",
+      "label": "One bold gesture",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Quiet near-neutral fields and tightly restrained colour strength. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.08,
+        "secondaryChroma": 0.06,
+        "neutralChroma": 0.002,
+        "secondaryHueOffset": 15,
+        "referenceHue": 240,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

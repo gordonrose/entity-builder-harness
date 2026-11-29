@@ -1,0 +1,51 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "warm-heritage",
+  "label": "Warm Heritage",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "emotional",
+    "expression": "minimalist",
+    "relationship": "accessible"
+  },
+  "description": "Warm Heritage: established typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "lora-with-source-sans-3",
+      "label": "Lora / Source Sans 3",
+      "heading": "lora",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "playfair-display-with-inter",
+      "label": "Playfair Display / Inter",
+      "heading": "playfair-display",
+      "body": "inter"
+    }
+  ],
+  "defaultPreset": "quiet",
+  "allowedPresets": [
+    "quiet",
+    "balanced"
+  ],
+  "headingWeight": 400,
+  "allowedHeadingWeights": [
+    400,
+    500
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.7
+}

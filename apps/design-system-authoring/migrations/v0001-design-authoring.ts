@@ -1,0 +1,5 @@
+export const designAuthoringMigrations=[{id:'v0001_design_authoring',statements:[
+ {text:'CREATE TABLE __SCHEMA__.design_configuration (scope text NOT NULL, design_id text NOT NULL, revision bigint NOT NULL CHECK (revision > 0), capability_version integer NOT NULL, baseline jsonb NOT NULL, settings jsonb NOT NULL, updated_by text NOT NULL, updated_at timestamptz NOT NULL, PRIMARY KEY (scope,design_id))'},
+ {text:'CREATE TABLE __SCHEMA__.design_revision (scope text NOT NULL, design_id text NOT NULL, revision bigint NOT NULL, settings jsonb NOT NULL, baseline jsonb NOT NULL, actor text NOT NULL, changed_at timestamptz NOT NULL, PRIMARY KEY (scope,design_id,revision), FOREIGN KEY (scope,design_id) REFERENCES __SCHEMA__.design_configuration(scope,design_id))'},
+ {text:'CREATE TABLE __SCHEMA__.published_design (scope text NOT NULL, design_id text NOT NULL, version bigint NOT NULL, document jsonb NOT NULL, published_by text NOT NULL, published_at timestamptz NOT NULL, PRIMARY KEY (scope,design_id,version), FOREIGN KEY (scope,design_id,version) REFERENCES __SCHEMA__.design_revision(scope,design_id,revision))'},
+]}] as const;

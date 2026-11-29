@@ -4,7 +4,7 @@
 //   version: 1
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-15"
+//   updated_on: "2026-11-22"
 //   layer: 06.shared
 //   domain: build.declarations
 //   disciplines: [architecture, security]
@@ -124,7 +124,7 @@ export function selectWorkspaceProject(graph, project) {
   return owners[0][0];
 }
 
-export function deriveWorkspaceInputs(graph, selection = {}) {
+function workspaceDependencyClosure(graph, selection, observation = false) {
   if (!object(graph) || typeof graph.root !== "string" || !(graph.packages instanceof Map)
     || !(graph.workspaceLinks instanceof Set) || !Array.isArray(graph.manifestPaths)) fail("workspace-graph-invalid");
   if (!object(selection)) fail("workspace-selection-invalid");
@@ -144,10 +144,24 @@ export function deriveWorkspaceInputs(graph, selection = {}) {
     if (!record) fail("workspace-dependency-unresolved");
     const manifest = record.manifest;
     selected.set(name, record);
-    // Workspace optional/peer selection needs deliberate semantics; external
-    // installed-package optional/peer closure remains with the lock resolver.
+    // Compiler/payload selection retains its closed dependency contract.
+    // Observation may identify required external peers for installed identity,
+    // but does not decide optional peers or approve workspace-peer selection.
     for (const field of ["optionalDependencies", "peerDependencies"]) {
+      if (observation && field === "peerDependencies") continue;
       if (manifest[field] !== undefined && (!object(manifest[field]) || Object.keys(manifest[field]).length)) fail("workspace-dependency-kind-unsupported");
+    }
+    if (observation) {
+      const peers = manifest.peerDependencies === undefined ? {} : manifest.peerDependencies;
+      if (!object(peers)) fail("workspace-dependency-kind-unsupported");
+      if (manifest.peerDependenciesMeta !== undefined
+        && (!object(manifest.peerDependenciesMeta) || Object.keys(manifest.peerDependenciesMeta).length)) fail("workspace-dependency-kind-unsupported");
+      for (const [dependency, version] of Object.entries(peers)) {
+        if (!packageName(dependency) || typeof version !== "string" || !version.length) fail("workspace-dependencies-invalid");
+        if (graph.packages.has(dependency)) fail("workspace-dependency-kind-unsupported");
+        if (graph.workspaceLinks.has(dependency) || version.startsWith("workspace:")) fail("workspace-dependency-unresolved");
+        external.add(dependency);
+      }
     }
     const fields = ["dependencies", ...(includeRootDevDependencies && rootNames.has(name) ? ["devDependencies"] : [])];
     for (const field of fields) {
@@ -161,6 +175,54 @@ export function deriveWorkspaceInputs(graph, selection = {}) {
       }
     }
   }
+  return { selected, external };
+}
+
+/** Read-only proof inputs, not compiler aliases, export admission or a payload.
+ * Whole selected package directories remain fingerprinted by the caller. */
+export function observeWorkspaceDependencies(graph, selection = {}) {
+  const { selected, external } = workspaceDependencyClosure(graph, selection, true);
+  return {
+    packageNames: [...selected.keys()].sort(),
+    externalDependencies: [...external].sort(),
+    manifestPaths: [...new Set([...graph.manifestPaths, ...[...selected.values()].map(record => record.manifestPath)])].sort(),
+  };
+}
+
+/** Static-inspection resolution only. These paths must never admit a Node
+ * compiler/payload: browser assets and conditional built entries are legitimate
+ * inspection subjects, not supported Node source exports. */
+export function observeWorkspaceExports(graph) {
+  if (!object(graph) || !(graph.packages instanceof Map)) fail("workspace-graph-invalid");
+  observeWorkspaceDependencies(graph, { roots: [...graph.packages.keys()] });
+  const paths = {};
+  const conditions = ["types", "import", "default", "browser", "node", "require"];
+  function target(record, value, depth = 0) {
+    if (object(value)) {
+      const keys = Object.keys(value);
+      if (depth >= 4 || !keys.length || keys.some(key => !conditions.includes(key))) fail("workspace-export-target-unsupported");
+      const choices = new Map(keys.map(key => [key, target(record, value[key], depth + 1)]));
+      return choices.get(conditions.find(key => choices.has(key)));
+    }
+    if (typeof value !== "string" || !value.startsWith("./") || !safePath(value.slice(2))) fail("workspace-export-target-unsupported");
+    const source = `${record.directory}/${value.slice(2)}`;
+    if (!stat(graph.root, source)?.isFile()) fail("workspace-export-source-missing");
+    return source;
+  }
+  for (const [name, record] of graph.packages) {
+    const exports = record.manifest.exports;
+    if (!object(exports) || !Object.keys(exports).length) fail("workspace-exports-missing");
+    for (const [key, value] of Object.entries(exports)) {
+      if (key !== "." && (!key.startsWith("./") || !safePath(key.slice(2)))) fail("workspace-export-key-unsupported");
+      paths[name + (key === "." ? "" : key.slice(1))] = [target(record, value)];
+    }
+  }
+  return paths;
+}
+
+export function deriveWorkspaceInputs(graph, selection = {}) {
+  const { selected, external } = workspaceDependencyClosure(graph, selection);
+  const { allowMissingJsonAssets = false } = selection;
   const packages = {}, compilerPaths = {}, sourceFiles = new Set(), manifestPaths = new Set(graph.manifestPaths);
   for (const [name, record] of [...selected].sort(([a], [b]) => a.localeCompare(b))) {
     const exports = record.manifest.exports;

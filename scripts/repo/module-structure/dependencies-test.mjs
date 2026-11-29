@@ -4,7 +4,7 @@
 //   version: 1
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-25"
+//   updated_on: "2026-11-27"
 //   layer: 06.shared
 //   domain: architecture
 //   disciplines: [architecture, security]
@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, test } from "node:test";
 import { inspectWorkspaceDependencies } from "./dependencies.mjs";
-import { WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
+import { deriveWorkspaceInputs, loadWorkspaceGraph, observeWorkspaceExports, WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
 
 const temporary = [];
 afterEach(() => { for (const root of temporary.splice(0)) rmSync(root, { recursive: true, force: true }); });
@@ -89,6 +89,22 @@ test("a runtime source folder called fixtures or tests does not authorise develo
   file(root, "apps/receipt/src/tests/sample.ts", 'import "@renamed/assertions";\n');
   assert.deepEqual(inspect(root).findings.map(row => row.path), ["apps/receipt/src/fixtures/sample.ts", "apps/receipt/src/tests/sample.ts"]);
   assert(codes(root).every(code => code === undeclared));
+});
+
+test("actual builtins include node:test; named build configs use dev declarations but runtime config modules do not", () => {
+  const root = fixture();
+  change(root, "apps/receipt", { devDependencies: { vite: "8.3.5", "@renamed/assertions": "0.0.0" } });
+  file(root, "apps/receipt/tests/check.test.ts", 'import "node:test";\n');
+  file(root, "apps/receipt/vite.config.ts", 'import "vite";\n');
+  file(root, "apps/receipt/src/index.ts", 'import "./harmony.config";\n');
+  file(root, "apps/receipt/src/harmony.config.ts", 'export const value = 1;\n');
+  assert.deepEqual(codes(root), []);
+  file(root, "apps/receipt/src/harmony.config.ts", 'import "@renamed/assertions";\n');
+  assert.deepEqual(codes(root), [undeclared]);
+  file(root, "apps/receipt/src/vite.config.ts", 'import "vite";\n');
+  assert.equal(codes(root).filter(code => code === undeclared).length, 2);
+  file(root, "apps/receipt/tests/check.test.ts", 'import "node:PRIVATE_NONEXISTENT_BUILTIN";\n');
+  assert.equal(codes(root).filter(code => code === undeclared).length, 3);
 });
 
 test("imported test entrypoints use selected test closure but cannot borrow root tooling dependencies", () => {
@@ -164,8 +180,60 @@ test("symlinked workspace source and unsupported declarations cannot disappear f
   const root = fixture();
   symlinkSync(join(root, "packages/amount/src/index.ts"), join(root, "apps/receipt/src/linked.ts"));
   assert.deepEqual(codes(root), ["WORKSPACE_SOURCE_SYMLINK"]);
-  change(root, "packages/amount", { exports: { ".": { default: "./src/index.ts" } } });
+  change(root, "packages/amount", { exports: { ".": { arbitrary: "./src/index.ts" } } });
   assert.throws(() => inspect(root), error => error instanceof WorkspaceDeclarationError && error.code === "workspace-export-target-unsupported");
+});
+
+test("browser peers, conditional types, TSX and asset exports can be inspected, never compiled as Node payloads", () => {
+  const root = fixture();
+  file(root, "packages/amount/dist/index.d.ts", "export declare const value: number;\n");
+  file(root, "packages/amount/dist/index.js", "export const value = 1;\n");
+  file(root, "packages/amount/src/view.tsx", "export const view = <div />;\n");
+  file(root, "packages/amount/style.css", "body {}\n");
+  change(root, "packages/amount", { peerDependencies: { react: "^19.3.1" }, exports: {
+    ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
+    "./view": "./src/view.tsx", "./styles.css": "./style.css",
+  } });
+  change(root, "apps/receipt", { dependencies: { "@renamed/amount": "0.0.0" } });
+  file(root, "apps/receipt/src/index.ts", 'import {value} from "@renamed/amount";\nimport "@renamed/amount/view";\nimport "@renamed/amount/styles.css";\n');
+  assert.deepEqual(codes(root), []);
+  assert.equal(observeWorkspaceExports(loadWorkspaceGraph(root))["@renamed/amount"][0], "packages/amount/dist/index.d.ts");
+  assert.throws(() => deriveWorkspaceInputs(loadWorkspaceGraph(root), { roots: ["@renamed/amount"] }), error => error.code === "workspace-dependency-kind-unsupported");
+  change(root, "packages/amount", { peerDependencies: {} });
+  assert.throws(() => deriveWorkspaceInputs(loadWorkspaceGraph(root), { roots: ["@renamed/amount"] }), error => error.code === "workspace-export-target-unsupported");
+  change(root, "apps/receipt", { dependencies: {} });
+  assert(codes(root).includes(undeclared), "observed browser package is not import permission");
+});
+
+test("asset queries preserve public export and direct ownership checks; missing/escaping/symlink targets fail closed", () => {
+  const root = fixture();
+  file(root, "packages/amount/license.txt", "license");
+  change(root, "packages/amount", { exports: { ".": "./src/index.ts", "./license.txt": "./license.txt" } });
+  change(root, "apps/receipt", { dependencies: { "@renamed/amount": "0.0.0" } });
+  file(root, "apps/receipt/src/index.ts", 'import "@renamed/amount/license.txt?url";\n');
+  assert.deepEqual(codes(root), []);
+  file(root, "apps/receipt/src/index.ts", 'import "@renamed/amount/private.txt?url";\n');
+  assert.deepEqual(codes(root), ["WORKSPACE_EXPORT_UNDECLARED", "WORKSPACE_IMPORT_UNRESOLVED"]);
+  change(root, "packages/amount", { exports: { ".": { default: "../private.ts" } } });
+  assert.throws(() => inspect(root), error => error.code === "workspace-export-target-unsupported");
+  change(root, "packages/amount", { exports: { ".": { default: "./missing.ts" } } });
+  assert.throws(() => inspect(root), error => error.code === "workspace-export-source-missing");
+  symlinkSync(join(root, "packages/amount/src/index.ts"), join(root, "packages/amount/link.ts"));
+  change(root, "packages/amount", { exports: { ".": { default: "./link.ts" } } });
+  assert.throws(() => inspect(root), error => error.code === "workspace-source-symlink");
+});
+
+test("inspection validates every conditional branch and rejects arrays, patterns, null and unknown conditions", () => {
+  const root = fixture();
+  for (const graph of [null, {}, {packages: []}]) assert.throws(() => observeWorkspaceExports(graph), error => error.code === "workspace-graph-invalid");
+  change(root, "packages/amount", { exports: { ".": { types: "./src/index.ts", default: "./missing.js" } } });
+  assert.throws(() => inspect(root), error => error.code === "workspace-export-source-missing", "valid types must not hide a broken runtime branch");
+  for (const value of [["./src/index.ts"], null, { arbitrary: "./src/index.ts" }]) {
+    change(root, "packages/amount", { exports: { ".": value } });
+    assert.throws(() => inspect(root), error => error.code === "workspace-export-target-unsupported");
+  }
+  change(root, "packages/amount", { exports: { "./*": "./src/index.ts" } });
+  assert.throws(() => inspect(root), error => error.code === "workspace-export-key-unsupported");
 });
 
 test("imported unowned entrypoint and tooling symlinks are rejected before reading their bodies", () => {

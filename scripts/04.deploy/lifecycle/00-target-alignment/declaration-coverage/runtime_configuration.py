@@ -5,7 +5,7 @@
 #   version: 1
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-10-31"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.delivery-chain
 #   disciplines: [architecture, security, sre]
@@ -51,14 +51,14 @@ def inspect(contract, binding, image, template_path, root):
     defaults = image.get("runtime", {}).get("non_secret_defaults", {})
     accounted = set()
     try:
-        catalog = yaml.safe_load((root / 'scripts/repo/check-selection/checks.yml').read_text())
+        catalog = yaml.load((root / 'scripts/repo/check-selection/checks.yml').read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     except (OSError, yaml.YAMLError): catalog = {}
     checks = catalog.get('checks', {}) if isinstance(catalog, dict) else {}
     scope_requirements = contract.get('change_impact', {}).get('requirements', [])
     selected_local = {proof for item in scope_requirements if isinstance(item, dict) for proof in (item.get('local_proofs') if isinstance(item.get('local_proofs'), list) else []) if isinstance(proof, str)}
     consumers = {consumer for item in scope_requirements if isinstance(item, dict) for consumer in (item.get('required_by') if isinstance(item.get('required_by'), list) else []) if isinstance(consumer, str)}
     route_path = contract.get('acceptance', {}).get('route')
-    try: route = yaml.safe_load((root / route_path).read_text()) if isinstance(route_path, str) else {}
+    try: route = yaml.load((root / route_path).read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) if isinstance(route_path, str) else {}
     except (OSError, yaml.YAMLError): route = {}
     route_commands = route.get('commands', {}) if isinstance(route, dict) else {}
     def supplied_by_command(producer, workload, name):

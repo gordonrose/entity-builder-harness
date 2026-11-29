@@ -1,0 +1,4 @@
+/* Generated from @kanbien/design-system-contracts/construction-styles#baseStyles; do not edit. */
+.ds-design, .ds-design *, .ds-design *::before, .ds-design *::after { box-sizing: border-box; }
+.ds-design { min-inline-size: 0; }
+

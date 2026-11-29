@@ -4,7 +4,7 @@
 //   version: 1
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-25"
+//   updated_on: "2026-11-27"
 //   layer: 06.shared
 //   domain: architecture
 //   disciplines: [architecture, security]
@@ -17,25 +17,26 @@
 //     path: scripts/repo/module-structure/check.mjs
 
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
-import { builtinModules } from "node:module";
-import { isAbsolute, join, relative, resolve, sep } from "node:path";
+import { isBuiltin } from "node:module";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import ts from "typescript";
-import { deriveWorkspaceInputs, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
+import { observeWorkspaceDependencies, observeWorkspaceExports, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "../workspace-build/declarations.mjs";
 
 const excluded = new Set(["node_modules", ".git", ".cache", "dist", "build", "coverage"]);
-const builtins = new Set(builtinModules.flatMap(name => [name, `node:${name}`]));
 const sourceFile = name => /\.(?:[cm]?[jt]sx?)$/.test(name) && !/\.d\.[cm]?ts$/.test(name);
-const developmentFile = name => ["tests", "__tests__", "fixtures"].includes(name.split("/")[0]) || /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(name);
+const developmentFile = name => ["tests", "__tests__", "fixtures"].includes(name.split("/")[0])
+  || /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(name)
+  || (!name.startsWith("src/") && /(?:^|\/)(?:vite|playwright(?:\.[a-z0-9-]+)?)\.config\.[cm]?[jt]s$/.test(name));
 const packageName = specifier => specifier.startsWith("@") ? specifier.split("/").slice(0, 2).join("/") : specifier.split("/")[0];
 const inside = (root, file) => { const distance = relative(root, file); return distance !== ".." && !distance.startsWith(`..${sep}`) && !isAbsolute(distance); };
 
 /** Static literal imports only; computed loading is counted, not approved. */
 export function inspectWorkspaceDependencies(root) {
   const graph = loadWorkspaceGraph(root), findings = [], seenFindings = new Set();
-  const all = deriveWorkspaceInputs(graph, { roots: [...graph.packages.keys()] });
-  const options = { module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext,
+  const publicPaths = observeWorkspaceExports(graph);
+  const options = { module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,
     target: ts.ScriptTarget.ES2022, allowJs: true, resolveJsonModule: true,
-    baseUrl: graph.root, paths: all.compilerPaths };
+    baseUrl: graph.root, paths: publicPaths };
   const cache = ts.createModuleResolutionCache(graph.root, value => value, options);
   const parsed = new Map(), closures = new Map(), visited = new Set();
   let files = 0, imports = 0, computedImports = 0;
@@ -51,10 +52,10 @@ export function inspectWorkspaceDependencies(root) {
     const name = owner(file);
     return Boolean(name && developmentFile(relative(graph.packages.get(name).directory, file).split(sep).join("/")));
   };
-  const declared = (manifest, development) => new Set(Object.keys({ ...manifest.dependencies, ...(development ? manifest.devDependencies : {}) }));
+  const declared = (manifest, development) => new Set(Object.keys({ ...manifest.dependencies, ...manifest.peerDependencies, ...(development ? manifest.devDependencies : {}) }));
   const rootManifest = JSON.parse(readFileSync(join(graph.root, "package.json"), "utf8"));
   function closure(name) {
-    if (!closures.has(name)) closures.set(name, deriveWorkspaceInputs(graph, { roots: [name], includeRootDevDependencies: true }));
+    if (!closures.has(name)) closures.set(name, observeWorkspaceDependencies(graph, { roots: [name], includeRootDevDependencies: true }));
     return closures.get(name);
   }
   function literals(file) {
@@ -104,12 +105,27 @@ export function inspectWorkspaceDependencies(root) {
       : declared(manifest, context.kind === "tooling" || development);
     for (const { specifier, line } of literals(file)) {
       imports++;
-      if (builtins.has(specifier)) continue;
+      if (isBuiltin(specifier)) continue;
       const bare = !specifier.startsWith(".") && !isAbsolute(specifier);
       const dependency = bare ? packageName(specifier) : undefined;
       if (bare && dependency !== currentOwner && !allowed.has(dependency)) add("WORKSPACE_DEPENDENCY_UNDECLARED", file, line);
-      if (bare && graph.packages.has(dependency) && !Object.hasOwn(all.compilerPaths, specifier)) add("WORKSPACE_EXPORT_UNDECLARED", file, line);
-      const resolved = ts.resolveModuleName(specifier, join(graph.root, file), options, ts.sys, cache).resolvedModule?.resolvedFileName;
+      // Vite's explicit raw/url imports still name an existing asset. No query
+      // string may grant a different workspace dependency or public export.
+      const moduleSpecifier = specifier.replace(/\?(?:url|raw)$/, "");
+      if (bare && graph.packages.has(dependency) && !Object.hasOwn(publicPaths, moduleSpecifier)) add("WORKSPACE_EXPORT_UNDECLARED", file, line);
+      let resolved = ts.resolveModuleName(moduleSpecifier, join(graph.root, file), options, ts.sys, cache).resolvedModule?.resolvedFileName;
+      if (!resolved && /\.(?:css|txt|svg|png|jpe?g|webp|gif|woff2?)$/.test(moduleSpecifier)) {
+        const asset = bare ? publicPaths[moduleSpecifier]?.[0] : relative(graph.root, resolve(graph.root, dirname(file), moduleSpecifier));
+        if (asset && inside(graph.root, resolve(graph.root, asset))) {
+          let candidate = graph.root;
+          for (const part of asset.split(sep)) {
+            candidate = join(candidate, part);
+            try { if (lstatSync(candidate).isSymbolicLink()) throw new WorkspaceDeclarationError("workspace-source-symlink"); }
+            catch (error) { if (error instanceof WorkspaceDeclarationError) throw error; candidate = undefined; break; }
+          }
+          if (candidate && lstatSync(candidate).isFile()) resolved = candidate;
+        }
+      }
       if (!resolved) {
         if (!bare || graph.packages.has(dependency) || graph.workspaceLinks.has(dependency)) add("WORKSPACE_IMPORT_UNRESOLVED", file, line);
         continue;

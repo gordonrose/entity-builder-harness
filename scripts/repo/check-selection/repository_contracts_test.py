@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection.repository-contracts
-#   version: 31
+#   version: 34
 #   status: active
 #   created_on: "2026-10-29"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -17,11 +17,95 @@
 #   - id: repo.test.check-selection.wrapper
 #     path: scripts/repo/check-selection/smoke-test.sh
 from __future__ import annotations
+import re
 from test_support import *
 
 
 class RepositoryContractTests(unittest.TestCase):
     def codes(self, report): return {item["code"] for item in report["findings"]}
+
+    def test_browser_output_does_not_invalidate_source_or_compiled_input_proof(self):
+        frontend = Path('apps/design-system-authoring/frontend')
+        config = (ROOT / frontend / 'playwright.config.ts').read_text()
+        output = re.search(r'outputDir:\s*[\"\']([^\"\']+)', config)
+        self.assertIsNotNone(output)
+        relative_output = Path(output.group(1))
+        self.assertFalse(relative_output.is_absolute())
+        self.assertNotIn('..', relative_output.parts)
+        self.assertEqual(relative_output.parts[0], '.cache')
+        with tempfile.TemporaryDirectory(prefix='browser-proof-output-') as directory:
+            root = Path(directory)
+            source = root / frontend / 'src/example.ts'
+            compiled = root / frontend / 'dist/example.js'
+            artifact = root / frontend / relative_output / 'result.json'
+            for path in (source, compiled, artifact):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('before')
+            references = {frontend.as_posix()}
+            before = selection.fingerprint(root, references)
+            artifact.write_text('after')
+            self.assertEqual(selection.fingerprint(root, references), before)
+            source.write_text('after')
+            after_source = selection.fingerprint(root, references)
+            self.assertNotEqual(after_source, before)
+            compiled.write_text('after')
+            self.assertNotEqual(selection.fingerprint(root, references), after_source)
+
+    def test_design_check_wrappers_have_normal_impact_owners(self):
+        catalog = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())
+        owners = {
+            'check-colourway': 'design-complete-colourway-contract',
+            'check-colourway-browser': 'design-complete-colourway-browser',
+            'check-layout-directions': 'design-layout-directions-contract',
+            'check-named-colours': 'design-named-colours-contract',
+            'check-named-colours-browser': 'design-named-colours-browser',
+            'check-palettes': 'design-palette-contract',
+            'check-palettes-browser': 'design-palette-browser',
+            'check-showcase-browser': 'design-showcase-browser',
+        }
+        for family, identity in owners.items():
+            with self.subTest(check=identity):
+                wrapper = f'scripts/03.product/design/{family}/script.sh'
+                check = catalog['checks'][identity]
+                self.assertEqual(check['argv'], ['bash', wrapper])
+                self.assertEqual(check['stage'], 'local')
+                self.assertEqual(check['boundary'], 'integration')
+                self.assertEqual(check.get('cadence', 'candidate'), 'candidate')
+                self.assertEqual(selection.validate_check(ROOT, identity, check), [])
+                self.assertTrue(any(selection.below(wrapper, value) for value in check['inputs']))
+                self.assertTrue(any(identity in rule['checks'] and any(
+                    selection.below(wrapper, value) for value in rule['inputs'])
+                    for rule in catalog['repository_inputs']))
+        browser = catalog['checks']['design-named-colours-browser']
+        self.assertIn('apps/design-system-authoring/frontend/tests/named-colours.spec.ts', browser['inputs'])
+        self.assertIn('@playwright/test', browser['runtime']['node_packages'])
+
+    def test_design_bundle_wrappers_match_catalogue_and_preserve_child_status(self):
+        checks = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())['checks']
+        cases = (
+            ('design-bundles-contract', 'check-package/bundles.sh', 'design:bundles:check', ['read-only'], []),
+            ('design-named-colours-browser', 'check-named-colours-browser/script.sh', 'design:named-colours:browser', ['writes-files'], []),
+        )
+        with tempfile.TemporaryDirectory(prefix='design-bundle-wrapper-') as directory:
+            root = Path(directory)
+            npm = root / 'npm'
+            npm.write_text('#!/bin/sh\nprintf "%s\\n" "$PWD" "$@"\nexit "${DESIGN_BUNDLE_FIXTURE_EXIT:-0}"\n')
+            npm.chmod(0o755)
+            for identity, family, script, effects, arguments in cases:
+                check = checks[identity]
+                wrapper = 'scripts/03.product/design/' + family
+                with self.subTest(check=identity):
+                    self.assertEqual(check['argv'], ['bash', wrapper])
+                    self.assertIn('bash', check['runtime']['tools'])
+                    self.assertEqual(check['effects'], effects)
+                    self.assertEqual(selection.validate_check(ROOT, identity, check), [])
+                    for exit_status in (0, 23):
+                        environment = {**os.environ, 'PATH': str(root) + os.pathsep + os.defpath,
+                                       'DESIGN_BUNDLE_FIXTURE_EXIT': str(exit_status)}
+                        result = subprocess.run([shutil.which('bash'), str(ROOT / wrapper)],
+                                                cwd=root, env=environment, capture_output=True, text=True)
+                        self.assertEqual(result.returncode, exit_status, result.stderr)
+                        self.assertEqual(result.stdout.splitlines(), [str(ROOT), 'run', script, *arguments])
 
     def test_retained_staging_catalogue_is_explicitly_isolated(self):
         catalog = yaml.safe_load((ROOT / 'scripts/repo/check-selection/checks.yml').read_text())
@@ -793,7 +877,7 @@ class RepositoryContractTests(unittest.TestCase):
                 'scripts/00.chat/metrics/data/chat-pricing.json'}, common_environment + metrics_environment),
         }
         wrapper = (ROOT / 'scripts/repo/check-selection/smoke-test.sh').read_text()
-        self.assertEqual(selection.LOCAL_EFFECTS, {'read-only', 'writes-files'})
+        self.assertEqual(selection.LOCAL_EFFECTS, {'read-only', 'writes-files', 'loopback-network'})
         for identity, (unit, child, inputs, environment) in expected.items():
             with self.subTest(identity=identity):
                 check = checks[identity]

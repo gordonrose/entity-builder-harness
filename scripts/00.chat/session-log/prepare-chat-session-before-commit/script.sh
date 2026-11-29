@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.session-log.prepare-chat-session-before-commit
-#   version: 4
+#   version: 5
 #   status: active
 #   created_on: "2026-06-15"
-#   updated_on: "2026-11-22"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: session-log
 #   disciplines:
@@ -147,6 +147,7 @@ if [ -n "${REPO_COMMIT_GATES_SCRIPT//[[:space:]]/}" ] && [ -e "$REPO_COMMIT_GATE
 fi
 
 BRANCH="$(git branch --show-current 2>/dev/null)" || read_failed branch
+BRANCH="$(chat_commit_owner_branch "$BRANCH")" || exit "$?"
 
 if ! SESSION_ID="$(chat_session_id_from_branch "$BRANCH")"; then
   echo "ERROR: current branch is not a chat branch" >&2

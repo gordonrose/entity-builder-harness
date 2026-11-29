@@ -1,0 +1,51 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "cultural-manifesto",
+  "label": "Cultural Manifesto",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "emotional",
+    "expression": "maximalist",
+    "relationship": "authoritative"
+  },
+  "description": "Cultural Manifesto: challenger typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — sans / serif",
+      "heading": "system-sans",
+      "body": "system-serif"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — serif / serif",
+      "heading": "system-serif",
+      "body": "system-serif"
+    },
+    {
+      "id": "inter-with-lora",
+      "label": "Inter / Lora",
+      "heading": "inter",
+      "body": "lora"
+    },
+    {
+      "id": "playfair-display-with-inter",
+      "label": "Playfair Display / Inter",
+      "heading": "playfair-display",
+      "body": "inter"
+    }
+  ],
+  "defaultPreset": "dramatic",
+  "allowedPresets": [
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 900,
+  "allowedHeadingWeights": [
+    800,
+    900
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.65
+}

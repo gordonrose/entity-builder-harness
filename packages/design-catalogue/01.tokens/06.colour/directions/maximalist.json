@@ -1,0 +1,670 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "maximalist",
+  "defaultFamily": "maximalist-fuchsia",
+  "families": [
+    {
+      "palette": {
+        "id": "maximalist-fuchsia",
+        "label": "Fuchsia celebration",
+        "primaryAnchors": [
+          "#E71880"
+        ],
+        "secondaryAnchors": [
+          "#BD25C9"
+        ],
+        "accentAnchors": [
+          "#91D313"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#E71880"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear."
+    },
+    {
+      "palette": {
+        "id": "maximalist-peacock",
+        "label": "Peacock and orange",
+        "primaryAnchors": [
+          "#007F8C"
+        ],
+        "secondaryAnchors": [
+          "#235EBD"
+        ],
+        "accentAnchors": [
+          "#F07A13"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#007F8C"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Broad aqua surfaces and peacock ink create a colourful field with a concentrated orange counterpoint."
+    },
+    {
+      "palette": {
+        "id": "maximalist-royal",
+        "label": "Royal violet and gold",
+        "primaryAnchors": [
+          "#6C28B9"
+        ],
+        "secondaryAnchors": [
+          "#B132A2"
+        ],
+        "accentAnchors": [
+          "#D5AB13"
+        ],
+        "neutral": "#E9D5FF",
+        "surfaces": {
+          "page": "#E9D5FF",
+          "section": "#D5B7F6",
+          "raised": "#F8F0FF",
+          "banner": "#6C28B9"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Lavender fields and royal-purple identity pair with gold for an overtly expressive composition."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "maximalist-fuchsia",
+      "request": "#DC2626",
+      "palette": {
+        "id": "maximalist-fuchsia-red",
+        "label": "Fuchsia celebration / Jewel ink",
+        "primaryAnchors": [
+          "#B01761"
+        ],
+        "secondaryAnchors": [
+          "#840B8D"
+        ],
+        "accentAnchors": [
+          "#4F7700"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#B01761"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear. Jewel ink uses a deeper ink-weight primary with fuchsia celebration reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-fuchsia",
+      "request": "#EA580C",
+      "palette": {
+        "id": "maximalist-fuchsia-orange",
+        "label": "Fuchsia celebration / Rich enamel",
+        "primaryAnchors": [
+          "#D52779"
+        ],
+        "secondaryAnchors": [
+          "#9D14A8"
+        ],
+        "accentAnchors": [
+          "#5C8900"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#D52779"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-playful",
+        "figma-urban"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear. Rich enamel uses a deeper ink-weight primary with fuchsia celebration reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-fuchsia",
+      "request": "#D97706",
+      "palette": {
+        "id": "maximalist-fuchsia-amber",
+        "label": "Fuchsia celebration / Colour block",
+        "primaryAnchors": [
+          "#FC3791"
+        ],
+        "secondaryAnchors": [
+          "#B81DC4"
+        ],
+        "accentAnchors": [
+          "#699B00"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FC3791"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-playful",
+        "figma-neon"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear. Colour block uses a middle-weight pigment primary with fuchsia celebration reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-fuchsia",
+      "request": "#EAB308",
+      "palette": {
+        "id": "maximalist-fuchsia-yellow",
+        "label": "Fuchsia celebration / Gloss sheet",
+        "primaryAnchors": [
+          "#FF7AAB"
+        ],
+        "secondaryAnchors": [
+          "#D326E1"
+        ],
+        "accentAnchors": [
+          "#76AE00"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FF7AAB"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear. Gloss sheet uses a lighter illuminated primary with fuchsia celebration reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-peacock",
+      "request": "#65A30D",
+      "palette": {
+        "id": "maximalist-peacock-lime",
+        "label": "Peacock and orange / Jewel ink",
+        "primaryAnchors": [
+          "#216F79"
+        ],
+        "secondaryAnchors": [
+          "#235099"
+        ],
+        "accentAnchors": [
+          "#A24E00"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#216F79"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Broad aqua surfaces and peacock ink create a colourful field with a concentrated orange counterpoint. Jewel ink uses a deeper ink-weight primary with peacock and orange reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-peacock",
+      "request": "#16A34A",
+      "palette": {
+        "id": "maximalist-peacock-green",
+        "label": "Peacock and orange / Rich enamel",
+        "primaryAnchors": [
+          "#35929E"
+        ],
+        "secondaryAnchors": [
+          "#3066BF"
+        ],
+        "accentAnchors": [
+          "#C15F00"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#35929E"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-urban",
+        "figma-neon"
+      ],
+      "rationale": "Broad aqua surfaces and peacock ink create a colourful field with a concentrated orange counterpoint. Rich enamel uses a deeper ink-weight primary with peacock and orange reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-peacock",
+      "request": "#0D9488",
+      "palette": {
+        "id": "maximalist-peacock-teal",
+        "label": "Peacock and orange / Pop panel",
+        "primaryAnchors": [
+          "#49B6C5"
+        ],
+        "secondaryAnchors": [
+          "#3E7EE7"
+        ],
+        "accentAnchors": [
+          "#E27000"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#49B6C5"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-urban",
+        "figma-playful"
+      ],
+      "rationale": "Broad aqua surfaces and peacock ink create a colourful field with a concentrated orange counterpoint. Pop panel uses a lighter illuminated primary with peacock and orange reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-peacock",
+      "request": "#0891B2",
+      "palette": {
+        "id": "maximalist-peacock-cyan",
+        "label": "Peacock and orange / Chromatic glow",
+        "primaryAnchors": [
+          "#5FDCED"
+        ],
+        "secondaryAnchors": [
+          "#5B99FF"
+        ],
+        "accentAnchors": [
+          "#FF8521"
+        ],
+        "neutral": "#CFF8FC",
+        "surfaces": {
+          "page": "#CFF8FC",
+          "section": "#AAEAF0",
+          "raised": "#F0FFFF",
+          "banner": "#5FDCED"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Broad aqua surfaces and peacock ink create a colourful field with a concentrated orange counterpoint. Chromatic glow uses a lighter illuminated primary with peacock and orange reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-royal",
+      "request": "#2563EB",
+      "palette": {
+        "id": "maximalist-royal-blue",
+        "label": "Royal violet and gold / Jewel ink",
+        "primaryAnchors": [
+          "#7246B3"
+        ],
+        "secondaryAnchors": [
+          "#832377"
+        ],
+        "accentAnchors": [
+          "#806500"
+        ],
+        "neutral": "#E9D5FF",
+        "surfaces": {
+          "page": "#E9D5FF",
+          "section": "#D5B7F6",
+          "raised": "#F8F0FF",
+          "banner": "#7246B3"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon"
+      ],
+      "rationale": "Lavender fields and royal-purple identity pair with gold for an overtly expressive composition. Jewel ink uses a deeper ink-weight primary with royal violet and gold reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-royal",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "maximalist-royal-indigo",
+        "label": "Royal violet and gold / Colour block",
+        "primaryAnchors": [
+          "#A86EFF"
+        ],
+        "secondaryAnchors": [
+          "#B638A7"
+        ],
+        "accentAnchors": [
+          "#A78500"
+        ],
+        "neutral": "#E9D5FF",
+        "surfaces": {
+          "page": "#E9D5FF",
+          "section": "#D5B7F6",
+          "raised": "#F8F0FF",
+          "banner": "#A86EFF"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neon",
+        "figma-playful"
+      ],
+      "rationale": "Lavender fields and royal-purple identity pair with gold for an overtly expressive composition. Colour block uses a middle-weight pigment primary with royal violet and gold reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-royal",
+      "request": "#9333EA",
+      "palette": {
+        "id": "maximalist-royal-purple",
+        "label": "Royal violet and gold / Chromatic glow",
+        "primaryAnchors": [
+          "#D0B9FF"
+        ],
+        "secondaryAnchors": [
+          "#ED4ED9"
+        ],
+        "accentAnchors": [
+          "#CFA500"
+        ],
+        "neutral": "#E9D5FF",
+        "surfaces": {
+          "page": "#E9D5FF",
+          "section": "#D5B7F6",
+          "raised": "#F8F0FF",
+          "banner": "#D0B9FF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon",
+        "figma-urban"
+      ],
+      "rationale": "Lavender fields and royal-purple identity pair with gold for an overtly expressive composition. Chromatic glow uses a lighter illuminated primary with royal violet and gold reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "maximalist-fuchsia",
+      "request": "#DB2777",
+      "palette": {
+        "id": "maximalist-fuchsia-pink",
+        "label": "Fuchsia celebration / Chromatic glow",
+        "primaryAnchors": [
+          "#FFABC6"
+        ],
+        "secondaryAnchors": [
+          "#EF2FFE"
+        ],
+        "accentAnchors": [
+          "#83C100"
+        ],
+        "neutral": "#FFD9EE",
+        "surfaces": {
+          "page": "#FFD9EE",
+          "section": "#FFB9DA",
+          "raised": "#FFF1F9",
+          "banner": "#FFABC6"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-playful",
+        "figma-urban"
+      ],
+      "rationale": "Pink reading fields and a stronger fuchsia identity establish abundance before lime highlights appear. Chromatic glow uses a lighter illuminated primary with fuchsia celebration reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

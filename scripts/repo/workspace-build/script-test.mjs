@@ -4,7 +4,7 @@
 //   version: 1
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-15"
+//   updated_on: "2026-11-28"
 //   layer: 06.shared
 //   domain: testing
 //   disciplines: [architecture, security, sre]
@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { WorkspaceCompilationError } from "./compile.mjs";
 import { runWorkspaceCompiler, workspaceCompilerOptions } from "./script.mjs";
-import { loadWorkspaceGraph } from "./declarations.mjs";
+import { loadWorkspaceGraph, selectWorkspaceProject } from "./declarations.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "workspace-command-"));
@@ -84,14 +84,15 @@ test("actual CLI invalid input exits unsuccessfully with only finite report", ()
 test("actual migrated workspace commands derive their owner and leave no handwritten test aliases", () => {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const graph = loadWorkspaceGraph(root), scripts = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts;
-  const commands = Object.values(scripts).filter(value => value.startsWith("node scripts/repo/workspace-build/script.mjs --project "));
+  const commands = Object.values(scripts).filter(value => value.startsWith("node scripts/repo/workspace-build/script.mjs ") && value.split(" && ")[0].split(" ").includes("--project"));
   assert(commands.length > 0);
   for (const command of commands) {
     const argv = command.split(" && ")[0].split(" ").slice(2);
     const options = workspaceCompilerOptions(argv, root);
-    const owner = graph.packages.get(options.selection.roots[0]);
+    const owner = graph.packages.get(selectWorkspaceProject(graph, options.project));
     assert(options.project.startsWith(owner.directory + "/"));
-    assert.equal(options.selection.includeRootDevDependencies, true);
+    assert.equal(options.selection.includeRootDevDependencies ?? false, argv.includes("--development"));
+    if (/tsconfig\.(?:runtime-test|integration-test|check)\.json$/.test(options.project)) assert(argv.includes("--development") || argv.includes("--project-roots"), "Tests must explicitly select their declared development dependencies or project roots.");
     const config = JSON.parse(readFileSync(join(root, options.project), "utf8"));
     assert.equal(config.compilerOptions?.paths, undefined);
     if (!options.project.endsWith("check.json")) assert.equal(options.payload, true);

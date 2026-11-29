@@ -1,0 +1,682 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "sci-fi",
+  "defaultFamily": "sci-fi-cyan",
+  "families": [
+    {
+      "palette": {
+        "id": "sci-fi-cyan",
+        "label": "Instrument cyan",
+        "primaryAnchors": [
+          "#00C7D9"
+        ],
+        "secondaryAnchors": [
+          "#2D7CE0"
+        ],
+        "accentAnchors": [
+          "#F05D9B"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00C7D9"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard."
+    },
+    {
+      "palette": {
+        "id": "sci-fi-acid",
+        "label": "Reactor lime",
+        "primaryAnchors": [
+          "#B7E500"
+        ],
+        "secondaryAnchors": [
+          "#65B750"
+        ],
+        "accentAnchors": [
+          "#B83AE6"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#B7E500"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "Dark olive reactor surfaces carry lime identity and a violet counterpoint without changing warning semantics."
+    },
+    {
+      "palette": {
+        "id": "sci-fi-orange",
+        "label": "Orbital orange",
+        "primaryAnchors": [
+          "#F06A19"
+        ],
+        "secondaryAnchors": [
+          "#D89D1F"
+        ],
+        "accentAnchors": [
+          "#1B91C5"
+        ],
+        "neutral": "#0A1528",
+        "surfaces": {
+          "page": "#0A1528",
+          "section": "#142742",
+          "raised": "#203855",
+          "banner": "#F06A19"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-urban",
+        "cinema-method"
+      ],
+      "rationale": "Deep orbital-blue surfaces frame strong orange identity with a distant cyan-blue signal."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "sci-fi-orange",
+      "request": "#DC2626",
+      "palette": {
+        "id": "sci-fi-orange-red",
+        "label": "Orbital orange / Flight ink",
+        "primaryAnchors": [
+          "#AA4601"
+        ],
+        "secondaryAnchors": [
+          "#6D4C00"
+        ],
+        "accentAnchors": [
+          "#00729E"
+        ],
+        "neutral": "#0A1528",
+        "surfaces": {
+          "page": "#0A1528",
+          "section": "#142742",
+          "raised": "#203855",
+          "banner": "#AA4601"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-urban",
+        "cinema-method"
+      ],
+      "rationale": "Deep orbital-blue surfaces frame strong orange identity with a distant cyan-blue signal. Flight ink uses a deeper ink-weight primary with orbital orange reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-orange",
+      "request": "#EA580C",
+      "palette": {
+        "id": "sci-fi-orange-orange",
+        "label": "Orbital orange / Instrument glass",
+        "primaryAnchors": [
+          "#DA5F13"
+        ],
+        "secondaryAnchors": [
+          "#8A6100"
+        ],
+        "accentAnchors": [
+          "#1489BB"
+        ],
+        "neutral": "#0A1528",
+        "surfaces": {
+          "page": "#0A1528",
+          "section": "#142742",
+          "raised": "#203855",
+          "banner": "#DA5F13"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-urban",
+        "cinema-method",
+        "figma-neon"
+      ],
+      "rationale": "Deep orbital-blue surfaces frame strong orange identity with a distant cyan-blue signal. Instrument glass uses a deeper ink-weight primary with orbital orange reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-orange",
+      "request": "#D97706",
+      "palette": {
+        "id": "sci-fi-orange-amber",
+        "label": "Orbital orange / Photon panel",
+        "primaryAnchors": [
+          "#FF8345"
+        ],
+        "secondaryAnchors": [
+          "#A97800"
+        ],
+        "accentAnchors": [
+          "#26A0D7"
+        ],
+        "neutral": "#0A1528",
+        "surfaces": {
+          "page": "#0A1528",
+          "section": "#142742",
+          "raised": "#203855",
+          "banner": "#FF8345"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-urban",
+        "cinema-method",
+        "figma-neon"
+      ],
+      "rationale": "Deep orbital-blue surfaces frame strong orange identity with a distant cyan-blue signal. Photon panel uses a lighter illuminated primary with orbital orange reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-acid",
+      "request": "#EAB308",
+      "palette": {
+        "id": "sci-fi-acid-yellow",
+        "label": "Reactor lime / Flight ink",
+        "primaryAnchors": [
+          "#5B7400"
+        ],
+        "secondaryAnchors": [
+          "#246210"
+        ],
+        "accentAnchors": [
+          "#952EBB"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#5B7400"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "Dark olive reactor surfaces carry lime identity and a violet counterpoint without changing warning semantics. Flight ink uses a deeper ink-weight primary with reactor lime reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-acid",
+      "request": "#65A30D",
+      "palette": {
+        "id": "sci-fi-acid-lime",
+        "label": "Reactor lime / Signal deck",
+        "primaryAnchors": [
+          "#87A900"
+        ],
+        "secondaryAnchors": [
+          "#398B21"
+        ],
+        "accentAnchors": [
+          "#C043EE"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#87A900"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method",
+        "figma-urban"
+      ],
+      "rationale": "Dark olive reactor surfaces carry lime identity and a violet counterpoint without changing warning semantics. Signal deck uses a middle-weight pigment primary with reactor lime reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-acid",
+      "request": "#16A34A",
+      "palette": {
+        "id": "sci-fi-acid-green",
+        "label": "Reactor lime / Telemetry light",
+        "primaryAnchors": [
+          "#B5E200"
+        ],
+        "secondaryAnchors": [
+          "#50B631"
+        ],
+        "accentAnchors": [
+          "#D97EFF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#B5E200"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "Dark olive reactor surfaces carry lime identity and a violet counterpoint without changing warning semantics. Telemetry light uses a lighter illuminated primary with reactor lime reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-cyan",
+      "request": "#0D9488",
+      "palette": {
+        "id": "sci-fi-cyan-teal",
+        "label": "Instrument cyan / Flight ink",
+        "primaryAnchors": [
+          "#007782"
+        ],
+        "secondaryAnchors": [
+          "#13519B"
+        ],
+        "accentAnchors": [
+          "#AC356A"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#007782"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard. Flight ink uses a deeper ink-weight primary with instrument cyan reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-cyan",
+      "request": "#0891B2",
+      "palette": {
+        "id": "sci-fi-cyan-cyan",
+        "label": "Instrument cyan / Instrument glass",
+        "primaryAnchors": [
+          "#00929F"
+        ],
+        "secondaryAnchors": [
+          "#1B62B9"
+        ],
+        "accentAnchors": [
+          "#C4407A"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00929F"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard. Instrument glass uses a deeper ink-weight primary with instrument cyan reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-cyan",
+      "request": "#2563EB",
+      "palette": {
+        "id": "sci-fi-cyan-blue",
+        "label": "Instrument cyan / Signal deck",
+        "primaryAnchors": [
+          "#00AEBE"
+        ],
+        "secondaryAnchors": [
+          "#2474D7"
+        ],
+        "accentAnchors": [
+          "#DD4B8A"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00AEBE"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method",
+        "figma-urban"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard. Signal deck uses a middle-weight pigment primary with instrument cyan reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-cyan",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "sci-fi-cyan-indigo",
+        "label": "Instrument cyan / Orbital glow",
+        "primaryAnchors": [
+          "#00CADD"
+        ],
+        "secondaryAnchors": [
+          "#2C86F6"
+        ],
+        "accentAnchors": [
+          "#F6569B"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00CADD"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard. Orbital glow uses a lighter illuminated primary with instrument cyan reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-cyan",
+      "request": "#9333EA",
+      "palette": {
+        "id": "sci-fi-cyan-purple",
+        "label": "Instrument cyan / Telemetry light",
+        "primaryAnchors": [
+          "#00E8FD"
+        ],
+        "secondaryAnchors": [
+          "#509CFF"
+        ],
+        "accentAnchors": [
+          "#FF74AC"
+        ],
+        "neutral": "#061D25",
+        "surfaces": {
+          "page": "#061D25",
+          "section": "#0B303E",
+          "raised": "#134252",
+          "banner": "#00E8FD"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neon",
+        "cinema-method"
+      ],
+      "rationale": "A blue-black instrument field, luminous cyan identity and pink signals separate this from a light product dashboard. Telemetry light uses a lighter illuminated primary with instrument cyan reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "sci-fi-orange",
+      "request": "#DB2777",
+      "palette": {
+        "id": "sci-fi-orange-pink",
+        "label": "Orbital orange / Telemetry light",
+        "primaryAnchors": [
+          "#FFBC9E"
+        ],
+        "secondaryAnchors": [
+          "#C98F00"
+        ],
+        "accentAnchors": [
+          "#31B8F6"
+        ],
+        "neutral": "#0A1528",
+        "surfaces": {
+          "page": "#0A1528",
+          "section": "#142742",
+          "raised": "#203855",
+          "banner": "#FFBC9E"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-urban",
+        "cinema-method"
+      ],
+      "rationale": "Deep orbital-blue surfaces frame strong orange identity with a distant cyan-blue signal. Telemetry light uses a lighter illuminated primary with orbital orange reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+.controls-workbench :focus-visible:not(.ds-field__control) {outline:3px solid var(--ds-colour-focus-ring);outline-offset:3px;}
+.controls-main {padding:var(--ds-spacing-surface-inset);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ds-spacing-section-gap);}
+.controls-edit {display:block;margin-block-start:var(--ds-spacing-control-gap);}
+.controls-workbench {background:var(--ds-colour-surface-page);color:var(--ds-colour-text-primary);}
+.controls-focus-toggle {display:flex;align-items:center;gap:var(--ds-spacing-caption-gap);margin-block-start:var(--ds-spacing-content-gap);min-block-size:2.75rem;}
+.controls-focus-toggle input {flex:none;accent-color:var(--ds-colour-text-link);}
+.controls-workbench[data-controls-focus="visible"] :is(a,button,input,[tabindex]):not(.ds-field__control):focus {outline:3px solid var(--ds-colour-focus-ring);outline-offset:3px;}
+.controls-workbench[data-controls-focus="visible"] :is(.ds-shell-region,.ds-shell-body):focus {outline-offset:-3px;}
+.controls-workbench[data-controls-focus="hidden"] :is(a,button,input,[tabindex]):not(.ds-field__control):focus {outline:none;}
+.controls-action-scope,.controls-type-scope,.controls-field-scope{display:contents;}
+.controls-inspection{margin-block-start:var(--ds-spacing-section-gap);}
+.controls-inspection summary,#controls-properties-panel summary{font-weight:650;cursor:pointer;min-block-size:24px;}
+.controls-inspection label:not(.ds-field__label):not(.ds-field__option-label),#controls-properties-panel label:not(.ds-field__label):not(.ds-field__option-label){display:grid;gap:var(--ds-spacing-caption-gap);margin-block:var(--ds-spacing-content-gap);}
+.controls-inspection :is(select,input[type=number]):not(.ds-field__control):not(.ds-simple-select__native):not(.ds-simple-select__search),#controls-properties-panel :is(select,input:not([type=range]),textarea):not(.ds-field__control):not(.ds-simple-select__native):not(.ds-simple-select__search){box-sizing:border-box;inline-size:100%;min-inline-size:0;min-block-size:2.75rem;padding:.5rem;font:inherit;border:1px solid var(--ds-colour-border-control);border-radius:var(--ds-surface-radius);background:var(--ds-colour-surface-raised);color:var(--ds-colour-text-primary);}
+.controls-inspection label.controls-check{display:flex;align-items:center;gap:var(--ds-spacing-caption-gap);}
+.controls-check input{flex:none;}
+.controls-inspection p,#controls-properties-panel p{overflow-wrap:anywhere;}
+#controls-properties-panel{display:flex;flex-direction:column;gap:var(--ds-spacing-content-gap);}
+#controls-properties-panel>p{margin-block:0;}
+#controls-properties-panel input[type=range]{inline-size:100%;}
+.controls-save-actions{display:flex;flex-wrap:wrap;gap:var(--ds-spacing-control-gap);}
+.controls-card .controls-edit{align-self:start;inline-size:auto;}
+.controls-workbench[data-controls-focus="visible"] :is(select,textarea):not(.ds-field__control):focus{outline:3px solid var(--ds-colour-focus-ring);outline-offset:3px;}
+.controls-workbench[data-controls-focus="hidden"] :is(select,textarea):not(.ds-field__control):focus{outline:none;}
+@media(max-width:58rem){.controls-main{padding:0;}}
+.controls-main>.foundation-viewport{min-block-size:32rem;}
+.controls-viewport-scope[data-controls-focus="hidden"] :is(a,button,input,select,textarea,[tabindex]):not(.ds-field__control):focus{outline:none;}
+.controls-viewport-scope[data-controls-focus="visible"] :is(a,button,input,select,textarea,[tabindex]):not(.ds-field__control):focus{outline:3px solid var(--ds-colour-focus-ring);outline-offset:3px;}
+.controls-viewport-page{min-block-size:100dvh;padding:var(--ds-spacing-surface-inset);background:var(--ds-colour-surface-page);color:var(--ds-colour-text-primary);display:flex;flex-direction:column;gap:var(--ds-spacing-section-gap);box-sizing:border-box;}
+.controls-states{margin-block-start:var(--ds-spacing-section-gap);}
+.controls-states summary{font-weight:650;cursor:pointer;min-block-size:24px;}
+.controls-state-label{margin:0 0 var(--ds-spacing-caption-gap);font-weight:650;}
+#controls-properties-panel label.controls-check{display:flex;align-items:center;gap:var(--ds-spacing-caption-gap);}
+#controls-properties-panel label.controls-check input{inline-size:auto;min-block-size:auto;flex:none;}

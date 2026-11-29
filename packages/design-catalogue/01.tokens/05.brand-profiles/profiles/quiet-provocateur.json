@@ -1,0 +1,51 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "quiet-provocateur",
+  "label": "Quiet Provocateur",
+  "spectra": {
+    "character": "disruptive",
+    "motivation": "emotional",
+    "expression": "minimalist",
+    "relationship": "authoritative"
+  },
+  "description": "Quiet Provocateur: challenger typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "space-grotesk-with-inter",
+      "label": "Space Grotesk / Inter",
+      "heading": "space-grotesk",
+      "body": "inter"
+    },
+    {
+      "id": "inter-with-lora",
+      "label": "Inter / Lora",
+      "heading": "inter",
+      "body": "lora"
+    }
+  ],
+  "defaultPreset": "dramatic",
+  "allowedPresets": [
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 400,
+  "allowedHeadingWeights": [
+    400,
+    500
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.7
+}

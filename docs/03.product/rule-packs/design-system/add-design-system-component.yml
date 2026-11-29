@@ -1,10 +1,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.architecture.rule-packs.add-design-system-component
-#   version: 1
+#   version: 3
 #   status: active
 #   created_on: "2026-06-22"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-11-27"
 #   layer: 03.product
 #   domain: architecture
 #   disciplines:
@@ -22,7 +22,7 @@
 #     path: .agentic/01.harness/workflows/change-harness.md
 id: pack.add-design-system-component
 title: Add or modify a design-system component
-version: 1
+version: 3
 status: active
 
 description: >
@@ -33,7 +33,7 @@ description: >
 task_type: add_design_system_component
 
 applies_when:
-  - "A task creates a new component under packages/design-system/components/**."
+  - "A task creates a new component under packages/design-system/07.components/**."
   - "A task changes a component public API, variant, size, state, accessibility behavior, token usage, visual behavior, docs, stories, or tests."
   - "A task adds supporting primitives, patterns, builder tokens, generated token artifacts, or application usage examples for a design-system component."
 
@@ -44,8 +44,12 @@ required_rulesets:
   - docs/06.shared/rules/concerns/ci-quality.yml
 
 required_checks:
+  - "Keep catalogue authoring in packages/design-catalogue, shared rendering in packages/design-system, and selected configuration under products/<id>/design; follow .agentic/03.product/design/workflows/implement-product-designs.md for composition changes."
+  - "Inject product configuration through product-owned public browser bootstraps; apps never import their product root or authoring tools."
+  - "Select checks by affected responsibility. App chrome changes do not require unchanged font/profile matrices; ownership and changed interactions still require focused proof."
   - "Confirm the component follows the chain: design label -> foundation tokens -> semantic tokens -> builder tokens -> primitive -> pattern -> component -> application usage."
-  - "Confirm design labels change visual values only, not component behavior or public API."
+  - "Confirm design labels retain stable APIs and business semantics; supported shared presentation policies follow .agentic/03.product/design/standards/capability-authoring.v1.md without making required accessibility behavior optional."
+  - "For new configurable building blocks and the migrated panel family, declare a family-grouped capability contract reusing owner validators, explicit variant eligibility and invariants; prove positive/negative boundaries through the existing surface/package checks. Do not imply legacy families are already migrated."
   - "Confirm foundation tokens are raw visual inputs and are not consumed directly by product components."
   - "Confirm semantic tokens express stable UI roles."
   - "Confirm builder tokens define component construction and are consumed through generated CSS variables."
@@ -99,7 +103,7 @@ agent_steps:
 must_not:
   - "Do not create a design-label-specific React component fork for a visual difference."
   - "Do not let builder tokens mutate React components at runtime."
-  - "Do not hardcode brand values in React components."
+  - "Follow mandatory component value ownership at .agentic/03.product/design/standards/capability-authoring.v1.md#mandatory-ownership-of-component-values; its scope includes all presentation values, not only brand values or React source."
   - "Do not make components import raw token JSON files to compute visual decisions."
   - "Do not put product behavior, routing, permissions, analytics, data fetching, domain objects, tenant-specific logic, or hardcoded product copy in the design-system component."
   - "Do not use divs or spans where native HTML elements provide required accessibility behavior."

@@ -1,0 +1,584 @@
+{
+  "version": "0.1.0",
+  "calibrationStatus": "unvalidated",
+  "meaningfulChroma": 0.02,
+  "meaningfulHuePolicy": "Palette uses .02 explicitly; existing .015 harmony/direction defaults remain unchanged.",
+  "intensityChroma": 0.25,
+  "areaFractions": [
+    0.6,
+    0.3,
+    0.1
+  ],
+  "feelingColourWeight": 0.35,
+  "feelingRelationshipWeight": 0.65,
+  "feelings": {
+    "business": {
+      "colour": [
+        {
+          "feature": "L",
+          "min": 0.28,
+          "max": 0.73,
+          "falloff": 0.28,
+          "weight": 2
+        },
+        {
+          "feature": "intensity",
+          "min": 0.06,
+          "max": 0.5,
+          "falloff": 0.35,
+          "weight": 3
+        },
+        {
+          "feature": "cool",
+          "min": 0.45,
+          "max": 1,
+          "falloff": 0.65,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "meanIntensity",
+          "min": 0.05,
+          "max": 0.4,
+          "falloff": 0.34,
+          "weight": 3
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.28,
+          "max": 0.78,
+          "falloff": 0.3,
+          "weight": 2
+        }
+      ]
+    },
+    "calm": {
+      "colour": [
+        {
+          "feature": "intensity",
+          "min": 0,
+          "max": 0.33,
+          "falloff": 0.37,
+          "weight": 4
+        },
+        {
+          "feature": "L",
+          "min": 0.54,
+          "max": 0.94,
+          "falloff": 0.35,
+          "weight": 2
+        },
+        {
+          "feature": "cool",
+          "min": 0.36,
+          "max": 1,
+          "falloff": 0.65,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "meanIntensity",
+          "min": 0,
+          "max": 0.35,
+          "falloff": 0.35,
+          "weight": 3
+        },
+        {
+          "feature": "hueSpread",
+          "min": 0,
+          "max": 0.25,
+          "falloff": 0.5,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.15,
+          "max": 0.6,
+          "falloff": 0.35,
+          "weight": 1
+        }
+      ]
+    },
+    "cute": {
+      "colour": [
+        {
+          "feature": "L",
+          "min": 0.72,
+          "max": 0.96,
+          "falloff": 0.3,
+          "weight": 3
+        },
+        {
+          "feature": "pastel",
+          "min": 0.55,
+          "max": 1,
+          "falloff": 0.55,
+          "weight": 3
+        },
+        {
+          "feature": "intensity",
+          "min": 0.13,
+          "max": 0.55,
+          "falloff": 0.35,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "meanL",
+          "min": 0.66,
+          "max": 0.92,
+          "falloff": 0.28,
+          "weight": 3
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.15,
+          "max": 0.48,
+          "falloff": 0.38,
+          "weight": 1
+        }
+      ]
+    },
+    "vintage": {
+      "colour": [
+        {
+          "feature": "earth",
+          "min": 0.45,
+          "max": 1,
+          "falloff": 0.56,
+          "weight": 2
+        },
+        {
+          "feature": "intensity",
+          "min": 0.1,
+          "max": 0.48,
+          "falloff": 0.3,
+          "weight": 3
+        },
+        {
+          "feature": "L",
+          "min": 0.3,
+          "max": 0.79,
+          "falloff": 0.3,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "meanIntensity",
+          "min": 0.1,
+          "max": 0.45,
+          "falloff": 0.33,
+          "weight": 3
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.25,
+          "max": 0.7,
+          "falloff": 0.32,
+          "weight": 1
+        }
+      ]
+    },
+    "sophisticated": {
+      "colour": [
+        {
+          "feature": "intensity",
+          "min": 0.05,
+          "max": 0.49,
+          "falloff": 0.43,
+          "weight": 3
+        },
+        {
+          "feature": "L",
+          "min": 0.18,
+          "max": 0.7,
+          "falloff": 0.32,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "meanIntensity",
+          "min": 0.03,
+          "max": 0.4,
+          "falloff": 0.35,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.45,
+          "max": 0.85,
+          "falloff": 0.32,
+          "weight": 3
+        },
+        {
+          "feature": "neutralPeak",
+          "min": 0.55,
+          "max": 1,
+          "falloff": 0.6,
+          "weight": 2
+        }
+      ]
+    },
+    "fancy": {
+      "colour": [
+        {
+          "feature": "jewel",
+          "min": 0.5,
+          "max": 1,
+          "falloff": 0.52,
+          "weight": 3
+        },
+        {
+          "feature": "L",
+          "min": 0.29,
+          "max": 0.72,
+          "falloff": 0.34,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "peakIntensity",
+          "min": 0.55,
+          "max": 1,
+          "falloff": 0.45,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.37,
+          "max": 0.84,
+          "falloff": 0.32,
+          "weight": 2
+        },
+        {
+          "feature": "chromaSpan",
+          "min": 0.35,
+          "max": 0.9,
+          "falloff": 0.35,
+          "weight": 1
+        }
+      ]
+    },
+    "playful": {
+      "colour": [
+        {
+          "feature": "intensity",
+          "min": 0.44,
+          "max": 1,
+          "falloff": 0.43,
+          "weight": 2
+        },
+        {
+          "feature": "L",
+          "min": 0.53,
+          "max": 0.92,
+          "falloff": 0.38,
+          "weight": 2
+        }
+      ],
+      "palette": [
+        {
+          "feature": "hueSpread",
+          "min": 0.3,
+          "max": 0.95,
+          "falloff": 0.45,
+          "weight": 2
+        },
+        {
+          "feature": "peakIntensity",
+          "min": 0.65,
+          "max": 1,
+          "falloff": 0.4,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.23,
+          "max": 0.75,
+          "falloff": 0.35,
+          "weight": 1
+        }
+      ]
+    },
+    "artistic": {
+      "colour": [
+        {
+          "feature": "intensity",
+          "min": 0.27,
+          "max": 0.88,
+          "falloff": 0.5,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "hueSpread",
+          "min": 0.29,
+          "max": 1,
+          "falloff": 0.45,
+          "weight": 2
+        },
+        {
+          "feature": "chromaSpan",
+          "min": 0.27,
+          "max": 0.93,
+          "falloff": 0.42,
+          "weight": 2
+        }
+      ]
+    },
+    "loud": {
+      "colour": [
+        {
+          "feature": "intensity",
+          "min": 0.7,
+          "max": 1,
+          "falloff": 0.44,
+          "weight": 4
+        },
+        {
+          "feature": "relativeChroma",
+          "min": 0.75,
+          "max": 1,
+          "falloff": 0.44,
+          "weight": 2
+        }
+      ],
+      "palette": [
+        {
+          "feature": "peakIntensity",
+          "min": 0.83,
+          "max": 1,
+          "falloff": 0.36,
+          "weight": 3
+        },
+        {
+          "feature": "hueSpread",
+          "min": 0.42,
+          "max": 1,
+          "falloff": 0.42,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.28,
+          "max": 0.94,
+          "falloff": 0.38,
+          "weight": 1
+        }
+      ]
+    },
+    "futuristic": {
+      "colour": [
+        {
+          "feature": "cool",
+          "min": 0.48,
+          "max": 1,
+          "falloff": 0.55,
+          "weight": 2
+        },
+        {
+          "feature": "relativeChroma",
+          "min": 0.65,
+          "max": 1,
+          "falloff": 0.5,
+          "weight": 1
+        }
+      ],
+      "palette": [
+        {
+          "feature": "peakIntensity",
+          "min": 0.67,
+          "max": 1,
+          "falloff": 0.4,
+          "weight": 2
+        },
+        {
+          "feature": "lightnessSpan",
+          "min": 0.46,
+          "max": 0.98,
+          "falloff": 0.4,
+          "weight": 2
+        },
+        {
+          "feature": "chromaSpan",
+          "min": 0.4,
+          "max": 1,
+          "falloff": 0.38,
+          "weight": 2
+        }
+      ]
+    }
+  },
+  "seasonal": {
+    "christmas": {
+      "variant": "US Christmas gift wrap",
+      "groups": [
+        [
+          "red"
+        ],
+        [
+          "green"
+        ]
+      ]
+    },
+    "diwali": {
+      "variant": "Diya lamplight",
+      "terms": [
+        {
+          "feature": "warmAccent",
+          "min": 0.62,
+          "max": 1,
+          "falloff": 0.52,
+          "weight": 2
+        },
+        {
+          "feature": "accentAboveDominant",
+          "min": 0.3,
+          "max": 0.88,
+          "falloff": 0.34,
+          "weight": 3
+        }
+      ]
+    },
+    "halloween": {
+      "variant": "American Halloween decorations",
+      "groups": [
+        [
+          "orange"
+        ],
+        [
+          "black"
+        ]
+      ]
+    },
+    "hanukkah": {
+      "variant": "US Hanukkah gift wrap",
+      "groups": [
+        [
+          "blue"
+        ],
+        [
+          "white"
+        ]
+      ]
+    },
+    "holi": {
+      "variant": "Coloured powders",
+      "terms": [
+        {
+          "feature": "hueSpread",
+          "min": 0.42,
+          "max": 1,
+          "falloff": 0.45,
+          "weight": 3
+        },
+        {
+          "feature": "meanIntensity",
+          "min": 0.48,
+          "max": 1,
+          "falloff": 0.4,
+          "weight": 2
+        }
+      ]
+    },
+    "kwanzaa": {
+      "variant": "Pan-African decoration",
+      "groups": [
+        [
+          "black"
+        ],
+        [
+          "red"
+        ],
+        [
+          "green"
+        ]
+      ]
+    },
+    "lunarNewYear": {
+      "variant": "Chinese hongbao with gold-coloured lettering",
+      "groups": [
+        [
+          "red"
+        ],
+        [
+          "yellow",
+          "orange"
+        ]
+      ]
+    },
+    "valentinesDay": {
+      "variant": "Historic paper Valentine",
+      "groups": [
+        [
+          "red",
+          "pink"
+        ],
+        [
+          "white"
+        ]
+      ]
+    }
+  },
+  "era": {
+    "defaultHuePolicy": "relative",
+    "fixedHueDirections": [
+      "mingPorcelain",
+      "babylonianGlazedBrick",
+      "greekRedFigure"
+    ],
+    "distanceSigma": 0.12
+  },
+  "generation": {
+    "engineVersion": "catalogue-palette-v1",
+    "prngVersion": "mulberry32-v1",
+    "dominants": 8,
+    "nearest": 12,
+    "widenedNearest": 24,
+    "maxTargetPairs": 12,
+    "scoreWindow": 0.12,
+    "temperature": 0.05,
+    "weights": {
+      "feeling": 0.45,
+      "era": 0.35,
+      "seasonal": 0.2
+    },
+    "eraCompanionSigma": 0.12,
+    "harmonyTypes": [
+      "analogous",
+      "triadic",
+      "splitComplementary",
+      "complementary",
+      "neutralAccent"
+    ],
+    "categoryAnchors": {
+      "red": "#D52E35",
+      "blue": "#2455B8",
+      "green": "#278338",
+      "pink": "#F6A1C2",
+      "purple": "#773EA0",
+      "orange": "#E96925",
+      "yellow": "#F2D039",
+      "brown": "#784B32",
+      "grey": "#888888",
+      "black": "#151515",
+      "white": "#F6F6F6"
+    },
+    "occasionCompanions": {
+      "diwali": ["#6D4331", "#FFE6A0"],
+      "holi": ["#DC287D", "#EBCB21"]
+    },
+    "neutralCompanions": [
+      "#F1EDE5",
+      "#31343A"
+    ],
+    "sparseBudget": "Retry once with 24 neighbours per role, same maximum 8 dominants and 12 pairs. Never relax category, distinctness, exclusions or contrast."
+  }
+}

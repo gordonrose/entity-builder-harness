@@ -1,0 +1,4 @@
+@layer ds-tokens, ds-base, ds-layout, ds-typography;
+@import "@kanbien/design-system/styles.css";
+@import "./01.tokens/generated/font-faces.css";
+@import "./01.tokens/generated/tokens.css" layer(ds-tokens);

@@ -2,10 +2,10 @@
 // agentic-artifact:
 //   schema: agentic-artifact/v3
 //   id: repo.diagnostics.export-catalogs
-//   version: 6
+//   version: 7
 //   status: active
 //   created_on: "2026-10-27"
-//   updated_on: "2026-11-15"
+//   updated_on: "2026-11-28"
 //   layer: 06.shared
 //   domain: diagnostics
 //   disciplines: [architecture, security, sre]
@@ -40,11 +40,14 @@ writeRuntimePackages(runtimePlan, {}, { deferJsonAssets: true });
 const require = createRequire(join(compiled, "diagnostic-export.cjs"));
 const { diagnosticRelatedRecordLimit, validDiagnosticDefinition } = require(join(compiled, "packages/core/src/diagnostics/index.js"));
 const selections = [
+  ["apps/design-system-authoring", "apps/design-system-authoring/src/index.js", "designAuthoringDiagnosticCatalog", "diagnostics.v1.json", undefined, "features/design-authoring/contract"],
+  ["platform/designs", "platform/designs/src/index.js", "platformDesignDiagnosticCatalog", "diagnostics.v1.json", undefined, "src/contract"],
   ["platform/persistence/src/leasing", "platform/persistence/src/leasing/index.js", "persistenceLeasingDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["platform/workers/src/configuration", "platform/workers/src/configuration/index.js", "workerRetryConfigurationDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["packages/core", "packages/core/src/diagnostic-catalog.js", "coreDiagnosticCatalog"],
   ["packages/core/src/config", "packages/core/src/config/index.js", "coreConfigDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["platform/contracts", "platform/contracts/src/registration-diagnostics.js", "platformContractDiagnosticCatalog"],
+  ["platform/contracts/src/frontend-performance", "platform/contracts/src/frontend-performance/diagnostics.js", "frontendPerformanceDiagnosticCatalog", "diagnostics.v1.json", undefined, "."],
   ["platform/config", "platform/config/src/diagnostics.js", "platformConfigDiagnosticCatalog"],
   ["platform/observability", "platform/observability/src/configuration.js", "platformObservabilityDiagnosticCatalog"],
   ["platform/health", "platform/health/src/diagnostics.js", "platformHealthDiagnosticCatalog"],

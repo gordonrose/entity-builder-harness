@@ -4,7 +4,7 @@
 //   version: 1
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-15"
+//   updated_on: "2026-11-21"
 //   layer: 06.shared
 //   domain: build.declarations
 //   disciplines: [architecture, security]
@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, test } from "node:test";
-import { deriveWorkspaceInputs, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "./declarations.mjs";
+import { deriveWorkspaceInputs, observeWorkspaceDependencies, loadWorkspaceGraph, selectWorkspaceProject, WorkspaceDeclarationError } from "./declarations.mjs";
 
 const temporary = [];
 afterEach(() => { for (const path of temporary.splice(0)) rmSync(path, { recursive: true, force: true }); });
@@ -179,6 +179,50 @@ test("unsupported dependency kinds and malformed dependency contents fail closed
   rejects(() => derive(root), "workspace-dependency-kind-unsupported");
   change(root, "apps/ledger", { optionalDependencies: {}, peerDependencies: { x: "1" } });
   rejects(() => derive(root), "workspace-dependency-kind-unsupported");
+});
+
+test("observation binds browser dependency declarations without approving compiler or payload exports", () => {
+  const root = fixture();
+  change(root, "packages/values", {
+    exports: { ".": { types: "./dist/index.d.ts", default: "./dist/index.js" }, "./styles.css": "./styles.css" },
+    peerDependencies: { "external-view": "^2.0.0" },
+  });
+  const observe = () => observeWorkspaceDependencies(loadWorkspaceGraph(root), { roots: ["@sample/ledger"] });
+  const result = observe();
+  assert.deepEqual(result.packageNames, ["@sample/ledger", "@sample/values"]);
+  assert.deepEqual(result.externalDependencies, ["external-driver", "external-view"]);
+  assert.deepEqual(result.manifestPaths, ["apps/ledger/package.json", "package.json", "packages/values/package.json"]);
+  assert.deepEqual(Object.keys(result).sort(), ["externalDependencies", "manifestPaths", "packageNames"]);
+  assert(!result.packageNames.includes("@sample/test-kit"));
+  rejects(() => derive(root), "workspace-dependency-kind-unsupported");
+  change(root, "packages/values", { peerDependencies: {} });
+  rejects(() => derive(root), "workspace-export-target-unsupported");
+  assert.deepEqual(observe().externalDependencies, ["external-driver"]);
+  const development = observeWorkspaceDependencies(loadWorkspaceGraph(root),
+    { roots: ["@sample/ledger"], includeRootDevDependencies: true });
+  assert(development.packageNames.includes("@sample/test-kit"));
+  assert(!development.packageNames.includes("@sample/transitive-test"));
+});
+
+test("observation still rejects optional peers, workspace peers and malformed dependency selections", () => {
+  const root = fixture();
+  const observe = () => observeWorkspaceDependencies(loadWorkspaceGraph(root), { roots: ["@sample/ledger"] });
+  for (const [fields, code] of [
+    [{ peerDependencies: null }, "workspace-dependency-kind-unsupported"],
+    [{ peerDependencies: { "external-view": 1 } }, "workspace-dependencies-invalid"],
+    [{ peerDependencies: { "PRIVATE_CANARY/unsafe": "1" } }, "workspace-dependencies-invalid"],
+    [{ peerDependencies: { "@sample/test-kit": "0.0.0" } }, "workspace-dependency-kind-unsupported"],
+    [{ peerDependencies: { "external-view": "workspace:*" } }, "workspace-dependency-unresolved"],
+    [{ peerDependencies: {}, peerDependenciesMeta: { "external-view": { optional: true } } }, "workspace-dependency-kind-unsupported"],
+    [{ peerDependencies: {}, peerDependenciesMeta: {}, optionalDependencies: { "external-view": "1" } }, "workspace-dependency-kind-unsupported"],
+  ]) {
+    change(root, "packages/values", { peerDependencies: {}, peerDependenciesMeta: {}, optionalDependencies: {}, ...fields });
+    rejects(observe, code);
+  }
+  rejects(() => observeWorkspaceDependencies(loadWorkspaceGraph(root), null), "workspace-selection-invalid");
+  rejects(() => deriveWorkspaceInputs(loadWorkspaceGraph(root), null), "workspace-selection-invalid");
+  rejects(() => observeWorkspaceDependencies(loadWorkspaceGraph(root), { roots: ["@sample/ledger"], allowedPackages: ["@sample/ledger"] }),
+    "workspace-dependency-not-approved");
 });
 
 test("duplicate names, malformed JSON and unsupported root globs retain finite diagnostics", () => {

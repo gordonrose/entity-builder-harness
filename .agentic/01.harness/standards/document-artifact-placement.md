@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: harness.standards.document-artifact-placement
-version: 3
+version: 5
 status: active
 created_on: "2026-08-31"
-updated_on: "2026-11-04"
+updated_on: "2026-11-29"
 layer: 01.harness
 domain: governance
 disciplines:
@@ -44,7 +44,8 @@ instead of extending retired prototype corpus locations.
 Place every new document artifact in the narrowest owner layer that governs or
 retrieves it.
 
-Governance artifacts belong under `.agentic/<owner-layer>/`. Human-readable
+Reusable governance artifacts belong under `.agentic/<owner-layer>/`. Chat-created
+plans use the session location below while retaining their domain owner. Human-readable
 corpus material belongs under `docs/<owner-layer>/` when that numbered corpus
 root exists. If the target root does not exist, create it through a governed
 slice before adding ordinary content there.
@@ -75,8 +76,8 @@ workflow, standard, migration plan, or ADR.
 | Artifact type | Default location |
 | --- | --- |
 | Workflow, standard, checklist, policy, schema, template, agent, gate, hook, or eval | `.agentic/<owner-layer>/` |
-| Migration plan | `.agentic/<owner-layer>/plans/migration/` |
-| Implementation plan that governs future product, harness, or deploy work | `.agentic/<owner-layer>/plans/implementation/` |
+| Chat-created implementation or migration plan | `<recorded-session-directory>/plans/<goal>/` |
+| Implementation or migration plan maintained independently of a chat | Existing owning layer's `plans/implementation/` or `plans/migration/` location |
 | ADR | `docs/<owner-layer>/adrs/` when it is corpus history; `.agentic/<owner-layer>/adrs/` only when a workflow explicitly owns agentic process decisions there |
 | Source material | `docs/<owner-layer>/source-material/` |
 | Durable requirements and quality expectations | An existing `standard` under `.agentic/<owner-layer>/standards/`. |
@@ -93,6 +94,33 @@ guides explain and link to their owning standards; they do not own a second
 requirements body. Legacy rulesets and rule packs remain migration debt, not
 permission to add new governance under `docs/`. This does not automatically
 authorize migrating all existing documents.
+
+## Chat Plan Placement
+
+Resolve the conversation's recorded `commitLogs/.../README.md` first. Do not
+choose a new session from the current date, tool working directory or branch name.
+For a plan requiring its own files, use:
+
+```text
+<recorded-session-directory>/plans/<goal>/README.md
+```
+
+Keep the implementation steps, evidence and proposed follow-ups in that goal
+folder. A small change may remain a short entry in the session record.
+
+Link the plan from the session README, which remains the source of truth for
+chat lifecycle, branch, worktree and commit history. Child plan READMEs are not
+new sessions. Before storing durable plans here, add `retain: yes` to the session
+README for the existing [chat-log cleanup policy](../../00.chat/workflows/chat-cleanup.md).
+
+The plan keeps its actual owning layer and artifact identity in metadata. Active
+instructions do not become historical evidence merely because they are beneath
+`commitLogs/`. Keep reusable rules and templates in their governance owners and
+link them rather than copying them into every plan.
+
+An approved relocation updates current incoming links, relative links and metadata
+paths together. Keep one canonical copy; preserve dated history rather than
+rewriting it. Do not move unrelated plans or infer authority to commit the move.
 
 ## Migration-Period Rules
 

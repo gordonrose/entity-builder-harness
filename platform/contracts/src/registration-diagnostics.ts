@@ -1,5 +1,6 @@
 import { createDiagnosticRecord, defineDiagnostic, type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import type { PlatformContractError, PlatformRegistrationKind } from "./errors";
+import { frontendPerformanceDiagnosticCatalog } from "./frontend-performance/diagnostics";
 
 export const platformContractDiagnosticFields = ["validator.validate", "validator.explain", "resourceAuthorization.permission", "resourceAuthorization.resolve", "handler.handle", "auth.kind", "auth.permissions", "observability.kind", "observability.profile", "observability.reason", "observability.justification", "nfrObjectives.nfrClass", "nfrObjectives.measurement", "declaration", "name", "permission", "method", "path", "auth", "observability", "tenant", "resourceAuthorization", "validator", "handler", "messageType", "capability", "action", "signals", "logFieldNames", "metricDimensionFieldNames", "traceAttributeNames", "nfrObjectives", "owner", "definitions", "identity"] as const;
 export const platformContractDiagnosticConditions = ["path-not-absolute", "path-whitespace", "path-url-scheme", "object-required", "string-required", "invalid-format", "unsupported", "reserved-path", "public-controls", "public-permissions", "permissions-array-required", "function-required", "profile-name-invalid", "opt-out-reason-invalid", "justification-string-required", "justification-empty", "justification-too-long", "array-required", "array-empty", "member-invalid", "duplicate-member", "nfr-class-invalid", "measurement-invalid", "measurement-incompatible", "signal-required", "namespace-mismatch", "duplicate-name", "duplicate-route-key", "duplicate-message-type", "duplicate-permission", "duplicate-owner", "duplicate-identity", "undeclared-permission", "undeclared-profile", "plain-object-required", "exact-fields-required", "data-fields-required", "owner-too-long", "definitions-too-many", "plain-array-required", "dense-array-required", "definition-invalid", "ownership-mismatch", "inspection-threw", "declaration-rejected"] as const;
@@ -71,7 +72,7 @@ export function platformOperationalBoundaryDiagnosticRecord(detail: Omit<Platfor
   if (!record.ok) throw new TypeError("PLATFORM_CONTRACT_DIAGNOSTIC_INVALID");
   return record.value;
 }
-export const platformContractDiagnosticCatalog = Object.freeze({ owner: "platform-contracts", definitions: Object.freeze([platformContractRegistrationDiagnosticDefinition, platformContractClassificationDiagnosticDefinition, platformOperationalEventDiagnosticDefinition, platformOperationalBoundaryDiagnosticDefinition]) });
+export const platformContractDiagnosticCatalog = Object.freeze({ owner: "platform-contracts", definitions: Object.freeze([platformContractRegistrationDiagnosticDefinition, platformContractClassificationDiagnosticDefinition, platformOperationalEventDiagnosticDefinition, platformOperationalBoundaryDiagnosticDefinition, ...frontendPerformanceDiagnosticCatalog.definitions]) });
 
 /** Only observations made by the existing predicate belong here; never caller values. */
 export function platformContractDiagnosticRecord(registration: PlatformRegistrationKind | "identifier", field: PlatformContractDiagnosticField,

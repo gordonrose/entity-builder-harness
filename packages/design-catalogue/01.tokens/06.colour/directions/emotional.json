@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "emotional",
+  "defaultFamily": "emotional-rose",
+  "families": [
+    {
+      "palette": {
+        "id": "emotional-rose",
+        "label": "Warm rose narrative",
+        "primaryAnchors": [
+          "#B2386C"
+        ],
+        "secondaryAnchors": [
+          "#AE4050"
+        ],
+        "accentAnchors": [
+          "#557A50"
+        ],
+        "neutral": "#F9DFE9",
+        "surfaces": {
+          "page": "#F9DFE9",
+          "section": "#ECC1D4",
+          "raised": "#FFF5F9",
+          "banner": "#B2386C"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Broad rose surfaces establish atmosphere rather than leaving pink in a tiny badge; garden green supplies relief."
+    },
+    {
+      "palette": {
+        "id": "emotional-terracotta",
+        "label": "Terracotta warmth",
+        "primaryAnchors": [
+          "#C45F3D"
+        ],
+        "secondaryAnchors": [
+          "#BD813A"
+        ],
+        "accentAnchors": [
+          "#516E9D"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#C45F3D"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character."
+    },
+    {
+      "palette": {
+        "id": "emotional-plum",
+        "label": "Plum and honey",
+        "primaryAnchors": [
+          "#76406F"
+        ],
+        "secondaryAnchors": [
+          "#8C4378"
+        ],
+        "accentAnchors": [
+          "#B38D3D"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#76406F"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Soft plum surfaces support deeper purple identity with a honey-coloured invitation."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "emotional-terracotta",
+      "request": "#DC2626",
+      "palette": {
+        "id": "emotional-terracotta-red",
+        "label": "Terracotta warmth / Velvet ink",
+        "primaryAnchors": [
+          "#81361C"
+        ],
+        "secondaryAnchors": [
+          "#73470B"
+        ],
+        "accentAnchors": [
+          "#3D68AD"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#81361C"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Velvet ink uses a deeper ink-weight primary with terracotta warmth reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#EA580C",
+      "palette": {
+        "id": "emotional-terracotta-orange",
+        "label": "Terracotta warmth / Clay pigment",
+        "primaryAnchors": [
+          "#964226"
+        ],
+        "secondaryAnchors": [
+          "#825211"
+        ],
+        "accentAnchors": [
+          "#4873B9"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#964226"
+        },
+        "lightness": [
+          0.99,
+          0.906667,
+          0.823333,
+          0.74,
+          0.656667,
+          0.573333,
+          0.49,
+          0.3975,
+          0.305,
+          0.2125,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.136667,
+        "shadowChroma": 0.391667
+      },
+      "references": [
+        "figma-retro",
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Clay pigment uses a deeper ink-weight primary with terracotta warmth reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#D97706",
+      "palette": {
+        "id": "emotional-terracotta-amber",
+        "label": "Terracotta warmth / Rich glaze",
+        "primaryAnchors": [
+          "#AB5030"
+        ],
+        "secondaryAnchors": [
+          "#925C16"
+        ],
+        "accentAnchors": [
+          "#527EC5"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#AB5030"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-retro",
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Rich glaze uses a deeper ink-weight primary with terracotta warmth reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#EAB308",
+      "palette": {
+        "id": "emotional-terracotta-yellow",
+        "label": "Terracotta warmth / Storybook wash",
+        "primaryAnchors": [
+          "#C25D3B"
+        ],
+        "secondaryAnchors": [
+          "#A1671B"
+        ],
+        "accentAnchors": [
+          "#5D89D1"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#C25D3B"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Storybook wash uses a middle-weight pigment primary with terracotta warmth reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#65A30D",
+      "palette": {
+        "id": "emotional-terracotta-lime",
+        "label": "Terracotta warmth / Petal paper",
+        "primaryAnchors": [
+          "#D96B46"
+        ],
+        "secondaryAnchors": [
+          "#B17220"
+        ],
+        "accentAnchors": [
+          "#6794DD"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#D96B46"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-retro",
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Petal paper uses a lighter illuminated primary with terracotta warmth reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#16A34A",
+      "palette": {
+        "id": "emotional-terracotta-green",
+        "label": "Terracotta warmth / Warm veil",
+        "primaryAnchors": [
+          "#F07951"
+        ],
+        "secondaryAnchors": [
+          "#C27E25"
+        ],
+        "accentAnchors": [
+          "#72A0EA"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#F07951"
+        },
+        "lightness": [
+          0.99,
+          0.94,
+          0.89,
+          0.84,
+          0.79,
+          0.74,
+          0.69,
+          0.5475,
+          0.405,
+          0.2625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.203333,
+        "shadowChroma": 0.558333
+      },
+      "references": [
+        "figma-retro",
+        "figma-romantic"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Warm veil uses a lighter illuminated primary with terracotta warmth reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-terracotta",
+      "request": "#0D9488",
+      "palette": {
+        "id": "emotional-terracotta-teal",
+        "label": "Terracotta warmth / Soft bloom",
+        "primaryAnchors": [
+          "#FF8D67"
+        ],
+        "secondaryAnchors": [
+          "#D2892A"
+        ],
+        "accentAnchors": [
+          "#7DABF6"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#FF8D67"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Peach surfaces and terracotta identity give the reading field a warm narrative character. Soft bloom uses a lighter illuminated primary with terracotta warmth reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-plum",
+      "request": "#0891B2",
+      "palette": {
+        "id": "emotional-plum-cyan",
+        "label": "Plum and honey / Velvet ink",
+        "primaryAnchors": [
+          "#693F63"
+        ],
+        "secondaryAnchors": [
+          "#743C64"
+        ],
+        "accentAnchors": [
+          "#866200"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#693F63"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Soft plum surfaces support deeper purple identity with a honey-coloured invitation. Velvet ink uses a deeper ink-weight primary with plum and honey reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-plum",
+      "request": "#2563EB",
+      "palette": {
+        "id": "emotional-plum-blue",
+        "label": "Plum and honey / Rich glaze",
+        "primaryAnchors": [
+          "#8E5A87"
+        ],
+        "secondaryAnchors": [
+          "#934E7F"
+        ],
+        "accentAnchors": [
+          "#A07708"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#8E5A87"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Soft plum surfaces support deeper purple identity with a honey-coloured invitation. Rich glaze uses a deeper ink-weight primary with plum and honey reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-plum",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "emotional-plum-indigo",
+        "label": "Plum and honey / Petal paper",
+        "primaryAnchors": [
+          "#B576AC"
+        ],
+        "secondaryAnchors": [
+          "#B3619C"
+        ],
+        "accentAnchors": [
+          "#B78D2E"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#B576AC"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-romantic",
+        "figma-retro"
+      ],
+      "rationale": "Soft plum surfaces support deeper purple identity with a honey-coloured invitation. Petal paper uses a lighter illuminated primary with plum and honey reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-plum",
+      "request": "#9333EA",
+      "palette": {
+        "id": "emotional-plum-purple",
+        "label": "Plum and honey / Soft bloom",
+        "primaryAnchors": [
+          "#DD94D3"
+        ],
+        "secondaryAnchors": [
+          "#D475B9"
+        ],
+        "accentAnchors": [
+          "#D0A343"
+        ],
+        "neutral": "#EDE1F0",
+        "surfaces": {
+          "page": "#EDE1F0",
+          "section": "#DCC8E1",
+          "raised": "#FAF5FC",
+          "banner": "#DD94D3"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Soft plum surfaces support deeper purple identity with a honey-coloured invitation. Soft bloom uses a lighter illuminated primary with plum and honey reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "emotional-rose",
+      "request": "#DB2777",
+      "palette": {
+        "id": "emotional-rose-pink",
+        "label": "Warm rose narrative / Storybook wash",
+        "primaryAnchors": [
+          "#C74C7E"
+        ],
+        "secondaryAnchors": [
+          "#BB4C5A"
+        ],
+        "accentAnchors": [
+          "#5D9B55"
+        ],
+        "neutral": "#F9DFE9",
+        "surfaces": {
+          "page": "#F9DFE9",
+          "section": "#ECC1D4",
+          "raised": "#FFF5F9",
+          "banner": "#C74C7E"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Broad rose surfaces establish atmosphere rather than leaving pink in a tiny badge; garden green supplies relief. Storybook wash uses a middle-weight pigment primary with warm rose narrative reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

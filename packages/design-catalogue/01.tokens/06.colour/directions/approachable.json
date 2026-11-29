@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "approachable",
+  "defaultFamily": "approachable-sage",
+  "families": [
+    {
+      "palette": {
+        "id": "approachable-sage",
+        "label": "Friendly sage",
+        "primaryAnchors": [
+          "#4E805E"
+        ],
+        "secondaryAnchors": [
+          "#508C8A"
+        ],
+        "accentAnchors": [
+          "#BA704C"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#4E805E"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent."
+    },
+    {
+      "palette": {
+        "id": "approachable-sunny",
+        "label": "Sunny welcome",
+        "primaryAnchors": [
+          "#D6A622"
+        ],
+        "secondaryAnchors": [
+          "#C17A2A"
+        ],
+        "accentAnchors": [
+          "#6262A9"
+        ],
+        "neutral": "#FFF1C2",
+        "surfaces": {
+          "page": "#FFF1C2",
+          "section": "#F5D88F",
+          "raised": "#FFFBEA",
+          "banner": "#D6A622"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Butter-coloured fields and a sunny yellow identity invite attention without a neon treatment."
+    },
+    {
+      "palette": {
+        "id": "approachable-coral",
+        "label": "Coral invitation",
+        "primaryAnchors": [
+          "#D46E58"
+        ],
+        "secondaryAnchors": [
+          "#C44E68"
+        ],
+        "accentAnchors": [
+          "#3D8D91"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#D46E58"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "approachable-coral",
+      "request": "#DC2626",
+      "palette": {
+        "id": "approachable-coral-red",
+        "label": "Coral invitation / Garden ink",
+        "primaryAnchors": [
+          "#934737"
+        ],
+        "secondaryAnchors": [
+          "#882F44"
+        ],
+        "accentAnchors": [
+          "#00787D"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#934737"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Garden ink uses a deeper ink-weight primary with coral invitation reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-coral",
+      "request": "#EA580C",
+      "palette": {
+        "id": "approachable-coral-orange",
+        "label": "Coral invitation / Painted bench",
+        "primaryAnchors": [
+          "#AD5744"
+        ],
+        "secondaryAnchors": [
+          "#9C3950"
+        ],
+        "accentAnchors": [
+          "#00868C"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#AD5744"
+        },
+        "lightness": [
+          0.99,
+          0.908333,
+          0.826667,
+          0.745,
+          0.663333,
+          0.581667,
+          0.5,
+          0.405,
+          0.31,
+          0.215,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.14,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-playful",
+        "figma-nature"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Painted bench uses a deeper ink-weight primary with coral invitation reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-coral",
+      "request": "#D97706",
+      "palette": {
+        "id": "approachable-coral-amber",
+        "label": "Coral invitation / Soft enamel",
+        "primaryAnchors": [
+          "#C86752"
+        ],
+        "secondaryAnchors": [
+          "#B2425C"
+        ],
+        "accentAnchors": [
+          "#00959B"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#C86752"
+        },
+        "lightness": [
+          0.99,
+          0.918333,
+          0.846667,
+          0.775,
+          0.703333,
+          0.631667,
+          0.56,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.16,
+        "shadowChroma": 0.45
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Soft enamel uses a middle-weight pigment primary with coral invitation reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sunny",
+      "request": "#EAB308",
+      "palette": {
+        "id": "approachable-sunny-yellow",
+        "label": "Sunny welcome / Friendly block",
+        "primaryAnchors": [
+          "#B58A00"
+        ],
+        "secondaryAnchors": [
+          "#A86301"
+        ],
+        "accentAnchors": [
+          "#7E7FD0"
+        ],
+        "neutral": "#FFF1C2",
+        "surfaces": {
+          "page": "#FFF1C2",
+          "section": "#F5D88F",
+          "raised": "#FFFBEA",
+          "banner": "#B58A00"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Butter-coloured fields and a sunny yellow identity invite attention without a neon treatment. Friendly block uses a middle-weight pigment primary with sunny welcome reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sage",
+      "request": "#65A30D",
+      "palette": {
+        "id": "approachable-sage-lime",
+        "label": "Friendly sage / Garden ink",
+        "primaryAnchors": [
+          "#446B50"
+        ],
+        "secondaryAnchors": [
+          "#1B5E5C"
+        ],
+        "accentAnchors": [
+          "#9F4F25"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#446B50"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent. Garden ink uses a deeper ink-weight primary with friendly sage reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sage",
+      "request": "#16A34A",
+      "palette": {
+        "id": "approachable-sage-green",
+        "label": "Friendly sage / Soft enamel",
+        "primaryAnchors": [
+          "#588465"
+        ],
+        "secondaryAnchors": [
+          "#30706E"
+        ],
+        "accentAnchors": [
+          "#B15F36"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#588465"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-nature",
+        "figma-playful"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent. Soft enamel uses a deeper ink-weight primary with friendly sage reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sage",
+      "request": "#0D9488",
+      "palette": {
+        "id": "approachable-sage-teal",
+        "label": "Friendly sage / Friendly block",
+        "primaryAnchors": [
+          "#6C9F7B"
+        ],
+        "secondaryAnchors": [
+          "#438280"
+        ],
+        "accentAnchors": [
+          "#C47047"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#6C9F7B"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature",
+        "figma-playful"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent. Friendly block uses a middle-weight pigment primary with friendly sage reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sage",
+      "request": "#0891B2",
+      "palette": {
+        "id": "approachable-sage-cyan",
+        "label": "Friendly sage / Fresh wash",
+        "primaryAnchors": [
+          "#80BA92"
+        ],
+        "secondaryAnchors": [
+          "#529694"
+        ],
+        "accentAnchors": [
+          "#D68157"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#80BA92"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent. Fresh wash uses a lighter illuminated primary with friendly sage reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-sage",
+      "request": "#2563EB",
+      "palette": {
+        "id": "approachable-sage-blue",
+        "label": "Friendly sage / Welcome light",
+        "primaryAnchors": [
+          "#95D6A9"
+        ],
+        "secondaryAnchors": [
+          "#5FAAA8"
+        ],
+        "accentAnchors": [
+          "#EA9166"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#95D6A9"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature",
+        "figma-playful"
+      ],
+      "rationale": "Soft green reading surfaces make sage feel conversational, with a warm clay accent. Welcome light uses a lighter illuminated primary with friendly sage reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-coral",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "approachable-coral-indigo",
+        "label": "Coral invitation / Sunny paper",
+        "primaryAnchors": [
+          "#E37760"
+        ],
+        "secondaryAnchors": [
+          "#C84D68"
+        ],
+        "accentAnchors": [
+          "#00A4AA"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#E37760"
+        },
+        "lightness": [
+          0.99,
+          0.928333,
+          0.866667,
+          0.805,
+          0.743333,
+          0.681667,
+          0.62,
+          0.495,
+          0.37,
+          0.245,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.18,
+        "shadowChroma": 0.5
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Sunny paper uses a middle-weight pigment primary with coral invitation reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-coral",
+      "request": "#9333EA",
+      "palette": {
+        "id": "approachable-coral-purple",
+        "label": "Coral invitation / Fresh wash",
+        "primaryAnchors": [
+          "#FF896F"
+        ],
+        "secondaryAnchors": [
+          "#DE5775"
+        ],
+        "accentAnchors": [
+          "#00B3BA"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#FF896F"
+        },
+        "lightness": [
+          0.99,
+          0.938333,
+          0.886667,
+          0.835,
+          0.783333,
+          0.731667,
+          0.68,
+          0.54,
+          0.4,
+          0.26,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.2,
+        "shadowChroma": 0.55
+      },
+      "references": [
+        "figma-playful",
+        "figma-nature"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Fresh wash uses a lighter illuminated primary with coral invitation reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "approachable-coral",
+      "request": "#DB2777",
+      "palette": {
+        "id": "approachable-coral-pink",
+        "label": "Coral invitation / Welcome light",
+        "primaryAnchors": [
+          "#FFAC99"
+        ],
+        "secondaryAnchors": [
+          "#F56182"
+        ],
+        "accentAnchors": [
+          "#24C1C8"
+        ],
+        "neutral": "#FAE4D5",
+        "surfaces": {
+          "page": "#FAE4D5",
+          "section": "#EFC6AC",
+          "raised": "#FFF7EF",
+          "banner": "#FFAC99"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-playful"
+      ],
+      "rationale": "Peach surfaces and coral identity provide warmth, balanced by an accepted teal accent. Welcome light uses a lighter illuminated primary with coral invitation reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

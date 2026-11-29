@@ -1,0 +1,34 @@
+@layer ds-base, ds-layout, ds-typography, ds-composition, ds-actions;
+@import "./03.foundations/base.css" layer(ds-base);
+@import "./03.foundations/surfaces.css" layer(ds-composition);
+@import "./05.primitives/Surface/TooltipSurface.css" layer(ds-composition);
+@import "./07.components/Tooltip/Tooltip.css" layer(ds-composition);
+@import "./03.foundations/surface-interactions.css" layer(ds-composition);
+@import "./06.patterns/PanelHeader/PanelHeader.css" layer(ds-composition);
+@import "./06.patterns/SidePanel/SidePanel.css" layer(ds-composition);
+@import "./06.patterns/SideMenuPanel/SideMenuPanel.css" layer(ds-composition);
+@import "./06.patterns/Menu/MenuSurface.css" layer(ds-composition);
+@import "./06.patterns/BarLayout/BarLayout.css" layer(ds-composition);
+@import "./06.patterns/NavigationSurface/NavigationSurface.css" layer(ds-composition);
+@import "./07.components/TopNav/TopNav.css" layer(ds-composition);
+@import "./07.components/Dialog/Dialog.css" layer(ds-composition);
+@import "./03.foundations/colour.css" layer(ds-base);
+@import "./03.foundations/shadows.css" layer(ds-base);
+@import "./07.components/PageContainer/PageContainer.css" layer(ds-layout);
+@import "./05.primitives/Grid/Grid.css" layer(ds-layout);
+@import "./03.foundations/layout-primitives.css" layer(ds-layout);
+@import "./06.patterns/layout/compositions.css" layer(ds-layout);
+@import "./06.patterns/layout/region-sizing.css" layer(ds-layout);
+@import "./06.patterns/typography/typography.css" layer(ds-typography);
+@import "./06.patterns/ApplicationShell/ApplicationShell.css" layer(ds-layout);
+@import "./06.patterns/layout/SpaceAllocation/SpaceAllocation.css" layer(ds-composition);
+
+@import "./06.patterns/PageLayout/PageLayout.css" layer(ds-layout);
+
+@import "./06.patterns/PageLayout/StoryComposition.css" layer(ds-composition);
+@import "./06.patterns/actions/actions.css" layer(ds-actions);
+@import "./06.patterns/fields/fields.css" layer(ds-actions);
+@import "./06.patterns/fields/constructions.css" layer(ds-actions);
+@import "./06.patterns/fields/text-field.css" layer(ds-actions);
+@import './06.patterns/overlays/MenuOverlay.css' layer(ds-actions);
+@import './06.patterns/fields/control-sizing.css' layer(ds-actions);

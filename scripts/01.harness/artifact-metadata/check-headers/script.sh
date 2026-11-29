@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: harness.script.artifact-metadata.check-headers
-#   version: 4
+#   version: 5
 #   status: active
 #   created_on: "2026-06-24"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-29"
 #   layer: 01.harness
 #   domain: metadata
 #   disciplines:
@@ -176,6 +176,7 @@ def load_taxonomy() -> dict[str, Any]:
                 "commits",
                 "branches",
                 "worktrees",
+                "loopback-network",
                 "network",
                 "aws-mutation",
                 "destructive",

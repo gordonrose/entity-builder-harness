@@ -4,7 +4,7 @@ id: product.standard.public-module-structure
 version: 11
 status: active
 created_on: "2026-11-01"
-updated_on: "2026-11-15"
+updated_on: "2026-11-22"
 layer: 03.product
 domain: architecture
 disciplines: [architecture, agentic]
@@ -249,6 +249,9 @@ may add their own dependencies through `devDependencies`, but runtime source
 must not import test helpers to borrow those permissions. Package-relative
 `tests/`, `__tests__/`, `fixtures/` and test/spec filenames identify development
 source; a nested runtime `src/fixtures/` directory does not.
+Conventional Vite/Playwright `*.config` modules outside `src/` use development
+declarations too; arbitrary runtime `*.config` modules do not. Required external
+peers are runtime requirements, not permission to borrow root dependencies.
 
 Derive compiler aliases and runtime public-export maps from these manifests
 through the shared `scripts/repo/workspace-build/` owners; do not maintain a
@@ -258,6 +261,24 @@ effective TypeScript `paths`, including inherited maps and projected plain
 `tsc` commands, with `compiler-aliases-must-be-derived`. Declaration-only and
 Bundler routes outside those governed package checks remain unchanged; this is
 not a claim that every repository compiler invocation is intercepted.
+
+Read-only package-check observation uses the shared declaration traversal but
+does not assemble compiler aliases or admit payload exports. It conservatively
+fingerprints the selected workspace directories and manifests, including browser
+conditional/CSS exports, and includes required external peers in installed-package
+identity. Optional dependencies/peer metadata and workspace-peer selection remain
+unsupported. This observation does not qualify semver compatibility or relax the
+compiler/payload projection's existing source-export and dependency restrictions.
+
+Static import inspection separately observes explicit public exports: confined
+file targets, TSX/assets and bounded types/import/default/browser/node/require
+condition objects. It validates every declared branch, resolves type entries
+with TypeScript's Bundler resolver and checks explicit raw/url asset references.
+Unknown conditions, patterns, arrays, missing files and source symlinks still
+fail closed. This read-only resolution is not a Node build capability and must
+not be used by compiler or payload assembly. Keep browser product dependencies
+in their own workspace manifests rather than adding them to a Node composition
+package to make source imports convenient.
 
 The same module-structure command now uses the shared declaration resolver and
 TypeScript resolution to inspect literal TS/JS workspace imports, including

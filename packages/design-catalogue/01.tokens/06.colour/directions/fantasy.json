@@ -1,0 +1,683 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "fantasy",
+  "defaultFamily": "fantasy-amethyst",
+  "families": [
+    {
+      "palette": {
+        "id": "fantasy-amethyst",
+        "label": "Amethyst and old gold",
+        "primaryAnchors": [
+          "#673393"
+        ],
+        "secondaryAnchors": [
+          "#9E408F"
+        ],
+        "accentAnchors": [
+          "#B3AB36"
+        ],
+        "neutral": "#20142F",
+        "surfaces": {
+          "page": "#20142F",
+          "section": "#35203F",
+          "raised": "#472D51",
+          "banner": "#673393"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Dark amethyst surfaces and an old-gold accent suggest a jewel-like story setting, not a technical cyan interface."
+    },
+    {
+      "palette": {
+        "id": "fantasy-emerald",
+        "label": "Enchanted emerald",
+        "primaryAnchors": [
+          "#17684E"
+        ],
+        "secondaryAnchors": [
+          "#236E7B"
+        ],
+        "accentAnchors": [
+          "#DA6F42"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#17684E"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail."
+    },
+    {
+      "palette": {
+        "id": "fantasy-twilight",
+        "label": "Twilight manuscript",
+        "primaryAnchors": [
+          "#414D99"
+        ],
+        "secondaryAnchors": [
+          "#6941A0"
+        ],
+        "accentAnchors": [
+          "#D4A13B"
+        ],
+        "neutral": "#151B35",
+        "surfaces": {
+          "page": "#151B35",
+          "section": "#252D50",
+          "raised": "#333D65",
+          "banner": "#414D99"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Deep twilight-blue surfaces support purple ink and gold ornament with a clear reading layer."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "fantasy-amethyst",
+      "request": "#DC2626",
+      "palette": {
+        "id": "fantasy-amethyst-red",
+        "label": "Amethyst and old gold / Relic ink",
+        "primaryAnchors": [
+          "#482069"
+        ],
+        "secondaryAnchors": [
+          "#7A336E"
+        ],
+        "accentAnchors": [
+          "#726C00"
+        ],
+        "neutral": "#20142F",
+        "surfaces": {
+          "page": "#20142F",
+          "section": "#35203F",
+          "raised": "#472D51",
+          "banner": "#482069"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Dark amethyst surfaces and an old-gold accent suggest a jewel-like story setting, not a technical cyan interface. Relic ink uses a deeper ink-weight primary with amethyst and old gold reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-amethyst",
+      "request": "#EA580C",
+      "palette": {
+        "id": "fantasy-amethyst-orange",
+        "label": "Amethyst and old gold / Jewel chamber",
+        "primaryAnchors": [
+          "#693A93"
+        ],
+        "secondaryAnchors": [
+          "#9A438C"
+        ],
+        "accentAnchors": [
+          "#898200"
+        ],
+        "neutral": "#20142F",
+        "surfaces": {
+          "page": "#20142F",
+          "section": "#35203F",
+          "raised": "#472D51",
+          "banner": "#693A93"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method",
+        "figma-nature"
+      ],
+      "rationale": "Dark amethyst surfaces and an old-gold accent suggest a jewel-like story setting, not a technical cyan interface. Jewel chamber uses a deeper ink-weight primary with amethyst and old gold reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-emerald",
+      "request": "#D97706",
+      "palette": {
+        "id": "fantasy-emerald-amber",
+        "label": "Enchanted emerald / Relic ink",
+        "primaryAnchors": [
+          "#014330"
+        ],
+        "secondaryAnchors": [
+          "#1C5C67"
+        ],
+        "accentAnchors": [
+          "#A24C27"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#014330"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail. Relic ink uses a deeper ink-weight primary with enchanted emerald reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-emerald",
+      "request": "#EAB308",
+      "palette": {
+        "id": "fantasy-emerald-yellow",
+        "label": "Enchanted emerald / Jewel chamber",
+        "primaryAnchors": [
+          "#155B44"
+        ],
+        "secondaryAnchors": [
+          "#2F6E7A"
+        ],
+        "accentAnchors": [
+          "#B95930"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#155B44"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method",
+        "figma-romantic"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail. Jewel chamber uses a deeper ink-weight primary with enchanted emerald reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-emerald",
+      "request": "#65A30D",
+      "palette": {
+        "id": "fantasy-emerald-lime",
+        "label": "Enchanted emerald / Rune tablet",
+        "primaryAnchors": [
+          "#27745A"
+        ],
+        "secondaryAnchors": [
+          "#3A828F"
+        ],
+        "accentAnchors": [
+          "#D06639"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#27745A"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method",
+        "figma-romantic"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail. Rune tablet uses a middle-weight pigment primary with enchanted emerald reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-emerald",
+      "request": "#16A34A",
+      "palette": {
+        "id": "fantasy-emerald-green",
+        "label": "Enchanted emerald / Moonlit vellum",
+        "primaryAnchors": [
+          "#398E70"
+        ],
+        "secondaryAnchors": [
+          "#4596A5"
+        ],
+        "accentAnchors": [
+          "#E87442"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#398E70"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail. Moonlit vellum uses a lighter illuminated primary with enchanted emerald reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-emerald",
+      "request": "#0D9488",
+      "palette": {
+        "id": "fantasy-emerald-teal",
+        "label": "Enchanted emerald / Aura field",
+        "primaryAnchors": [
+          "#4BAA87"
+        ],
+        "secondaryAnchors": [
+          "#50AABB"
+        ],
+        "accentAnchors": [
+          "#FF824E"
+        ],
+        "neutral": "#0C241D",
+        "surfaces": {
+          "page": "#0C241D",
+          "section": "#153B2D",
+          "raised": "#204C3A",
+          "banner": "#4BAA87"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature",
+        "cinema-method",
+        "figma-romantic"
+      ],
+      "rationale": "Layered forest-dark surfaces support emerald identity with ember-like copper detail. Aura field uses a lighter illuminated primary with enchanted emerald reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-twilight",
+      "request": "#0891B2",
+      "palette": {
+        "id": "fantasy-twilight-cyan",
+        "label": "Twilight manuscript / Relic ink",
+        "primaryAnchors": [
+          "#29316A"
+        ],
+        "secondaryAnchors": [
+          "#5E4089"
+        ],
+        "accentAnchors": [
+          "#886100"
+        ],
+        "neutral": "#151B35",
+        "surfaces": {
+          "page": "#151B35",
+          "section": "#252D50",
+          "raised": "#333D65",
+          "banner": "#29316A"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Deep twilight-blue surfaces support purple ink and gold ornament with a clear reading layer. Relic ink uses a deeper ink-weight primary with twilight manuscript reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-twilight",
+      "request": "#2563EB",
+      "palette": {
+        "id": "fantasy-twilight-blue",
+        "label": "Twilight manuscript / Rune tablet",
+        "primaryAnchors": [
+          "#4F5DAA"
+        ],
+        "secondaryAnchors": [
+          "#855EBF"
+        ],
+        "accentAnchors": [
+          "#B17F00"
+        ],
+        "neutral": "#151B35",
+        "surfaces": {
+          "page": "#151B35",
+          "section": "#252D50",
+          "raised": "#333D65",
+          "banner": "#4F5DAA"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Deep twilight-blue surfaces support purple ink and gold ornament with a clear reading layer. Rune tablet uses a middle-weight pigment primary with twilight manuscript reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-twilight",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "fantasy-twilight-indigo",
+        "label": "Twilight manuscript / Aura field",
+        "primaryAnchors": [
+          "#798CEF"
+        ],
+        "secondaryAnchors": [
+          "#AE7DF8"
+        ],
+        "accentAnchors": [
+          "#DA9F11"
+        ],
+        "neutral": "#151B35",
+        "surfaces": {
+          "page": "#151B35",
+          "section": "#252D50",
+          "raised": "#333D65",
+          "banner": "#798CEF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method",
+        "figma-nature"
+      ],
+      "rationale": "Deep twilight-blue surfaces support purple ink and gold ornament with a clear reading layer. Aura field uses a lighter illuminated primary with twilight manuscript reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-amethyst",
+      "request": "#9333EA",
+      "palette": {
+        "id": "fantasy-amethyst-purple",
+        "label": "Amethyst and old gold / Potion glass",
+        "primaryAnchors": [
+          "#8C55BF"
+        ],
+        "secondaryAnchors": [
+          "#BC55AB"
+        ],
+        "accentAnchors": [
+          "#A19802"
+        ],
+        "neutral": "#20142F",
+        "surfaces": {
+          "page": "#20142F",
+          "section": "#35203F",
+          "raised": "#472D51",
+          "banner": "#8C55BF"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Dark amethyst surfaces and an old-gold accent suggest a jewel-like story setting, not a technical cyan interface. Potion glass uses a lighter illuminated primary with amethyst and old gold reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "fantasy-amethyst",
+      "request": "#DB2777",
+      "palette": {
+        "id": "fantasy-amethyst-pink",
+        "label": "Amethyst and old gold / Aura field",
+        "primaryAnchors": [
+          "#B171ED"
+        ],
+        "secondaryAnchors": [
+          "#DE67CA"
+        ],
+        "accentAnchors": [
+          "#B9AF0F"
+        ],
+        "neutral": "#20142F",
+        "surfaces": {
+          "page": "#20142F",
+          "section": "#35203F",
+          "raised": "#472D51",
+          "banner": "#B171ED"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic",
+        "cinema-method"
+      ],
+      "rationale": "Dark amethyst surfaces and an old-gold accent suggest a jewel-like story setting, not a technical cyan interface. Aura field uses a lighter illuminated primary with amethyst and old gold reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.worktree.check-write-location
-#   version: 3
+#   version: 4
 #   status: active
 #   created_on: "2026-06-16"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: worktree
 #   disciplines:
@@ -30,7 +30,8 @@ Usage:
   check-write-location.sh [--allow-root-maintenance]
 
 Fails when task writes would run from the root integration worktree. Chat task
-work must run from that chat branch's canonical chat-owned worktree.
+work must run from that chat branch's registered worktree or its verified,
+registered main-refresh rehearsal. All commit gates still apply.
 
 Set AGENTIC_ALLOW_ROOT_WRITE=1 only for explicit root maintenance operations.
 EOF
@@ -79,13 +80,7 @@ if [ "$CALLER_ROOT" = "$PRIMARY_PATH" ]; then
   exit 1
 fi
 
-case "$BRANCH" in
-  chat/*) ;;
-  *)
-    echo "ERROR: current worktree is not on a chat branch" >&2
-    exit 1
-    ;;
-esac
+OWNER_BRANCH="$(chat_commit_owner_branch "$BRANCH")" || exit "$?"
 
 set +e
 EXPECTED_PATH="$(chat_worktree_registered_path_for_branch "$PRIMARY_PATH" "$BRANCH")"
@@ -103,7 +98,7 @@ if [ "$CALLER_ROOT" != "$EXPECTED_PATH" ]; then
   exit 1
 fi
 
-SESSION_ID="$(chat_session_id_from_branch "$BRANCH")"
+SESSION_ID="$(chat_session_id_from_branch "$OWNER_BRANCH")"
 LOG_PATH="$(chat_log_file_for_session "$SESSION_ID")" || exit "$?"
 SESSION_LOG="$CALLER_ROOT/$LOG_PATH"
 if [ ! -f "$SESSION_LOG" ]; then
@@ -111,7 +106,7 @@ if [ ! -f "$SESSION_LOG" ]; then
   exit 1
 fi
 RECORDED_BRANCH="$(chat_worktree_metadata_value "$SESSION_LOG" "branch")" || exit "$?"
-if [ "$RECORDED_BRANCH" != "$BRANCH" ]; then
+if [ "$RECORDED_BRANCH" != "$OWNER_BRANCH" ]; then
   echo "ERROR: session log branch metadata does not match current branch" >&2
   exit 1
 fi
@@ -120,9 +115,10 @@ if ! RECORDED_WORKTREE="$(cd "$RECORDED_WORKTREE" 2>/dev/null && pwd -P)"; then
   echo "ERROR: session log records an unavailable worktree" >&2
   exit 1
 fi
-if [ "$RECORDED_WORKTREE" != "$CALLER_ROOT" ]; then
+OWNER_WORKTREE="$(chat_worktree_registered_path_for_branch "$PRIMARY_PATH" "$OWNER_BRANCH")" || exit "$?"
+if [ "$RECORDED_WORKTREE" != "$OWNER_WORKTREE" ]; then
   echo "ERROR: session log worktree metadata does not match current worktree." >&2
   exit 1
 fi
 
-echo "chat-worktree"
+if [ "$OWNER_BRANCH" = "$BRANCH" ]; then echo "chat-worktree"; else echo "chat-refresh-rehearsal-worktree"; fi

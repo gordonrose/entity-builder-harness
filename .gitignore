@@ -4,4 +4,24 @@ node_modules/
 .DS_Store
 .cache/
 __pycache__/
+packages/design-system/dist/
+packages/design-catalogue/dist/
+
+packages/colour-catalogue/dist/
+
+apps/colour-preview/dist/
+
+apps/colour-preview/test-results/
+
+apps/colour-preview/playwright-report/
+
+
 infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/30-release-evidence/.release-succession.lock
+
+apps/design-system-authoring/frontend/dist/
+apps/design-system-authoring/frontend/test-results/
+apps/design-system-authoring/frontend/playwright-report/
+products/design-system-catalogue/frontend/dist/
+products/kanbien-platform/frontend/dist/
+# Retain generated results from before the frontend move without treating them as source.
+apps/design-system-preview/test-results/

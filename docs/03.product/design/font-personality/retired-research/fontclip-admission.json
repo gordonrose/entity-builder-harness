@@ -1,0 +1,130 @@
+{
+  "reviewedOn": "2026-11-06",
+  "files": {
+    "clip/model.py": {
+      "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/model.py",
+      "file": "upstream/clip/model.py",
+      "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+      "bytes": 17374
+    },
+    "clip/simple_tokenizer.py": {
+      "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/simple_tokenizer.py",
+      "file": "upstream/clip/simple_tokenizer.py",
+      "sha256": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad",
+      "bytes": 4632
+    },
+    "clip/bpe_simple_vocab_16e6.txt.gz": {
+      "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/bpe_simple_vocab_16e6.txt.gz",
+      "file": "upstream/clip/bpe_simple_vocab_16e6.txt.gz",
+      "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "bytes": 1356917
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/LICENSE",
+      "file": "upstream/LICENSE",
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+      "bytes": 1064
+    },
+    "fontclip/README.md": {
+      "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/README.md",
+      "file": "source-review/README.md",
+      "sha256": "85af0afa71c7a15efed0ac920d4dfc3da2cc9784124b1522506f449a2d6160cb",
+      "bytes": 5718
+    },
+    "fontclip/LICENSE_MIT.md": {
+      "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/LICENSE_MIT.md",
+      "file": "source-review/LICENSE_MIT.md",
+      "sha256": "a596b89ef35caea883819c98a69b27b0271292cfa868c2a757750fb447efbe23",
+      "bytes": 1229
+    },
+    "fontclip/models/lora.py": {
+      "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/lora.py",
+      "file": "source-review/models/lora.py",
+      "sha256": "6c468621792543191af470e4337911ae6898ca91f3a6a7319807a7d01ce939d1",
+      "bytes": 2255
+    },
+    "fontclip/models/ex_clip_multiheadattention.py": {
+      "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/models/ex_clip_multiheadattention.py",
+      "file": "source-review/models/ex_clip_multiheadattention.py",
+      "sha256": "f1685a4ee0ab06983d197beaf7d6689cb8c2b5a5b20c11c2304b7d84d0d5ed5a",
+      "bytes": 49169
+    },
+    "fontclip/font_retrieval.py": {
+      "url": "https://raw.githubusercontent.com/yukistavailable/FontCLIP/3d4c6af01f668800d8e4f9f4f753d29c74dad252/font_retrieval.py",
+      "file": "source-review/font_retrieval.py",
+      "sha256": "b92cae4526e781e8fe69cf778ba80dc8c0e64c40fccd89f5f5565165ad491fea",
+      "bytes": 15292
+    },
+    "checkpoint-license": {
+      "url": "https://github.com/yukistavailable/FontCLIP/issues/13",
+      "file": "source-review/checkpoint-license.html",
+      "sha256": "8da254492ae4ded612ce0e1796620a99cba61a2bddcf502dde54dfbcf947ac82",
+      "bytes": 205958
+    },
+    "source/cinzel": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/cinzel/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/cinzel.html",
+      "sha256": "4d33bb82ceb6f220c605df142f20807e2f4ce2d9b6580dc93da30aef585fe0bf",
+      "bytes": 363
+    },
+    "source/uncial-antiqua": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/uncialantiqua/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/uncial-antiqua.html",
+      "sha256": "268c647b1e821361ed66829f2fc6aa05fcaea5da4ce1cc8be29dcc65d4543b30",
+      "bytes": 326
+    },
+    "source/im-fell-english-sc": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/imfellenglishsc/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/im-fell-english-sc.html",
+      "sha256": "549300d05544222c44d9c7c868c8728a7d06842c226b80d6512d0fc52fc4f6e0",
+      "bytes": 3007
+    },
+    "source/orbitron": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/orbitron/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/orbitron.html",
+      "sha256": "cc54854cf017858f9124fa63fbfa606323ea3350c2d3b92f1cd7d012c9648f4c",
+      "bytes": 1114
+    },
+    "source/zen-dots": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/zendots/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/zen-dots.html",
+      "sha256": "3f5f815ff3cf7467d464ca621436a5180ca6c5f01b602aa8d6801ee51c60a781",
+      "bytes": 368
+    },
+    "source/audiowide": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/audiowide/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/audiowide.html",
+      "sha256": "9998c388542a4892d594e418196370f4e0b09aca1de3f19e5432572ef31b1c0d",
+      "bytes": 626
+    },
+    "source/kablammo": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/kablammo/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/kablammo.html",
+      "sha256": "887dcc56694d4eb26d68184f68a3bbc9a4a153a12727ecd218f89afda9d9f669",
+      "bytes": 1075
+    },
+    "source/dynapuff": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/dynapuff/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/dynapuff.html",
+      "sha256": "c2e71e610f8b48ecffdfa3acd21004952dd7b68a132b52839bba574cb5691474",
+      "bytes": 1152
+    },
+    "source/henny-penny": {
+      "url": "https://raw.githubusercontent.com/google/fonts/38411257417e616c5d4daa1b9e91a3dbcebe1c2e/ofl/hennypenny/DESCRIPTION.en_us.html",
+      "file": "source-review/fonts/henny-penny.html",
+      "sha256": "29bd1a1573ac0a5273c5b496f95f822a4efc73d181483dffe9ee0e34da41a246",
+      "bytes": 726
+    },
+    "checkpoint": {
+      "url": "https://drive.google.com/uc?id=1Tym7rAIuaGr6Gv-gZRSJmPstQjOWPgl1",
+      "file": "model.pt",
+      "sha256": "c441277fbed4366d32d8fb65725189b97d3fe88bae5fe0648b969feea01bbb00",
+      "bytes": 652779783
+    }
+  },
+  "protocolSha256": "293f9dae9b3ad9ba9f231c2f8276af93c0bed4b3deada829f8a703aa8748c2bc",
+  "referencesSha256": "72629ce9698769c4698062c2d213804cfa2c02299ed2b71e191dfa1079e5497b",
+  "scope": "Local CPU inference only; no dataset, training, VPT or vector optimisation",
+  "licenseBasis": "https://github.com/yukistavailable/FontCLIP/issues/13",
+  "digestTrust": "First-download SHA from pinned/public upstream; not publisher-signed"
+}

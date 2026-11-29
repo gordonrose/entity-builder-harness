@@ -1,0 +1,144 @@
+{
+  "direction": "neutral",
+  "intent": "A balanced reference without a dominant period or mood.",
+  "watchFor": "These treatments are deliberately non-dominant, not a universal definition of neutral.",
+  "recipes": [
+    {
+      "id": "neutral--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Unify the page around one ink, with tonal rather than competing colour hierarchy. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "neutral--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a small neighbouring shift for a composed, everyday interface. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "neutral--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep broad surfaces quiet and put the distant hue in a small editorial highlight. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "neutral--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a greyed companion as a footnote, not another dominant colour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "neutral--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Give one callout a crisp colour counterpoint without turning the whole page into a campaign. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "neutral--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use the selected ink as the page field; keep reading and control roles distinct. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "neutral--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "neutral",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "neutral--quiet",
+      "label": "Quiet ink",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "A balanced reference without a dominant period or mood. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.104,
+        "secondaryChroma": 0.0715,
+        "neutralChroma": 0.008,
+        "secondaryHueOffset": 30,
+        "referenceHue": 265,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "neutral--tinted",
+      "label": "Tinted paper",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "A balanced reference without a dominant period or mood. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.136,
+        "secondaryChroma": 0.0935,
+        "neutralChroma": 0.008,
+        "secondaryHueOffset": 30,
+        "referenceHue": 265,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "neutral--contrast",
+      "label": "Confident contrast",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "A balanced reference without a dominant period or mood. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.16,
+        "secondaryChroma": 0.11,
+        "neutralChroma": 0.008,
+        "secondaryHueOffset": 30,
+        "referenceHue": 265,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

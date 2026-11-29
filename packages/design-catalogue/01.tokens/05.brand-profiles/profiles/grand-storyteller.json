@@ -1,0 +1,52 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "grand-storyteller",
+  "label": "Grand Storyteller",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "emotional",
+    "expression": "maximalist",
+    "relationship": "authoritative"
+  },
+  "description": "Grand Storyteller: established typography with an expressive, story-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / serif",
+      "heading": "system-serif",
+      "body": "system-serif"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / serif",
+      "heading": "system-sans",
+      "body": "system-serif"
+    },
+    {
+      "id": "playfair-display-with-lora",
+      "label": "Playfair Display / Lora",
+      "heading": "playfair-display",
+      "body": "lora"
+    },
+    {
+      "id": "playfair-display-with-source-sans-3",
+      "label": "Playfair Display / Source Sans 3",
+      "heading": "playfair-display",
+      "body": "source-sans-3"
+    }
+  ],
+  "defaultPreset": "dramatic",
+  "allowedPresets": [
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 700,
+  "allowedHeadingWeights": [
+    600,
+    700,
+    800
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.65
+}

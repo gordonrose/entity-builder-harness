@@ -1,0 +1,519 @@
+{
+  "schema": "kanbien.colour-category-reference/v1",
+  "basis": "Explicit project labels authored before algorithm evaluation; independent of catalogue assignments. Standard CSS HEX values where named accordingly; burgundy, sand-beige, taupes and boundary examples are project samples. No claim of measured audience agreement. Boundary allowed-label sets deliberately acknowledge the coarse eleven-category taxonomy.",
+  "source": "https://www.w3.org/TR/css-color-4/#named-colors",
+  "samples": [
+    {
+      "id": "red",
+      "hex": "#ff0000",
+      "expected": [
+        "red"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "scarlet",
+      "hex": "#ff2400",
+      "expected": [
+        "red"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "crimson",
+      "hex": "#dc143c",
+      "expected": [
+        "red"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "blue",
+      "hex": "#0000ff",
+      "expected": [
+        "blue"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "royal-blue",
+      "hex": "#4169e1",
+      "expected": [
+        "blue"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "sky-blue",
+      "hex": "#87ceeb",
+      "expected": [
+        "blue"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "green",
+      "hex": "#008000",
+      "expected": [
+        "green"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "lime",
+      "hex": "#00ff00",
+      "expected": [
+        "green"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "light-green",
+      "hex": "#90ee90",
+      "expected": [
+        "green"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "pink",
+      "hex": "#ffc0cb",
+      "expected": [
+        "pink"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "hot-pink",
+      "hex": "#ff69b4",
+      "expected": [
+        "pink"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "magenta",
+      "hex": "#ff00ff",
+      "expected": [
+        "pink"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "purple",
+      "hex": "#800080",
+      "expected": [
+        "purple"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "rebecca-purple",
+      "hex": "#663399",
+      "expected": [
+        "purple"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "lavender",
+      "hex": "#e6e6fa",
+      "expected": [
+        "purple"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "orange",
+      "hex": "#ff8000",
+      "expected": [
+        "orange"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "dark-orange",
+      "hex": "#ff8c00",
+      "expected": [
+        "orange"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "tangerine",
+      "hex": "#f28500",
+      "expected": [
+        "orange"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "yellow",
+      "hex": "#ffff00",
+      "expected": [
+        "yellow"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "gold",
+      "hex": "#ffd700",
+      "expected": [
+        "yellow"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "lemon",
+      "hex": "#fff44f",
+      "expected": [
+        "yellow"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "saddle-brown",
+      "hex": "#8b4513",
+      "expected": [
+        "brown"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "sienna",
+      "hex": "#a0522d",
+      "expected": [
+        "brown"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "sand-beige",
+      "hex": "#d9c3a5",
+      "expected": [
+        "brown"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "grey",
+      "hex": "#808080",
+      "expected": [
+        "grey"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "silver",
+      "hex": "#c0c0c0",
+      "expected": [
+        "grey"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "taupe",
+      "hex": "#483c32",
+      "expected": [
+        "grey"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "black",
+      "hex": "#000000",
+      "expected": [
+        "black"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "charcoal",
+      "hex": "#202020",
+      "expected": [
+        "black"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "tinted-near-black",
+      "hex": "#010002",
+      "expected": [
+        "black"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "white",
+      "hex": "#ffffff",
+      "expected": [
+        "white"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "off-white",
+      "hex": "#faf9f6",
+      "expected": [
+        "white"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "ivory",
+      "hex": "#fffff0",
+      "expected": [
+        "white"
+      ],
+      "partition": "calibration",
+      "boundary": false
+    },
+    {
+      "id": "cyan",
+      "hex": "#00ffff",
+      "expected": [
+        "blue"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "teal",
+      "hex": "#008080",
+      "expected": [
+        "blue"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "green-teal",
+      "hex": "#008060",
+      "expected": [
+        "green"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "maroon",
+      "hex": "#800000",
+      "expected": [
+        "red"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "burgundy",
+      "hex": "#800020",
+      "expected": [
+        "red"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "olive",
+      "hex": "#808000",
+      "expected": [
+        "green"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "olive-drab",
+      "hex": "#6b8e23",
+      "expected": [
+        "green"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "warm-taupe",
+      "hex": "#8b6f5a",
+      "expected": [
+        "brown"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "cornsilk",
+      "hex": "#fff8dc",
+      "expected": [
+        "white"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "light-grey",
+      "hex": "#d3d3d3",
+      "expected": [
+        "grey"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "warm-off-white",
+      "hex": "#f8f4eb",
+      "expected": [
+        "white"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "orchid",
+      "hex": "#da70d6",
+      "expected": [
+        "pink"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "dark-violet",
+      "hex": "#9400d3",
+      "expected": [
+        "purple"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "navy",
+      "hex": "#000080",
+      "expected": [
+        "blue"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "salmon",
+      "hex": "#fa8072",
+      "expected": [
+        "pink"
+      ],
+      "partition": "validation",
+      "boundary": false
+    },
+    {
+      "id": "css-beige",
+      "hex": "#f5f5dc",
+      "expected": [
+        "white",
+        "yellow"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "blue-green-boundary",
+      "hex": "#20998a",
+      "expected": [
+        "blue",
+        "green"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "red-orange-boundary",
+      "hex": "#ff4500",
+      "expected": [
+        "red",
+        "orange"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "yellow-green-boundary",
+      "hex": "#adff2f",
+      "expected": [
+        "yellow",
+        "green"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "grey-black-boundary",
+      "hex": "#292929",
+      "expected": [
+        "grey",
+        "black"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "grey-white-boundary",
+      "hex": "#e3e3e3",
+      "expected": [
+        "grey",
+        "white"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "pink-purple-boundary",
+      "hex": "#c050b0",
+      "expected": [
+        "pink",
+        "purple"
+      ],
+      "partition": "validation",
+      "boundary": true
+    },
+    {
+      "id": "brown-orange-boundary",
+      "hex": "#cc7722",
+      "expected": [
+        "brown",
+        "orange"
+      ],
+      "partition": "validation",
+      "boundary": true
+    }
+  ]
+}

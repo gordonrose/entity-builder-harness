@@ -1,0 +1,4 @@
+.preview-surface-foundations{display:contents;}
+.preview-menu{margin:0;}
+.preview-menu-group>.ds-heading{margin:var(--ds-spacing-caption-gap) var(--ds-spacing-control-gap);}
+.preview-menu-group+.preview-menu-group{border-block-start:1px solid var(--ds-colour-border-control);padding-block-start:var(--ds-spacing-control-gap);}

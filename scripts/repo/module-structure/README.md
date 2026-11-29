@@ -4,7 +4,7 @@ id: repo.module-structure.readme
 version: 6
 status: active
 created_on: "2026-11-01"
-updated_on: "2026-11-25"
+updated_on: "2026-11-27"
 layer: 03.product
 domain: architecture
 disciplines: [architecture, agentic]
@@ -181,7 +181,7 @@ names or decide whether the grouping matches the module's work.
 Workspace aliases come from string-valued package exports. Relative imports,
 type imports, re-exports, literal require and literal dynamic imports are checked.
 Computed dynamic imports inside adopted modules and unresolved relative imports
-fail closed. Conditional/wildcard exports, arbitrary runtime loaders, other
+fail closed. Wildcard exports, arbitrary runtime loaders, other
 languages and undiscovered roots need explicit review; this is not universal
 program analysis. Config is the first adopted role module; legacy indexes retain
 their existing allowances. Successful output also names the adopted module count.
@@ -205,6 +205,14 @@ source cannot import a test helper to borrow that test-only permission.
 discovers workspaces through the root manifest and uses
 [`declarations.mjs`](../workspace-build/declarations.mjs) for their exports and
 selected dependency closures. TypeScript resolves literal import destinations.
+`observeWorkspaceExports()` validates confined explicit file exports and bounded
+types/import/default/browser/node/require condition objects, including TSX and
+assets. The inspector prefers a types branch for TypeScript resolution and
+validates every declared branch's existence. Explicit `?url`/`?raw` asset imports
+retain the original package/export ownership checks. Patterns, arrays, unknown
+conditions, missing files and source symlinks reject. This is static inspection,
+not permission to compile those exports into a Node payload: compiler and
+payload callers retain the separate strict `deriveWorkspaceInputs()` path.
 The inspector compares each workspace edge with the importing owner's manifest,
 then returns counts and fixed finding codes to the command's safe JSON report.
 It never executes the inspected programs or prints rejected import strings.
@@ -229,7 +237,12 @@ runtime-to-test bypasses and an independently named workspace.
 This inspection includes workspace TS/TSX, JS/JSX, MJS/CJS and MTS/CTS files,
 excluding declaration files and dependency/Git/cache/build/coverage directories.
 Package-relative test roots and test/spec filenames use development declarations;
-an arbitrary runtime folder named `fixtures` or `tests` does not. Literal
+an arbitrary runtime folder named `fixtures` or `tests` does not.
+Vite and Playwright configuration modules outside `src/` also use development
+declarations; arbitrary `*.config` runtime modules do not. Required external
+peers remain declared runtime requirements. Node builtins, including the
+prefix-only `node:test`, are identified with Node's `isBuiltin()`, not a stale
+enumeration or an unrestricted `node:` prefix exception. Literal
 imports, re-exports, import types, import-equals, dynamic imports and simple
 `createRequire()` bindings are recognised. Source symlinks are rejected,
 including imported unowned tooling and entrypoint paths.

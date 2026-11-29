@@ -1,0 +1,11 @@
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+import {fileURLToPath} from 'node:url';
+import {createFrontendPerformancePlugin} from './frontend-performance-plugin';
+import {createFrontendPerformanceCollector} from '@kanbien/platform-observability';
+import {consumerPerformanceOperations} from './performance-operations';
+const collection=createFrontendPerformanceCollector({operations:consumerPerformanceOperations,requiredOperations:[],now:Date.now});
+const target=process.env.DESIGN_LOCAL_API_ORIGIN;
+const token=process.env.DESIGN_LOCAL_CONSUMER_TOKEN;
+if(target&&!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(target))throw new Error('local.design-api-origin');
+export default defineConfig({root:fileURLToPath(new URL('.',import.meta.url)),plugins:[react(),createFrontendPerformancePlugin({appId:'entity-smoke',measurementVersion:'frontend-performance-v1',repositoryRoot:fileURLToPath(new URL('../../..',import.meta.url)),...(collection.ok?{collector:collection.value}:{})})],server:{host:'127.0.0.1',port:5192,...(target?{proxy:{'/designs':{target,headers:token?{authorization:'Bearer '+token}:{}}}}:{})},preview:{host:'127.0.0.1'},build:{outDir:'dist',manifest:true}});

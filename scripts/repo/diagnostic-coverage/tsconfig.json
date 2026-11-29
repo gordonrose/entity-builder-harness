@@ -9,6 +9,7 @@
     "../../../packages/core/src/**/*.ts",
     "../../../platform/config/src/diagnostics.ts",
     "../../../platform/contracts/src/registration-diagnostics.ts",
+    "../../../platform/contracts/src/frontend-performance/index.ts",
     "../../../platform/security/src/diagnostics.ts",
     "../../../platform/health/src/diagnostics.ts",
     "../../../platform/runtime/src/diagnostics.ts",

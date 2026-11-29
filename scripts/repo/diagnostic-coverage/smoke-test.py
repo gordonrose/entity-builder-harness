@@ -5,7 +5,7 @@
 #   version: 12
 #   status: active
 #   created_on: "2026-10-27"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: diagnostics
 #   disciplines: [architecture, security, sre]
@@ -243,6 +243,16 @@ class DiscoveryTests(unittest.TestCase):
                 rules = coverage.review_rules(root, ledger_changed=True, comparison_base='fixture-base')
             self.assertEqual(rules[-1], {'inputs': [coverage.REVIEWS], 'checks': ['new-check', 'old-check']})
             self.assertNotIn(coverage.REVIEWS, rules[1]['inputs'])
+            catalog = {identity: {'inputs': [source]} for identity, source in
+                       [('new-check', 'renamed.ts'), ('stable-check', 'stable.ts')]}
+            with patch.object(coverage, 'git', side_effect=baseline):
+                retired = coverage.review_rules(root, checks=catalog, ledger_changed=True)
+                self.assertEqual(retired[-1], {'inputs': [coverage.REVIEWS], 'checks': ['new-check']})
+                surviving = coverage.review_rules(root, checks={**catalog, 'old-check': {'inputs': ['deleted.ts']}}, ledger_changed=True)
+                self.assertEqual(surviving[-1]['checks'], ['new-check', 'old-check'])
+                unknown = coverage.review_rules(root, checks={'stable-check': catalog['stable-check']}, ledger_changed=True)
+                self.assertTrue(any('new-check' in rule['checks'] for rule in unknown),
+                                'unknown current review checks must not be hidden by retirement')
             with patch.object(coverage, 'git', side_effect=lambda _root, *args: b'' if args[0] == 'ls-tree' else b'a' * 40):
                 self.assertEqual(coverage.review_rules(root, ledger_changed=True)[-1]['checks'], ['new-check', 'stable-check'])
             with patch.object(coverage, 'git', return_value=b'malformed'):

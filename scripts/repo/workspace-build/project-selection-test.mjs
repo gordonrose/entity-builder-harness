@@ -4,7 +4,7 @@
 //   version: 2
 //   status: draft
 //   created_on: "2026-11-15"
-//   updated_on: "2026-11-15"
+//   updated_on: "2026-11-28"
 //   layer: 06.shared
 //   domain: testing
 //   disciplines: [architecture, security]
@@ -111,13 +111,21 @@ test("CLI project-roots selection is explicit, retains overrides and cannot comb
   assert.equal(calls, 0);
 });
 
-test("actual legacy and diagnostic projects derive nonempty declared closures", () => {
+test("actual legacy, diagnostic and product runtime projects derive backend-only declared closures", () => {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
-  for (const project of ["platform/server/tsconfig.image.json", "scripts/repo/diagnostic-coverage/tsconfig.json"]) {
-    const result = projectWorkspaceInputs(root, project, { unownedRootPrefixes: ["infra/04.deploy/03.product/entrypoints/"] });
+  for (const project of ["platform/server/tsconfig.image.json", "scripts/repo/diagnostic-coverage/tsconfig.json", "products/kanbien-platform/tsconfig.runtime-test.json"]) {
+    const productRuntime = project === "products/kanbien-platform/tsconfig.runtime-test.json";
+    const result = projectWorkspaceInputs(root, project, productRuntime ? {} : { unownedRootPrefixes: ["infra/04.deploy/03.product/entrypoints/"] });
     assert(result.selection.roots.length > 1);
     assert(result.inputs.packageNames.includes("@kanbien/core"));
-    assert(result.unownedRootFiles.length > 0);
+    for (const name of result.inputs.packageNames) {
+      assert(!/brochure|frontend/.test(name) && !["@kanbien/design-system", "@kanbien/design-catalogue", "@kanbien/product-design-system-catalogue"].includes(name), "Node payload must not acquire renderer, catalogue or frontend packages");
+    }
+    assert(!result.inputs.externalDependencies.some(name => name.startsWith("@fontsource") || /^react(?:-dom)?$/.test(name)));
+    assert.equal(result.unownedRootFiles.length > 0, !productRuntime);
+    if (productRuntime) {
+      for (const name of ["@kanbien/product-kanbien-platform", "@kanbien/platform-testing", "@kanbien/platform-server", "@kanbien/platform-workers"]) assert(result.selection.roots.includes(name));
+    }
     if (project === "scripts/repo/diagnostic-coverage/tsconfig.json") {
       const name = "@kanbien/platform-adapter-aws-persistence-postgresql";
       assert(result.selection.roots.includes(name), "catalog must explicitly select its imported PostgreSQL adapter");

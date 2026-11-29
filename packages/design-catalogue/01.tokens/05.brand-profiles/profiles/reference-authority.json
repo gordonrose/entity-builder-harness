@@ -1,0 +1,53 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "reference-authority",
+  "label": "Reference Authority",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "rational",
+    "expression": "maximalist",
+    "relationship": "authoritative"
+  },
+  "description": "Reference Authority: established typography with a clear, evidence-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — serif / serif",
+      "heading": "system-serif",
+      "body": "system-serif"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — sans / serif",
+      "heading": "system-sans",
+      "body": "system-serif"
+    },
+    {
+      "id": "playfair-display-with-lora",
+      "label": "Playfair Display / Lora",
+      "heading": "playfair-display",
+      "body": "lora"
+    },
+    {
+      "id": "inter-with-lora",
+      "label": "Inter / Lora",
+      "heading": "inter",
+      "body": "lora"
+    }
+  ],
+  "defaultPreset": "expressive",
+  "allowedPresets": [
+    "balanced",
+    "expressive",
+    "dramatic"
+  ],
+  "headingWeight": 700,
+  "allowedHeadingWeights": [
+    600,
+    700,
+    800
+  ],
+  "headingTracking": "-0.025em",
+  "bodyLeading": 1.6
+}

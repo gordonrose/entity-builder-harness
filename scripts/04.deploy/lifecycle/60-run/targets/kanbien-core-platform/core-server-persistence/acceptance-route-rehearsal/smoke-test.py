@@ -5,7 +5,7 @@
 #   version: 6
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-19"
+#   updated_on: "2026-11-21"
 #   layer: 04.deploy
 #   domain: deployment.core-server-persistence
 #   disciplines: [security, sre]

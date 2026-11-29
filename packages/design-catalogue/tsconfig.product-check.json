@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {"noEmit": true},
+  "include": ["02.resolvers/productDesigns.ts", "tests/product-designs.test.ts"]
+}

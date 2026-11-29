@@ -1,0 +1,52 @@
+{
+  "schema": "kanbien.brand-profile/v1",
+  "id": "clear-advisor",
+  "label": "Clear Advisor",
+  "spectra": {
+    "character": "traditional",
+    "motivation": "rational",
+    "expression": "minimalist",
+    "relationship": "accessible"
+  },
+  "description": "Clear Advisor: established typography with a clear, evidence-led voice.",
+  "defaultPairing": "signature",
+  "pairings": [
+    {
+      "id": "signature",
+      "label": "Signature — sans / sans",
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    {
+      "id": "alternative",
+      "label": "Alternative — serif / sans",
+      "heading": "system-serif",
+      "body": "system-sans"
+    },
+    {
+      "id": "inter-with-source-sans-3",
+      "label": "Inter / Source Sans 3",
+      "heading": "inter",
+      "body": "source-sans-3"
+    },
+    {
+      "id": "space-grotesk-with-inter",
+      "label": "Space Grotesk / Inter",
+      "heading": "space-grotesk",
+      "body": "inter"
+    }
+  ],
+  "defaultPreset": "quiet",
+  "allowedPresets": [
+    "quiet",
+    "balanced"
+  ],
+  "headingWeight": 600,
+  "allowedHeadingWeights": [
+    500,
+    600,
+    700
+  ],
+  "headingTracking": "0em",
+  "bodyLeading": 1.65
+}

@@ -1,0 +1,148 @@
+import {openDesign,saveDesign,selectChoice,waitForDesign,chooseDesign,readSavedDesign} from './fixtures/design-authoring';
+import {test,expect,type Page} from './fixtures/design-authoring';
+import AxeBuilder from '@axe-core/playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {dirname} from 'node:path';
+import {validateDesignSettings} from '@kanbien/design-system/bundles';
+import {resolveRuntimeColours,type ColourTheme} from '@kanbien/design-system/colour';
+import productTemplate from '../../../../products/design-system-catalogue/design/design-one.settings.json' with {type:'json'};
+const rgb=(hex:string)=>'rgb('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')';
+async function openLab(page:Page){
+ await openDesign(page,'/?layout=primitives');
+ await expect(page.getByRole('heading',{level:1,name:'Layout foundations'})).toBeVisible();
+}
+test('layout primitives preserve responsive geometry, logical placement and narrow reflow',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await openLab(page);
+ const grid=page.getByTestId('foundation-grid'),items=grid.locator('[data-ds-grid-item]');
+ await expect(items).toHaveCount(6);
+ const coords=()=>items.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}));
+ let wide=await coords();expect(wide[0]!.y).toBeCloseTo(wide[2]!.y,0);expect(wide[3]!.y).toBeGreaterThan(wide[0]!.y);
+ await selectChoice(page,'Reading direction','rtl');
+ wide=await coords();expect(wide[0]!.x).toBeGreaterThan(wide[2]!.x);
+ await expect(items.nth(0).getByRole('heading')).toHaveText('Region 01');
+ await page.getByLabel('Show layout boxes').check();
+ await expect(page.locator('.foundation-stage')).toHaveAttribute('data-show-boxes','true');
+ await selectChoice(page,'Primitive','box');
+ const logical=page.getByTestId('foundation-box').locator('[data-ds-layout~="paddingInlineStart"]').first();
+ expect(await logical.evaluate(n=>getComputedStyle(n).paddingRight)).toBe('32px');
+ await selectChoice(page,'Primitive','flex');
+ await expect(page.getByTestId('foundation-flex')).toHaveCSS('display','flex');
+ await expect(page.getByTestId('foundation-flex')).toHaveCSS('flex-direction','row');
+ await page.getByRole('button',{name:'Hide menu',exact:true}).click();await page.getByRole('button',{name:'Hide settings',exact:true}).click();
+ await page.setViewportSize({width:320,height:800});
+ await expect(page.getByTestId('foundation-flex')).toHaveCSS('flex-direction','column');
+ await page.addStyleTag({content:'html{font-size:200%}.foundation-stage p{line-height:1.5;letter-spacing:.12em;word-spacing:.16em;margin-block-end:2em}'});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.locator('.layout-main').evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+ expect(errors).toEqual([]);
+});
+test('layout spacing saves one baseline and retains separate working drafts across designs and pages',async({page})=>{
+ await openLab(page);await page.getByText('Shared spacing and scaling',{exact:true}).click();
+ const spacing=page.getByRole('slider',{name:'Spacing unit',exact:true});
+ const setUnit=async(value:string)=>{await spacing.fill(value);await expect(spacing).toHaveValue(value);};
+ await setUnit('0.375');await expect(page.locator('.foundation-item').first()).toHaveCSS('padding-top','24px');
+ expect((await readSavedDesign(page)).layoutPrimitives?.spaceUnit).toBe(.25);
+ await saveDesign(page);expect((await readSavedDesign(page)).layoutPrimitives?.spaceUnit).toBe(.375);
+ await setUnit('0.5');expect((await readSavedDesign(page)).layoutPrimitives?.spaceUnit).toBe(.375);
+ await page.reload();await waitForDesign(page);await page.getByText('Shared spacing and scaling',{exact:true}).click();await expect(spacing).toHaveValue('0.5');
+ await chooseDesign(page,'design-two');await expect(spacing).toHaveValue('0.25');
+ await chooseDesign(page,'design-one');await expect(spacing).toHaveValue('0.5');
+ await openDesign(page,'/controls');expect(JSON.parse((await page.locator('.preview-layout-foundations').getAttribute('data-ds-layout-primitives'))!).spaceUnit).toBe(.5);
+ await saveDesign(page);expect((await readSavedDesign(page)).layoutPrimitives?.spaceUnit).toBe(.5);
+});
+test('Box, Flex and Grid honour desktop column counts beyond six',async({page})=>{
+ await openLab(page);
+ for(const kind of ['box','flex','grid']){
+  await page.getByRole('combobox',{name:'Primitive',exact:true}).selectOption(kind);
+  for(const columns of [3,8,12,24]){
+   await page.getByRole('combobox',{name:'Desktop columns',exact:true}).selectOption(String(columns));
+   const regions=page.locator('.foundation-item');await expect(regions).toHaveCount(Math.max(6,columns*2));
+   const rows=await regions.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width};}));
+   expect(rows[columns-1]!.y).toBeCloseTo(rows[0]!.y,0);
+   expect(rows[columns]!.y).toBeGreaterThan(rows[0]!.y);
+   expect(rows[columns-1]!.x).toBeGreaterThan(rows[0]!.x);
+  }
+ }
+ await page.getByLabel('Show 24-column grid',{exact:true}).check();
+ await expect(page.getByTestId('foundation-grid-guide').locator(':scope>span')).toHaveCount(24);
+ await expect(page.getByTestId('foundation-grid-guide')).toHaveCSS('pointer-events','none');
+ await page.getByLabel('Show 24-column grid',{exact:true}).uncheck();
+ await expect(page.getByTestId('foundation-grid-guide')).toHaveCount(0);
+});
+test('exact viewport uses real media queries, physical gutters and fit scaling',async({page},info)=>{
+ test.setTimeout(90000);
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await openLab(page);
+ await page.getByText('Viewport and surrounding padding',{exact:true}).click();
+ await selectChoice(page,'Viewport preset','3840x1600');
+ const frame=page.frameLocator('iframe[title="Layout viewport preview"]');
+ await expect(frame.getByRole('heading',{level:1,name:'Layout foundations'})).toBeVisible();
+ const dimensions=()=>frame.locator('html').evaluate(n=>({width:n.ownerDocument.defaultView!.innerWidth,height:n.ownerDocument.defaultView!.innerHeight}));
+ await expect.poll(dimensions).toEqual({width:3840,height:1600});
+ await page.getByRole('spinbutton',{name:'Left padding',exact:true}).fill('32');
+ await page.getByRole('spinbutton',{name:'Right padding',exact:true}).fill('64');
+ await expect(frame.locator('.foundation-content')).toHaveCSS('padding-left','32px');
+ await expect(frame.locator('.foundation-content')).toHaveCSS('padding-right','64px');
+ const measure=()=>frame.getByTestId('foundation-grid').locator('[data-ds-grid-item]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width};}));
+ let boxes=await measure();expect(boxes[0]!.x).toBeCloseTo(32,0);expect(boxes[0]!.y).toBeCloseTo(boxes[2]!.y,0);
+ const outer=await page.locator('iframe[title="Layout viewport preview"]').boundingBox();expect(outer!.width).toBeLessThan(3840);
+ expect(await page.locator('.layout-main').evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+ await page.getByLabel('Show 24-column grid',{exact:true}).check();
+ await expect(frame.getByTestId('foundation-grid-guide').locator(':scope>span')).toHaveCount(24);
+ await page.screenshot({path:info.outputPath('viewport-3840.png'),fullPage:true});
+ await selectChoice(page,'Viewport preset','480x720');
+ await expect.poll(dimensions).toEqual({width:480,height:720});
+ boxes=await measure();expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y);
+ expect(await frame.locator('html').evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+ await page.getByRole('spinbutton',{name:'Viewport width',exact:true}).fill('1023');
+ await expect.poll(dimensions).toEqual({width:1023,height:720});
+ boxes=await measure();expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y);
+ await page.getByRole('spinbutton',{name:'Viewport width',exact:true}).fill('1024');
+ await expect.poll(dimensions).toEqual({width:1024,height:720});
+ boxes=await measure();expect(boxes[2]!.y).toBeCloseTo(boxes[0]!.y,0);
+ await selectChoice(page,'Reading direction','rtl');
+ boxes=await measure();expect(boxes[0]!.x).toBeGreaterThan(boxes[2]!.x);
+ await expect(frame.locator('.foundation-content')).toHaveCSS('padding-left','32px');
+ await expect(frame.locator('.foundation-content')).toHaveCSS('padding-right','64px');
+ await page.getByLabel('Show 24-column grid',{exact:true}).uncheck();
+ await selectChoice(page,'Theme','dark');
+ const guide=frame.getByText('Layout props and responsive behaviour',{exact:true});await guide.focus();await guide.press('Enter');
+ await expect(frame.locator('.foundation-guide').first()).toHaveAttribute('open','');
+ const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+ await writeFile(info.outputPath('viewport-axe.json'),JSON.stringify(scan));expect(scan.violations).toEqual([]);
+ await page.getByLabel('Use exact viewport',{exact:true}).uncheck();
+ await expect(page.locator('iframe[title="Layout viewport preview"]')).toHaveCount(0);
+ await expect(page.getByRole('heading',{level:1,name:'Layout foundations'})).toBeVisible();
+ expect(errors).toEqual([]);
+});
+test('layout lab supports three themes, keyboard settings and automated AA rules',async({page},testInfo)=>{
+ test.setTimeout(90000);
+ await openLab(page);
+ for(const theme of ['light','dark','desert']){
+  await selectChoice(page,'Theme',theme);
+  await expect(page.locator('.foundation-stage')).toHaveAttribute('data-ds-colour-theme',theme);
+  const roles=resolveRuntimeColours(validateDesignSettings(productTemplate).colours!,theme as ColourTheme).roles;
+  await expect(page.locator('.foundation-stage')).toHaveCSS('background-color',rgb(roles['surface.page']));
+  await expect(page.locator('.layout-main')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  expect(await page.locator('.layout-main').evaluate(node=>getComputedStyle(node).getPropertyValue('--ds-colour-surface-page').trim())).toBe(roles['surface.page']);
+  await expect(page.locator('.foundation-item').nth(1)).toHaveCSS('background-color',rgb(roles['action.secondary.background']));
+  await expect(page.locator('.foundation-item').nth(2)).toHaveCSS('background-color',rgb(roles['accent.subtle']));
+  await expect(page.locator('.foundation-item').first()).toHaveCSS('border-top-color',rgb(roles['border.control']));
+  await expect(page.getByRole('navigation',{name:'Design sections'}).getByRole('link',{name:'Typography',exact:true})).toHaveCSS('color',rgb(roles['text.link']));
+  await expect(page.getByRole('list',{name:'Applied design colours'})).toBeVisible();
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  const report=testInfo.outputPath('layout-'+theme+'-axe.json');
+  await mkdir(dirname(report),{recursive:true});await writeFile(report,JSON.stringify(result));
+  await testInfo.attach('layout-'+theme+'-axe',{path:report,contentType:'application/json'});
+  expect(result.violations).toEqual([]);
+ }
+ await selectChoice(page,'Primitive','breakpoints');
+ await expect(page.getByRole('table',{name:'Shared viewport breakpoints'})).toBeVisible();
+ await expect(page.getByRole('rowheader',{name:'xxl',exact:true})).toBeVisible();
+ const choice=page.getByRole('combobox',{name:'Primitive',exact:true});await choice.focus();await page.keyboard.press('ArrowUp');
+ await expect(choice).toBeFocused();
+ await selectChoice(page,'Theme','light');
+ await selectChoice(page,'Primitive','grid');
+ await page.screenshot({path:testInfo.outputPath('layout-primitives.png'),fullPage:true});
+});

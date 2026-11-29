@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: shared.workflows.capability-resolution-workflow
-version: 1
+version: 2
 status: active
 created_on: "2026-06-15"
-updated_on: "2026-10-20"
+updated_on: "2026-11-29"
 layer: 06.shared
 domain: governance
 disciplines:
@@ -42,18 +42,11 @@ task -> layer -> mode -> workflow -> gates
 
 Layer identifies the ownership area affected by the request.
 
-Allowed values:
-
-- `shared`
-- `chat`
-- `harness`
-- `education`
-- `product`
-- `mixed`
-- `unknown`
-
-Use `.agentic/routing-policy.yaml` as the source of truth for layer
-definitions.
+Use the operating layers in AGENTS.md and the registered IDs in
+[the metadata taxonomy](../../01.harness/artifact-metadata/taxonomy.yml).
+Resolve affected owners for this request; do not assign the whole chat a layer.
+Follow chat-start's routing restrictions and use an active context router only
+when one is supplied.
 
 ### Mode
 
@@ -82,7 +75,9 @@ Default action: read-only response or inspection.
 
 Use when the user wants a proposal, architecture, implementation plan, migration plan, or ordered change list.
 
-Default action: read-only planning.
+Default action: read-only investigation and proposal. Saving or updating an
+implementation plan uses the user's existing write authority and the owning
+domain workflow.
 
 ### execution
 
@@ -114,19 +109,19 @@ Workflow selection must respect both dimensions:
 Examples:
 
 ```text
-Layer: harness
+Layer: 01.harness
 Mode: planning
-Workflow: upstream llm-workbench harness-maintenance process
+Workflow: .agentic/01.harness/workflows/change-harness.md
 ```
 
 ```text
-Layer: chat
+Layer: 00.chat
 Mode: implementation
 Workflow: .agentic/00.chat/workflows/chat-refresh-from-main.md
 ```
 
 ```text
-Layer: product
+Layer: 03.product
 Mode: implementation
 Workflow: .agentic/03.product/workflows/default.md
 ```

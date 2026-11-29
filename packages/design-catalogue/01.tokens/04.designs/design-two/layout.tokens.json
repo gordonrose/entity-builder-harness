@@ -1,0 +1,23 @@
+{
+  "layout.page.gutter": {
+    "$type": "dimension",
+    "$value": "{space.roomy}"
+  },
+  "layout.grid.column-gap": {
+    "$type": "dimension",
+    "$value": "{space.small}"
+  },
+  "layout.grid.row-gap": {
+    "$type": "dimension",
+    "$value": "{space.small}"
+  },
+  "layout.container.reading-max": {
+    "$type": "dimension",
+    "$value": "{size.reading-roomy}"
+  },
+  "layout.container.wide-max": {
+    "$type": "dimension",
+    "$value": "{size.wide-roomy}"
+  }
+}
+

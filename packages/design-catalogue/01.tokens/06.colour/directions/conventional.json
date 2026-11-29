@@ -1,0 +1,669 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "conventional",
+  "defaultFamily": "conventional-navy",
+  "families": [
+    {
+      "palette": {
+        "id": "conventional-navy",
+        "label": "Navy stationery",
+        "primaryAnchors": [
+          "#163A5F"
+        ],
+        "secondaryAnchors": [
+          "#24575E"
+        ],
+        "accentAnchors": [
+          "#B58A35"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#163A5F"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Navy identity sits on formal ivory with a small brass-like accent."
+    },
+    {
+      "palette": {
+        "id": "conventional-wine",
+        "label": "Wine and linen",
+        "primaryAnchors": [
+          "#7F223E"
+        ],
+        "secondaryAnchors": [
+          "#744465"
+        ],
+        "accentAnchors": [
+          "#47713C"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#7F223E"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Wine ink and linen surfaces suggest established editorial presentation with controlled green detail."
+    },
+    {
+      "palette": {
+        "id": "conventional-forest",
+        "label": "Established forest",
+        "primaryAnchors": [
+          "#24513B"
+        ],
+        "secondaryAnchors": [
+          "#456342"
+        ],
+        "accentAnchors": [
+          "#AD6A2F"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#24513B"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Forest ink on muted green paper stays conventional; copper is reserved for emphasis."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "conventional-wine",
+      "request": "#DC2626",
+      "palette": {
+        "id": "conventional-wine-red",
+        "label": "Wine and linen / Engraved ink",
+        "primaryAnchors": [
+          "#550E25"
+        ],
+        "secondaryAnchors": [
+          "#6B445E"
+        ],
+        "accentAnchors": [
+          "#417931"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#550E25"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Wine ink and linen surfaces suggest established editorial presentation with controlled green detail. Engraved ink uses a deeper ink-weight primary with wine and linen reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-wine",
+      "request": "#EA580C",
+      "palette": {
+        "id": "conventional-wine-orange",
+        "label": "Wine and linen / Letterpress",
+        "primaryAnchors": [
+          "#7A253E"
+        ],
+        "secondaryAnchors": [
+          "#875978"
+        ],
+        "accentAnchors": [
+          "#568F47"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#7A253E"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-romantic",
+        "figma-nature"
+      ],
+      "rationale": "Wine ink and linen surfaces suggest established editorial presentation with controlled green detail. Letterpress uses a deeper ink-weight primary with wine and linen reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-wine",
+      "request": "#D97706",
+      "palette": {
+        "id": "conventional-wine-amber",
+        "label": "Wine and linen / Laid paper",
+        "primaryAnchors": [
+          "#A23C58"
+        ],
+        "secondaryAnchors": [
+          "#A56E93"
+        ],
+        "accentAnchors": [
+          "#6CA65D"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#A23C58"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-romantic",
+        "figma-neutral"
+      ],
+      "rationale": "Wine ink and linen surfaces suggest established editorial presentation with controlled green detail. Laid paper uses a lighter illuminated primary with wine and linen reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-forest",
+      "request": "#EAB308",
+      "palette": {
+        "id": "conventional-forest-yellow",
+        "label": "Established forest / Engraved ink",
+        "primaryAnchors": [
+          "#133525"
+        ],
+        "secondaryAnchors": [
+          "#3D5C3A"
+        ],
+        "accentAnchors": [
+          "#9A5509"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#133525"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Forest ink on muted green paper stays conventional; copper is reserved for emphasis. Engraved ink uses a deeper ink-weight primary with established forest reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-forest",
+      "request": "#65A30D",
+      "palette": {
+        "id": "conventional-forest-lime",
+        "label": "Established forest / Letterpress",
+        "primaryAnchors": [
+          "#29523E"
+        ],
+        "secondaryAnchors": [
+          "#547451"
+        ],
+        "accentAnchors": [
+          "#B26A29"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#29523E"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-nature",
+        "figma-neutral"
+      ],
+      "rationale": "Forest ink on muted green paper stays conventional; copper is reserved for emphasis. Letterpress uses a deeper ink-weight primary with established forest reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-forest",
+      "request": "#16A34A",
+      "palette": {
+        "id": "conventional-forest-green",
+        "label": "Established forest / Laid paper",
+        "primaryAnchors": [
+          "#407158"
+        ],
+        "secondaryAnchors": [
+          "#6B8D67"
+        ],
+        "accentAnchors": [
+          "#CA8142"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#407158"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-nature",
+        "figma-romantic"
+      ],
+      "rationale": "Forest ink on muted green paper stays conventional; copper is reserved for emphasis. Laid paper uses a lighter illuminated primary with established forest reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-forest",
+      "request": "#0D9488",
+      "palette": {
+        "id": "conventional-forest-teal",
+        "label": "Established forest / Watermark",
+        "primaryAnchors": [
+          "#599174"
+        ],
+        "secondaryAnchors": [
+          "#80A87C"
+        ],
+        "accentAnchors": [
+          "#E79550"
+        ],
+        "neutral": "#E9EFE5",
+        "surfaces": {
+          "page": "#E9EFE5",
+          "section": "#D4E0CD",
+          "raised": "#F8FBF4",
+          "banner": "#599174"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Forest ink on muted green paper stays conventional; copper is reserved for emphasis. Watermark uses a lighter illuminated primary with established forest reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-navy",
+      "request": "#0891B2",
+      "palette": {
+        "id": "conventional-navy-cyan",
+        "label": "Navy stationery / Engraved ink",
+        "primaryAnchors": [
+          "#142F4C"
+        ],
+        "secondaryAnchors": [
+          "#1B5C65"
+        ],
+        "accentAnchors": [
+          "#886100"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#142F4C"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Navy identity sits on formal ivory with a small brass-like accent. Engraved ink uses a deeper ink-weight primary with navy stationery reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-navy",
+      "request": "#2563EB",
+      "palette": {
+        "id": "conventional-navy-blue",
+        "label": "Navy stationery / Letterpress",
+        "primaryAnchors": [
+          "#294B6E"
+        ],
+        "secondaryAnchors": [
+          "#36757D"
+        ],
+        "accentAnchors": [
+          "#A2750A"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#294B6E"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-neutral",
+        "figma-romantic"
+      ],
+      "rationale": "Navy identity sits on formal ivory with a small brass-like accent. Letterpress uses a deeper ink-weight primary with navy stationery reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-navy",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "conventional-navy-indigo",
+        "label": "Navy stationery / Laid paper",
+        "primaryAnchors": [
+          "#406893"
+        ],
+        "secondaryAnchors": [
+          "#508D96"
+        ],
+        "accentAnchors": [
+          "#B98C2F"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#406893"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-neutral",
+        "figma-nature"
+      ],
+      "rationale": "Navy identity sits on formal ivory with a small brass-like accent. Laid paper uses a lighter illuminated primary with navy stationery reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-navy",
+      "request": "#9333EA",
+      "palette": {
+        "id": "conventional-navy-purple",
+        "label": "Navy stationery / Watermark",
+        "primaryAnchors": [
+          "#5887B9"
+        ],
+        "secondaryAnchors": [
+          "#68A7B0"
+        ],
+        "accentAnchors": [
+          "#D4A13B"
+        ],
+        "neutral": "#E7E5DE",
+        "surfaces": {
+          "page": "#E7E5DE",
+          "section": "#D4D1C6",
+          "raised": "#FBF9F1",
+          "banner": "#5887B9"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-neutral"
+      ],
+      "rationale": "Navy identity sits on formal ivory with a small brass-like accent. Watermark uses a lighter illuminated primary with navy stationery reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "conventional-wine",
+      "request": "#DB2777",
+      "palette": {
+        "id": "conventional-wine-pink",
+        "label": "Wine and linen / Watermark",
+        "primaryAnchors": [
+          "#CC5573"
+        ],
+        "secondaryAnchors": [
+          "#C484AF"
+        ],
+        "accentAnchors": [
+          "#82BD73"
+        ],
+        "neutral": "#EFE3DA",
+        "surfaces": {
+          "page": "#EFE3DA",
+          "section": "#DFC9BB",
+          "raised": "#FFF8F1",
+          "banner": "#CC5573"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-romantic"
+      ],
+      "rationale": "Wine ink and linen surfaces suggest established editorial presentation with controlled green detail. Watermark uses a lighter illuminated primary with wine and linen reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

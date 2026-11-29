@@ -5,7 +5,7 @@
 #   version: 4
 #   status: active
 #   created_on: "2026-10-27"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: diagnostics
 #   disciplines: [architecture, security, sre, agentic]
@@ -150,6 +150,9 @@ def review_rules(root: Path, *, comparison_base: str = 'HEAD', ledger_changed: b
             if old.get(path) != new.get(path):
                 for review in (old.get(path), new.get(path)):
                     if review: changed_checks.update(review['checks'])
+        # Retired identities cannot execute. Current unknown references remain
+        # in the current rules and still fail catalogue validation/selection.
+        if checks is not None: changed_checks.intersection_update(checks)
         if changed_checks: rules.append({'inputs': [REVIEWS], 'checks': sorted(changed_checks)})
     return rules
 

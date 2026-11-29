@@ -1,0 +1,118 @@
+{
+  "schema": "kanbien.font-matcher-experiment/v1",
+  "id": "era-tone-feasibility-2026-11-06",
+  "status": "frozen-before-first-inference",
+  "seed": 73119,
+  "scope": {
+    "script": "Latin",
+    "channel": "display",
+    "style": "normal",
+    "weight": 400,
+    "variation": "bundled defaults",
+    "population": "documented font design intent; no audience observations"
+  },
+  "fonts": [
+    "cinzel",
+    "uncial-antiqua",
+    "im-fell-english-sc",
+    "orbitron",
+    "zen-dots",
+    "audiowide",
+    "kablammo",
+    "dynapuff",
+    "henny-penny",
+    "dm-sans",
+    "public-sans",
+    "source-sans-3"
+  ],
+  "specimens": [
+    [
+      "The quick",
+      "brown fox",
+      "jumps over",
+      "lazy dogs"
+    ],
+    [
+      "Clear skies",
+      "above quiet",
+      "roads bring",
+      "new ideas"
+    ]
+  ],
+  "render": {
+    "width": 224,
+    "height": 224,
+    "padding": 12,
+    "maxFontSize": 40,
+    "lineHeight": 1.2,
+    "colour": "#000000",
+    "background": "#ffffff",
+    "deviceScaleFactor": 1
+  },
+  "prompts": {
+    "historical": [
+      "This is a historical font.",
+      "This font has antique, period-inspired letterforms.",
+      "This is a font for historical lettering."
+    ],
+    "futuristic": [
+      "This is a futuristic font.",
+      "This font has science-fiction, speculative letterforms.",
+      "This is a font for futuristic lettering."
+    ],
+    "serious": [
+      "This is a serious font.",
+      "This font has solemn, purposeful, composed letterforms.",
+      "This is a font for serious lettering."
+    ],
+    "playful": [
+      "This is a playful font.",
+      "This font has humorous, cartoon-like, bouncy letterforms.",
+      "This is a font for playful lettering."
+    ]
+  },
+  "baseline": {
+    "id": "outline-only-v1",
+    "features": [
+      "curveFraction",
+      "advanceCV",
+      "meanSegments"
+    ],
+    "equations": {
+      "historical": "curveFraction",
+      "futuristic": "1 - curveFraction",
+      "serious": "-advanceCV",
+      "playful": "advanceCV"
+    }
+  },
+  "evaluation": {
+    "calibrationFamilies": [],
+    "evaluationFamilies": "all twelve; zero fitting",
+    "purpose": "feasibility, not population accuracy",
+    "reference": "references.json",
+    "precisionK": 3,
+    "gates": {
+      "minReferencesPerEndpoint": 3,
+      "pairwiseAgreement": 0.8,
+      "minBaselineImprovement": 0.15,
+      "minCopyTop3Jaccard": 0.5,
+      "minimumGeneralisationFamiliesPerEndpoint": 12
+    },
+    "limits": [
+      "No training-family exclusion can be proved.",
+      "Control fonts are unlabelled, not serious or negative.",
+      "No tuning after observing this run.",
+      "Reference agreement is not perception accuracy.",
+      "Cosines are not percentages.",
+      "The small batch cannot pass the generalisation gate.",
+      "Existing capability and role restrictions remain mandatory."
+    ]
+  },
+  "upstream": {
+    "fontclipCommit": "3d4c6af01f668800d8e4f9f4f753d29c74dad252",
+    "clipCommit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "fontsCommit": "38411257417e616c5d4daa1b9e91a3dbcebe1c2e",
+    "checkpointUrl": "https://drive.google.com/uc?id=1Tym7rAIuaGr6Gv-gZRSJmPstQjOWPgl1",
+    "checkpointLicense": "https://github.com/yukistavailable/FontCLIP/issues/13"
+  }
+}

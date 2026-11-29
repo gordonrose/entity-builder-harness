@@ -4,7 +4,7 @@ id: deploy.script.inventory-deploy-control.readme
 version: 5
 status: active
 created_on: "2026-10-06"
-updated_on: "2026-11-26"
+updated_on: "2026-11-27"
 layer: 04.deploy
 domain: deployment.governance
 disciplines:
@@ -85,7 +85,15 @@ remain proof assets, not operations merely because they sit beside one.
 
 Consequential `aws-mutation` effects take precedence over test/regression names
 and fixture locations. Public package commands trace literal interpreter calls,
-the governed-script wrapper and same-package `npm run`/`run-script` aliases.
+the governed-script wrapper and `npm run`/`run-script` aliases, including one
+explicit workspace selected by unique package name or confined package path.
+Literal `vite build`, including the exact `--config <literal-path>` form, is recognized as local frontend compilation, alongside
+`tsc`. An unambiguous package-local `vite.config.*` is included in the reported
+implementation references. Config sources declaring consequential effects still
+need their existing delivery chain. Explicit config files must have a supported vite.config extension and remain
+inside the repository; missing/dynamic/escaping paths reject. Other Vite arguments/commands, ambiguous
+configs, unresolved workspaces and alias cycles fail coverage. This support
+does not evaluate JavaScript config or grant publication/deployment authority.
 Every consequential implementation needs its own existing requirement chain;
 one bound command cannot cover an additional unbound command. Inline provider
 commands must use an existing declared script owner; they cannot borrow a route
@@ -109,14 +117,20 @@ The delivery-coverage workflow requires unrestricted `pull_request` coverage.
 An empty/null event configuration is supported; path, branch and event-type
 restrictions are rejected because no restricted coverage contract is currently
 governed. Trigger presence alone does not prove automatic enforcement.
+With the design workspaces present, the protected order also requires compiling
+shared rendering, then the catalogue public package, and installing matching Chromium after npm ci and before
+regression/selected proof. Missing, substituted or prematurely ordered setup
+steps fail the census. This protects a cold CI checkout without relaxing input
+identity checks or granting publication/provider effects.
 
 Source coverage is distinct from executed local tests, finished-image tests,
 CI execution and current provider observations. The inventory grants no provider
 authority and never treats historical acceptance records as fresh live proof.
 
-The repository selector runs this check for every selection. Supported builders,
-publication workflows and provider adapters also enforce it before consequential
-work. The regression suite uses actual CLI calls with a synthetic second target
+The repository selector uses declared scope routes for focused selection; that
+route-only calculation does not replace this independent full census. CI,
+supported builders, publication workflows and provider adapters enforce the full
+census before consequential work. The regression suite uses actual CLI calls with a synthetic second target
 and refuses unregistered entrypoints before a fake compiler or Docker can run.
 
 Read-only: no provider reads, secret access, image build or network connection.

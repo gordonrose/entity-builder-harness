@@ -1,0 +1,144 @@
+{
+  "direction": "maximalist",
+  "intent": "Strongly participating surfaces and competing saturated accent families.",
+  "watchFor": "Expressive breadth belongs in display areas; reading and status meanings stay stable.",
+  "recipes": [
+    {
+      "id": "maximalist--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Explore abundant tone within one hue rather than assuming abundance requires many hues. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "maximalist--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use richer neighbouring colours but pale broad surfaces so content remains navigable. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "maximalist--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a colourful counterpoint in selected details, not two equally vivid wall-to-wall fields. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "maximalist--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Create a deliberate quiet beat within a more expressive palette. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "maximalist--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use the strongest accent budget for small celebratory details with a clear hierarchy. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "maximalist--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Make the colour field expansive while keeping nested surfaces and reading contrast organised. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "maximalist--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "maximalist",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "maximalist--quiet",
+      "label": "Collected accents",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Strongly participating surfaces and competing saturated accent families. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.195,
+        "secondaryChroma": 0.182,
+        "neutralChroma": 0.035,
+        "secondaryHueOffset": 150,
+        "referenceHue": 300,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "maximalist--tinted",
+      "label": "Chromatic rooms",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Strongly participating surfaces and competing saturated accent families. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.255,
+        "secondaryChroma": 0.238,
+        "neutralChroma": 0.035,
+        "secondaryHueOffset": 150,
+        "referenceHue": 300,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "maximalist--contrast",
+      "label": "Full colour stage",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Strongly participating surfaces and competing saturated accent families. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.3,
+        "secondaryChroma": 0.28,
+        "neutralChroma": 0.035,
+        "secondaryHueOffset": 150,
+        "referenceHue": 300,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

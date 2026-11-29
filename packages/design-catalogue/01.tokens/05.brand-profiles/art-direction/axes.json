@@ -1,0 +1,680 @@
+{
+  "schema": "kanbien.art-direction-axes/v4",
+  "revision": 4,
+  "status": "proposed",
+  "context": {
+    "basis": "assumed",
+    "audience": "General English-language SaaS audience.",
+    "category": "Software products and their accompanying marketing.",
+    "usage": [
+      "product-interface",
+      "marketing"
+    ],
+    "language": "English / Latin-script specimens only."
+  },
+  "invariants": [
+    "One nine-axis brand brief informs every future visual subset; this revision authors directions, not a recommender.",
+    "Display may be extreme; sustained reading and functional interface text must not inherit unsuitable decorative treatments.",
+    "Typography is classified by the job of the text, not by whether its page is labelled marketing or product.",
+    "Preserve native semantics, visible focus, keyboard access, readable wrapping and required information at every spectrum position.",
+    "The shared 24-track structure and product behaviour do not change with personality.",
+    "Reduced-motion needs take precedence over any future motion direction.",
+    "Neutral is an explicit non-dominant choice, not missing data; context remains an assumption, not audience research.",
+    "Legacy four-axis typography is a separate comparison only; it does not resolve era, tone, world, atmosphere or setting."
+  ],
+  "sampleContent": {
+    "banner": "Make room for what matters.",
+    "heading": "A considered next step",
+    "body": "Bring your ideas together, understand the options and decide what comes next. This same content appears in every specimen so that differences in presentation remain visible.",
+    "interfaceLabel": "Project name",
+    "interfaceHelp": "Required. Use a name your team will recognise."
+  },
+  "axes": [
+    {
+      "id": "convention",
+      "label": "Conventional ↔ Disruptive",
+      "question": "How closely should the identity follow the visual conventions of its category?",
+      "notImplied": [
+        "Era is a separate axis: familiar category styling can be futuristic, and historical styling can be disruptive.",
+        "Disruption must be visible in a named treatment, not merely asserted in a description."
+      ],
+      "positions": [
+        {
+          "id": "conventional",
+          "intent": "Look unmistakably established within the category; recognition should precede surprise.",
+          "encourage": [
+            "Use familiar headline construction and predictable emphasis.",
+            "Repeat category-recognisable proportions and alignment."
+          ],
+          "avoid": [
+            "Do not make novelty the main reason the identity is noticed."
+          ]
+        },
+        {
+          "id": "leans-conventional",
+          "intent": "Keep the category's familiar visual grammar, with one modest signature detail.",
+          "encourage": [
+            "Preserve recognisable headline and reading structures.",
+            "Introduce a limited distinctive construction or accent."
+          ],
+          "avoid": [
+            "Do not let the accent replace the familiar foundation."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Neither conformity nor deliberate rule-breaking should dominate.",
+          "encourage": [
+            "Choose a coherent treatment for the message rather than novelty alone.",
+            "Permit distinctive details without an anti-category posture."
+          ],
+          "avoid": [
+            "Do not confuse neutrality with an absent identity."
+          ]
+        },
+        {
+          "id": "leans-disruptive",
+          "intent": "Make one unmistakable departure while preserving a recognisable foundation.",
+          "encourage": [
+            "Contrast an unexpected display construction with dependable reading text.",
+            "Name the category convention being challenged."
+          ],
+          "avoid": [
+            "Do not distribute unrelated experiments across every role."
+          ]
+        },
+        {
+          "id": "disruptive",
+          "intent": "Make a deliberate break with category expectations the first visual impression.",
+          "encourage": [
+            "Use an unexpected display construction, proportion or typographic relationship.",
+            "State which expected convention is overturned and show the alternative."
+          ],
+          "avoid": [
+            "A routine corporate heading with a different font name is not sufficient."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motivation",
+      "label": "Rational ↔ Emotional",
+      "question": "Does the presentation lead with evidence and utility, or feeling and identification?",
+      "notImplied": [
+        "Serious/playful concerns manner, not whether persuasion is evidence-led or emotional.",
+        "Typography supports this direction; content and information structure must eventually support it too."
+      ],
+      "positions": [
+        {
+          "id": "rational",
+          "intent": "Look exact, analytical and evidence-led before looking atmospheric.",
+          "encourage": [
+            "Use disciplined display rhythm, crisp distinctions and orderly emphasis.",
+            "Give numeric and explanatory information a visibly dependable hierarchy."
+          ],
+          "avoid": [
+            "Do not use a neutral default alone as proof of an extreme rational voice."
+          ]
+        },
+        {
+          "id": "leans-rational",
+          "intent": "Let explanatory precision lead, softened by a small human gesture.",
+          "encourage": [
+            "Keep headline rhythm controlled and information relationships explicit.",
+            "Allow a modest expressive contrast without interrupting the explanation."
+          ],
+          "avoid": [
+            "Do not let atmosphere displace the useful argument."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Give reasons and human relevance equal standing.",
+          "encourage": [
+            "Balance explanatory hierarchy with a recognisable human voice.",
+            "Avoid making either analytical precision or drama the whole identity."
+          ],
+          "avoid": [
+            "Do not treat balance as the absence of conviction."
+          ]
+        },
+        {
+          "id": "leans-emotional",
+          "intent": "Make human relevance and narrative the first invitation, backed by clear reasons.",
+          "encourage": [
+            "Use an expressive headline rhythm or contrast that supports the story.",
+            "Keep practical information easy to locate."
+          ],
+          "avoid": [
+            "Do not let evocative display styling infect long reading text."
+          ]
+        },
+        {
+          "id": "emotional",
+          "intent": "Make feeling and identification immediately visible in the display voice.",
+          "encourage": [
+            "Use strongly expressive rhythm, contrast, gesture or intimate character in brand and banner.",
+            "Make the dominant display roles carry the emotional cue, not only a small paragraph."
+          ],
+          "avoid": [
+            "A neutral banner above a warmer body face does not establish this extreme."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expression",
+      "label": "Minimalist ↔ Maximalist",
+      "question": "How much variation, layering and typographic spectacle should the identity carry?",
+      "notImplied": [
+        "This is expressive richness, not how much task data must be displayed.",
+        "Minimalist can be playful; maximalist can be serious."
+      ],
+      "positions": [
+        {
+          "id": "minimalist",
+          "intent": "Make deliberate reduction unmistakable: a tightly limited repertoire and one clear emphasis.",
+          "encourage": [
+            "Use few weights and restrained scale relationships.",
+            "Let space and precise repetition carry character rather than decorative variation."
+          ],
+          "avoid": [
+            "Do not achieve quietness through tiny text or missing hierarchy."
+          ]
+        },
+        {
+          "id": "leans-minimalist",
+          "intent": "Keep the composition spare with one controlled expressive accent.",
+          "encourage": [
+            "Limit the number of competing type treatments.",
+            "Concentrate contrast at one focal point."
+          ],
+          "avoid": [
+            "Do not allow incidental accents to accumulate into a second style system."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Use measured variety without deliberately austere or theatrical presentation.",
+          "encourage": [
+            "Maintain a clear primary and secondary rhythm.",
+            "Allow enough contrast to orient the reader."
+          ],
+          "avoid": [
+            "Do not make every role equally prominent."
+          ]
+        },
+        {
+          "id": "leans-maximalist",
+          "intent": "Make coordinated variety and layered emphasis conspicuous.",
+          "encourage": [
+            "Use a broader scale relationship or contrasting display voice.",
+            "Repeat the chosen contrasts so richness feels intentional."
+          ],
+          "avoid": [
+            "Do not stack unrelated effects simply to fill space."
+          ]
+        },
+        {
+          "id": "maximalist",
+          "intent": "Make typographic abundance and theatrical contrast defining signals.",
+          "encourage": [
+            "Use conspicuous scale shifts, contrasting display constructions or layered emphasis.",
+            "Organise richness into a strong readable hierarchy."
+          ],
+          "avoid": [
+            "A heavier heading alone is not maximalism; long reading must remain steady."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationship",
+      "label": "Authoritative ↔ Approachable",
+      "question": "Does the identity speak with formal expert distance or as a welcoming peer?",
+      "notImplied": [
+        "Approachable describes social tone, not accessibility certification.",
+        "A serious voice can be approachable; a playful voice can still maintain status."
+      ],
+      "positions": [
+        {
+          "id": "authoritative",
+          "intent": "Project unmistakable expert status, formality and deliberate distance.",
+          "encourage": [
+            "Use composed display proportions, decisive hierarchy and controlled rhythm.",
+            "Avoid casual gestures in the main identity voice."
+          ],
+          "avoid": [
+            "Do not confuse authority with hostile controls or difficult reading."
+          ]
+        },
+        {
+          "id": "leans-authoritative",
+          "intent": "Let professional assurance lead while allowing a small invitation.",
+          "encourage": [
+            "Keep the identity composed and the reading tone considerate.",
+            "Use warmth without adopting a peer-to-peer visual manner."
+          ],
+          "avoid": [
+            "Do not add unnecessary ceremony to routine tasks."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Balance demonstrated competence with respectful openness.",
+          "encourage": [
+            "Avoid deliberate social distance or forced familiarity.",
+            "Keep the hierarchy assured without becoming ceremonial."
+          ],
+          "avoid": [
+            "Do not mistake neutral status for weak expertise."
+          ]
+        },
+        {
+          "id": "leans-approachable",
+          "intent": "Lead with a welcoming collaborator's voice while retaining competence.",
+          "encourage": [
+            "Use open display rhythm and less formal typographic gestures.",
+            "Keep reading straightforward and precise."
+          ],
+          "avoid": [
+            "Do not substitute childish lettering for an inviting relationship."
+          ]
+        },
+        {
+          "id": "approachable",
+          "intent": "Make peer-level invitation and social openness immediately apparent.",
+          "encourage": [
+            "Use visibly informal, open or human display character without institutional ceremony.",
+            "Keep confidence through clear hierarchy rather than status signalling."
+          ],
+          "avoid": [
+            "Do not rely only on a rounded font name or claim accessibility certification."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "era",
+      "label": "Historical ↔ Futuristic",
+      "question": "Which imagined time-world should the visual language evoke?",
+      "notImplied": [
+        "Conventional/disruptive measures category conformity, not age.",
+        "These are visual references, not the actual release date of a font; historical need not mean serif and futuristic need not mean monospace."
+      ],
+      "positions": [
+        {
+          "id": "historical",
+          "intent": "Make historical or classical reference unmistakable in the identity and banner.",
+          "encourage": [
+            "Explore inscriptional, engraved, blackletter, ornamental or historic-print constructions.",
+            "Choose one coherent historical vocabulary rather than a miscellaneous antique costume."
+          ],
+          "avoid": [
+            "A mildly bookish contemporary heading alone is not the historical extreme."
+          ]
+        },
+        {
+          "id": "leans-historical",
+          "intent": "Use a clear heritage accent within an otherwise contemporary treatment.",
+          "encourage": [
+            "Keep one recognisable historic construction in display roles.",
+            "Pair it with steady contemporary reading typography."
+          ],
+          "avoid": [
+            "Do not let period decoration dominate the whole composition."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Avoid a dominant period or speculative-world reference.",
+          "encourage": [
+            "Use an era-neutral or contemporary vocabulary.",
+            "Retain identity through the other axes rather than historical or science-fiction cues."
+          ],
+          "avoid": [
+            "Do not treat neutral as a missing era selection."
+          ]
+        },
+        {
+          "id": "leans-futuristic",
+          "intent": "Suggest a forward-looking constructed world without full speculative styling.",
+          "encourage": [
+            "Introduce controlled geometric, modular or engineered display details.",
+            "Keep a recognisable contemporary foundation."
+          ],
+          "avoid": [
+            "Do not scatter technological effects into reading or controls."
+          ]
+        },
+        {
+          "id": "futuristic",
+          "intent": "Make a speculative, engineered or not-yet-familiar future-world the first display impression.",
+          "encourage": [
+            "Explore visibly modular, extended, angular, segmented or synthetic constructions.",
+            "Coordinate the chosen future-world vocabulary across brand and banner."
+          ],
+          "avoid": [
+            "An ordinary geometric sans alone is not sufficient, and glitch is not mandatory."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "label": "Serious ↔ Playful",
+      "question": "How much solemnity versus humour and visual play should the identity express?",
+      "notImplied": [
+        "Playfulness is independent of warmth, approachability, emotion and visual abundance.",
+        "Cartoon-like lettering is permitted at the playful end, not required for every playful identity."
+      ],
+      "positions": [
+        {
+          "id": "serious",
+          "intent": "Make solemn purpose and composure unmistakable; suppress jokes and visual whimsy.",
+          "encourage": [
+            "Use disciplined display silhouettes, stable rhythm and deliberate emphasis.",
+            "Let the other axes provide character without comic gestures."
+          ],
+          "avoid": [
+            "Do not equate seriousness with tiny text, dullness or poor approachability."
+          ]
+        },
+        {
+          "id": "leans-serious",
+          "intent": "Keep a composed manner with limited lightness.",
+          "encourage": [
+            "Prefer stable letterforms and restrained display gestures.",
+            "Allow a small lively detail without changing the overall register."
+          ],
+          "avoid": [
+            "Do not let incidental humour become the identity."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Use a matter-of-fact manner without deliberate solemnity or joking.",
+          "encourage": [
+            "Keep display expression intentional but tonally non-dominant.",
+            "Let the other axes supply the stronger character."
+          ],
+          "avoid": [
+            "Do not mistake neutral tone for neutral values on every axis."
+          ]
+        },
+        {
+          "id": "leans-playful",
+          "intent": "Make a lively, lightly mischievous gesture visible.",
+          "encourage": [
+            "Use a controlled irregularity, buoyant proportion or unexpected display detail.",
+            "Keep the joke subordinate to recognition."
+          ],
+          "avoid": [
+            "Do not carry the irregularity into labels or long paragraphs."
+          ]
+        },
+        {
+          "id": "playful",
+          "intent": "Make visual play unmistakable in brand and banner, not merely in the copy.",
+          "encourage": [
+            "Permit illustrated, bubbly, comic-like, bouncy or deliberately irregular display lettering.",
+            "Exaggerate a coherent shape or rhythm enough to distinguish it from neutral at a glance."
+          ],
+          "avoid": [
+            "A standard friendly sans alone is not enough; reading text and controls must stay dependable."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "Fantasy ↔ Sci-fi",
+      "question": "Does the identity suggest mythic/magical storytelling or an imagined technological world?",
+      "notImplied": [
+        "Era asks about temporal/form vocabulary; world asks about narrative association. Retrofuture and science-fantasy overlaps are possible.",
+        "Fantasy here is an art-direction endpoint, not the CSS generic family. A historical or futuristic rating is not copied into world."
+      ],
+      "positions": [
+        {
+          "id": "fantasy",
+          "intent": "Make myth, magic and invented lore immediately visible in display construction.",
+          "encourage": [
+            "Use distinctive manuscript capitals, cut-inscription forms or organic storybook ornament."
+          ],
+          "avoid": [
+            "Do not classify every old serif or classical inscription as fantasy."
+          ]
+        },
+        {
+          "id": "leans-fantasy",
+          "intent": "Use one lore-like accent within a quieter identity.",
+          "encourage": [
+            "Limit manuscript or invented-inscription character to selected display moments."
+          ],
+          "avoid": [
+            "Do not turn labels and paragraphs into a fictional alphabet."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Neither mythic lore nor technological world-building dominates.",
+          "encourage": [
+            "Choose coherent letterforms without a dominant fictional-world signal."
+          ],
+          "avoid": [
+            "Do not confuse an unassessed font with this explicit brief position."
+          ]
+        },
+        {
+          "id": "leans-sci-fi",
+          "intent": "Use one distinctive engineered-world accent within a quieter identity.",
+          "encourage": [
+            "Introduce a controlled instrument-like or fabricated-logo detail."
+          ],
+          "avoid": [
+            "Do not mistake every geometric sans or monospace face for sci-fi."
+          ]
+        },
+        {
+          "id": "sci-fi",
+          "intent": "Make an imagined technological system immediately visible.",
+          "encourage": [
+            "Use distinctive modular glyphs, squared machine bowls or extended instrument construction."
+          ],
+          "avoid": [
+            "Do not substitute release date, a blue colour or an ordinary enterprise sans for world-building."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atmosphere",
+      "label": "Horror ↔ Romantic",
+      "question": "Does the identity invite unsettling menace or lyrical intimacy and affection?",
+      "notImplied": [
+        "Both ends may be emotional. Motivation concerns persuasion, not this particular narrative feeling.",
+        "Gothic romance may support both ends independently. Serious, playful, heavy, dark or handwritten are not automatic atmosphere ratings."
+      ],
+      "positions": [
+        {
+          "id": "horror",
+          "intent": "Make menace, unease or unsettling genre distortion unmistakable.",
+          "encourage": [
+            "Use visibly threatening drips, bitten edges, disturbed contours or ominous rhythm."
+          ],
+          "avoid": [
+            "Do not infer horror from blackletter, weight, black/red colour or every cartoon irregularity."
+          ]
+        },
+        {
+          "id": "leans-horror",
+          "intent": "Introduce one controlled ominous display cue.",
+          "encourage": [
+            "Keep an unsettling edge or unstable rhythm localized to short display copy."
+          ],
+          "avoid": [
+            "Do not make errors, navigation or sustained reading illegible."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Neither dread nor romantic intimacy dominates the atmosphere.",
+          "encourage": [
+            "Keep an intentional voice without making a specific narrative feeling its main signal."
+          ],
+          "avoid": [
+            "Do not replace a missing assessment with neutral or 50/100 fit."
+          ]
+        },
+        {
+          "id": "leans-romantic",
+          "intent": "Introduce a limited lyrical or intimate display gesture.",
+          "encourage": [
+            "Use graceful pen movement or a restrained invitation-like flourish."
+          ],
+          "avoid": [
+            "Do not treat personal warmth or every script as extreme romance."
+          ]
+        },
+        {
+          "id": "romantic",
+          "intent": "Make affectionate, intimate or sensually lyrical gesture immediately visible.",
+          "encourage": [
+            "Use flowing linked rhythm, embracing curves and deliberate invitation-like flourishes."
+          ],
+          "avoid": [
+            "Do not rely on gender stereotypes, pink colour or generic elegance as the evidence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setting",
+      "label": "Rural ↔ Urban",
+      "question": "Does the identity evoke countryside vernacular/material craft or metropolitan signage and street/editorial culture?",
+      "notImplied": [
+        "Setting describes environmental association, not customer location, income, sophistication or technical capability.",
+        "Name the regional reference. Handmade city signs and country technology are valid counterexamples to simplistic classifiers."
+      ],
+      "positions": [
+        {
+          "id": "rural",
+          "intent": "Make a named country/craft vernacular the dominant display association.",
+          "encourage": [
+            "Use regionally grounded country-poster or material-lettering cues; Rye illustrates an American-West route."
+          ],
+          "avoid": [
+            "Do not present roughness, woodtype or handwriting as universal countryside provenance."
+          ]
+        },
+        {
+          "id": "leans-rural",
+          "intent": "Introduce one regionally grounded country/material accent.",
+          "encourage": [
+            "Keep a limited country-sign or material-craft cue within a quieter identity."
+          ],
+          "avoid": [
+            "Do not turn a weak craft association into a geographic assertion."
+          ]
+        },
+        {
+          "id": "neutral",
+          "intent": "Neither countryside nor city provenance dominates the identity.",
+          "encourage": [
+            "Use coherent construction without a dominant environmental reference."
+          ],
+          "avoid": [
+            "Do not treat neutrality as an absent identity or unassessed family."
+          ]
+        },
+        {
+          "id": "leans-urban",
+          "intent": "Introduce a limited city-sign, street or editorial accent.",
+          "encourage": [
+            "Use one named metropolitan public-lettering or commercial-sign reference."
+          ],
+          "avoid": [
+            "Do not classify a font from its name or sans-serif category."
+          ]
+        },
+        {
+          "id": "urban",
+          "intent": "Make metropolitan sign, street or editorial vocabulary immediately visible.",
+          "encourage": [
+            "Use clear architectural-sign modules, dense commercial letter shapes or a named street-lettering tradition."
+          ],
+          "avoid": [
+            "Do not equate city design with cold corporate geometry; handmade and warm city signs are valid."
+          ]
+        }
+      ]
+    }
+  ],
+  "rolePolicies": [
+    {
+      "id": "display",
+      "label": "Identity and display",
+      "purpose": "Make the brand direction visible in short, prominent text; this is where strong historical, futuristic or cartoon-like constructions may belong.",
+      "examples": [
+        "Campaign banner",
+        "Short marketing headline",
+        "Expressive product hero"
+      ],
+      "allow": [
+        "Distinctive silhouettes, ornament, exaggerated proportions and expressive spacing when appropriate to the brief."
+      ],
+      "require": [
+        "Show the chosen extreme visibly in the dominant display roles.",
+        "Retain recognition at the actual intended size and content length."
+      ],
+      "forbid": [
+        "Assuming every marketing text should use the display face.",
+        "Treating an uncalibrated font choice as approved."
+      ]
+    },
+    {
+      "id": "reading",
+      "label": "Sustained reading",
+      "purpose": "Keep paragraphs comfortable and coherent while carrying a restrained relationship to the display voice.",
+      "examples": [
+        "Marketing paragraph",
+        "Product explanation",
+        "Article",
+        "Long quotation"
+      ],
+      "allow": [
+        "A readable companion with quieter echoes of the display's proportions or rhythm."
+      ],
+      "require": [
+        "Preserve word recognition, dependable spacing, readable line length and wrapping.",
+        "Judge the actual reading size and length, not only a large alphabet sample."
+      ],
+      "forbid": [
+        "Applying decorative display lettering to long copy simply because it is marketing.",
+        "Assuming the same family must serve display and reading."
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Functional interface",
+      "purpose": "Help people recognise actions, scan information and complete tasks quickly; personality must not obstruct function.",
+      "examples": [
+        "Button label",
+        "Navigation",
+        "Form label and helper",
+        "Table or numeric value"
+      ],
+      "allow": [
+        "Subtle character in a clear, dependable interface face."
+      ],
+      "require": [
+        "Keep short labels recognisable at compact sizes and numbers distinguishable.",
+        "Preserve semantics, focus, keyboard behaviour and required guidance."
+      ],
+      "forbid": [
+        "Ornamental, distorted or cartoon-like lettering that obscures functional text.",
+        "Using the approachable axis as a claim of accessibility compliance."
+      ]
+    }
+  ]
+}

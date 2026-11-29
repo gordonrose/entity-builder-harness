@@ -4,10 +4,10 @@ set -euo pipefail
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: chat.script.session-log.check-commit-prerequisites
-#   version: 2
+#   version: 3
 #   status: active
 #   created_on: "2026-06-15"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-11-27"
 #   layer: 00.chat
 #   domain: session-log
 #   disciplines:
@@ -32,6 +32,7 @@ source "scripts/00.chat/session-log/paths/lib.sh"
 read_failed() { echo "ERROR: prerequisite-$1-read-failed" >&2; exit 2; }
 BRANCH="$(git branch --show-current 2>/dev/null)" || read_failed branch
 CHECKLIST=".agentic/00.chat/checklists/before-commit.md"
+BRANCH="$(chat_commit_owner_branch "$BRANCH")" || exit "$?"
 
 if ! SESSION_ID="$(chat_session_id_from_branch "$BRANCH")"; then
   echo "ERROR: current branch is not a chat branch" >&2

@@ -5,7 +5,7 @@
 #   version: 4
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.delivery-chain
 #   disciplines: [architecture, security, sre]
@@ -468,7 +468,7 @@ sys.exit(0)
     def test_missing_engine_is_unavailable_not_passed_cli(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);binary=root/'docker';binary.write_text('#!/bin/sh\nexit 1\n');binary.chmod(0o755)
-            for owner in ['lifecycle/40-package/build-core-server-image','lifecycle/40-package/smoke-test-core-server-image','smoke-test-platform-shell-image']:
+            for owner in ['lifecycle/40-package/build-core-server-image','lifecycle/40-package/smoke-test-core-server-image','legacy/kanbien-staging/smoke-test-platform-shell-image']:
                 result=subprocess.run(['bash',str(ROOT/'scripts/04.deploy'/owner/'script.sh'),'--allow-skip-without-engine'],cwd=ROOT,env={**os.environ,'PATH':str(root)+os.pathsep+os.environ['PATH']},capture_output=True,text=True,timeout=180)
                 self.assertEqual(result.returncode,77,result.stdout+result.stderr)
                 self.assertIn('SKIP:',result.stdout)

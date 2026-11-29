@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: harness.readme
-version: 2
+version: 3
 status: active
 created_on: "2026-06-15"
-updated_on: "2026-11-23"
+updated_on: "2026-11-29"
 layer: 01.harness
 domain: governance
 disciplines:

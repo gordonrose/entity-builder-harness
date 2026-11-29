@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: deploy.compiler.delivery-inventory
-#   version: 1
+#   version: 2
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-10-28"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.declaration-coverage
 #   disciplines: [architecture, sre]
@@ -31,7 +31,10 @@ import yaml
 
 sys.dont_write_bytecode = True
 SKIP = {'.git', 'node_modules', '__pycache__', '.cache', 'artifacts', 'dist', 'build', 'commitLogs'}
-PATH = re.compile(r'(?<![A-Za-z0-9_.-])(?:\.github|\.agentic|infra|scripts|platform|packages|products|apps)/[A-Za-z0-9_./-]+')
+REFERENCE_ROOTS = ('.github', '.agentic', 'infra', 'scripts', 'platform', 'packages', 'products', 'apps')
+LOCAL_SUFFIXES = ('yml', 'yaml', 'py', 'sh', 'mjs')
+PATH = re.compile(r'(?<![A-Za-z0-9_.-])(?:' + '|'.join(map(re.escape, REFERENCE_ROOTS)) + r')/[A-Za-z0-9_./-]+')
+LOCAL_PATH = re.compile(r'(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:' + '|'.join(LOCAL_SUFFIXES) + r')\b')
 
 class Loader(getattr(yaml, 'CSafeLoader', yaml.SafeLoader)):
     pass
@@ -124,7 +127,7 @@ def files(root, dormant=()):
             if any(under(relative, prefix) for prefix in dormant):
                 continue
             image = name in {'Dockerfile', 'Containerfile'} or name.startswith(('Dockerfile.', 'Containerfile.')) and not name.endswith('dockerignore')
-            if path.is_symlink() or image or name == '.dockerignore' or name.endswith('.dockerignore') or path.suffix in {'.py', '.sh', '.mjs', '.cjs', '.js', '.jsx', '.ts', '.tsx', '.json', '.yml', '.yaml'} or path.suffix == '.md' and relative.startswith(('.agentic/', 'scripts/', 'infra/')):
+            if path.is_symlink() or image or name == '.dockerignore' or name.endswith('.dockerignore') or path.suffix in {'.py', '.sh', '.mjs', '.cjs', '.js', '.jsx', '.ts', '.tsx', '.mts', '.cts', '.json', '.yml', '.yaml'} or path.suffix == '.md' and relative.startswith(('.agentic/', 'scripts/', 'infra/')):
                 result.append(path)
     return sorted(result)
 
@@ -152,6 +155,12 @@ def repository_ci_findings(root, documents, catalog):
         if selected.get('env') != {'BASE_SHA': '${{ github.event.pull_request.base.sha }}', 'HEAD_SHA': '${{ github.sha }}'}: raise ValueError('ci-diff-identity-substituted')
         installs = [i for i, step in enumerate(steps) if 'npm ci' in step.get('run', '')]
         if len(installs) != 1 or not inventory < installs[0] < regression < selector: raise ValueError('ci-stage-order-invalid')
+        if (root / 'packages/design-system/package.json').is_file():
+            compile_design, _ = guard.protected_step(steps, 'Compile design-system dependency', [['npm', 'run', 'build', '--workspace', '@kanbien/design-system']])
+            if not installs[0] < compile_design < regression: raise ValueError('ci-design-preparation-order-invalid')
+            if (root / 'packages/design-catalogue/package.json').is_file():
+                compile_catalogue, _ = guard.protected_step(steps, 'Compile design-catalogue dependency', [['npm', 'run', 'build', '--workspace', '@kanbien/design-catalogue']])
+                if not compile_design < compile_catalogue < regression: raise ValueError('ci-catalogue-preparation-order-invalid')
         for index, step in enumerate(steps):
             if index < inventory and re.search(r'(?:npm|docker|aws|podman|kubectl|terraform)\s', step.get('run', '')): raise ValueError('ci-consequence-before-inventory')
     except (KeyError, TypeError, ValueError) as error:
@@ -213,15 +222,42 @@ def package_execution(root, package_path, command, packages, bodies, seen=()):
             unknown.append('dynamic-or-unsupported-shell'); continue
         tool = Path(args[0]).name
         if tool == 'npm' and len(args) >= 3 and args[1] in {'run', 'run-script'}:
-            identity = (package_path, args[2])
-            target = packages[package_path].get('scripts', {}).get(args[2])
+            selected = package_path
+            options = args[3:]
+            if options:
+                workspace = options[1] if len(options) == 2 and options[0] in {'--workspace', '-w'} else options[0].split('=', 1)[1] if len(options) == 1 and options[0].startswith(('--workspace=', '-w=')) else None
+                if workspace is None:
+                    unknown.append('unsupported-npm-alias-form'); continue
+                candidate = ((root / package_path).parent / workspace / 'package.json').resolve()
+                matches = [path for path, package in packages.items() if package.get('name') == workspace or root / path == candidate]
+                if len(matches) != 1:
+                    unknown.append('npm-workspace-unresolved'); continue
+                selected = matches[0]
+            identity = (selected, args[2])
+            target = packages[selected].get('scripts', {}).get(args[2])
             if identity in seen or not isinstance(target, str):
                 unknown.append('unresolved-or-cyclic-npm-alias'); continue
-            child_refs, child_unknown, child_external = package_execution(root, package_path, target, packages, bodies, (*seen, identity))
+            child_refs, child_unknown, child_external = package_execution(root, selected, target, packages, bodies, (*seen, identity))
             refs.update(child_refs); unknown.extend(child_unknown); external |= child_external
             continue
         if tool in {'aws', 'docker', 'podman', 'buildah', 'kubectl', 'terraform'}:
             external = True; continue
+        if args[0] == 'vite':
+            if len(args) == 4 and args[:3] == ['vite', 'build', '--config']:
+                candidate = ((root / package_path).parent / args[3]).resolve()
+                if not candidate.is_relative_to(root) or candidate.name not in {'vite.config.' + suffix for suffix in ('js', 'ts', 'mjs', 'mts', 'cjs', 'cts')} or candidate.relative_to(root).as_posix() not in bodies:
+                    unknown.append('vite-config-unresolved'); continue
+                refs.add(candidate.relative_to(root).as_posix())
+                continue
+            if args != ['vite', 'build']:
+                unknown.append('unsupported-vite-form'); continue
+            directory = Path(package_path).parent
+            configs = [str(directory / ('vite.config.' + suffix)) for suffix in ('js', 'ts', 'mjs', 'mts', 'cjs', 'cts')
+                       if str(directory / ('vite.config.' + suffix)) in bodies]
+            if len(configs) > 1:
+                unknown.append('vite-config-ambiguous'); continue
+            refs.update(configs)
+            continue
         if tool in {'bash', 'sh', 'python', 'python3', 'node', 'tsx', 'ts-node'}:
             rest = args[1:]
             if rest and rest[0] in {'-c', '-lc'} and len(rest) == 2:
@@ -328,9 +364,14 @@ def report(root, source_revision=None, *, routes_only=False):
     declared = set()
     references = {}
     for source, body in bodies.items():
-        references[source] = {match.rstrip('.') for match in PATH.findall(body)}
+        # Still inspect every source and retain every hash. A rooted match
+        # cannot exist when none of the matcher's literal prefixes occurs.
+        references[source] = {match.rstrip('.') for match in PATH.findall(body)} if any(prefix + '/' in body for prefix in REFERENCE_ROOTS) else set()
         # Provider compositions and wrappers commonly use paths relative to themselves.
-        for local in re.findall(r'(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:yml|yaml|py|sh|mjs)\b', body):
+        # This is only a necessary-condition shortcut: keep the same matcher
+        # whenever a match is possible, including inside data documents.
+        local_paths = LOCAL_PATH.findall(body) if any('.' + suffix in body for suffix in LOCAL_SUFFIXES) else ()
+        for local in local_paths:
             candidate = (root / source).parent / local
             if candidate.is_file() and candidate.resolve().is_relative_to(root):
                 references[source].add(candidate.resolve().relative_to(root).as_posix())
@@ -427,7 +468,7 @@ def report(root, source_revision=None, *, routes_only=False):
         if source.startswith(('infra/', '.github/workflows/')):
             data = documents.get(source)
             semantic = json.dumps(data, default=str) if data else body
-        elif Path(source).suffix in {'.py', '.sh', '.mjs', '.ts'} and (not fixture_source(source) or source in operational):
+        elif Path(source).suffix in {'.py', '.sh', '.mjs', '.ts', '.mts', '.cts'} and (not fixture_source(source) or source in operational):
             semantic = '\n'.join(line for line in body.splitlines() if not line.lstrip().startswith(('#', '//')))
         else:
             continue

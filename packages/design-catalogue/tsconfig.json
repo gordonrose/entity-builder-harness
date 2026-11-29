@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.design.json",
+  "compilerOptions": {
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "noEmitOnError": true
+  },
+  "include": [
+    "index.ts",
+    "selection/**/*.ts",
+    "authoring/**/*.ts",
+    "rendering/**/*.ts",
+    "colour/**/*.ts",
+    "regions/**/*.ts",
+    "shells/**/*.ts",
+    "layouts/**/*.ts",
+    "fields/**/*.ts",
+    "04.providers/**/*.tsx",
+    "05.primitives/**/*.ts",
+    "05.primitives/**/*.tsx",
+    "07.components/**/*.ts",
+    "07.components/**/*.tsx",
+    "06.patterns/**/*.ts",
+    "01.tokens/generated/*.ts",
+    "validation.ts"
+  ]
+}
+

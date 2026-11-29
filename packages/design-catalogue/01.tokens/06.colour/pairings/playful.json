@@ -1,0 +1,144 @@
+{
+  "direction": "playful",
+  "intent": "Candy-like opposing accents and bright blocks with a clear readable foundation.",
+  "watchFor": "Cartoon-like colour contrast is a chosen playful cue, not a universal audience response.",
+  "recipes": [
+    {
+      "id": "playful--same-hue",
+      "label": "Same-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Find variety in tonal rhythm even when all roles share one hue. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "same-hue"
+      }
+    },
+    {
+      "id": "playful--nearby-hue",
+      "label": "Nearby-hue",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a lively neighbouring companion, reserving strong colour for small details. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "nearby-hue"
+      }
+    },
+    {
+      "id": "playful--contrasting-accent",
+      "label": "Contrasting accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a distant accent as a small visual wink rather than competing page-sized blocks. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "contrasting-accent"
+      }
+    },
+    {
+      "id": "playful--muted-accent",
+      "label": "Muted accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Introduce a softer playful aside as a rest from stronger colour. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "muted-accent"
+      }
+    },
+    {
+      "id": "playful--high-contrast-accent",
+      "label": "High-contrast accent",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Use a vivid little sticker-like accent against a quieter supporting field. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "high-contrast-accent"
+      }
+    },
+    {
+      "id": "playful--inverse-contrast",
+      "label": "Inverse contrast",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Turn the primary into a playful stage while preserving predictable readable controls. These are authored direction heuristics, not measured audience responses.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "inverse-contrast"
+      }
+    },
+    {
+      "id": "playful--near-white",
+      "label": "Near-white",
+      "version": 4,
+      "status": "proposed",
+      "rationale": "Keep the page, supporting sections and raised reading surfaces close to white. Retain this direction’s accepted primary, secondary, accent and coloured hero so its character comes through without an immersive coloured canvas. Compact semantic actions and status cues retain their meaning. This is an authored light pairing, not a Dark theme.",
+      "policy": {
+        "schema": "kanbien.colour-policy/v4",
+        "direction": "playful",
+        "strategy": "near-white",
+        "surfaces": {
+          "page": "#FAFAFA",
+          "section": "#F4F4F4",
+          "raised": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "playful--quiet",
+      "label": "Playful punctuation",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Candy-like opposing accents and bright blocks with a clear readable foundation. Concentrate colour in accents while keeping the reading field quiet.",
+      "policy": {
+        "primaryChroma": 0.195,
+        "secondaryChroma": 0.1755,
+        "neutralChroma": 0.028,
+        "secondaryHueOffset": 120,
+        "referenceHue": 65,
+        "surfaceTone": 0,
+        "treatment": "quiet"
+      }
+    },
+    {
+      "id": "playful--tinted",
+      "label": "Colour playground",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Candy-like opposing accents and bright blocks with a clear readable foundation. Bring the seed and companion into light surfaces without colouring ordinary text.",
+      "policy": {
+        "primaryChroma": 0.255,
+        "secondaryChroma": 0.2295,
+        "neutralChroma": 0.028,
+        "secondaryHueOffset": 120,
+        "referenceHue": 65,
+        "surfaceTone": 1,
+        "treatment": "tinted"
+      }
+    },
+    {
+      "id": "playful--contrast",
+      "label": "Bright stage",
+      "version": 1,
+      "status": "proposed",
+      "rationale": "Candy-like opposing accents and bright blocks with a clear readable foundation. Place the seed's deep derivative behind the banner and separate supporting sections.",
+      "policy": {
+        "primaryChroma": 0.3,
+        "secondaryChroma": 0.27,
+        "neutralChroma": 0.028,
+        "secondaryHueOffset": 120,
+        "referenceHue": 65,
+        "surfaceTone": 2,
+        "treatment": "contrast"
+      }
+    }
+  ]
+}

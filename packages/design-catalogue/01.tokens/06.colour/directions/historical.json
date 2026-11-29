@@ -1,0 +1,668 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "historical",
+  "defaultFamily": "historical-manuscript",
+  "families": [
+    {
+      "palette": {
+        "id": "historical-manuscript",
+        "label": "Manuscript and gold",
+        "primaryAnchors": [
+          "#7B2035"
+        ],
+        "secondaryAnchors": [
+          "#8A493C"
+        ],
+        "accentAnchors": [
+          "#426438"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#7B2035"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination."
+    },
+    {
+      "palette": {
+        "id": "historical-botanical",
+        "label": "Botanical folio",
+        "primaryAnchors": [
+          "#315742"
+        ],
+        "secondaryAnchors": [
+          "#456942"
+        ],
+        "accentAnchors": [
+          "#A35B28"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#315742"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp."
+    },
+    {
+      "palette": {
+        "id": "historical-metal",
+        "label": "Antique metal",
+        "primaryAnchors": [
+          "#956C23"
+        ],
+        "secondaryAnchors": [
+          "#92603D"
+        ],
+        "accentAnchors": [
+          "#514078"
+        ],
+        "neutral": "#EEE0B9",
+        "surfaces": {
+          "page": "#EEE0B9",
+          "section": "#DAC58E",
+          "raised": "#FFF4D6",
+          "banner": "#956C23"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Vellum and antique-gold identity use violet as a restrained counterpoint, avoiding synthetic bright surfaces."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "historical-manuscript",
+      "request": "#DC2626",
+      "palette": {
+        "id": "historical-manuscript-red",
+        "label": "Manuscript and gold / Archive ink",
+        "primaryAnchors": [
+          "#611C2A"
+        ],
+        "secondaryAnchors": [
+          "#754338"
+        ],
+        "accentAnchors": [
+          "#427930"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#611C2A"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination. Archive ink uses a deeper ink-weight primary with manuscript and gold reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-manuscript",
+      "request": "#EA580C",
+      "palette": {
+        "id": "historical-manuscript-orange",
+        "label": "Manuscript and gold / Dried pigment",
+        "primaryAnchors": [
+          "#7F2E3E"
+        ],
+        "secondaryAnchors": [
+          "#8D5245"
+        ],
+        "accentAnchors": [
+          "#528941"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#7F2E3E"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination. Dried pigment uses a deeper ink-weight primary with manuscript and gold reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-metal",
+      "request": "#D97706",
+      "palette": {
+        "id": "historical-metal-amber",
+        "label": "Antique metal / Archive ink",
+        "primaryAnchors": [
+          "#4C3200"
+        ],
+        "secondaryAnchors": [
+          "#6F482E"
+        ],
+        "accentAnchors": [
+          "#7058A5"
+        ],
+        "neutral": "#EEE0B9",
+        "surfaces": {
+          "page": "#EEE0B9",
+          "section": "#DAC58E",
+          "raised": "#FFF4D6",
+          "banner": "#4C3200"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Vellum and antique-gold identity use violet as a restrained counterpoint, avoiding synthetic bright surfaces. Archive ink uses a deeper ink-weight primary with antique metal reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-metal",
+      "request": "#EAB308",
+      "palette": {
+        "id": "historical-metal-yellow",
+        "label": "Antique metal / Gilded edge",
+        "primaryAnchors": [
+          "#BE8B2F"
+        ],
+        "secondaryAnchors": [
+          "#CB8B5E"
+        ],
+        "accentAnchors": [
+          "#B29BEE"
+        ],
+        "neutral": "#EEE0B9",
+        "surfaces": {
+          "page": "#EEE0B9",
+          "section": "#DAC58E",
+          "raised": "#FFF4D6",
+          "banner": "#BE8B2F"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Vellum and antique-gold identity use violet as a restrained counterpoint, avoiding synthetic bright surfaces. Gilded edge uses a lighter illuminated primary with antique metal reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-botanical",
+      "request": "#65A30D",
+      "palette": {
+        "id": "historical-botanical-lime",
+        "label": "Botanical folio / Archive ink",
+        "primaryAnchors": [
+          "#223F2F"
+        ],
+        "secondaryAnchors": [
+          "#3D5C3A"
+        ],
+        "accentAnchors": [
+          "#9D5218"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#223F2F"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp. Archive ink uses a deeper ink-weight primary with botanical folio reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-botanical",
+      "request": "#16A34A",
+      "palette": {
+        "id": "historical-botanical-green",
+        "label": "Botanical folio / Dried pigment",
+        "primaryAnchors": [
+          "#355643"
+        ],
+        "secondaryAnchors": [
+          "#4D6E4B"
+        ],
+        "accentAnchors": [
+          "#AF622C"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#355643"
+        },
+        "lightness": [
+          0.99,
+          0.910833,
+          0.831667,
+          0.7525,
+          0.673333,
+          0.594167,
+          0.515,
+          0.41625,
+          0.3175,
+          0.21875,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.145,
+        "shadowChroma": 0.4125
+      },
+      "references": [
+        "figma-nature",
+        "figma-retro"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp. Dried pigment uses a deeper ink-weight primary with botanical folio reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-botanical",
+      "request": "#0D9488",
+      "palette": {
+        "id": "historical-botanical-teal",
+        "label": "Botanical folio / Illuminated margin",
+        "primaryAnchors": [
+          "#486F59"
+        ],
+        "secondaryAnchors": [
+          "#5C8159"
+        ],
+        "accentAnchors": [
+          "#C1733E"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#486F59"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-nature",
+        "figma-retro"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp. Illuminated margin uses a middle-weight pigment primary with botanical folio reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-botanical",
+      "request": "#0891B2",
+      "palette": {
+        "id": "historical-botanical-cyan",
+        "label": "Botanical folio / Vellum light",
+        "primaryAnchors": [
+          "#5C886F"
+        ],
+        "secondaryAnchors": [
+          "#6B9568"
+        ],
+        "accentAnchors": [
+          "#D4834C"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#5C886F"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-nature"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp. Vellum light uses a lighter illuminated primary with botanical folio reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-botanical",
+      "request": "#2563EB",
+      "palette": {
+        "id": "historical-botanical-blue",
+        "label": "Botanical folio / Gilded edge",
+        "primaryAnchors": [
+          "#71A286"
+        ],
+        "secondaryAnchors": [
+          "#7BAA77"
+        ],
+        "accentAnchors": [
+          "#EB9257"
+        ],
+        "neutral": "#E9E0C8",
+        "surfaces": {
+          "page": "#E9E0C8",
+          "section": "#D6C7A6",
+          "raised": "#F8F2DF",
+          "banner": "#71A286"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-nature",
+        "figma-retro"
+      ],
+      "rationale": "Herb-paper surfaces support botanical-green identity; clay functions like an editorial stamp. Gilded edge uses a lighter illuminated primary with botanical folio reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-manuscript",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "historical-manuscript-indigo",
+        "label": "Manuscript and gold / Illuminated margin",
+        "primaryAnchors": [
+          "#9E4152"
+        ],
+        "secondaryAnchors": [
+          "#A56153"
+        ],
+        "accentAnchors": [
+          "#629A51"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#9E4152"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination. Illuminated margin uses a middle-weight pigment primary with manuscript and gold reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-manuscript",
+      "request": "#9333EA",
+      "palette": {
+        "id": "historical-manuscript-purple",
+        "label": "Manuscript and gold / Vellum light",
+        "primaryAnchors": [
+          "#BF5567"
+        ],
+        "secondaryAnchors": [
+          "#BD7161"
+        ],
+        "accentAnchors": [
+          "#72AB61"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#BF5567"
+        },
+        "lightness": [
+          0.99,
+          0.935833,
+          0.881667,
+          0.8275,
+          0.773333,
+          0.719167,
+          0.665,
+          0.52875,
+          0.3925,
+          0.25625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.195,
+        "shadowChroma": 0.5375
+      },
+      "references": [
+        "figma-retro"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination. Vellum light uses a lighter illuminated primary with manuscript and gold reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "historical-manuscript",
+      "request": "#DB2777",
+      "palette": {
+        "id": "historical-manuscript-pink",
+        "label": "Manuscript and gold / Gilded edge",
+        "primaryAnchors": [
+          "#E1697D"
+        ],
+        "secondaryAnchors": [
+          "#D6816F"
+        ],
+        "accentAnchors": [
+          "#83BD72"
+        ],
+        "neutral": "#EEDFC4",
+        "surfaces": {
+          "page": "#EEDFC4",
+          "section": "#E1CDA7",
+          "raised": "#FFF7E5",
+          "banner": "#E1697D"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-retro",
+        "figma-nature"
+      ],
+      "rationale": "Parchment reading surfaces, manuscript-red ink and a botanical seal evoke printed material rather than futuristic illumination. Gilded edge uses a lighter illuminated primary with manuscript and gold reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 #   version: 6
 #   status: active
 #   created_on: "2026-10-25"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -172,7 +172,7 @@ def node_installation_identity(root: Path, packages: list[str], *, window: Runti
         identity = (name, package.relative_to(root).as_posix())
         if identity in visited: continue
         visited.add(identity)
-        if len(visited) > 256: raise LocalCheckError('node-installation-package-bound-exceeded')
+        if len(visited) > 512: raise LocalCheckError('node-installation-package-bound-exceeded')
         if not real.is_dir(): raise LocalCheckError('node-installation-package-invalid', 'node-installation-package-invalid:' + name)
         tree_key = package.relative_to(root).as_posix()
         cache_key = (tree_key, real.relative_to(root).as_posix())

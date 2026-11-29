@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: product.readme
-version: 10
+version: 12
 status: active
 created_on: "2026-08-30"
-updated_on: "2026-11-09"
+updated_on: "2026-11-29"
 layer: 03.product
 domain: governance
 disciplines:
@@ -35,7 +35,15 @@ planning and AWS mutation remain governed by `04.deploy`.
 - Product workflows: `.agentic/03.product/workflows/`
 - Product migration plans: `.agentic/03.product/plans/migration/`
 - Product implementation plans: `.agentic/03.product/plans/implementation/`
+- [Frontend performance implementation](../../commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/README.md):
+  staged recording and comparison work; shared contracts and guidance are present,
+  while measurement qualification and an accepted baseline remain pending.
+- Design governance: [workflow, layout and configuration contracts](design/README.md)
+- Design layout foundations plan (implementation not yet started):
+  [24-track layout and selectable designs](design/plans/implementation/layout-foundations-v1.md)
 - Product standards: `.agentic/03.product/standards/`
+- [Frontend performance](standards/frontend-performance.v1.md): shared response
+  budgets, efficient frontend work and the limits of provisional measurements.
 - [Feature governance](feature/README.md): the canonical standards, workflow,
   readiness checklist, pilot plan, and skill for real app features.
 - [Entity governance](entity/README.md): the specialization for durable entities

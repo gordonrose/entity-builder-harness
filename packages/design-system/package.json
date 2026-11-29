@@ -1,0 +1,64 @@
+{
+  "name": "@kanbien/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./page-layout": {
+      "types": "./dist/page-layout.d.ts",
+      "default": "./dist/page-layout.js"
+    },
+    "./capabilities": {
+      "types": "./dist/capabilities/index.d.ts",
+      "default": "./dist/capabilities/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler/index.d.ts",
+      "default": "./dist/compiler/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./bundles": {
+      "types": "./dist/bundles/index.d.ts",
+      "default": "./dist/bundles/index.js"
+    },
+    "./bundles/capture": {
+      "types": "./dist/bundles/capture.d.ts",
+      "default": "./dist/bundles/capture.js"
+    },
+    "./colour": {
+      "types": "./dist/colour/index.d.ts",
+      "default": "./dist/colour/index.js"
+    },
+    "./colour/react": {
+      "types": "./dist/04.providers/ColourScope.d.ts",
+      "default": "./dist/04.providers/ColourScope.js"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "tsx --tsconfig tsconfig.check.json --test tests/runtime.test.tsx tests/actions.test.tsx tests/shadows.test.tsx tests/fields.test.tsx",
+    "test:boundaries": "node --test tests/package-boundaries.test.mjs",
+    "check": "npm run build && npm run typecheck && npm test && npm run test:boundaries",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "@kanbien/design-system-contracts": "0.0.0"
+  }
+}

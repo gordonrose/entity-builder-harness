@@ -1,10 +1,10 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: repo.check-selection.readme
-version: 20
+version: 21
 status: active
 created_on: '2026-10-24'
-updated_on: "2026-11-26"
+updated_on: "2026-11-29"
 layer: 06.shared
 domain: validation
 disciplines:
@@ -260,9 +260,14 @@ the same direct-input rule for their explicit uncommitted/staged task paths.
 They record and reuse only the preparation evidence needed for those paths;
 they do not turn an ordinary commit into repository-wide analysis.
 Contained commit preparation does not build the full consumer graph or repeat
-the independent delivery census. Integration keeps consumer analysis and the
-existing mandatory delivery-registration route, which detects newly unregistered
-entrypoints. Broad regressions remain available through explicit requests;
+the independent delivery census. Integration keeps consumer analysis. Local
+main promotion names focused checks through its gate's repeated `--check` option;
+the gate reuses this selector's existing `--checks` interface and private receipts.
+Git identity, ancestry, clean-tree and final-drift checks remain mandatory.
+This focused handoff does not establish complete affected integration.
+The independent delivery-registration census remains required by the dedicated
+CI route and remote promotion, not as a local merge prerequisite.
+Broad regressions remain available through explicit requests;
 this change does not create a scheduler.
 
 The default is a plan, with pending checks and explicit later-stage obligations.
@@ -346,8 +351,11 @@ promotion. The independent delivery census remains with its dedicated CI route.
 The structural selector regression binds repository-wide governance, metadata
 and script owners because its fixtures inspect the real graph.
 `--execute-local` runs only catalogued local checks whose effects agree with the
-command metadata and contain only `read-only` and/or `writes-files`. This flag
-requires task authorization for local execution. It never executes package,
+command metadata and contain only `read-only`, `writes-files` and/or
+`loopback-network`. The last permits numeric loopback connections/listeners,
+not DNS or external destinations. Generic `network` remains forbidden locally.
+These declarations classify reviewed effects; they are not an OS network sandbox.
+This flag requires task authorization for local execution. It never executes package,
 provider, secret, publication or acceptance operations, even when `--stage`
 selects a later boundary. Commands are argument arrays passed without a shell.
 
@@ -445,6 +453,10 @@ catalog declares the supported tool/config/environment boundary; this is not
 universal inference of arbitrary external tools, imports or machine settings.
 Node checks explicitly declare `runtime.node_packages` (an empty list is valid
 for checks using only built-in modules). The installation fingerprint resolves
+at most 512 distinct package resolutions, including transitive dependencies. This
+bounded limit accommodates the 240-family catalogue plus its actual build tools;
+the 513th resolution remains a failure. It does not omit asset packages or relax
+required-package, path-confinement, cycle or byte/mode checks. It resolves
 each package's required, optional and peer dependency closure using bounded
 Node resolution, and hashes actual installed paths, bytes and permissions.
 Optional absence is recorded. In-repository workspace links include link and

@@ -5,7 +5,7 @@
 #   version: 5
 #   status: active
 #   created_on: "2026-10-26"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-11-27"
 #   layer: 04.deploy
 #   domain: deployment.declaration-coverage
 #   disciplines: [architecture, sre]
@@ -392,6 +392,7 @@ class DeliveryInventoryCLI(unittest.TestCase):
             self.assertIn(path, entry['implementation']); self.assertTrue(entry['routes'])
 
     def test_unknown_and_cyclic_delivery_aliases_are_not_success(self):
+        # Existing rejection cases below remain distinct from supported local tooling.
         package = self.root / 'package.json'
         for commands in ({'publish:fixture': 'npm run absent'},
                          {'publish:fixture': 'npm run loop', 'loop': 'npm run publish:fixture'},
@@ -401,6 +402,74 @@ class DeliveryInventoryCLI(unittest.TestCase):
                 package.write_text(json.dumps({'scripts': commands}))
                 code, report = self.invoke(); self.assertEqual(code, 1)
                 self.assertIn('delivery-command-relationship-unsupported', {f['code'] for f in report['findings']})
+
+    def test_local_vite_build_and_explicit_workspace_alias_bind_config_without_delivery(self):
+        package = self.root / 'apps/preview/package.json'
+        package.parent.mkdir(parents=True)
+        package.write_text(json.dumps({'name': '@fixture/preview', 'scripts': {'build': 'tsc -p tsconfig.json && vite build'}}))
+        config = self.root / 'apps/preview/vite.config.ts'
+        config.write_text('export default {};\n')
+        for option in ('--workspace @fixture/preview', '--workspace=@fixture/preview', '-w apps/preview'):
+            with self.subTest(option=option):
+                (self.root / 'package.json').write_text(json.dumps({'scripts': {'build:preview': 'npm run build ' + option}}))
+                code, report = self.invoke(); self.assertEqual(code, 0, report['findings'])
+                entries = [entry for entry in report['entrypoints'] if entry['kind'] == 'package-command']
+                self.assertEqual(len(entries), 2)
+                for entry in entries:
+                    self.assertIn('apps/preview/vite.config.ts', entry['implementation'])
+                    self.assertFalse(entry['requires_delivery_chain'])
+        config.write_text('//   effects: [aws-mutation]\nexport default {};\n')
+        code, report = self.invoke(); self.assertEqual(code, 1)
+        self.assertIn('delivery-command-unbound', {f['code'] for f in report['findings']})
+
+    def test_vite_config_variants_remain_physical_fingerprinted_sources(self):
+        package = self.root / 'apps/preview/package.json'; package.parent.mkdir(parents=True)
+        package.write_text(json.dumps({'name': '@fixture/preview', 'scripts': {'build': 'vite build'}}))
+        for suffix in ('js', 'ts', 'mjs', 'mts', 'cjs', 'cts'):
+            with self.subTest(suffix=suffix):
+                relative = 'apps/preview/vite.config.' + suffix
+                config = self.root / relative; config.write_text('export default {};\n')
+                code, report = self.invoke(); self.assertEqual(code, 0, report['findings'])
+                entry = next(item for item in report['entrypoints'] if item['kind'] == 'package-command')
+                self.assertIn(relative, entry['implementation'])
+                self.assertIn(relative, {item['path'] for item in report['inputs']})
+                config.unlink()
+
+    def test_explicit_product_vite_config_is_confined_bound_and_not_delivery_authority(self):
+        package = self.root / 'apps/preview/package.json'; package.parent.mkdir(parents=True)
+        config = self.root / 'products/catalogue/frontend/vite.config.ts'; config.parent.mkdir(parents=True)
+        config.write_text('export default {};\n')
+        package.write_text(json.dumps({'name': '@fixture/preview', 'scripts': {'build': 'vite build --config ../../products/catalogue/frontend/vite.config.ts'}}))
+        code, report = self.invoke(); self.assertEqual(code, 0, report['findings'])
+        entry = next(item for item in report['entrypoints'] if item['kind'] == 'package-command')
+        self.assertIn('products/catalogue/frontend/vite.config.ts', entry['implementation'])
+        self.assertFalse(entry['requires_delivery_chain'])
+        config.write_text('//   effects: [aws-mutation]\nexport default {};\n')
+        code, report = self.invoke(); self.assertEqual(code, 1)
+        config.write_text('export default {};\n')
+        for command in ('vite build --config ../../../outside/vite.config.ts', 'vite build --config missing/vite.config.ts', 'vite build --config $CONFIG', 'vite build --config ../../products/catalogue/frontend/vite.config.ts --mode production'):
+            package.write_text(json.dumps({'scripts': {'build': command}}))
+            code, report = self.invoke(); self.assertEqual(code, 1, command)
+
+    def test_vite_and_workspace_tracing_reject_unknown_ambiguous_and_cyclic_forms(self):
+        package = self.root / 'apps/preview/package.json'; package.parent.mkdir(parents=True)
+        config = package.parent / 'vite.config.ts'; config.write_text('export default {};\n')
+        (self.root / 'package.json').write_text(json.dumps({'name': 'root', 'scripts': {'build:preview': 'npm run build --workspace @fixture/preview'}}))
+        for command in ('vite deploy', 'vite build --config ../../outside.ts', 'vite build $OPTIONS', 'npm run build:preview --workspace root'):
+            with self.subTest(command=command):
+                package.write_text(json.dumps({'name': '@fixture/preview', 'scripts': {'build': command}}))
+                code, report = self.invoke(); self.assertEqual(code, 1)
+                self.assertIn('delivery-command-relationship-unsupported', {f['code'] for f in report['findings']})
+        package.write_text(json.dumps({'name': '@fixture/preview', 'scripts': {'build': 'vite build'}}))
+        second = package.parent / 'vite.config.js'; second.write_text('export default {};\n')
+        code, report = self.invoke(); self.assertEqual(code, 1)
+        second.unlink()
+        (self.root / 'package.json').write_text(json.dumps({'scripts': {'build:preview': 'npm run build --workspace absent'}}))
+        code, report = self.invoke(); self.assertEqual(code, 1)
+        duplicate = self.root / 'apps/duplicate/package.json'; duplicate.parent.mkdir(parents=True)
+        duplicate.write_text(package.read_text())
+        (self.root / 'package.json').write_text(json.dumps({'scripts': {'build:preview': 'npm run build --workspace @fixture/preview'}}))
+        code, report = self.invoke(); self.assertEqual(code, 1)
 
     def test_genuine_nonoperational_test_does_not_acquire_mutation_effects(self):
         path = self.automation(declared='[read-only, writes-files]')
@@ -557,6 +626,7 @@ class DeliveryInventoryCLI(unittest.TestCase):
                     self.assertIn(('delivery-ci-enforcement-invalid', 'ci-pull-request-restrictions-unsupported'), {(f['code'], f.get('reference')) for f in report['findings']})
 
     def test_actual_builder_blocks_before_compilation_or_docker(self):
+        # Full census remains the boundary before any build or provider operation.
         for path in ('scripts/04.deploy/inventory-deploy-control/script.py', 'scripts/04.deploy/inventory-deploy-control/delivery_inventory.py', 'scripts/04.deploy/inventory-deploy-control/script_topology.py', 'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py', 'scripts/04.deploy/shared/safe-command-diagnostics.sh'):
             target = self.root / path; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(ROOT / path, target)
         (self.root / 'package.json').write_text(json.dumps({'scripts': {'inventory': 'python3 scripts/04.deploy/inventory-deploy-control/script.py', 'coverage': 'python3 scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py'}}))
@@ -568,5 +638,27 @@ class DeliveryInventoryCLI(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('scope-inventory-missing', result.stdout + result.stderr)
         self.assertFalse(marker.exists())
+
+    def test_design_ci_prepares_compiled_dependencies_before_proof(self):
+        path = '.github/workflows/delivery-coverage.yml'
+        target = self.root / path; target.parent.mkdir(parents=True)
+        for relative, name in [('packages/design-system/package.json', '@kanbien/design-system'), ('packages/design-catalogue/package.json', '@kanbien/design-catalogue')]:
+            package = self.root / relative; package.parent.mkdir(parents=True)
+            package.write_text(json.dumps({'name': name, 'private': True}))
+        self.fixture.catalog['repository_inputs'] = [{'inputs': [path], 'checks': ['local']}]
+        self.fixture.save()
+        source = yaml.safe_load((ROOT / path).read_text()); fixture.write(target, source)
+        code, report = self.invoke(); self.assertEqual(code, 0, report['findings'])
+        for name in ('Compile design-system dependency', 'Compile design-catalogue dependency'):
+            for mutation in ('remove', 'substitute', 'move-before-install'):
+                with self.subTest(name=name, mutation=mutation):
+                    changed = copy.deepcopy(source); steps = changed['jobs']['source-and-local-proof']['steps']
+                    selected = next(item for item in steps if item.get('name') == name)
+                    if mutation == 'remove': steps.remove(selected)
+                    elif mutation == 'substitute': selected['run'] = 'true'
+                    else: steps.remove(selected); steps.insert(0, selected)
+                    fixture.write(target, changed)
+                    code, report = self.invoke(); self.assertEqual(code, 1)
+                    self.assertIn('delivery-ci-enforcement-invalid', {f['code'] for f in report['findings']})
 
 if __name__ == '__main__': unittest.main(verbosity=2)

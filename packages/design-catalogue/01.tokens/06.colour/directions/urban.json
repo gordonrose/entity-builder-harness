@@ -1,0 +1,663 @@
+{
+  "schema": "kanbien.direction-palettes/v2",
+  "direction": "urban",
+  "defaultFamily": "urban-cobalt",
+  "families": [
+    {
+      "palette": {
+        "id": "urban-cobalt",
+        "label": "Cobalt wayfinding",
+        "primaryAnchors": [
+          "#1746CC"
+        ],
+        "secondaryAnchors": [
+          "#0C86A6"
+        ],
+        "accentAnchors": [
+          "#F2AE16"
+        ],
+        "neutral": "#DDE4EF",
+        "surfaces": {
+          "page": "#DDE4EF",
+          "section": "#BCCBE0",
+          "raised": "#F2F6FC",
+          "banner": "#1746CC"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Concrete-blue surfaces support strong cobalt wayfinding with a yellow accent; the palette avoids rural cream."
+    },
+    {
+      "palette": {
+        "id": "urban-orange",
+        "label": "Street orange",
+        "primaryAnchors": [
+          "#E35C24"
+        ],
+        "secondaryAnchors": [
+          "#C48A1B"
+        ],
+        "accentAnchors": [
+          "#2F74BB"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#E35C24"
+        },
+        "lightness": [
+          0.985,
+          0.95,
+          0.89,
+          0.81,
+          0.73,
+          0.64,
+          0.55,
+          0.45,
+          0.34,
+          0.23,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.3,
+        "shadowChroma": 0.7
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail."
+    },
+    {
+      "palette": {
+        "id": "urban-violet",
+        "label": "Concrete violet",
+        "primaryAnchors": [
+          "#745294"
+        ],
+        "secondaryAnchors": [
+          "#91556F"
+        ],
+        "accentAnchors": [
+          "#A8A13F"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#745294"
+        },
+        "lightness": [
+          0.99,
+          0.96,
+          0.92,
+          0.86,
+          0.78,
+          0.68,
+          0.58,
+          0.48,
+          0.38,
+          0.28,
+          0.18
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.15,
+        "shadowChroma": 0.4
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Cool concrete supports a violet editorial identity with a yellow-green wayfinding accent."
+    }
+  ],
+  "compositions": [
+    {
+      "family": "urban-orange",
+      "request": "#DC2626",
+      "palette": {
+        "id": "urban-orange-red",
+        "label": "Street orange / Asphalt ink",
+        "primaryAnchors": [
+          "#7C2800"
+        ],
+        "secondaryAnchors": [
+          "#6E4B00"
+        ],
+        "accentAnchors": [
+          "#2D6BAB"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#7C2800"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Asphalt ink uses a deeper ink-weight primary with street orange reading surfaces. Red requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#EA580C",
+      "palette": {
+        "id": "urban-orange-orange",
+        "label": "Street orange / Painted steel",
+        "primaryAnchors": [
+          "#943100"
+        ],
+        "secondaryAnchors": [
+          "#7D5500"
+        ],
+        "accentAnchors": [
+          "#3976B7"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#943100"
+        },
+        "lightness": [
+          0.99,
+          0.906667,
+          0.823333,
+          0.74,
+          0.656667,
+          0.573333,
+          0.49,
+          0.3975,
+          0.305,
+          0.2125,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.136667,
+        "shadowChroma": 0.391667
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Painted steel uses a deeper ink-weight primary with street orange reading surfaces. Orange requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#D97706",
+      "palette": {
+        "id": "urban-orange-amber",
+        "label": "Street orange / Street poster",
+        "primaryAnchors": [
+          "#AD3B00"
+        ],
+        "secondaryAnchors": [
+          "#8D6000"
+        ],
+        "accentAnchors": [
+          "#4181C5"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#AD3B00"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Street poster uses a deeper ink-weight primary with street orange reading surfaces. Amber requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#EAB308",
+      "palette": {
+        "id": "urban-orange-yellow",
+        "label": "Street orange / Wayfinding panel",
+        "primaryAnchors": [
+          "#C64500"
+        ],
+        "secondaryAnchors": [
+          "#9C6B00"
+        ],
+        "accentAnchors": [
+          "#488CD5"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#C64500"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Wayfinding panel uses a middle-weight pigment primary with street orange reading surfaces. Yellow requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#65A30D",
+      "palette": {
+        "id": "urban-orange-lime",
+        "label": "Street orange / Concrete wash",
+        "primaryAnchors": [
+          "#E04F01"
+        ],
+        "secondaryAnchors": [
+          "#AC7600"
+        ],
+        "accentAnchors": [
+          "#4F98E5"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#E04F01"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Concrete wash uses a lighter illuminated primary with street orange reading surfaces. Lime requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#16A34A",
+      "palette": {
+        "id": "urban-orange-green",
+        "label": "Street orange / Metro tile",
+        "primaryAnchors": [
+          "#F95C11"
+        ],
+        "secondaryAnchors": [
+          "#BC8200"
+        ],
+        "accentAnchors": [
+          "#56A3F6"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#F95C11"
+        },
+        "lightness": [
+          0.99,
+          0.94,
+          0.89,
+          0.84,
+          0.79,
+          0.74,
+          0.69,
+          0.5475,
+          0.405,
+          0.2625,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.203333,
+        "shadowChroma": 0.558333
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Metro tile uses a lighter illuminated primary with street orange reading surfaces. Green requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-cobalt",
+      "request": "#0D9488",
+      "palette": {
+        "id": "urban-cobalt-teal",
+        "label": "Cobalt wayfinding / Asphalt ink",
+        "primaryAnchors": [
+          "#163BA1"
+        ],
+        "secondaryAnchors": [
+          "#005C73"
+        ],
+        "accentAnchors": [
+          "#896000"
+        ],
+        "neutral": "#DDE4EF",
+        "surfaces": {
+          "page": "#DDE4EF",
+          "section": "#BCCBE0",
+          "raised": "#F2F6FC",
+          "banner": "#163BA1"
+        },
+        "lightness": [
+          0.99,
+          0.898333,
+          0.806667,
+          0.715,
+          0.623333,
+          0.531667,
+          0.44,
+          0.36,
+          0.28,
+          0.2,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.12,
+        "shadowChroma": 0.35
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Concrete-blue surfaces support strong cobalt wayfinding with a yellow accent; the palette avoids rural cream. Asphalt ink uses a deeper ink-weight primary with cobalt wayfinding reading surfaces. Teal requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-cobalt",
+      "request": "#0891B2",
+      "palette": {
+        "id": "urban-cobalt-cyan",
+        "label": "Cobalt wayfinding / Street poster",
+        "primaryAnchors": [
+          "#2959D5"
+        ],
+        "secondaryAnchors": [
+          "#007593"
+        ],
+        "accentAnchors": [
+          "#A57400"
+        ],
+        "neutral": "#DDE4EF",
+        "surfaces": {
+          "page": "#DDE4EF",
+          "section": "#BCCBE0",
+          "raised": "#F2F6FC",
+          "banner": "#2959D5"
+        },
+        "lightness": [
+          0.99,
+          0.915,
+          0.84,
+          0.765,
+          0.69,
+          0.615,
+          0.54,
+          0.435,
+          0.33,
+          0.225,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.153333,
+        "shadowChroma": 0.433333
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Concrete-blue surfaces support strong cobalt wayfinding with a yellow accent; the palette avoids rural cream. Street poster uses a deeper ink-weight primary with cobalt wayfinding reading surfaces. Cyan requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-cobalt",
+      "request": "#2563EB",
+      "palette": {
+        "id": "urban-cobalt-blue",
+        "label": "Cobalt wayfinding / Concrete wash",
+        "primaryAnchors": [
+          "#457CFF"
+        ],
+        "secondaryAnchors": [
+          "#0690B3"
+        ],
+        "accentAnchors": [
+          "#C18900"
+        ],
+        "neutral": "#DDE4EF",
+        "surfaces": {
+          "page": "#DDE4EF",
+          "section": "#BCCBE0",
+          "raised": "#F2F6FC",
+          "banner": "#457CFF"
+        },
+        "lightness": [
+          0.99,
+          0.931667,
+          0.873333,
+          0.815,
+          0.756667,
+          0.698333,
+          0.64,
+          0.51,
+          0.38,
+          0.25,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.186667,
+        "shadowChroma": 0.516667
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Concrete-blue surfaces support strong cobalt wayfinding with a yellow accent; the palette avoids rural cream. Concrete wash uses a lighter illuminated primary with cobalt wayfinding reading surfaces. Blue requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-cobalt",
+      "request": "#4F46E5",
+      "palette": {
+        "id": "urban-cobalt-indigo",
+        "label": "Cobalt wayfinding / Signal light",
+        "primaryAnchors": [
+          "#7BA5FF"
+        ],
+        "secondaryAnchors": [
+          "#11ACD4"
+        ],
+        "accentAnchors": [
+          "#DD9E00"
+        ],
+        "neutral": "#DDE4EF",
+        "surfaces": {
+          "page": "#DDE4EF",
+          "section": "#BCCBE0",
+          "raised": "#F2F6FC",
+          "banner": "#7BA5FF"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Concrete-blue surfaces support strong cobalt wayfinding with a yellow accent; the palette avoids rural cream. Signal light uses a lighter illuminated primary with cobalt wayfinding reading surfaces. Indigo requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-violet",
+      "request": "#9333EA",
+      "palette": {
+        "id": "urban-violet-purple",
+        "label": "Concrete violet / Wayfinding panel",
+        "primaryAnchors": [
+          "#8664A8"
+        ],
+        "secondaryAnchors": [
+          "#9D607A"
+        ],
+        "accentAnchors": [
+          "#948D26"
+        ],
+        "neutral": "#E2E3E4",
+        "surfaces": {
+          "page": "#E2E3E4",
+          "section": "#CACDD0",
+          "raised": "#F1F2F3",
+          "banner": "#8664A8"
+        },
+        "lightness": [
+          0.99,
+          0.923333,
+          0.856667,
+          0.79,
+          0.723333,
+          0.656667,
+          0.59,
+          0.4725,
+          0.355,
+          0.2375,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.17,
+        "shadowChroma": 0.475
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Cool concrete supports a violet editorial identity with a yellow-green wayfinding accent. Wayfinding panel uses a middle-weight pigment primary with concrete violet reading surfaces. Purple requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    },
+    {
+      "family": "urban-orange",
+      "request": "#DB2777",
+      "palette": {
+        "id": "urban-orange-pink",
+        "label": "Street orange / Signal light",
+        "primaryAnchors": [
+          "#FF7C4B"
+        ],
+        "secondaryAnchors": [
+          "#CC8D00"
+        ],
+        "accentAnchors": [
+          "#65AFFF"
+        ],
+        "neutral": "#11140E",
+        "surfaces": {
+          "page": "#11140E",
+          "section": "#202819",
+          "raised": "#2C3524",
+          "banner": "#FF7C4B"
+        },
+        "lightness": [
+          0.99,
+          0.948333,
+          0.906667,
+          0.865,
+          0.823333,
+          0.781667,
+          0.74,
+          0.585,
+          0.43,
+          0.275,
+          0.12
+        ],
+        "maximumChroma": 0.35,
+        "highlightChroma": 0.22,
+        "shadowChroma": 0.6
+      },
+      "references": [
+        "figma-urban"
+      ],
+      "rationale": "Dark asphalt-like surfaces make street-orange identity conspicuous, with blue signage-like detail. Signal light uses a lighter illuminated primary with street orange reading surfaces. Pink requests select this composition only after closest accepted hue-family selection; the input hue is not introduced into the direction. Companion anchors and the tonal curve are explicit approved values, not runtime hue rotations."
+    }
+  ]
+}

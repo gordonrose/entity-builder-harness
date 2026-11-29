@@ -1,0 +1,14 @@
+export {discoverCapability} from './domain/services/discover-capability';
+export {designAuthoringDiagnosticCatalog} from './contract/diagnostics';
+export {loadConfiguration} from './domain/services/load-configuration';
+export {validateConfiguration} from './domain/services/validate-configuration';
+export {saveConfiguration} from './domain/services/save-configuration';
+export {publishDesign} from './domain/services/publish-design';
+export {loadDesignSystem} from './domain/services/load-design-system';
+export {saveDesignSystem} from './domain/services/save-design-system';
+export {publishDesignSystem} from './domain/services/publish-design-system';
+export type {DesignAuthoringDependencies} from './domain/services/dependencies';
+export type {DesignConfiguration,SaveConfiguration,PublishConfiguration,ConfigurationKey,AuthoringActor,AuthoringOperation} from './contract/types';
+export type {DesignAuthoringRepository} from './persistence/repository';
+export type {DesignRelationalExecutor,DesignQueryExecutor} from './persistence/relational/contracts';
+export {relationalDesignAuthoringRepository} from './persistence/relational/repository';

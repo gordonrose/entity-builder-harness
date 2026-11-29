@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-23"
-#   updated_on: "2026-11-23"
+#   updated_on: "2026-11-27"
 #   layer: 06.shared
 #   domain: scripts.catalogue
 #   disciplines: [architecture, agentic]
@@ -38,7 +38,9 @@ def source_files():
 
 
 def snippets(path, text):
-    pattern = PATTERNS.get(path.suffix, r"$^")
+    pattern = PATTERNS.get(path.suffix)
+    if pattern is None:
+        return []
     return [(match.groupdict().get("name") or match.groupdict().get("value"), text.count("\n", 0, match.start()) + 1, match.group(0).strip()) for match in re.finditer(pattern, text, re.M)]
 
 

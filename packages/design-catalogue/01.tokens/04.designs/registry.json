@@ -1,0 +1,34 @@
+{
+  "schema": "kanbien.design-registry/v2",
+  "defaultDesign": "design-one",
+  "designs": [
+    {
+      "id": "design-one",
+      "label": "Design one",
+      "subsets": {
+        "layout": {
+          "version": 1,
+          "source": "design-one/layout.tokens.json"
+        },
+        "typography": {
+          "version": 4,
+          "source": "design-one/typography.tokens.json"
+        }
+      }
+    },
+    {
+      "id": "design-two",
+      "label": "Design two",
+      "subsets": {
+        "layout": {
+          "version": 1,
+          "source": "design-two/layout.tokens.json"
+        },
+        "typography": {
+          "version": 4,
+          "source": "design-two/typography.tokens.json"
+        }
+      }
+    }
+  ]
+}

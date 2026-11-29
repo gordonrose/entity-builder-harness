@@ -2,10 +2,10 @@
 # agentic-artifact:
 #   schema: agentic-artifact/v3
 #   id: repo.test.check-selection
-#   version: 11
+#   version: 12
 #   status: active
 #   created_on: "2026-10-24"
-#   updated_on: "2026-11-25"
+#   updated_on: "2026-11-29"
 #   layer: 06.shared
 #   domain: validation
 #   disciplines: [agentic, security, sre]
@@ -28,6 +28,7 @@ import repository_contracts_test
 selection = mechanics_test.selection  # Retained known foreign-fixture import surface.
 
 PROMOTION_MECHANICS_TESTS = (
+    'test_assistant_instructions_are_prose_without_exempting_executable_inputs',
     'test_ci_catalog_only_change_selects_consumers_against_pr_base',
     'test_ci_modes_share_complete_consumer_analysis',
     'test_ci_modes_select_changed_check_contracts',

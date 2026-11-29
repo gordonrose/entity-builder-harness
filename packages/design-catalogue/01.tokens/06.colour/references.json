@@ -1,0 +1,85 @@
+{
+  "schema": "kanbien.colour-references/v1",
+  "references": [
+    {
+      "id": "figma-neutral",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Neutral compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Neutral surfaces with controlled coloured details.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-romantic",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Romantic compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Rose, plum and contrasting greens.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-playful",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Playful compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Bright warm colours with cooler companions.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-neon",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Neon jungle and vibrant compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Lime and violet with strong light-dark balance.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-nature",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Natural compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Greens and earth colours in landscape-inspired combinations.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-tranquil",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Tranquil compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Muted blue-green and lightly coloured surfaces.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-retro",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Retro sunset",
+      "reviewedOn": "2026-11-08",
+      "cues": "Burnt orange, yellow and teal.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-urban",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Urban graffiti and vibrant compositions",
+      "reviewedOn": "2026-11-08",
+      "cues": "Contrasting vivid colours alongside dark neutrals.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "figma-gothic",
+      "url": "https://www.figma.com/resource-library/color-combinations/",
+      "label": "Gothic noir",
+      "reviewedOn": "2026-11-08",
+      "cues": "Black, grey and taupe in a moody composition.",
+      "limits": "Contextual design example, not measured audience perception. Catalogue HEX values and surface assignments are authored adaptations, not extracted reference colours."
+    },
+    {
+      "id": "cinema-method",
+      "url": "https://moviepalette.com/pages/how-it-works",
+      "label": "Cinematic palette method",
+      "reviewedOn": "2026-11-08",
+      "cues": "Dominant scene colours arranged chronologically; stripe width follows scene duration.",
+      "limits": "Context only. No movie colours were extracted or claimed as these families. Scene duration is not interface area weighting."
+    }
+  ]
+}
