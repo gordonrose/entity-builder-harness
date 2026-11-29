@@ -4,7 +4,7 @@ id: aws.standard.operational-realization-applicability
 version: 25
 status: active
 created_on: "2026-10-24"
-updated_on: "2026-11-28"
+updated_on: "2026-11-29"
 layer: 04.deploy
 domain: deployment.realization
 disciplines: [agentic, architecture, sre]
@@ -713,6 +713,19 @@ A corrected source-qualified operator may dispatch that original token once,
 only after fresh eligibility and all normal gates, with an exclusive dispatch
 marker written before the call. Existing preflight or dispatch evidence without
 that exact no-send proof, uncertainty, or another failure cannot authorize replay.
+
+A separately approved completion-record recovery may append only missing
+controlled-execution evidence for the failed run's original first-dependency
+creation and deletion. Require the exact original prepare/execute/delete
+reservations, immutable original gate records, matching successful native root
+events/tokens, current exact-ARN DELETE_COMPLETE and all members deleted, no
+other application reservation or stack, and freshly qualified operator/native
+control. Use the original foreground role's existing own-session metadata rights
+and the normal compiler/conditional immutable evidence writer. Validate any
+existing proof against the original source/plan/gates; never replace it. Do not
+rewrite the failed result/root/history, replay any provider effect, grant new
+permissions or invent cleanup success. Original workers/retries/expiry remain
+the owners of physical cleanup and its authoritative completion.
 
 A separately approved controller-setup retry may make exactly one additional
 ExecuteChangeSet request with the original reservation/token and unchanged

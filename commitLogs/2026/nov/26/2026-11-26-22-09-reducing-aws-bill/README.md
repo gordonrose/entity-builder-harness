@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-28T23:45:26Z
-latest_commit_sha: be177161dbb1da2c1320edb6592dd7e1ba0e73bd
-chat_duration: 178561s (02:01:36:01)
+latest_commit_at_utc: 2026-11-29T00:02:13Z
+latest_commit_sha: 1fb74a6928be0b188d5924b2f1dcd2db4072e54d
+chat_duration: 179568s (02:01:52:48)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -44,6 +44,18 @@ reducing aws bill
 - The default sandbox fails at its full `/tmp` mount. Bounded local fixtures use approved escalation and their existing temporary-root support with `TMPDIR=/var/tmp`; no unrelated temporary data was deleted.
 
 ## Decisions Made
+
+- Completion-recovery final focused proof passed: preparation59.125s, existing controller/retirement executed and unchanged package evidence reused; final trio53.385s wall44.590s command, no findings. Expanded real handoff includes denied missing reads, lost completion response, cold/conflict validation and forged-existing rejection with exactly original provider submissions. Startup recovery includes native/source/admission/extra-resource refusal cases and no provider effect; its gate/native composition is separately mocked, while actual compiler/store/sender proof is the shared runtime fixture. Earlier broad aws-environment-sessions600s failure remains unproved; do not claim broad provider/full delivery proof. Reviewed source hashes match current bytes; existing selected image suites include all changes, no new files/checks/schedules. Eight paths frozen for mandatory staged gate and source checkpoint, then exact approved a0bb completion-record recovery through existing setup CLI. Original foreground98069 still watches failed-run normal cleanup; no live repair has been attempted yet.
+
+- Nov29 consolidated completion-recovery self-review: existing metadata writer owns conditional create/readback, with callback admission of a conflicting original controlled-execution proof only; NativeControl supplies the actual compiler validator and retains original source/plan/timestamps. It never maps denied reads to absence. All other evidence phases retain exact bytes. Recovery uses only original failed first-dependency reservations, native same-token create/delete, deleted member states, original completed setup gate/native fingerprint, and existing foreground own-session child writes. No root/failure rewrite, provider mutation, permission change, new file/check/review schedule or separate executor. Current in-memory failed foreground may safely refuse old-source final control retirement; fresh-source existing predecessor retirement remains the owner after genuine cleanup. Full StartupTests image selection already includes recovery test; existing selected runtime handoff method includes missing-read denial, lost write response/cold retry and forged-proof rejection. Its prior subprocess form passed two tests98.569s; reused in-process fake reduced the same expanded runtime method to21.345s before the final forgery case. Exact recovery boundary method passed0.809s after correcting its fixture-only missing guard. One final preparation/registered trio180s and mandatory gate remain; actual live recovery is still pending. Public module review: cohesive existing Python metadata/native/setup owners, optional callback is backward-compatible, no new Core/index/API module or registry. Unexercised native-malformed combinations and finite generic completion projection remain explicit debt. Freeze current eight paths.
+
+- Nov29 user approved bounded completion-record recovery for exact session a0bb6449f3114a3b84ba317085a423d2. Extend existing operation_evidence conditional retention and NativeControl.complete_operation: write a compiler-validated terminal proof conditionally before attempting a missing read; on an existing controlled-execution child require its original envelope plus caller validation of original source/plan/gates, never overwrite. All other evidence phases retain strict byte matching. Extend existing Startup recovery/CLI only for one deleted first-dependency incarnation, exact original prepare/create/delete reservations and successful same-token native events, no other app reservation/stack; only two completion children may be appended, no provider create/update/delete/stop/build call. Original failure/root/history retained; normal worker retries/expiry continue. New operator source is qualified before use; old worker image remains immutable. Original foreground98069 is already in delegated failed-run cleanup; changed host bytes may safely refuse its final controller retirement, which the existing fresh-source predecessor retirement owns after real cleanup completion. Consumers: SessionRecords writer, NativeControl runtime completion, Startup/CLI and existing ConnectedRecordsTests/StartupTests plus full image suites. Reuse same reservations/compiler/native observations; no folder/executor/journal/permission/root schema/check/review schedule. Predicate tests: absent-read-denied but conditional write allowed, conflict/cold/lost-response original-proof validation, malformed/foreign/missing admission/native token/state/extra reservation refusal, zero provider replay and unchanged failure/root. Budgets focused120s, registered trio180s plus mandatory gate. Known separate next risk: actual cleanup build de4c7a2f-3f4d-49a5-8a0f-97bd4468c010 FAILED00:17:01UTC while parent remained RUNNING00:24; official AWS Step Functions CodeBuild docs require project ARN for BatchGetBuilds/StopBuild, but current source grants build ARN. Do not alter live IAM or conflate that separate future-policy correction with this approved metadata repair.
+
+- Nov29 actual post-network failure is confirmed, not guessed: functional immutable report says session-operation-evidence-unavailable. Durable original same-token outcomes show network CREATE_COMPLETE00:13:56.331UTC and DELETE_COMPLETE00:16:39.151UTC; no later dependency prepare exists. Exact controlled-execution child lookup compared through existing transport: operator returns aws-resource-missing, owned ForegroundRole returns aws-access-denied (zero provider resource mutations; credentials stayed in memory). NativeControl.complete_operation reads missing controlled-execution evidence before conditional retention; SessionReads permits ListBucket only for current-root prefix, not these children. Thus successful operation outcome is retained before this missing-record read fails; deletion has the same completion boundary. Current root deleting/functional failed/cleanup_completion null, only original network incarnation. Owned cleanup execution still RUNNING at00:24UTC; its existing StateMachine retries worker failures at60s/max3, and independent expiry stays armed01:28:25UTC. Foreground98069 remains active, no replay/abort/new resource. User question accepted asynchronously for a bounded existing-controller repair of only two missing completion records after original native/gate verification, no provider replay/new permissions/legacy actions; approval not yet received. Keep payload source frozen until safe handoff or approved repair. Future source correction should reuse conditional immutable evidence retention rather than broadening ListBucket. Existing normal predecessor retirement can remove completed failed controller on next session; never invent successful functionality.
+
+- Nov29 continuation98069 advanced beyond prior failure: original expiry session-setup-8cb874c75ab94069a6acb9e5b020cfd3 has retained controlled-execution proof and unchanged01:28:25UTC deadline. One operator read of durable current root at~00:14UTC now shows a0bb6449f3114a3b84ba317085a423d2/open/functional null, original network creation prepare AND execute reservations plus retained network stack incarnation. Foreground successor admission and first application change execution therefore occurred; the recovered c39 root is no longer current, its immutable history remains evidence. No terminal functionality/cleanup result yet. Application admission now exists: pre-application recovery is NOT an eligible cleanup substitute. Continue watching original foreground98069 and owned expiry/normal cleanup, never replay original controller retry marker. No legacy mutation or verified savings.
+
+- Nov29 live approved retry at committed source1fb74a6928be0b188d5924b2f1dcd2db4072e54d is running through normal start command98069, exact original input a0bb6449f3114a3b84ba317085a423d2 and deadline01:28:25UTC. Safe exception-only diagnostic wrapper observes normal factory/advance without altering operation dispatch. Exclusive retry marker retains original execution session-setup-a2c7c1d000174129a846a0eeeee553b8/request3e7bc518031023fd7c11614de034ccad646848967a10457c10acdd0d8899bdcc and original exact change-set/stack ARNs. Native describe at~00:06UTC reports original controller ARN a1ed1b70-eb83-11f1-aea2-02ffc1b6abbb CREATE_COMPLETE; original controlled-execution completion is retained locally. No second retry or new session/image was made. At last local read expiry-arm was still absent while native controller qualification continued. Full service cycle, application cleanup and legacy retirement remain unproved. Do not replay command98069 or retry marker after interruption; reconcile its terminal result and original evidence first.
 
 - Retry final proof: preparation passed38.238s on Nov28 prepared bytes; existing controller/package/retirement trio passed49.499s wall43.773s command, all executed with no findings. Source review hashes match final bytes and diff whitespace check is clean. Read-only exact current plan/choice/publication/ZIP reconstruction matches the original source-upload key and byte count, proving this operator correction does not alter original application input or deadline; zero AWS calls/mutations in that diagnostic. No image publication or original AWS retry has occurred yet. Stage only the six reviewed paths, run the required commit gate, commit, then use the explicitly selected original a0bb setup retry before01:28:25UTC Nov29.
 
@@ -2340,6 +2352,17 @@ Summary: Correct stale current-status paragraphs only: qualified controller46201
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-29T00:02:13Z - Commit recorded
+
+Commit: `1fb74a6928be0b188d5924b2f1dcd2db4072e54d`
+
+Message: fix(deploy): permit one explicitly selected original setup retry
+
+Summary: Approved one extra same-token controller setup request with original inputs and deadline; exclusive dispatch, fresh source/native/permission gates, default no-replay. Focused tests1.371s, final trio49.499s, staged gate54.252s passed. Original live retry and full service cycle pending.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2537,6 +2560,13 @@ ADR impact: covered by session ADR disposition
   Summary: Correct stale current-status paragraphs only: qualified controller46201211454/b934, preserved c39 failure/recovery receipt and current a0bb empty review placeholder/unknown original request/pending retry approval. No executable/schema/check/AWS state changes; frozen image payload verified unchanged. Delayed audit still no event, not proof of non-submission. Native retry approval remains pending; source and all original operation records retained. No successful app cycle, retirement or savings.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `1fb74a6928be0b188d5924b2f1dcd2db4072e54d`
+  Time UTC: 2026-11-29T00:02:13Z
+  Message: fix(deploy): permit one explicitly selected original setup retry
+  Summary: Approved one extra same-token controller setup request with original inputs and deadline; exclusive dispatch, fresh source/native/permission gates, default no-replay. Focused tests1.371s, final trio49.499s, staged gate54.252s passed. Original live retry and full service cycle pending.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2550,9 +2580,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-28T23:45:26Z
-Latest commit SHA: be177161dbb1da2c1320edb6592dd7e1ba0e73bd
-Chat duration: 178561s (02:01:36:01)
+Latest commit at UTC: 2026-11-29T00:02:13Z
+Latest commit SHA: 1fb74a6928be0b188d5924b2f1dcd2db4072e54d
+Chat duration: 179568s (02:01:52:48)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

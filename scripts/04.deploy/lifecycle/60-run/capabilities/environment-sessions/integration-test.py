@@ -5,7 +5,7 @@
 #   version: 7
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [security, sre]
@@ -605,6 +605,77 @@ class StartupTests(unittest.TestCase):
         self.assertEqual(state["execute_attempts"], 1)
         startup.retry_setup_execution = True
         return startup, state, args
+
+    def test_completion_recovery_requires_original_terminal_events_and_never_replays(self):
+        helper = self.setup
+        for fault in (None, "open", "extra", "application", "member", "pagination", "token", "outcome",
+                "control-source", "parameters", "source", "admission"):
+            with self.subTest(fault=fault):
+                startup, _, _ = self.fixture()
+                startup.recovery_only = True
+                startup.binding.update(session_id="a" * 32, source_inputs_sha256="f" * 64)
+                stack = "s-" + "a" * 19 + "-private-network"
+                arn = "arn:aws:cloudformation:eu-west-1:337159794548:stack/" + stack + "/original"
+                startup.plan = {"stack_order": (stack, "s-next-dependency")}
+                keys = ("creation:" + stack + ":prepare", "creation:" + stack + ":execute", "delete:" + stack + ":delete")
+                operations = {key: {"operation_id": "original-" + str(n), "request_sha256": str(n) * 64,
+                    "request": {"kind": "creation" if n < 2 else "delete"}} for n, key in enumerate(keys)}
+                document = {"state": "open" if fault == "open" else "deleting", "functional_result": {"status": "failed"},
+                    "operations": operations, "incarnations": {stack: arn}, "operation_outcomes": {
+                        key: {"status": status, "request_sha256": operations[key]["request_sha256"]}
+                        for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE"))},
+                    "base": {"cleanup_shapes": {stack: {"resource_count": 1}}, "source_plan_sha256": "b" * 64,
+                        "provider_facts": {"qualified-session-control/v1": "c" * 64}}}
+                if fault == "extra": document["operations"]["foreign"] = {}
+                if fault == "outcome": document["operation_outcomes"][keys[1]]["status"] = "CREATE_FAILED"
+                startup.records = SimpleNamespace(observe_existing=lambda: {"document": deepcopy(document)},
+                    bucket="records", key="current.json")
+                control_source = helper.OWNER.CF.template((startup.root / startup.control["template"]).read_text())
+                parameters = {"SessionId": startup.binding["session_id"], "SetupOperatorArn": startup.operator}
+                original = {"template_sha256": hashlib.sha256(helper.OWNER.RESERVATIONS.canonical(control_source)).hexdigest(),
+                    "parameters": parameters}
+                startup.original_creation = {"request": original}
+                startup._completed_gate = lambda *_: helper.require(fault != "admission", "execution-admission-unconfirmed")
+                calls, completions = [], []
+                def provider(service, operation, **arguments):
+                    calls.append((service, operation))
+                    if operation == "describe-stacks":
+                        if arguments["StackName"] != arn:
+                            if fault == "application": return {"Stacks": [{}]}
+                            raise helper.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+                        return {"Stacks": [{"StackId": arn, "StackName": stack, "StackStatus": "DELETE_COMPLETE"}]}
+                    if operation == "list-stack-resources":
+                        return {"StackResourceSummaries": [{"ResourceStatus": "CREATE_COMPLETE" if fault == "member" else "DELETE_COMPLETE"}],
+                            **({"NextToken": "private-canary"} if fault == "pagination" else {})}
+                    if operation == "describe-stack-events":
+                        return {"StackEvents": [{"PhysicalResourceId": arn, "LogicalResourceId": stack,
+                            "ResourceType": "AWS::CloudFormation::Stack", "ResourceStatus": status,
+                            "ClientRequestToken": "foreign" if fault == "token" else operations[key]["operation_id"]}
+                            for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE"))]}
+                    if operation == "get-template": return {"TemplateBody": {} if fault == "control-source" else control_source}
+                    if (service, operation) == ("sts", "assume-role"):
+                        return {"Credentials": {name: "private-canary" for name in ("AccessKeyId", "SecretAccessKey", "SessionToken")}}
+                    self.fail("Forbidden recovery provider call")
+                startup.provider = provider
+                if fault == "source": startup.source_artifact = "sha256:" + "0" * 64
+                qualified = SimpleNamespace(parameters={} if fault == "parameters" else parameters,
+                    guard=lambda *_: None,
+                    roles={"ForegroundRole": "original-foreground"}, activate=lambda actor, **_: self.assertEqual(actor, "foreground"),
+                    complete_operation=lambda context: completions.append(deepcopy(context)))
+                before = deepcopy(document)
+                with patch.object(helper.NATIVE, "NativeControl", return_value=qualified) as native, \
+                        patch.object(helper.OWNER.SESSION_CLI, "SessionProvider", return_value=provider), \
+                        patch.object(helper.OWNER.RECORDS, "SessionRecords", return_value=startup.records):
+                    if fault is None:
+                        self.assertTrue(startup.recover_completion_records())
+                        self.assertEqual([row["reservation"] for row in completions], [operations[key] for key in keys[1:]])
+                        self.assertEqual(native.call_args.kwargs["_original_fingerprint"], "c" * 64)
+                    else:
+                        with self.assertRaises(helper.SetupFailure): startup.recover_completion_records()
+                        self.assertEqual(completions, [])
+                self.assertEqual(document, before)
+                self.assertTrue(all(operation.startswith(("describe-", "list-", "get-"))
+                    or (service, operation) == ("sts", "assume-role") for service, operation in calls))
 
     def test_explicit_setup_retry_keeps_original_token_and_never_retries_twice(self):
         for result in ("complete", "lost", "unchanged"):

@@ -5,7 +5,7 @@
 #   version: 5
 #   status: draft
 #   created_on: "2026-11-28"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [architecture, security, sre]
@@ -213,6 +213,73 @@ class Startup:
             account=self.configuration["account"], region=self.configuration["region"], profile=self.configuration["profile"],
             environment=self.environment, binding=self.binding, guard=lambda *_: None, clock=self.clock)
         return self
+
+    def recover_completion_records(self):
+        """Append two terminal proofs only; never replay an application effect."""
+        require(getattr(self, "recovery_only", False), "recovery-not-selected")
+        document = self.records.observe_existing()["document"]
+        stack = self.plan["stack_order"][0]
+        keys = ("creation:" + stack + ":prepare", "creation:" + stack + ":execute", "delete:" + stack + ":delete")
+        require(document["functional_result"] == {"status": "failed"}
+            and document["state"] in ("sealed", "deleting", "completed")
+            and set(document["operations"]) == set(keys)
+            and set(document["incarnations"]) == {stack}, "recovery-custody-unconfirmed")
+        arn = document["incarnations"][stack]
+        current = self.provider("cloudformation", "describe-stacks", StackName=arn)
+        require(not current.get("NextToken") and len(current.get("Stacks", [])) == 1
+            and current["Stacks"][0].get("StackId") == arn
+            and current["Stacks"][0].get("StackName") == stack
+            and current["Stacks"][0].get("StackStatus") == "DELETE_COMPLETE", "recovery-review-unconfirmed")
+        for other in self.plan["stack_order"][1:]:
+            require(self._missing("describe-stacks", StackName=other) is None, "recovery-application-stack-present")
+        members = self.provider("cloudformation", "list-stack-resources", StackName=arn)
+        rows = members.get("StackResourceSummaries")
+        require(isinstance(rows, list) and len(rows) == document["base"]["cleanup_shapes"][stack]["resource_count"]
+            and not members.get("NextToken") and all(isinstance(row, dict)
+                and row.get("ResourceStatus") == "DELETE_COMPLETE" for row in rows), "recovery-review-unconfirmed")
+        events = self.provider("cloudformation", "describe-stack-events", StackName=arn)
+        require(not events.get("NextToken"), "recovery-review-unconfirmed")
+        for key, status in ((keys[1], "CREATE_COMPLETE"), (keys[2], "DELETE_COMPLETE")):
+            reserved = document["operations"][key]
+            outcome = document["operation_outcomes"].get(key)
+            require(isinstance(outcome, dict) and outcome.get("status") == status
+                and outcome.get("request_sha256") == reserved["request_sha256"]
+                and any(row.get("ResourceStatus") == status and row.get("LogicalResourceId") == stack
+                    and row.get("ResourceType") == "AWS::CloudFormation::Stack" for row in
+                    OWNER.CHANGE_SETS.execution_events(events, reserved["operation_id"], arn)), "execution-unconfirmed")
+        control_source = self.provider("cloudformation", "get-template", StackName=self.control["stack"],
+            TemplateStage="Original").get("TemplateBody")
+        control_source = OWNER.CF.template(control_source) if isinstance(control_source, str) else control_source
+        original = self.original_creation["request"]
+        require(hashlib.sha256(OWNER.RESERVATIONS.canonical(control_source)).hexdigest() == original["template_sha256"],
+            "recovery-custody-unconfirmed")
+        self._completed_gate(original, self.original_creation, len(control_source["Resources"]))
+        qualified = NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=self.binding,
+            control=self.control, owner=OWNER, provider=self.provider, _source=control_source,
+            _original_fingerprint=document["base"]["provider_facts"]["qualified-session-control/v1"])
+        require(qualified.parameters == original["parameters"] and self._source_artifact() == self.source_artifact,
+            "recovery-custody-unconfirmed")
+        # Use only the original foreground role's existing own-session metadata
+        # rights. Temporary credentials remain in memory and are never reported.
+        assumed = self.provider("sts", "assume-role", RoleArn=qualified.roles["ForegroundRole"],
+            RoleSessionName="environment-session-completion-recovery", DurationSeconds=900)
+        credentials = assumed.get("Credentials")
+        require(isinstance(credentials, dict) and all(isinstance(credentials.get(name), str) and credentials[name]
+            for name in ("AccessKeyId", "SecretAccessKey", "SessionToken")), "setup-authority-unconfirmed")
+        environment = {**self.environment, "AWS_ACCESS_KEY_ID": credentials["AccessKeyId"],
+            "AWS_SECRET_ACCESS_KEY": credentials["SecretAccessKey"], "AWS_SESSION_TOKEN": credentials["SessionToken"]}
+        environment.pop("AWS_PROFILE", None)
+        environment.pop("AWS_DEFAULT_PROFILE", None)
+        provider = OWNER.SESSION_CLI.SessionProvider(profile=None, region=self.configuration["region"], environment=environment)
+        qualified.activate("foreground", provider=provider)
+        qualified.records = OWNER.RECORDS.SessionRecords(bucket=self.records.bucket, key=self.records.key,
+            account=self.configuration["account"], region=self.configuration["region"], profile=None,
+            environment=environment, binding=self.binding, guard=qualified.guard, clock=self.clock)
+        for key in keys[1:]:
+            reserved = document["operations"][key]
+            qualified.complete_operation({"binding": self.binding, "reservation": reserved, "request": reserved["request"],
+                "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}})
+        return True
 
     def _unarmed(self, records):
         require(getattr(self, "recovery_only", False), "recovery-not-selected")
@@ -1165,7 +1232,7 @@ if __name__ == "__main__":
     import argparse
     import os
     parser = argparse.ArgumentParser(description="Set up controller publication or recover an explicitly approved unused setup.")
-    parser.add_argument("operation", choices=("publication", "recover-setup"))
+    parser.add_argument("operation", choices=("publication", "recover-setup", "recover-completions"))
     parser.add_argument("--input", type=Path)
     parser.add_argument("--failed-expiry-control-fingerprint")
     parser.add_argument("--stop-unused-expiry", action="store_true")
@@ -1177,11 +1244,15 @@ if __name__ == "__main__":
             startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
             advance = startup.advance
         else:
+            if args.operation == "recover-completions":
+                require(args.failed_expiry_control_fingerprint is None and not args.stop_unused_expiry
+                    and not args.empty_review, "input-invalid")
             require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
             document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
             startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ),
                 failed_expiry_fingerprint=args.failed_expiry_control_fingerprint, stop_unused_expiry=args.stop_unused_expiry, empty_review=args.empty_review)
-            advance = lambda: True if startup.recover_unarmed() else None
+            advance = (startup.recover_completion_records if args.operation == "recover-completions"
+                else lambda: True if startup.recover_unarmed() else None)
         deadline = time.monotonic() + 600
         while advance() is None:
             if time.monotonic() >= deadline:
@@ -1190,6 +1261,7 @@ if __name__ == "__main__":
                 raise SystemExit(2)
             time.sleep(5)
         print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication"
+            else "completion-record-recovery" if args.operation == "recover-completions"
             else "empty-review-setup-recovery" if args.empty_review
             else "pre-application-setup-recovery" if args.stop_unused_expiry else "unarmed-setup-recovery"}))
     except Exception as failure:

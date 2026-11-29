@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [security, sre]
@@ -442,12 +442,14 @@ class NativeControl:
             if name != "foreground-controller-source"), "realization-original-artifacts-changed")
         book = self._runtime_book(context, artifacts=artifacts)
         self.realization.validate_retained(book.contract, original, book.plan_digest, artifacts, through="execution-preflight")
-        completed = self.records.operation_evidence(reservation, "controlled-execution")
-        if completed is not None:
+        def validate(completed):
             self.realization.validate_retained(book.contract, completed, book.plan_digest, artifacts)
-            return
-        completed = book.completed(original)
-        self.records.operation_evidence(reservation, "controlled-execution", completed)
+        # Conditional retention never needs permission to distinguish an absent
+        # object from a denied GET. Conflicts retain and validate the original
+        # complete proof, including its original timestamp, without overwrite.
+        completed = self.records.operation_evidence(reservation, "controlled-execution",
+            book.completed(original), validate_existing=validate)
+        validate(completed)
 
     def admit_successor(self, old, document):
         self._require(self.actor == "foreground" and callable(self.setup_provider), "control-successor-prohibited")

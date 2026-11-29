@@ -5,7 +5,7 @@
 #   version: 9
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [security, sre]
@@ -2202,10 +2202,14 @@ class SessionHandoffTests(unittest.TestCase):
         self.assertEqual(self.read()["calls"], calls)
 
     def test_runtime_gate_handoff_retains_original_admission_and_blocks_missing_proof(self):
+        with self.in_process_aws():
+            self._runtime_gate_handoff_cases()
+
+    def _runtime_gate_handoff_cases(self):
         assembly = load("session_runtime_gate_fixture", ROOT /
             "scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/aws.py")
         initial = self.read()
-        for fault in (None, "storage", "component"):
+        for fault in (None, "storage", "component", "missing-read-denied", "lost-completion-response", "forged-existing"):
             with self.subTest(fault=fault):
                 self.write(deepcopy(initial))
                 native = assembly.NativeControl.__new__(assembly.NativeControl)
@@ -2228,16 +2232,35 @@ class SessionHandoffTests(unittest.TestCase):
                     preflight=native.preflight, completion=native.complete_operation)
                 self.initialize()
                 retained = self.records.operation_evidence
-                def store(reservation, phase, proof=None):
+                lost = []
+                def store(reservation, phase, proof=None, **options):
                     if fault == "storage" and proof is not None:
                         raise OWNER.RECORDS.SessionRecordFailure("session-operation-evidence-unavailable")
-                    return retained(reservation, phase, proof)
+                    if fault == "missing-read-denied" and phase == "controlled-execution" and proof is None:
+                        raise OWNER.RECORDS.SessionRecordFailure("session-operation-evidence-unavailable")
+                    if fault == "forged-existing" and phase == "controlled-execution" and proof is not None and not lost:
+                        lost.append(True)
+                        retained(reservation, phase, {"invalid": "private-canary"})
+                    value = retained(reservation, phase, proof, **options)
+                    if fault == "lost-completion-response" and phase == "controlled-execution" and proof is not None and not lost:
+                        lost.append(True)
+                        raise OWNER.RECORDS.SessionRecordFailure("session-operation-evidence-unavailable")
+                    return value
                 with patch.object(self.records, "operation_evidence", side_effect=store):
-                    if fault is not None:
+                    if fault in ("storage", "component"):
                         self.failed(lambda: self.adapter.prepare("creation", **self.inputs), "preflight-unconfirmed")
                         self.assertEqual(self.read()["submissions"], [])
                         continue
                     self.adapter.prepare("creation", **self.inputs)
+                    if fault == "forged-existing":
+                        self.assertEqual(self.adapter.execute("creation", **self.inputs)["status"], "unknown")
+                        self.assertEqual(self.adapter.execute("creation", **self.inputs)["status"], "unknown")
+                        self.assertEqual(len(self.read()["submissions"]), 2)
+                        continue
+                    if fault == "lost-completion-response":
+                        with self.assertRaises(OWNER.RECORDS.SessionRecordFailure):
+                            self.adapter.execute("creation", **self.inputs)
+                        self.assertEqual(len(self.read()["submissions"]), 2)
                     self.assertEqual(self.adapter.execute("creation", **self.inputs)["status"], "succeeded")
                     document = self.records.observe_existing()["document"]
                     record = document["operations"]["creation:" + self.stack + ":execute"]

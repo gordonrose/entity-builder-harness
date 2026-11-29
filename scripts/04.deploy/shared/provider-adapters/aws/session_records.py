@@ -5,7 +5,7 @@
 #   version: 8
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.provider-outcomes
 #   disciplines: [security, sre]
@@ -889,9 +889,12 @@ class SessionRecords:
                 raise SessionRecordFailure("session-predecessor-changed")
         return copy.deepcopy(candidate)
 
-    def operation_evidence(self, reservation, phase, proof=None):
+    def operation_evidence(self, reservation, phase, proof=None, *, validate_existing=None):
         """Immutable gate custody belongs to an already reserved operation."""
         if phase not in ("live-read", "execution-preflight", "controlled-execution", "setup-recovery") or not isinstance(reservation, dict):
+            raise SessionRecordFailure("session-operation-evidence-invalid")
+        if validate_existing is not None and not (phase == "controlled-execution"
+                and isinstance(proof, dict) and callable(validate_existing)):
             raise SessionRecordFailure("session-operation-evidence-invalid")
         document = self.observe_existing()["document"]
         if not any(value == reservation for value in document["operations"].values()):
@@ -902,6 +905,7 @@ class SessionRecords:
         key = self._child_key("realization-" + hashlib.sha256(RESERVATIONS.canonical(expected)).hexdigest())
         self._authorize("read-child" if proof is None else "retain-child")
         try:
+            conflict = False
             if proof is not None:
                 if not isinstance(proof, dict):
                     raise SessionRecordFailure("session-operation-evidence-invalid")
@@ -912,6 +916,7 @@ class SessionRecords:
                 except CLI.CliFailure as failure:
                     if failure.code != "aws-condition-conflict":
                         raise
+                    conflict = True
             try:
                 raw, _ = self._read_bytes(key=key, limit=CHILD_LIMIT, child=True)
             except CLI.CliFailure as failure:
@@ -920,9 +925,11 @@ class SessionRecords:
                 raise
             value = json.loads(raw, object_pairs_hook=_duplicate_safe)
             if not (isinstance(value, dict) and set(value) == set(expected) | {"proof"}
-                    and {name: value[name] for name in expected} == expected and isinstance(value["proof"], dict)
-                    and (proof is None or raw == RESERVATIONS.canonical({**expected, "proof": proof}))):
+                    and {name: value[name] for name in expected} == expected and isinstance(value["proof"], dict)):
                 raise SessionRecordFailure("session-operation-evidence-mismatch")
+            if proof is not None and raw != RESERVATIONS.canonical({**expected, "proof": proof}):
+                if not (conflict and validate_existing is not None and validate_existing(value["proof"]) is None):
+                    raise SessionRecordFailure("session-operation-evidence-mismatch")
             return copy.deepcopy(value["proof"])
         except SessionRecordFailure:
             raise
