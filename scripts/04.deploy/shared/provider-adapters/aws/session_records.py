@@ -571,6 +571,11 @@ class SessionRecords:
             metadata = self._write_bytes(raw, key=self._child_key(digest), child=True)
         except CLI.CliFailure as failure:
             if failure.code == "aws-condition-conflict":
+                # Content-addressed retry recovers bytes, never freshness or
+                # provider authority. The original parent CAS still admits them.
+                reference = self._observe_child(raw, max_bytes=max_bytes)
+                if reference is not None:
+                    return reference
                 raise SessionRecordFailure("session-child-conflict") from None
             code = failure.code if failure.code in CLI_FAILURE_CODES else "aws-command-failed"
             raise SessionRecordFailure("session-child-retention-unconfirmed:" + code) from None
@@ -838,8 +843,7 @@ class SessionRecords:
             if self._read_child(document["cleanup_completion"], max_bytes=CHILD_LIMIT) != raw:
                 raise SessionRecordFailure("session-completion-conflict")
             return copy.deepcopy(document["cleanup_completion"])
-        reference = self._observe_child(raw, max_bytes=CHILD_LIMIT)
-        document["cleanup_completion"] = reference or self._retain_child(raw, max_bytes=CHILD_LIMIT)
+        document["cleanup_completion"] = self._retain_child(raw, max_bytes=CHILD_LIMIT)
         return self._write(document, prior, "retain-cleanup-completion")["cleanup_completion"]
 
     def storage(self, kind, *, reconciled_operations_sha256=None, physical_manifest_sha256=None):

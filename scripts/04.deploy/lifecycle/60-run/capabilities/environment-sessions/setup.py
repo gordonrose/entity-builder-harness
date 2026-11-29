@@ -214,9 +214,9 @@ class Startup:
             environment=self.environment, binding=self.binding, guard=lambda *_: None, clock=self.clock)
         return self
 
-    def recover_completion_records(self):
-        """Append two terminal proofs only; never replay an application effect."""
-        require(getattr(self, "recovery_only", False), "recovery-not-selected")
+    def recover_completion_records(self, *, finalize_cleanup=False):
+        """Recover original terminal metadata; never replay an application effect."""
+        require(getattr(self, "recovery_only", False) and type(finalize_cleanup) is bool, "recovery-not-selected")
         document = self.records.observe_existing()["document"]
         stack = self.plan["stack_order"][0]
         keys = ("creation:" + stack + ":prepare", "creation:" + stack + ":execute", "delete:" + stack + ":delete")
@@ -259,6 +259,26 @@ class Startup:
             _original_fingerprint=document["base"]["provider_facts"]["qualified-session-control/v1"])
         require(qualified.parameters == original["parameters"] and self._source_artifact() == self.source_artifact,
             "recovery-custody-unconfirmed")
+        if finalize_cleanup:
+            qualified.activate("requester")
+            require(self._builds_complete(qualified), "recovery-work-observation-unconfirmed")
+            records = OWNER.RECORDS.SessionRecords(bucket=self.records.bucket, key=self.records.key,
+                account=self.configuration["account"], region=self.configuration["region"], profile=self.configuration["profile"],
+                environment=self.environment, binding=self.binding, guard=qualified.guard, clock=self.clock)
+            qualified.records = records
+            for key in keys[1:]:
+                reserved = document["operations"][key]
+                qualified.complete_operation({"binding": self.binding, "reservation": reserved, "request": reserved["request"],
+                    "source_plan_sha256": document["base"]["source_plan_sha256"], "gate_facts": {"status": "succeeded"}})
+            def read(service, operation, **arguments):
+                require(operation.startswith(("get-", "describe-", "list-", "batch-get-")), "recovery-operation-prohibited")
+                return self.provider(service, operation, **arguments)
+            operations = OWNER.SessionOperations(self.plan, records, provider=read, preflight=qualified.cleanup_record_preflight,
+                source_root=self.root, approved_max_duration_seconds=7200,
+                qualified_facts={"qualified-session-control/v1": qualified.fingerprint}, completion=qualified.complete_operation)
+            result = operations.complete_cleanup()
+            require(result.get("status") == "completed", "cleanup-record-unconfirmed")
+            return True
         # Use only the original foreground role's existing own-session metadata
         # rights. Temporary credentials remain in memory and are never reported.
         assumed = self.provider("sts", "assume-role", RoleArn=qualified.roles["ForegroundRole"],
@@ -1097,10 +1117,16 @@ class Startup:
                     except OWNER.SESSION_CLI.SessionProviderFailure:
                         pass
                 return False
+        if not self._builds_complete(qualified):
+            return False
+        return self._delete_setup(records, request, qualified, store, unused=unarmed)
+
+    def _builds_complete(self, qualified):
         builds = self.provider("codebuild", "list-builds-for-project", projectName=qualified.project["name"], sortOrder="ASCENDING")
         ids = builds.get("ids")
-        require(isinstance(ids, list) and all(isinstance(value, str)
-            and value.startswith(qualified.project["name"] + ":") for value in ids), "builds-unconfirmed")
+        require(isinstance(ids, list) and not builds.get("nextToken") and all(isinstance(value, str)
+            and value.startswith(qualified.project["name"] + ":") for value in ids)
+            and len(set(ids)) == len(ids), "builds-unconfirmed")
         for offset in range(0, len(ids), 100):
             selected = ids[offset:offset + 100]
             result = self.provider("codebuild", "batch-get-builds", ids=selected)
@@ -1110,7 +1136,7 @@ class Startup:
                 and all(row.get("projectName") == qualified.project["name"] for row in builds), "builds-unconfirmed")
             if not all(row.get("buildComplete") is True for row in builds):
                 return False
-        return self._delete_setup(records, request, qualified, store, unused=unarmed)
+        return True
 
     def _delete_setup(self, records, request, qualified, store, *, unused):
         """One original gated sender for the exact owned setup metadata ARN."""
@@ -1231,8 +1257,8 @@ class PublicationStartup(Startup):
 if __name__ == "__main__":
     import argparse
     import os
-    parser = argparse.ArgumentParser(description="Set up controller publication or recover an explicitly approved unused setup.")
-    parser.add_argument("operation", choices=("publication", "recover-setup", "recover-completions"))
+    parser = argparse.ArgumentParser(description="Set up controller publication or recover explicitly approved original session metadata.")
+    parser.add_argument("operation", choices=("publication", "recover-setup", "recover-completions", "recover-cleanup"))
     parser.add_argument("--input", type=Path)
     parser.add_argument("--failed-expiry-control-fingerprint")
     parser.add_argument("--stop-unused-expiry", action="store_true")
@@ -1244,15 +1270,15 @@ if __name__ == "__main__":
             startup = PublicationStartup(root=ROOT, environment=dict(os.environ))
             advance = startup.advance
         else:
-            if args.operation == "recover-completions":
+            if args.operation in {"recover-completions", "recover-cleanup"}:
                 require(args.failed_expiry_control_fingerprint is None and not args.stop_unused_expiry
                     and not args.empty_review, "input-invalid")
             require(args.input is not None and args.input.stat().st_size <= 131072, "input-invalid")
             document = json.loads(args.input.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)
             startup = Startup.recovery(root=ROOT, document=document, environment=dict(os.environ),
                 failed_expiry_fingerprint=args.failed_expiry_control_fingerprint, stop_unused_expiry=args.stop_unused_expiry, empty_review=args.empty_review)
-            advance = (startup.recover_completion_records if args.operation == "recover-completions"
-                else lambda: True if startup.recover_unarmed() else None)
+            advance = (lambda: startup.recover_completion_records(finalize_cleanup=args.operation == "recover-cleanup")) if args.operation in {"recover-completions", "recover-cleanup"} else (
+                lambda: True if startup.recover_unarmed() else None)
         deadline = time.monotonic() + 600
         while advance() is None:
             if time.monotonic() >= deadline:
@@ -1262,6 +1288,7 @@ if __name__ == "__main__":
             time.sleep(5)
         print(json.dumps({"status": "completed", "stage": "publication-infrastructure" if args.operation == "publication"
             else "completion-record-recovery" if args.operation == "recover-completions"
+            else "cleanup-record-recovery" if args.operation == "recover-cleanup"
             else "empty-review-setup-recovery" if args.empty_review
             else "pre-application-setup-recovery" if args.stop_unused_expiry else "unarmed-setup-recovery"}))
     except Exception as failure:

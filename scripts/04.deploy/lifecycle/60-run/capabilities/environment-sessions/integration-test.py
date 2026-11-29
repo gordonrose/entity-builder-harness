@@ -608,9 +608,11 @@ class StartupTests(unittest.TestCase):
 
     def test_completion_recovery_requires_original_terminal_events_and_never_replays(self):
         helper = self.setup
-        for fault in (None, "open", "extra", "application", "member", "pagination", "token", "outcome",
-                "control-source", "parameters", "source", "admission"):
-            with self.subTest(fault=fault):
+        from itertools import product
+        for finalize, fault in product((False, True), (None, "open", "extra", "application", "member", "pagination", "token", "outcome",
+                "control-source", "parameters", "source", "admission", "build-active", "build-foreign", "build-pagination", "residual")):
+            if not finalize and fault in {"build-active", "build-foreign", "build-pagination", "residual"}: continue
+            with self.subTest(finalize=finalize, fault=fault):
                 startup, _, _ = self.fixture()
                 startup.recovery_only = True
                 startup.binding.update(session_id="a" * 32, source_inputs_sha256="f" * 64)
@@ -639,6 +641,11 @@ class StartupTests(unittest.TestCase):
                 calls, completions = [], []
                 def provider(service, operation, **arguments):
                     calls.append((service, operation))
+                    if operation == "list-builds-for-project":
+                        return {"ids": ["own-cleanup:original"], **({"nextToken": "more"} if fault == "build-pagination" else {})}
+                    if operation == "batch-get-builds":
+                        return {"builds": [{"id": "own-cleanup:original", "projectName": "foreign" if fault == "build-foreign" else "own-cleanup",
+                            "buildComplete": fault != "build-active"}]}
                     if operation == "describe-stacks":
                         if arguments["StackName"] != arn:
                             if fault == "application": return {"Stacks": [{}]}
@@ -660,21 +667,30 @@ class StartupTests(unittest.TestCase):
                 if fault == "source": startup.source_artifact = "sha256:" + "0" * 64
                 qualified = SimpleNamespace(parameters={} if fault == "parameters" else parameters,
                     guard=lambda *_: None,
-                    roles={"ForegroundRole": "original-foreground"}, activate=lambda actor, **_: self.assertEqual(actor, "foreground"),
+                    project={"name": "own-cleanup"}, fingerprint="c" * 64, cleanup_record_preflight=lambda _: None,
+                    roles={"ForegroundRole": "original-foreground"}, activate=lambda actor, **_: self.assertEqual(actor, "requester" if finalize else "foreground"),
                     complete_operation=lambda context: completions.append(deepcopy(context)))
                 before = deepcopy(document)
                 with patch.object(helper.NATIVE, "NativeControl", return_value=qualified) as native, \
                         patch.object(helper.OWNER.SESSION_CLI, "SessionProvider", return_value=provider), \
-                        patch.object(helper.OWNER.RECORDS, "SessionRecords", return_value=startup.records):
+                        patch.object(helper.OWNER.RECORDS, "SessionRecords", return_value=startup.records), \
+                        patch.object(helper.OWNER, "SessionOperations", return_value=SimpleNamespace(
+                            complete_cleanup=lambda: {"status": "unknown" if fault == "residual" else "completed"})) as operations_factory:
                     if fault is None:
-                        self.assertTrue(startup.recover_completion_records())
+                        self.assertTrue(startup.recover_completion_records(finalize_cleanup=finalize))
                         self.assertEqual([row["reservation"] for row in completions], [operations[key] for key in keys[1:]])
                         self.assertEqual(native.call_args.kwargs["_original_fingerprint"], "c" * 64)
                     else:
-                        with self.assertRaises(helper.SetupFailure): startup.recover_completion_records()
-                        self.assertEqual(completions, [])
+                        with self.assertRaises(helper.SetupFailure): startup.recover_completion_records(finalize_cleanup=finalize)
+                        if fault != "residual": self.assertEqual(completions, [])
+                    if finalize and operations_factory.called:
+                        read = operations_factory.call_args.kwargs["provider"]
+                        for operation in ("create-change-set", "execute-change-set", "delete-stack", "stop-execution", "start-execution"):
+                            with self.assertRaises(helper.SetupFailure): read("cloudformation", operation)
+                    else:
+                        self.assertFalse(operations_factory.called)
                 self.assertEqual(document, before)
-                self.assertTrue(all(operation.startswith(("describe-", "list-", "get-"))
+                self.assertTrue(all(operation.startswith(("describe-", "list-", "get-", "batch-get-"))
                     or (service, operation) == ("sts", "assume-role") for service, operation in calls))
 
     def test_explicit_setup_retry_keeps_original_token_and_never_retries_twice(self):
@@ -1288,6 +1304,38 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(json.loads(output.getvalue())["stage"], "setup")
 
 class NativeControlTests(unittest.TestCase):
+    def test_cleanup_record_preflight_is_metadata_only_and_preserves_normal_requester_fence(self):
+        native = ASSEMBLY.NativeControl.__new__(ASSEMBLY.NativeControl)
+        native.actor, native.binding, native.control = "requester", {"session_id": "a" * 32}, {"stack": "owned"}
+        native.roles = {"CreationRole": "create", "CleanupRole": "cleanup"}
+        native.no_backup_plans = True
+        document = {"state": "deleting", "functional_result": {"status": "failed"},
+            "base": {"source_plan_sha256": "a" * 64}}
+        native.records = SimpleNamespace(observe_existing=lambda: {"document": deepcopy(document)})
+        context = {"action": "complete-cleanup", "binding": native.binding, "source_plan_sha256": "a" * 64,
+            "source_plan": {"control": native.control, "execution_roles": {"creation": "create", "cleanup": "cleanup"}}}
+        self.assertIsNone(native.cleanup_record_preflight(context))
+        with self.assertRaises(ASSEMBLY.TaskAssemblyFailure): native.preflight(context)
+        for action in ("delete", "stop-task", "task", "creation-execute", "cleanup-worker-start"):
+            with self.subTest(action=action), self.assertRaises(ASSEMBLY.TaskAssemblyFailure):
+                native.cleanup_record_preflight({**context, "action": action})
+        for field, value in (("state", "open"), ("functional_result", {"status": "succeeded"})):
+            old = document[field]; document[field] = value
+            with self.assertRaises(ASSEMBLY.TaskAssemblyFailure): native.cleanup_record_preflight(context)
+            document[field] = old
+        for actor in ("foreground", "worker", None):
+            native.actor = actor
+            with self.assertRaises(ASSEMBLY.TaskAssemblyFailure): native.cleanup_record_preflight(context)
+        native.actor = "requester"
+        with self.assertRaises(ASSEMBLY.TaskAssemblyFailure):
+            native.cleanup_record_preflight({**context, "binding": {"session_id": "b" * 32}})
+        with self.assertRaises(ASSEMBLY.TaskAssemblyFailure):
+            native.cleanup_record_preflight({**context, "source_plan_sha256": "b" * 64})
+        with self.assertRaises(ASSEMBLY.TaskAssemblyFailure):
+            native.cleanup_record_preflight({**context, "source_plan": {**context["source_plan"], "control": {"stack": "foreign"}}})
+        native.no_backup_plans = False
+        with self.assertRaises(ASSEMBLY.TaskAssemblyFailure): native.cleanup_record_preflight(context)
+
     def test_cleanup_launch_policy_requires_own_base_arn_and_a_qualifier(self):
         root = HERE.parents[5]
         preparation = load("cleanup_launch_policy_source", root / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py")

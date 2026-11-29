@@ -1,7 +1,7 @@
 <!-- agentic-artifact:
 schema: agentic-artifact/v3
 id: aws.standard.operational-realization-applicability
-version: 25
+version: 26
 status: active
 created_on: "2026-10-24"
 updated_on: "2026-11-29"
@@ -726,6 +726,22 @@ existing proof against the original source/plan/gates; never replace it. Do not
 rewrite the failed result/root/history, replay any provider effect, grant new
 permissions or invent cleanup success. Original workers/retries/expiry remain
 the owners of physical cleanup and its authoritative completion.
+
+With separate explicit cleanup-record finalization approval, this same recovery
+may use the original qualified setup operator's existing metadata rights to
+retain the normal cleanup result. Require the original completion-recovery
+proof above, terminal owned cleanup builds and closed failed admission. The
+normal whole-graph cleanup validator must freshly prove every started resource
+and artifact terminal and every other planned stack absent. A code-owned
+metadata-only preflight admits only complete-cleanup; ordinary requester and
+worker permissions are unchanged. The application provider is read-only: no
+create, execute, delete, start or stop call is permitted. Use the normal immutable
+content-addressed child and original parent conditional-write protocol, verifying
+any conflicting child exactly. Preserve the failed functional result, source,
+operations and all historical versions. Existing worker/expiry executions are
+not stopped or rewritten here; controller retirement remains its separate
+normal gated operation. This records verified cleanup, never successful tests,
+provider replay authority or legacy retirement.
 
 A separately approved controller-setup retry may make exactly one additional
 ExecuteChangeSet request with the original reservation/token and unchanged

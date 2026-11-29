@@ -15,9 +15,9 @@ transcript_source:
 latest_context_packet_id:
 latest_context_packet_routing_summary:
 latest_context_packet_at_utc:
-latest_commit_at_utc: 2026-11-29T00:02:13Z
-latest_commit_sha: 1fb74a6928be0b188d5924b2f1dcd2db4072e54d
-chat_duration: 179568s (02:01:52:48)
+latest_commit_at_utc: 2026-11-29T00:41:29Z
+latest_commit_sha: e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd
+chat_duration: 181924s (02:02:32:04)
 estimated_chat_tokens: unavailable; transcript source not supplied by chat
 estimated_chat_cost: unavailable; estimated chat tokens are unavailable
 estimated_chat_cost_basis: unavailable; estimated chat tokens are unavailable
@@ -44,6 +44,16 @@ reducing aws bill
 - The default sandbox fails at its full `/tmp` mount. Bounded local fixtures use approved escalation and their existing temporary-root support with `TMPDIR=/var/tmp`; no unrelated temporary data was deleted.
 
 ## Decisions Made
+
+- Cleanup-finalization final registered proof passed33.378s (27.539s commands): controller, image-package and retirement-observation all executed against final prepared bytes, no findings. Earlier focused storage pair4.354s and recovery/preflight pair0.440s cover the named metadata risks; broad historical600s integration remains unproved, and no successful live app cycle or savings is claimed. The required staged gate and committed-source exact a0bb recovery are next. Future own-project status-policy correction remains held at original template bytes until closure.
+
+- Cleanup-finalization source review: ordinary requester still cannot complete cleanup; the separately selected metadata callback requires original requester identity, failed closed source-bound record and unchanged native plan/roles/backup qualification. Setup reuses the same original native/gate proof and build-terminal checker as normal retirement, then calls the existing full graph cleanup validator through a read-only provider. No new resource sender or permission. Conditional child retries verify both latest and exact version; original parent CAS still owns adoption. The read-only observation helper remains necessary for positive conflict recovery, not initial missing reads. Existing shared two-method proof passed4.354s, including denied missing reads/orphan-parent conflict, and original-fault modes. Expanded recovery/preflight pair passed0.440s after correcting a fixture-only read classification to include batch-get; initial four fixture assertions failed and were not claimed as passes. Recovery's normal-validator wiring is mocked in its boundary fixture; the real conditional storage is exercised separately and actual AWS closure is still pending. Image suite now explicitly includes that storage method. No new script/check/schedule/folder/schema or application/production change; finite diagnostics remain partial. Freeze nine reviewed paths; final preparation/trio180s/mandatory gate, then committed-source live recovery.
+
+- Nov29 approved cleanup-record finalization increment: previous status turn yielded the terminal original foreground result (functional failed, cleanup pending), not milestone completion. Consumers are the existing content-addressed child writer, normal whole-graph cleanup validator, qualified native requester and setup recovery CLI. Conditional Put precedes missing reads; an existing content-addressed child must verify exact current/versioned bytes, and original parent CAS still owns adoption. Existing bounded first-dependency recovery will verify original same-token native create/delete and setup gates, then permit only normal metadata completion under the original operator, with a read-only provider boundary and terminal-build proof. Failure verdict/history remain unchanged. Reuse existing handoff/Startup/NativeControl tests and image selections; no file, permission, schema, executor, check or review schedule is added. Named risks: missing-read denial, lost response/conflicting child, stale parent, native residual resources, active builds, foreign source/action/actor and accidental provider replay. Focused fixture budget120s, final existing registered trio180s plus required commit gate. Hold only our uncommitted future IAM template/test proposal at exact e79 bytes until old configuration closure, then reapply; never mutate the running IAM/project.
+
+- Future status-policy self-review complete: one ExpiryRole resource reference now resolves BatchGetBuilds/StopBuild to the exact same own Cleanup project used by StartBuild; action set/other roles/production/app rights unchanged, no live IAM mutation. Existing NativeControlTests source assertion passes0.032s after fixture-only GetAtt rendering correction to the real attribute mechanism. One initial native simulation assertion failed because IAM grouped per-action ResourceSpecificResults rather than six top-level rows; no pass was claimed. Correctly projected read-only simulation reports six granular results: both actions allowed own project, denied foreign project and build ARN, no truncation; this qualifies statement semantics only, not effective deployed IAM or live wait behavior. Existing diagnostic producer source bytes/conditions are unchanged from e79; their review hashes remain valid, no ledger refresh needed. Existing controller/image suite already selects all NativeControlTests. No new files/scripts/check/review schedule/execution lane, ordinary intended-resource correctness fix. Three paths frozen; prepare then existing trio180s and required gate, commit/push approved task branch, publish one combined corrected controller image under standing replacement approvals. Original failed app has not become successful; normal cleanup/old controller retirement remain pending, no legacy deletion/savings.
+
+- Nov29 exact completion-record recovery52577 completed terminal0 at source e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd. Both original completion children were reconciled through normal compiler/conditional retention and original foreground metadata rights; no provider effect, root/failure rewrite or permissions changed. Original foreground98069 and existing cleanup retries/expiry remain owners of cleanup completion. Next smallest authorized source correction: fix only ExpiryRole BatchGetBuilds/StopBuild Resource from build ARN to its own Cleanup project ARN; preserve action set, project/role identity, reviewer protections and running stack/IAM. Official AWS Step Functions CodeBuild StartBuild.sync generated policy and service authorization reference both require project resources (https://docs.aws.amazon.com/step-functions/latest/dg/connect-codebuild.html). This is future-controller source only; original recovery is finished before changing template/plan identity. Existing NativeControlTests and registered controller/image suites own the counterexample, no new check or schedule. Source fixture plus one native IAM policy simulation will bind exact project and reject foreign project/build resources; this is statement semantics, not effective deployed-role qualification. New qualified controller publication and live recreation still required before acceptance; no successful app cycle or legacy retirement yet.
 
 - Completion-recovery final focused proof passed: preparation59.125s, existing controller/retirement executed and unchanged package evidence reused; final trio53.385s wall44.590s command, no findings. Expanded real handoff includes denied missing reads, lost completion response, cold/conflict validation and forged-existing rejection with exactly original provider submissions. Startup recovery includes native/source/admission/extra-resource refusal cases and no provider effect; its gate/native composition is separately mocked, while actual compiler/store/sender proof is the shared runtime fixture. Earlier broad aws-environment-sessions600s failure remains unproved; do not claim broad provider/full delivery proof. Reviewed source hashes match current bytes; existing selected image suites include all changes, no new files/checks/schedules. Eight paths frozen for mandatory staged gate and source checkpoint, then exact approved a0bb completion-record recovery through existing setup CLI. Original foreground98069 still watches failed-run normal cleanup; no live repair has been attempted yet.
 
@@ -2363,6 +2373,17 @@ Summary: Approved one extra same-token controller setup request with original in
 
 ADR impact: covered by session ADR disposition
 
+
+### 2026-11-29T00:41:29Z - Commit recorded
+
+Commit: `e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd`
+
+Message: fix(deploy): retain terminal evidence without absent-object reads
+
+Summary: Approved exact two-record recovery, original native/gate proof, conditional terminal retention with validated conflicts and no provider replay/new permissions. Recovery boundaries and coupled handoff tests passed; final focused trio53.385s, mandatory gate72.236s. Live repair and normal cleanup remain pending.
+
+ADR impact: covered by session ADR disposition
+
 ## Sub-Agent Activity
 
 - `/root/production_profile_review` reviewed the supplied revised design (no independent source/provider access). Incorporated its production-parity, upgrade-fixture, protected-cleanup and post-expiry retry safeguards; retained explicit residual-cost limits. Parent owns final source/document review.
@@ -2567,6 +2588,13 @@ ADR impact: covered by session ADR disposition
   Summary: Approved one extra same-token controller setup request with original inputs and deadline; exclusive dispatch, fresh source/native/permission gates, default no-replay. Focused tests1.371s, final trio49.499s, staged gate54.252s passed. Original live retry and full service cycle pending.
   ADR impact: covered by session ADR disposition
 
+
+- Commit: `e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd`
+  Time UTC: 2026-11-29T00:41:29Z
+  Message: fix(deploy): retain terminal evidence without absent-object reads
+  Summary: Approved exact two-record recovery, original native/gate proof, conditional terminal retention with validated conflicts and no provider replay/new permissions. Recovery boundaries and coupled handoff tests passed; final focused trio53.385s, mandatory gate72.236s. Live repair and normal cleanup remain pending.
+  ADR impact: covered by session ADR disposition
+
 ## Main Refresh Conflicts
 
 - None recorded yet.
@@ -2580,9 +2608,9 @@ Reason: Extend profile-driven deployment with isolated temporary instances, reta
 ## Session Metrics
 
 Raised at UTC: 2026-11-26T22:09:25Z
-Latest commit at UTC: 2026-11-29T00:02:13Z
-Latest commit SHA: 1fb74a6928be0b188d5924b2f1dcd2db4072e54d
-Chat duration: 179568s (02:01:52:48)
+Latest commit at UTC: 2026-11-29T00:41:29Z
+Latest commit SHA: e79b1d4d9b30771e7785fef6bfb92e9c6db1d2bd
+Chat duration: 181924s (02:02:32:04)
 Estimated chat tokens: unavailable; transcript source not supplied by chat
 Estimated chat cost: unavailable; estimated chat tokens are unavailable
 Estimated chat cost basis: unavailable; estimated chat tokens are unavailable

@@ -5,7 +5,7 @@
 #   version: 1
 #   status: draft
 #   created_on: "2026-11-28"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.environment-lifecycle
 #   disciplines: [architecture, security, sre]
@@ -48,7 +48,7 @@ session_image_cli="$(timeout 30 docker run --rm --network none --read-only --tmp
 }
 # Fixtures execute their synthetic CLI processes from scratch storage only.
 timeout 180 docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m --entrypoint /usr/local/bin/python3 "$session_image_tag" -I -B /opt/controller/scripts/04.deploy/lifecycle/60-run/capabilities/environment-sessions/integration-test.py CommandTests ControllerTests StartupTests NativeControlTests NativeRoleBoundaryTests CleanupObservationTests ConnectedRecordsTests.test_network_role_binding_uses_original_output_and_never_replays_retained_intent ConnectedRecordsTests.test_recovered_failure_handoff_keeps_history_and_requires_native_closure ConnectedRecordsTests.test_actual_foreground_assembly_keeps_operator_access_only_for_readonly_predecessor
-timeout 180 docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m --entrypoint /usr/local/bin/python3 "$session_image_tag" -I -B /opt/controller/scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py SessionHandoffTests.test_runtime_gate_handoff_retains_original_admission_and_blocks_missing_proof SessionHandoffTests.test_operation_gate_evidence_is_reserved_immutable_and_readable_after_restart
+timeout 180 docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m --entrypoint /usr/local/bin/python3 "$session_image_tag" -I -B /opt/controller/scripts/04.deploy/shared/provider-adapters/aws/environment-sessions-test.py SessionHandoffTests.test_runtime_gate_handoff_retains_original_admission_and_blocks_missing_proof SessionHandoffTests.test_operation_gate_evidence_is_reserved_immutable_and_readable_after_restart SessionHandoffTests.test_cleanup_completion_conditional_write_handles_denied_missing_reads_and_parent_conflict
 session_image_inputs=()
 while IFS= read -r -d '' session_image_path; do
   session_image_inputs+=(--input "$session_image_path")

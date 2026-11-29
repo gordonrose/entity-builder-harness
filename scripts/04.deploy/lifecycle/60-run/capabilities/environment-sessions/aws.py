@@ -333,14 +333,27 @@ class NativeControl:
         self._require(self.actor in ("foreground", "worker", "requester") and binding == self.binding, "control-context-unconfirmed")
 
     def preflight(self, context):
-        self.guard(context["action"], context["binding"])
-        plan = context["source_plan"]
-        self._require(plan.get("control") == self.control and plan["execution_roles"] == {
-            "creation": self.roles["CreationRole"], "cleanup": self.roles["CleanupRole"]}, "control-plan-mismatch")
         allowed = {"seal", "stop-task", "prepare-discard-prepare", "prepare-discard-execute", "delete", "complete-cleanup"} if self.actor == "worker" else {
             "initialize", "seal", "creation-prepare", "creation-execute", "activation-prepare", "activation-execute", "task", "cleanup-worker-start"}
         if self.actor == "requester":
             allowed = {"seal", "cleanup-worker-start"}
+        self._preflight(context, allowed)
+
+    def cleanup_record_preflight(self, context):
+        """Qualified operator metadata recovery; not normal teardown authority."""
+        self._require(self.actor == "requester" and context["action"] == "complete-cleanup",
+            "control-action-prohibited")
+        document = self.records.observe_existing()["document"]
+        self._require(document["functional_result"] == {"status": "failed"}
+            and document["state"] in {"sealed", "deleting"}
+            and document["base"]["source_plan_sha256"] == context["source_plan_sha256"], "control-context-unconfirmed")
+        self._preflight(context, {"complete-cleanup"})
+
+    def _preflight(self, context, allowed):
+        self.guard(context["action"], context["binding"])
+        plan = context["source_plan"]
+        self._require(plan.get("control") == self.control and plan["execution_roles"] == {
+            "creation": self.roles["CreationRole"], "cleanup": self.roles["CleanupRole"]}, "control-plan-mismatch")
         self._require(context["action"] in allowed, "control-action-prohibited")
         if context["action"] in {"initialize", "creation-prepare", "creation-execute", "activation-prepare", "activation-execute", "task"}:
             self.require_expiry()

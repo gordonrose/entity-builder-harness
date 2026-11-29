@@ -96,6 +96,7 @@ if service=='s3api':
    finish(meta)
   if operation=='get-object':
    bound=int(option('--range').removeprefix('bytes=0-'));assert bound in (65536,1048576)
+   if key not in objects and state.get('deny_missing_child'):finish(error='AccessDenied')
    if key not in objects:finish(error='NoSuchKey')
    version=selected_version if selected_version is not None else objects[key]['latest']
    if version not in objects[key]['versions']:finish(error='NoSuchVersion')
@@ -1419,7 +1420,7 @@ class SessionHandoffTests(unittest.TestCase):
         self.failed(lambda: foreign._read_child(reference), "binding-mismatch")
         self.assertEqual(self.read()["raw"], before["raw"])
 
-    def test_child_lost_conflicting_writes_need_explicit_read_only_recovery(self):
+    def test_child_lost_conflicting_writes_recover_exact_bytes_without_parent_authority(self):
         self.initialize(); initial = self.read()
         for fault, expected in (("lost-put", "session-child-retention-unconfirmed:aws-response-invalid"),
                 ("missing-put-version", "session-child-retention-unconfirmed"),
@@ -1432,7 +1433,7 @@ class SessionHandoffTests(unittest.TestCase):
                 child_calls = [argv for argv in failed["argv"][len(initial["argv"]):]
                                if argv[argv.index("--key") + 1].startswith("session-children/")]
                 self.assertEqual(sum(argv[1] == "put-object" for argv in child_calls), 1)
-                if fault in ("lost-put", "PreconditionFailed", "missing-put-version"):
+                if fault in ("lost-put", "missing-put-version"):
                     self.assertEqual(len(child_calls), 1)
                 state = self.read(); state["child_fault"] = None; self.write(state)
                 reference = self.records._observe_child(b"retained")
@@ -1441,8 +1442,8 @@ class SessionHandoffTests(unittest.TestCase):
                 else:
                     self.assertEqual(self.records._read_child(reference), b"retained")
                     calls = len(self.read()["argv"])
-                    self.failed(lambda: self.records._retain_child(b"retained"), "child-conflict")
-                    self.assertEqual([argv[1] for argv in self.read()["argv"][calls:]], ["get-object", "put-object"])
+                    self.assertEqual(self.records._retain_child(b"retained"), reference)
+                    self.assertEqual(sum(argv[1] == "put-object" for argv in self.read()["argv"][calls:]), 1)
                 self.assertEqual(self.read().get("child_history", []), failed.get("child_history", []))
                 for field in ("raw", "version", "history", "submissions"):
                     self.assertEqual(self.read()[field], initial[field])
@@ -1477,6 +1478,30 @@ class SessionHandoffTests(unittest.TestCase):
             self.failed(invoke, "protection-unconfirmed")
             self.assertEqual([argv[1] for argv in self.read()["argv"][count:]], ["get-object"])
         self.assertEqual(self.read()["history"], valid["history"])
+
+    def test_cleanup_completion_conditional_write_handles_denied_missing_reads_and_parent_conflict(self):
+        with self.in_process_aws():
+            self.initialize(); self.records.retain_functional({"status": "failed"}); self.adapter.seal()
+            initial = self.read()
+            state = self.read(); state["deny_missing_child"] = True; self.write(state)
+            # Child succeeds but the parent CAS loses: no closure is invented.
+            write = self.records._write
+            def conflict(document, prior, action):
+                if action == "retain-cleanup-completion":
+                    raise OWNER.RECORDS.SessionRecordFailure("session-write-conflict")
+                return write(document, prior, action)
+            with patch.object(self.records, "_write", side_effect=conflict):
+                self.failed(self.adapter.complete_cleanup, "write-conflict")
+            self.assertIsNone(self.records.observe_cleanup_completion())
+            orphan = deepcopy(self.read().get("child_history", []))
+            # A cold retry conditionally encounters the orphan, verifies its
+            # exact versions, then adopts it only through the normal parent CAS.
+            result = self.make_adapter(self.plan, self.make_records(), provider=self.provider,
+                preflight=self.preflight).complete_cleanup()
+            self.assertEqual(result["status"], "completed")
+            self.assertEqual(self.read().get("child_history", []), orphan)
+            self.assertEqual(self.records.observe_existing()["document"]["functional_result"], {"status": "failed"})
+            self.assertEqual(self.read()["submissions"], initial["submissions"])
 
     def test_observe_existing_is_read_only_versioned_current_and_copied(self):
         self.failed(self.records.observe_existing, "session-record-unavailable")
