@@ -75,7 +75,9 @@ class SetupStore(OWNER.RESERVATIONS.ImmutableReservationStore):
 
 
 class Startup:
-    def __init__(self, *, root, document, environment):
+    def __init__(self, *, root, document, environment, retry_setup_execution=False):
+        require(type(retry_setup_execution) is bool, "input-invalid")
+        self.retry_setup_execution = retry_setup_execution
         require(isinstance(document, dict) and set(document) ==
             {"schema", "intent", "choices", "publications", "controller_publication"}
             and document["schema"] == "deploy/environment-session-start/v1"
@@ -126,7 +128,8 @@ class Startup:
             "infra/04.deploy/03.product/image/environment-session-controller/image-contract.yml")
         paths = contract["source_paths"]
         publisher.run(["git", "merge-base", "--is-ancestor", selection["source_revision"], "HEAD"])
-        publisher.run(["git", "diff", "--quiet", selection["source_revision"], "--", *paths])
+        if not retry_setup_execution:
+            publisher.run(["git", "diff", "--quiet", selection["source_revision"], "--", *paths])
         require(not publisher.run(["git", "ls-files", "--others", "--exclude-standard", "--", *paths]), "source-uncommitted")
         b = publisher.binding
         pipeline = self.preparation.one(self.preparation.read_document(self.root,
@@ -151,6 +154,10 @@ class Startup:
         self.custody = checked
         self.qualified = None
         self.ready = None
+        if retry_setup_execution:
+            # Only the operator sender changes. Keep the original signed worker
+            # image and source-bound change set; qualify current operator bytes.
+            self._qualify_operator_source()
 
     def _source_artifact(self):
         try:
@@ -470,7 +477,8 @@ class Startup:
             and NATIVE.operator_arn(self.provider, self.configuration["account"]) == self.operator,
             "setup-authority-unconfirmed")
         if self.custody is None:
-            require((type(self) is PublicationStartup or getattr(self, "recovery_only", False))
+            require((type(self) is PublicationStartup or getattr(self, "recovery_only", False)
+                or getattr(self, "retry_setup_execution", False))
                 and self.source_qualification == self.source_artifact,
                 "artifact-unconfirmed")
         else:
@@ -658,6 +666,43 @@ class Startup:
                 OWNER.RESERVATIONS.ReservationFailure, self.realization.GATE.ContractFailure, self.realization.EvidenceFailure):
             raise SetupFailure("execution-evidence-unconfirmed") from None
 
+    def _retry_review(self, reviewed):
+        """Positive pre-application proof, not an inference of non-submission."""
+        require(self.clock() < self.binding["expires_at"], "expired")
+        change_id = reviewed.get("ChangeSetId")
+        require(isinstance(change_id, str) and change_id.startswith("arn:aws:cloudformation:" +
+            self.configuration["region"] + ":" + self.configuration["account"] + ":changeSet/" +
+            self.control["stack"] + "-create/"), "change-set-unconfirmed")
+        try:
+            raw, _ = self.records._read_bytes()
+        except OWNER.RECORDS.CLI.CliFailure as failure:
+            require(failure.code == "aws-resource-missing", "recovery-application-record-present")
+        else:
+            previous = json.loads(raw, object_pairs_hook=OWNER.RECORDS._duplicate_safe)
+            require(previous.get("binding", {}).get("session_id") != self.binding["session_id"],
+                "recovery-application-record-present")
+        for filename in ("expiry-arm.json", "cleanup-arm.json"):
+            path = self.store.root / filename
+            OWNER.RESERVATIONS.no_symlinks(path)
+            require(not path.exists(), "setup-admission-closed")
+        for name in self.plan["stack_order"]:
+            require(self._missing("describe-stacks", StackName=name) is None, "recovery-application-stack-present")
+        arn = reviewed["StackId"]
+        current = self.provider("cloudformation", "describe-stacks", StackName=arn)
+        rows = current.get("Stacks")
+        require(not current.get("NextToken") and isinstance(rows, list) and len(rows) == 1
+            and rows[0].get("StackId") == arn and rows[0].get("StackStatus") == "REVIEW_IN_PROGRESS",
+            "change-set-unconfirmed")
+        members = self.provider("cloudformation", "list-stack-resources", StackName=arn)
+        require(members.get("StackResourceSummaries") == [] and not members.get("NextToken"), "change-set-effects-unconfirmed")
+        events = self.provider("cloudformation", "describe-stack-events", StackName=arn)
+        rows = events.get("StackEvents")
+        require(isinstance(rows, list) and bool(rows) and not events.get("NextToken")
+            and all(isinstance(row, dict) and row.get("StackId") == arn
+                and row.get("PhysicalResourceId") == arn and row.get("ResourceType") == "AWS::CloudFormation::Stack"
+                and row.get("LogicalResourceId") == self.control["stack"]
+                and row.get("ResourceStatus") == "REVIEW_IN_PROGRESS" for row in rows), "change-set-effects-unconfirmed")
+
     def _stack(self, stage, name, reference, parameters):
         """Only exact source-derived CREATE; never update or delete a stack."""
         self._require_setup_open()
@@ -674,6 +719,16 @@ class Startup:
         request = {"stage": stage, "stack": name, "template_sha256": hashlib.sha256(template.encode()).hexdigest(),
                    "parameters": parameters, "source_artifact": self.source_artifact,
                    "realization_sha256": hashlib.sha256(OWNER.RESERVATIONS.canonical(self.realization_contract)).hexdigest()}
+        retry = stage == "control" and getattr(self, "retry_setup_execution", False)
+        if retry:
+            path = self.store.root / "control-prepare.json"
+            OWNER.RESERVATIONS.no_symlinks(path)
+            original = json.loads(path.read_text(), object_pairs_hook=OWNER.RECORDS._duplicate_safe)["request"]
+            require({key: value for key, value in original.items() if key != "source_artifact"} ==
+                {key: value for key, value in request.items() if key != "source_artifact"}
+                and self.store.read("prepare", original) is not None
+                and self.store.read("execute", original) is not None, "predecessor-inputs-changed")
+            request = original
         original_preparation = getattr(self, "original_preparation", None)
         if original_preparation is not None:
             previous = original_preparation["request"]
@@ -717,6 +772,9 @@ class Startup:
             if result is None or result.get("Status") in ("CREATE_PENDING", "CREATE_IN_PROGRESS"):
                 return None
             require(result.get("Status") == "CREATE_COMPLETE"
+                and not result.get("NextToken") and (result.get("ImportExistingResources") is None
+                    or result.get("ImportExistingResources") is False)
+                and result.get("OnStackFailure") is None
                 and result.get("ChangeSetName") == change
                 and result.get("StackName") == name and result.get("Description") == reservation["operation_id"]
                 and OWNER.CHANGE_SETS.parameter_values(result.get("Parameters")) == parameters
@@ -762,6 +820,8 @@ class Startup:
             reviewed = observe_preparation(preparation_reservation())
             require(reviewed is not None and reviewed.get("ExecutionStatus") == "AVAILABLE", "change-set-unconfirmed")
             reserved = self.store.read("execute", request)
+            if retry:
+                self._retry_review(reviewed)
             try:
                 self._setup_gate(request, reserved, reviewed={**reviewed, "_template": template})
             except SetupFailure as failure:
@@ -772,6 +832,17 @@ class Startup:
                     "observed_at": datetime.now(timezone.utc).isoformat(),
                     "origin": "setup-pre-provider-guard"})
                 raise
+            if retry:
+                marker = self.store.root / "control-execution-retry-dispatch.json"
+                OWNER.RESERVATIONS.no_symlinks(marker)
+                require(self.clock() < self.binding["expires_at"], "expired")
+                if not OWNER.RESERVATIONS.write_exclusive(marker, {"operation_id": reserved["operation_id"],
+                    "request_sha256": reserved["request_sha256"], "source_artifact": self.source_artifact,
+                    "original_source_artifact": request["source_artifact"], "stack_id": reviewed["StackId"],
+                    "change_set_id": reviewed["ChangeSetId"],
+                    "expires_at": self.binding["expires_at"]}):
+                    return None
+                arguments = {**arguments, "StackName": reviewed["StackId"], "ChangeSetName": reviewed["ChangeSetId"]}
             return self.provider(service, operation, **arguments)
         prepared = (observe_preparation(original_preparation) if original_preparation is not None else
             OWNER.CHANGE_SETS.prepare(setup_send, self.store, phase="prepare", request=request,
@@ -781,6 +852,18 @@ class Startup:
             observe=observe_preparation, passthrough=(SetupFailure,)))
         if prepared is None:
             return None
+        if retry and executed is not None:
+            marker = self.store.root / "control-execution-retry-dispatch.json"
+            OWNER.RESERVATIONS.no_symlinks(marker)
+            if not marker.exists():
+                try:
+                    setup_send("cloudformation", "execute-change-set", StackName=name, ChangeSetName=change,
+                        DisableRollback=True, ClientRequestToken=executed["operation_id"])
+                except SetupFailure:
+                    raise
+                except Exception as failure:
+                    raise OWNER.CHANGE_SETS.ChangeSetFailure("execute-change-set-submission-uncertain") from failure
+            return observe_stack(executed)
         return OWNER.CHANGE_SETS.execute(setup_send, self.store, phase="execute", request=request,
             arguments={"StackName": name, "ChangeSetName": change, "DisableRollback": True},
             precondition=lambda _: require(observe_preparation(preparation_reservation()).get("ExecutionStatus") == "AVAILABLE", "change-set-unconfirmed"),
@@ -826,6 +909,7 @@ class Startup:
             "WorkerReady": "true", "SetupOperatorArn": self.operator, "Records": storage["bucket"],
             "SourceKey": key, "SourceVersion": metadata["VersionId"], "WorkerImage": self.worker_image,
             "ExpiresAt": datetime.fromtimestamp(self.binding["expires_at"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        self.records = records
         if self._stack("control", self.control["stack"], self.control["template"], parameters) is None:
             return None
         qualified = NATIVE.NativeControl(root=self.root, configuration=self.configuration, binding=self.binding,

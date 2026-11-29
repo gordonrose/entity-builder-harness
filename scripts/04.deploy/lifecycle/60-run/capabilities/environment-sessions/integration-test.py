@@ -198,6 +198,22 @@ class ControllerTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
+    def test_retry_selection_is_explicit_and_start_only(self):
+        with tempfile.TemporaryDirectory(prefix="session-retry-command-") as directory:
+            path = Path(directory) / "input.json"
+            path.write_text('{}')
+            output = io.StringIO()
+            with patch.object(CONTROLLER, "start_setup", side_effect=RuntimeError("private-canary")) as factory, \
+                    contextlib.redirect_stdout(output):
+                self.assertEqual(CONTROLLER.main(["start", "--input", str(path), "--retry-setup-execution"]), 1)
+            factory.assert_called_once_with({}, retry_setup_execution=True)
+            self.assertNotIn("private-canary", output.getvalue())
+            for operation in ("run", "cleanup"):
+                with patch.object(CONTROLLER, "command_assembly") as factory, contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit):
+                        CONTROLLER.main([operation, "--input", str(path), "--retry-setup-execution"])
+                factory.assert_not_called()
+
     def test_run_success_and_failure_keep_their_original_exit_verdict(self):
         with tempfile.TemporaryDirectory(prefix="session-command-") as directory:
             path = Path(directory) / "input.json"
@@ -541,6 +557,99 @@ class StartupTests(unittest.TestCase):
                 with self.assertRaises(self.setup.SetupFailure):
                     startup._stack("records", "production", args[2], args[3])
                 self.assertEqual(state["sends"], ["prepare", "execute"])
+
+    def retry_fixture(self):
+        startup, state, cli = self.fixture(publication=True)
+        startup.binding["session_id"] = "a" * 32
+        startup.plan = {"stack_order": ["s-owned-application"]}
+        startup.records = SimpleNamespace(_read_bytes=lambda: (b'{"binding":{"session_id":"previous"}}', {}))
+        startup.control["record_key"] = "sessions/test/current.json"
+        original = startup.provider
+        state.update(execute_attempts=0, fault=None, retry_result="complete")
+        def provider(service, operation, **arguments):
+            fault = state["fault"]
+            if operation == "describe-stacks" and arguments["StackName"] == "s-owned-application":
+                if fault == "application": return {"Stacks": [{}]}
+                raise self.setup.OWNER.SESSION_CLI.SessionProviderFailure("aws-resource-missing")
+            if operation == "execute-change-set":
+                state["execute_attempts"] += 1
+                if state["execute_attempts"] == 1:
+                    raise RuntimeError("original-response-unknown")
+                self.assertTrue(arguments["StackName"].endswith("/original"))
+                self.assertIn(":changeSet/", arguments["ChangeSetName"])
+                if state["retry_result"] == "unchanged": raise RuntimeError("retry-response-unknown")
+                result = original(service, operation, **arguments)
+                if state["retry_result"] == "lost": raise RuntimeError("retry-response-lost")
+                return result
+            if operation == "describe-stack-events" and state["phase"] != "complete":
+                arn = "arn:aws:cloudformation:eu-west-1:337159794548:stack/" + startup.control["stack"] + "/original"
+                return {"StackEvents": [{"StackId": arn, "PhysicalResourceId": arn,
+                    "LogicalResourceId": startup.control["stack"], "ResourceType": "AWS::CloudFormation::Stack",
+                    "ResourceStatus": "CREATE_IN_PROGRESS" if fault == "history" else "REVIEW_IN_PROGRESS"}]}
+            if operation == "list-stack-resources":
+                return {"StackResourceSummaries": [{}] if fault == "allocated" else [],
+                    **({"NextToken": "private-canary"} if fault == "pagination" else {})}
+            result = original(service, operation, **arguments)
+            if operation == "describe-change-set":
+                result["ChangeSetId"] = "arn:aws:cloudformation:eu-west-1:337159794548:changeSet/" + startup.control["stack"] + "-create/original"
+                if fault == "foreign": result["ChangeSetId"] = "foreign"
+                if fault == "imports": result["ImportExistingResources"] = True
+            return result
+        startup.provider = provider
+        args = ("control", startup.control["stack"], startup.control["template"],
+            {"ExistingGitHubOidcProviderArn": "arn:aws:iam::337159794548:oidc-provider/token.actions.githubusercontent.com"})
+        with patch.object(self.setup.OWNER.SESSION_CLI.CLI, "invoke_json", side_effect=cli):
+            with self.assertRaises(self.setup.OWNER.CHANGE_SETS.ChangeSetFailure): startup._stack(*args)
+        # Default remains observation-only even with an AVAILABLE change set.
+        self.assertIsNone(startup._stack(*args))
+        self.assertEqual(state["execute_attempts"], 1)
+        startup.retry_setup_execution = True
+        return startup, state, args
+
+    def test_explicit_setup_retry_keeps_original_token_and_never_retries_twice(self):
+        for result in ("complete", "lost", "unchanged"):
+            with self.subTest(result=result):
+                startup, state, args = self.retry_fixture()
+                original = json.loads((startup.store.root / "control-execute.json").read_text())
+                state["retry_result"] = result
+                if result != "complete":
+                    with self.assertRaises(self.setup.OWNER.CHANGE_SETS.ChangeSetFailure): startup._stack(*args)
+                else:
+                    self.assertEqual(startup._stack(*args)["StackStatus"], "CREATE_COMPLETE")
+                cold = self.setup.Startup.__new__(self.setup.Startup)
+                cold.__dict__.update(startup.__dict__)
+                for _ in range(2):
+                    observed = cold._stack(*args)
+                    self.assertEqual(observed is None, result == "unchanged")
+                self.assertEqual(state["execute_attempts"], 2)
+                marker = json.loads((startup.store.root / "control-execution-retry-dispatch.json").read_text())
+                self.assertEqual(marker["operation_id"], original["operation_id"])
+                self.assertEqual(marker["request_sha256"], original["request_sha256"])
+                self.assertEqual(json.loads((startup.store.root / "control-execute.json").read_text()), original)
+                if result != "unchanged": self.assertEqual(state["token"], original["operation_id"])
+
+    def test_explicit_setup_retry_rejects_changed_expired_or_nonempty_state(self):
+        for fault in ("expired", "parameters", "foreign", "imports", "history", "allocated", "pagination",
+                "application", "record", "armed", "permissions", "marker-race"):
+            with self.subTest(fault=fault):
+                startup, state, args = self.retry_fixture()
+                state["fault"] = fault
+                if fault == "expired": startup.clock = lambda: 7200
+                if fault == "parameters": args = (*args[:3], {**args[3], "secret": "private-canary"})
+                if fault == "record":
+                    startup.records._read_bytes = lambda: (b'{"binding":{"session_id":"' + b'a' * 32 + b'"}}', {})
+                if fault == "armed":
+                    self.setup.OWNER.RESERVATIONS.write_exclusive(startup.store.root / "expiry-arm.json", {})
+                if fault == "permissions": startup._permission_preflight = lambda *_: self.setup.require(False, "execution-preflight-unconfirmed")
+                writer = self.setup.OWNER.RESERVATIONS.write_exclusive
+                def retain(path, value):
+                    if fault == "marker-race" and path.name == "control-execution-retry-dispatch.json": return False
+                    return writer(path, value)
+                with patch.object(self.setup.OWNER.RESERVATIONS, "write_exclusive", side_effect=retain):
+                    if fault == "marker-race": self.assertIsNone(startup._stack(*args))
+                    else:
+                        with self.assertRaises(self.setup.SetupFailure): startup._stack(*args)
+                self.assertEqual(state["execute_attempts"], 1)
 
     def test_realization_preflight_rejects_before_execute_and_retains_original_intent(self):
         for fault in ("template", "permissions", "pagination", "source", "components", "storage"):

@@ -714,6 +714,19 @@ only after fresh eligibility and all normal gates, with an exclusive dispatch
 marker written before the call. Existing preflight or dispatch evidence without
 that exact no-send proof, uncertainty, or another failure cannot authorize replay.
 
+A separately approved controller-setup retry may make exactly one additional
+ExecuteChangeSet request with the original reservation/token and unchanged
+template, parameters, signed worker image and absolute session deadline. This
+is not evidence that the first request was unsubmitted. Require freshly qualified
+committed operator source, the original prepare/execute records, an AVAILABLE
+change set, positive empty REVIEW_IN_PROGRESS resource/event history, absent
+application stacks and no expiry/cleanup admission. Reuse all source, semantic
+and permission gates. Reserve an exclusive retry-dispatch marker before the
+request; uncertainty, a lost response or that existing marker selects observation
+only, never a second retry. Expired or changed inputs reject. Original same-token
+native completion remains mandatory. Ordinary starts and shared change-set
+senders retain their observation-only rule; no deadline, identity or scope reset.
+
 Under separately approved recovered-setup handoff authority, append an immutable
 setup-recovery receipt using the original prepare operation's existing evidence
 store, only after both original deletion gates complete. Bind the unchanged

@@ -214,12 +214,13 @@ def command_assembly(document, operation):
     return factory(root=here.parents[5], document=document, environment=dict(os.environ))
 
 
-def start_setup(document):
+def start_setup(document, *, retry_setup_execution=False):
     here = Path(__file__).resolve().parent
     spec = importlib.util.spec_from_file_location("environment_session_startup", here / "setup.py")
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
-    return helper.Startup(root=here.parents[5], document=document, environment=dict(os.environ))
+    return helper.Startup(root=here.parents[5], document=document, environment=dict(os.environ),
+        retry_setup_execution=retry_setup_execution)
 
 
 def main(argv=None):
@@ -227,7 +228,11 @@ def main(argv=None):
     parser.add_argument("operation", choices=("start", "run", "cleanup"))
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--max-seconds", type=int)
+    parser.add_argument("--retry-setup-execution", action="store_true",
+        help="Explicitly allow one same-token retry of an unchanged, unexpired controller setup.")
     args = parser.parse_args(argv)
+    if args.retry_setup_execution and args.operation != "start":
+        parser.error("--retry-setup-execution requires start")
     # SSO role chaining gives the foreground one hour; leave five minutes for
     # retaining its result and requesting cleanup. Independent expiry is two hours.
     maximum = 540 if args.operation == "cleanup" else 3300
@@ -256,7 +261,8 @@ def main(argv=None):
     try:
         operation = "run" if args.operation == "start" else args.operation
         if args.operation == "start":
-            setup = start_setup(document)
+            setup = (start_setup(document, retry_setup_execution=True) if args.retry_setup_execution
+                else start_setup(document))
             while True:
                 assembly = setup.advance()
                 if assembly is not None:
