@@ -5,7 +5,7 @@
 #   version: 5
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.scheduling
 #   disciplines: [security, sre]
@@ -909,10 +909,23 @@ def control(provider, store, *, request, template, parameters, mode, action, tar
         return observe(provider, request, executed)
     if action == "observe" or prepared is not None and action == "prepare":
         require(prepared is not None, "operation-not-reserved")
-        return review(provider, request, prepared, template, parameters, mode)
+        if action == "observe" or mode != "CREATE":
+            return review(provider, request, prepared, template, parameters, mode)
+        # First-time DescribeChangeSet reports ValidationError for an absent
+        # stack. Use the existing named-stack absence owner, not broad parsing
+        # of validation failures or deletion of the original reservation.
+        try:
+            provider("cloudformation", "describe-stacks", StackName=request["stack"])
+        except Failure as failure:
+            require(failure.code == "aws-resource-missing", "change-set-absence-unproven")
+        else:
+            return review(provider, request, prepared, template, parameters, mode)
     def absent(_reservation):
         try:
-            provider("cloudformation", "describe-change-set", StackName=request["stack"], ChangeSetName=request["change_set"])
+            if mode == "CREATE":
+                provider("cloudformation", "describe-stacks", StackName=request["stack"])
+            else:
+                provider("cloudformation", "describe-change-set", StackName=request["stack"], ChangeSetName=request["change_set"])
         except Failure as failure:
             require(failure.code == "aws-resource-missing", "change-set-absence-unproven")
             return
@@ -931,9 +944,10 @@ def control(provider, store, *, request, template, parameters, mode, action, tar
     require(parameter_inputs is not None or mode == "CREATE", "update-parameter-preservation-required")
     return CHANGES.prepare(provider, store, phase="prepare", request=request,
         arguments={"StackName": request["stack"], "ChangeSetName": request["change_set"], "ChangeSetType": mode,
-                   "TemplateBody": json.dumps(template), "Parameters": parameter_inputs if parameter_inputs is not None else [{"ParameterKey": key, "ParameterValue": value} for key, value in sorted(parameters.items())],
+                   "TemplateBody": json.dumps(template, sort_keys=True), "Parameters": parameter_inputs if parameter_inputs is not None else [{"ParameterKey": key, "ParameterValue": value} for key, value in sorted(parameters.items())],
                    "Capabilities": ["CAPABILITY_NAMED_IAM"], "Tags": [{"Key": "Target", "Value": target}]},
-        precondition=absent, observe=check, passthrough=(Failure,))
+        precondition=absent, observe=check, passthrough=(Failure,),
+        resume_preparation=prepared is not None and mode == "CREATE" and action == "prepare")
 
 
 def phase_path(store, binding, phase):

@@ -5,7 +5,7 @@
 #   version: 3
 #   status: draft
 #   created_on: "2026-11-27"
-#   updated_on: "2026-11-28"
+#   updated_on: "2026-11-29"
 #   layer: 04.deploy
 #   domain: deployment.scheduling
 #   disciplines: [security, sre]
@@ -123,7 +123,9 @@ class FakeProvider:
             return {}
         if operation == "describe-change-set":
             if self.preparation is None:
-                raise M.Failure("aws-resource-missing", "unknown")
+                # Captured first-deployment AWS response, not ChangeSetNotFound.
+                message = "aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeChangeSet operation: Stack [" + args["StackName"] + "] does not exist"
+                raise M.Failure(M.RESPONSE.classify_error(service, operation, message), "unknown")
             return self.mutate({"Description": self.preparation, "Status": "CREATE_COMPLETE",
                 "ExecutionStatus": "EXECUTE_COMPLETE" if self.execution else "AVAILABLE",
                 "Parameters": [{"ParameterKey": key, "ParameterValue": value} for key, value in self.parameters.items()],
@@ -131,6 +133,9 @@ class FakeProvider:
         if operation == "get-template":
             return {"TemplateBody": self.template}
         if operation == "describe-stacks":
+            if self.preparation is None:
+                message = "aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id " + args["StackName"] + " does not exist"
+                raise M.Failure(M.RESPONSE.classify_error(service, operation, message), "unknown")
             return {"Stacks": [{"StackId": "stack-id", "StackStatus": self.status}]}
         if operation == "describe-stack-events":
             return {"StackEvents": [{"PhysicalResourceId": "stack-id", "ClientRequestToken": self.execution, "ResourceStatus": self.status}]}
@@ -172,6 +177,60 @@ def test_reservations():
             rejects(lambda: M.control(provider, store, **{**args, "action": "execute"}), code)
         assert not any(row[1] == "execute-change-set" for row in provider.calls)
         rejects(lambda: store.read("prepare", {**request, "inputs_sha256": "b" * 64}), "reservation-reservation-mismatch")
+
+
+def test_retained_create_preparation():
+    template = {"Resources": {"Queue": {"Type": "AWS::SQS::Queue"}}}
+    parameters = {"Scope": "sample"}
+    request = {"stack": "sample-scheduling", "change_set": "scheduling-scope-create-disabled", "control_phase": "scope-create-disabled", "inputs_sha256": "a" * 64}
+    with tempfile.TemporaryDirectory() as scratch:
+        store, provider = M.Store(Path(scratch)), FakeProvider(template, parameters)
+        original, fresh = store.reserve("prepare", request)
+        assert fresh
+        path = store.path_for("prepare", request)
+        retained = path.read_bytes()
+        args = dict(request=request, template=template, parameters=parameters, mode="CREATE", action="prepare", target="sample", admit=lambda: None)
+        # Existing shared callers retain observation-only semantics by default.
+        result = M.CHANGES.prepare(provider, store, phase="prepare", request=request, arguments={},
+            precondition=lambda _: (_ for _ in ()).throw(AssertionError("default preparation replayed")),
+            observe=lambda reserved: reserved)
+        assert result == original and not provider.calls
+        assert M.CHANGES.prepare(provider, store, phase="prepare", request=request, arguments={"ChangeSetType": "UPDATE"},
+            precondition=lambda _: (_ for _ in ()).throw(AssertionError("UPDATE preparation replayed")),
+            observe=lambda reserved: reserved, resume_preparation=True) == original
+        assert not provider.calls
+        for code in ("aws-access-denied", "aws-command-timeout", "aws-parameter-invalid", "aws-command-failed"):
+            def failed_read(service, operation, **arguments):
+                if operation == "describe-stacks":
+                    raise M.Failure(code, "unknown")
+                return provider(service, operation, **arguments)
+            rejects(lambda: M.control(failed_read, store, **args), "change-set-absence-unproven")
+            assert provider.preparation is None and path.read_bytes() == retained
+        # An UPDATE cannot acquire the new absent-stack CREATE recovery path.
+        rejects(lambda: M.control(provider, store, **{**args, "mode": "UPDATE"}), "aws-parameter-invalid")
+        for action in ("observe", "execute"):
+            rejects(lambda: M.control(provider, store, **{**args, "action": action}), "aws-parameter-invalid")
+        assert provider.preparation is None and path.read_bytes() == retained
+        denied = lambda: (_ for _ in ()).throw(M.Failure("network-before-create-changed"))
+        rejects(lambda: M.control(provider, store, **{**args, "admit": denied}), "network-before-create-changed")
+        assert provider.preparation is None and path.read_bytes() == retained
+        assert M.control(provider, store, **args)["verdict"] == "reviewed"
+        creates = [arguments for _, operation, arguments in provider.calls if operation == "create-change-set"]
+        assert len(creates) == 1
+        assert creates[0] == {"StackName": request["stack"], "ChangeSetName": request["change_set"], "ChangeSetType": "CREATE",
+            "TemplateBody": json.dumps(template), "Parameters": [{"ParameterKey": "Scope", "ParameterValue": "sample"}],
+            "Capabilities": ["CAPABILITY_NAMED_IAM"], "Tags": [{"Key": "Target", "Value": "sample"}],
+            "ClientToken": original["operation_id"], "Description": original["operation_id"]}
+        assert path.read_bytes() == retained and store.read("prepare", request) == original
+        assert M.control(provider, store, **args)["verdict"] == "reviewed"
+        assert sum(operation == "create-change-set" for _, operation, _ in provider.calls) == 1
+        provider.mutate = lambda row: {**row, "Description": "foreign"}
+        rejects(lambda: M.control(provider, store, **args), "change-set-lineage-mismatch")
+        assert sum(operation == "create-change-set" for _, operation, _ in provider.calls) == 1
+        provider.mutate = lambda row: row
+        assert M.control(provider, store, **{**args, "action": "execute"})["verdict"] == "completed"
+        assert M.control(provider, store, **{**args, "action": "execute"})["verdict"] == "completed"
+        assert sum(operation == "execute-change-set" for _, operation, _ in provider.calls) == 1
 
 
 def test_phase_engine():
@@ -310,6 +369,29 @@ def test_phase_engine():
         # A later provider edit cannot inherit a completed phase's success.
         provider.stacks[binding["stack"]]["Parameters"][0]["ParameterValue"] = "foreign"
         rejects(lambda: run("accepted-enable", "observe", forbidden), "phase-parameters-mismatch")
+
+    # The original API request must survive the actual sorted-intent disk round
+    # trip, not merely repeated calls with the same in-memory template object.
+    with tempfile.TemporaryDirectory() as scratch:
+        store, provider, submissions = M.Store(Path(scratch)), PhaseProvider(), []
+        def lost_first_response(service, operation, **arguments):
+            if operation == "create-change-set":
+                submissions.append(copy.deepcopy(arguments))
+                if len(submissions) == 1:
+                    raise M.Failure("aws-command-timeout", "unknown")
+            return provider(service, operation, **arguments)
+        def prepare(builder):
+            return M.phase_control(lost_first_response, store, binding, "network-create", action="prepare",
+                build_inputs=builder, admit=lambda _: None)
+        rejects(lambda: prepare(lambda: (templates["network"], network_parameters, source)), "aws-command-timeout")
+        original_intent = M.phase_path(store, binding, "network-create").read_bytes()
+        request = M.phase_request(M.phase_read(store, binding, "network-create"))
+        original_preparation = store.path_for("prepare", request).read_bytes()
+        assert prepare(lambda: (_ for _ in ()).throw(AssertionError("rebuilt original intent")))["verdict"] == "reviewed"
+        assert len(submissions) == 2 and submissions[0] == submissions[1]
+        assert M.phase_path(store, binding, "network-create").read_bytes() == original_intent
+        assert store.path_for("prepare", request).read_bytes() == original_preparation
+        assert not any(operation == "execute-change-set" for operation, _ in provider.calls)
 
 
 def test_cost_reservation_boundary():
@@ -2291,6 +2373,7 @@ def main():
     test_publication_artifact()
     test_reservations()
     test_phase_engine()
+    test_retained_create_preparation()
     test_cost_reservation_boundary()
     test_independent_cost_intents_share_one_target_budget()
     test_read_only_cost_worksheet_cli()

@@ -4,7 +4,7 @@ id: aws.workflow.kanbien-core-platform.disabled-scheduling
 version: 4
 status: active
 created_on: "2026-11-27"
-updated_on: "2026-11-28"
+updated_on: "2026-11-29"
 layer: 04.deploy
 domain: deployment.scheduling
 disciplines: [security, sre]
@@ -128,6 +128,28 @@ repeat it. Entity retains its existing exact-plan execution route.
    and `DenyDispatcherSend=false`.
 4. Compare current legacy access with the retained original observations. A
    resource creation success is not proof that legacy applications executed.
+
+### Absent-stack preparation recovery
+
+For a retained CREATE preparation with no execution reservation, the same
+`prepare` operation may resume only after the existing named `DescribeStacks`
+absence check positively proves that its original stack does not exist. A
+timeout, access denial, validation failure or unknown response is not absence.
+An existing stack instead selects review of the original change set and must
+match its retained operation identity; it never permits another preparation.
+
+Revalidate the original intent, template, parameters, qualified source/packages
+and current network/database admission before any submission. Preserve every
+original record byte, operation ID, change-set name, request hash and AWS
+`ClientToken`; never reset a reservation or create a successor label. Only the
+existing shared preparation helper may make one such submission per explicit
+operation using that original token. AWS documents that token for retrying the
+same [CreateChangeSet request](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateChangeSet.html).
+The existing network-only controller-correction rule still applies; application
+scope source/package matching is not relaxed. This rule does not replay UPDATE
+preparation or ExecuteChangeSet, infer success, adopt an unowned stack, enable
+processing or introduce a retry loop. If submission is uncertain, observe the
+original before considering this narrowly admitted absent-stack recovery again.
 
 ## Prove the unchanged runtime connections
 
