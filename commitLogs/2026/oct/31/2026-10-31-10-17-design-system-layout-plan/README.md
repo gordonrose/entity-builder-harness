@@ -33,6 +33,28 @@ retain: yes
 
 ### Commit and local-main promotion request — 2026-11-29
 
+Implemented the user-authorized local/CI separation as commit `23621361`
+(`fix(harness): separate local merges from deployment census`), followed by
+session checkpoint `1a3e60fb`. Eight existing files changed; no new script,
+checker or suite. Both registered focused checks passed in 22.999 seconds;
+ordinary CI delivery coverage and all Git safety/refusal cases are preserved.
+The staged commit gate passed. Local promotion now skips both independent
+census invocations, not the affected-code integration selection.
+
+The resumed remaining integration selection chose 163 whole-branch local
+checks, including deployment-source regressions. Planning held approximately
+1,492,644 KiB RSS on a 3,799,148 KiB WSL instance, leaving 632,528 KiB available.
+Stopped only the confirmed verification process group 773048 with SIGTERM to
+avoid repeating the user's WSL crashes; execution returned 143. Four checks
+had passed; bootstrap-payload-regression was running. This is deliberately
+interrupted proof, not a code-test failure or complete integration pass.
+Log: `/tmp/kanbien-local-main-promotion-final.log`. Main stays at 2220763a;
+no merge/push, saved setting change, browser suite or provider operation occurred.
+The preview and database processes were not stopped. Before continuing, decide
+whether local promotion may rely on recorded focused proof while leaving the
+full branch integration matrix to CI, or whether the full local matrix remains
+required. That is a broader policy change than removing the delivery census.
+
 User explicitly rejected making local merging depend on the delivery checker
 and approved changing the harness instead. Remove that local promotion
 requirement, not the checker itself: CI and remote promotion retain the census.
