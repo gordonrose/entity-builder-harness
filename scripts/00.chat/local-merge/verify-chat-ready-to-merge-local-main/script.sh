@@ -29,13 +29,14 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  script.sh [--base <branch>] [--remote-main <remote>] <chat-branch>
+  script.sh [--base <branch>] [--remote-main <remote>] [--check <check-id> ...] <chat-branch>
 
 Local gate for merging a completed chat branch into local main.
 Classifies deterministic blocked states and exits non-zero unless the branch is
 eligible for explicit, user-approved local merge.
-When present, the repository selector verifies affected local integration
-checks in the chat worktree and may write check outputs and private receipts.
+Local promotion revalidates the explicitly named focused checks, reusing matching
+private receipts. Full affected integration remains required in CI and remote
+promotion. The selected checks and remaining proof limits belong in the chat log.
 
 With --remote-main, verifies the same recorded source evidence against a
 freshly fetched <remote>/<base> reference. This mode is for a clean,
@@ -47,9 +48,15 @@ EOF
 BASE_BRANCH="main"
 REMOTE_NAME=""
 TARGET_BRANCH=""
+FOCUSED_CHECKS=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --check)
+      if [ $# -lt 2 ] || [ -z "$2" ] || [[ "$2" == -* ]]; then usage >&2; exit 2; fi
+      FOCUSED_CHECKS+=("$2")
+      shift 2
+      ;;
     --base)
       if [ $# -lt 2 ]; then
         usage >&2
@@ -83,6 +90,10 @@ done
 
 if [ -z "$TARGET_BRANCH" ]; then
   usage >&2
+  exit 2
+fi
+if [ -n "$REMOTE_NAME" ] && [ "${#FOCUSED_CHECKS[@]}" -gt 0 ]; then
+  echo "ERROR: --check is for local promotion only; remote promotion requires complete integration proof." >&2
   exit 2
 fi
 
@@ -451,8 +462,8 @@ if [ -f "$CALLER_ROOT/scripts/repo/check-selection/script.sh" ] || [ -f "$WORKTR
   fi
   base_head="$(observe base-head git -C "$REPO_ROOT" rev-parse "$BASE_REF")"
   target_head="$(observe target-head git -C "$REPO_ROOT" rev-parse "$TARGET_BRANCH")"
-  # Remote promotion retains delivery coverage. Local merges require affected
-  # code proof, not the independent deployment census enforced separately in CI.
+  # Remote promotion retains delivery coverage. Local merges use explicitly
+  # selected focused proof; complete branch verification remains in CI.
   delivery_gate="scripts/04.deploy/inventory-deploy-control/script.py"
   if [ -n "$REMOTE_NAME" ] && { [ -f "$CALLER_ROOT/$delivery_gate" ] || [ -f "$WORKTREE_PATH/$delivery_gate" ]; }; then
     if [ ! -f "$WORKTREE_PATH/$delivery_gate" ]; then
@@ -464,10 +475,15 @@ if [ -f "$CALLER_ROOT/scripts/repo/check-selection/script.sh" ] || [ -f "$WORKTR
   fi
   # The chat already contains main. Its tree is the exact code that a local
   # merge will promote, and its private receipts can be revalidated in place.
-  promotion_mode=()
-  if [ -z "$REMOTE_NAME" ]; then promotion_mode=(--local-promotion); fi
+  proof_arguments=(--ci --changed-only --boundary integration)
+  if [ -z "$REMOTE_NAME" ]; then
+    if [ "${#FOCUSED_CHECKS[@]}" -eq 0 ]; then
+      block "blocked-missing-focused-proof" "no focused checks selected" "Select existing check IDs with --check and record their scope in the chat log."
+    fi
+    proof_arguments=(--checks "${FOCUSED_CHECKS[@]}")
+  fi
   if ! (cd "$WORKTREE_PATH" && BASE_SHA="$base_head" HEAD_SHA="$target_head" \
-    bash scripts/repo/check-selection/script.sh --ci --changed-only "${promotion_mode[@]}" --boundary integration --execute-local --json); then
+    bash scripts/repo/check-selection/script.sh "${proof_arguments[@]}" --execute-local --json); then
     block "blocked-integration-proof" "required affected integration checks failed or are missing" "Repair the reported checks in the chat worktree, then rerun promotion verification."
   fi
   verified_base="$(observe final-base-head git -C "$REPO_ROOT" rev-parse "$BASE_REF")"

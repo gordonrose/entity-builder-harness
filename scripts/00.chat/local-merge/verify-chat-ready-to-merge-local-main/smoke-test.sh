@@ -146,6 +146,7 @@ create_chat_branch_with_log() {
   git -C "$repo" worktree add -q "$worktree" "$branch"
 }
 
+LOCAL_PROOF_ARGS=()
 run_expect_state() {
   local repo="$1"
   local branch="$2"
@@ -157,7 +158,7 @@ run_expect_state() {
   if [ "$should_succeed" = "yes" ]; then
     (
       cd "$repo"
-      bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "$branch"
+      bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "${LOCAL_PROOF_ARGS[@]}" "$branch"
     ) > "$out" 2> "$err" || {
       cat "$out" >&2
       cat "$err" >&2
@@ -166,7 +167,7 @@ run_expect_state() {
   else
     if (
       cd "$repo"
-      bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "$branch"
+      bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "${LOCAL_PROOF_ARGS[@]}" "$branch"
     ) > "$out" 2> "$err"; then
       cat "$out" >&2
       fail "expected verifier failure for $state"
@@ -359,7 +360,7 @@ PYTHON
 cat > "$worktree/scripts/repo/check-selection/script.sh" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-[[ "$*" == '--ci --changed-only --local-promotion --boundary integration --execute-local --json' ]]
+[[ "$*" == '--checks fixture-proof --execute-local --json' ]]
 test ! -f "$(git rev-parse --git-path delivery-invoked)"
 [[ "$(git rev-parse HEAD)" == "$HEAD_SHA" ]]
 git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"
@@ -369,6 +370,8 @@ exit "${FIXTURE_INTEGRATION_EXIT:-0}"
 EOF
 git -C "$worktree" add scripts/repo/check-selection scripts/04.deploy/inventory-deploy-control
 git -C "$worktree" commit -qm "Add fixture integration proof"
+run_expect_state "$repo" "$branch" "blocked-missing-focused-proof" "no"
+LOCAL_PROOF_ARGS=(--check fixture-proof)
 run_expect_state "$repo" "$branch" "eligible" "yes"
 test -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)" || fail "integration proof was skipped"
 rm -f "$(git -C "$worktree" rev-parse --git-path integration-invoked)"
@@ -417,7 +420,7 @@ chmod +x "$TMP_ROOT/fault-bin/git" "$TMP_ROOT/fault-bin/awk"
 for stage in root reference branch tree content metadata root-status chat-status comparison ancestry post-status post-head; do
   rm -f "$PROOF_MARKER"
   if failure="$(cd "$repo" && PATH="$TMP_ROOT/fault-bin:$PATH" FAULT="$stage" CHAT_PATH="$worktree" \
-    bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "$branch" 2>&1)"; then
+    bash scripts/00.chat/local-merge/verify-chat-ready-to-merge-local-main/script.sh "${LOCAL_PROOF_ARGS[@]}" "$branch" 2>&1)"; then
     fail "failed $stage read permitted eligibility"
   else
     [ "$?" -eq 2 ] || fail "$stage unavailable outcome became a state diagnosis: $failure"

@@ -4,7 +4,7 @@ id: shared.testing.standard.execution
 version: 7
 status: active
 created_on: "2026-11-07"
-updated_on: "2026-11-25"
+updated_on: "2026-11-29"
 layer: 06.shared
 domain: testing
 disciplines: [agentic, architecture, sre]
@@ -36,6 +36,13 @@ implemented with focused proof passed and integration verification pending; name
 the remaining check IDs and blocking stage. This does not mean fully verified,
 release-ready or accepted. Before integration, complete the required selection.
 Package and live proof remain with their existing deployment owners.
+
+Local-main promotion is a distinct, explicitly approved handoff governed by
+[its workflow](../../../00.chat/workflows/chat-promote-to-main.md): it may use
+named focused checks and matching private receipts rather than execute the full
+branch matrix locally. Record the selection and unverified scope. This permits
+a local Git merge, not a complete-integration claim; CI and remote promotion
+still require the complete affected selection and delivery coverage.
 
 ## Decision ownership and enforcement
 

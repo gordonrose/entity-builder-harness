@@ -33,6 +33,25 @@ retain: yes
 
 ### Commit and local-main promotion request — 2026-11-29
 
+User now explicitly approves using completed focused verification for local
+promotion while leaving the complete branch matrix to CI. Extend the existing
+local-merge gate with repeatable `--check <id>` arguments, forwarded to the
+existing selector `--checks` interface. No new runner, registry, receipt parser
+or workload-specific check is introduced. Remove the superseded selector's
+`--local-promotion` option and its temporary fixture assertions. Keep clean
+root/chat trees, branch identity, ancestor/main checks, recorded commits and
+post-proof drift checks. CI and remote promotion retain full integration and
+the census. Owner workflow, test standard and README distinguish focused local
+eligibility from full integration/CI readiness.
+
+For this handoff select existing chat-local-merge-regression,
+check-selection-promotion, frontend-performance-local, frontend-performance-output
+and design-ownership. Earlier 73 generator tests, token freshness/type checks,
+prepared builds and live preview observations remain recorded above; no claim
+is made that all 163 whole-branch checks passed. Diagnostics reuse existing
+missing-proof/integration/observation failure owners; the missing focused-check
+selection has a finite refusal state covered by the existing merge fixture.
+
 Implemented the user-authorized local/CI separation as commit `23621361`
 (`fix(harness): separate local merges from deployment census`), followed by
 session checkpoint `1a3e60fb`. Eight existing files changed; no new script,

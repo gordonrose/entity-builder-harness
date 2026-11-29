@@ -261,8 +261,10 @@ They record and reuse only the preparation evidence needed for those paths;
 they do not turn an ordinary commit into repository-wide analysis.
 Contained commit preparation does not build the full consumer graph or repeat
 the independent delivery census. Integration keeps consumer analysis. Local
-main promotion uses `--ci --local-promotion` with exact BASE_SHA/HEAD_SHA and
-retains clean committed-input validation and all affected local code checks.
+main promotion names focused checks through its gate's repeated `--check` option;
+the gate reuses this selector's existing `--checks` interface and private receipts.
+Git identity, ancestry, clean-tree and final-drift checks remain mandatory.
+This focused handoff does not establish complete affected integration.
 The independent delivery-registration census remains required by the dedicated
 CI route and remote promotion, not as a local merge prerequisite.
 Broad regressions remain available through explicit requests;

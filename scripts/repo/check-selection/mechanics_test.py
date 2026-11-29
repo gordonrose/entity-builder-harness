@@ -210,9 +210,6 @@ class SelectionTests(FixtureSupport):
         self.assertTrue(selection.delivery_inventory_required(argparse.Namespace(all=False, ci=True, changed_only=True), ['packages/core/src/value.ts'], catalog))
         self.assertTrue(selection.delivery_inventory_required(argparse.Namespace(all=False, ci=True, changed_only=True), ['scripts/04.deploy/lifecycle/check.py'], catalog))
         self.assertTrue(selection.delivery_inventory_required(argparse.Namespace(all=True, ci=False), ['packages/core/src/value.ts'], catalog))
-        local = argparse.Namespace(all=False, ci=True, local_promotion=True)
-        for path in ('packages/core/src/value.ts', 'scripts/04.deploy/lifecycle/check.py', catalog):
-            self.assertFalse(selection.delivery_inventory_required(local, [path], catalog))
 
     def test_planning_fingerprint_reuses_identical_snapshot_without_leaking_to_fresh_validation(self):
         source = self.root / 'src/main.ts'
@@ -1671,11 +1668,6 @@ PY
         self.catalog['checks']['local']['boundary'] = 'integration'
         self.save()
         self.prepare_selector_cli()
-        for arguments in (['--ci', '--local-promotion'], ['--paths', 'src/main.ts', '--local-promotion']):
-            invalid = subprocess.run(['bash', 'scripts/repo/check-selection/script.sh', *arguments],
-                cwd=self.root, env={**self.cli_environment, 'BASE_SHA': '', 'HEAD_SHA': ''}, capture_output=True, text=True)
-            self.assertEqual(invalid.returncode, 2, invalid.stdout + invalid.stderr)
-            self.assertIn('--local-promotion requires', invalid.stderr)
         result = subprocess.run(['bash', 'scripts/repo/check-selection/script.sh', '--ci', '--execute-local', '--json'], cwd=self.root, env={**self.cli_environment, 'BASE_SHA': '', 'HEAD_SHA': ''}, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         report = json.loads(result.stdout)
@@ -1717,13 +1709,6 @@ PY
             self.assertEqual(empty_report['changed_inputs'], [])
             self.assertEqual(empty_report['execution_summary']['executed_check_ids'], [])
             self.assertEqual(empty_report['evidence_summary']['affected_local_integration']['coverage'], 'not-established')
-        promoted = subprocess.run(['bash', 'scripts/repo/check-selection/script.sh', '--ci', '--local-promotion', '--execute-local', '--json'],
-            cwd=self.root, env={**os.environ, 'BASE_SHA': base, 'HEAD_SHA': head}, capture_output=True, text=True)
-        self.assertEqual(promoted.returncode, 0, promoted.stdout + promoted.stderr)
-        local_report = json.loads(promoted.stdout)
-        self.assertEqual(local_report['delivery_inventory']['status'], 'deferred-to-ci-delivery-coverage')
-        self.assertEqual(local_report['changed_inputs'], report['changed_inputs'])
-        self.assertEqual(local_report['execution_summary']['selected_check_ids'], report['execution_summary']['selected_check_ids'])
         stale = subprocess.run(['bash', 'scripts/repo/check-selection/script.sh', '--ci', '--json'],
             cwd=self.root, env={**os.environ, 'BASE_SHA': base, 'HEAD_SHA': base}, capture_output=True, text=True)
         self.assertEqual(stale.returncode, 1)
