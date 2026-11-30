@@ -331,7 +331,7 @@ if (durationResult.ok) {
   // @ts-expect-error successful Results do not carry an error.
   void durationResult.error;
 } else {
-  const code: "FRONTEND_PERFORMANCE_INVALID" | "FRONTEND_PERFORMANCE_INSPECTION_FAILED" = durationResult.error.code;
+  const code: "FRONTEND_PERFORMANCE_INVALID" | "FRONTEND_PERFORMANCE_INSPECTION_FAILED" | "FRONTEND_PERFORMANCE_UNAVAILABLE" = durationResult.error.code;
   void code;
   void durationResult.error.diagnosticRecord;
   // @ts-expect-error rejected Results do not carry a checked value.

@@ -22,11 +22,11 @@ jobs:
       - name: Install browser for frontend tests
         run: npx --no-install playwright install --with-deps chromium
       - name: Run product checks
-        # Not yet included: platform:contracts:check (its test misses FRONTEND_PERFORMANCE_UNAVAILABLE).
         run: |
           failed=()
           for check in \
             core:check \
+            platform:contracts:check \
             platform:config:check \
             platform:health:check \
             platform:observability:check \
