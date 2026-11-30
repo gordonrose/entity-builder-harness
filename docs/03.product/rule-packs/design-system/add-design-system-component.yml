@@ -96,11 +96,12 @@ agent_steps:
 
   - id: validate-component
     instruction: >
-      Run or identify typecheck, lint, unit tests, accessibility tests, token
-      graph validation, visual regression across relevant design labels, and
-      application usage smoke tests. Report missing checks explicitly.
+      Run `npm run design:check` and `npm run design:ownership`, plus the
+      `design:*:browser` test for any page that shows the component. Report
+      any check that is missing or failing; do not claim it passed.
 
 must_not:
+  - "Do not build a component inside an app page or specimen. Build and export it from packages/design-system first; pages only import and use it."
   - "Do not create a design-label-specific React component fork for a visual difference."
   - "Do not let builder tokens mutate React components at runtime."
   - "Follow mandatory component value ownership at .agentic/03.product/design/standards/capability-authoring.v1.md#mandatory-ownership-of-component-values; its scope includes all presentation values, not only brand values or React source."
@@ -111,15 +112,10 @@ must_not:
   - "Do not add a component without documentation, tests, accessibility notes, and migration notes when a public surface changes."
 
 success_criteria:
-  - "The rule pack exists at docs/03.product/rule-packs/design-system/add-design-system-component.yml."
-  - "The rule pack references docs/03.product/rules/design-system/layers/design-system.yml."
-  - "The rule pack references docs/03.product/rules/design-system/concerns/design-label-theming.yml."
-  - "The rule pack references docs/06.shared/rules/concerns/dependency-direction.yml."
-  - "The rule pack references docs/06.shared/rules/concerns/ci-quality.yml."
+  - "The component is exported from packages/design-system/index.ts and any page uses that export."
   - "The task preserves stable component APIs across design labels."
   - "The task keeps token, primitive, pattern, component, provider, app usage, docs, and tests in their correct owners."
-  - "The task validates typecheck, lint, accessibility, token graph, visual regression, and app usage checks where applicable."
-  - "The rule pack includes manually verified source_refs back to the frontend design-system guide."
+  - "design:check, design:ownership and the affected design:*:browser tests pass, or each failure is reported."
 
 source_refs:
   - doc: "kanbien-frontend-design-system-guide.md"

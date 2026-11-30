@@ -75,7 +75,7 @@ Required accessibility behaviour remains mandatory under its shared contract;
 declaring value ownership does not make that behaviour optional.
 
 Before implementation, name the settings owner and inheritance source for each
-affected value in the existing task record. At completion, trace the settings
+affected value in your plan to the user. At completion, trace the settings
 through resolution into the actual renderer and its consumer. Declared settings
 that the renderer ignores, competing literals and unowned fallbacks are failures.
 
