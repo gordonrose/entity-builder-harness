@@ -81,20 +81,12 @@ def check_templates(scheduling=None, network=None):
     assert endpoint["PrivateDnsEnabled"] is True
     assert endpoint["SecurityGroupIds"] == [{"Ref": "SchedulingEndpointSecurityGroup"}]
     assert set(network["Resources"]) == {"SchedulingEndpointSecurityGroup", "SchedulingSqsEndpoint"}
-    ingress = network["Resources"]["SchedulingEndpointSecurityGroup"]["Properties"]["SecurityGroupIngress"]
-    assert ingress == [{"IpProtocol": "tcp", "FromPort": 443, "ToPort": 443, "SourceSecurityGroupId": {"Ref": key}}
-                       for key in ("LegacyWorkerSecurityGroupId", "LegacyRelaySecurityGroupId")]
+    # No ingress in the shared template: each consumer adds its own when scheduling is deployed.
+    assert "SecurityGroupIngress" not in network["Resources"]["SchedulingEndpointSecurityGroup"]["Properties"]
     statements = endpoint["PolicyDocument"]["Statement"]
-    assert len(statements) == 5
+    assert len(statements) == 1
     assert statements[0]["Resource"] == [{"Fn::Sub": "arn:${AWS::Partition}:sqs:${AWS::Region}:${AWS::AccountId}:kanbien-core-platform-" + scope + "-scheduling" + suffix} for scope in ("core-server-persistence", "entity-smoke") for suffix in ("", "-dlq")]
-    for row, queue, role, actions in zip(statements[1:],
-            ["LegacyWorkerQueueArn"] * 2 + ["LegacyRelationalQueueArn"] * 2,
-            ["LegacyRelayRoleArn", "LegacyWorkerRoleArn", "LegacyRelationalRelayRoleArn", "LegacyRelationalWorkerRoleArn"],
-            ["sqs:SendMessage", ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes", "sqs:ChangeMessageVisibility"]] * 2):
-        assert row["Resource"] == {"Ref": queue}
-        assert row["Action"] == actions
-        assert row["Condition"] == {"ArnEquals": {"aws:PrincipalArn": {"Ref": role}},
-            "StringEquals": {"aws:PrincipalAccount": {"Ref": "AWS::AccountId"}}, "Bool": {"aws:SecureTransport": "true"}}
+    assert statements[0]["Condition"] == {"StringEquals": {"aws:PrincipalAccount": {"Ref": "AWS::AccountId"}}, "Bool": {"aws:SecureTransport": "true"}}
     return scheduling, network
 
 
