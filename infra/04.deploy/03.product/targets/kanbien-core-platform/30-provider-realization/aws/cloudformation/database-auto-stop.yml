@@ -1,0 +1,98 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Stops the core-platform database again when AWS restarts it after 7 days
+  stopped. Manual starts are left alone.
+
+Parameters:
+  DBInstanceIdentifier:
+    Type: String
+    Default: kanbien-core-platform-persistence
+
+Resources:
+  # Step Functions workflow: wait until the forced restart finishes, then stop.
+  WorkflowRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - { Effect: Allow, Principal: { Service: states.amazonaws.com }, Action: sts:AssumeRole }
+      Policies:
+        - PolicyName: stop-database
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [rds:DescribeDBInstances, rds:StopDBInstance]
+                Resource: !Sub 'arn:${AWS::Partition}:rds:${AWS::Region}:${AWS::AccountId}:db:${DBInstanceIdentifier}'
+      Tags: [{ Key: Target, Value: kanbien-core-platform }]
+
+  Workflow:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub '${DBInstanceIdentifier}-auto-stop'
+      RoleArn: !GetAtt WorkflowRole.Arn
+      DefinitionSubstitutions:
+        DbId: !Ref DBInstanceIdentifier
+      Definition:
+        Comment: Re-stop the database after an AWS forced restart.
+        TimeoutSeconds: 7200
+        StartAt: Check
+        States:
+          Check:
+            Type: Task
+            Resource: arn:aws:states:::aws-sdk:rds:describeDBInstances
+            Parameters: { DbInstanceIdentifier: '${DbId}' }
+            ResultSelector: { Status.$: '$.DbInstances[0].DbInstanceStatus' }
+            Next: Decide
+          Decide:
+            Type: Choice
+            Choices:
+              - { Variable: $.Status, StringEquals: available, Next: Stop }
+              - { Variable: $.Status, StringEquals: stopped, Next: AlreadyStopped }
+              - { Variable: $.Status, StringEquals: stopping, Next: AlreadyStopped }
+            Default: Wait
+          Wait:
+            Type: Wait
+            Seconds: 300
+            Next: Check
+          Stop:
+            Type: Task
+            Resource: arn:aws:states:::aws-sdk:rds:stopDBInstance
+            Parameters: { DbInstanceIdentifier: '${DbId}' }
+            End: true
+          AlreadyStopped:
+            Type: Succeed
+      Tags: [{ Key: Target, Value: kanbien-core-platform }]
+
+  # EventBridge rule: only the "restarted because stopped for 7 days" event.
+  RuleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - { Effect: Allow, Principal: { Service: events.amazonaws.com }, Action: sts:AssumeRole }
+      Policies:
+        - PolicyName: start-workflow
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - { Effect: Allow, Action: states:StartExecution, Resource: !Ref Workflow }
+      Tags: [{ Key: Target, Value: kanbien-core-platform }]
+
+  ForcedRestartRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: AWS restarted the core-platform database after 7 days stopped.
+      EventPattern:
+        source: [aws.rds]
+        detail-type: [RDS DB Instance Event]
+        detail:
+          EventID: [RDS-EVENT-0154]
+          SourceArn: [!Sub 'arn:${AWS::Partition}:rds:${AWS::Region}:${AWS::AccountId}:db:${DBInstanceIdentifier}']
+      Targets:
+        - { Id: auto-stop, Arn: !Ref Workflow, RoleArn: !GetAtt RuleRole.Arn }
+
+Outputs:
+  WorkflowArn: { Value: !Ref Workflow }
