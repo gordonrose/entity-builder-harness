@@ -42,7 +42,7 @@
     "design:catalogue:build": "npm run build --workspace @kanbien/design-catalogue",
     "design:product:tokens": "tsx packages/design-catalogue/02.resolvers/productDesigns.ts products/kanbien-platform/design --write",
     "design:product:tokens:check": "tsx packages/design-catalogue/02.resolvers/productDesigns.ts products/kanbien-platform/design --check",
-    "design:ownership": "node scripts/03.product/design/ownership/check.mjs",
+    "design:ownership": "node --import tsx scripts/03.product/design/ownership/check.mjs",
     "design:contracts:test": "tsx --tsconfig tsconfig.design.json --test packages/design-system/tests/runtime.test.tsx packages/design-catalogue/tests/product-designs.test.ts",
     "chat": "bash scripts/00.chat/command/dispatcher/script.sh",
     "chat:list": "bash scripts/00.chat/command/dispatcher/script.sh list",

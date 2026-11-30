@@ -27,6 +27,13 @@ that was asked.
 - Deleting unused code and docs is welcome. Say what you removed.
 - If a task needs more than ~5 new files or ~30 minutes, stop and give a short plan first.
 - When something is unclear, make the sensible choice and say so. Stop only for risky or hard-to-undo actions.
+- A change is done only when the rule, the code, everything that uses it, and its checks agree. Do not confuse code that uses a component with the component itself.
+- Report what is proved and what is not. Never claim a check passed that you did not run.
+
+## Task types – read only what matches
+- Design-system work (components, layout, colour, surfaces, typography) → start with `.agentic/03.product/design/workflows/implement-design-system.md`; it says which few files to read.
+
+No match → read nothing extra.
 
 ## Checking your work
 - Each package has `npm run <name>:check` (typecheck, build, tests), e.g.
