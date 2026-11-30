@@ -7,7 +7,7 @@ import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/Co
 import {LayoutInputError} from '../../validation.js';
 import {fieldOptionLimit} from '../../fields.js';
 import {defaultSliderSettings,defaultSliderRange,sliderMarkLimit,sliderPositionVariables} from '../../field-elements.js';
-import {attributes} from './Fields.js';
+import {attributes} from './fieldHelpers.js';
 
 /** App-owned words for a value, e.g. {value:1,label:'Low'}. */
 export interface SliderMark {readonly value:number;readonly label:string}

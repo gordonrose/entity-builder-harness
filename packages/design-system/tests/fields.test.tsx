@@ -24,7 +24,11 @@ test('field state colour requests survive theme-resolved contrast correction',()
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {TextInput,TextArea,Checkbox,RadioGroup,Select} from '../07.components/Fields/Fields.js';
+import {TextInput} from '../07.components/Fields/TextInput.js';
+import {TextArea} from '../07.components/Fields/TextArea.js';
+import {Checkbox} from '../07.components/Fields/Checkbox.js';
+import {RadioGroup} from '../07.components/Fields/RadioGroup.js';
+import {Select} from '../07.components/Fields/Select.js';
 import {Slider} from '../07.components/Fields/Slider.js';
 import {sliderStyles} from '@kanbien/design-system-contracts/construction-styles';
 import {readFileSync} from 'node:fs';

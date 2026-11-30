@@ -62,8 +62,12 @@ correction; do not use an empty string as an error.
 
 ## Files and public API
 
-[Fields.tsx](Fields.tsx) implements `TextInput` / `TextInputProps` and
-`TextArea` / `TextAreaProps`. Both require a nonblank string label and accept
+Each control has its own file: [TextInput.tsx](TextInput.tsx), [TextArea.tsx](TextArea.tsx),
+[Checkbox.tsx](Checkbox.tsx), [Select.tsx](Select.tsx), [RadioGroup.tsx](RadioGroup.tsx),
+[SimpleSelect.tsx](SimpleSelect.tsx), [MultiSelect.tsx](MultiSelect.tsx) and [Slider.tsx](Slider.tsx).
+Shared label/message/option checks live in [fieldHelpers.ts](fieldHelpers.ts).
+
+`TextInput` / `TextInputProps` and `TextArea` / `TextAreaProps` Both require a nonblank string label and accept
 optional nonblank helperText/error strings. An omitted ID uses React's unique ID.
 Native props include name, required, disabled, readOnly, placeholder, controlled
 value/onChange, defaultValue, autocomplete and React19 refs. TextInput supports

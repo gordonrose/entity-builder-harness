@@ -1,6 +1,6 @@
 import {useContext,useEffect,useId,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
-import {attributes,options as validateOptions,selection,type FieldOption} from './Fields.js';
+import {attributes,options as validateOptions,selection,type FieldOption} from './fieldHelpers.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';

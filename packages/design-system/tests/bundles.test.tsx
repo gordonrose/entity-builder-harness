@@ -49,7 +49,7 @@ test('tooltip surface and third scrollbar survive export publication and consume
 });
 import {ControlSizingScope} from '../04.providers/ControlSizingScope.js';
 import {Button} from '../07.components/Actions/Actions.js';
-import {TextInput} from '../07.components/Fields/Fields.js';
+import {TextInput} from '../07.components/Fields/TextInput.js';
 import {SimpleSelect} from '../07.components/Fields/SimpleSelect.js';
 import {TopNav} from '../07.components/TopNav/TopNav.js';
 import {SecondaryNav} from '../07.components/SecondaryNav/SecondaryNav.js';

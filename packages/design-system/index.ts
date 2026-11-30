@@ -80,7 +80,12 @@ export {DesignSettingsScope,useDesignSettings} from './04.providers/DesignSettin
 export {FieldsScope} from './04.providers/FieldsScope.js';
 export {ControlSizingScope,type ControlSizingScopeProps} from './04.providers/ControlSizingScope.js';
 export {controlSizes,controlSizeSelections,controlSizingRanges,defaultControlSizingPolicy,validateControlSizeSelection,validateControlSizingPolicy,resolveControlSizing,type ControlSize,type ControlSizeSelection,type ControlSizeMetrics,type ControlSizingPolicy,type ResolvedControlSizing} from '@kanbien/design-system-contracts/foundations';
-export {TextInput,TextArea,Checkbox,RadioGroup,Select,type TextInputProps,type TextAreaProps,type CheckboxProps,type RadioGroupProps,type SelectProps,type FieldOption} from './07.components/Fields/Fields.js';
+export {TextInput,type TextInputProps} from './07.components/Fields/TextInput.js';
+export {TextArea,type TextAreaProps} from './07.components/Fields/TextArea.js';
+export {Checkbox,type CheckboxProps} from './07.components/Fields/Checkbox.js';
+export {RadioGroup,type RadioGroupProps} from './07.components/Fields/RadioGroup.js';
+export {Select,type SelectProps} from './07.components/Fields/Select.js';
+export {type FieldOption} from './07.components/Fields/fieldHelpers.js';
 export {SimpleSelect,SimpleSelectThumbnail,type SimpleSelectProps,type SimpleSelectThumbnailProps,type ThumbnailFieldOption} from './07.components/Fields/SimpleSelect.js';
 export {selectPresentations,validateSelectPresentation,type SelectPresentation} from './field-elements.js';
 export {Slider,type SliderProps,type SliderMark} from './07.components/Fields/Slider.js';
