@@ -83,6 +83,8 @@ export {controlSizes,controlSizeSelections,controlSizingRanges,defaultControlSiz
 export {TextInput,TextArea,Checkbox,RadioGroup,Select,type TextInputProps,type TextAreaProps,type CheckboxProps,type RadioGroupProps,type SelectProps,type FieldOption} from './07.components/Fields/Fields.js';
 export {SimpleSelect,SimpleSelectThumbnail,type SimpleSelectProps,type SimpleSelectThumbnailProps,type ThumbnailFieldOption} from './07.components/Fields/SimpleSelect.js';
 export {selectPresentations,validateSelectPresentation,type SelectPresentation} from './field-elements.js';
+export {Slider,type SliderProps,type SliderMark} from './07.components/Fields/Slider.js';
+export {defaultSliderSettings,validateSliderSettings,sliderMarkShapes,sliderMarkPositions,sliderStepLabelModes,sliderStepLabelPositions,sliderSelectedLabelStyles,sliderValueDisplays,sliderThumbShapes,sliderSizeRanges,sliderMarkLimit,type SliderSettings} from './field-elements.js';
 export {selectionPanelPresentation,validateSelectionPanelOverrides,resolveSelectionPanel,type SelectionPanelOverrides} from './field-elements.js';
 export {MultiSelectSimple,MultiSelectPanel,type MultiSelectProps} from './07.components/Fields/MultiSelect.js';
 export {defaultFieldPolicy,validateFields,fieldVariables,compileFields,fieldColourRequest,resolveFieldAppearance,fieldStates,fieldColourParts,fieldKinds,fieldSizeRanges,fieldChoiceSizeSteps,fieldLengthRanges,fieldMotionParts,fieldMotionEffects,fieldMotionEffectsOf,fieldIndicatorShapes,type FieldIndicators,type FieldPolicy,type FieldAppearance,type FieldKind,type FieldSize,type FieldMotion,type FieldMotionEffect,type FieldMotionPart,type FieldState,type FieldColourPart} from './fields.js';

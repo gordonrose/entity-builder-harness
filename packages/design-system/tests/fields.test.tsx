@@ -25,13 +25,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {TextInput,TextArea,Checkbox,RadioGroup,Select} from '../07.components/Fields/Fields.js';
+import {Slider} from '../07.components/Fields/Slider.js';
+import {sliderStyles} from '@kanbien/design-system-contracts/construction-styles';
+import {readFileSync} from 'node:fs';
 import {FieldsScope} from '../04.providers/FieldsScope.js';
 import {FieldGrid,FieldBox} from '../06.patterns/fields/FieldLayout.js';
 import {defaultFieldLayout,validateFieldLayout,fieldLayoutStyles,fieldLabelColumnWidths,defaultFieldLabelColumnWidth,fieldLabelColumnVariables} from '../field-layout.js';
 import {FieldRow} from '../06.patterns/fields/FieldRow.js';
 import {defaultFieldPolicy,validateFields,fieldVariables,compileFields,fieldColourRequest,resolveFieldAppearance,resolveFieldColours,fieldStates,fieldColourParts,fieldSizeRanges,fieldMotionParts,fieldAnatomies,type FieldPolicy} from '../fields.js';
 import {colourRoles,type ColourRole,type HexColour} from '../01.tokens/colour-roles.js';
-import {defaultTextAreaSettings,defaultDropdownSettings,defaultDropdownPopupWidth,dropdownPopupWidthModes,dropdownPopupWidthRange,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint,dropdownOptionState} from '../field-elements.js';
+import {defaultTextAreaSettings,defaultDropdownSettings,defaultDropdownPopupWidth,dropdownPopupWidthModes,dropdownPopupWidthRange,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint,dropdownOptionState,defaultSliderSettings,validateSliderSettings} from '../field-elements.js';
 import {SimpleSelect,SimpleSelectThumbnail} from '../07.components/Fields/SimpleSelect.js';
 import {MultiSelectSimple,MultiSelectPanel} from '../07.components/Fields/MultiSelect.js';
 import {resolveSelectionPanel,validateSelectionPanelOverrides} from '../field-elements.js';
@@ -150,6 +153,40 @@ test('thumbnail select shares select policy and validates portable geometry with
  const border={width:2,style:'double' as const,colour:'accent.background' as const,steps:-2};
  assert.deepEqual(validateDropdownSettings({...defaultDropdownSettings,thumbnail:{lines:2,shape:'circle',border}}).thumbnail?.border,border);
  for(const patch of [{width:-1},{width:5},{width:NaN},{style:'ridge'},{colour:'#123456'},{steps:26},{steps:.5},{extra:true}])assert.throws(()=>validateDropdownSettings({...defaultDropdownSettings,thumbnail:{lines:1,shape:'square',border:{...border,...patch}}}),/fields.policy/);
+});
+test('slider settings are a closed, frozen, portable slider-kind element setting',()=>{
+ const slider=validateSliderSettings({marks:{shape:'segment',position:'below'},stepLabels:{show:'all',position:'above',selected:'bubble',size:1.25},value:'thumb',track:{height:.5,roundness:0,fill:false},thumb:{shape:'bar',size:2}});
+ assert.ok(Object.isFrozen(slider)&&Object.isFrozen(slider.marks)&&Object.isFrozen(slider.stepLabels)&&Object.isFrozen(slider.track)&&Object.isFrozen(slider.thumb));
+ assert.deepEqual(validateSliderSettings(JSON.parse(JSON.stringify(defaultSliderSettings))),defaultSliderSettings);
+ const policy=validateFields({...defaultFieldPolicy,elements:{slider:{slider}}});
+ assert.deepEqual(validateFields(JSON.parse(JSON.stringify(policy))),policy);
+ assert.deepEqual(resolveFieldAppearance(policy,'slider').slider,slider);assert.equal(resolveFieldAppearance(policy,'text').slider,undefined);
+ for(const patch of [{marks:{shape:'star',position:'track'}},{marks:{shape:'dot',position:'left'}},{stepLabels:{...slider.stepLabels,show:'some'}},{stepLabels:{...slider.stepLabels,selected:'italic'}},{stepLabels:{...slider.stepLabels,size:2}},{value:'tooltip'},{track:{...slider.track,height:0}},{track:{...slider.track,roundness:1.5}},{track:{...slider.track,fill:'yes'}},{thumb:{shape:'circle',size:NaN}},{thumb:{shape:'circle'}},{marks:undefined},{extra:true}])
+  assert.throws(()=>validateSliderSettings({...defaultSliderSettings,...patch}),/fields.policy/);
+});
+test('slider renders one native range input whose look follows the saved slider settings',()=>{
+ const levels=[{value:1,label:'Low'},{value:2,label:'Medium'},{value:3,label:'High'}];
+ const html=renderToStaticMarkup(<Slider label="Volume" min={1} max={3} step={1} defaultValue={3} marks={levels} helperText="Pick a level."/>);
+ assert.equal((html.match(/<input/g)??[]).length,1);assert.match(html,/type="range"/);assert.match(html,/min="1"/);assert.match(html,/max="3"/);assert.match(html,/step="1"/);
+ assert.match(html,/<label class="ds-field__label" for="(field-[^"]+)"/);assert.match(html,/aria-valuetext="High"/);assert.match(html,/aria-describedby="field-[^"]+-help"/);
+ assert.match(html,/data-ds-field-kind="slider"/);assert.match(html,/--ds-slider-thumb-size:1.25rem/);assert.match(html,/--ds-slider-progress:1/);
+ assert.match(html,/data-ds-slider-marks="dot"/);assert.equal((html.match(/class="ds-slider__mark"/g)??[]).length,3);
+ assert.equal((html.match(/class="ds-slider__step-label"/g)??[]).length,2,'default shows the two end labels');assert.match(html,/data-edge="end" data-selected="true"[^>]*>High</);
+ assert.match(html,/class="ds-field__label-row"[\s\S]*class="ds-slider__value" aria-hidden="true">High</);
+ const slider={...defaultSliderSettings,marks:{shape:'segment' as const,position:'track' as const},stepLabels:{...defaultSliderSettings.stepLabels,show:'all' as const,selected:'bubble' as const},value:'thumb' as const,thumb:{shape:'bar' as const,size:2}};
+ const styled=renderToStaticMarkup(<FieldsScope policy={{...defaultFieldPolicy,labelPlacement:'inside',elements:{slider:{slider}}}}><Slider label="Volume" min={1} max={3} step={1} value={2} marks={levels}/></FieldsScope>);
+ assert.equal((styled.match(/class="ds-slider__segment"/g)??[]).length,2);assert.doesNotMatch(styled,/ds-slider__mark"/);assert.match(styled,/data-ds-slider-thumb="bar"/);assert.match(styled,/--ds-slider-thumb-size:2rem/);
+ assert.match(styled,/class="ds-slider__bubble" aria-hidden="true">Medium</);assert.doesNotMatch(styled,/ds-slider__value/);assert.equal((styled.match(/class="ds-slider__step-label"/g)??[]).length,3);
+ assert.doesNotMatch(styled,/data-ds-label-placement|ds-field__body/,'slider keeps a plain label row');
+ const smooth=renderToStaticMarkup(<Slider label="Warmth" formatValue={v=>v+'°'} defaultValue={20}/>);
+ assert.match(smooth,/step="any"/);assert.doesNotMatch(smooth,/ds-slider__mark"/);assert.match(smooth,/aria-valuetext="20°"/);assert.match(smooth,/>0°</);assert.match(smooth,/>100°</);
+ assert.doesNotMatch(renderToStaticMarkup(<Slider label="Fine" min={0} max={10} step={0.1}/>),/ds-slider__mark"/,'more steps than the mark limit look smooth');
+ assert.match(renderToStaticMarkup(<Slider label="Plain" defaultValue={40}/>),/value="40"(?![^>]*aria-valuetext)/);
+ for(const props of [{min:5,max:5},{min:0,max:10,step:0},{step:-1},{step:NaN},{value:1,defaultValue:2},{value:101},{defaultValue:-1},{marks:[{value:1,label:' '}]},{marks:[{value:1,label:'A'},{value:1,label:'B'}]},{marks:[{value:200,label:'Far'}]},{marks:[{value:1,label:'A',extra:true}]},{style:{}},{'aria-label':'x'}])
+  assert.throws(()=>renderToStaticMarkup(<Slider label="Bad" {...props as any}/>),/fields.props/);
+ const vars=fieldVariables({...defaultFieldPolicy,elements:{slider:{slider:{...defaultSliderSettings,track:{height:.5,roundness:.5,fill:true}}}}},'slider');
+ assert.equal(vars['--ds-slider-track-height'],'0.5rem');assert.equal(vars['--ds-slider-track-radius'],'0.125rem');assert.equal(Object.hasOwn(fieldVariables(defaultFieldPolicy,'text'),'--ds-slider-track-height'),false);
+ assert.equal(readFileSync(new URL('../06.patterns/fields/slider.css',import.meta.url),'utf8'),sliderStyles());
 });
 test('textarea dimensions validate ordered units, freeze settings and remain portable',()=>{
  const textarea=validateTextAreaSettings({...defaultTextAreaSettings,grow:true,width:{unit:'characters',min:20,initial:60,max:100}});

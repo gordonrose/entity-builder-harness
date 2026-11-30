@@ -2,6 +2,7 @@ import {LayoutInputError} from './validation.js';
 import {colourRoles,type ColourRole} from './01.tokens/colour-roles.js';
 import {validateSelectionPanelOverrides,type SelectionPanelOverrides} from './selection-panel';
 export {selectionPanelPresentation,validateSelectionPanelOverrides,resolveSelectionPanel,type SelectionPanelOverrides} from './selection-panel';
+export {defaultSliderSettings,validateSliderSettings,sliderMarkShapes,sliderMarkPositions,sliderStepLabelModes,sliderStepLabelPositions,sliderSelectedLabelStyles,sliderValueDisplays,sliderThumbShapes,sliderSizeRanges,sliderMarkLimit,defaultSliderRange,sliderVariables,sliderPositionVariables,type SliderSettings} from './slider';
 
 export interface FieldAxis<Unit extends string> {readonly unit:Unit;readonly min:number;readonly initial:number;readonly max:number}
 export interface TextAreaSettings {

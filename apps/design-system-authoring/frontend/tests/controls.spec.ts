@@ -1135,3 +1135,67 @@ test('Controls uses the shared side-menu and side-panel shell with retained inpu
  await edit.focus();await edit.press('Enter');await expect(panel).toBeVisible();await expect(input).toHaveValue('Keep this input');await expect(panel.getByRole('group',{name:'Text field CSS',exact:true})).toBeVisible();await panel.getByRole('button',{name:'Close text field settings',exact:true}).click();
  await page.setViewportSize({width:320,height:640});const mobile=page.locator('dialog#controls-menu[open]');await expect(mobile).toBeVisible();expect(await mobile.evaluate(node=>node.matches(':modal'))).toBe(true);await mobile.getByRole('button',{name:'Close forms',exact:true}).click();await expect(input).toBeVisible();await expect(input).toHaveValue('Keep this input');expect(await page.locator('html').evaluate(node=>node.scrollWidth-node.clientWidth)).toBeLessThanOrEqual(1);
 });
+test('Slider section shows stepped and smooth native sliders that line up and respond to the keyboard',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await openDesign(page,'/forms?section=slider');
+ const main=page.locator('.controls-main');
+ await expect(page.getByRole('link',{name:'Slider',exact:true})).toHaveAttribute('aria-current','page');
+ const stepped=main.getByRole('slider',{name:'Text',exact:true});
+ await expect(stepped).toHaveAttribute('aria-valuetext','Good');
+ await expect(main.locator('.ds-slider__mark')).toHaveCount(5);
+ await stepped.focus();await page.keyboard.press('ArrowRight');
+ await expect(stepped).toHaveAttribute('aria-valuetext','Very good');
+ await expect(main.locator('.ds-slider__value').first()).toHaveText('Very good');
+ // The fill ends, and the fourth mark sits, at the thumb centre for value 4 of 1–5.
+ const geometry=await main.locator('.ds-slider').first().evaluate(slider=>{
+  const box=(selector:string)=>slider.querySelector(selector)!.getBoundingClientRect();
+  const control=box('.ds-slider__control'),fill=box('.ds-slider__fill'),mark=slider.querySelectorAll('.ds-slider__mark')[3]!.getBoundingClientRect();
+  const thumb=parseFloat(getComputedStyle(slider).getPropertyValue('--ds-slider-thumb-size'))*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return {expected:control.left+thumb/2+(control.width-thumb)*.75,fillEnd:fill.right,markCentre:mark.left+mark.width/2,labels:[...slider.querySelectorAll('.ds-slider__step-label')].map(label=>{const r=label.getBoundingClientRect();return {left:r.left,right:r.right};}),control:{left:control.left,right:control.right}};
+ });
+ expect(Math.abs(geometry.fillEnd-geometry.expected)).toBeLessThan(1.5);
+ expect(Math.abs(geometry.markCentre-geometry.expected)).toBeLessThan(1.5);
+ for(const label of geometry.labels){expect(label.left).toBeGreaterThanOrEqual(geometry.control.left-.5);expect(label.right).toBeLessThanOrEqual(geometry.control.right+.5);}
+ await inspectControls(page);
+ await page.getByLabel('Sample fields',{exact:true}).fill('2');
+ const smooth=main.getByRole('slider',{name:'Text 2',exact:true});
+ await expect(smooth).toHaveAttribute('step','any');await expect(smooth).toHaveAttribute('aria-valuetext','40%');
+ await expect(main.locator('.ds-slider').nth(1).locator('.ds-slider__mark')).toHaveCount(0);
+ await page.getByText('All states — slider',{exact:true}).click();
+ const gallery=page.getByRole('group',{name:'Slider state gallery'}).or(page.getByLabel('Slider state gallery',{exact:true}));
+ await expect(gallery.getByRole('slider')).toHaveCount(3);
+ await expect(gallery.getByRole('slider').nth(1)).toHaveAttribute('aria-invalid','true');
+ await expect(gallery.getByRole('slider').nth(2)).toBeDisabled();
+ const scan=await new AxeBuilder({page}).include('.controls-main').analyze();await info.attach('slider-axe.json',{body:JSON.stringify(scan),contentType:'application/json'});expect(scan.violations).toEqual([]);
+ expect(errors).toEqual([]);
+});
+test('Slider settings panel changes the shared slider samples live and restores defaults',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await openDesign(page,'/forms?section=slider');
+ const main=page.locator('.controls-main'),panel=page.locator('#controls-settings');
+ if(!await panel.isVisible())await page.getByRole('button',{name:'Edit',exact:true}).click();
+ const sample=main.locator('.ds-slider').first();
+ // Default track dots are rings at least 8px wide, so they stay visible on a thin track.
+ const dot=await sample.locator('.ds-slider__mark').first().evaluate(mark=>{const style=getComputedStyle(mark);return {width:mark.getBoundingClientRect().width,border:parseFloat(style.borderTopWidth)};});
+ expect(dot.width).toBeGreaterThanOrEqual(7.9);expect(dot.border).toBeGreaterThan(0);
+ await selectChoice(page,'Step marks','segment');
+ await expect(sample.locator('.ds-slider__segment')).toHaveCount(4);await expect(sample.locator('.ds-slider__mark')).toHaveCount(0);
+ await selectChoice(page,'Step text shown','all');
+ await expect(sample.locator('.ds-slider__step-label')).toHaveCount(5);
+ await selectChoice(page,'Selected step text','bubble');
+ await expect(sample).toHaveAttribute('data-ds-slider-selected','bubble');
+ await selectChoice(page,'Current value display','thumb');
+ await expect(sample.locator('.ds-slider__bubble')).toHaveText('Good');await expect(main.locator('.ds-slider__value')).toHaveCount(0);
+ const thumb=panel.getByRole('slider',{name:'Thumb size',exact:true});
+ await thumb.focus();await page.keyboard.press('ArrowRight');
+ await expect(thumb).toHaveAttribute('aria-valuetext','1.375 rem');
+ await expect.poll(()=>sample.evaluate(node=>getComputedStyle(node).getPropertyValue('--ds-slider-thumb-size').trim())).toBe('1.375rem');
+ await selectChoice(page,'Thumb shape','bar');
+ await expect(sample).toHaveAttribute('data-ds-slider-thumb','bar');
+ await panel.getByRole('checkbox',{name:'Fill the track up to the thumb',exact:true}).click();
+ await expect(sample).toHaveAttribute('data-ds-slider-fill','false');
+ const scan=await new AxeBuilder({page}).analyze();await info.attach('slider-settings-axe.json',{body:JSON.stringify(scan),contentType:'application/json'});expect(scan.violations).toEqual([]);
+ await panel.getByRole('button',{name:'Restore default slider settings',exact:true}).click();
+ await expect(sample).toHaveAttribute('data-ds-slider-marks','dot');await expect(sample).toHaveAttribute('data-ds-slider-fill','true');await expect(sample.locator('.ds-slider__step-label')).toHaveCount(2);
+ expect(errors).toEqual([]);
+});

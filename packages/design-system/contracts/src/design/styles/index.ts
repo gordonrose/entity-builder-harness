@@ -18,3 +18,4 @@ export {menuOverlayStyles} from './menu-overlay';
 export {typographyStyles} from './typography';
 export {dialogStyles} from './dialog';
 export {pageContainerStyles} from './page-container';
+export {sliderStyles} from './slider';
