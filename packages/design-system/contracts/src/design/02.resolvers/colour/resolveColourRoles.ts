@@ -1,5 +1,5 @@
 import {colourRoles, colourVariable, type ColourRole, type HexColour} from "../../01.tokens/colour-roles.js";
-import {validateColourPolicy, validateColourSelection,validateThemedColourSelection, ColourInputError, isHarmonyPolicy,isDirectionPolicy,isThemedPolicy} from "../../01.tokens/schema/colour.schema.js";
+import {validateColourPolicy, validateColourSelection,validateThemedColourSelection, ColourInputError, isDirectionPolicy,isThemedPolicy} from "../../01.tokens/schema/colour.schema.js";
 import {selectDirectionPaletteForTheme,generateDirectionFamilies} from "./selectDirectionPalette.js";
 import {contrastRatio,toOklch,toSrgbHex} from "./convertColour.js";
 import {generateFamilies} from "./generateFamilies.js";
@@ -17,7 +17,7 @@ function resolveSingleColours(rawSelection: unknown, rawPolicy: unknown, routing
   const {families,notes,achromaticPrimary,achromaticSecondary} = isDirectionPolicy(policy)?generateDirectionFamilies(mapping!,policy):generateFamilies(selection,policy);
   const at = (family: keyof typeof families, index: number) => families[family][index]!.hex;
   const adjustments: string[] = [...notes];
-  const harmony=isHarmonyPolicy(policy), inverseRequested=mapping?mapping.strategy==="inverse-contrast":harmony && policy.application === "inverse";
+  const inverseRequested=mapping?.strategy==="inverse-contrast";
   const inverse=inverseRequested&&!dark&&!desert;
   const inverseForeground:HexColour=contrastRatio("#FFFFFF",resolved.primary)>=4.5?"#FFFFFF":"#000000";
   const inverseSurface=(amount:number):HexColour=>{
@@ -64,7 +64,7 @@ function resolveSingleColours(rawSelection: unknown, rawPolicy: unknown, routing
   } as const;
   const onBanner = contrastRatio("#FFFFFF",banner) >= 4.5 ? "#FFFFFF" : mapping?"#000000":choose("neutral",[banner],4.5,10);
   const secondaryBackground=inverse||dark ? raised : at("secondary",1);
-  const accent=at("accent",mapping?.strategy==="high-contrast-accent"||(harmony && policy.accentUsage==="bold")?6:7), subtle=at("accent",dark?8:1);
+  const accent=at("accent",mapping?.strategy==="high-contrast-accent"?6:7), subtle=at("accent",dark?8:1);
   const statusBackground=(name:"success"|"warning"|"error"|"info")=>at(name,dark?10:1);
   const statusForeground=(name:"success"|"warning"|"error"|"info")=>dark?foreground(statusBackground(name)):choose(name,[statusBackground(name)],4.5,8);
   const roles: Record<ColourRole,HexColour> = {

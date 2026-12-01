@@ -696,48 +696,7 @@ No CSS is installed automatically. The catalogue applies the closed HEX variable
 map to its specimen; products emit qualified CSS. `.ds-colour` opts consumers into
 [semantic styling](../03.foundations/colour.css). DesignProvider still rejects styles.
 
-## Six relationships and accent hierarchy
-
-The example above is a retained legacy policy: its original eight ramps and24
-role values are unchanged. The initial engine v2 added an accent ramp and four
-roles, and supports the closed `HarmonyColourPolicy` shape. Products must
-recompile selected runtime definitions when advancing the engine; unknown/stale
-engine versions reject rather than silently changing their interpretation.
-
-For example, a new inverse policy passed as the second argument to `resolveColours`:
-
-```ts
-const inverse = {
-  primaryChroma: .16, secondaryChroma: .10, neutralChroma: .008,
-  secondaryHueOffset: 20, referenceHue: 265, surfaceTone: 1,
-  treatment: "contrast", schema: "kanbien.colour-policy/v2",
-  strategy: "inverse-contrast", application: "inverse",
-  accentChroma: .08, accentHueOffset: 150, accentUsage: "subtle",
-  highlightChroma: .1, shadowChroma: .3,
-} as const;
-```
-
-With primary `#2563EB` this gives `surface.page: #2563EB` and
-`text.primary: #FFFFFF`; with primary `#FFFFFF`, the page remains white and
-primary text becomes `#000000`. Other foregrounds and related surfaces adapt
-and all26 declared pairs must pass. Inverse is an application policy, not dark
-theme support or a CSS filter. The unchanged selection theme remains `light`.
-
-`colourStrategies` lists same-hue, nearby-hue, contrasting-accent, muted-accent,
-high-contrast-accent and inverse-contrast. `ColourStrategy` is its union type.
-`LegacyColourPolicy` describes the seven original fields;
-`HarmonyColourPolicy` adds the eight explicit v2 fields shown above;
-`ColourPolicy` also accepts direction-led v3. `isHarmonyPolicy` narrows an already validated
-policy, not an arbitrary untrusted value. The validator rejects inconsistent
-strategy/application, non-zero same-hue offsets, distant nearby hues and
-unbounded chroma. Shared legacy v2 definitions remain readable after current-engine
-compilation; unpublished catalogue v2/v3 selections have explicitly advanced to v4.
-
-The highlight/shadow values scale chroma toward the ends of each non-status ramp;
-they are design choices, not measured harmony scores. Supplied secondary keeps
-its hue, overrides the generated relationship and restrains accent chroma based
-on its own chroma and hue proximity. It is not silently replaced to fit a preset.
-Near-grey companions use the documented reference-hue fallback.
+## Accent colours
 
 The accent family supplies `accent.background`/`accent.foreground` and
 `accent.subtle`/`accent.on-subtle` pairs. `.ds-colour-accent` and
