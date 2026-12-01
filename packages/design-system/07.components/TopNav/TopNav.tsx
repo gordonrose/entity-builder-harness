@@ -12,7 +12,7 @@ import {NavigationSurface} from '../../06.patterns/NavigationSurface/NavigationS
 import {useInlineFit} from '../../06.patterns/layout/useInlineFit.js';
 import {Link} from '../Actions/Actions.js';
 import {SimpleSelect} from '../Fields/SimpleSelect.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export interface TopNavProps{
  readonly label:string;readonly brand:TopNavBrand;readonly items:readonly TopNavItem[];

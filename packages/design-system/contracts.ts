@@ -1,0 +1,20 @@
+export * from "@kanbien/design-system-contracts/design/fields";
+export * from "@kanbien/design-system-contracts/design/shadows";
+export * from "@kanbien/design-system-contracts/design/action-colours";
+export * from "@kanbien/design-system-contracts/design/action-policy";
+// Public runtime/compiler entry; the contract owns deterministic construction.
+export {actionVariables,compileActions,actionComponentDefaults,type ActionTokenName} from '@kanbien/design-system-contracts/design/actions';
+export * from "@kanbien/design-system-contracts/design/cursor-art";
+export * from "@kanbien/design-system-contracts/design/field-elements";
+export * from "@kanbien/design-system-contracts/design/field-layout";
+export * from "@kanbien/design-system-contracts/design/field-symbols";
+export * from "@kanbien/design-system-contracts/design/layout-breakpoints";
+export * from "@kanbien/design-system-contracts/design/layout-primitives";
+export * from "@kanbien/design-system-contracts/design/registry";
+export * from "@kanbien/design-system-contracts/design/settings";
+export * from "@kanbien/design-system-contracts/design/shell-layout";
+export * from "@kanbien/design-system-contracts/design/spacing";
+export * from "@kanbien/design-system-contracts/design/surfaces";
+export * from "@kanbien/design-system-contracts/design/text-field";
+export * from "@kanbien/design-system-contracts/design/validation";
+export * from "@kanbien/design-system-contracts/design/region-sizing";

@@ -34,19 +34,19 @@ import {sliderStyles} from '@kanbien/design-system-contracts/construction-styles
 import {readFileSync} from 'node:fs';
 import {FieldsScope} from '../04.providers/FieldsScope.js';
 import {FieldGrid,FieldBox} from '../06.patterns/fields/FieldLayout.js';
-import {defaultFieldLayout,validateFieldLayout,fieldLayoutStyles,fieldLabelColumnWidths,defaultFieldLabelColumnWidth,fieldLabelColumnVariables} from '../field-layout.js';
+import {defaultFieldLayout,validateFieldLayout,fieldLayoutStyles,fieldLabelColumnWidths,defaultFieldLabelColumnWidth,fieldLabelColumnVariables} from '../contracts.js';
 import {FieldRow} from '../06.patterns/fields/FieldRow.js';
-import {defaultFieldPolicy,validateFields,fieldVariables,compileFields,fieldColourRequest,resolveFieldAppearance,resolveFieldColours,fieldStates,fieldColourParts,fieldSizeRanges,fieldMotionParts,fieldAnatomies,type FieldPolicy} from '../fields.js';
+import {defaultFieldPolicy,validateFields,fieldVariables,compileFields,fieldColourRequest,resolveFieldAppearance,resolveFieldColours,fieldStates,fieldColourParts,fieldSizeRanges,fieldMotionParts,fieldAnatomies,type FieldPolicy} from '../contracts.js';
 import {colourRoles,type ColourRole,type HexColour} from '../01.tokens/colour-roles.js';
-import {defaultTextAreaSettings,defaultDropdownSettings,defaultDropdownPopupWidth,dropdownPopupWidthModes,dropdownPopupWidthRange,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint,dropdownOptionState,defaultSliderSettings,validateSliderSettings} from '../field-elements.js';
+import {defaultTextAreaSettings,defaultDropdownSettings,defaultDropdownPopupWidth,dropdownPopupWidthModes,dropdownPopupWidthRange,validateTextAreaSettings,validateDropdownSettings,dropdownOptionPaint,dropdownOptionState,defaultSliderSettings,validateSliderSettings} from '../contracts.js';
 import {SimpleSelect,SimpleSelectThumbnail} from '../07.components/Fields/SimpleSelect.js';
 import {MultiSelectSimple,MultiSelectPanel} from '../07.components/Fields/MultiSelect.js';
-import {resolveSelectionPanel,validateSelectionPanelOverrides} from '../field-elements.js';
-import {defaultSidePanelPolicy} from '../surfaces.js';
+import {resolveSelectionPanel,validateSelectionPanelOverrides} from '../contracts.js';
+import {defaultSidePanelPolicy} from '../contracts.js';
 import {ControlSizingScope} from '../04.providers/ControlSizingScope.js';
 import {Button,IconButton,Link} from '../07.components/Actions/Actions.js';
 import {defaultControlSizingPolicy,controlSizes,resolveControlSizing} from '@kanbien/design-system-contracts/foundations';
-import {applyFieldControlSizing,fieldControlSizingVariables} from '../fields.js';
+import {applyFieldControlSizing,fieldControlSizingVariables} from '../contracts.js';
 
 test('shared control size scopes cover every control family and preserve unconfigured markup',()=>{
  const choices=[{value:'one',label:'One'},{value:'two',label:'Two'}];

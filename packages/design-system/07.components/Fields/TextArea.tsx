@@ -2,7 +2,7 @@ import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
 import {useId,useRef,useLayoutEffect,useImperativeHandle} from 'react';
 import {NativeTextArea,type NativeTextAreaProps} from '../../05.primitives/TextControl/TextControl.js';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';

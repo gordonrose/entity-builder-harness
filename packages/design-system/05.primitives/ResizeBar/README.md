@@ -86,7 +86,7 @@ allows, with4px corners; its hit target stays24px. Invalid dimensions, arbitrary
 colours and unknown appearance names reject with surfaces.policy. Old recipes
 keep line appearance without adding new serialized fields.
 ResizeBarPolicy and defaultResizeBarPolicy are implemented in
-[surfaces.ts](../../surfaces.ts); the default is2px with border.control ink and
+[surfaces.ts](../../contracts/src/design/surfaces.ts); the default is2px with border.control ink and
 focus.ring hover/focus ink. The package root re-exports them.
 The [shared stylesheet](../../03.foundations/surface-interactions.css) retains
 focus indication and system colours. Forced colours flatten the decorative

@@ -1,5 +1,5 @@
-import {LayoutInputError} from '../../validation.js';
-import {fieldOptionLimit} from '../../fields.js';
+import {LayoutInputError} from '../../contracts.js';
+import {fieldOptionLimit} from '../../contracts.js';
 import type {ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
 export interface FieldText {label:string;helperText?:string|undefined;error?:string|undefined;controlSize?:ControlSizeSelection|undefined}
 export type Managed='aria-invalid'|'aria-label'|'aria-labelledby';

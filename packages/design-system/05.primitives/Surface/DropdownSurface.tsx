@@ -1,12 +1,12 @@
-import {dropdownSurfaceDefaults} from '../../surfaces.js';
+import {dropdownSurfaceDefaults} from '../../contracts.js';
 import {useContext,type ComponentPropsWithRef,type CSSProperties,type ReactNode} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
-import {surfaceColourVariables,resolveSurfaceColours,surfaceToneRoles} from '../../surfaces.js';
+import {surfaceColourVariables,resolveSurfaceColours,surfaceToneRoles} from '../../contracts.js';
 import type {ColourRole} from '../../01.tokens/colour-roles.js';
 import {resolveContrastTone} from '../../colour/contrast.js';
-import {shadowClass,type ShadowPreset} from '../../shadows.js';
-import {LayoutInputError} from '../../validation.js';
+import {shadowClass,type ShadowPreset} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export interface DropdownSurfaceProps extends Omit<ComponentPropsWithRef<'div'>,'style'|'children'> {
  children:ReactNode;

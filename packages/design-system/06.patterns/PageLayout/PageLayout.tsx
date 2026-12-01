@@ -2,7 +2,7 @@ import {createContext,useContext,useMemo,type CSSProperties,type HTMLAttributes}
 import {useSelectedDesign} from "../../04.providers/DesignProvider.js";
 import {defineRuntimePageLayout,pageLayoutVariables,pageSectionDefaults,type RuntimePageLayoutDefinition,type PageLayoutPolicy} from "../../page-layout.js";
 import {PageContainer} from "../../07.components/PageContainer/PageContainer.js";
-import {LayoutInputError} from "../../validation.js";
+import {LayoutInputError} from "../../contracts.js";
 import {useSettingsPolicy} from '../../04.providers/settingsContext.js';
 const PageContext=createContext<{policy:PageLayoutPolicy;composition:"story"|undefined}|undefined>(undefined);
 type Attributes=Omit<HTMLAttributes<HTMLElement>,"style">;

@@ -1,10 +1,10 @@
-import {menuSurfaceDefaults} from '../../surfaces.js';
+import {menuSurfaceDefaults} from '../../contracts.js';
 import {useId,useState,type ReactNode,type RefObject} from 'react';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {Surface,type SurfaceProps} from '../../05.primitives/Surface/Surface.js';
 import {Heading} from '../../07.components/Typography/Typography.js';
-import {defaultSurfaceMenuSpacing,defaultMenuHeader,defaultMenuSections,validateMenuPolicy} from '../../surfaces.js';
-import {LayoutInputError} from '../../validation.js';
+import {defaultSurfaceMenuSpacing,defaultMenuHeader,defaultMenuSections,validateMenuPolicy} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 
 function useMenu(){return validateMenuPolicy(useSurfacesPolicy().menu??defaultSurfaceMenuSpacing);}
 function titleValue(title:unknown){if(typeof title!=='string'||!title.trim()||title.length>120)throw new LayoutInputError('surfaces.policy');}

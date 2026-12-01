@@ -1,12 +1,12 @@
 import {createContext,useContext,useEffect,useId,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
-import {defaultSidePanelPolicy,surfaceToneRoles,type SidePanelPolicy} from '../../surfaces.js';
-import {layoutBreakpoints} from '../../layout-primitives.js';
-import {spacingValueCSS} from '../../spacing.js';
+import {defaultSidePanelPolicy,surfaceToneRoles,type SidePanelPolicy} from '../../contracts.js';
+import {layoutBreakpoints} from '../../contracts.js';
+import {spacingValueCSS} from '../../contracts.js';
 import {panelPresentation,sidePanelShell,panelFrameDefaults,panelRegionVariables,panelBorderVariables,panelFrameBorderVariables,panelWidthVariables,resolvePanelHeightLimits} from '@kanbien/design-system-contracts/panel';
 import {useHeightLimits} from '../layout/useHeightLimits.js';
-import {LayoutInputError} from '../../validation.js';
-import {heightAllocationLimits} from '../../region-sizing.js';
+import {LayoutInputError} from '../../contracts.js';
+import {heightAllocationLimits} from '../../contracts.js';
 import {PanelHeaderFrame,PanelDismissAction} from '../PanelHeader/PanelHeader.js';
 import {defaultPanelHeaderVisible,panelDismissalVariables} from '@kanbien/design-system-contracts';
 import {ShellLayoutView} from '../ApplicationShell/ApplicationShell.js';

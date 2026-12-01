@@ -1,7 +1,7 @@
 import {useId,type ReactNode} from 'react';
 import {NativeTextInput,type NativeTextInputProps} from '../../05.primitives/TextControl/TextControl.js';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {attributes,type FieldText,type Managed} from './fieldHelpers.js';

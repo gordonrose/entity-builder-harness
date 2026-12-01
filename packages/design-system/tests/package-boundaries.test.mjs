@@ -65,7 +65,7 @@ test('shared styles contain structure, never catalogue fonts or selected product
  assert.ok(!Object.keys(pkg.dependencies??{}).some(name=>/fontsource|catalogue/.test(name)));
 });
 test('region runtime has no compiler, catalogue or Node imports and root/layout contracts remain separate',()=>{
- const source=readFileSync(resolve(root,'region-sizing.ts'),'utf8');assert.doesNotMatch(source,/node:|design-catalogue|02\.resolvers|compiler|\.json/);
+ const source=readFileSync(resolve(root,'contracts/src/design/region-sizing.ts'),'utf8');assert.doesNotMatch(source,/node:|design-catalogue|02\.resolvers|compiler|\.json/);
  assert.doesNotMatch(readFileSync(resolve(root,'01.tokens/schema/layout.schema.ts'),'utf8'),/viewport|regionSizing|svh|dvh/);
 });
 test('colour public closure is browser-safe and isolated from catalogue and Node',()=>{

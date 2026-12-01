@@ -1,11 +1,11 @@
 import {defaultDesignScopeOptions} from '@kanbien/design-system-contracts/design/registry';
 import {createContext,useContext,useMemo,useRef,type HTMLAttributes,type ReactNode,type CSSProperties} from "react";
 import {useDesignSettings} from './DesignSettingsScope.js';
-import {settingsVariables} from '../settings.js';
-import {layoutPrimitivesVariables} from '../layout-primitives.js';
+import {settingsVariables} from '../contracts.js';
+import {layoutPrimitivesVariables} from '../contracts.js';
 import {LayoutPrimitivesContext} from './layoutPrimitivesContext.js';
-import {defineDesignRegistry,type DesignRegistry} from "../registry.js";
-import {LayoutInputError} from "../validation.js";
+import {defineDesignRegistry,type DesignRegistry} from "../contracts.js";
+import {LayoutInputError} from "../contracts.js";
 const RegistryContext=createContext<DesignRegistry|undefined>(undefined);
 const SelectionContext=createContext<{registry:DesignRegistry;design:string}|undefined>(undefined);
 // One local template edit must not discard unrelated imported templates.

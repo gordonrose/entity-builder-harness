@@ -1,7 +1,7 @@
 import {type CSSProperties} from "react";
 import {useSelectedDesign} from "../../04.providers/DesignProvider.js";
-import {regionSizingVariables,regionId} from "../../region-sizing.js";
-import {LayoutInputError} from "../../validation.js";
+import {regionSizingVariables,regionId} from "../../contracts.js";
+import {LayoutInputError} from "../../contracts.js";
 import type {LayoutRegionProps} from "./LayoutRegion.types.js";
 export function LayoutRegion({region,as:Tag="div",className,...props}:LayoutRegionProps){
  const selected=useSelectedDesign(),regions=selected?.registry.designs.find(d=>d.id===selected.design)?.regions;

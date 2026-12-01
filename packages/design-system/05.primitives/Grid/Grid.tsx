@@ -1,7 +1,7 @@
 import { Children,type CSSProperties } from "react";
-import {splitLayoutProps} from '../../layout-primitives.js';
+import {splitLayoutProps} from '../../contracts.js';
 import { compositions, isComposition } from "../../06.patterns/layout/compositions.js";
-import { LayoutInputError } from "../../validation.js";
+import { LayoutInputError } from "../../contracts.js";
 import type { GridProps } from "./Grid.types.js";
 export function Grid({ composition, className, children, ...props }: GridProps) {
   if (composition !== undefined) {

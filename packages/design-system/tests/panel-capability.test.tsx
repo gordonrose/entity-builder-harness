@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {capabilityFamilies,capabilitiesByFamily,panelCapability,validatePanelSettings,heightLimitCapability,scrollBoundaryCapability,type CapabilitySetting} from '../capabilities/index.js';
-import {defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,type SidePanelPolicy} from '../surfaces.js';
+import {defaultSidePanelPolicy,defaultSurfacesPolicy,validateSurfaces,type SidePanelPolicy} from '../contracts.js';
 import {SidePanel,panelPresentation} from '../06.patterns/SidePanel/SidePanel.js';
 import {SurfacesScope} from '../04.providers/SurfacesScope.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 import {colourToneStepRange,adjustColourTone} from '../colour/tones.js';
 import {validatePanelPolicy,PanelPolicyError} from '@kanbien/design-system-contracts';
 

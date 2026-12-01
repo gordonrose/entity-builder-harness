@@ -1,5 +1,5 @@
 import {useContext,useLayoutEffect,useState,type CSSProperties,type RefObject} from 'react';
-import {heightLimitVariables,heightMeasurementDefaults,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
+import {heightLimitVariables,heightMeasurementDefaults,type HeightLimits,type HeightMeasurements} from '../../contracts.js';
 import {HeightLayoutContext} from '../../04.providers/HeightLayoutScope.js';
 
 /** Measurements stay in the owning document; only selections belong in saved settings. */

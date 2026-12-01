@@ -16,7 +16,7 @@ export const panelCapability=freezeCapability({
  schema:'kanbien.component-capability/v1',id:'surface.side-panel',version:1,
  family:'surfaces-and-spaces',status:'pilot',
  implementation:'packages/design-system/06.patterns/SidePanel/SidePanel.tsx',
- policyOwner:'packages/design-system/surfaces.ts',defaults:defaultSidePanelPolicy,
+ policyOwner:'packages/design-system/contracts/src/surfaces-and-spaces/panel/policy.ts',defaults:defaultSidePanelPolicy,
  settings:{
   showHeader:{kind:'choice',values:[true,false],required:false,variantOverride:true,description:'Use the shared Panel header surface. Omission shows it; hiding removes its row and button, retaining accessible naming. Modal overlays provide footer dismissal.'},
   width:{kind:'choice',values:shellPanelWidths,required:true,variantOverride:true,description:'Named grid fraction of the parent for docked/non-modal modes, or viewport for modal. Only declared width limits may alter it.'},

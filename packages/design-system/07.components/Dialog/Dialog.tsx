@@ -1,10 +1,10 @@
-import {defaultScrollbarVariant,dividerComponentDefaults} from '../../surfaces.js';
+import {defaultScrollbarVariant,dividerComponentDefaults} from '../../contracts.js';
 import {useContext,useId,useRef,type CSSProperties,type ReactNode,type RefObject} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
-import {defaultModalPolicy,surfaceToneRoles,modalPresentationStyles} from '../../surfaces.js';
-import {LayoutInputError} from '../../validation.js';
-import {shadowClass} from '../../shadows.js';
+import {defaultModalPolicy,surfaceToneRoles,modalPresentationStyles} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
+import {shadowClass} from '../../contracts.js';
 import {PanelHeaderFrame,PanelDismissAction} from '../../06.patterns/PanelHeader/PanelHeader.js';
 import {defaultPanelHeaderVisible} from '@kanbien/design-system-contracts';
 import {Divider} from '../../05.primitives/Surface/Surface.js';

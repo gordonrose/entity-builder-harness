@@ -3,10 +3,10 @@ import {defaultNavigationSurfaces,navigationSurfaceProfiles,navigationAppearance
 import {defaultMotionPolicy,surfaceAppearanceVariables} from '@kanbien/design-system-contracts/foundations';
 import {useDesignSettings} from '../../04.providers/settingsContext.js';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
-import {surfaceToneRoles} from '../../surfaces.js';
-import {spacingValueCSS} from '../../spacing.js';
-import {shadowClass} from '../../shadows.js';
-import {LayoutInputError} from '../../validation.js';
+import {surfaceToneRoles} from '../../contracts.js';
+import {spacingValueCSS} from '../../contracts.js';
+import {shadowClass} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 import {BarLayout} from '../BarLayout/BarLayout.js';
 export interface NavigationSurfaceProps{readonly profile:NavigationSurfaceProfile;readonly label:string;readonly children:ReactNode;readonly id?:string;readonly className?:string;/** Select the design-owned component appearance, never instance-level CSS. */readonly component?:'top'}
 /** Saved surface/layout policy only. Destinations, menu items and menu interaction are app-owned. */

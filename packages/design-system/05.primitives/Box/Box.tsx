@@ -1,5 +1,5 @@
 import type {CSSProperties,HTMLAttributes} from 'react';
-import {splitLayoutProps,layoutComponentDefaults,type LayoutProps} from '../../layout-primitives.js';
+import {splitLayoutProps,layoutComponentDefaults,type LayoutProps} from '../../contracts.js';
 export interface BoxProps extends Omit<HTMLAttributes<HTMLDivElement>,'style'|'align'>,LayoutProps {}
 export function Box({className,...props}:BoxProps){
  const {dom,variables,names}=splitLayoutProps(props as Record<string,unknown>);

@@ -1,8 +1,8 @@
 import {createContext,useContext,useMemo,type CSSProperties,type HTMLAttributes} from 'react';
 import {useSettingsPolicy} from './settingsContext.js';
-import {defaultFieldPolicy,fieldVariables,validateFields,type FieldPolicy} from '../fields.js';
+import {defaultFieldPolicy,fieldVariables,validateFields,type FieldPolicy} from '../contracts.js';
 import {FieldContext} from './fieldContext.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 const Applied=createContext(false);
 export function FieldsScope({policy=defaultFieldPolicy,settings='inherit',className,...props}:Omit<HTMLAttributes<HTMLDivElement>,'style'>&{policy?:FieldPolicy;settings?:'inherit'|'local'}){
  if(Object.hasOwn(props,'style'))throw new LayoutInputError('fields.props');

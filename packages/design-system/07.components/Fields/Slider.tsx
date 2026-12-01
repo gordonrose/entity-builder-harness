@@ -4,9 +4,9 @@ import {NativeRange,type NativeRangeProps} from '../../05.primitives/RangeContro
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
-import {LayoutInputError} from '../../validation.js';
-import {fieldOptionLimit} from '../../fields.js';
-import {defaultSliderSettings,defaultSliderRange,sliderMarkLimit,sliderPositionVariables} from '../../field-elements.js';
+import {LayoutInputError} from '../../contracts.js';
+import {fieldOptionLimit} from '../../contracts.js';
+import {defaultSliderSettings,defaultSliderRange,sliderMarkLimit,sliderPositionVariables} from '../../contracts.js';
 import {attributes} from './fieldHelpers.js';
 
 /** App-owned words for a value, e.g. {value:1,label:'Low'}. */

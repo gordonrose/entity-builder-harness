@@ -1,7 +1,7 @@
 import {useId} from 'react';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
 import {NativeChoice,type NativeChoiceProps} from '../../05.primitives/SelectionControl/SelectionControl.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {attributes,type FieldText,type Managed} from './fieldHelpers.js';
 export type CheckboxProps=Omit<NativeChoiceProps,Managed|'type'>&FieldText;

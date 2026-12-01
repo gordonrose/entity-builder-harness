@@ -1,8 +1,8 @@
 import type {HTMLAttributes,CSSProperties,Ref} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfaceFocus} from '../../04.providers/SurfacesScope.js';
 
-import {scrollbarVariants,defaultScrollbarVariant,type ScrollbarVariant} from '../../surfaces.js';
-import {LayoutInputError} from '../../validation.js';
+import {scrollbarVariants,defaultScrollbarVariant,type ScrollbarVariant} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 export interface ScrollAreaProps extends Omit<HTMLAttributes<HTMLDivElement>,'style'|'role'|'tabIndex'|'aria-label'>{readonly label:string;readonly variant?:ScrollbarVariant;readonly ref?:Ref<HTMLDivElement>}
 /** Native scrolling. The parent/class supplies a bounded allocation. */
 export function ScrollArea({label,variant=defaultScrollbarVariant,className,ref,...props}:ScrollAreaProps){

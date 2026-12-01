@@ -3,7 +3,7 @@ import {defaultTooltipPolicy,defaultTooltipSurfacePolicy,validateTooltipPolicy,t
 import {useDesignSettings} from '../../04.providers/settingsContext.js';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {TooltipSurface} from '../../05.primitives/Surface/TooltipSurface.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {tooltipSession} from './session.js';
 import {placeTooltip} from './placement.js';
 

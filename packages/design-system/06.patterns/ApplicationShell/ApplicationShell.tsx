@@ -4,9 +4,9 @@ import {ScrollLayoutScope} from '../../04.providers/ScrollLayoutScope.js';
 import {useScrollBoundary} from '../layout/useScrollBoundary.js';
 import {scrollBoundaryVariables,type ScrollBoundary} from '@kanbien/design-system-contracts/foundations';
 import {useSelectedDesign} from "../../04.providers/DesignProvider.js";
-import {regionId,regionSizingVariables} from "../../region-sizing.js";
-import {resolveShellLayout,shellPlacementVariables,shellMainMode,shellSlots,shellBarSlots,type ShellSlot,type ShellBarSlot,type ShellSideSlot,type ShellLayoutPolicy} from "../../shell-layout.js";
-import {LayoutInputError} from "../../validation.js";
+import {regionId,regionSizingVariables} from "../../contracts.js";
+import {resolveShellLayout,shellPlacementVariables,shellMainMode,shellSlots,shellBarSlots,type ShellSlot,type ShellBarSlot,type ShellSideSlot,type ShellLayoutPolicy} from "../../contracts.js";
+import {LayoutInputError} from "../../contracts.js";
 export interface ShellContent {readonly label:string;readonly content:ReactNode}
 export type ApplicationShellProps=Omit<HTMLAttributes<HTMLDivElement>,"style"|"children">&{
   readonly shell:string;

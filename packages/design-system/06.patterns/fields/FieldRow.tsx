@@ -1,7 +1,7 @@
 import type {CSSProperties,HTMLAttributes,ReactNode} from 'react';
 import {useFieldAppearance,useFieldVariables} from '../../04.providers/fieldContext.js';
-import {fieldVariables,fieldKinds,type FieldKind} from '../../fields.js';
-import {LayoutInputError} from '../../validation.js';
+import {fieldVariables,fieldKinds,type FieldKind} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export interface FieldRowProps extends Omit<HTMLAttributes<HTMLDivElement>,'style'> {label:ReactNode;kind?:FieldKind}
 /** Property/value rows share native fields' label allocation, wrapping and containing-width fallback. */

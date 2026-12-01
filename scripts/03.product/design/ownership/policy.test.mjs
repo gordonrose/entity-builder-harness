@@ -248,7 +248,7 @@ test('performance consumers admit only their named public runtime entries',()=>{
 });
 test('archive tools stay isolated from rendering and catalogue dependencies',()=>{
  assert.deepEqual(sourceViolations('bundles','packages/design-system/bundles/archive.ts',"import {zipSync} from 'fflate';"),[]);
- assert.ok(sourceViolations('shared','packages/design-system/settings.ts',"import {zipSync} from 'fflate';").length);
+ assert.ok(sourceViolations('shared','packages/design-system/contracts.ts',"import {zipSync} from 'fflate';").length);
  for(const specifier of ['@kanbien/design-catalogue','node:fs','@kanbien/app-design-system-brochure/browser'])assert.ok(sourceViolations('bundles','packages/design-system/bundles/archive.ts',`import x from '${specifier}';`).length);
  assert.deepEqual(sourceViolations('brochure','apps/design-system-brochure/src/DesignSystemBrochure.tsx',"import {DesignBundleWorkspace} from '@kanbien/design-system/bundles/react';"),[]);
  assert.ok(sourceViolations('brochure','apps/design-system-brochure/src/DesignSystemBrochure.tsx',"import x from '@kanbien/design-system/bundles/private';").length);

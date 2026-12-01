@@ -2,7 +2,7 @@ import {useId,type ComponentPropsWithRef} from 'react';
 import {FieldMessages} from '../../06.patterns/fields/FieldFrame.js';
 import {NativeChoice} from '../../05.primitives/SelectionControl/SelectionControl.js';
 import {checkFieldProps} from '../../05.primitives/fieldProps.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {useFieldVariables,useFieldAppearance,fieldAnatomyAttributes} from '../../04.providers/fieldContext.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';

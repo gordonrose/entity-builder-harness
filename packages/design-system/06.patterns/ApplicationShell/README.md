@@ -121,7 +121,7 @@ logical placement, stacking and local overflow. The product imports
 `@kanbien/design-system/styles.css` once. Apps supply semantic colours and actual
 navigation content; the lab's region colours are inspection styling.
 
-[shell-layout.ts](../../shell-layout.ts) implements validateShellLayout,
+[shell-layout.ts](../../contracts/src/design/shell-layout.ts) implements validateShellLayout,
 resolveShellLayout, shellTracks, slot lists and their public types. Validation
 returns a detached frozen policy. Resolution additionally returns logical DOM
 order, track placements, mainTracks and a conservative container breakpoint.

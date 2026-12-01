@@ -34,7 +34,7 @@ The caller defines project-details geometry. Appearance comes from optional
 surfaces.scrollbars.major/minor: width(auto/thin), thumb and track palette roles.
 Omission uses standard major, thin minor, text.secondary thumbs and page/raised
 tracks respectively. Settings are validated/detached/frozen by
-[surfaces.ts](../../surfaces.ts); they use the existing Save/session/ZIP path.
+[surfaces.ts](../../contracts/src/design/surfaces.ts); they use the existing Save/session/ZIP path.
 ScrollbarPolicy types each treatment; defaultScrollbars exports the major/minor
 defaults from that file through the package root.
 With resolved ColourScope values, shared emission keeps the track at its requested
@@ -45,7 +45,7 @@ and custom WebKit shapes consume the same resolved paints. Native arrow chrome
 uses a track-derived light/dark colour scheme; exact OS/browser artwork remains
 outside our control. Forced colours still restore native rendering.
 
-The public `resolveScrollbarColours(policy,roles)` in [surfaces.ts](../../surfaces.ts)
+The public `resolveScrollbarColours(policy,roles)` in [surfaces.ts](../../contracts/src/design/surfaces.ts)
 returns a frozen `track` tone, `thumb` and `hover` contrast reports, and `scheme`.
 The editor calls this same function to show requested/effective colours and the
 ratio. Runtime uses the current ColourScope role map; callers must not save this

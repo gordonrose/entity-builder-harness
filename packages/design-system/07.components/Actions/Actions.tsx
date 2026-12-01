@@ -1,8 +1,8 @@
-import {actionComponentDefaults} from '../../actions.js';
+import {actionComponentDefaults} from '../../contracts.js';
 import {cloneElement,Fragment,isValidElement,type ReactElement,type ReactNode} from 'react';
 import {NativeButton, NativeLink, type NativeButtonProps, type NativeLinkProps} from '../../05.primitives/Action/Action.js';
 import {actionClass, type ActionVariant, type ActionSize} from '../../06.patterns/actions/actions.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
 import {defaultControlSizingPolicy} from '@kanbien/design-system-contracts/foundations';
 

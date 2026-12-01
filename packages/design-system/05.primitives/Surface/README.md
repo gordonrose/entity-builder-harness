@@ -91,7 +91,7 @@ classes surface-divider, container-divider and menu-divider respectively.
 Only surface accepts a label. DividerVariant and dividerVariants expose those
 choices; DividerSpacing types each class's before/after spacing steps.
 
-[surfaces.ts](../../surfaces.ts) implements SurfacesPolicy, SurfaceLine,
+[surfaces.ts](../../contracts/src/design/surfaces.ts) implements SurfacesPolicy, SurfaceLine,
 defaultSurfacesPolicy, validateSurfaces, surfacesVariables and surfacesFieldGuide.
 SurfaceDivider extends SurfaceLine: its original width/style/colour describe the
 subtle line, optional strong describes the heavier line, and optional effect
@@ -157,7 +157,7 @@ the existing surfaces policy. `Surface` reads that recipe unless its caller
 supplies an explicit `tone`. The original `card.tone` remains the fallback pair.
 No design-specific component or literal HEX is saved.
 
-[surfaces.ts](../../surfaces.ts) validates optional offsets as integers−25..25.
+[surfaces.ts](../../contracts/src/design/surfaces.ts) validates optional offsets as integers−25..25.
 Its `surfaceColourVariables(policy, pair, resolvedRoles)` export returns `paint`
 and `ink`, `link` and `focus` CSS values. For example, one negative step subtracts0.04 from OKLCH
 lightness through [adjustColourTone](../../colour/tones.ts), then clamps and
@@ -197,7 +197,7 @@ colour-offset extension, not a new walkthrough of unrelated exports.
 ### Inspecting the same contrast relationships as the renderer
 
 The package root re-exports three functions implemented in
-[surfaces.ts](../../surfaces.ts). The caller supplies the current, complete role
+[surfaces.ts](../../contracts/src/design/surfaces.ts). The caller supplies the current, complete role
 map from its colour scope, not a catalogue or saved report:
 
 - `resolveSurfaceColours(recipe, pair, roles)` keeps the requested `paint` tone
@@ -365,7 +365,7 @@ native div attributes, children and className, but not arbitrary style. It does
 not supply application landmarks, a fixed height, padding or content layout;
 the consuming page owns those. Put reading content on a solid paired Surface.
 
-PageBackgroundPolicy is the closed recipe type in [surfaces.ts](../../surfaces.ts).
+PageBackgroundPolicy is the closed recipe type in [surfaces.ts](../../contracts/src/design/surfaces.ts).
 pageBackgroundKinds lists solid/gradient/pattern. pageBackgroundDefaults supplies
 frozen starting recipes for the editor; backgroundPatterns lists dots/grid/
 diagonal. These are public root re-exports, not a catalogue-specific renderer.
@@ -407,7 +407,7 @@ CSS patterns. Their future asset boundary is recorded in the existing phased pla
 Optional surfaces.cursors gives each task a native pointer shape. CursorRole
 names the12 tasks in cursorChoices; CursorPolicy is their complete typed map.
 cursorChoices lists allowed task-compatible CSS keywords, and defaultCursors
-is the frozen starting map. These are implemented in [surfaces.ts](../../surfaces.ts)
+is the frozen starting map. These are implemented in [surfaces.ts](../../contracts/src/design/surfaces.ts)
 and made available from the public package root, not a catalogue renderer.
 The UI shows one task/appearance pair at a time; all choices share the same
 validated surfaces Save/Reset/session/ZIP path.
@@ -453,7 +453,7 @@ Illustrative configuration inside an existing ColourScope:
 
 The validator checks integer size24–64px, palette-role fill/border, finite
 borderWidth0–4px and a listed style; outline requires positive border width.
-Shared [cursor-art.ts](../../cursor-art.ts) supplies static task silhouettes,
+Shared [cursor-art.ts](../../contracts/src/design/cursor-art.ts) supplies static task silhouettes,
 scaled hotspots and a black/white contrast halo. Two-tone splits fill/border
 colours diagonally. Filled inner strokes use `resolveCursorColours` above before
 art generation; the requested fill/border roles and steps remain unchanged.

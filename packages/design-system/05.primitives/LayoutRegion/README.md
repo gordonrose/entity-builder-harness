@@ -32,7 +32,7 @@ is forbidden. Unknown roles, unsupported tags, positive tabindex and unnamed
 scrolling reject with fixed `LayoutInputError` code `layout.region`.
 
 The package root exports the component/types and these names implemented in
-[region-sizing.ts](../../region-sizing.ts):
+[region-sizing.ts](../../contracts/src/design/region-sizing.ts):
 
 - `RegionSizingPolicy` and `RegionSizingMap`: literal policy and named-role types.
 - `regionSizingModes` and `regionSizingFieldGuide`: available modes, fields/limits.

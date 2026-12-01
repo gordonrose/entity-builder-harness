@@ -1,5 +1,5 @@
 import { headingVariants, textVariants, defaultTextVariant } from "../../01.tokens/typography-roles.js";
-import { LayoutInputError } from "../../validation.js";
+import { LayoutInputError } from "../../contracts.js";
 import type { CodeProps, HeadingProps, QuoteProps, TextProps } from "./Typography.types.js";
 
 export function Heading({ level, variant, className, children, ...props }: HeadingProps) {

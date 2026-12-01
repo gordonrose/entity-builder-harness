@@ -1,14 +1,14 @@
-import {surfaceComponentDefaults,dividerComponentDefaults} from '../../surfaces.js';
+import {surfaceComponentDefaults,dividerComponentDefaults} from '../../contracts.js';
 import {useEffect,useRef,type CSSProperties,type HTMLAttributes} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
-import {surfaceTones,surfaceToneRoles,dividerEffects,dividerVariants,defaultScrollbars,defaultCardHeightSettings,type SurfaceTone,type DividerWeight,type DividerEffect} from '../../surfaces.js';
-import {validateHeightLimits,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
+import {surfaceTones,surfaceToneRoles,dividerEffects,dividerVariants,defaultScrollbars,defaultCardHeightSettings,type SurfaceTone,type DividerWeight,type DividerEffect} from '../../contracts.js';
+import {validateHeightLimits,type HeightLimits,type HeightMeasurements} from '../../contracts.js';
 import {useHeightLimits} from '../../06.patterns/layout/useHeightLimits.js';
-import {shadowClass} from '../../shadows.js';
-import {LayoutInputError} from '../../validation.js';
+import {shadowClass} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 import type {ColourRole} from '../../01.tokens/colour-roles.js';
 import {resolveMenuSurfaceStyle} from '@kanbien/design-system-contracts';
-import {defaultSurfaceMenuSpacing} from '../../surfaces.js';
+import {defaultSurfaceMenuSpacing} from '../../contracts.js';
 import {resolveSurfaceStyle,surfaceStyleVariables,type SurfaceStyle} from '@kanbien/design-system-contracts/foundations';
 export interface SurfaceProps extends Omit<HTMLAttributes<HTMLElement>,'style'>{as?:'div'|'article'|'section'|'nav';variant?:'card'|'menu';tone?:SurfaceTone;colour?:ColourRole;toneSteps?:number;/** Validated design-owned style for a Menu-derived surface, not CSS. */appearance?:SurfaceStyle;/** Outer member of a directly nested pair with the same policy. */nested?:boolean;/** Size the painted surface itself using the shared height foundation. Requires a scrollbar choice and accessible name. */heightLimits?:HeightLimits;scrollbar?:keyof typeof defaultScrollbars;onMeasure?:(value:HeightMeasurements)=>void}
 export type PageBackgroundProps=Omit<HTMLAttributes<HTMLDivElement>,'style'>;

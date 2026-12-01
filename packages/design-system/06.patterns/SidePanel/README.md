@@ -37,7 +37,7 @@ edges. Border width, style and colour inherit the shared Border foundation.
 The title remains a semantic h2; no catalogue CSS overrides its font size.
 `surfaces.panel.showHeader` defaults to true. False removes the whole visible
 header, its button and its layout row; an off-screen title preserves the name.
-The [surfaces policy](../../surfaces.ts) optionally adds SidePanelPolicy: width,
+The [surfaces policy](../../contracts/src/design/surfaces.ts) optionally adds SidePanelPolicy: width,
 logical side, mode, padding/gap steps and tone. defaultSidePanelPolicy is
 third/end/docked, surfaceInset/contentGap and raised tone (a colour role, not elevation).
 Modes are docked, overlay-nonmodal and overlay. The existing serialized overlay

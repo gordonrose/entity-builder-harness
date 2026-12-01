@@ -1,12 +1,12 @@
-import {menuSurfaceDefaults} from '../../surfaces.js';
+import {menuSurfaceDefaults} from '../../contracts.js';
 import type {ReactNode} from 'react';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {Surface} from '../../05.primitives/Surface/Surface.js';
-import {defaultSideMenuPanelPolicy,defaultSurfaceMenuSpacing,defaultMenuHeader,validateSideMenuPanelPolicy,type SidePanelPolicy} from '../../surfaces.js';
+import {defaultSideMenuPanelPolicy,defaultSurfaceMenuSpacing,defaultMenuHeader,validateSideMenuPanelPolicy,type SidePanelPolicy} from '../../contracts.js';
 import {PanelFrame,PanelLayoutFrame,rejectPanelFrameOverrides,type SidePanelProps,type PanelHeaderPresentation} from '../SidePanel/SidePanel.js';
 import {PanelHeaderFrame} from '../PanelHeader/PanelHeader.js';
 import {defaultPanelHeaderVisible} from '@kanbien/design-system-contracts';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export type SideMenuPanelProps=SidePanelProps;
 export interface SideMenuPanelLayoutProps extends Omit<SideMenuPanelProps,'children'> {
