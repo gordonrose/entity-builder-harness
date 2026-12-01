@@ -1,4 +1,4 @@
-import {colourRecord,validateColourPolicy,validateColourSelection,validateThemedColourSelection,ColourInputError,isHarmonyPolicy,isDirectionPolicy,isThemedPolicy,type ColourPolicy,type ColourSelection} from "../01.tokens/schema/colour.schema.js";
+import {colourRecord,validateColourPolicy,validateColourSelection,validateThemedColourSelection,ColourInputError,isDirectionPolicy,isThemedPolicy,type ColourPolicy,type ColourSelection} from "../01.tokens/schema/colour.schema.js";
 import {colourEngineVersion,colourThemeEngineVersion,colourDesertEngineVersion} from "../02.resolvers/colour/resolveColourRoles.js";
 import {resolveColours} from '../02.resolvers/colour/resolveColourRoles.js';
 import {defineRuntimeColourway,resolveColourway,type RuntimeColourwayDefinition} from './colourways.js';
@@ -20,7 +20,7 @@ export function defineRuntimeColour(raw:unknown):RuntimeColourDefinition {
  const safe=(v:unknown):v is string=>typeof v==="string"&&v.length<=80&&/^[a-z][a-z0-9-]*$/.test(v);
  const policy=validateColourPolicy(value.policy);
  const base=isThemedPolicy(policy)?policy.themes.light:policy;
- const direction=isDirectionPolicy(base),composition=direction&&base.schema==="kanbien.colour-policy/v4",version=composition?4:direction?3:isHarmonyPolicy(base)?2:1;
+ const direction=isDirectionPolicy(base),composition=direction&&base.schema==="kanbien.colour-policy/v4",version=composition?4:direction?3:1;
  const desert=isThemedPolicy(policy)&&policy.schema==="kanbien.colour-policy/v6";
  const schema=desert?"kanbien.runtime-colour/v5"as const:isThemedPolicy(policy)?"kanbien.runtime-colour/v4"as const:composition?"kanbien.runtime-colour/v3"as const:direction?"kanbien.runtime-colour/v2"as const:"kanbien.runtime-colour/v1"as const;
  const engineVersion=desert?colourDesertEngineVersion:isThemedPolicy(policy)?colourThemeEngineVersion:colourEngineVersion;

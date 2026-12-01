@@ -1,12 +1,12 @@
 import type {CSSProperties} from "react";
-import {isHarmonyPolicy,type ResolvedColours} from "@kanbien/design-system/colour";
-type SpecimenColours=Pick<ResolvedColours,'variables'|'selection'>&Partial<Pick<ResolvedColours,'mapping'|'policy'>>;
+import type {ResolvedColours} from "@kanbien/design-system/colour";
+type SpecimenColours=Pick<ResolvedColours,'variables'|'selection'>&Partial<Pick<ResolvedColours,'mapping'>>;
 export function ColourSpecimen({result,idPrefix="colour",accentEmphasis=false}:{result:SpecimenColours;idPrefix?:string;accentEmphasis?:boolean}) {
  return <section className="ds-colour colour-specimen" style={result.variables as CSSProperties} data-ds-colour-theme={result.selection.theme} data-testid={idPrefix==="colour"?"colour-specimen":"comparison-specimen"} aria-label={idPrefix==="colour"?"Live colour specimen":"Comparison colour specimen"}>
   <header className="ds-colour-banner colour-specimen-banner"><p className="colour-specimen-kicker">A little room for possibility</p>
    <h2>Make space for what matters.</h2><p>Bring your ideas together. Find a clear next step. Build something worth sharing.</p>
   </header>
-  <section className="colour-specimen-reading"><span data-testid="colour-accent" className={"colour-specimen-accent "+(accentEmphasis||result.mapping?.strategy==="high-contrast-accent"||(result.policy&&isHarmonyPolicy(result.policy)&&result.policy.accentUsage==="bold")?"ds-colour-accent":"ds-colour-accent-subtle")}>A fresh perspective</span><h3>A clearer view of the work</h3>
+  <section className="colour-specimen-reading"><span data-testid="colour-accent" className={"colour-specimen-accent "+(accentEmphasis||result.mapping?.strategy==="high-contrast-accent"?"ds-colour-accent":"ds-colour-accent-subtle")}>A fresh perspective</span><h3>A clearer view of the work</h3>
    <p>Good work starts with a <mark className="ds-colour-accent-subtle">shared understanding</mark>. Give your team a place to gather ideas, ask useful questions and choose what comes next.</p>
    <p className="ds-colour-muted">Supporting text stays readable, even when the surrounding palette becomes more expressive.</p>
    <a href="#colour-families">Explore the colour families</a>
