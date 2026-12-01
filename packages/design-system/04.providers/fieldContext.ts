@@ -30,6 +30,6 @@ export function useFieldVariables(kind:FieldKind,inline=false):CSSProperties|und
    if(kind==='text'||kind==='textarea')return undefined;
    return fieldVariables(defaultFieldPolicy,kind) as CSSProperties;
   }
-  return policy.elements?.[kind]||kind==='textarea'&&policy.textarea?fieldVariables(policy,kind) as CSSProperties:undefined;
+  return policy.elements?.[kind]||kind==='slider'||kind==='textarea'&&policy.textarea?fieldVariables(policy,kind) as CSSProperties:undefined;
  },[policy,kind,roles,receiver,effective,sizing,inline]);
 }

@@ -30,5 +30,6 @@
 @import "./06.patterns/fields/fields.css" layer(ds-actions);
 @import "./06.patterns/fields/constructions.css" layer(ds-actions);
 @import "./06.patterns/fields/text-field.css" layer(ds-actions);
+@import "./06.patterns/fields/slider.css" layer(ds-actions);
 @import './06.patterns/overlays/MenuOverlay.css' layer(ds-actions);
 @import './06.patterns/fields/control-sizing.css' layer(ds-actions);

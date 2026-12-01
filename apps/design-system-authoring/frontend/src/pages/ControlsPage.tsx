@@ -1,5 +1,5 @@
 import {createContext, useContext, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type Dispatch, type ReactElement, type ReactNode, type SetStateAction} from 'react';
-import {DesignProvider, Surface, Button, ActionTarget, ActionsScope, FieldsScope, Checkbox, Flex, TextInput, TextArea, SimpleSelect, SimpleSelectThumbnail, MultiSelectSimple, MultiSelectPanel, defaultTextAreaSettings, FieldGrid, FieldBox, Heading, validateFields, useDesignSettings, type FieldPolicy} from '@kanbien/design-system';
+import {DesignProvider, Surface, Button, ActionTarget, ActionsScope, FieldsScope, Checkbox, Flex, TextInput, TextArea, SimpleSelect, SimpleSelectThumbnail, Slider, MultiSelectSimple, MultiSelectPanel, defaultTextAreaSettings, FieldGrid, FieldBox, Heading, validateFields, useDesignSettings, type FieldPolicy} from '@kanbien/design-system';
 import {ColourScope} from '@kanbien/design-system/colour/react';
 import {browserSession, loadSessionColours, sessionColourDefinition, validateSessionColours} from '../colour-session';
 import {usePreviewDesign} from '../colour/usePreviewDesign';
@@ -12,6 +12,7 @@ import {usePreviewActions} from '../inspection/usePreviewActions';
 import {FieldGlobalSettings,controlStateLabels,fieldGlobalSections,type FieldGlobalSection} from '../inspection/FieldGlobalSettings';
 import {FieldElementSettings} from '../inspection/FieldElementSettings';
 import {CheckboxSettings} from '../inspection/CheckboxSettings';
+import {SliderSettings} from '../inspection/SliderSettings';
 import {TextFieldSettings} from '../inspection/TextFieldSettings';
 import {catalogueInputTime,useCataloguePerformance} from '../inspection/FrontendPerformance';
 import type {TextFieldScope} from '../inspection/text-field-declarations';
@@ -26,12 +27,14 @@ import {previewSaveScope} from '../saved-design-events';
 import {typographyExperimentStyles} from '../typography/font-choices';
 import './controls.css';
 
-const elementSections=[['textField','Text Field'],['textArea','Text Area'],['checkbox','Checkbox'],['simpleSelect','Simple Select'],['simpleSelectThumbnail','Simple Select — Thumbnail'],['multiSelectSimple','Multi-select: Simple'],['multiSelectPanel','Multi-select: Panel']] as const;
+const elementSections=[['textField','Text Field'],['textArea','Text Area'],['checkbox','Checkbox'],['simpleSelect','Simple Select'],['simpleSelectThumbnail','Simple Select — Thumbnail'],['multiSelectSimple','Multi-select: Simple'],['multiSelectPanel','Multi-select: Panel'],['slider','Slider']] as const;
 type FormSection=FieldGlobalSection|typeof elementSections[number][0];
 const selectOptions=[{value:'starter',label:'Starter',description:'A small beginning'},{value:'studio',label:'Studio',description:'For individual projects'},{value:'team',label:'Team',description:'Work together'},{value:'enterprise',label:'Enterprise',description:'Currently unavailable',disabled:true},{value:'education',label:'Education'},{value:'community',label:'Community'}];
 type CheckboxSelection='unchecked'|'checked'|'mixed';
 const CheckboxSamplesContext=createContext<readonly [CheckboxSelection[],Dispatch<SetStateAction<CheckboxSelection[]>>]|null>(null);
 const MultiSelectSamplesContext=createContext<readonly [readonly string[][],Dispatch<SetStateAction<readonly string[][]>>]|null>(null);
+const sliderLevels=[{value:1,label:'Poor'},{value:2,label:'Fair'},{value:3,label:'Good'},{value:4,label:'Very good'},{value:5,label:'Excellent'}];
+const sliderStates=[['rest','Default'],['invalid','Error'],['disabled','Disabled']] as const;
 const checkboxSelections=[{value:'unchecked',label:'Unchecked'},{value:'checked',label:'Checked'},{value:'mixed',label:'Mixed — partially selected'}];
 function FormSamplesState({children}:{children:ReactNode}){
   const selection=useState<CheckboxSelection[]>(Array(24).fill('unchecked'));
@@ -70,9 +73,11 @@ function ControlsWorkbench() {
   const [section,setSection]=useState<FormSection>(initialSection??'textField');
   const globalSection=fieldGlobalSections.some(([key])=>key===section);
   const isCheckbox=section==='checkbox';
-  const galleryStates=isCheckbox?[['rest','Unchecked'],['checked','Checked'],['mixed','Mixed — partially selected'],['hover','Hover'],['focus','Focus'],['invalid','Error'],['disabled','Disabled']] as const:controlStateLabels;
+  const isSlider=section==='slider';
+  const galleryStates=isSlider?sliderStates:isCheckbox?[['rest','Unchecked'],['checked','Checked'],['mixed','Mixed — partially selected'],['hover','Hover'],['focus','Focus'],['invalid','Error'],['disabled','Disabled']] as const:controlStateLabels;
   const isMulti=section==='multiSelectSimple'||section==='multiSelectPanel';
   const isSelect=section==='simpleSelect'||section==='simpleSelectThumbnail'||isMulti;
+  const fieldKind=isCheckbox?'checkbox':isSlider?'slider':section==='textArea'?'textarea':isSelect?'select':'text';
   const sectionTitle=[...elementSections,...fieldGlobalSections].find(([key])=>key===section)![1];
   const openSection=(value:FormSection,startedAt?:number|null)=>{if(startedAt!==undefined&&(!panelOpen||value!==section))performance?.start('settings.open',startedAt,'controls:'+value);setSection(value);setPanelOpen(true);const url=new URL(window.location.href);url.searchParams.set('section',value);window.history.replaceState(null,'',url.pathname+url.search+url.hash);};
   const sectionLink=(value:FormSection,title:string)=><Link key={value} className="ds-menu-link" href={'/forms?section='+value} aria-current={section===value?'page':undefined} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSection(value,catalogueInputTime(event));}}}>{title}</Link>;
@@ -103,6 +108,7 @@ function ControlsWorkbench() {
   const [helper,setHelper]=useState('Choose a clear and recognisable name.'),[error,setError]=useState('Enter a name before continuing.');
   const [values,setValues]=useState<string[]>(Array(24).fill(''));
   const [selectedValues,setSelectedValues]=useState<string[]>(Array(24).fill(''));
+  const [sliderValues,setSliderValues]=useState<number[]>(Array.from({length:24},(_,i)=>i%2?40:3));
   const [direction,setDirection]=useState<'ltr'|'rtl'>('ltr');
   const {theme}=usePreviewTheme();
   const [viewport,setViewport]=useState<ViewportState>({enabled:false,width:1280,height:800});
@@ -118,6 +124,11 @@ function ControlsWorkbench() {
   const specimen=(i:number,appearance=state,gallery=false)=>{
     const common={label:(label.trim()||'Text')+(!gallery&&i?' '+(i+1):''),helperText:helper.trim()?helper:undefined,error:appearance==='error'||appearance==='invalid'?(error.trim()||'Check this value before continuing.'):undefined,disabled:appearance==='disabled',readOnly:appearance==='readOnly'};
     const key=gallery?'controls-state-'+appearance:section==='textArea'?'controls-textarea'+(i?'-'+i:''):isSelect?'controls-select'+(i?'-'+i:''):i?'controls-input-'+i:'controls-input';
+    if(isSlider){
+      const {readOnly,...range}=common,smooth=i%2===1;
+      const sample=smooth?{min:0,max:100,formatValue:(v:number)=>Math.round(v)+'%'}:{min:1,max:5,step:1,marks:sliderLevels};
+      return <Slider {...range} {...sample} id={key} name={'slider-'+i} value={gallery?(smooth?40:3):sliderValues[i]??(smooth?40:3)} onValueChange={value=>{if(!gallery)setSliderValues(previous=>previous.map((v,j)=>j===i?value:v));}}/>;
+    }
     if(isCheckbox){
       const {readOnly,...choice}=common;
       return gallery?<Checkbox {...choice} id={'checkbox-state-'+appearance} name={'checkbox-'+i} checked={appearance==='checked'} indeterminate={appearance==='mixed'} onChange={()=>{}}/>:<CheckboxSample {...choice} index={i} id={'checkbox-sample-'+i} name={'checkbox-'+i}/>;
@@ -144,7 +155,7 @@ function ControlsWorkbench() {
    menu={<><MenuSection title="Global form settings">{fieldGlobalSections.map(([key,title])=>sectionLink(key,title))}</MenuSection><MenuSection title="Form elements">{elementSections.map(([key,title])=>sectionLink(key,title))}</MenuSection></>}
    settings={<FieldsScope policy={previewPolicy} settings="local"><details className="controls-inspection"><summary>Design and inspection</summary>
               <label>Reading direction<select aria-label="Reading direction" value={direction} onChange={e=>setDirection(e.target.value as 'ltr'|'rtl')}><option value="ltr">LTR</option><option value="rtl">RTL</option></select></label>
-              <label>Specimen state<select aria-label="Specimen state" value={state} onChange={e=>setState(e.target.value)}><option value="default">Default</option><option value="error">Error</option><option value="disabled">Unavailable</option>{!isCheckbox&&<option value="readOnly">Read only</option>}</select></label>
+              <label>Specimen state<select aria-label="Specimen state" value={state} onChange={e=>setState(e.target.value)}><option value="default">Default</option><option value="error">Error</option><option value="disabled">Unavailable</option>{!isCheckbox&&!isSlider&&<option value="readOnly">Read only</option>}</select></label>
               <details><summary>Viewport</summary><ViewportSettings viewport={viewport} change={setViewport}/></details>
               <label>Sample fields<input aria-label="Sample fields" type="number" min="1" max="24" value={sampleCount} onChange={e=>{const n=e.target.valueAsNumber;if(Number.isInteger(n)&&n>=1&&n<=24)setSampleCount(n);}}/></label>
               <Checkbox label="Show field box outlines" checked={outlines} onChange={e=>setOutlines(e.target.checked)}/>
@@ -153,10 +164,10 @@ function ControlsWorkbench() {
               <p>Samples, outlines, text and state are inspection only. Narrow containers stack fields at full width.</p>
             </details>
             <div id="controls-properties-panel">
-              {section!=='textField'&&<p>Element class <code>ds-field__control</code><br/>Container class <code>ds-field-box</code></p>}
+              {section!=='textField'&&<p>Element class <code>{isSlider?'ds-slider__input':'ds-field__control'}</code><br/>Container class <code>ds-field-box</code></p>}
               {section==='textField'&&<TextFieldSettings key={fields.identity} policy={policy} change={edit} roles={roles} receiver={receiver} {...(textFieldInspection?{inspection:textFieldInspection}:{})}/>}
               {section!=='textField'&&<>
-                {isCheckbox?<CheckboxSettings policy={policy} change={edit} roles={roles} receiver={receiver}/>:globalSection?<FieldGlobalSettings section={section as FieldGlobalSection} policy={policy} change={edit} roles={roles} receiver={receiver}/>:<FieldElementSettings kind={section as 'textArea'|'simpleSelect'|'simpleSelectThumbnail'|'multiSelectSimple'|'multiSelectPanel'} policy={policy} change={edit} roles={roles}/>}
+                {isSlider?<SliderSettings policy={policy} change={edit}/>:isCheckbox?<CheckboxSettings policy={policy} change={edit} roles={roles} receiver={receiver}/>:globalSection?<FieldGlobalSettings section={section as FieldGlobalSection} policy={policy} change={edit} roles={roles} receiver={receiver}/>:<FieldElementSettings kind={section as 'textArea'|'simpleSelect'|'simpleSelectThumbnail'|'multiSelectSimple'|'multiSelectPanel'} policy={policy} change={edit} roles={roles}/>}
               </>}
               {!globalSection&&section!=='textField'&&<section aria-label={sectionTitle+' content'}>
                 <p>Change the sample wording here. Appearance inherits Global form settings unless overridden for this component. Sample text is not saved to the design system.</p>
@@ -167,8 +178,8 @@ function ControlsWorkbench() {
                   <TextArea label="Error text" value={error} onChange={e=>setError(e.target.value)}/>
                 </Flex>:<>
                 <label>Label text<input aria-label="Label text" value={label} onChange={e=>setLabel(e.target.value)}/></label>
-                <label>Placeholder text<input aria-label="Placeholder text" value={placeholder} onChange={e=>setPlaceholder(e.target.value)}/></label>
-                {!isSelect&&<label>Entered text<textarea aria-label="Entered text" value={values[0]} onChange={e=>setValues(values.map((v,i)=>i===0?e.target.value:v))}/></label>}
+                {!isSlider&&<label>Placeholder text<input aria-label="Placeholder text" value={placeholder} onChange={e=>setPlaceholder(e.target.value)}/></label>}
+                {!isSelect&&!isSlider&&<label>Entered text<textarea aria-label="Entered text" value={values[0]} onChange={e=>setValues(values.map((v,i)=>i===0?e.target.value:v))}/></label>}
                 <label>Helper text<textarea aria-label="Helper text" value={helper} onChange={e=>setHelper(e.target.value)}/></label>
                 <label>Error text<textarea aria-label="Error text" value={error} onChange={e=>setError(e.target.value)}/></label>
                 </>}
@@ -182,7 +193,7 @@ function ControlsWorkbench() {
               {globalSection&&<p>Text field example · these rules apply to all form controls.</p>}
               <FieldsScope policy={previewPolicy} settings="local" className="controls-field-scope">
                 <FieldGrid outlines={outlines} aria-label={globalSection?'Text field samples':sectionTitle+' samples'}>
-                  {Array.from({length:sampleCount},(_,i)=>inspectFieldBox(<FieldBox key={i} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} {...(override&&i===sampleCount-1?{span:24}:{} )}>
+                  {Array.from({length:sampleCount},(_,i)=>inspectFieldBox(<FieldBox key={i} kind={fieldKind} {...(override&&i===sampleCount-1?{span:24}:{} )}>
                     {specimen(i)}
                   </FieldBox>,'Sample '+(i+1)))}
                 </FieldGrid>
@@ -191,8 +202,8 @@ function ControlsWorkbench() {
             </Surface>
             <Surface as="section" className="controls-states" aria-label={(globalSection?'Text field':sectionTitle)+' states'}>
               <details onToggle={e=>setShowStates(e.currentTarget.open)}><summary>All states — {globalSection?'text field':sectionTitle.toLowerCase()}</summary>
-                <p>{section==='textField'?'Select a sample heading or its surrounding space to open settings. Fields remain interactive; the named appearance is shown without changing keyboard focus. Disabled samples keep their native disabled behaviour.':'Appearance samples of the same shared field. Hover, focus-indicator and active/editing samples show their paint without moving keyboard focus. Disabled and error use native semantics.'}</p>
-                {showStates&&<FieldsScope policy={previewPolicy} settings="local"><FieldGrid aria-label={(globalSection?'Text field':sectionTitle)+' state gallery'}>{galleryStates.map(([key,title])=>inspectFieldBox(<FieldBox key={key} kind={isCheckbox?'checkbox':section==='textArea'?'textarea':isSelect?'select':'text'} data-field-preview-state={key}>
+                <p>{isSlider?'Appearance samples of the same shared slider. Error and disabled use native semantics.':section==='textField'?'Select a sample heading or its surrounding space to open settings. Fields remain interactive; the named appearance is shown without changing keyboard focus. Disabled samples keep their native disabled behaviour.':'Appearance samples of the same shared field. Hover, focus-indicator and active/editing samples show their paint without moving keyboard focus. Disabled and error use native semantics.'}</p>
+                {showStates&&<FieldsScope policy={previewPolicy} settings="local"><FieldGrid aria-label={(globalSection?'Text field':sectionTitle)+' state gallery'}>{galleryStates.map(([key,title])=>inspectFieldBox(<FieldBox key={key} kind={fieldKind} data-field-preview-state={key}>
                   <p className="controls-state-label">{title}</p>
                   {specimen(0,key,true)}
                 </FieldBox>,title,key==='mixed'?'checked':key))}</FieldGrid></FieldsScope>}

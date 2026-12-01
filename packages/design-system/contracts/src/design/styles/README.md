@@ -32,6 +32,7 @@ performs no I/O and returns its stylesheet, including its producer header.
 | [fields.ts](fields.ts) / `fieldsStyles` | Shared field parts, selection popups and interaction-state connections. |
 | [field-constructions.ts](field-constructions.ts) / `fieldConstructionsStyles` | Choice/select construction variants and accessible fallback presentation. |
 | [text-field.ts](text-field.ts) / `textFieldStyles` | Text-field surface, label, icon and construction variants. |
+| [slider.ts](slider.ts) / `sliderStyles` | Slider track, fill, segments, marks, step text, value bubble and native thumb. |
 | [grid-compositions.ts](grid-compositions.ts) / `gridCompositionsStyles` | Named grid compositions and their containing-width transitions. |
 | [region-sizing.ts](region-sizing.ts) / `regionSizingStyles` | The existing content/fixed/minimum/fill region mechanics. |
 | [menu-overlay.ts](menu-overlay.ts) / `menuOverlayStyles` | Popup/modal content wrapping, not selection or focus logic. |

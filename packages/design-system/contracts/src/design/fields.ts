@@ -5,7 +5,7 @@ import {resolveContrastTone} from './colour/contrast.js';
 import {fieldSymbolMask} from './field-symbols.js';
 import {defaultTextFieldAppearance,validateTextFieldAppearance,type TextFieldAppearance} from './text-field.js';
 import {fieldLabelColumnWidths,fieldLabelColumnVariables,type FieldLabelColumnWidth,validateFieldLayout,type FieldLayoutPolicy} from './field-layout.js';
-import {validateTextAreaSettings,validateDropdownSettings,defaultSelectThumbnailSettings,type TextAreaSettings,type DropdownSettings} from './field-elements.js';
+import {validateTextAreaSettings,validateDropdownSettings,validateSliderSettings,defaultSliderSettings,sliderVariables,defaultSelectThumbnailSettings,type TextAreaSettings,type DropdownSettings,type SliderSettings} from './field-elements.js';
 import {colourToneStepRange} from '../foundations/index';
 import {controlSizingVariables,type ResolvedControlSizing} from '../foundations/control-sizing';
 export {colourToneStepRange} from '../foundations/index';
@@ -19,7 +19,7 @@ export const fieldDensities=['comfortable','compact'] as const;
 export const fieldMotionEasings=['ease','ease-out','linear'] as const;
 export const fieldLabelPlacements=['above','beside','notched','inside','replacement'] as const;
 export const fieldColourParts=['surface','text','border','placeholder','label','helper','error','indicator','innerRing','chevron','focusRing'] as const;
-export const fieldKinds=['text','textarea','checkbox','radio','select'] as const;
+export const fieldKinds=['text','textarea','checkbox','radio','select','slider'] as const;
 export const fieldMotionParts=['control','label','helper','error','indicator','innerRing','chevron'] as const;
 export const fieldMotionEffects=['none','smooth','lift','grow','rotate'] as const;
 export const fieldIndicatorShapes=Object.freeze({checkbox:Object.freeze(['tick','cross','dash','square'] as const),checkboxMixed:Object.freeze(['dash','square'] as const),radio:Object.freeze(['dot','ring','diamond'] as const),select:Object.freeze(['chevron','triangle','plus'] as const)});
@@ -61,6 +61,7 @@ export function fieldMotionEffectsOf(motion?:FieldMotion):readonly FieldMotionEf
 export interface FieldAppearance {
  readonly textarea?:TextAreaSettings;
  readonly dropdown?:DropdownSettings;
+ readonly slider?:SliderSettings;
  readonly borderStyle?:typeof fieldBorderStyles[number];
  readonly borderPlacement?:'box'|'bottom';
  readonly insetEdge?:boolean;
@@ -124,9 +125,10 @@ const record=(v:unknown,keys:readonly string[])=>{
  return p;
 };
 function appearance(raw:unknown):FieldAppearance{
- const p=record(raw,['radius','borderWidth','paddingInline','density','focusWidth','colours','sizes','motion','indicators','radioRing','anatomy','text','borderStyle','borderPlacement','insetEdge','labelPlacement','labelColumnWidth','floatingLabel','floatingLabelDuration','floatingLabelScale','disappearingLabel','colourSteps','textarea','dropdown']),out:Record<string,unknown>={};
+ const p=record(raw,['radius','borderWidth','paddingInline','density','focusWidth','colours','sizes','motion','indicators','radioRing','anatomy','text','borderStyle','borderPlacement','insetEdge','labelPlacement','labelColumnWidth','floatingLabel','floatingLabelDuration','floatingLabelScale','disappearingLabel','colourSteps','textarea','dropdown','slider']),out:Record<string,unknown>={};
  if(Object.hasOwn(p,'textarea'))out.textarea=validateTextAreaSettings(p.textarea);
  if(Object.hasOwn(p,'dropdown'))out.dropdown=validateDropdownSettings(p.dropdown);
+ if(Object.hasOwn(p,'slider'))out.slider=validateSliderSettings(p.slider);
  for(const [key,values]of [['borderStyle',fieldBorderStyles],['borderPlacement',fieldBorderPlacements],['labelPlacement',fieldLabelPlacements],['labelColumnWidth',fieldLabelColumnWidths]] as const)if(Object.hasOwn(p,key)){if(!(values as readonly unknown[]).includes(p[key]))return fail();out[key]=p[key];}
  if(Object.hasOwn(p,'floatingLabel')){if(typeof p.floatingLabel!=='boolean')return fail();out.floatingLabel=p.floatingLabel;}
  if(Object.hasOwn(p,'disappearingLabel')){if(typeof p.disappearingLabel!=='boolean')return fail();out.disappearingLabel=p.disappearingLabel;}
@@ -186,7 +188,7 @@ function appearance(raw:unknown):FieldAppearance{
 }
 export function validateFields(raw:unknown):FieldPolicy{
  const keys=['schema','radius','borderWidth','paddingInline','density','focusWidth'];
- const p=record(raw,[...keys,'colours','sizes','motion','indicators','radioRing','anatomy','text','elements','layout','borderStyle','borderPlacement','insetEdge','labelPlacement','labelColumnWidth','floatingLabel','floatingLabelDuration','floatingLabelScale','disappearingLabel','colourSteps','textarea','dropdown']);
+ const p=record(raw,[...keys,'colours','sizes','motion','indicators','radioRing','anatomy','text','elements','layout','borderStyle','borderPlacement','insetEdge','labelPlacement','labelColumnWidth','floatingLabel','floatingLabelDuration','floatingLabelScale','disappearingLabel','colourSteps','textarea','dropdown','slider']);
  if(keys.some(k=>!Object.hasOwn(p,k))||p.schema!=='kanbien.fields/v1')return fail();
  const {schema,elements,layout,...base}=p;
  const result={schema,...appearance(base),...(Object.hasOwn(p,'layout')?{layout:validateFieldLayout(layout)}:{})} as FieldPolicy;
@@ -259,6 +261,7 @@ export function fieldVariables(raw:unknown,kind?:FieldKind,roles?:Readonly<Recor
   vars['--ds-textarea-resize']=p.textarea.resize??(p.textarea.grow?'none':'vertical');
   vars['--ds-textarea-resize-min-width']=width.unit==='grid'?(100*width.min/width.initial)+'%':vars['--ds-textarea-width-min']!;
  }
+ if(kind==='slider')Object.assign(vars,sliderVariables(p.slider??defaultSliderSettings));
  for(const [size,[,,fallback]]of Object.entries(fieldSizeRanges)){
   const value=p.sizes?.[size as FieldSize]??(size==='minHeight'?(p.density==='compact'?2.5:2.75):size==='paddingBlock'?(p.density==='compact'?.5:.75):fallback);
   const suffix=size==='indicator'||size==='innerRing'?'':['controlText','label','placeholder','helper','error'].includes(size)?'em':'rem';
