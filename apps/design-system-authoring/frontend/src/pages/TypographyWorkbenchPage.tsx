@@ -154,7 +154,7 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
   function saveTypography(){
     try{
       const next=saveSessionTypography(browserSession(),typographyDraft(registry.productId,design,selected,pairing.id,conditioned,experiments),registry.productId,design,previewSaveScope(imported));
-      setSaved(next);setNotice('Typography saved for this design in this tab session. Open Showcase to combine it with colours and layout.');
+      setSaved(next);setNotice('Typography saved for this design in this tab session.');
     }catch{setNotice('Typography could not be saved. Check session storage and eligible font choices; the previous saved version is unchanged.');}
   }
   function resetTypography(){
@@ -189,7 +189,6 @@ function TypographyWorkbench({context}:{context:ReturnType<typeof usePreviewDesi
         <p className="type-workbench-kicker">Explore the voice</p>
         <p hidden={view !== "fonts"} className="type-workbench-note">Inspect one family and its {artDirection.axes.length * 2} independent match ratings. Ratings do not automatically choose pairings.</p>
         <div hidden={view !== "pairings"}>
-        <p className="type-workbench-note"><a href="/showcase">View with colours and layout</a></p>
         <p role="status" data-testid="typography-save-status" className="type-workbench-note">{notice||designNotice||'Use Save in the secondary navigation to persist all changed settings.'}</p>
         <label className="type-workbench-select-label" htmlFor="typography-direction">Reference direction</label>
         <select id="typography-direction" value={selected} onChange={event => chooseDirection(event.target.value as Anchor["id"])}>

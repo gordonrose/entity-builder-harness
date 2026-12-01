@@ -313,8 +313,6 @@ retain normal link behaviour. Do not nest interactive elements in labels/icons.
 The Controls page (retired app example)
 demonstrates icons before/after text, icon-only variants, hover treatments, saved
 fonts/colours and geometry. Its radius slider spans 0–2rem in 0.0625rem steps. The
-Showcase (retired app example)
-uses native action-shaped links and an actual Clear notes button.
 
 ## Proof and remaining review
 

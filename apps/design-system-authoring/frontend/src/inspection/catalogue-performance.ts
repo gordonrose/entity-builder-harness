@@ -50,7 +50,7 @@ export function serializeCatalogueSettings(value:unknown):string {
 export function initialCataloguePage(path:string):string|null {
  if(['/forms','/controls','/fields','/__fixtures/controls'].includes(path))return 'forms';
  if(path==='/')return 'layout';
- return ({'/navigation':'navigation','/surfaces':'surfaces','/shadows':'surfaces','/typography':'typography','/art-direction':'typography','/colour':'colour','/showcase':'showcase'} as Record<string,string>)[path]??null;
+ return ({'/navigation':'navigation','/surfaces':'surfaces','/shadows':'surfaces','/typography':'typography','/art-direction':'typography','/colour':'colour'} as Record<string,string>)[path]??null;
 }
 
 /** App lifecycle coordination; timestamps and context are captured before asynchronous metadata. */

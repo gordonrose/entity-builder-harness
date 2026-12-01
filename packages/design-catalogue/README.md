@@ -104,9 +104,8 @@ labels/intent/usage stay for authoring UI. npm run design:colourway:tokens write
 output.stale errors. Never hand-edit generated data. No old palette/font
 regeneration is part of this command.
 
-The public @kanbien/design-catalogue/colour entry forwards colourways. The showcase
-constructs a shared runtime definition without authoring metadata. Production
-products instead explicitly select source-v8. This example is a source projection:
+The public @kanbien/design-catalogue/colour entry forwards colourways. Production
+products explicitly select source-v8. This example is a source projection:
 
 ```json
 {"colour":{"recipe":"neutral--slate-copper","version":1,"theme":"light"}}
@@ -119,20 +118,13 @@ exact role CSS and manifest-v5 provenance—not labels, source URLs or other set
 Earlier outputs remain unchanged; existing brochure products have not opted in.
 See the [compiler guide](02.resolvers/README.md) for write/failure behaviour.
 
-The showcase defaults to this set for Neutral. Fixed sets hide seed controls and
-explain why; choosing a generated pairing restores those inputs. A compact copper
-label and primary/secondary in-page links demonstrate actual role proportions.
-These links navigate the story, rather than pretending to save or submit data.
-
 The [trial tracker](../../.agentic/03.product/design/plans/implementation/colour-foundations-v1.md)
-records evidence. npm run design:colourway:check covers validation, selected
-compilation and old-output preservation; design:colourway:browser covers painting,
-theme/state retention and full-page responsive scans. Neither proves artistic fit.
+records historical evidence. npm run design:colourway:check covers validation, selected
+compilation and old-output preservation. It does not prove artistic fit.
 
 [Direction-led layouts](layouts/README.md) provide19 registered directions with
 Editorial/Campaign variants, per-direction allowed values and selected product-v7
-compilation. The browser-safe layouts entry supports the combined showcase;
-production apps consume only their own compiled definitions.
+compilation. Production apps consume only their own compiled definitions.
 
 ## Shell templates
 

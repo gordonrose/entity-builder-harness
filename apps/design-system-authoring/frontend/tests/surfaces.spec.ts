@@ -144,7 +144,7 @@ test('spacing adoption connects menu panel modal divider and resize recipes',asy
 });
 test('spacing adoption reaches active catalogue layouts and measured header clearance',async({page})=>{
  test.setTimeout(120000);await saveAdoptionSpacing(page);
- for(const [url,id] of [['/?layout=primitives','layout'],['/typography','typography'],['/colour','colour'],['/showcase','showcase']]){
+ for(const [url,id] of [['/?layout=primitives','layout'],['/typography','typography'],['/colour','colour']]){
   await openDesign(page,url!);
   await expect(page.getByRole('navigation',{name:'Design sections',exact:true})).toHaveCSS('padding-top','12px');
   const menu=page.locator('#'+id+'-menu'),panel=page.locator('#'+id+'-settings');

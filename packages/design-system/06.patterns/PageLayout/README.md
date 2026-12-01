@@ -117,8 +117,7 @@ Long content can exceed the target/cap. No viewport measurement JavaScript runs.
 [Catalogue layouts](../../../design-catalogue/layouts/README.md) own the authored
 choices. Product-source-v7 compiles only the selected policy and provenance;
 production apps do not import the authoring catalogue. Existing source versions
-retain their meanings. The showcase resolves choices interactively as an
-explicit authoring consumer, not the production loading path.
+retain their meanings.
 
 See the [layout standard](../../../../.agentic/03.product/design/standards/layout-foundations.v1.md)
 and [focused tests](../../tests/page-layout.test.tsx). Proposed artistic intent,

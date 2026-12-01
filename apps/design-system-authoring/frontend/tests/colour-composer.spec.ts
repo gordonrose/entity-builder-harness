@@ -37,8 +37,8 @@ test('colour groups cover every role once; Neutral persists through governed Sav
  await expect.poll(()=>colour(page,'surface.page')).toBe(original);
  // Reload retains unsaved working edits; it is not the retired local reset control.
  await page.reload();await waitForDesign(page);await ready(page);await expect.poll(()=>colour(page,'surface.page')).toBe(original);
- await openDesign(page,'/showcase');await ready(page);
- await expect.poll(()=>page.locator('#showcase-title').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-surface-page').trim())).toBe(original);
+ await openDesign(page,'/typography');await ready(page);
+ await expect.poll(()=>page.locator('#typography-content').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-surface-page').trim())).toBe(original);
  await openDesign(page,'/colour');await ready(page);await expect(source(page,'neutral')).toContainText('#808080');
  await info.attach('grouped-primary',{body:await page.locator('#composer-group-primary').screenshot(),contentType:'image/png'});expect(errors).toEqual([]);
 });
@@ -57,8 +57,8 @@ test('applied tone scales preview, save, reload and follow source and theme inde
  await expect.poll(value).not.toBe(selected);const changed=await value();await expect(controls).toContainText('1 step lighter');await back(page);
  const unavailable=page.getByRole('article',{name:'surface.page applied colour',exact:true}).locator('.composer-tone-swatch[aria-disabled="true"]').first();
  const before=await page.getByTestId('colour-specimen').getAttribute('style');await expect(unavailable).toBeDisabled();await unavailable.focus();await page.keyboard.press('Space');expect(await page.getByTestId('colour-specimen').getAttribute('style')).toBe(before);
- await saveDesign(page);await openDesign(page,'/showcase');await ready(page);
- await expect.poll(()=>page.locator('#showcase-title').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-accent-background').trim())).toBe(changed);
+ await saveDesign(page);await openDesign(page,'/typography');await ready(page);
+ await expect.poll(()=>page.locator('#typography-content').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-accent-background').trim())).toBe(changed);
  await openDesign(page,'/colour');await ready(page);await expect.poll(value).toBe(changed);
  await controls.getByRole('button',{name:'Restore accent.background original tone',exact:true}).click();await expect.poll(value).toBe(await expectedPaint(page,'accent.background'));await expect(controls.getByRole('button',{name:'Restore accent.background original tone',exact:true})).toBeDisabled();
  await info.attach('applied-tones',{body:await page.screenshot(),contentType:'image/png'});

@@ -155,7 +155,7 @@ informed by [Josh W. Comeau's shadow article](https://www.joshwcomeau.com/css/de
 The Spacing & Surfaces lab (catalogue UI example)
 compares these classes on the shared content card. Lighting previews locally,
 then Save stores it per product/design in sessionStorage using the existing key.
-Controls and Showcase consume the saved lighting; this is preview authoring,
+Controls consume the saved lighting; this is preview authoring,
 not a product-source save or an approved mapping to spectra. /shadows redirects
 to the consolidated editor.
 [Focused tests](tests/shadows.test.tsx) cover validation, deterministic output,

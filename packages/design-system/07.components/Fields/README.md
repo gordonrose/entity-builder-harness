@@ -797,15 +797,6 @@ remain native input content. Save to design stores the validated FieldPolicy;
 Reset draft restores its saved baseline. Captures on other pages and ZIP
 exports use saved fields, never the unsaved draft or entered values.
 
-The existing Showcase form (retired app example)
-uses FieldGrid/FieldBox under the same saved FieldsScope. Its application still
-owns required validation, error focus and local submission. Saving is per design
-and imported preset in this tab session; storage failure retains the previous
-save. The unused FieldElementPanel and its legacy picker exception have been
-removed; the shared selection-template data is not exposed by this page.
-The next P3 slices cover additional families; the fifty-template workflow has
-not been resumed.
-
 The optional fields property extends unpublished design-settings/v1 additively.
 Older ZIPs without it remain valid and use shared defaults; an explicit invalid
 fields property rejects the whole import. New ZIPs carry the saved policy.

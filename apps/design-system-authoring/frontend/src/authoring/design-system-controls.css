@@ -9,6 +9,6 @@
 .design-system-save-status{grid-column:1/-1;min-inline-size:0;contain:inline-size;font-size:.8rem;overflow-wrap:anywhere;}
 .design-system-save-status:empty{display:none;}
 /* Header composition owns the row; field scopes still own select appearance. */
-:is(header.colour-header,header.layout-header,header.showcase-header,header.surfaces-header):has(>.preview-navigation-scope){flex-wrap:nowrap;overflow-x:auto;}
-:is(header.colour-header,header.layout-header,header.showcase-header,header.surfaces-header)>div.preview-navigation-scope{display:block;flex:1 0 auto;inline-size:auto;margin:0;}
-:is(header.colour-header,header.layout-header,header.showcase-header,header.surfaces-header)>:not(.preview-navigation-scope){flex-shrink:0;}
+:is(header.colour-header,header.layout-header,header.surfaces-header):has(>.preview-navigation-scope){flex-wrap:nowrap;overflow-x:auto;}
+:is(header.colour-header,header.layout-header,header.surfaces-header)>div.preview-navigation-scope{display:block;flex:1 0 auto;inline-size:auto;margin:0;}
+:is(header.colour-header,header.layout-header,header.surfaces-header)>:not(.preview-navigation-scope){flex-shrink:0;}

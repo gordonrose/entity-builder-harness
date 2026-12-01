@@ -7,7 +7,7 @@ import {AppliedColourTones} from './AppliedColourTones';
 import {composerGroups,type ComposerAnchor} from './composer-groups';
 import {ColourViewNavigation} from './ColourViewNavigation';
 import {browserSession,saveSessionColours,type SessionColours} from '../colour-session';
-import type {ReactNode,CSSProperties} from 'react';
+import type {CSSProperties} from 'react';
 import {useDesignSettings,type DesignSettings} from '@kanbien/design-system';
 import {sessionColourDefinition} from '../colour-session';
 import {AuthoringPageLayout} from '../authoring/AuthoringPageLayout';
@@ -21,7 +21,7 @@ import './colour-composer.css';
 
 type Stage='secondary'|'accent';
 const appliedRoles=colourRoles;
-export function ColourComposerPage({initial,saved:initialSaved,designControls,initialNotice,productName,preferSaved=false}:{initial:SessionColours;saved:SessionColours|null;designControls:ReactNode;initialNotice:string;productName:string;preferSaved?:boolean}){
+export function ColourComposerPage({initial,saved:initialSaved,initialNotice,productName,preferSaved=false}:{initial:SessionColours;saved:SessionColours|null;initialNotice:string;productName:string;preferSaved?:boolean}){
  const imported=useDesignSettings(),system=useDesignSystem();
  const [saved,setSaved]=useState(initialSaved);
  const [open,setOpen]=useState(true),[panel,setPanel]=useState<ComposerAnchor|ColourRole|null>(null);
@@ -86,7 +86,7 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
  const changeOptions=(value:ColourRelationship)=>{if(panel!=='secondary'&&panel!=='accent')return;setOptions(previous=>({...previous,[panel]:value}));};
  const choose=(hex:string)=>{changed.current=true;const value=hexColour(hex);try{validateAnchors(primary,panel==='secondary'?value:secondary,panel==='accent'?value:accent);}catch{setNotice('That source conflicts with a tone adjustment. Restore the affected role’s original tone first. Colours are unchanged.');return;}if(panel==='secondary'){setSecondary(value);setNotice('Secondary selected. Accent retained; its candidates now use this pair.');}else{setAccent(value);setNotice('Accent selected. Live specimen updated.');}};
  const openPanel=(stage:ComposerAnchor|ColourRole,trigger?:HTMLButtonElement)=>{panelTrigger.current=trigger??null;setOpen(true);setPanel(stage);setError('');};
- const save=()=>{try{const value=saveSessionColours(browserSession(),draftSettings,initial.productId,initial.designId,previewSaveScope(imported));setSaved(value);setNotice('Colours saved to this design for this tab session. Open Showcase to see them with typography and layout.');}catch(error){setNotice(error instanceof Error?error.message:'Colours could not be saved.');}};
+ const save=()=>{try{const value=saveSessionColours(browserSession(),draftSettings,initial.productId,initial.designId,previewSaveScope(imported));setSaved(value);setNotice('Colours saved to this design for this tab session.');}catch(error){setNotice(error instanceof Error?error.message:'Colours could not be saved.');}};
  const reset=()=>{if(!saved)return;setPrimary(saved.primary);setDraft(saved.primary);setSecondary(saved.secondary);setAccent(saved.accent);setNeutral(saved.neutral);setNeutralDraft(saved.neutral??'#808080');setTreatments(saved.treatments);setError('');setNotice('Saved session colours restored.');};
  const anchorValues={primary,secondary,accent,neutral:neutral??'#808080'},anchorRefs={primary:primaryButton,secondary:secondaryButton,accent:accentButton,neutral:neutralButton};
  const sourceName=recipeRole?(neutral&&(recipeRole==='surface.page'||recipeRole==='surface.raised')?'neutral':composerRoleSources[recipeRole]):null;
@@ -113,7 +113,6 @@ export function ColourComposerPage({initial,saved:initialSaved,designControls,in
     {panel==='neutral'&&<button type="button" onClick={clearNeutral} disabled={!neutral}>Use theme Neutral default</button>}
    </form>
   </section>:(panel==='secondary'||panel==='accent')&&<ColourRelationshipPanel key={panel} stage={panel} primary={primary} secondary={secondary} selected={panel==='secondary'?secondary:accent} options={options[panel]} family={families[panel]} onFamily={family=>setFamilies(previous=>({...previous,[panel]:family}))} result={generation.result} error={generation.error} onChange={changeOptions} onSelect={choose} onClose={closePanel}/>:<>
-   {designControls}
    <button type="button" disabled={!saved} onClick={reset}>Reset to saved colours</button>
    <div className="composer-selections">
     {(['primary','secondary','accent','neutral'] as const).map(stage=>{const name=stage[0]!.toUpperCase()+stage.slice(1),hex=anchorValues[stage];return <button type="button" key={stage} ref={anchorRefs[stage]} className="composer-selection" aria-label={stage==='neutral'?undefined:`${name} ${hex} — edit ${stage==='primary'?'colour':'relationship'}`} aria-expanded={panel===stage} aria-controls="composer-relationship-panel" onClick={()=>openPanel(stage)}><span style={{backgroundColor:hex}} aria-hidden="true"/><span><strong>{name}</strong><code>{hex}</code>{stage==='neutral'&&!neutral&&<small>Theme default · not overridden</small>}</span></button>;})}

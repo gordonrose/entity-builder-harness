@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {readDesignBundle,writeDesignBundle} from '@kanbien/design-system/bundles';
 import {contrastRatio} from '@kanbien/design-system/colour';
 import type {Locator} from '@playwright/test';
+import {chooseDesign,installDesignAuthoring,openDesign} from './fixtures/design-authoring';
 
 async function expectReadable(action:Locator){
  const colours=await action.evaluate(n=>{
@@ -59,42 +60,22 @@ test('dark same-surface text overrides receive readable state paint and preserve
  await page.reload();expect(await page.locator('main').getAttribute('data-ds-action-policy')).toBe(before);
 });
 
-test('Design one starts from its product template across the catalogue without changing Design two',async({page},info)=>{
+test('Design one starts from its product template and remains available after switching designs',async({page})=>{
+ test.setTimeout(90000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/controls');
- const action=page.getByRole('button',{name:'Edit Start a project',exact:true}).locator('.ds-action');
- await expect(action).toHaveCSS('border-radius','5px');
- await page.mouse.move(0,0);await expect(action).toHaveCSS('background-color','rgb(0, 138, 96)');
- await expect(action).toHaveCSS('font-family',/DM Sans Variable/);
- const policy=JSON.parse((await page.locator('main').getAttribute('data-ds-action-policy'))!);
- expect(policy.processing).toBe('equalizer');expect(policy.hoverEffects.colour).toBe(true);expect(policy.hoverEffects.outline).toBe(1);expect(policy.pressedEffects.outline).toBe(2);
- expect(policy.restInset).toBeUndefined();
- expect(policy.colours.rest.primary).toEqual({inset:'surface.page',text:'surface.page'});
- expect(policy.colours.pressed.primary.inset).toBe('status.success.foreground');
- expect(policy.colours.rest.quiet).toEqual({border:'surface.page'});
- expect(policy.colours.hover.quiet).toEqual({surface:'surface.page',inset:'text.link'});
- expect(policy.colours.pressed.quiet).toEqual({surface:'surface.section',inset:'surface.section',border:'surface.section'});
- expect(await action.evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-action-rest-inset-width').trim())).toBe('0px');
- await action.locator('..').hover();expect(await action.evaluate(n=>getComputedStyle(n).boxShadow)).toContain('inset');
- await page.getByRole('combobox',{name:'Theme',exact:true}).selectOption('dark');
- await expect(page.locator('main .ds-colour').first()).toHaveCSS('background-color','rgb(10, 14, 12)');
- await page.getByRole('combobox',{name:'Theme',exact:true}).selectOption('desert');
- await expect(page.locator('main .ds-colour').first()).toHaveCSS('background-color','rgb(251, 240, 224)');
- await page.getByRole('combobox',{name:'Design system',exact:true}).selectOption('design-two');
- await expect(action).toHaveCSS('border-radius','8px');
- await page.getByRole('combobox',{name:'Design system',exact:true}).selectOption('design-one');
- await expect(action).toHaveCSS('border-radius','5px');
- await page.goto('/showcase');
- await expect(page.locator('#showcase-title')).toHaveCSS('font-family',/Poiret One/);
- await expect(page.getByRole('link',{name:'Explore an idea',exact:true})).toHaveCSS('border-radius','5px');
- await expect(page.locator('.ds-colour-banner').first()).toHaveCSS('background-color','rgb(0, 138, 96)');
- await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:info.outputPath('design-one-template.png')});
- await page.goto('/typography');
- await expect(page.getByTestId('typography-sheet')).toHaveAttribute('data-ds-calibration','minimalist--contrast');
- await expect(page.locator('.ds-type--banner').first()).toHaveCSS('font-family',/Poiret One/);
- await page.goto('/colour');
- await expect(page.getByRole('button',{name:'Primary #008A60 — edit colour',exact:true})).toBeVisible();
- await expect(page.getByRole('button',{name:'Secondary #A0CAB0 — edit relationship',exact:true})).toBeVisible();
+ const designs=await installDesignAuthoring(page),designTwo=structuredClone(designs.get('design-two'));
+ await openDesign(page,'/colour');
+ const primary=page.locator('#composer-group-primary').getByRole('button',{name:/^Primary source #/});
+ const secondary=page.locator('#composer-group-secondary').getByRole('button',{name:/^Secondary source #/});
+ await expect(primary).toContainText('#008A60');await expect(secondary).toContainText('#A0CAB0');
+ await chooseDesign(page,'design-two');await expect(primary).not.toContainText('#008A60');
+ await chooseDesign(page,'design-one');await expect(primary).toContainText('#008A60');
+ await openDesign(page,'/typography');
+ const sheet=page.getByTestId('typography-sheet');
+ await expect(sheet).toHaveAttribute('data-ds-calibration','minimalist--contrast');
+ await expect(sheet.locator('[data-typography-role="banner"]').first()).toHaveCSS('font-family',/Poiret One/);
+ await expect.poll(()=>page.locator('#typography-content').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-action-primary-background').trim())).toBe('#008A60');
+ expect(designs.get('design-two')).toEqual(designTwo);
  expect(errors).toEqual([]);
 });
 
@@ -102,7 +83,6 @@ test('local saves override the product template and ZIP activation can return to
  await page.goto('/controls');
  await page.getByRole('slider',{name:/^Corner radius/}).fill('1.25');
  await page.getByRole('button',{name:'Save action settings to design',exact:true}).click();
- await page.goto('/showcase');await expect(page.getByRole('link',{name:'Explore an idea',exact:true})).toHaveCSS('border-radius','20px');
  await page.goto('/colour');await page.getByRole('combobox',{name:'Theme',exact:true}).selectOption('dark');
  await page.getByRole('button',{name:'Save colours to this design',exact:true}).click();
  await page.reload();await expect(page.getByRole('combobox',{name:'Theme',exact:true})).toHaveValue('dark');

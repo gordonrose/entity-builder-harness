@@ -1002,8 +1002,6 @@ test('field foundation uses container-aware tracks, equal boxes, explicit overri
  await page.setViewportSize({width:400,height:720});await expect(boxes.first()).toHaveAttribute('data-span','24');positions=await geometry();expect(positions[0]!.width).toBeGreaterThanOrEqual(192);expect(positions[1]!.y).toBeGreaterThan(positions[0]!.y);expect(positions[1]!.width).toBeCloseTo(positions[0]!.width,1);
  await page.setViewportSize({width:320,height:720});await expect(boxes.first()).toHaveAttribute('data-span','24');positions=await geometry();expect(positions[1]!.y).toBeGreaterThan(positions[0]!.y);expect(positions[1]!.width).toBeCloseTo(positions[0]!.width,1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
- await page.setViewportSize({width:1440,height:1000});await openDesign(page,'/showcase');await page.getByRole('button',{name:'Hide menu',exact:true}).click();await page.getByRole('button',{name:'Hide settings',exact:true}).click();const form=page.getByRole('form',{name:'Create a project demo',exact:true});await expect(form.locator('.ds-field-box').first()).toHaveAttribute('data-span','12');
- await form.getByRole('button',{name:'Create project',exact:true}).click();await expect(form.getByRole('textbox',{name:'Project name (required)',exact:true})).toHaveAttribute('aria-invalid','true');
  await page.close();const fresh=await context.newPage();try{await openDesign(fresh,'/controls');await expect(fresh.locator('.controls-card .ds-field-box')).toHaveAttribute('data-span','12');}finally{await fresh.close();}
 });
 test('text field foundation preserves native states and readable theme text with narrow RTL spacing overrides',async({page},info)=>{

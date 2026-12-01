@@ -242,44 +242,11 @@ tests remain separate.
 
 ## Colour authoring in this preview
 
-Composer and Named colours now sit beside Typography, Layout and Showcase in this
+Composer and Named colours now sit beside Typography and Layout in this
 app. Run `npm run design:dev -- --port 5189 --strictPort` and open
 [Colour](http://localhost:5189/colour). The separate colour-preview experiment
 remains retired; the brochure is a separate product consumer, not the editor.
 See [Colour composer](#colour-composer) for Save/Reset and its session boundary.
-
-## Combined showcase
-
-Open [localhost:5189/showcase](http://localhost:5189/showcase). The collapsible
-sidebar selects one of19 registered reference directions, Editorial/Campaign
-layout, eligible font pairing, colour pairing, primary/optional secondary and
-Default/Dark/Desert theme. With catalogue colours selected, a single direction drives all three catalogues; the
-story and editable note retain their DOM state as settings change. The default
-without a saved palette is Neutral/Campaign/Slate & copper — complete colourway.
-A saved composer palette takes precedence as described below. These edits are not
-saved to product sources.
-Fixed sets hide seed controls and explain that the roles are authored together.
-Generated choices still expose the original inputs. Only Neutral has a complete
-set in this trial; Default/Dark/Desert each has an authored variant. A compact
-accent label and actual primary/secondary story links demonstrate its usage. See
-the [source guide](../../../packages/design-catalogue/README.md#complete-colourway-trial).
-The focused design:colourway:browser command checks literal painting, retained
-state and responsive whole-page scans, not historical font/colour matrices.
-
-[ShowcasePage](src/pages/ShowcasePage.tsx) composes existing authoring selectors
-and the public PageLayoutScope/PageSection/PageCard, typography and ColourScope
-APIs. [showcase.css](src/pages/showcase.css) owns only inspection chrome, not
-page-layout policy or palette calculations. Production consumers instead import
-product-compiled selections; this page is an explicit authoring consumer.
-[Layout profiles](../../../packages/design-catalogue/layouts/README.md) explain the
-38 proposed treatments and why arbitrary mixed spectra are not synthesized yet.
-
-The focused npm run design:showcase:browser command covers six contrasted
-directions with both variants, visible geometry differences, retained notes,
-settings focus and whole-page narrow/enlarged checks across three themes. Raw
-scanner reports retain incomplete results; passing automation is not visual or
-assistive-technology acceptance. Other labs and the Kanbien brochure remain
-separate consumers.
 
 ## Layout workbench
 
@@ -383,16 +350,7 @@ navigation to persist the resolved typography and authoring choices together
 with the other changed settings. Pairing size/leading/tracking defaults remain part of the registered
 pairing; there is no new arbitrary font-size editor or font upload.
 
-For example, cycle Banner and Heading 1, save, then open
-[/showcase](http://localhost:5189/showcase). Its banner and all heading levels use
-those choices alongside any independently saved colour palette. Changing a layout
-or colour direction does not replace the saved typography. Showcase's Font pairing
-control makes a local override and clears the role alternatives for that override;
-**Reset to saved typography** restores both the saved pairing and role fonts.
-Typography source can temporarily return to the direction-led catalogue pairing.
-Colours and editable specimen content are retained throughout.
-
-The typography page offers the same Reset and restores saved choices after
+The typography page offers Reset and restores saved choices after
 navigation/refresh. An explicit direction/pairing query link remains a local
 starting override. Other designs have independent records. Unsaved drafts are not
 retained. Like colour saving, this uses product/design-scoped sessionStorage—not
@@ -441,19 +399,6 @@ filters, 96-card loading batches and HEX copying without changing catalogue data
 
 For example, set primary to `#224466` and select **Save design system** in the
 secondary navigation.
-Open [/showcase](http://localhost:5189/showcase): the selected design's saved palette
-is applied through the shared ColourScope alongside its typography and layout.
-Change Reference direction, Font pairing or Layout variant: those change without
-replacing the saved palette or the specimen content. A saved palette is an explicit
-choice, not a claim that it automatically matches every new direction.
-
-On Showcase, change Primary colour to `#990033` or select another theme. These
-page-local overrides take precedence; **Reset to saved colours** restores the saved
-primary and theme. Colour source can temporarily switch back to catalogue recipes.
-The composer also provides explicit Save/Reset. Without a saved record, Showcase
-keeps its catalogue defaults; the composer starts from its orange/pale-blue/navy
-sample, not an exact reconstruction of an authored design.
-
 Saved anchors, all three themes' role treatments and selected design survive
 navigation and refresh in the same tab session. Unsaved drafts do not. Records
 are keyed by the injected catalogue product ID and selected design ID. This is
@@ -471,13 +416,11 @@ without claiming a successful save.
   saved baseline to [ColourComposerPage](src/colour/ColourComposerPage.tsx), which
   owns the editable draft. Relationship/specimen/contrast panels live alongside it.
 - [usePreviewDesign.ts](src/colour/usePreviewDesign.ts) shares selected-design
-  identity between composer and Showcase using the injected registry.
+  identity across the authoring pages using the injected registry.
 - [colour-session.ts](src/colour-session.ts) validates closed, bounded session
   records and builds a RuntimeColourwayDefinition. Shared
   [composer-runtime.ts](../../../packages/design-system/colour/composer-runtime.ts)
   resolves semantic roles and enforces contrast/theme limits without catalogue data.
-- [ShowcasePage.tsx](src/pages/ShowcasePage.tsx) consumes that definition through
-  public runtime scopes while keeping font and layout choices independent.
 - [ColourViewNavigation.tsx](src/colour/ColourViewNavigation.tsx) keeps the preview
   destinations reachable on both colour pages; the shared header links the labs.
 
@@ -485,8 +428,8 @@ The [ownership standard](../../.agentic/03.product/design/standards/product-owne
 and [guard](../../scripts/03.product/design/ownership/check.mjs) keep editing in the
 preview and catalogue dependencies out of the brochure. Focused
 [session units](unit/colour-session.test.ts) cover validation, isolation and storage
-failure; [browser cases](tests/colour-session.spec.ts) cover Save → Showcase,
-font/layout changes, local override/reset and route loading. Run
+failure; [browser cases](tests/colour-session.spec.ts) cover saving, navigation
+and design isolation. Run
 `npm run design:colour:browser` or `npm run design:named-colours:browser` for the
 related page checks. These establish behaviour, not aesthetic quality or complete
 accessibility conformance. The [retirement record](../../docs/03.product/design/retired-colour-tools/README.md)

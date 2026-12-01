@@ -9,7 +9,8 @@ test("catalogue product hosts the existing authoring app with its namespaced fix
  for(const name of ['Coordinated pairings','Font candidates','Font assessments'])await expect(views.getByRole('link',{name,exact:true})).toBeVisible();
  const banner=page.getByTestId("metrics-banner"),before=await banner.textContent();
  await page.getByRole("group",{name:"Banner font alternatives",exact:true}).getByRole("button",{name:"Next Banner font",exact:true}).click();await expect(banner).not.toHaveText(before!);
- await page.getByRole("button",{name:"Previous Banner font",exact:true}).click();await expect(banner).toHaveText(before!);expect(errors).toEqual([]);
+ await page.getByRole("button",{name:"Previous Banner font",exact:true}).click();await expect(banner).toHaveText(before!);
+ await openDesign(page,'/showcase');await expect(page).toHaveURL(/\/$/);await expect(page.locator('#layout-content')).toBeVisible();expect(errors).toEqual([]);
 });
 test("catalogue ratings remain available in their own product, not the brochure",async({page})=>{
  test.setTimeout(90000);

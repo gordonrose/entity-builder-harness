@@ -1,6 +1,0 @@
-.showcase-settings-content>label {display:block;font-weight:600;margin-block:var(--ds-spacing-content-gap) var(--ds-spacing-caption-gap);}
-.showcase-settings-content select {display:block;inline-size:100%;min-inline-size:0;box-sizing:border-box;}
-.showcase-settings-content input {font:inherit;}
-.showcase-settings-content dd {margin-inline-start:0;}
-.showcase-settings-content dl>div {margin-block-end:var(--ds-spacing-caption-gap);}
-.showcase-main {min-inline-size:0;min-block-size:0;padding:0;margin:0;}

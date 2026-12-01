@@ -21,7 +21,7 @@ used_by:
 Colour composer and named-colour browsing belong to the
 [authoring frontend](../../apps/design-system-authoring/frontend/README.md#colour-composer).
 Its /colour routes use this product’s existing preview entry and injected registry;
-saved session palettes can be combined with typography/layout in /showcase. This
+saved session palettes can be edited in the authoring interface. This
 product no longer registers the separate colour-preview app or a ./colour browser
 entry. The former brochure is retired. Entity-smoke is the read-only published-panel consumer.
 

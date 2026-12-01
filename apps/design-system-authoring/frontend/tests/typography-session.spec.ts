@@ -14,12 +14,7 @@ test('governed Save combines typography and colours; working drafts remain desig
  await page.reload();await waitForDesign(page);await expect.poll(()=>metrics('banner')).toEqual(banner);
  for(let level=1;level<=6;level++)await expect.poll(()=>metrics('heading-'+level)).toEqual(heading);
  await page.getByRole('button',{name:'Previous Banner font',exact:true}).click();await expect.poll(()=>metrics('banner')).not.toEqual(banner);const draft=await metrics('banner');
- await openDesign(page,'/showcase');const h1=page.locator('#showcase-title'),h2=page.locator('#showcase-story');
- await expect.poll(()=>face(h1)).toEqual(draft);await expect.poll(()=>face(h2)).toEqual(heading);
- const background=()=>h1.evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-banner-background').trim());await expect.poll(background).toBe(colour);
- const note=page.getByRole('textbox',{name:'Your notes',exact:true});await note.fill('Keep my combined design');
- await page.getByRole('combobox',{name:'Layout variant',exact:true}).selectOption('editorial');
- await expect.poll(()=>face(h1)).toEqual(draft);await expect.poll(background).toBe(colour);await expect(note).toHaveValue('Keep my combined design');
+ await openDesign(page,'/colour');await expect.poll(()=>page.getByTestId('colour-specimen').evaluate(n=>getComputedStyle(n).getPropertyValue('--ds-colour-banner-background').trim())).toBe(colour);
  await openDesign(page,'/typography');await expect.poll(()=>metrics('banner')).toEqual(draft);
  const design=page.getByRole('combobox',{name:'Design system',exact:true});await design.click();await page.getByRole('option',{name:'Design two',exact:true}).click();
  await expect.poll(()=>metrics('banner')).not.toEqual(draft);

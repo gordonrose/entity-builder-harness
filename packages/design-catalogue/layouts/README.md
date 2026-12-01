@@ -30,7 +30,7 @@ shared24-track grid, panel ordering, scrolling or overlay interaction rules.
 
 [index.ts](index.ts) forwards generated `layoutProfiles` and implements
 `resolveLayoutTreatment(selection)` against them. This is the browser-safe public
-`@kanbien/design-catalogue/layouts` entry used by the showcase.
+`@kanbien/design-catalogue/layouts` entry.
 
 [profile.ts](profile.ts) implements `validateLayoutProfiles` and
 `selectLayoutTreatment`. Its `LayoutDirection` type describes id, label,
@@ -86,12 +86,6 @@ same direction. An empty shells map is allowed; v6's nonempty requirement remain
 Compilation emits selected layouts.ts plus scope CSS and manifest provenance,
 not this catalogue's allowed lists, rationales or other profiles. Earlier product
 versions and Kanbien's existing selected output remain unchanged.
-
-The showcase (retired app example)
-uses the same selector in the browser, then constructs a matching shared runtime
-definition. It preserves content while changing typography, colour and space.
-This first slice does not synthesize all mixed/leaning spectrum combinations,
-persist sidebar edits or migrate the brochure to these layouts.
 
 The [tracker](../../../.agentic/03.product/design/plans/implementation/direction-layout-showcase-v1.md)
 records delivery and proof. The focused command npm run design:layout:check covers

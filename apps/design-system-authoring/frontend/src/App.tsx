@@ -13,7 +13,6 @@ const RegionSizingFrame=lazy(()=>import('./pages/RegionSizingFrame').then(m=>({d
 const ShellFrame=lazy(()=>import('./pages/ShellFrame').then(m=>({default:m.ShellFrame})));
 import { PreviewNavigation } from "./inspection/PreviewNavigation";
 const TypographyWorkbenchPage = lazy(()=>import("./pages/TypographyWorkbenchPage").then(module=>({default:module.TypographyWorkbenchPage})));
-const ShowcasePage=lazy(()=>import("./pages/ShowcasePage").then(module=>({default:module.ShowcasePage})));
 const ControlsPage=lazy(()=>import('./pages/ControlsPage').then(module=>({default:module.ControlsPage})));
 const SpacingSurfacesPage=lazy(()=>import('./pages/SpacingSurfacesPage').then(module=>({default:module.SpacingSurfacesPage})));
 const NavigationPage=lazy(()=>import('./pages/NavigationPage').then(module=>({default:module.NavigationPage})));
@@ -38,7 +37,7 @@ function PreviewRoutes() {
   if(path==='/colour/named-colours')return <Suspense fallback={<p role="status">Loading named colours…</p>}><NamedColoursPage/></Suspense>;
   if(path==='/colour'||path==='/colour/composer')return <Suspense fallback={<p role="status">Loading colour composer…</p>}><ComposerRoute/></Suspense>;
   if(path.startsWith('/colour/'))return <main><h1>This colour experiment is retired</h1><a href="/colour">Open colour composer</a></main>;
-  if(path==="/showcase")return <Suspense fallback={<p role="status">Loading showcase…</p>}><ShowcasePage/></Suspense>;
+  if(path==='/showcase')window.history.replaceState(null,'','/');
   if(path==="/__fixtures/layout-legacy")return <Suspense fallback={<p role="status">Loading layout…</p>}><LayoutFoundationsPage legacyDesignControls/></Suspense>;
   if(path==="/__fixtures/region-sizing")return <Suspense fallback={<p role="status">Loading layout…</p>}><RegionSizingFrame/></Suspense>;
   if(path==="/__fixtures/application-shell")return <Suspense fallback={<p role="status">Loading layout…</p>}><ShellFrame/></Suspense>;
