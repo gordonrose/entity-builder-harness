@@ -20,8 +20,10 @@ used_by:
 
 ## Current local preview
 
-Open http://127.0.0.1:5194/. The permanent service uses a prepared build;
-`npm run design:local:dev` retains source editing when the service is stopped.
+Open http://127.0.0.1:5194/. The permanent service runs `npm run design:local:dev`
+from its own checkout of `main`; see
+[keeping the preview running](../../../products/kanbien-platform/tests/test-infrastructure/local-design-proof/README.md#keep-the-preview-running-without-a-terminal)
+for how to update it.
 
 The public `/specimens` entry starts region and shell frames without the editor.
 `specimen-context.tsx` checks parent messages and applies current design settings,
