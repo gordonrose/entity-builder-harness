@@ -1,8 +1,8 @@
 import type {ComponentPropsWithRef,CSSProperties} from 'react';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {controlSizingVariables,type ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
-import {actionFocusVariables} from '../../action-policy.js';
+import {actionFocusVariables} from '../../contracts.js';
 
 export type NativeButtonProps = Omit<ComponentPropsWithRef<'button'>, 'style' | 'dangerouslySetInnerHTML'> & {loading?: boolean;controlSize?:ControlSizeSelection|undefined};
 export function NativeButton({loading = false, disabled = false, type = 'button', onClick,controlSize, ...props}: NativeButtonProps) {

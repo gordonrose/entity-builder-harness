@@ -1,6 +1,6 @@
 import {createContext,useContext,useMemo,type CSSProperties} from 'react';
-import {defaultFieldPolicy,fieldVariables,resolveFieldAppearance,fieldAnatomies,applyFieldControlSizing,fieldControlSizingVariables,type FieldPolicy,type FieldKind} from '../fields.js';
-import {defaultTextFieldAppearance} from '../text-field.js';
+import {defaultFieldPolicy,fieldVariables,resolveFieldAppearance,fieldAnatomies,applyFieldControlSizing,fieldControlSizingVariables,type FieldPolicy,type FieldKind} from '../contracts.js';
+import {defaultTextFieldAppearance} from '../contracts.js';
 import {ColourContext} from './colourContext.js';
 import {SurfacePaintContext} from './SurfacesScope.js';
 import {useControlSizing} from './ControlSizingScope.js';

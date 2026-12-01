@@ -1,7 +1,7 @@
 import {useRef,type CSSProperties} from 'react';
 import {useSurfacesPolicy,useSurfaceVariables,useResizeContrast} from '../../04.providers/SurfacesScope.js';
 
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export interface ResizeBarProps {
  readonly value:number;readonly min?:number;readonly max?:number;readonly step?:number;

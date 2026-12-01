@@ -1,8 +1,8 @@
 import {useEffect,useRef,type HTMLAttributes} from 'react';
 import {useHeightLimits} from '../../06.patterns/layout/useHeightLimits.js';
-import {validateHeightLimits,type HeightLimits,type HeightMeasurements} from '../../region-sizing.js';
-import {LayoutInputError} from '../../validation.js';
-import {defaultScrollbars} from '../../surfaces.js';
+import {validateHeightLimits,type HeightLimits,type HeightMeasurements} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
+import {defaultScrollbars} from '../../contracts.js';
 
 export interface HeightRegionProps extends Omit<HTMLAttributes<HTMLDivElement>,'style'>{readonly limits:HeightLimits;readonly scrollbar:keyof typeof defaultScrollbars;readonly 'aria-label':string;readonly onMeasure?:(value:HeightMeasurements)=>void}
 /** The same foundational limit resolver and measurement used by panels. */

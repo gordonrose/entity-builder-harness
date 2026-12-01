@@ -134,7 +134,7 @@ checks it; `defaultActionPolicy` provides a starting point. `actionDensities` an
 when omitted, so existing policies remain valid. `actionHoverTypes` and
 `ActionHover` expose standard (primary colour change plus underline), underline,
 outline (inset stroke), lift (offset plus shadow), and none. These exports are implemented in the
-[pure policy](../../action-policy.ts), not this component folder. The build-time
+[pure policy](../../contracts/src/design/action-policy.ts), not this component folder. The build-time
 [schema entry](../../01.tokens/schema/actions.schema.ts) re-exports that contract;
 browser code never imports the build-time schema folder.
 
@@ -189,7 +189,7 @@ and are detached/frozen by validation. Omission uses the existing preset values;
 even nested scopes emit a complete variable map rather than inheriting effects.
 
 Optional `colours` (`ActionColours`) selects semantic colour roles per state and
-variant. The pure [action-colours.ts](../../action-colours.ts) validates this
+variant. The pure [action-colours.ts](../../contracts/src/design/action-colours.ts) validates this
 record. `actionColourStates` / `ActionColourState` name rest (normal), hover,
 pressed, unavailable and processing; `actionColourParts` / `ActionColourPart`
 name surface, text, border and inset. `ActionColourVariant` is primary/secondary/quiet.
@@ -250,7 +250,7 @@ for example `0.125rem`), and density is a closed enum. Unknown keys, partial
 policies, CSS expressions and out-of-range values fail with fixed
 `LayoutInputError` codes; rejected input is not included in the message.
 
-The pure [actions.ts](../../actions.ts) implements:
+The pure [actions.ts](../../contracts/src/design/actions.ts) implements:
 
 - `actionVariables(policy, roles?)`: validates and returns a complete frozen CSS-variable
   map. For compact density, small/medium/large minima are 2/2.5/3rem; comfortable

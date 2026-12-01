@@ -6,7 +6,7 @@ import {resolveRuntimeColours,contrastRatio,colourRoles,type ColourRole,type Hex
 import {ColourScope} from '../04.providers/ColourScope.js';
 import {resolveActionInteraction, actionProcessingTypes} from '../index.js';
 import {ActionsScope, ActionTarget, Button, IconButton, Link, defaultActionPolicy, actionHoverTypes, validateActions, actionVariables, compileActions, LayoutInputError} from '../index.js';
-import {actionFocusGeometry,actionFocusVariables} from '../action-policy.js';
+import {actionFocusGeometry,actionFocusVariables} from '../contracts.js';
 import {actionVariables as contractActionVariables,compileActions as contractCompileActions} from '@kanbien/design-system-contracts/design/actions';
 import {actionStyles,actionStyleSchema} from '@kanbien/design-system-contracts/design/action-styles';
 

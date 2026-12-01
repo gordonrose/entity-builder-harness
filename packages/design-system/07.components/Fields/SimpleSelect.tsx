@@ -1,13 +1,13 @@
 import {useContext,useEffect,useId,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
-import {attributes,options as validateOptions,selection,type FieldOption} from './Fields.js';
+import {attributes,options as validateOptions,selection,type FieldOption} from './fieldHelpers.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
 import {useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
 import {MenuOverlay,useMenuMobile} from '../../06.patterns/overlays/MenuOverlay.js';
-import {defaultDropdownSettings,selectPresentations,validateSelectPresentation,selectPresentationVariables,type SelectPresentation} from '../../field-elements.js';
+import {defaultDropdownSettings,selectPresentations,validateSelectPresentation,selectPresentationVariables,type SelectPresentation} from '../../contracts.js';
 import {dropdownVariables} from '@kanbien/design-system-contracts/design/dropdown-variables';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import type {ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
 

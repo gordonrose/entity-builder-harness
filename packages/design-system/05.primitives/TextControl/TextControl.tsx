@@ -1,5 +1,5 @@
 import type {ComponentPropsWithRef} from 'react';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {checkFieldProps} from '../fieldProps.js';
 export type NativeTextInputProps=Omit<ComponentPropsWithRef<'input'>,'style'|'dangerouslySetInnerHTML'|'children'|'type'>&{type?:'text'|'email'|'url'|'tel'|'search'|'password'};
 export type NativeTextAreaProps=Omit<ComponentPropsWithRef<'textarea'>,'style'|'dangerouslySetInnerHTML'|'children'>;

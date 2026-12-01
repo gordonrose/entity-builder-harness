@@ -1,8 +1,8 @@
 import {createContext,useContext,useMemo, type CSSProperties, type HTMLAttributes} from 'react';
 import {useSettingsPolicy} from './settingsContext.js';
-import {defaultActionPolicy, type ActionPolicy} from '../action-policy.js';
-import {actionVariables} from '../actions.js';
-import {LayoutInputError} from '../validation.js';
+import {defaultActionPolicy, type ActionPolicy} from '../contracts.js';
+import {actionVariables} from '../contracts.js';
+import {LayoutInputError} from '../contracts.js';
 import {ColourContext} from './colourContext.js';
 
 /** A complete local policy isolates nested scopes. Omission uses shared defaults. */

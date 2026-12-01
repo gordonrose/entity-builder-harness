@@ -13,7 +13,7 @@ not a floating card or a shell side panel.
 [Dialog.tsx](Dialog.tsx) implements Dialog and DialogProps; the package root
 re-exports them. [Dialog.css](Dialog.css) supplies the structural layout and
 forced-colour treatment through the shared stylesheet. Appearance is validated
-by [surfaces.ts](../../surfaces.ts), which implements ModalPolicy,
+by [surfaces.ts](../../contracts/src/design/surfaces.ts), which implements ModalPolicy,
 defaultModalPolicy and modalWidths (also re-exported at the root).
 
 The application supplies open, onOpenChange, a nonempty title (up to 120

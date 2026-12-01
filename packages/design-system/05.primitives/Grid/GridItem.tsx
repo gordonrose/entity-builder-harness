@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { LayoutInputError } from "../../validation.js";
+import { LayoutInputError } from "../../contracts.js";
 import type { GridItemProps } from "./Grid.types.js";
-import {splitLayoutProps,layoutComponentDefaults} from '../../layout-primitives.js';
+import {splitLayoutProps,layoutComponentDefaults} from '../../contracts.js';
 export function GridItem({ span = layoutComponentDefaults.gridSpan, className, ...props }: GridItemProps) {
   if (typeof span!=='object'&&(!Number.isInteger(span) || span < 1 || span > 24)) throw new LayoutInputError("layout.span");
   const {dom,variables,names}=splitLayoutProps({...props,...(typeof span==='object'?{span}:{})} as Record<string,unknown>);

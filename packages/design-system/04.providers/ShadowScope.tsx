@@ -1,6 +1,6 @@
 import {createContext,useContext,useMemo,type CSSProperties,type HTMLAttributes} from 'react';
-import {shadowVariables,defaultShadowPolicy,type ShadowPolicy} from '../shadows.js';
-import {LayoutInputError} from '../validation.js';
+import {shadowVariables,defaultShadowPolicy,type ShadowPolicy} from '../contracts.js';
+import {LayoutInputError} from '../contracts.js';
 import {ColourContext} from './colourContext.js';
 import {useSettingsPolicy} from './settingsContext.js';
 export const ShadowPolicyContext=createContext<ShadowPolicy|undefined>(undefined);

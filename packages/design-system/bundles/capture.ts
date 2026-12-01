@@ -1,4 +1,4 @@
-import {settingTokenNames,validateSettingToken,type DesignSettings} from '../settings.js';
+import {settingTokenNames,validateSettingToken,type DesignSettings} from '../contracts.js';
 import {validateDesignSettings} from './validate.js';
 import {bundleFail,bundleHash,bundleLimits,type BundleFont,type DesignBundle} from './archive.js';
 

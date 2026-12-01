@@ -1,5 +1,5 @@
 import {panelCapability,capabilitiesByFamily,type CapabilityContract,type CapabilityFamily} from '@kanbien/design-system/capabilities';
-import {defaultSidePanelPolicy,type SidePanelPolicy} from '../surfaces.js';
+import {defaultSidePanelPolicy,type SidePanelPolicy} from '../contracts.js';
 const capability:CapabilityContract<SidePanelPolicy>=panelCapability;void capability;
 const family:CapabilityFamily='surfaces-and-spaces';void family;void capabilitiesByFamily;
 // @ts-expect-error The discovery object is immutable.

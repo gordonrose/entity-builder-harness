@@ -40,7 +40,7 @@ Container, Section and explicit responsive props on the existing Grid/GridItem.
 Their guide explains the spacing policy, named breakpoints, closed values and
 optional portable settings. This does not replace existing region/shell sizing.
 
-The scale has one owner, [spacing.ts](spacing.ts): unit, multipliers and semantic
+The scale has one owner, [spacing.ts](contracts/src/design/spacing.ts): unit, multipliers and semantic
 role defaults. Runtime scopes, standalone fallback references and generated
 layout CSS use that same calculation. Components choose a role or an explicit
 step; they do not carry another copy of the scale. Previously saved numeric
@@ -84,7 +84,7 @@ Use `<ShadowScope>` inside a colour scope, then put
 instead select `shadows:{rest:'contact',hover:'raised',pressed:'inset'}` in their
 existing action policy, so elevation composes with state outlines and effects.
 
-[shadows.ts](shadows.ts) implements `shadowPresets` / `ShadowPreset` (none, contact,
+[shadows.ts](contracts/src/design/shadows.ts) implements `shadowPresets` / `ShadowPreset` (none, contact,
 raised, floating, overlay, inset), `shadowClass`, `ShadowPolicy`,
 `defaultShadowPolicy`, `validateShadows`, `shadowVariables` and `compileShadows`.
 The complete `kanbien.shadows/v1` policy selects direction (−1–1 horizontal
@@ -209,7 +209,7 @@ export function Article({registry}: {registry: DesignRegistry}) {
 | Owner | Responsibility |
 | --- | --- |
 | [index.ts](index.ts) | Public runtime barrel, not another implementation. |
-| [registry.ts](registry.ts) | DesignRegistry/DesignOption contracts and defineDesignRegistry: validate closed shapes, unique IDs and an explicit registered default; detach and freeze. |
+| [registry.ts](contracts/src/design/registry.ts) | DesignRegistry/DesignOption contracts and defineDesignRegistry: validate closed shapes, unique IDs and an explicit registered default; detach and freeze. |
 | [04.providers/DesignProvider.tsx](04.providers/DesignProvider.tsx) | DesignRegistryProvider supplies context; useDesignRegistry reads it; DesignProvider uses a supplied/inherited registry and emits product+design scope attributes. DesignProviderProps excludes raw styles. Missing registries and unknown IDs reject. |
 | [01.tokens/typography-roles.ts](01.tokens/typography-roles.ts) | Single shared vocabulary: typographyRoles/headingVariants/textVariants and their types. Fifteen roles; no Brand role. |
 | 01.tokens/schema + 02.resolvers | Generic syntax, bounds, alias resolution and safe CSS serialization. They contain no catalogue data. |

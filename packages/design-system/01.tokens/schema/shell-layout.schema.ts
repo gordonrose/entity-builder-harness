@@ -1,1 +1,1 @@
-export {validateShellLayout,resolveShellLayout,shellLayoutFieldGuide,type ShellLayoutPolicy,type ShellLayoutMap} from "../../shell-layout.js";
+export {validateShellLayout,resolveShellLayout,shellLayoutFieldGuide,type ShellLayoutPolicy,type ShellLayoutMap} from "../../contracts.js";

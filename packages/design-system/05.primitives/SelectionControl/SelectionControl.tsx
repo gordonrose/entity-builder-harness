@@ -1,9 +1,9 @@
 import {useRef,useLayoutEffect,useImperativeHandle,type ComponentPropsWithRef} from 'react';
 import {checkFieldProps} from '../fieldProps.js';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
-import {fieldSymbolShapes,fieldSymbolGeometry} from '../../field-symbols.js';
-import {fieldIndicatorShapes,fieldSizeRanges} from '../../fields.js';
+import {fieldSymbolShapes,fieldSymbolGeometry} from '../../contracts.js';
+import {fieldIndicatorShapes,fieldSizeRanges} from '../../contracts.js';
 
 export type NativeChoiceProps=Omit<ComponentPropsWithRef<'input'>,'style'|'dangerouslySetInnerHTML'|'children'|'type'|'readOnly'|'aria-checked'>&{type:'checkbox'|'radio';indeterminate?:boolean;'aria-checked'?:never};
 export function NativeChoice({type,indeterminate,ref,...props}:NativeChoiceProps){

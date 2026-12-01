@@ -1,14 +1,14 @@
 import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
-import {selectionModalPresentation} from '../../surfaces.js';
+import {selectionModalPresentation} from '../../contracts.js';
 import {useEffect,useLayoutEffect,useMemo,useState,type RefObject,type ToggleEvent} from 'react';
 import {DropdownSurface,type DropdownSurfaceProps} from '../../05.primitives/Surface/DropdownSurface.js';
 import {Dialog} from '../../07.components/Dialog/Dialog.js';
 import {SidePanel} from '../SidePanel/SidePanel.js';
 import {SurfacesScope,useSurfacesPolicy} from '../../04.providers/SurfacesScope.js';
-import {defaultModalPolicy,defaultSidePanelPolicy} from '../../surfaces.js';
-import {layoutBreakpoints} from '../../layout-breakpoints.js';
-import {LayoutInputError} from '../../validation.js';
-import {dropdownPlacementRecipe,resolveSelectionPanel,type SelectionPanelOverrides} from '../../field-elements.js';
+import {defaultModalPolicy,defaultSidePanelPolicy} from '../../contracts.js';
+import {layoutBreakpoints} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
+import {dropdownPlacementRecipe,resolveSelectionPanel,type SelectionPanelOverrides} from '../../contracts.js';
 
 /** The trigger's owning viewport, including an inspection iframe, owns mobile. */
 export function useMenuMobile(trigger:RefObject<HTMLElement|null>){

@@ -1,11 +1,11 @@
 import {createContext,useContext,type CSSProperties,type HTMLAttributes} from 'react';
-import {defaultSurfacesPolicy,defaultResizeBarPolicy,surfacesVariables,surfaceColourVariables,resolveSurfaceColours,resolveResizeColours,validateSurfaces,type SurfacesPolicy} from '../surfaces.js';
+import {defaultSurfacesPolicy,defaultResizeBarPolicy,surfacesVariables,surfaceColourVariables,resolveSurfaceColours,resolveResizeColours,validateSurfaces,type SurfacesPolicy} from '../contracts.js';
 import type {ColourRole,HexColour} from '../01.tokens/colour-roles.js';
 import {useDesignSettings} from './settingsContext.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 import {ColourContext} from './colourContext.js';
 import {ShadowPolicyContext} from './ShadowScope.js';
-import {shadowVariables} from '../shadows.js';
+import {shadowVariables} from '../contracts.js';
 import {resolveContrastTone} from '../colour/contrast.js';
 const Context=createContext<SurfacesPolicy|null>(null);
 /** null marks decorated/non-opaque paint: do not pretend a base-only check proves it. */

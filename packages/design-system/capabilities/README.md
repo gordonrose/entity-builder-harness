@@ -16,7 +16,7 @@ records the incremental rollout.
 | --- | --- |
 | [index.ts](index.ts) | Re-exports the public contract types and panel entry; defines `capabilitiesByFamily`, the current family index. |
 | [contract.ts](contract.ts) | Defines `capabilityFamilies`, `CapabilityFamily`, `CapabilitySetting` and `CapabilityContract<Policy>`. Its internal `freezeCapability` helper detaches/freezes descriptions without freezing owner arrays. |
-| [surfaces-and-spaces/panel.ts](surfaces-and-spaces/panel.ts) | Implements `panelCapability` and `validatePanelSettings`; delegates admission to the existing [surface validator](../surfaces.ts). |
+| [surfaces-and-spaces/panel.ts](surfaces-and-spaces/panel.ts) | Implements `panelCapability` and `validatePanelSettings`; delegates admission to the existing [surface validator](../contracts/src/design/surfaces.ts). |
 
 `capabilityFamilies` is the ordered family list: layout, surfaces-and-spaces,
 form-controls. `CapabilityFamily` is its compile-time choice type.

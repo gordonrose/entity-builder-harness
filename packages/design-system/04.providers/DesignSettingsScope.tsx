@@ -1,5 +1,5 @@
 import {useMemo,useRef,type ReactNode} from 'react';
-import {validateSettingsAppearance,type DesignSettings} from '../settings.js';
+import {validateSettingsAppearance,type DesignSettings} from '../contracts.js';
 import {SettingsContext,SettingsBoundaryContext} from './settingsContext.js';
 export {useDesignSettings} from './settingsContext.js';
 const emptyFonts:Readonly<Record<string,string>>=Object.freeze({});

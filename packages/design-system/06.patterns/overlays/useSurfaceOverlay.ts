@@ -1,4 +1,4 @@
-import {modalScrollLock} from '../../surfaces.js';
+import {modalScrollLock} from '../../contracts.js';
 import {useEffect,useRef,type RefObject,type SyntheticEvent} from 'react';
 
 const scrollLocks=new WeakMap<Document,{count:number;value:string;priority:string}>();

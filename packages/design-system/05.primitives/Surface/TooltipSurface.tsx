@@ -1,8 +1,8 @@
 import type {ComponentPropsWithRef,CSSProperties} from 'react';
 import {defaultTooltipSurfacePolicy,defaultTooltipArrowSide,tooltipSurfaceVariables,tooltipArrowArtwork,validateTooltipSurfacePolicy,type TooltipArrowSide} from '@kanbien/design-system-contracts';
 import {useSurfacesPolicy,useSurfaceVariables,useSurfacePaint,useResolvedSurface,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
-import {shadowClass} from '../../shadows.js';
-import {LayoutInputError} from '../../validation.js';
+import {shadowClass} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 
 export interface TooltipSurfaceProps extends Omit<ComponentPropsWithRef<'div'>,'style'> {
  readonly arrowSide?:TooltipArrowSide;

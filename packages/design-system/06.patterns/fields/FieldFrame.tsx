@@ -1,9 +1,9 @@
 import {useRef,type ReactNode,type RefObject} from 'react';
 import {useTextAreaSizing} from './FieldSizing.js';
 import {useFieldVariables,useFieldAppearance,fieldAnatomyAttributes} from '../../04.providers/fieldContext.js';
-import type {FieldKind} from '../../fields.js';
-import {fieldLabelColumnVariables} from '../../field-layout.js';
-import type {SelectPresentation} from '../../field-elements.js';
+import type {FieldKind} from '../../contracts.js';
+import {fieldLabelColumnVariables} from '../../contracts.js';
+import type {SelectPresentation} from '../../contracts.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
 export interface FieldFrameProps {id:string;label:string;kind:FieldKind;required?:boolean|undefined;helperText?:string|undefined;error?:string|undefined;children:ReactNode;choice?:boolean;selectPresentation?:SelectPresentation;labelState?:{active:boolean;filled:boolean};aside?:ReactNode;textarea?:{control:RefObject<HTMLTextAreaElement|null>;onAllocationChange:()=>void}}
 export function FieldMessages({id,helperText,error}:Pick<FieldFrameProps,'id'|'helperText'|'error'>){

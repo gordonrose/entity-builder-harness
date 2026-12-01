@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {DesignSettingsScope,useDesignSettings} from '../04.providers/DesignSettingsScope.js';
-import {validateSettingsAppearance,type DesignSettings} from '../settings.js';
+import {validateSettingsAppearance,type DesignSettings} from '../contracts.js';
 
 const settings=validateSettingsAppearance(JSON.parse(readFileSync(new URL('../../../products/design-system-catalogue/design/design-one.settings.json',import.meta.url),'utf8')));
 type Scope=ReturnType<typeof useDesignSettings>;

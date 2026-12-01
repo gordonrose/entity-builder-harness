@@ -1,7 +1,7 @@
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {controlSizes} from '@kanbien/design-system-contracts/foundations';
-import {actionVariants} from '../../action-policy.js';
-export {actionVariants} from '../../action-policy.js';
+import {actionVariants} from '../../contracts.js';
+export {actionVariants} from '../../contracts.js';
 export const actionSizes = controlSizes;
 export type ActionVariant = typeof actionVariants[number];
 export type ActionSize = typeof actionSizes[number];

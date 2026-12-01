@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Box,Flex,Grid,GridItem,Container,Section,LayoutPrimitivesScope,DesignProvider,DesignSettingsScope,defineDesignRegistry,defaultLayoutPrimitivesPolicy,layoutPrimitivesVariables,validateLayoutPrimitives,layoutPropVariables,layoutBreakpoints,layoutPropNames} from '../index.js';
 import {layoutPrimitiveStyles} from '../02.resolvers/layoutPrimitiveStyles.js';
-import {spacingRoleVariable,spacingScaleVariables,spacingValueCSS} from '../spacing.js';
+import {spacingRoleVariable,spacingScaleVariables,spacingValueCSS} from '../contracts.js';
 import {spaceAllocationVariables,resolveSpaceAllocation,initialAllocationSlot,measuredPixels,type SpaceAllocationPolicy} from '@kanbien/design-system-contracts/foundations';
-import {actionFocusGeometry} from '../action-policy.js';
+import {actionFocusGeometry} from '../contracts.js';
 import {layoutPrimitiveStyles as contractLayoutStyles,layoutStyleRequirements} from '@kanbien/design-system-contracts/design/layout-styles';
 test('layout build helper consumes the contract without copying fixed layout requirements',()=>{
  assert.equal(layoutPrimitiveStyles,contractLayoutStyles);

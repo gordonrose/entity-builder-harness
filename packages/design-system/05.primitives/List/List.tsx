@@ -1,5 +1,5 @@
 import { Children, createContext, isValidElement, useContext, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
-import { LayoutInputError } from "../../validation.js";
+import { LayoutInputError } from "../../contracts.js";
 
 type ListKind = "unordered" | "ordered";
 type ListChildren = ReactElement<ListItemProps> | readonly ReactElement<ListItemProps>[];

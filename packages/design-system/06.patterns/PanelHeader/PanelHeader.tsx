@@ -1,7 +1,7 @@
 import {useId,type CSSProperties,type RefObject} from 'react';
 import {useSurfacesPolicy,useSurfacePaint,useResolvedSurface,useSurfaceVariables,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
 import {defaultPanelHeaderPolicy,defaultPanelHeaderVisible,panelHeaderControls,panelHeaderVariables,validatePanelHeaderPolicy} from '@kanbien/design-system-contracts';
-import {LayoutInputError} from '../../validation.js';
+import {LayoutInputError} from '../../contracts.js';
 import {Button,IconButton} from '../../07.components/Actions/Actions.js';
 export interface PanelHeaderProps{readonly title:string;readonly id?:string;readonly headingRef?:RefObject<HTMLHeadingElement|null>;readonly onClose?:()=>void}
 /** Internal consumers choose visibility from their own validated surface policy. */

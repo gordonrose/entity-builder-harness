@@ -1,5 +1,5 @@
 import {createContext,useContext,useRef} from 'react';
-import type {DesignSettings} from '../settings.js';
+import type {DesignSettings} from '../contracts.js';
 
 // Keep consumers independent of validation, registries and archive machinery.
 export const SettingsContext=createContext<{settings:DesignSettings;fonts:Readonly<Record<string,string>>;revision:number;origin:'product'|'preset'}|null>(null);

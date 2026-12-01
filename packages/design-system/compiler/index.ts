@@ -11,4 +11,4 @@ export * from "../01.tokens/schema/shell-layout.schema.js";
 export * from "../colour/index.js";
 export * from '../01.tokens/schema/actions.schema.js';
 export * from '../02.resolvers/resolveActions.js';
-export {compileShadows,shadowVariables,validateShadows,defaultShadowPolicy,type ShadowPolicy} from '../shadows.js';
+export {compileShadows,shadowVariables,validateShadows,defaultShadowPolicy,type ShadowPolicy} from '../contracts.js';

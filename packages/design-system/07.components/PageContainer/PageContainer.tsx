@@ -1,5 +1,5 @@
-import {layoutComponentDefaults} from '../../layout-primitives.js';
-import { LayoutInputError } from "../../validation.js";
+import {layoutComponentDefaults} from '../../contracts.js';
+import { LayoutInputError } from "../../contracts.js";
 import { containerPlacements, containerWidths, type PageContainerProps } from "./PageContainer.types.js";
 export function PageContainer({ width = layoutComponentDefaults.pageWidth, placement = layoutComponentDefaults.pagePlacement, className, children, ...props }: PageContainerProps) {
   if (!(containerWidths as readonly unknown[]).includes(width)) throw new LayoutInputError("layout.width");

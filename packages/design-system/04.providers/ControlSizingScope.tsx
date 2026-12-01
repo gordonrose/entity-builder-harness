@@ -1,7 +1,7 @@
 import {createContext,useContext,useMemo,type ReactNode} from 'react';
 import {defaultControlSizingPolicy,resolveControlSizing,validateControlSizingPolicy,type ControlSizeSelection,type ControlSizingPolicy,type ResolvedControlSizing} from '@kanbien/design-system-contracts/foundations';
 import {useDesignSettings,SettingsBoundaryContext} from './settingsContext.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 
 interface ControlSizingState{
  readonly resolved:ResolvedControlSizing;

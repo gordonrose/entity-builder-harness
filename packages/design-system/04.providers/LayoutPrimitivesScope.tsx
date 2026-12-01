@@ -1,7 +1,7 @@
 import {useContext,useMemo,type CSSProperties,type HTMLAttributes} from 'react';
-import {defaultLayoutPrimitivesPolicy,layoutPrimitivesVariables,validateLayoutPrimitives,type LayoutPrimitivesPolicy} from '../layout-primitives.js';
+import {defaultLayoutPrimitivesPolicy,layoutPrimitivesVariables,validateLayoutPrimitives,type LayoutPrimitivesPolicy} from '../contracts.js';
 import {useDesignSettings} from './settingsContext.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 import {LayoutPrimitivesContext} from './layoutPrimitivesContext.js';
 /** Product/imported settings by default; a supplied policy is an explicit local override. */
 export function LayoutPrimitivesScope({policy,className,...props}:Omit<HTMLAttributes<HTMLDivElement>,'style'>&{policy?:LayoutPrimitivesPolicy}){

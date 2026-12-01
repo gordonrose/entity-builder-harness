@@ -1,4 +1,4 @@
-import {LayoutInputError} from './validation';
+import {fail,shape,number,member} from './field-settings-checks.js';
 
 /** Slider appearance. Apps own min/max/step and step wording; designs own how steps and wording look. */
 export const sliderMarkShapes=Object.freeze(['none','dot','line','notch','segment'] as const);
@@ -27,15 +27,6 @@ export const defaultSliderSettings:SliderSettings=Object.freeze({
  thumb:Object.freeze({shape:'circle',size:sliderSizeRanges.thumbSize[2]}),
 });
 
-const fail=():never=>{throw new LayoutInputError('fields.policy');};
-function shape(raw:unknown,keys:readonly string[]){
- if(!raw||typeof raw!=='object'||Array.isArray(raw)||![Object.prototype,null].includes(Object.getPrototypeOf(raw)))return fail();
- const p=raw as Record<string,unknown>;
- if(Object.keys(p).some(k=>!keys.includes(k))||keys.some(k=>!Object.hasOwn(p,k)))return fail();
- return p;
-}
-function number(value:unknown,min:number,max:number):number{if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)return fail();return value;}
-function member<T extends string>(value:unknown,allowed:readonly T[]):T{if(!allowed.includes(value as T))return fail();return value as T;}
 export function validateSliderSettings(raw:unknown):SliderSettings{
  const p=shape(raw,['marks','stepLabels','value','track','thumb']);
  const m=shape(p.marks,['shape','position']),l=shape(p.stepLabels,['show','position','selected','size']);

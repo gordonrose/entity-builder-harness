@@ -62,8 +62,12 @@ correction; do not use an empty string as an error.
 
 ## Files and public API
 
-[Fields.tsx](Fields.tsx) implements `TextInput` / `TextInputProps` and
-`TextArea` / `TextAreaProps`. Both require a nonblank string label and accept
+Each control has its own file: [TextInput.tsx](TextInput.tsx), [TextArea.tsx](TextArea.tsx),
+[Checkbox.tsx](Checkbox.tsx), [Select.tsx](Select.tsx), [RadioGroup.tsx](RadioGroup.tsx),
+[SimpleSelect.tsx](SimpleSelect.tsx), [MultiSelect.tsx](MultiSelect.tsx) and [Slider.tsx](Slider.tsx).
+Shared label/message/option checks live in [fieldHelpers.ts](fieldHelpers.ts).
+
+`TextInput` / `TextInputProps` and `TextArea` / `TextAreaProps` Both require a nonblank string label and accept
 optional nonblank helperText/error strings. An omitted ID uses React's unique ID.
 Native props include name, required, disabled, readOnly, placeholder, controlled
 value/onChange, defaultValue, autocomplete and React19 refs. TextInput supports
@@ -158,7 +162,7 @@ Supporting responsibilities:
   consumes generated builder variables, semantic colours and helper typography.
   [constructions.css](../../06.patterns/fields/constructions.css) implements
   layered indicators, row/card/tile/segment composition and native picker styling.
-- [fields.ts](../../fields.ts) implements FieldPolicy, defaultFieldPolicy,
+- [fields.ts](../../contracts/src/design/fields.ts) implements FieldPolicy, defaultFieldPolicy,
   validateFields, fieldVariables, compileFields, fieldStates / FieldState and
   fieldColourParts / FieldColourPart. These are re-exported by the package root,
   not reimplemented in this folder. The same owner also exports FieldAppearance,
@@ -168,7 +172,7 @@ Supporting responsibilities:
   resolveFieldAppearance, plus fieldAnatomies / FieldAnatomy for structural choices.
   The effect helper reads a validated legacy singular
   effect or new effect list; the shape registry lists each control's vocabulary.
-- [field-symbols.ts](../../field-symbols.ts) owns one private closed geometry map
+- [field-symbols.ts](../../contracts/src/design/field-symbols.ts) owns one private closed geometry map
   used by both mask generation and actual drawn SVGs. Only known paths and validated stroke sizes enter
   its output; it does not accept uploaded SVG or export a second icon API.
 - [FieldsScope.tsx](../../04.providers/FieldsScope.tsx) implements FieldsScope.
@@ -374,7 +378,7 @@ remain browser-owned. SimpleSelect below owns its custom popup.
 ### Text area dimensions and a styled single select
 
 For notes that need room to grow, set `elements.textarea.textarea` on the saved
-FieldPolicy. [field-elements.ts](../../field-elements.ts) owns TextAreaSettings,
+FieldPolicy. [field-elements.ts](../../contracts/src/design/field-elements.ts) owns TextAreaSettings,
 FieldAxis, defaultTextAreaSettings and validateTextAreaSettings; the package root
 re-exports them. For example, inside an existing form policy:
 
@@ -511,7 +515,7 @@ decorative (`alt=""`): the visible option label must fully identify the choice.
 Failed images show a decorative fallback without losing the name or allocation.
 
 `SelectThumbnailSettings`, `defaultSelectThumbnailSettings` and the optional
-`DropdownSettings.thumbnail` live in [field-elements.ts](../../field-elements.ts).
+`DropdownSettings.thumbnail` live in [field-elements.ts](../../contracts/src/design/field-elements.ts).
 Allowed `lines` are1,2,3; shape is square or circle. Omission defaults to1line,
 square, and preserves old settings without adding a stored key. Geometry applies
 to both selected-value and option thumbnails; CSS uses the control's text line
@@ -725,7 +729,7 @@ a form, label a field, truncate text, validate business data or submit anything.
 Future form families can use these same boxes; arbitrary HTML input elements
 do not acquire layout merely because a policy exists.
 
-[field-layout.ts](../../field-layout.ts) owns FieldLayoutPolicy, defaultFieldLayout
+[field-layout.ts](../../contracts/src/design/field-layout.ts) owns FieldLayoutPolicy, defaultFieldLayout
 and validateFieldLayout. Optional FieldPolicy.layout contains required span
 (integer1–24) and gap (integer step0–9 or a named spacing role). Omission preserves
 old saved policies and uses span24/contentGap. Validation detaches/freezes the

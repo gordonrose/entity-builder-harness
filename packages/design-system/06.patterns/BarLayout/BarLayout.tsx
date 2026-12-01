@@ -1,6 +1,6 @@
 import {useRef,type CSSProperties,type ReactNode} from 'react';
 import {barLayoutVariables,emptyBarMeasurements,surfaceMaximumWidthCSS,motionVariables,type MotionSelection,type MotionPolicy} from '@kanbien/design-system-contracts/foundations';
-import {spacingValueCSS} from '../../spacing.js';
+import {spacingValueCSS} from '../../contracts.js';
 import {useBarLayout,type BarBehavior} from './useBarLayout.js';
 export function BarLayout({options,motion,transition,children}:{readonly options:BarBehavior;readonly motion:MotionPolicy;readonly transition:MotionSelection;readonly children:(scrolled:boolean)=>ReactNode}){
  const anchor=useRef<HTMLDivElement>(null),bar=useRef<HTMLDivElement>(null),inline=useRef<HTMLSpanElement>(null),block=useRef<HTMLSpanElement>(null),distance=useRef<HTMLSpanElement>(null),maximum=useRef<HTMLSpanElement>(null);

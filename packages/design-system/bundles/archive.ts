@@ -1,7 +1,7 @@
 import {zipSync,unzipSync} from 'fflate';
-import {settingsRecord,type DesignSettings} from '../settings.js';
+import {settingsRecord,type DesignSettings} from '../contracts.js';
 import {validateDesignSettings} from './validate.js';
-import {LayoutInputError} from '../validation.js';
+import {LayoutInputError} from '../contracts.js';
 export const bundleLimits=Object.freeze({archive:20*1024*1024,total:24*1024*1024,entry:2*1024*1024,settings:128*1024,files:64,fonts:30});
 export interface BundleFont {readonly family:string;readonly style:'normal'|'italic'|'oblique';readonly weight:string;readonly unicodeRange:string;readonly path:string;readonly sha256:string;readonly bytes:number;readonly licence:string;readonly licenceSha256:string}
 export interface DesignBundle {readonly settings:DesignSettings;readonly fonts:readonly BundleFont[];readonly files:Readonly<Record<string,Uint8Array>>}

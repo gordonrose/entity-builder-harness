@@ -101,7 +101,7 @@ test('card spacing binds roles without rewriting explicit numeric recipes',()=>{
  for(const padding of ['PRIVATE_CANARY',undefined,null,10])assert.throws(()=>validateSurfaces({...p,card:{...p.card,padding}}),/^LayoutInputError: surfaces.policy$/);
 });
 import {Dialog} from '../07.components/Dialog/Dialog.js';
-import {defaultModalPolicy,modalWidths,modalPresentationStyles} from '../surfaces.js';
+import {defaultModalPolicy,modalWidths,modalPresentationStyles} from '../contracts.js';
 test('modal construction encodes instance identity and preserves backdrop/fullscreen requirements',()=>{
  const styles=modalPresentationStyles('R:1</style>',defaultModalPolicy);
  assert.ok(Object.isFrozen(styles));assert.match(styles.instance,/^[a-z0-9_-]+$/i);
@@ -116,7 +116,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
 import {ColourScope} from '../04.providers/ColourScope.js';
 import {resolveRuntimeColours,resolveComposerPreview,contrastRatio,type ColourRole,type HexColour} from '../colour/index.js';
-import {resolveScrollbarColours,resolveSurfaceColours,resolveResizeColours,resolveCursorColours,surfaceColourVariables} from '../surfaces.js';
+import {resolveScrollbarColours,resolveSurfaceColours,resolveResizeColours,resolveCursorColours,surfaceColourVariables} from '../contracts.js';
 import {ColourContext} from '../04.providers/colourContext.js';
 import {DropdownSurface} from '../05.primitives/Surface/DropdownSurface.js';
 test('dropdown surface consolidates shared appearance and slots without owning interaction semantics',()=>{
@@ -198,7 +198,7 @@ test('all surface colour offsets are closed optional integers and preserve role 
   for(const key of ['card','panel','modal'] as const){const base=cases.find(([path])=>path[0]===key)![1] as object;for(const colour of [undefined,'#123456','not-a-role'])assert.throws(()=>validateSurfaces({...defaultSurfacesPolicy,[key]:{...base,colour}}),/surfaces.policy/);}
  });
  test('runtime surface paint uses the same tone operation, adapts ink and preserves explicit instance tones',async()=>{
-  const {adjustColourTone,colourRoles,contrastRatio}=await import('../colour/index.js');const {ColourContext}=await import('../04.providers/colourContext.js');const {surfaceColourVariables}=await import('../surfaces.js');
+  const {adjustColourTone,colourRoles,contrastRatio}=await import('../colour/index.js');const {ColourContext}=await import('../04.providers/colourContext.js');const {surfaceColourVariables}=await import('../contracts.js');
   for(const hex of ['#208468','#17283A','#E9D6AF'] as HexColour[]){
    const roles=Object.fromEntries(colourRoles.map(role=>[role,role==='text.primary'?'#111111':hex])) as Record<ColourRole,HexColour>,expected=adjustColourTone(hex,-2).hex;
    const policy={...defaultSurfacesPolicy,border:{...defaultSurfacesPolicy.border,colourSteps:-2},divider:{...defaultSurfacesPolicy.divider,colourSteps:-2},card:{...defaultSurfacesPolicy.card,colour:'accent.background' as const,toneSteps:-2},modal:{...defaultModalPolicy,colour:'accent.background' as const,toneSteps:-2},resizeBar:{...defaultResizeBarPolicy,colourSteps:-2,hoverColourSteps:-2,track:'surface.page' as const,trackSteps:-2},scrollbars:{...defaultScrollbars,major:{...defaultScrollbars.major,thumb:'accent.background' as const,thumbSteps:-2,trackSteps:-2,appearance:{thickness:16,inset:3,radius:8,hover:'accent.background' as const,hoverSteps:-2}}},pageBackground:{kind:'gradient' as const,colour:'accent.background' as const,colourSteps:-2,baseColour:'surface.section' as const,baseSteps:-2,strength:16,angle:135}};

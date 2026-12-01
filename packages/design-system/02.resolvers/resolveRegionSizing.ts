@@ -1,5 +1,5 @@
 import {tokenMap,DesignConfigurationError} from "../01.tokens/schema/tokens.schema.js";
-import {validateRegionSizing,regionSizingVariables} from "../region-sizing.js";
+import {validateRegionSizing,regionSizingVariables} from "../contracts.js";
 /** Build-time only: resolve one-level semantic references before runtime validation. */
 export function resolveRegionSizing(raw:unknown,rawTokens:unknown={}){
  try{

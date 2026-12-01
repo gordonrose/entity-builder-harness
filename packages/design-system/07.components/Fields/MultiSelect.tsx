@@ -1,8 +1,9 @@
-import {menuSurfaceDefaults,surfaceTones} from '../../surfaces.js';
+import {menuSurfaceDefaults,surfaceTones} from '../../contracts.js';
 import {actionVariants} from '../../06.patterns/actions/actions.js';
 import {useContext,useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type KeyboardEvent,type RefCallback} from 'react';
 import {FieldFrame} from '../../06.patterns/fields/FieldFrame.js';
-import {attributes,options as validateOptions,Checkbox,type FieldOption} from './Fields.js';
+import {attributes,options as validateOptions,type FieldOption} from './fieldHelpers.js';
+import {Checkbox} from './Checkbox.js';
 import {useFieldAppearance} from '../../04.providers/fieldContext.js';
 import {ColourContext} from '../../04.providers/colourContext.js';
 import {useSurfacesPolicy,SurfacePaintContext} from '../../04.providers/SurfacesScope.js';
@@ -10,8 +11,8 @@ import {MenuOverlay,useMenuMobile} from '../../06.patterns/overlays/MenuOverlay.
 import {dropdownVariables,dropdownOptionColours} from '@kanbien/design-system-contracts/design/dropdown-variables';
 import {Surface} from '../../05.primitives/Surface/Surface.js';
 import {Button} from '../Actions/Actions.js';
-import {defaultDropdownSettings,dropdownOptionState} from '../../field-elements.js';
-import {LayoutInputError} from '../../validation.js';
+import {defaultDropdownSettings,dropdownOptionState} from '../../contracts.js';
+import {LayoutInputError} from '../../contracts.js';
 import {ControlSizingOverride as FieldControlSizing} from '../../04.providers/ControlSizingScope.js';
 import type {ControlSizeSelection} from '@kanbien/design-system-contracts/foundations';
 

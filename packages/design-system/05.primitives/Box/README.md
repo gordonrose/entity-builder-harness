@@ -13,7 +13,7 @@ Container (Box with a content maximum and automatic inline margins) and Section
 ordinary div attributes except raw style/alignment, plus the shared LayoutProps.
 Section does not automatically create a heading or accessible region name.
 
-[layout-primitives.ts](../../layout-primitives.ts) implements LayoutProps,
+[layout-primitives.ts](../../contracts/src/design/layout-primitives.ts) implements LayoutProps,
 LayoutLength, LayoutColumns and the policy. It re-exports spacing steps and
 the breakpoint/Responsive types from the focused modules described below. It owns
 layoutPropNames, the default policy,
@@ -81,7 +81,7 @@ The scale is0,1,2,3,4,6,8,12,16,24 multiples of the scaled spacing unit.
 ### Spacing roles instead of repeated step choices
 
 A product can ask for a content gap without deciding its distance at every call.
-[spacing.ts](../../spacing.ts) defines five roles: surfaceInset (default step5),
+[spacing.ts](../../contracts/src/design/spacing.ts) defines five roles: surfaceInset (default step5),
 contentGap (4), sectionGap (7), captionGap (2) and controlGap (3).
 spacingRoleDefinitions supplies their labels/defaults; spacingRoles supplies the
 closed names. SpaceValue is a step or role; SpacingRoles is the optional partial
@@ -117,7 +117,7 @@ variables. spacingRoleVariables implements those slots; spacingRoleVariable
 returns the stable CSS variable name. spacingValueCSS('contentGap') returns
 var(--ds-spacing-content-gap,var(--ds-space-4,1rem)).
 The existing stylesheet generator applies role aliases at each breakpoint.
-[layout-breakpoints.ts](../../layout-breakpoints.ts) owns the extracted map and
+[layout-breakpoints.ts](../../contracts/src/design/layout-breakpoints.ts) owns the extracted map and
 Responsive/LayoutBreakpoint types; layout-primitives.ts and the public barrel
 re-export them without changing their values. Explicit nested policies reset
 all role slots rather than inheriting an ancestor's later breakpoint overrides.

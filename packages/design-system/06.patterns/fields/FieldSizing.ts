@@ -1,7 +1,7 @@
-import {textAreaMeasurementRecipe} from '../../field-elements.js';
+import {textAreaMeasurementRecipe} from '../../contracts.js';
 import {measuredPixels} from '@kanbien/design-system-contracts/foundations';
 import {createContext,useContext,useLayoutEffect,useRef,type RefObject} from 'react';
-import type {FieldPolicy} from '../../fields.js';
+import type {FieldPolicy} from '../../contracts.js';
 import {useControlSizing} from '../../04.providers/ControlSizingScope.js';
 
 /** Layout owners explicitly register their own nodes; controls never discover them. */
