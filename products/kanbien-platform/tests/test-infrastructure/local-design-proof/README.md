@@ -72,8 +72,9 @@ or choose other ports. `--help` prints the supported arguments without startup.
 
 ## Keep the preview running without a terminal
 
-The optional `kanbien-design-preview.service` runs the same `npm run design:local`
-under WSL's systemd manager, as your normal OS account. It is a system service so
+The optional `kanbien-design-preview.service` runs `npm run design:local:dev`
+(live mode: screen changes appear without a restart) from its own checkout of
+`main`, under WSL's systemd manager, as your normal OS account. It is a system service so
 it can wait for the PostgreSQL cluster service before startup; the app itself
 does not run as root. It uses the permanent database configuration above, not
 the temporary fixture. Closing this chat or terminal does not own its lifetime.
@@ -113,7 +114,17 @@ errors remain failed for inspection instead of automatically retrying potentiall
 uncertain migrations. `systemctl start` after fixing a failure is explicit.
 This is automatic boot startup, not an application-crash retry policy.
 
-The unit's working directory initially points to the recorded chat worktree.
+To bring the preview up to date with `main`, update its checkout and rebuild the
+shared packages; the open page refreshes itself:
+
+```bash
+git fetch && git checkout --detach origin/main
+npm ci && npm run build --workspace @kanbien/design-system && npm run design:catalogue:build
+```
+
+Restart the service only when the API/server code itself changes.
+
+The unit's working directory is `/home/owner/projects/.chat-worktrees/design-preview-main`.
 Before moving or deleting it, stop the service, explicitly update/review that
 path, reload systemd and restart. Do not run the foreground launcher at the same
 time: both use strict ports. Verify the page and authoring JSON after startup;
