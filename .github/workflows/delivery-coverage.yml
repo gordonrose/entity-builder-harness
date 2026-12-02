@@ -44,6 +44,7 @@ jobs:
             platform:adapter:aws:security:dynamodb-rate-limiter:check \
             platform:adapter:aws:persistence:dynamodb:check \
             platform:adapter:aws:persistence:postgresql:check \
+            platform:adapter:aws:persistence:postgresql:integration \
             app:platform-smoke:check \
             app:entity-smoke:check \
             product:kanbien-platform:check \
