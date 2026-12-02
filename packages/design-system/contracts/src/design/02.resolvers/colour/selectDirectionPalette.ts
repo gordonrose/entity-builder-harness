@@ -15,16 +15,16 @@ export function selectDirectionPaletteForTheme(rawSelection:unknown,rawPolicy:un
  const routing=validateDirectionColourPolicy(rawRouting);
  if(routing.direction!==policy.direction||routing.strategy!==policy.strategy||routing.defaultFamily!==policy.defaultFamily||
   routing.palettes.some(f=>!policy.palettes.some(p=>p.id===f.id&&p.primaryAnchors.length===f.primaryAnchors.length))||
-  (routing.schema==="kanbien.colour-policy/v4"&&(policy.schema!=="kanbien.colour-policy/v4"||routing.compositions.some(c=>!policy.compositions.some(p=>p.family===c.family&&p.request===c.request&&p.palette.id===c.palette.id)))))throw new ColourInputError();
+  routing.compositions.some(c=>!policy.compositions.some(p=>p.family===c.family&&p.request===c.request&&p.palette.id===c.palette.id)))throw new ColourInputError();
  const grey=seed.c<meaningfulColourChroma;
  const candidates=routing.palettes.flatMap(family=>family.primaryAnchors.map(primary=>({family,primary,distance:hueDistance(seed.h,toOklch(primary).h)})));
  const lexical=(a:string,b:string)=>a<b?-1:a>b?1:0;
  candidates.sort((a,b)=>a.distance-b.distance||lexical(a.family.id,b.family.id)||lexical(a.primary,b.primary));
  const chosen=grey?{family:routing.palettes.find(f=>f.id===routing.defaultFamily)!,primary:routing.palettes.find(f=>f.id===routing.defaultFamily)!.primaryAnchors[0]!}:candidates[0]!;
  const anchorFamily=policy.palettes.find(f=>f.id===chosen.family.id)!;
- const routedComposition=!grey&&routing.schema==="kanbien.colour-policy/v4"?[...routing.compositions].filter(c=>c.family===anchorFamily.id)
+ const routedComposition=!grey?[...routing.compositions].filter(c=>c.family===anchorFamily.id)
   .sort((a,b)=>hueDistance(seed.h,toOklch(a.request).h)-hueDistance(seed.h,toOklch(b.request).h)||lexical(a.palette.id,b.palette.id))[0]!:null;
- const composition=routedComposition&&policy.schema==="kanbien.colour-policy/v4"?policy.compositions.find(c=>c.palette.id===routedComposition.palette.id)!:null;
+ const composition=routedComposition?policy.compositions.find(c=>c.palette.id===routedComposition.palette.id)!:null;
  const family=composition?.palette??anchorFamily,primary=composition?.palette.primaryAnchors[0]??anchorFamily.primaryAnchors[chosen.family.primaryAnchors.indexOf(chosen.primary)]!,primaryHue=toOklch(primary).h;
  const nearest=(choices:readonly HexColour[],preference:HexColour|null)=>[...choices].sort((a,b)=>{
   const h=toOklch(preference??choices[0]!).h;return hueDistance(h,toOklch(a).h)-hueDistance(h,toOklch(b).h)||lexical(a,b);

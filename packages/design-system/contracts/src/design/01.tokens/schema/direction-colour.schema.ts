@@ -1,5 +1,5 @@
 import {ColourInputError,colourRecord,hexColour} from "./colour.schema.js";
-import {colourStrategies,directionColourStrategies,type ColourStrategy,type DirectionColourStrategy} from "./colour-strategies.js";
+import {directionColourStrategies,type DirectionColourStrategy} from "./colour-strategies.js";
 export {directionColourStrategies,type DirectionColourStrategy} from "./colour-strategies.js";
 import type {HexColour} from "../colour-roles.js";
 import {contrastRatio,toOklch} from "../../02.resolvers/colour/convertColour.js";
@@ -18,16 +18,12 @@ export interface DirectionPalette {
  readonly neutral:HexColour;readonly surfaces:{readonly page:HexColour;readonly section:HexColour;readonly raised:HexColour;readonly banner:HexColour};
  readonly lightness:readonly number[];readonly maximumChroma:number;readonly highlightChroma:number;readonly shadowChroma:number;
 }
-export interface LegacyDirectionColourPolicy {
- readonly schema:"kanbien.colour-policy/v3";readonly direction:string;readonly strategy:ColourStrategy;
- readonly defaultFamily:string;readonly palettes:readonly DirectionPalette[];
-}
 export interface DirectionComposition {readonly family:string;readonly request:HexColour;readonly palette:DirectionPalette}
 export interface CompositionColourPolicy {
  readonly schema:"kanbien.colour-policy/v4";readonly direction:string;readonly strategy:DirectionColourStrategy;
  readonly defaultFamily:string;readonly palettes:readonly DirectionPalette[];readonly compositions:readonly DirectionComposition[];
 }
-export type DirectionColourPolicy=LegacyDirectionColourPolicy|CompositionColourPolicy;
+export type DirectionColourPolicy=CompositionColourPolicy;
 export const hueDistance=(a:number,b:number)=>Math.min(Math.abs(a-b)%360,360-Math.abs(a-b)%360);
 export function colourId(raw:unknown):string {
  if(typeof raw!=="string"||raw.length>80||!/^[a-z][a-z0-9-]*$/.test(raw))throw new ColourInputError();return raw;
@@ -55,14 +51,12 @@ export function validateDirectionPalette(raw:unknown):DirectionPalette {
   lightness:[...p.lightness],maximumChroma:p.maximumChroma as number,highlightChroma:p.highlightChroma as number,shadowChroma:p.shadowChroma as number};
 }
 export function validateDirectionColourPolicy(raw:unknown):DirectionColourPolicy {
- const composition=typeof raw==="object"&&raw!==null&&"schema"in raw&&raw.schema==="kanbien.colour-policy/v4";
- const p=colourRecord(raw,["schema","direction","strategy","defaultFamily","palettes",...(composition?["compositions"]:[])]);
- if(!["kanbien.colour-policy/v3","kanbien.colour-policy/v4"].includes(String(p.schema))||!(composition?directionColourStrategies:colourStrategies).includes(p.strategy as ColourStrategy)||!Array.isArray(p.palettes)||p.palettes.length!==3)throw new ColourInputError();
+ const p=colourRecord(raw,["schema","direction","strategy","defaultFamily","palettes","compositions"]);
+ if(p.schema!=="kanbien.colour-policy/v4"||!directionColourStrategies.includes(p.strategy as DirectionColourStrategy)||!Array.isArray(p.palettes)||p.palettes.length!==3)throw new ColourInputError();
  const palettes=p.palettes.map(validateDirectionPalette),defaultFamily=colourId(p.defaultFamily),direction=colourId(p.direction);
  if(new Set(palettes.map(v=>v.id)).size!==3||!palettes.some(v=>v.id===defaultFamily)||!palettes.every(v=>v.id.startsWith(direction+"-")))throw new ColourInputError();
  const anchors=palettes.flatMap(v=>v.primaryAnchors);if(new Set(anchors).size!==anchors.length)throw new ColourInputError();
  const base={direction,strategy:p.strategy as DirectionColourStrategy,defaultFamily,palettes};
- if(!composition)return {schema:"kanbien.colour-policy/v3",...base,strategy:p.strategy as ColourStrategy};
  if(!Array.isArray(p.compositions)||p.compositions.length!==12)throw new ColourInputError();
  const compositions=p.compositions.map(raw=>{
   const c=colourRecord(raw,["family","request","palette"]),family=colourId(c.family),request=hexColour(c.request),palette=validateDirectionPalette(c.palette);
@@ -88,5 +82,5 @@ export const directionColourFieldGuide={
  lightness:"Eleven strictly descending family-owned ramp stops; chroma limits and highlight/shadow scales are bounded.",
  defaultFamily:"Registered fallback for primary chroma below.015; normal hue ties use lexical family ID then HEX order.",
  compositions:"v4: twelve approved variants. Select the nearest anchor family first, then the closest request hue within it. Variant primary hue stays within5degrees of its parent; this is a quantisation allowance, not a new hue vocabulary.",
- strategy:"v4 additionally admits near-white: all three reading surfaces must have post-HEX L>=.96 and C<=.01. Hero is unrestricted by this bound. Legacy v2/v3 retain six strategies.",
+ strategy:"Near-white requires all three reading surfaces to have post-HEX L>=.96 and C<=.01. Hero is unrestricted by this bound.",
 }as const;

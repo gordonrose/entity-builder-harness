@@ -19,7 +19,7 @@ export function isThemedPolicy(policy:ColourPolicy):policy is ThemedColourPolicy
  return "schema"in policy&&(policy.schema==="kanbien.colour-policy/v5"||policy.schema==="kanbien.colour-policy/v6");
 }
 export function isDirectionPolicy(policy:ColourPolicy):policy is DirectionColourPolicy {
- return "schema"in policy&&(policy.schema==="kanbien.colour-policy/v3"||policy.schema==="kanbien.colour-policy/v4");
+ return "schema"in policy&&policy.schema==="kanbien.colour-policy/v4";
 }
 export interface ColourSelection {
   readonly primary: HexColour;
@@ -38,7 +38,7 @@ export function validateThemedColourSelection(raw:unknown):ColourSelection {
 }
 export function validateColourPolicy(raw: unknown): ColourPolicy {
   if(typeof raw==="object"&&raw!==null&&"schema"in raw&&["kanbien.colour-policy/v5","kanbien.colour-policy/v6"].includes(String(raw.schema)))return validateThemedColourPolicy(raw);
-  if(typeof raw==="object"&&raw!==null&&"schema"in raw&&["kanbien.colour-policy/v3","kanbien.colour-policy/v4"].includes(String(raw.schema)))return validateDirectionColourPolicy(raw);
+  if(typeof raw==="object"&&raw!==null&&"schema"in raw&&raw.schema==="kanbien.colour-policy/v4")return validateDirectionColourPolicy(raw);
   const v = colourRecord(raw, ["primaryChroma", "secondaryChroma", "neutralChroma", "secondaryHueOffset", "referenceHue", "surfaceTone", "treatment"]);
   for (const [key, min, max] of [["primaryChroma", .02, .3], ["secondaryChroma", .02, .3], ["neutralChroma", 0, .04],
     ["secondaryHueOffset", -180, 180], ["referenceHue", 0, 360], ["surfaceTone", 0, 2]] as const) {

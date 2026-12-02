@@ -106,7 +106,7 @@ export function productDesignArtifacts(productDesignRoot:string) {
      for(const theme of themes.supported)resolveColours({primary:colour.primary,secondary:colour.secondary,theme},policy);
     }else if(colour.theme!=="light")return fail("colour.reference");
     colours=resolveColours({primary:colour.primary,secondary:colour.secondary,theme:colour.theme},policy);
-    runtimeColour=defineRuntimeColour({schema:v4?"kanbien.runtime-colour/v5":v3?"kanbien.runtime-colour/v4":isDirectionPolicy(colours.policy)?(colours.policy.schema==="kanbien.colour-policy/v4"?"kanbien.runtime-colour/v3":"kanbien.runtime-colour/v2"):"kanbien.runtime-colour/v1",productId:registry.productId,designId:entry.id,
+    runtimeColour=defineRuntimeColour({schema:v4?"kanbien.runtime-colour/v5":v3?"kanbien.runtime-colour/v4":isDirectionPolicy(colours.policy)?"kanbien.runtime-colour/v3":"kanbien.runtime-colour/v1",productId:registry.productId,designId:entry.id,
       recipe:recipe.id,recipeVersion:recipe.version,engineVersion:colours.engineVersion,selection:colours.selection,policy:colours.policy});
     colourMetadata={recipe:recipe.id,version:recipe.version,engineVersion:colours.engineVersion,...(v3?{themes:input.themes}:{}),...colours.selection,requested:colours.requested,resolved:colours.resolved,
       mapping:colours.mapping?{family:colours.mapping.family.id,anchorFamily:colours.mapping.anchorFamily.id,composition:colours.mapping.composition,direction:colours.mapping.direction,hueDistance:colours.mapping.hueDistance,usedGreyFallback:colours.mapping.usedGreyFallback}:null,

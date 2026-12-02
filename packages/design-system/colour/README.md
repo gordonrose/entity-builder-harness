@@ -546,7 +546,7 @@ engine: existing v4 and theme-v6 algorithms and legacy role outputs remain.
 
 For product runtime, `defineRuntimeColour` accepts schema v3 with recipe version4
 and engine `oklch-srgb-v4`, carrying only the chosen direction's three families and
-twelve compositions. Retained v3 policies require runtime v2/recipe3, not runtime v3.
+twelve compositions.
 The recipe ID must match direction--strategy; contradictory metadata rejects.
 It recursively detaches/freezes candidates without freezing caller-owned input. `ColourScope` resolves a primary
 request through those candidates and exposes requested/resolved primary and family
@@ -654,7 +654,7 @@ engine-v6. The unpublished engine-v5 theme definitions must be explicitly
 regenerated and are rejected if stale. The base recipe has not been silently upgraded. It still detaches and
 deeply freezes both variants, verifies recipe/direction/strategy and accepts only
 a supported default theme. Product-v3 compilation explicitly opts into this
-capability. Runtime v1/v2/v3 retain their old schema/engine/light-only contracts.
+capability. Runtime v1 and v3 retain their schema/engine/light-only contracts.
 
 Dark is near-black, not a primary-colour inverse page. `darkSurfaceLimits` and
 `validateDarkSurfaces`, implemented in colour-themes.schema.ts and forwarded here,

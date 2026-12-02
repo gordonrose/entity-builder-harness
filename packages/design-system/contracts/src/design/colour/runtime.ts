@@ -11,7 +11,7 @@ export function resolveRuntimeColours(definition:RuntimeColourDefinition|Runtime
  const checked=defineRuntimeColour(definition);return resolveColours({...checked.selection,primary:primary??checked.selection.primary,theme:theme??checked.selection.theme},checked.policy);
 }
 export interface RuntimeColourDefinition {
- readonly schema:"kanbien.runtime-colour/v1"|"kanbien.runtime-colour/v2"|"kanbien.runtime-colour/v3"|"kanbien.runtime-colour/v4"|"kanbien.runtime-colour/v5";readonly productId:string;readonly designId:string;
+ readonly schema:"kanbien.runtime-colour/v1"|"kanbien.runtime-colour/v3"|"kanbien.runtime-colour/v4"|"kanbien.runtime-colour/v5";readonly productId:string;readonly designId:string;
  readonly recipe:string;readonly recipeVersion:number;readonly engineVersion:typeof colourEngineVersion|typeof colourThemeEngineVersion|typeof colourDesertEngineVersion;
  readonly selection:ColourSelection;readonly policy:ColourPolicy;
 }
@@ -20,9 +20,9 @@ export function defineRuntimeColour(raw:unknown):RuntimeColourDefinition {
  const safe=(v:unknown):v is string=>typeof v==="string"&&v.length<=80&&/^[a-z][a-z0-9-]*$/.test(v);
  const policy=validateColourPolicy(value.policy);
  const base=isThemedPolicy(policy)?policy.themes.light:policy;
- const direction=isDirectionPolicy(base),composition=direction&&base.schema==="kanbien.colour-policy/v4",version=composition?4:direction?3:1;
+ const direction=isDirectionPolicy(base),version=direction?4:1;
  const desert=isThemedPolicy(policy)&&policy.schema==="kanbien.colour-policy/v6";
- const schema=desert?"kanbien.runtime-colour/v5"as const:isThemedPolicy(policy)?"kanbien.runtime-colour/v4"as const:composition?"kanbien.runtime-colour/v3"as const:direction?"kanbien.runtime-colour/v2"as const:"kanbien.runtime-colour/v1"as const;
+ const schema=desert?"kanbien.runtime-colour/v5"as const:isThemedPolicy(policy)?"kanbien.runtime-colour/v4"as const:direction?"kanbien.runtime-colour/v3"as const:"kanbien.runtime-colour/v1"as const;
  const engineVersion=desert?colourDesertEngineVersion:isThemedPolicy(policy)?colourThemeEngineVersion:colourEngineVersion;
  const selection=isThemedPolicy(policy)?validateThemedColourSelection(value.selection):validateColourSelection(value.selection);
  if(selection.theme!=="light"&&!isThemedPolicy(policy))throw new ColourInputError();
