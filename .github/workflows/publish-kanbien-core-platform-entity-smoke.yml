@@ -35,6 +35,22 @@ jobs:
 
       - name: Check the app
         run: npm run app:entity-smoke:check
+      - name: Test app startup, database access, packaging and the AWS template
+        run: |
+          build="$(mktemp -d "$RUNNER_TEMP/entity-smoke-build.XXXXXX")"
+          tests=scripts/04.deploy/lifecycle/20-build/entity-smoke-composition
+          image=scripts/04.deploy/lifecycle/40-package/build-entity-smoke-image
+          node scripts/04.deploy/lifecycle/20-build/runnable-program-contract/compile.mjs --program kanbien-entity-smoke --outDir "$build" --incremental false
+          node "$tests/dependency-boundary.mjs" "$build"
+          node "$image/prepare-runtime.mjs" --compiled-root "$build"
+          node "$image/prepare-dependencies.mjs" "$PWD" "$build/.dependencies/node_modules"
+          export NODE_PATH="$build/.dependencies/node_modules"
+          node "$tests/runtime-test.mjs" "$build"
+          node "$tests/access-control-test.mjs" "$build"
+          node "$tests/preflight-test.mjs" "$build"
+          node "$tests/database-proof-test.mjs" "$build"
+          node "$image/dependency-test.mjs"
+          python3 "$tests/template-test.py"
       - name: Build the image
         run: |
           docker build --load --platform linux/amd64 --provenance=false \
