@@ -196,9 +196,11 @@ try {
   admin("observe-migration-state", "PERSISTENCE_MIGRATION_STATE_REPLAY_PERMITTED");
   expected(docker(["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "preflight" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"]), "ENTITY_SMOKE_DATABASE_PREFLIGHT_CONFIRMED");
   expected(docker(["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"]), "ENTITY_SMOKE_MIGRATION_APPLIED");
+  // The default run applies the baseline only; later checks expect the scheduling migrations too.
+  expected(docker(["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply", PERSISTENCE_MIGRATION_PROFILE: "scheduling" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"]), "ENTITY_SMOKE_MIGRATION_APPLIED");
   const historyFacts = () => psql(database, "SELECT md5(string_agg(migration_id || checksum || tool_version || applied_at::text, ',' ORDER BY migration_id)) FROM entity_smoke.platform_migration_history");
   const originalHistory = historyFacts();
-  expected(docker(["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"]), "ENTITY_SMOKE_MIGRATION_ALREADY_APPLIED");
+  expected(docker(["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply", PERSISTENCE_MIGRATION_PROFILE: "scheduling" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"]), "ENTITY_SMOKE_MIGRATION_ALREADY_APPLIED");
   if (historyFacts() !== originalHistory) fail();
   admin("observe-migration-state"); admin("grant-runtime"); admin("observe-permissions");
   admin("preflight");
@@ -249,7 +251,7 @@ try {
   // Corrupt only the independently restored disposable fixture after its read
   // proof. Never modify the source database/history to manufacture a failure.
   psql(restored, "UPDATE entity_smoke.platform_migration_history SET checksum = repeat('0', 64)");
-  const checksumRejected = invoke("docker", ["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_POSTGRES_HOST: "postgres-restored", PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"], { allowFailure: true });
+  const checksumRejected = invoke("docker", ["run", "--rm", "--name", task, ...base, ...authentication("entity_smoke_migration"), ...environment({ PERSISTENCE_POSTGRES_HOST: "postgres-restored", PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration", ENTITY_SMOKE_MIGRATION_OPERATION: "apply", PERSISTENCE_MIGRATION_PROFILE: "scheduling" }), tag, "artifacts/kanbien-entity-smoke-migration.main.js"], { allowFailure: true });
   expectedRejection(checksumRejected, "persistence.local-rejected", { operation: "migration", field: "checksum", condition: "checksum-mismatch", effect: "unknown" });
   if (psql(restored, "SELECT bool_and(checksum = repeat('0', 64)) FROM entity_smoke.platform_migration_history").trim().split("\n").map(line => line.trim()).filter(line => line === "t").length !== 1) fail();
   if (historyFacts() !== originalHistory) fail();
