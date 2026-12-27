@@ -43,11 +43,11 @@ function startDockerFixture() {
   try {
     const started = runDocker([
       "run", "--pull", allowImagePull?'missing':'never', "--detach", "--rm", "--name", containerName,
-      "--tmpfs", "/var/lib/postgresql/data:rw,noexec,nosuid,size=256m",
+      "--tmpfs", "/var/lib/postgresql:rw,noexec,nosuid,size=256m",
       "--env-file", fixtureEnvironment,
       "--env", "POSTGRES_DB=postgres",
       "--publish", "127.0.0.1::5432",
-      "postgres:17.11-bookworm", "-c", "authentication_timeout=2s",
+      "postgres:18.6-bookworm", "-c", "authentication_timeout=2s",
     ], 60_000);
     if (started.status !== 0) throw new FixtureError("container-start-failed");
     containerStarted = true;
@@ -172,7 +172,7 @@ function dockerAvailable() {
   const result = runDocker(["version", "--format", "{{.Server.Version}}"], 5_000);
   return result.status === 0 && result.stdout.trim().length > 0;
 }
-function dockerImageAvailable(){return runDocker(['image','inspect','postgres:17.11-bookworm'],5_000).status===0;}
+function dockerImageAvailable(){return runDocker(['image','inspect','postgres:18.6-bookworm'],5_000).status===0;}
 
 function publishedDockerPort() {
   const result = runDocker(["port", containerName, "5432/tcp"], 10_000);
