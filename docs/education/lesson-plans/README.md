@@ -29,9 +29,3 @@ participant activities, and debrief guidance. The default shape is a complete
 
 Use `docs/education/teaching-notes/` for smaller reusable notes that are not
 yet complete lesson plans.
-
-## Repository courses
-
-- [Diagnostics repository walkthrough](diagnostics-repository-walkthrough/README.md):
-  a source-backed course covering every changed folder and file in the diagnostic
-  adoption project, with before/after explanations and a guided starting lesson.

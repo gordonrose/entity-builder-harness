@@ -177,7 +177,7 @@ change. I would not expect a new deployment state machine, acceptance mechanism
 or repeated repair of shared recovery rules. That is a proposed reuse standard,
 not a capability demonstrated by this first feature's success.
 
-Evidence: the [retrospective](../../../commitLogs/2026/nov/06/2026-11-06-17-07-new-chat-session/README.md)
+Evidence: the retrospective (removed; see Git history)
 explicitly records controller/test identity coupling, incident-specific recovery
 code, expensive verification and the absence of a clean unattended repeat.
 Whether a second workload can complete through the same machinery without
@@ -292,16 +292,10 @@ repo example and record the remaining question.
 
 - Primary sequence: the assistant's 34-item mistake list immediately preceding
   this request. Its numbering is preserved above.
-- Incident evidence: [deployment retrospective and accepted result](../../../commitLogs/2026/nov/06/2026-11-06-17-07-new-chat-session/README.md).
+- Incident evidence: deployment retrospective and accepted result (removed; see Git history).
 - Supporting checkpoints: `f3b6afbd` retains accepted evidence, fixture repairs
   and the retrospective; `eecf0c50` records final verification bookkeeping.
-- Education workflow: [create educational resource](../../../.agentic/education/workflows/create-educational-resource.md).
-- Shape adapted from the [lesson template](../../../.agentic/education/templates/lesson-plan.md)
-  and [structure profile](../../../.agentic/education/profiles/structure-profile.md).
-- Relevant teaching principles: [one idea at a time and concrete examples](../../../.agentic/education/references/teaching-principles.md).
 - Audience: you, reviewing this repo, with no assumed AWS or deployment expertise.
-  The [audience profile](../../../.agentic/education/profiles/audience-profile.md)
-  informs plain-language orientation, not assumptions about your personality.
 - Voice and humor: direct, accountable explanation; no jokes or imitation of your voice.
 - Adaptation: this is a private, question-led series, not a public article or an
   exam. For a technical deep dive, inspect the relevant code when that lesson is
