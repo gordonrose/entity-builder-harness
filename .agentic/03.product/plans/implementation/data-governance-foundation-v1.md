@@ -302,13 +302,13 @@ Data governance is a usable foundation only when:
 
 - `packages/core/src/security/classification.ts` — current classification
   vocabulary to be composed, not replaced.
-- `.agentic/03.product/plans/implementation/persistence-foundation-v1.md` —
+- `persistence-foundation-v1.md` (removed; see Git history) —
   persistence lifecycle/outbox foundation.
 - `.agentic/03.product/plans/implementation/storage-platform-v1.md` — object
   storage policy and S3-reference route.
-- `.agentic/03.product/plans/implementation/platform-runtime-implementation.md`
+- `platform-runtime-implementation.md` (removed; see Git history)
   — current observability data-classification/evidence-policy boundary.
 - `.agentic/03.product/plans/implementation/production-reference-target-baseline.md`
   — EU-only target and cross-boundary-denial direction.
-- `docs/04.deploy/plans/kanbien-staging-platform-foundation-convergence-v1.md`
+- `kanbien-staging-platform-foundation-convergence-v1.md` (removed; see Git history)
   — staged source-to-target execution programme and live-proof gates.

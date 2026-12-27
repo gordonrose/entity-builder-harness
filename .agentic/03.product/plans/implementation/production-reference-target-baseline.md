@@ -397,7 +397,7 @@ reference selection.
 
 The ordered delivery, test, target-source, and controlled live-evidence steps
 for this selection are defined in
-[`persistence-foundation-v1.md`](persistence-foundation-v1.md). That plan does
+persistence-foundation-v1.md (removed; see Git history). That plan does
 not expand the selection into a default entity database or authorise an AWS
 change; it makes the bounded proof implementable and auditable.
 
@@ -554,9 +554,9 @@ complete target and its inherited data services are not operationally proven.
 
 - `docs/03.product/source-material/platform/platform-runtime-enterprise-obligations-v1.md`
   supplies the existing detailed platform/runtime obligation input.
-- `.agentic/03.product/plans/implementation/platform-runtime-implementation.md`
+- `platform-runtime-implementation.md` (removed; see Git history)
   owns local platform shell, server, authentication, and readiness mechanics.
-- `.agentic/03.product/plans/implementation/product-harness-foundation.md`
+- `product-harness-foundation.md` (removed; see Git history)
   owns future product-consumption workflow and must publish only capability
   states this plan proves.
 - `.agentic/03.product/standards/identity-security-baseline.v1.md` owns the

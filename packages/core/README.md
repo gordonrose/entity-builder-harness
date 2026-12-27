@@ -217,7 +217,7 @@ The [supported-reason standard](../../.agentic/shared/standards/require-safe-dia
 requires the real operation's reason to survive; a processing-failure fallback
 is not proof of that. [Record tests](tests/diagnostics/contract/diagnostic-record-runtime.test.ts)
 and [Events tests](tests/events/unit/events-runtime.test.ts) exercise these distinct cases.
-DIAG-012's [implementation plan](../../.agentic/shared/plans/implementation/governed-diagnostic-coverage.md)
+DIAG-012's implementation plan (removed; see Git history)
 records which actual consumers have been reviewed; these helpers do not
 automatically migrate every caller.
 

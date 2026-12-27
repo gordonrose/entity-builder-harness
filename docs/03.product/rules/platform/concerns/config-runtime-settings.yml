@@ -31,4 +31,3 @@ description: >
   Requirements now live in the harness standard named above. This file has no
   authoritative rules body and is not compatible with tools expecting the former
   ruleset schema. Historical/dormant references are retained as migration debt.
-migration_plan: .agentic/03.product/plans/migration/configuration-requirements-standard.md

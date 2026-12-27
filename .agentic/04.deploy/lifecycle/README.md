@@ -65,7 +65,7 @@ foundation and accepted runtime. The recorded initial creation and A-to-B-to-A
 rehearsal are evidence; they are not standing permission to recreate resources
 or expand the dependency-free bootstrap boundary.
 
-The [implementation programme](../plans/implementation/platform-to-target-chain-control.md)
+The implementation programme (removed; see Git history)
 tracks further scope work. `core-server-persistence` has an accepted historical
 release with retained proof receipts. Its next release must use the
 candidate-and-succession route; it does not overwrite the prior evidence or

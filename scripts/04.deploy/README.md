@@ -54,7 +54,7 @@ need to repeat the whole local suite merely because it is about to use it.
 
 Use the current paths linked here. The
 [lifecycle placement standard](../../.agentic/04.deploy/standards/lifecycle-stage-ownership.md)
-and [current simplification plan](../../.agentic/shared/plans/implementation/script-library-simplification.md)
+and current simplification plan (removed; see Git history)
 own new work and migration. The [P4 source audit](../helpers/audit.md#p4-current-disposition-and-proposed-folder-manifest--2026-11-25)
 accounts for all 471 deployment source files. The approved relocation is now
 published: 76 Entity sources occupy capability subfolders within the

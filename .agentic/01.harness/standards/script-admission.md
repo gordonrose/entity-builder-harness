@@ -226,7 +226,7 @@ workflow with existing code, not a speculative new capability:
   This approved move reused existing files and headers; it did not authorise
   a new source file above 50 code lines or add a second execution system.
 
-The [programme record](../../shared/plans/implementation/script-library-simplification.md#autonomous-p6-continuation--2026-11-26)
+The programme record (removed; see Git history)
 retains the run reference and direct-consumer results. This bounded example
 does not establish the final combined candidate's integration, deployment or
 publication proof, and does not activate nightly checks.

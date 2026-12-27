@@ -24,7 +24,7 @@ used_by:
 Deferred; implementation has not started under this plan. Resume only when the
 user explicitly selects a bounded security workstream. The current diagnostics
 and observability work remains governed by the
-[diagnostic coverage plan](../../../shared/plans/implementation/governed-diagnostic-coverage.md).
+diagnostic coverage plan (removed; see Git history).
 This backlog does not expand that work into identity applications or make new
 security capabilities a prerequisite for unrelated observability improvements.
 
@@ -46,11 +46,11 @@ provisioning, credential access, cloud mutation, publication or deployment.
   owns production identity, tenant boundaries, privileged administration and
   readiness requirements. This backlog neither supersedes it nor declares the
   platform shell production-ready.
-- The [platform runtime plan](platform-runtime-implementation.md) limits current
+- The platform runtime plan (removed; see Git history) limits current
   work to the shell and dummy app. Real identity or tenant applications require
   a separately approved product slice and applicable workflow; the existing
   shell workflow is not blanket authority to build them.
-- The [tenant/resource seam plan](tenant-resource-authorization-platform-seam.md)
+- The tenant/resource seam plan (removed; see Git history)
   records implemented opt-in contracts and enforcement. Extend and test those
   seams; do not replace them or mistake context propagation for complete data
   isolation.
@@ -245,3 +245,17 @@ with `04.deploy` and `.agentic/aws/`, requiring its separate approvals.
 Completion is per approved workstream and target, with observed evidence and
 remaining debt recorded. No single catalog, token test or future-integration
 template establishes exhaustive security coverage.
+
+## First tenant-aware app
+
+Carried over from the removed tenant and resource authorization plan.
+
+The first real tenant-aware app needs a separate product plan to define:
+
+- membership and tenant-selection data ownership;
+- resource loading and not-found disclosure policy;
+- roles, groups, relationship meaning, clearance taxonomy, and residency
+  constraints;
+- list/query authorization and data-layer filtering strategy;
+- audit retention and evidence policy for sensitive decisions;
+- any shared policy-engine adapter and its deployment configuration.

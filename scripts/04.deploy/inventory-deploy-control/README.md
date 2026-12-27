@@ -75,7 +75,7 @@ Use the [source-backed audit and exact P4 proposal](../../helpers/audit.md#p4-cu
 to establish responsibility, callers, retained risks and proposed destinations.
 The approved 173-source deployment relocation and its 31 Markdown companions
 are qualified and published; the
-[programme](../../../.agentic/shared/plans/implementation/script-library-simplification.md#final-integrated-qualification-and-publication--2026-11-26)
+programme (removed; see Git history)
 records the evidence.
 The source count is unchanged. This inventory discovers the canonical paths
 from the checkout and existing declarations; it does not need a second list of

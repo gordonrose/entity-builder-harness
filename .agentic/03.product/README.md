@@ -54,16 +54,6 @@ planning and AWS mutation remain governed by `04.deploy`.
   authoritative configuration requirements, formerly held in a legacy docs ruleset.
 - [Public module structure](standards/public-module-structure.md): export-only
   public indexes, named implementation files and bounded legacy/refactoring rules.
-- [Core module architecture: config proof](plans/implementation/core-module-architecture-config-proof.md):
-  complete responsibility map, approved contract/capability layout and bounded
-  consumer-context proof, with implementation and verification evidence.
-- [Configuration ownership and loading](plans/implementation/configuration-ownership-and-loading.md):
-  planned Core/Platform/adapter responsibilities, staged reference migration and
-  evidence gates; implementation has not started.
-- Product harness foundation plan:
-  `.agentic/03.product/plans/implementation/product-harness-foundation.md`
-- Persistence foundation v1 plan:
-  `.agentic/03.product/plans/implementation/persistence-foundation-v1.md`
 - Initial identity-security baseline:
   `.agentic/03.product/standards/identity-security-baseline.v1.md`
 - [Deferred security capability work](plans/implementation/security-capabilities-follow-on.md):

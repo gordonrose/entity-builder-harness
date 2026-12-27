@@ -444,13 +444,23 @@ guessed through a generic default.
 - `packages/core/src/files/index.ts` — current minimal Core file contract.
 - `docs/03.product/rules/platform/concerns/persistence-files-storage.yml` —
   cross-cutting ownership and safety rule.
-- `.agentic/03.product/plans/implementation/persistence-foundation-v1.md` —
+- `persistence-foundation-v1.md` (removed; see Git history) —
   current transaction/outbox/lifecycle foundation.
 - `.agentic/03.product/plans/implementation/data-governance-foundation-v1.md`
   — shared handling-policy and resolution foundation.
 - `.agentic/03.product/plans/implementation/postgresql-relational-persistence-reference-v1.md`
   — additive relational-reference path; it is not a storage selection.
-- `docs/04.deploy/plans/kanbien-staging-aws-change-reliability-programme.md`
+- `kanbien-staging-aws-change-reliability-programme.md` (removed; see Git history)
   — target-specific deployment reliability direction.
-- `docs/04.deploy/plans/kanbien-staging-platform-foundation-convergence-v1.md`
+- `kanbien-staging-platform-foundation-convergence-v1.md` (removed; see Git history)
   — integrated source-to-target programme and ordered S3-reference train.
+
+## Earlier unmerged work
+
+An earlier draft of storage and data governance was never merged: commit
+`542ca170` on branch `agent/data-governance-storage-foundation`. It is not on
+this repository's GitHub. Local copies are in the older project folders
+`entity-builder-harness-001` and `entity-builder-recovery-2026-10-03/baseline`.
+Review found security problems that must be fixed before any reuse: hold and
+scan checks could be bypassed, delivery permission could be out of date,
+telemetry could leak data, and profile references were not validated.

@@ -332,7 +332,7 @@ Evidence and update history:
   the focused assertions separately reject stale current owner bindings.
   No product runtime, container, deployment or broad suite ran. Full integration
   regression remains at the stable batch boundary. See the
-  [migration plan](../../../../.agentic/03.product/plans/migration/configuration-requirements-standard.md)
+  migration plan (removed; see Git history)
   for the reference inventory, limitations and actual proof. DIAG-003 is separate.
 
 ## DIAG-003 — Govern configuration checking and prove it cannot be bypassed
@@ -547,7 +547,7 @@ Evidence and update history:
 
 
 - 2026-11-01T23:32:35+00:00 (Europe/Dublin): completed the bounded policy
-  and proof scope in [the implementation plan](../../../../.agentic/03.product/plans/implementation/configuration-checking-adoption.md).
+  and proof scope in the implementation plan (removed; see Git history).
   Configuration standard/workflow now require per-used-input treatment, a named
   checking owner/reuse decision, checked-result consumption and actual caller/
   context proof. Existing module-structure checking now rejects recognised Node
@@ -722,7 +722,7 @@ Evidence and update history:
   is claimed by this update.
 
 - 2026-11-01T23:53:44+00:00 (Europe/Dublin): completed DIAG-004 locally.
-  [Implementation inventory and proof](../../../03.product/plans/implementation/configuration-reason-selection.md)
+  Implementation inventory and proof (removed; see Git history)
   reconcile every direct/indirect consumer, including explicit no-change decisions.
   Core now exports frozen configReasonNames; ConfigIssueReason derives from its
   values. The old eight/twelve-entry exports stay fixed for compatibility.
@@ -839,7 +839,7 @@ Evidence and update history:
   neither limiter nor any harness rule was changed by this entry.
 
 - 2026-11-02T00:08:15+00:00 (Europe/Dublin): completed DIAG-005 locally.
-  [Implementation and proof](../../../03.product/plans/implementation/shared-rate-limit-configuration.md)
+  Implementation and proof (removed; see Git history)
   record the security-owned numeric predicate/report/assertion, both real callers,
   environment-conversion preservation and complete consumer inventory. Adapter
   implementation now lives in src/rate-limiter.ts; its export-only index retains
@@ -1174,7 +1174,7 @@ Evidence and update history:
   reconcile it after source review/preparation before final proof. Status is
   in-progress, not done; acceptance criteria are not blanket-checked.
   The expanded config architecture/context proof is mapped separately in
-  [its implementation plan](../../../03.product/plans/implementation/core-module-architecture-config-proof.md).
+  its implementation plan (removed; see Git history).
   Complete layout and changed response formats still require agreement. This
   update changes no runtime source, review hash, diagnostic contract or fixture.
 
@@ -1553,7 +1553,7 @@ Status: done
 2026-11-05T01:39:29+00:00 (UTC): the bounded implementation, imported-tool
 reconciliation and final local verification are complete. All 53 registered
 checks passed (32 executed and 21 reused against matching inputs in the resumed
-pass). The [consolidated review](governed-diagnostic-coverage.md#consolidated-reconciliation--2026-11-05)
+pass). The consolidated review (removed; see Git history)
 records actual consumers, proof anchors and observation limits; the
 [session verification record](../../../../commitLogs/2026/oct/27/2026-10-27-08-24-governed-diagnostic-coverage/README.md#diag-012-final-local-verification--2026-11-05)
 records exact check identities and timings. This closes reason/packet preservation
@@ -1588,7 +1588,7 @@ out and preserve original workload outcomes. DIAG-013 owns reporting delivery.
 
 The user expanded this task on 2026-11-04 to include CloudWatch, DynamoDB and
 imported-tool diagnostics. The controlling
-[preparation and implementation sequence](governed-diagnostic-coverage.md#diag-012-preparation-and-expanded-scope--2026-11-04)
+preparation and implementation sequence (removed; see Git history)
 names the file groups, imported-source census, normal-failure traces, tests,
 approval boundary and completion gates. Earlier deferral notes below remain
 historical. Implementation was subsequently authorised and is now complete within
@@ -1609,7 +1609,7 @@ injected failure into its record builder and observed undefined despite supplyin
 the known reason. This demonstrates a fault-handling weakness, not evidence that
 ordinary valid event diagnoses currently fail. Frozen/primitive error attachment
 also requires checking an independent observer path before declaring loss.
-The [audit inventory](governed-diagnostic-coverage.md#remaining-work-audit--2026-11-04)
+The audit inventory (removed; see Git history)
 records the evidence and limits. No runtime changes were authorised here.
 
 In the subsequent discussion, the user clarified that the original concern was
@@ -1886,7 +1886,7 @@ The audit also distinguishes local status from deferred collector/backend proof.
 - As a runtime maintainer, I need compatible handling by the actual users in
   Core/Platform config, SQS configuration reporting, Persistence observation,
   Runtime, Server, Workers, Health and core-server startup/task reporting.
-  The [audit consumer map](governed-diagnostic-coverage.md#connected-consumer-map-for-the-shared-corrections)
+  The audit consumer map (removed; see Git history)
   names initial paths. Inspect indirect observers and return values before
   choosing an additive status/callback interface; do not blindly replace every
   optional observer or expand retiring-target deployment work.
@@ -2186,3 +2186,21 @@ Evidence and update history:
   The current session journal and diagnostic-correction-final-verification.json
   under commitLogs/2026/nov/06/2026-11-06-17-07-new-chat-session/ retain the
   correction and local outcomes. No container, AWS mutation, commit or push.
+
+## DynamoDB configuration follow-up
+
+Carried over from the removed configuration ownership plan (item N01B).
+Not started.
+
+- [ ] Establish module-owned persistence operations and required lookup
+  guarantees; adapter-owned translation and actual index structures follow.
+- [ ] Decide index-name/format/length/existence requirements and infrastructure
+  bindings under those owners; do not define them in an entrypoint.
+- [ ] Declare reusable dependency configuration requirements and checked
+  assembly, reuse Platform loading/Core checks, and adopt it in selected
+  non-retiring composition with checked-result and failure-before-work proof.
+- [ ] Reconcile extra-property policy, legacy acceptance/order and the known
+  oversized-index `details.path` mismatch; add the corresponding index-specific
+  tests and safe diagnostics as part of that persistence change.
+- [ ] Preserve supported imports and versioned diagnostic readers; separate
+  local adapter proof from separately authorised resource/deployment proof.

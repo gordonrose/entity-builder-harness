@@ -25,7 +25,7 @@ Deferred until the diagnostics project is finished and the user selects a
 bounded follow-on slice. Recording this plan authorizes no runtime changes,
 new metrics, package builds, cloud access, deployment or notification tests.
 The current work remains governed by the
-[diagnostic coverage plan](../../../shared/plans/implementation/governed-diagnostic-coverage.md).
+diagnostic coverage plan (removed; see Git history).
 
 Metrics already exist. The walkthrough exposed implementation questions and
 assurance gaps as well as missing diagnostics; it did not demonstrate that the
