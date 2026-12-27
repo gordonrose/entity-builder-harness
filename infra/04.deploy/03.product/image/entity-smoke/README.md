@@ -48,10 +48,11 @@ a shell. Database settings and authorised task credentials are supplied at run
 time, not baked into the shared image. The bundled RDS CA certificate is public.
 
 The build command binds the committed SHA to the image revision label and
-`PLATFORM_SOURCE_COMMIT_SHA`. A local tag is not publication custody. The
+`PLATFORM_SOURCE_COMMIT_SHA`. The
 [publication workflow](../../../../../.github/workflows/publish-kanbien-core-platform-entity-smoke.yml)
-separately requires the immutable digest, vulnerability scan, SBOM and provenance
-attestations before recording a qualified custody receipt.
+builds and tests the image itself, uploads it, and fails if the vulnerability
+scan finds high or critical problems. It does not produce a custody receipt, so
+the existing deployment commands cannot deploy an image it publishes.
 
 ## Health and qualification
 
