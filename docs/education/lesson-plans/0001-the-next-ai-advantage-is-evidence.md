@@ -32,15 +32,10 @@
 - Prerequisite knowledge: basic familiarity with AI tools and current AI
   vocabulary; no coding knowledge required
 - Source material:
-  - `commitLogs/2026/jun/15/2026-06-15-21-27-i-d-like-to-update-my-harness-so-that-whenever-i-commit-some/README.md`
+  - June 2026 session log (removed; see Git history)
   - `docs/00.chat/adrs/0001-record-harness-session-decisions-before-commit.md`
 - Profiles used:
-  - `.agentic/education/profiles/audience-profile.md`
   - `.agentic/education/profiles/voice-profile.md`
-  - `.agentic/education/profiles/structure-profile.md`
-- References used:
-  - `.agentic/education/references/teaching-principles.md`
-  - `.agentic/education/references/writing-style-principles.md`
 
 ## Lesson Promise
 

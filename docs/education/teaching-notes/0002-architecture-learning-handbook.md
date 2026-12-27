@@ -11352,8 +11352,8 @@ for manual chat-by-chat coordination.
 
 ## Repository Evidence
 
-- [Current session log](../../../commitLogs/2026/sep/23/2026-09-23-14-51-let-s-expand-the-smoke-target-and-work-through-the-remainder/README.md)
-- [Storage planning session log](../../../commitLogs/2026/sep/26/2026-09-26-22-12-plan-provider-neutral-storage-platform/README.md)
+- Current session log (removed; see Git history)
+- Storage planning session log (removed; see Git history)
 - [Core package overview](../../../packages/core/README.md)
 - [Core security public entry point](../../../packages/core/src/security/index.ts)
 - [Platform contracts README](../../../platform/contracts/README.md)
@@ -11384,7 +11384,7 @@ for manual chat-by-chat coordination.
 - [Bounded persistence delivery-proof runner](../../../scripts/04.deploy/legacy/kanbien-staging/run-platform-shell-persistence-delivery-proof/README.md)
 - [Staging persistence table source](../../../infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/foundation/persistence.yml)
 - [Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md)
-- [Current persistence session log](../../../commitLogs/2026/sep/23/2026-09-23-18-13-record-worker-telemetry-evidence/README.md)
+- Current persistence session log (removed; see Git history)
 - [Smoke app mount](../../../apps/platform-smoke/src/app.mount.ts)
 - [Product harness foundation plan](../../../.agentic/03.product/plans/implementation/product-harness-foundation.md)
 - [Platform runtime implementation plan](../../../.agentic/03.product/plans/implementation/platform-runtime-implementation.md)
