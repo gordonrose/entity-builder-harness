@@ -81,8 +81,6 @@ change stored scores or generate mixed-profile pairings.
   in this folder. Use `git log -- docs/03.product/design/font-personality` to
   find earlier versions, then `git show <commit>:<path>` to read a removed file.
   Commit `1f77d2397f4bac06b3089aff35bb513e9d82d8b3` contains all 24 removed files.
-  The [removal record](../../../../commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/font-history-removal/README.md)
-  records the cleanup and checks.
 - The
   [paired-capture manifest](nine-axis-pairing-captures-2026-11-06.json) records the
   new compositions' actual requested faces, capture hashes and delivery evidence.

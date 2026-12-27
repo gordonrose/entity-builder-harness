@@ -35,7 +35,7 @@ planning and AWS mutation remain governed by `04.deploy`.
 - Product workflows: `.agentic/03.product/workflows/`
 - Product migration plans: `.agentic/03.product/plans/migration/`
 - Product implementation plans: `.agentic/03.product/plans/implementation/`
-- [Frontend performance implementation](../../commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/README.md):
+- [Frontend performance implementation](standards/frontend-performance-measurements.md):
   staged recording and comparison work; shared contracts and guidance are present,
   while measurement qualification and an accepted baseline remain pending.
 - Design governance: [workflow, layout and configuration contracts](design/README.md)

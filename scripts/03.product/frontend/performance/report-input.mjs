@@ -16,7 +16,7 @@
 //   - id: product.frontend.performance.command
 //     path: scripts/03.product/frontend/performance/report.mjs
 //   - id: product.plan.frontend-performance
-//     path: commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/README.md
+//     path: .agentic/03.product/standards/frontend-performance-measurements.md
 import { frontendPerformanceLimits } from "@kanbien/platform-contracts/frontend-performance";
 import { validateSavedFrontendPerformanceReport } from "@kanbien/platform-observability";
 

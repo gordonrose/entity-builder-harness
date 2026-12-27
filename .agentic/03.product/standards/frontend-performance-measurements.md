@@ -25,7 +25,7 @@ http://127.0.0.1:5194/. Saved designs and publications must survive the work.
 This is the single implementation plan. The user retired the separate planning
 layer, job catalogue, story/task templates and associated plan hierarchy on
 2026-11-29. Execution uses the existing product workflow and completion standard.
-Historical work and earlier proof remain in the [session log](../../README.md);
+Historical work and earlier proof remain in the session log (removed; see Git history);
 the removed documents were archived before removal. No new planning machinery.
 
 ## Existing implementation

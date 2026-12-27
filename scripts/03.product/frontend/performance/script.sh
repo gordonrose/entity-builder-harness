@@ -15,7 +15,7 @@
 #   effects: [read-only, writes-files, network]
 #   used_by:
 #   - id: product.plan.frontend-performance
-#     path: commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/README.md
+#     path: .agentic/03.product/standards/frontend-performance-measurements.md
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
