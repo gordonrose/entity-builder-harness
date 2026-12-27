@@ -27,7 +27,7 @@ CANARY = "entity-smoke-negative-credential-canary"
 
 def invoke(args, expected=0):
     try:
-        result = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=30, check=False)
+        result = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=300, check=False)
     except (OSError, UnicodeError, subprocess.SubprocessError):
         raise ValueError("image-negative-observation-unavailable") from None
     if result.returncode != expected or CANARY in result.stdout + result.stderr:

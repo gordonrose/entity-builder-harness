@@ -24,7 +24,7 @@ import time
 
 
 def invoke(args):
-    try:return subprocess.run(['docker',*args],capture_output=True,text=True,timeout=30)
+    try:return subprocess.run(['docker',*args],capture_output=True,text=True,timeout=120)
     except (OSError,UnicodeError,subprocess.SubprocessError):return None
 
 

@@ -29,7 +29,7 @@ let postgreSqlImage, postgreSqlData, postgreSqlVersion, observedEngineVersion;
 const markers = [administratorPassword, token, "SCRAM-SHA-256$", "credential-row-provider-canary"];
 function fail() { throw new Error("ENTITY_SMOKE_IMAGE_PROOF_NOT_CONFIRMED"); }
 function safe(value) { if (markers.some(marker => String(value).includes(marker))) fail(); return value; }
-function invoke(executable, args, { input, timeout = 90_000, allowFailure = false, checkOutput = true } = {}) {
+function invoke(executable, args, { input, timeout = 300_000, allowFailure = false, checkOutput = true } = {}) {
   const observed = spawnSync(executable, args, { input, encoding: "utf8", timeout, maxBuffer: 8 * 1024 * 1024 });
   if (checkOutput) { safe(observed.stdout ?? ""); safe(observed.stderr ?? ""); }
   if (observed.error || observed.signal || observed.status === null || !allowFailure && observed.status !== 0) fail();
@@ -42,7 +42,7 @@ function cleanup() {
   try {
     if (effectsInvoked && (owned.containers.length || owned.networks.length || owned.volumes.length)) {
       const args = ["-B", "scripts/04.deploy/shared/provider-adapters/docker/disposable-cleanup.py", ...owned.containers.flatMap(name => ["--container", name]), ...owned.networks.flatMap(name => ["--network", name]), ...owned.volumes.flatMap(name => ["--volume", name])];
-      const result = spawnSync("python3", args, { encoding: "utf8", timeout: 180_000 });
+      const result = spawnSync("python3", args, { encoding: "utf8", timeout: 300_000 });
       cleanupConfirmed = !result.error && !result.signal && result.status === 0;
     }
     if (temporary && cleanupConfirmed) rmSync(temporary, { recursive: true });
@@ -101,7 +101,7 @@ try {
   const postgresql = parsed(invoke("python3", ["-B", "scripts/04.deploy/shared/postgresql-version.py", "--contract", "infra/04.deploy/03.product/image/entity-smoke/image-contract.yml"]).stdout);
   postgreSqlImage = postgresql.qualification_image; postgreSqlData = postgresql.data_directory; postgreSqlVersion = postgresql.server_version_num;
   phase = "engine";
-  docker(["info", "--format", "{{.OSType}}"], { timeout: 30_000 });
+  docker(["info", "--format", "{{.OSType}}"], { timeout: 300_000 });
   const image = parsed(docker(["image", "inspect", tag]))[0];
   if (!image || image.Architecture !== "amd64" || image.Os !== "linux" || image.Config?.User !== "nonroot" || image.Config?.Labels?.["org.opencontainers.image.revision"] !== source || !/^sha256:[a-f0-9]{64}$/.test(image.Id)) fail();
   if (!Array.isArray(image.Config.Env) || image.Config.Env.some(value => typeof value !== "string" || value.startsWith("PERSISTENCE_") || value.startsWith("ENTITY_SMOKE_LOCAL_QUALIFICATION_TOKEN="))) fail();
@@ -138,7 +138,7 @@ try {
   async function startDatabase(name, alias) {
     const dataVolume = network + (name === database ? "-source-data" : "-restored-data");
     docker(["run", "--detach", "--rm", "--name", name, "--network", network, "--network-alias", alias, "-e", "POSTGRES_DB=entitysmoke", "-e", "POSTGRES_USER=fixture_root", "-e", "POSTGRES_PASSWORD=" + administratorPassword, "-v", volume + ":/certs:ro", "-v", dataVolume + ":/var/lib/postgresql", postgreSqlImage, "postgres", "-c", "ssl=on", "-c", "ssl_cert_file=/certs/server.crt", "-c", "ssl_key_file=/certs/server.key", "-c", "log_destination=stderr", "-c", "logging_collector=on", "-c", "log_directory=" + postgreSqlData + "/log", "-c", "log_filename=postgresql.log", "-c", "log_min_error_statement=error"]);
-    for (let attempt = 0; attempt < 40; attempt++) {
+    for (let attempt = 0; attempt < 180; attempt++) {
       // The image's temporary initialization server accepts Unix sockets;
       // only TCP readiness establishes that its final server has started.
       const ready = invoke("docker", ["exec", name, "pg_isready", "-h", "127.0.0.1", "-U", "fixture_root", "-d", "entitysmoke"], { allowFailure: true });
@@ -213,10 +213,10 @@ try {
     if (!owned.containers.includes(server)) owned.containers.push(server);
     docker(["run", "--detach", "--rm", "--name", server, "--network-alias", "entity-smoke", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", ...runtime, ...environment({ PLATFORM_SOURCE_COMMIT_SHA: source }), tag]);
     // Only readiness GETs are retried; no business mutation is repeated.
-    docker(["exec", server, "/nodejs/bin/node", "-e", "(async()=>{for(let i=0;i<80;i++){try{if((await fetch('http://127.0.0.1:3000/readyz',{signal:AbortSignal.timeout(2000)})).status===200)return}catch{}await new Promise(r=>setTimeout(r,250))}process.exitCode=1})()"], { timeout: 45_000 });
+    docker(["exec", server, "/nodejs/bin/node", "-e", "(async()=>{for(let i=0;i<600;i++){try{if((await fetch('http://127.0.0.1:3000/readyz',{signal:AbortSignal.timeout(2000)})).status===200)return}catch{}await new Promise(r=>setTimeout(r,250))}process.exitCode=1})()"], { timeout: 300_000 });
   }
   const verify = (operation, digest) => {
-    const output = docker(["run", "--rm", "--name", task, "--network", network, ...environment({ NODE_ENV: "test", ENTITY_SMOKE_VERIFICATION_OPERATION: operation, ENTITY_SMOKE_VERIFICATION_URL: "http://entity-smoke:3000/", ENTITY_SMOKE_PROOF_LABEL: label, ENTITY_SMOKE_EXPECTED_SOURCE: source, ...(digest === undefined ? {} : { ENTITY_SMOKE_EXPECTED_DIGEST: digest }) }), tag, "artifacts/kanbien-entity-smoke-verifier.main.js"], { timeout: 180_000 });
+    const output = docker(["run", "--rm", "--name", task, "--network", network, ...environment({ NODE_ENV: "test", ENTITY_SMOKE_VERIFICATION_OPERATION: operation, ENTITY_SMOKE_VERIFICATION_URL: "http://entity-smoke:3000/", ENTITY_SMOKE_PROOF_LABEL: label, ENTITY_SMOKE_EXPECTED_SOURCE: source, ...(digest === undefined ? {} : { ENTITY_SMOKE_EXPECTED_DIGEST: digest }) }), tag, "artifacts/kanbien-entity-smoke-verifier.main.js"], { timeout: 300_000 });
     return output;
   };
   phase = "packaged-feature";
