@@ -49,7 +49,7 @@ No match → read nothing extra.
 - Never push, force-push, rewrite history, delete branches or discard work without explicit approval.
 
 ## The old harness
-`.agentic/`, most of `scripts/`, and `commitLogs/` are a previous process harness
+`.agentic/` and most of `scripts/` are a previous process harness
 being retired. Do not follow its workflows, add to it, or use it to decide how
 to work, unless asked.
 

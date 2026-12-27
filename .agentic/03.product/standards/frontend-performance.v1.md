@@ -122,7 +122,7 @@ hide those gaps behind an average or a successful schema check.
 
 There is no accepted sample floor in this version. Capacity limits in
 `frontendPerformanceLimits` bound admitted data; they are not evidence of
-adequate sampling. [Measurement qualification](../../../commitLogs/2026/oct/31/2026-10-31-10-17-design-system-layout-plan/plans/frontend-performance/README.md#measurements-and-acceptance)
+adequate sampling. [Measurement qualification](frontend-performance-measurements.md#measurements-and-acceptance)
 remains pending: it must establish actual precision, recorder overhead and
 unchanged-code variation before agreeing a comparison policy. Qualified claims
 require its versioned contract/consumer handoff; existing v1 reports remain
