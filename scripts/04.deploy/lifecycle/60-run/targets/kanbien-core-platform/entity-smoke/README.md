@@ -36,7 +36,7 @@ binds the original source, image and retained proof. The
 [original implementation plan](../../../../../../../.agentic/04.deploy/plans/implementation/entity-smoke-core-platform.md)
 is historical context, not the current acceptance status.
 
-The later [deployment consolidation](../../../../../../../.agentic/04.deploy/plans/implementation/consolidate-core-platform-deployment-routes.md)
+The later deployment consolidation (removed; see Git history)
 is still in progress. Original acceptance does not qualify those changed
 controllers or images. Offline `acceptance-state.sh --operation validate-current`
 checks retained history and reports `current_readiness: false`; it does not query
@@ -62,7 +62,7 @@ arguments and approval requirements have not changed.
 | [image-delivery-repair/](image-delivery-repair/) | Existing bounded image-delivery repair owner and its fixture. |
 | [bindings/local-qualification/entity-smoke-proof/](bindings/local-qualification/entity-smoke-proof/) | Require package-local qualification before live operations; unchanged home. |
 
-The [approved path manifest](../../../../../../../.agentic/04.deploy/plans/migration/entity-smoke-runtime-script-topology.md#exact-path-manifest)
+The approved path manifest (removed; see Git history)
 records every old-to-new location. Old command paths are not compatibility
 entry points. Historical release records retain their original source paths;
 the current reader obtains those bytes from their recorded Git revision.
@@ -282,7 +282,7 @@ one bounded release approval. Child owners still check each exact plan and
 reconcile its original reservation. Focused controlled fixtures cover its local
 protocol; successor image qualification, live execution and the ten-minute
 delivery target remain unproved. See the existing
-[consolidation plan](../../../../../../../.agentic/04.deploy/plans/implementation/consolidate-core-platform-deployment-routes.md)
+consolidation plan (removed; see Git history)
 for remaining work, rather than treating this example as an executed release.
 
 ### When recovery inputs have changed

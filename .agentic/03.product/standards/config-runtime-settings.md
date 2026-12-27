@@ -324,7 +324,7 @@ does not claim a fresh source-guide review.
 - It includes manually verified source_refs back to the core architecture guide.
 
 The migration and its compatibility limits are recorded in the
-[migration plan](../plans/migration/configuration-requirements-standard.md).
+migration plan (removed; see Git history).
 Document presence, metadata and selected checks are not evidence that every
 runtime consumer already implements every requirement.
 

@@ -55,7 +55,7 @@ scope requirements and existing validators while preserving their stage and
 permission boundaries. Declaration success remains distinct from local
 runtime, container, CI and live proof.
 
-The [migration plan](../../../.agentic/04.deploy/plans/migration/operational-realization-authority.md)
+The migration plan (removed; see Git history)
 records reference buckets, compatibility, checks and recovery. Placement checks
 recognize explicit cross-phase authority and provider-wide standards; they do
 not relax lifecycle-specific placement. No generic validator gains a

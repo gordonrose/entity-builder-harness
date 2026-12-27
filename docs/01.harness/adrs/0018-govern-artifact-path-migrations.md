@@ -97,7 +97,7 @@ that script-layout decision rather than happen incidentally.
 On 2026-08-30, this workflow was applied to retire the legacy unnumbered
 product governance namespace in favor of `.agentic/03.product`. The migration
 used
-`.agentic/03.product/plans/migration/agentic-product-namespace.md` as the
+`agentic-product-namespace.md` (removed; see Git history) as the
 durable plan artifact, updated active routing, scripts, fixtures, bootstrap
 docs, ADR references, and generated recognition sources, and left historical
 `commitLogs/` references unchanged.

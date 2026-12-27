@@ -25,7 +25,7 @@ list of things you should have known or supervised.
 
 ## Progress
 
-The [21 November verification, diagnostics and timeout audit](../../04.deploy/plans/verification-diagnostics-timeout-audit.md)
+The 21 November verification, diagnostics and timeout audit (removed; see Git history)
 adds source-backed incidents and proposed corrections. It does not advance the
 user-led lesson review statuses below.
 

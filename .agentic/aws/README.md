@@ -62,7 +62,7 @@ execution plan. Until then the current requirements remain effective.
 That conditional route governs the named slice instead of the replacement
 qualification prerequisite below; it does not resume other feature work.
 
-- [Engineering and deployment completeness](plans/implementation/local-to-proven-deployment-reliability.md)
+- Engineering and deployment completeness (removed; see Git history)
   defines the systemic harness and code refactor: independent executable
   discovery, provider-neutral completion rules, exact-artifact qualification,
   recoverable execution and adoption across every existing supported path

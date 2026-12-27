@@ -82,10 +82,10 @@ for the test runners themselves live in `test-infrastructure/unit/`.
 Runtime suffixes identify execution mode, not test type. A public import alone
 does not make a case a contract test. Create only groups with actual cases.
 
-The [coordinated migration plan](../plans/migration/product-test-layout.md)
+The coordinated migration plan (removed; see Git history)
 maps the remaining 166 original paths across 21 owners. The earlier
-[time](../plans/migration/core-shared-time-tests.md) and
-[UUID](../plans/migration/core-shared-uuid-tests.md) plans retain their pilot
+time (removed; see Git history) and
+UUID (removed; see Git history) plans retain their pilot
 evidence. Each existing runner discovers source runtime tests recursively and
 maps them to compiled output. It rejects missing output and zero cases,
 propagates child failures, and excludes stale compiled-only/type-only fixtures.
@@ -94,7 +94,7 @@ fixture is test-only infrastructure, not a production testing framework.
 
 ## Migration and verification
 
-The [migration plan](../plans/migration/owner-specific-test-requirements.md)
+The migration plan (removed; see Git history)
 records the exact source sections, retained legacy pointers and compatibility
 choices. The original layer files continue to own their other architecture
 rules; the extracted testing bodies live only here.
@@ -110,7 +110,7 @@ bash scripts/01.harness/check-rule-test-taxonomy.sh --self-test
 This checks taxonomy structure, vocabulary, evidence wording and its rejection
 fixtures. It does not execute product tests or prove assertion quality. The
 checker remains dormant in ordinary verification, as recorded in the
-[diagnostics closeout](../../shared/plans/implementation/governed-diagnostic-coverage.md).
+diagnostics closeout (removed; see Git history).
 That requirement extraction changed no npm command or runner. The subsequent
 layout migrations update test locations, compiler discovery, runner discovery
 and their existing command/reference consumers; command identities remain.

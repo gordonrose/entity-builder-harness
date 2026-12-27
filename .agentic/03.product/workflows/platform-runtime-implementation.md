@@ -83,14 +83,13 @@ execution remain governed by `.agentic/aws/` workflows.
 
 Before editing runtime code:
 
-1. Read `.agentic/03.product/plans/implementation/platform-runtime-implementation.md`.
-2. Read ADR 0025 (`docs/03.product/adrs/0025-place-composed-runtime-contexts-in-platform-contracts.md`), ADR 0026 (`docs/03.product/adrs/0026-use-app-mount-as-platform-integration-boundary.md`), ADR 0027 (`docs/03.product/adrs/0027-use-provider-type-service-adapter-layout.md`), and ADR 0028 (`docs/04.deploy/adrs/0028-use-client-environment-deployment-target-profiles.md`).
-3. Read the applicable configuration standard linked above. Other legacy
+1. Read ADR 0025 (`docs/03.product/adrs/0025-place-composed-runtime-contexts-in-platform-contracts.md`), ADR 0026 (`docs/03.product/adrs/0026-use-app-mount-as-platform-integration-boundary.md`), ADR 0027 (`docs/03.product/adrs/0027-use-provider-type-service-adapter-layout.md`), and ADR 0028 (`docs/04.deploy/adrs/0028-use-client-environment-deployment-target-profiles.md`).
+2. Read the applicable configuration standard linked above. Other legacy
    platform, shared, and deployment requirements currently remain under
    `docs/03.product/rules/`, `docs/06.shared/rules/`, and
    `docs/04.deploy/rules/`.
-4. State the implementation milestone and bounded file scope.
-5. Stop if the slice requires AWS mutation, production DNS, secrets, account
+3. State the implementation milestone and bounded file scope.
+4. Stop if the slice requires AWS mutation, production DNS, secrets, account
    configuration, or real product app behavior.
 
 ## Boundary Rules

@@ -19,7 +19,7 @@ used_by:
 
 The authoritative standard is [owned by 04.deploy](../../04.deploy/standards/operational-realization-gate.md).
 This retained path defines no additional requirements. The
-[migration plan](../../04.deploy/plans/migration/operational-realization-authority.md)
+migration plan (removed; see Git history)
 records compatibility and validation.
 
 ## Bounded PostgreSQL Stage 6 Applicability

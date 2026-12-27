@@ -33,9 +33,6 @@ specialized layer. Chat lifecycle ownership belongs in `.agentic/00.chat/`.
 
 - `verify-diagnostic-coverage.md` - review diagnostic responsibilities and require
   code-owned contracts and selected proof for coding changes.
-- `../plans/implementation/governed-diagnostic-coverage.md` - implementation and
-  compatibility evidence for the initial adoption project.
-
 - `change-shared-process.md` - change cross-layer git, commit, merge, handoff,
   deployment, release, or context-preservation process.
 - `capability-resolution-workflow.md` - propose or resolve capabilities before

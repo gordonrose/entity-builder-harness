@@ -745,7 +745,7 @@ though this bounded authority exists.
 
 ## Bounded PostgreSQL Stage 6 Applicability
 
-The [Kanbien/staging PostgreSQL restart plan](../plans/implementation/postgresql-stage6-restart-2026-10-03.md)
+The Kanbien/staging PostgreSQL restart plan (removed; see Git history)
 provides an operation-scoped alternative only after the user explicitly adopts
 this applicability change and approves its concrete execution plan. Saving a
 draft or applying this instruction change alone grants no execution authority.

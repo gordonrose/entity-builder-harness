@@ -130,8 +130,8 @@ uses the result correctly.
 extra-property policy and index-specific configuration changes. Additional
 properties keep their legacy checking/copying behaviour; this is not a promise
 to turn every malformed extra into a structured failure. The known oversized-
-index error-path mismatch also remains. These are recorded under N01B in the
-[configuration plan](../../../../../.agentic/03.product/plans/implementation/configuration-ownership-and-loading.md#n01b-persistence-handoff--deferred-not-lost)
+index error-path mismatch also remains. These are recorded in the
+[diagnostics backlog](../../../../../.agentic/shared/plans/implementation/diagnostics-backlog.md#dynamodb-configuration-follow-up)
 for the later persistence slice, not silently fixed here. No indexes or resources
 are created by these checks.
 

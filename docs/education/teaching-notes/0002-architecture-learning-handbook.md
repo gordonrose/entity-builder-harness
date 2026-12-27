@@ -5288,7 +5288,7 @@ process does not remove the operating decision.
 ### Plan record
 
 The target capability inventory and the explicit current gaps have been added
-to the [Platform Runtime Implementation Plan](../../../.agentic/03.product/plans/implementation/platform-runtime-implementation.md).
+to the Platform Runtime Implementation Plan (removed; see Git history).
 This is a clarification of ownership and future readiness work; it does not
 pretend that unselected observability, shared-rate-limit, queue, secret, or
 audit providers now exist.
@@ -5385,7 +5385,7 @@ the relationship between an individual invoice and the Benelux region.
 
 ### Plan record
 
-The [Platform Runtime Implementation Plan](../../../.agentic/03.product/plans/implementation/platform-runtime-implementation.md)
+The Platform Runtime Implementation Plan (removed; see Git history)
 now explicitly separates the Cognito adapter from target operational readiness.
 It assigns the latter to target profile, deployment readiness, infrastructure,
 and runbook work rather than expanding the adapter into an identity-management
@@ -6040,7 +6040,7 @@ first question answerable: “Can our platform foundation deploy and run safely?
 
 ### Plan record
 
-The [Platform Runtime Implementation Plan](../../../.agentic/03.product/plans/implementation/platform-runtime-implementation.md)
+The Platform Runtime Implementation Plan (removed; see Git history)
 and [Production Reference Target Baseline](../../../.agentic/03.product/plans/implementation/production-reference-target-baseline.md)
 now explicitly hold this boundary.
 
@@ -9099,7 +9099,7 @@ transport used by a relay after that obligation exists.
 
 Planning triage: the implementation order, ownership boundaries, and future
 DynamoDB/SQS smoke proof are recorded in
-[`persistence-foundation-v1.md`](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+persistence-foundation-v1.md (removed; see Git history).
 This teaching chunk adds no new policy beyond that plan; it records the local
 implementation and its explicit limits.
 
@@ -9174,7 +9174,7 @@ recognise that the work is the same obligation.
 
 Planning triage: the relay's current local scope and the remaining worker and
 transport composition are recorded in
-[`persistence-foundation-v1.md`](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+persistence-foundation-v1.md (removed; see Git history).
 This lesson adds no new plan; it records the completed provider-neutral relay
 slice and its explicit non-goals.
 
@@ -9317,7 +9317,7 @@ attempt at the same work.
 
 Planning triage: the worker composition, release-for-retry state, and remaining
 adapter/operational-profile work are recorded in
-[`persistence-foundation-v1.md`](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+persistence-foundation-v1.md (removed; see Git history).
 This lesson records the completed local composition; it does not create a new
 plan or claim an AWS deployment.
 
@@ -9384,7 +9384,7 @@ Why is a due-index query not enough by itself to let a relay publish an outbox
 entry?
 
 Planning triage: this is Phase 3a of the existing
-[Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+Persistence Foundation v1 plan (removed; see Git history).
 The plan records that the smoke item's own transaction participant remains a
 Phase 4 requirement; no new plan is needed.
 
@@ -9459,7 +9459,7 @@ provide the transaction coordination rule without inventing that product
 meaning.
 
 Planning triage: this completes the semantic request portion of Phase 4 in the
-[Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+Persistence Foundation v1 plan (removed; see Git history).
 The physical three-record transaction is explicitly still pending; no AWS
 resource or target configuration has changed.
 
@@ -9617,7 +9617,7 @@ own product schemas; putting it in the app would make the app dependent on
 DynamoDB.
 
 Planning triage: this completes Phase 4b of the
-[Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+Persistence Foundation v1 plan (removed; see Git history).
 The next governed slice is Phase 5 target resource/configuration planning;
 no AWS resource changed.
 
@@ -9694,7 +9694,7 @@ lineage records. The index makes “what is ready now?” a deliberate, bounded
 query while the conditional lease remains the final authority against races.
 
 Planning triage: this completes Phase 5a of the
-[Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+Persistence Foundation v1 plan (removed; see Git history).
 The next slice is component composition and narrowly justified IAM; Phase 5b
 now composes the server acceptance component, but no AWS resource changed.
 
@@ -9777,7 +9777,7 @@ yet placed the message on SQS and the worker has not yet performed or recorded
 the later work.
 
 Planning triage: this completes the source-composed server half of Phase 4/5
-in the [Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md).
+in the Persistence Foundation v1 plan (removed; see Git history).
 The target proof, Cognito write scope, relay, worker completion, and all AWS
 changes remain pending.
 
@@ -10493,7 +10493,7 @@ line: we have proved the *permission*, but not yet the transaction. The next
 step is one new acceptance request; only a successful atomic commit can create
 the outbox work that a relay may publish.
 
-Planning triage: the [Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md)
+Planning triage: the Persistence Foundation v1 plan (removed; see Git history)
 owns the staged proof sequence; the staging target profile and infrastructure
 gate own the exact runner policy. The probe was deployed through a reviewed
 immutable-image service rollout and then returned `204` in 95 milliseconds.
@@ -11335,7 +11335,7 @@ not replay a consumed test label, broaden IAM, guess a missing setting, or use
 an administrator result as proof for a deployment role. A later approved run
 starts with fresh reconciliation rather than relying on chat memory.
 
-The [platform-foundation convergence programme](../../../docs/04.deploy/plans/kanbien-staging-platform-foundation-convergence-v1.md)
+The platform-foundation convergence programme (removed; see Git history)
 now coordinates the data-governance, PostgreSQL, scheduler/time, storage, and
 observability dependency train. It explicitly distinguishes a harmless S3
 reference from feature-ready handling of real personal or medical documents.
@@ -11372,7 +11372,7 @@ for manual chat-by-chat coordination.
 - [Core file-storage contract](../../../packages/core/src/files/index.ts)
 - [Storage Platform v1 plan](../../../.agentic/03.product/plans/implementation/storage-platform-v1.md)
 - [Data Governance Foundation v1 plan](../../../.agentic/03.product/plans/implementation/data-governance-foundation-v1.md)
-- [Platform foundation convergence programme](../../../docs/04.deploy/plans/kanbien-staging-platform-foundation-convergence-v1.md)
+- Platform foundation convergence programme (removed; see Git history)
 - [Platform persistence source guide](../../../platform/persistence/README.md)
 - [Platform persistence public barrel](../../../platform/persistence/src/index.ts)
 - [AWS DynamoDB persistence adapter](../../../platform/adapters/aws/persistence/dynamodb/README.md)
@@ -11383,11 +11383,11 @@ for manual chat-by-chat coordination.
 - [Kanbien task lease-owner helper](../../../infra/04.deploy/03.product/entrypoints/kanbien-platform-task-lease-owner.ts)
 - [Bounded persistence delivery-proof runner](../../../scripts/04.deploy/legacy/kanbien-staging/run-platform-shell-persistence-delivery-proof/README.md)
 - [Staging persistence table source](../../../infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/foundation/persistence.yml)
-- [Persistence Foundation v1 plan](../../../.agentic/03.product/plans/implementation/persistence-foundation-v1.md)
+- Persistence Foundation v1 plan (removed; see Git history)
 - Current persistence session log (removed; see Git history)
 - [Smoke app mount](../../../apps/platform-smoke/src/app.mount.ts)
-- [Product harness foundation plan](../../../.agentic/03.product/plans/implementation/product-harness-foundation.md)
-- [Platform runtime implementation plan](../../../.agentic/03.product/plans/implementation/platform-runtime-implementation.md)
+- Product harness foundation plan (removed; see Git history)
+- Platform runtime implementation plan (removed; see Git history)
 - [Core-module authoring rule pack](../../../docs/03.product/rule-packs/core/add-core-module.yml)
 
 ## Continuation Protocol

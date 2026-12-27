@@ -51,7 +51,7 @@ provider translation, target infrastructure, and product-owned data meaning.
 | Specifies how a future product can use product-owned schemas and repositories safely. | Supply a generic CRUD/repository framework or a schema generator. |
 | Makes backup/restore and tenant-isolation evidence explicit before product data. | Reuse the legacy-site RDS instance, its credentials, or its availability as evidence for this target. |
 
-The completed [Persistence Foundation v1](persistence-foundation-v1.md) remains
+The completed Persistence Foundation v1 (removed; see Git history) remains
 the source of truth for the provider-neutral concepts and the bounded
 DynamoDB/SQS proof. This plan is an additive sibling, not a rewrite.
 
@@ -591,8 +591,8 @@ same bounded scope, then state its exact operational limits.
 #### Stage 6 restart prerequisite
 
 Stage 6 remains paused until current source/target facts and the concrete
-operation plan are reviewed and separately approved. The [bounded PostgreSQL
-restart plan](../../../aws/plans/implementation/postgresql-stage6-restart-2026-10-03.md)
+operation plan are reviewed and separately approved. The bounded PostgreSQL
+restart plan (removed; see Git history)
 may govern this slice only after explicit adoption of the [bounded applicability
 clause](../../../aws/standards/operational-realization-applicability.md#bounded-postgresql-stage-6-applicability)
 and approval of that execution plan. Otherwise the original full-route
@@ -757,11 +757,11 @@ This plan is complete only when all of the following are true:
 
 ## Related artifacts
 
-- [Persistence Foundation v1](persistence-foundation-v1.md) — reusable
+- Persistence Foundation v1 (removed; see Git history) — reusable
   provider-neutral persistence foundation and completed DynamoDB/SQS reference.
 - [Production Reference Target Baseline](production-reference-target-baseline.md)
   — capability maturity and the boundary between smoke proof and product data.
-- [Platform Runtime Implementation Plan](platform-runtime-implementation.md)
+- Platform Runtime Implementation Plan (removed; see Git history)
   — enduring ownership boundaries and target-composition rules.
 - `docs/03.product/rules/platform/concerns/persistence-files-storage.yml` —
   persistence/files/storage ownership rules.
