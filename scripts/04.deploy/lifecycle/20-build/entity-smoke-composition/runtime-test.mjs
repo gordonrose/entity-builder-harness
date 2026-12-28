@@ -46,6 +46,10 @@ const environment = { NODE_ENV: "test", PLATFORM_DEPLOYMENT_EXPOSURE: "private",
   PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE: "arn:aws:rds-db:eu-west-1:123456789012:dbuser:db-fixture/entity_smoke_runtime",
   PERSISTENCE_POSTGRES_CA_PATH: "/app/assets/rds-eu-west-1-bundle.crt", ENTITY_SMOKE_LOCAL_QUALIFICATION_TOKEN: "entity-smoke-disposable-fixture" };
 const valid = config.entitySmokeDatabaseSettings(environment, "runtime", () => certificate);
+const migration = config.entitySmokeDatabaseSettings({ ...environment, PERSISTENCE_MIGRATION_DATABASE_USERNAME: "entity_smoke_migration",
+  PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE: environment.PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE.replace(/[^/]+$/, "entity_smoke_migration") }, "migration", () => certificate);
+assert.equal(valid.ok && valid.value.configuration.connectionTimeoutMs, 5000);
+assert.equal(migration.ok && migration.value.configuration.connectionTimeoutMs, 30000);
 assert.equal(valid.ok, true); assert.equal(await valid.value.credentials.authenticationToken(), "entity-smoke-disposable-fixture");
 for (const [key, value, code, detail] of [
   ["PERSISTENCE_POSTGRES_SCHEMA", "platform", "entity-smoke-target.configuration-invalid", { field: "schema", reason: "mismatch", effect: "not-started" }],

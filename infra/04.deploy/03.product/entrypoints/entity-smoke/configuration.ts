@@ -40,7 +40,8 @@ export function entitySmokeDatabaseSettings(env: NodeJS.ProcessEnv, purpose: Ent
   if (purpose === "runtime" && env["PLATFORM_DEPLOYMENT_EXPOSURE"] !== "private") return err(entitySmokeConfigurationError("exposure", "mismatch"));
   const parsed = loadPlatformConfiguration({ requirements: postgreSqlPersistenceRequirements, bindings,
     source: recordConfigSource(env), assemble: values => assemblePostgreSqlPersistenceConfiguration(values, {
-      maximumPoolSize: purpose === "runtime" ? 4 : 1, connectionTimeoutMs: 5000, idleTimeoutMs: 10000,
+      // The first login after the database starts can take longer than 5 seconds.
+      maximumPoolSize: purpose === "runtime" ? 4 : 1, connectionTimeoutMs: purpose === "runtime" ? 5000 : 30000, idleTimeoutMs: 10000,
       statementTimeoutMs: purpose === "runtime" ? 5000 : 240000,
       tls: { mode: "verify-full", certificateAuthoritySource: "injected" },
     }) });
