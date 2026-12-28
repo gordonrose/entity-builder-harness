@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {Box,FieldsScope,FieldGrid,FieldBox,SimpleSelect,NavigationSurface,ApplicationShell,DesignProvider,defineDesignRegistry,useDesignRegistry,scrollablePageShell,defaultScrollShellLayout,Heading,Text,defaultNavigationSurfaces,useDesignSettings,type NavigationSurfaceProfile} from '@kanbien/design-system';
+import {Box,FieldGrid,FieldBox,SimpleSelect,NavigationSurface,ApplicationShell,DesignProvider,defineDesignRegistry,useDesignRegistry,scrollablePageShell,defaultScrollShellLayout,Heading,Text,defaultNavigationSurfaces,useDesignSettings,type NavigationSurfaceProfile} from '@kanbien/design-system';
 
 /** Read-only published consumer; absent page layouts use the declared shared example default. */
 export function NavigationSurfaceConsumer(){
@@ -10,7 +10,7 @@ export function NavigationSurfaceConsumer(){
  const bar=<Box paddingInline="surfaceInset"><NavigationSurface profile={profile} label="Published navigation surface"><Text>Published design · navigation surface</Text></NavigationSurface></Box>;
  return <Box padding="surfaceInset"><Heading level={2}>Published navigation surface</Heading>
   <Text>{saved?'This example consumes navigation settings from the selected published document.':'This published document has no navigation settings yet. This example uses shared defaults; publish navigation settings and select that version to consume them here.'}</Text>
-  <FieldsScope><FieldGrid><FieldBox kind="select"><SimpleSelect label="Inspect published navigation surface" value={profile} options={[{value:'primary',label:'Primary'},{value:'bottom',label:'Bottom'}]} onValueChange={value=>setProfile(value as NavigationSurfaceProfile)}/></FieldBox></FieldGrid></FieldsScope>
+  <FieldGrid><FieldBox kind="select"><SimpleSelect label="Inspect published navigation surface" value={profile} options={[{value:'primary',label:'Primary'},{value:'bottom',label:'Bottom'}]} onValueChange={value=>setProfile(value as NavigationSurfaceProfile)}/></FieldBox></FieldGrid>
   {!savedShell&&<Text variant="helper">This publication has no scrollable-page layout. The example uses the shared layout default until that layout is saved and published.</Text>}
   <DesignProvider registry={scoped}><Box blockSize="100dvh"><ApplicationShell shell={scrollablePageShell} slots={{main:{label:'Published navigation scrolling example',content:<>
    {policy.layout.edge==='top'&&policy.layout.movement==='pinned'&&bar}
