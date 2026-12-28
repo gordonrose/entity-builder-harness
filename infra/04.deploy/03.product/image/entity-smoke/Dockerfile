@@ -16,7 +16,7 @@
 #   - id: infra.04-deploy.entity-smoke.image.contract
 #     path: infra/04.deploy/03.product/image/entity-smoke/image-contract.yml
 ARG BUILD_NODE_IMAGE=node:22-bookworm-slim
-ARG RUNTIME_NODE_IMAGE=gcr.io/distroless/nodejs22-debian12@sha256:afa48e2ae1100924bfb069244f4ef70c0f9c061654c669da6b7faa7881c1ec7f
+ARG RUNTIME_NODE_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533
 FROM ${BUILD_NODE_IMAGE} AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

@@ -62,8 +62,27 @@ def runnable_digest(provider, repository, image_digest):
     elif kind not in IMAGE_TYPES:raise ScanFailure('ecr-manifest-type-unsupported')
     return digest
 
-def scan_complete(provider, repository, digest):
-    """Observe once: False is pending/absent, invalid or rejected evidence throws."""
+def high_findings(provider, repository, digest, expected):
+    """Name every high finding. Anything missing or unclear is rejected."""
+    names=[];token=None
+    while True:
+        page=provider('ecr','describe-image-scan-findings',repositoryName=repository,imageId={'imageDigest':digest},maxResults=1000,**({'nextToken':token} if token else {}))
+        findings=page.get('imageScanFindings') if isinstance(page,dict) else None
+        rows=findings.get('findings') if isinstance(findings,dict) else None
+        if not isinstance(rows,list) or not all(isinstance(row,dict) and isinstance(row.get('name'),str) for row in rows):raise ScanFailure('ecr-scan-findings-invalid')
+        names+=[row['name'] for row in rows if row.get('severity')=='HIGH']
+        following=page.get('nextToken')
+        if not following:break
+        if following==token:raise ScanFailure('ecr-scan-findings-invalid')
+        token=following
+    if len(names)!=expected:raise ScanFailure('ecr-scan-findings-invalid')
+    return set(names)
+
+def scan_complete(provider, repository, digest, allowed=()):
+    """Observe once: False is pending/absent, invalid or rejected evidence throws.
+
+    allowed names individual high findings to accept. Critical ones never are.
+    """
     report=provider('ecr','describe-image-scan-findings',repositoryName=repository,imageId={'imageDigest':digest},maxResults=1)
     if report is None:return False
     if not isinstance(report,dict) or report.get('repositoryName')!=repository or not isinstance(report.get('imageId'),dict) or report['imageId'].get('imageDigest')!=digest:raise ScanFailure('ecr-scan-identity-mismatch')
@@ -72,7 +91,8 @@ def scan_complete(provider, repository, digest):
     if status!='COMPLETE':raise ScanFailure('ecr-scan-not-complete')
     findings=report.get('imageScanFindings');counts=findings.get('findingSeverityCounts') if isinstance(findings,dict) else None
     if not isinstance(counts,dict) or any(type(value) is not int or value<0 for value in counts.values()):raise ScanFailure('ecr-scan-findings-invalid')
-    if counts.get('CRITICAL',0) or counts.get('HIGH',0):raise ScanFailure('ecr-scan-blocked-severity')
+    if counts.get('CRITICAL',0):raise ScanFailure('ecr-scan-blocked-severity')
+    if counts.get('HIGH',0) and (not allowed or not high_findings(provider,repository,digest,counts['HIGH'])<=set(allowed)):raise ScanFailure('ecr-scan-blocked-severity')
     return True
 
 def check_image(provider, repository, image_digest):
@@ -85,14 +105,14 @@ def scan(args):
     """Publication owns bounded polling and the existing proof representation."""
     digest=runnable_digest(aws,args.repository,args.image_digest)
     for attempt in range(args.attempts):
-        if scan_complete(aws,args.repository,digest):
-            return {'schema':'deploy/package-scan-proof/v1','provider':'aws-ecr','repository':args.repository,'image_digest':args.image_digest,'scan_digest':digest,'status':'COMPLETE','critical':0,'high':0,'verdict':'passed','checked_at':datetime.now(timezone.utc).isoformat()}
+        if scan_complete(aws,args.repository,digest,args.allow_high):
+            return {'schema':'deploy/package-scan-proof/v1','provider':'aws-ecr','repository':args.repository,'image_digest':args.image_digest,'scan_digest':digest,'status':'COMPLETE','critical':0,'high':'none-beyond-allowed' if args.allow_high else 0,**({'allowed_high':sorted(args.allow_high)} if args.allow_high else {}),'verdict':'passed','checked_at':datetime.now(timezone.utc).isoformat()}
         if attempt+1<args.attempts:time.sleep(args.poll_seconds)
     raise ScanFailure('ecr-scan-pending-timeout')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--repository',required=True);parser.add_argument('--image-digest',required=True);parser.add_argument('--report',type=Path,required=True);parser.add_argument('--attempts',type=int,default=30);parser.add_argument('--poll-seconds',type=float,default=10);args=parser.parse_args()
-    if not re.fullmatch(r'[a-z0-9][a-z0-9._/-]{1,255}',args.repository) or not DIGEST.fullmatch(args.image_digest) or not 1<=args.attempts<=30 or not 0<=args.poll_seconds<=10:raise ScanFailure('ecr-scan-arguments-invalid')
+    parser=argparse.ArgumentParser();parser.add_argument('--repository',required=True);parser.add_argument('--image-digest',required=True);parser.add_argument('--report',type=Path,required=True);parser.add_argument('--allow-high',action='append',default=[],metavar='CVE');parser.add_argument('--attempts',type=int,default=30);parser.add_argument('--poll-seconds',type=float,default=10);args=parser.parse_args()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9._/-]{1,255}',args.repository) or not DIGEST.fullmatch(args.image_digest) or not all(re.fullmatch(r'CVE-[0-9]{4}-[0-9]{4,}',name) for name in args.allow_high) or not 1<=args.attempts<=30 or not 0<=args.poll_seconds<=10:raise ScanFailure('ecr-scan-arguments-invalid')
     proof=scan(args)
     with args.report.open('x') as handle:json.dump(proof,handle,sort_keys=True);handle.write('\n')
     if os.environ.get('GITHUB_OUTPUT'):
