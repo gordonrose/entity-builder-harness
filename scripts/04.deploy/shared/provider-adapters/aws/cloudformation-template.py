@@ -16,8 +16,6 @@
 #   used_by:
 #   - id: deploy.command.kanbien-core-platform.execute-runtime-change-set
 #     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/deploy-candidate/deploy.py
-#   - id: deploy.adapter.platform-shell-release-control
-#     path: scripts/04.deploy/legacy/kanbien-staging/reconcile-platform-shell-staging/release_control.py
 """AWS syntax normalization only; deployment qualification remains target-owned."""
 import json
 import yaml

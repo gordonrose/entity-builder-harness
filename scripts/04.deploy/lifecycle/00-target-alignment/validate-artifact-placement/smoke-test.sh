@@ -59,14 +59,8 @@ expect_fail lifecycle-capability scripts/04.deploy/lifecycle/20-build/capabiliti
 expect_pass target-operation-script scripts/04.deploy/lifecycle/60-run/targets/example/server/task-execution/implementation/task-runner.py
 expect_pass target-operation-script scripts/04.deploy/lifecycle/60-run/targets/example/server/task-execution/tests/task-runner-test.py
 expect_pass target-operation-script scripts/04.deploy/lifecycle/60-run/targets/example/server/recovery-and-replacement/restore/restore-route.py
-expect_pass retained-deploy-script scripts/04.deploy/legacy/kanbien-staging/assess-platform-shell-service-drift/drift_test.py
-expect_pass retained-deploy-script scripts/04.deploy/legacy/rag-rulebook/verify-rag-rulebook-deploy-readiness/script.sh
-expect_pass retained-deploy-script scripts/04.deploy/legacy/kanbien-staging/shared/provider-adapters/aws/cognito-provisioning.py
 expect_fail target-operation-script scripts/04.deploy/lifecycle/60-run/targets/example/server/task-runner.py
 expect_fail target-operation-script scripts/04.deploy/lifecycle/60-run/targets/example/server/task-execution/implementation/utils/task-runner.py
-expect_fail retained-deploy-script scripts/04.deploy/legacy/verify/script.sh
-expect_fail retained-deploy-script scripts/04.deploy/legacy/example/../current/script.sh
-expect_fail retained-deploy-script scripts/04.deploy/lifecycle/60-run/targets/example/server/task-execution/commands/script.sh
 expect_fail lifecycle-capability scripts/04.deploy/legacy/example/build/source-qualification/implementation.py
 
 expect_pass cross-phase-standard .agentic/04.deploy/standards/operational-realization-gate.md

@@ -32,44 +32,6 @@ ROOT=Path(__file__).resolve().parents[5]
 HELPER=ROOT/'scripts/04.deploy/lifecycle/40-package/package-custody-receipt/qualification.py'
 
 class QualificationTests(unittest.TestCase):
-    def test_shell_later_container_and_node_boundaries(self):
-        fake=r'''import json,os,sys
-from pathlib import Path
-name=Path(sys.argv[0]).name;args=sys.argv[1:];stage=name
-state_path=Path(os.environ['FIXTURE_COUNTS']);state=json.loads(state_path.read_text()) if state_path.exists() else {}
-def ordinal(key):
- state[key]=state.get(key,0)+1;state_path.write_text(json.dumps(state));return state[key]
-if name=='git':print(os.environ['FIXTURE_ROOT']);sys.exit()
-if name=='node':stage='http-'+str(ordinal('http'))
-if name=='python3':
- if any(x.endswith('relational-package-test.py') for x in args):stage='relational'
- else:os.execv(os.environ['REAL_PYTHON'],[os.environ['REAL_PYTHON'],*args])
-if name=='docker':
- if args[:2]==['container','inspect']:print('Error response from daemon: No such container: '+args[-1],file=sys.stderr);sys.exit(1)
- if args[0]=='info':stage='info'
- elif args[0]=='run':
-  if any('entrypoints/kanbien-platform-postgresql-' in x for x in args):print('{"outcome":"failed"}');sys.exit(1)
-  stage='server-'+str(ordinal('server'))
- elif args[0]=='exec':stage='receiver' if '--detach' in args else 'probe'
- elif args[:2]==['image','inspect']:stage='image-observation'
-with open(os.environ['FIXTURE_CALLS'],'a') as stream:stream.write(stage+'\n')
-if stage==os.environ['FAIL_STAGE']:print('credential-canary-value',file=sys.stderr);sys.exit(59 if name=='node' else 67 if name=='python3' else 41)
-if stage=='image-observation':print('sha256:'+'a'*64)
-'''
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);calls=root/'calls';counts=root/'counts'
-            for name in ['git','docker','node','python3']:
-                binary=root/name;binary.write_text('#!'+sys.executable+'\n'+fake);binary.chmod(0o755)
-            env={**os.environ,'PATH':str(root)+os.pathsep+os.environ['PATH'],'DOCKER_CONFIG':str(root/'docker-config'),'REAL_PYTHON':sys.executable,'FIXTURE_ROOT':str(ROOT),'FIXTURE_CALLS':str(calls),'FIXTURE_COUNTS':str(counts)}
-            for stage,status,code in [('',0,None),('server-1',41,'CONTAINER_START_FAILED'),('http-1',59,'HTTP_OBSERVATION_FAILED'),('server-2',41,'CONTAINER_START_FAILED'),('receiver',41,'METRIC_RECEIVER_START_FAILED'),('http-2',59,'HTTP_OBSERVATION_FAILED'),('relational',67,'RELATIONAL_PACKAGE_FAILED')]:
-                calls.write_text('');counts.unlink(missing_ok=True)
-                result=subprocess.run(['/bin/bash',str(ROOT/'scripts/04.deploy/legacy/kanbien-staging/smoke-test-platform-shell-image/script.sh'),'--image','sha256:'+'a'*64],cwd=ROOT,env={**env,'FAIL_STAGE':stage},capture_output=True,text=True,timeout=15)
-                self.assertEqual(result.returncode,status,(stage,result.stdout,result.stderr));self.assertNotIn('credential-canary-value',result.stdout+result.stderr)
-                if code:self.assertIn('DIAGNOSTIC_CODE=SHELL_QUALIFICATION_'+code,result.stderr);self.assertIn('LIFECYCLE_STAGE=package',result.stderr)
-                seen=calls.read_text().splitlines()
-                if stage:self.assertEqual(seen[-1],stage)
-                else:self.assertIn('Platform shell image smoke test passed.',result.stdout)
-
     def test_persistence_and_retained_later_boundary_matrix(self):
         fake=r'''import json,os,sys
 from pathlib import Path
@@ -141,10 +103,10 @@ if name=='docker' and args[0]=='run':
                     if stage:self.assertIn(stage,seen);self.assertEqual(seen[-1],stage)
                     else:self.assertIn('compatibility qualification passed.' if prefix=='RETAINED_QUALIFICATION' else 'package smoke test passed.',result.stdout)
 
-    def test_build_and_shell_smoke_children_are_bounded_and_fail_stop(self):
+    def test_build_children_are_bounded_and_fail_stop(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);binary=root/'bin';binary.mkdir();calls=root/'calls'
-            for relative in ['scripts/04.deploy/shared/safe-command-diagnostics.sh','scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh','scripts/04.deploy/shared/provider-adapters/docker/disposable-cleanup.py','infra/04.deploy/03.product/image/Dockerfile.dockerignore']:
+            for relative in ['scripts/04.deploy/shared/safe-command-diagnostics.sh','scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh','scripts/04.deploy/shared/provider-adapters/docker/disposable-cleanup.py']:
                 local=root/relative;local.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,local)
             commands={
                 'git':'#!/bin/sh\nif [ "$2" = HEAD ]; then printf "%040d\\n" 0; else printf "%s\\n" "$FIXTURE_ROOT"; fi\n',
@@ -161,7 +123,6 @@ if [ "$1" = build ]; then printf "credential-canary-value\\n" >&2; exit "$BUILD_
             for owner,prefix,rejected in [
                 ('lifecycle/40-package/build-core-server-image','CORE_IMAGE',[('scripts/04.deploy/validate-container-boundaries/script.sh',23,'CONTAINER_BOUNDARY_FAILED'),('scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh',23,'PROGRAM_CONTRACT_FAILED'),('scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/script.sh',23,'DEPENDENCY_BOUNDARY_FAILED'),('scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/build.sh',23,'COMPILATION_FAILED'),('scripts/04.deploy/lifecycle/40-package/build-core-server-image/prepare-runtime.mjs',43,'RUNTIME_PREPARATION_FAILED')]),
                 ('lifecycle/40-package/build-core-server-persistence-image','PERSISTENCE_IMAGE',[('scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh',23,'PROGRAM_CONTRACT_FAILED')]),
-                ('legacy/kanbien-staging/build-platform-shell-image','SHELL_IMAGE',[('scripts/04.deploy/validate-container-boundaries/script.sh',23,'CONTAINER_BOUNDARY_FAILED')]),
             ]:
                 for failed,status,code in [*rejected,('',47,'BUILD_FAILED'),('',0,None)]:
                     calls.write_text('')
@@ -171,14 +132,6 @@ if [ "$1" = build ]; then printf "credential-canary-value\\n" >&2; exit "$BUILD_
                     if code:self.assertIn('DIAGNOSTIC_CODE='+prefix+'_'+code,result.stderr);self.assertIn('LIFECYCLE_STAGE=package',result.stderr)
                     if failed:self.assertEqual(seen.count(failed),1);self.assertNotIn('docker:build',seen);self.assertEqual(seen[-1],failed)
                     else:self.assertEqual(seen.count('docker:build'),1)
-            # Actual smoke wrapper: the builder is a controlled failed child;
-            # the existing cleanup remains separate and must preserve status23.
-            cleanup=root/'scripts/04.deploy/shared/provider-adapters/docker/disposable-cleanup.py'
-            cleanup.write_text('')  # python3 substitute records but does not execute it.
-            calls.write_text('')
-            result=subprocess.run(['/bin/bash',str(ROOT/'scripts/04.deploy/legacy/kanbien-staging/smoke-test-platform-shell-image/script.sh')],cwd=root,env={**env,'FAIL_COMMAND':'scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/script.sh','BUILD_EXIT':'0'},capture_output=True,text=True)
-            self.assertEqual(result.returncode,23,result.stdout+result.stderr);self.assertIn('DIAGNOSTIC_CODE=SHELL_QUALIFICATION_BUILD_FAILED',result.stderr);self.assertNotIn('credential-canary-value',result.stdout+result.stderr)
-            self.assertEqual(calls.read_text().splitlines().count('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/script.sh'),1)
 
     def test_capture_native_faults_and_arguments_are_bounded(self):
         capture=ROOT/'scripts/04.deploy/lifecycle/40-package/package-custody-receipt/capture.py'
@@ -360,53 +313,6 @@ sys.exit(0)
                     report=run(yaml.safe_dump(broken,sort_keys=False),1)
                     self.assertTrue(any('qualification-route-invalid' in x['code'] for x in report['findings']),report)
 
-    def test_shell_workflow_and_durable_custody_cli(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);binary=root/'bin';binary.mkdir()
-            git=binary/'git';git.write_text('#!/bin/sh\nprintf "%s\\n" "$FIXTURE_ROOT"\n');git.chmod(0o755)
-            paths=['.github/workflows/deploy-platform-shell-staging.yml','infra/04.deploy/03.product/targets/kanbien/staging/target-profile.yml','infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/service.yml','scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/script.sh','scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-deployment-workflow/qualify-image.sh','scripts/04.deploy/lifecycle/40-package/package-custody-receipt/workflow_guard.py']
-            for relative in paths:
-                destination=root/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,destination)
-            workflow_path=root/paths[0];original=workflow_path.read_text();workflow=yaml.safe_load(original)
-            def run(value,expected):
-                workflow_path.write_text(value)
-                result=subprocess.run(['bash',str(ROOT/'scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-deployment-workflow/script.sh')],cwd=root,env={**os.environ,'PATH':str(binary)+os.pathsep+os.environ['PATH'],'FIXTURE_ROOT':str(root)},capture_output=True,text=True)
-                self.assertEqual(result.returncode,expected,result.stdout+result.stderr)
-            run(original,0)
-            qualifier=root/'scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-deployment-workflow/qualify-image.sh';qualifier_original=qualifier.read_text()
-            smoke=next(line for line in qualifier_original.splitlines() if line.startswith('bash scripts/'))
-            for mutated in [qualifier_original.replace(smoke,smoke+' || true'),qualifier_original.replace(smoke,'if false; then '+smoke+'; fi'),qualifier_original.replace(smoke,''),qualifier_original.replace(smoke+'\n','')+'\n'+smoke,qualifier_original.replace('set -euo pipefail','set +e')]:
-                qualifier.write_text(mutated);run(original,1)
-            qualifier.write_text(qualifier_original)
-            for mutation in ['omitted','conditional','suppressed','reordered','substituted','custody-omitted','custody-outcome-forged','upload-overwrite','scan-omitted','scan-suppressed','scan-substituted','sbom-conditional','attestation-conditional','published-identity-suppressed']:
-                broken=copy.deepcopy(workflow);steps=broken['jobs']['build-image']['steps'];qualify=next(item for item in steps if item.get('name')=='Qualify exact platform shell image')
-                if mutation=='omitted':steps.remove(qualify)
-                elif mutation=='conditional':qualify['if']='false'
-                elif mutation=='suppressed':qualify['continue-on-error']=True
-                elif mutation=='reordered':steps.remove(qualify);steps.append(qualify)
-                elif mutation=='substituted':qualify['run']='echo bypass'
-                elif mutation=='custody-omitted':steps.remove(next(item for item in steps if item.get('name')=='Capture durable package custody receipt'))
-                elif mutation=='custody-outcome-forged':next(item for item in steps if item.get('name')=='Capture durable package custody receipt')['env']['QUALIFICATION_OUTCOME']='success'
-                elif mutation=='upload-overwrite':next(item for item in steps if item.get('name')=='Retain immutable package custody evidence')['with']['overwrite']=True
-                elif mutation=='scan-omitted':steps.remove(next(item for item in steps if item.get('name')=='Read ECR scan finding counts'))
-                elif mutation=='scan-suppressed':next(item for item in steps if item.get('name')=='Read ECR scan finding counts')['run']+=' || true'
-                elif mutation=='scan-substituted':next(item for item in steps if item.get('name')=='Read ECR scan finding counts')['run']='echo passed'
-                elif mutation=='sbom-conditional':next(item for item in steps if item.get('name')=='Generate image SBOM')['if']='false'
-                elif mutation=='attestation-conditional':next(item for item in steps if item.get('name')=='Attest image provenance')['if']='false'
-                else:next(item for item in steps if item.get('name')=='Verify published target-platform image')['run']+='\nset +e'
-                run(yaml.safe_dump(broken,sort_keys=False),1)
-            emitter=ROOT/'scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-deployment-workflow/emit-custody.py'
-            sbom=root/'sbom.json';sbom.write_text('{"spdxVersion":"SPDX-2.3"}')
-            receipt=root/'custody.json';keys=['SOURCE_CHECKS_OUTCOME','QUALIFICATION_OUTCOME','CREDENTIALS_OUTCOME','REGISTRY_LOGIN_OUTCOME','PUBLISHED_IMAGE_OUTCOME','SCAN_OUTCOME','SBOM_OUTCOME','PROVENANCE_OUTCOME','SBOM_ATTESTATION_OUTCOME']
-            environment={**os.environ,**{key:'success' for key in keys},'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'456','PUBLISHED_DIGEST':'sha256:'+'b'*64,'SBOM_PATH':str(sbom)}
-            for key in keys:
-                failed=subprocess.run(['python3','-B',str(emitter),'--output',str(receipt)],env={**environment,key:'skipped'},capture_output=True,text=True)
-                self.assertEqual(failed.returncode,1,failed.stdout+failed.stderr);self.assertFalse(receipt.exists())
-            accepted=subprocess.run(['python3','-B',str(emitter),'--output',str(receipt)],env=environment,capture_output=True,text=True);self.assertEqual(accepted.returncode,0,accepted.stdout+accepted.stderr)
-            checked=subprocess.run(['python3','-B',str(ROOT/'scripts/04.deploy/lifecycle/40-package/package-custody-receipt/validate.py'),'--receipt',str(receipt),'--expected-target','kanbien-staging','--expected-candidate','platform-shell','--expected-package-contract','kanbien-staging-platform-shell','--expected-program','platform-shell','--json'],capture_output=True,text=True)
-            self.assertEqual(checked.returncode,0,checked.stdout+checked.stderr);proof=json.loads(receipt.read_text());self.assertEqual(proof['receipt_reference'],'github-actions-run:456');self.assertEqual(proof['source_revision'],'a'*40)
-            original_receipt=receipt.read_bytes();duplicate=subprocess.run(['python3','-B',str(emitter),'--output',str(receipt)],env=environment,capture_output=True,text=True);self.assertEqual(duplicate.returncode,1);self.assertEqual(receipt.read_bytes(),original_receipt)
-
     def test_common_capture_requires_real_outcomes_and_immutable_valid_schema(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);sbom=root/'sbom.json';sbom.write_text('{"spdxVersion":"SPDX-2.3"}');receipt=root/'receipt.json'
@@ -417,26 +323,6 @@ sys.exit(0)
                 result=subprocess.run(argv,env={**environment,key:'skipped'},capture_output=True,text=True);self.assertEqual(result.returncode,1,result.stdout);self.assertFalse(receipt.exists())
             result=subprocess.run(argv,env=environment,capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stdout+result.stderr);original=receipt.read_bytes()
             duplicate=subprocess.run(argv,env=environment,capture_output=True,text=True);self.assertEqual(duplicate.returncode,1);self.assertEqual(receipt.read_bytes(),original)
-
-    def test_shell_actual_qualification_resume_and_failure_boundary(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);binary=root/'bin';binary.mkdir();docker=binary/'docker'
-            docker.write_text('#!/bin/sh\nif [ "$1" = image ]; then printf "sha256:'+'a'*64+'\\n"; fi\n');docker.chmod(0o755)
-            smoke=root/'scripts/04.deploy/legacy/kanbien-staging/smoke-test-platform-shell-image/script.sh';smoke.parent.mkdir(parents=True);smoke.write_text('#!/bin/sh\ntouch "$SMOKE_MARKER"\nexit "$SMOKE_RESULT"\n')
-            capture=root/'scripts/04.deploy/lifecycle/40-package/package-custody-receipt/qualification.py';capture.parent.mkdir(parents=True);shutil.copy2(HELPER,capture)
-            for relative in ['infra/04.deploy/03.product/image/Dockerfile','infra/04.deploy/03.product/targets/kanbien/staging/target-profile.yml','scripts/04.deploy/legacy/kanbien-staging/smoke-test-platform-shell-image/relational-package-test.py','infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/service.yml']:
-                destination=root/relative;destination.parent.mkdir(parents=True,exist_ok=True);destination.write_text('synthetic input')
-            adapter='scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py'
-            (root/adapter).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/adapter,root/adapter)
-            (root/'infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/service.yml').write_text('Resources: {Worker: {Type: "AWS::ECS::TaskDefinition", Properties: {ContainerDefinitions: [{Name: worker, Command: [node, worker.js]}]}}}')
-            for existing in ['true','false']:
-                for status in [23,0]:
-                    output=root/(existing+'-'+str(status));output.mkdir();marker=output/'smoke-called';github=output/'github-output'
-                    environment={**os.environ,'PATH':str(binary)+os.pathsep+os.environ['PATH'],'EXISTING_IMAGE':existing,'EXISTING_DIGEST':'sha256:'+'b'*64,'ECR_URI':'fixture.example/repository','CANDIDATE_IMAGE':'fixture:tag','RUNNER_TEMP':str(output),'GITHUB_OUTPUT':str(github),'SMOKE_MARKER':str(marker),'SMOKE_RESULT':str(status)}
-                    result=subprocess.run(['/bin/bash',str(ROOT/'scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-deployment-workflow/qualify-image.sh')],cwd=root,env=environment,capture_output=True,text=True)
-                    self.assertEqual(result.returncode,status,result.stdout+result.stderr);self.assertTrue(marker.exists())
-                    if status:self.assertFalse((output/'qualified-image.json').exists());self.assertFalse(github.exists())
-                    else:self.assertEqual(json.loads((output/'qualified-image.json').read_text())['image_id'],'sha256:'+'a'*64);self.assertIn('image_id=sha256:',github.read_text())
 
     def test_configuration_projection_reuses_permissions_and_invalidates_runtime_cli(self):
         adapter='scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py'
@@ -468,7 +354,7 @@ sys.exit(0)
     def test_missing_engine_is_unavailable_not_passed_cli(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);binary=root/'docker';binary.write_text('#!/bin/sh\nexit 1\n');binary.chmod(0o755)
-            for owner in ['lifecycle/40-package/build-core-server-image','lifecycle/40-package/smoke-test-core-server-image','legacy/kanbien-staging/smoke-test-platform-shell-image']:
+            for owner in ['lifecycle/40-package/build-core-server-image','lifecycle/40-package/smoke-test-core-server-image']:
                 result=subprocess.run(['bash',str(ROOT/'scripts/04.deploy'/owner/'script.sh'),'--allow-skip-without-engine'],cwd=ROOT,env={**os.environ,'PATH':str(root)+os.pathsep+os.environ['PATH']},capture_output=True,text=True,timeout=180)
                 self.assertEqual(result.returncode,77,result.stdout+result.stderr)
                 self.assertIn('SKIP:',result.stdout)

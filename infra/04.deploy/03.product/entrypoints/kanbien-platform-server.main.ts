@@ -16,8 +16,8 @@
 //     class: internal
 //     targets: []
 //   used_by:
-//   - id: infra.04-deploy.03-product.image.dockerfile
-//     path: infra/04.deploy/03.product/image/Dockerfile
+//   - id: platform.server.image-build
+//     path: platform/server/tsconfig.image.json
 
 import {
   createKanbienPlatformApps,

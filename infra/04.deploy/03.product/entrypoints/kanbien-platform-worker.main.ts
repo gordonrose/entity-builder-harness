@@ -18,8 +18,8 @@
 //     targets:
 //     - kanbien/staging
 //   used_by:
-//   - id: infra.04-deploy.03-product.targets.kanbien.staging.cloudformation.service
-//     path: infra/04.deploy/03.product/targets/kanbien/staging/cloudformation/service.yml
+//   - id: platform.server.image-build
+//     path: platform/server/tsconfig.image.json
 
 import { // Compose only the product's public app list and manifest.
   kanbienPlatformApps, // Mount the public Kanbien Platform app composition.
