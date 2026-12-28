@@ -30,7 +30,7 @@ BASE = "scripts/04.deploy/lifecycle/40-package/"
 PREPARERS = {
     "core-server": BASE + "build-core-server-image/prepare-runtime.mjs",
     "core-server-persistence": BASE + "build-core-server-persistence-image/prepare-runtime.mjs",
-    "platform-shell": "scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/prepare-runtime.mjs",
+    "platform-shell": "scripts/04.deploy/lifecycle/20-build/platform-server-runtime/prepare-runtime.mjs",
 }
 CANARY = "PRIVATE_PREPARATION_PATH_CANARY"
 spec = importlib.util.spec_from_file_location("payload_checker", ROOT / BASE / "build-core-server-image/verify-payload.py")

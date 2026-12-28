@@ -105,8 +105,6 @@ class DiscoveryTests(unittest.TestCase):
         for path, identity in [
             ('scripts/repo/diagnostic-coverage/verify.sh', 'diagnostic-runtime-contracts'),
             ('scripts/repo/check-selection/smoke-test.sh', 'check-selection-regression'),
-            ('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', 'shell-package-source'),
-            ('scripts/04.deploy/legacy/kanbien-staging/verify-platform-shell-infrastructure/script.sh', 'shell-infrastructure'),
         ]:
             for failure in [0, 7]:
                 code, calls = self.verification_fixture(path, [], fail=failure)
@@ -150,10 +148,6 @@ class DiscoveryTests(unittest.TestCase):
         for unit, command in [('entity-smoke', 'app:entity-smoke:check'), ('server', 'platform:server:check'), ('product', 'product:kanbien-platform:check'), ('cloudwatch', 'platform:adapter:aws:observability:cloudwatch:check'), ('ecs-fargate', 'platform:adapter:aws:runtime:ecs-fargate:check'), ('dynamodb-persistence', 'platform:adapter:aws:persistence:dynamodb:check'), ('sqs-queue', 'platform:adapter:aws:queue:sqs:check')]:
             self.assertEqual(self.verification_fixture(path, ['--unit', unit]), (0, ['npm --ignore-scripts run ' + command]))
             self.assertEqual(self.verification_fixture(path, ['--unit', unit], fail=7), (7, ['npm --ignore-scripts run ' + command]))
-        self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', ['--payload-only']),
-                         (0, ['npm --ignore-scripts run platform:server:image-runtime-check']))
-        self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', ['--payload-only'], fail=7),
-                         (7, ['npm --ignore-scripts run platform:server:image-runtime-check']))
         code, calls = self.verification_fixture(path, ['--unit', 'base'], fail=7)
         self.assertEqual(code, 7)
         self.assertEqual(len(calls), 1)
@@ -161,10 +155,6 @@ class DiscoveryTests(unittest.TestCase):
     def test_verification_units_reject_invalid_arguments_without_work(self):
         for arguments in [['--unit'], ['--unit', 'unknown'], ['--unit', 'server', 'extra'], ['--unknown', 'server']]:
             self.assertEqual(self.verification_fixture('scripts/repo/diagnostic-coverage/verify.sh', arguments), (2, []))
-        for arguments in [['--payload-only', 'extra'], ['--unknown']]:
-            self.assertEqual(self.verification_fixture('scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', arguments), (2, []))
-
-    def test_each_split_package_dispatch_preserves_command_and_failure(self):
         for unit, command in [('core', 'core'), ('smoke-app', 'app:platform-smoke')] + [(name, 'platform:' + name) for name in ['contracts', 'config', 'security', 'observability', 'health', 'persistence', 'runtime', 'testing', 'workers']]:
             for failure in [0, 7]:
                 self.assertEqual(self.verification_fixture('scripts/repo/diagnostic-coverage/verify.sh', ['--unit', unit], fail=failure), (failure, ['npm run ' + command + ':check']))
@@ -183,33 +173,6 @@ class DiscoveryTests(unittest.TestCase):
             result = subprocess.run(['bash', str(target), '--unit', 'core'], cwd=root, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual((root / 'trace').read_text().splitlines(), ['pre', 'check', 'post'])
-
-    def test_deployment_ci_prepares_before_unchanged_checks_and_builder_preflight(self):
-        import yaml
-        workflow = yaml.safe_load((ROOT / '.github/workflows/deploy-platform-shell-staging.yml').read_text())
-        steps = workflow['jobs']['build-image']['steps']
-        source = next(step for step in steps if step.get('name') == 'Run platform shell checks')
-        lines = source['run'].strip().splitlines()
-        self.assertIn('--record-preparation', lines[0])
-        self.assertIn('--checks shell-package-source shell-infrastructure shell-publication', lines[0])
-        self.assertEqual(lines[1], 'bash scripts/repo/check-selection/script.sh --checks platform-shell-payload --execute-local --json')
-        original = ['npm run platform:server:check', 'npm run platform:server:image-runtime-check', 'npm run product:kanbien-platform:check', 'npm run platform:shell:infrastructure:check', 'npm run platform:shell:deployment-workflow:check', 'bash scripts/04.deploy/validate-container-boundaries/script.sh']
-        self.assertEqual(lines[2:], original)
-        self.assertIn('bash scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/check-source.sh', (ROOT / 'scripts/04.deploy/legacy/kanbien-staging/build-platform-shell-image/script.sh').read_text().splitlines())
-        with tempfile.TemporaryDirectory(prefix='ci-source-order-') as directory:
-            root = Path(directory)
-            for relative in ['scripts/repo/check-selection/script.sh', 'scripts/04.deploy/validate-container-boundaries/script.sh']:
-                target = root / relative; target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text('printf "bash %s\\n" "$*" >> "$TRACE"\nif [ "${FAIL_FOCUSED:-0}" = 1 ] && [[ "$*" == *"--checks platform-shell-payload "* ]]; then exit 7; fi\n')
-            commands = root / 'bin'; commands.mkdir()
-            npm = commands / 'npm'; npm.write_text('#!/bin/bash\nprintf "npm %s\\n" "$*" >> "$TRACE"\n'); npm.chmod(0o755)
-            for fail in ['0', '1']:
-                trace = root / ('trace-' + fail)
-                result = subprocess.run(['bash', '-e', '-c', source['run']], cwd=root, env={**os.environ, 'PATH': str(commands) + ':' + os.environ['PATH'], 'TRACE': str(trace), 'FAIL_FOCUSED': fail}, capture_output=True, text=True)
-                self.assertEqual(result.returncode, 7 if fail == '1' else 0)
-                calls = trace.read_text().splitlines()
-                self.assertEqual(len(calls), 2 if fail == '1' else 8)
-                self.assertFalse(any(call.startswith('npm ') for call in calls) if fail == '1' else False)
 
     def test_review_inputs_preserve_overlapping_source_and_proof_ownership(self):
         with tempfile.TemporaryDirectory(prefix="diagnostic-review-inputs-") as temporary:
