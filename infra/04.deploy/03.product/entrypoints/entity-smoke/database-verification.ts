@@ -54,7 +54,7 @@ export async function verifyEntitySmokeDatabase(pool: PostgreSqlConnectionPool, 
     let bodyFailed = false;
     try {
       await client.query({ text: options.operation === "restore-read" ? "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY" : "BEGIN" });
-      await client.query({ text: "SET LOCAL statement_timeout = '5000ms'" });
+      await client.query({ text: "SET LOCAL statement_timeout = '30000ms'" });
       const readPool: PostgreSqlConnectionPool = { query: statement => client.query(statement), connect: async () => client, end: async () => undefined };
       const repository = createEntitySmokePostgreSqlRuntime(readPool).repository;
       const matches = (await repository.listByStatus("draft")).filter(entity => entity.label === options.label);

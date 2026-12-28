@@ -34,7 +34,7 @@ export async function runEntitySmokeDatabaseProof(env: NodeJS.ProcessEnv = proce
   if (Object.keys(env).some(key => key.startsWith("PERSISTENCE_ADMINISTRATOR_"))) {
     reportEntitySmokeFailure("verification", "not-started", entitySmokeConfigurationError("identity", "mismatch")); process.exitCode = 1; return;
   }
-  const settings = entitySmokeDatabaseSettings(env, "runtime");
+  const settings = entitySmokeDatabaseSettings(env, "proof");
   if (!settings.ok) { reportEntitySmokeFailure("verification", "not-started", settings.error); process.exitCode = 1; return; }
   const pool = createNodePostgreSqlTokenConnectionPool(settings.value.configuration, settings.value.credentials);
   let completion: Awaited<ReturnType<typeof verifyEntitySmokeDatabase>> | { verdict: "passed"; code: "ENTITY_SMOKE_DATABASE_PREFLIGHT_CONFIRMED" } | undefined;

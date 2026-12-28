@@ -50,6 +50,11 @@ const migration = config.entitySmokeDatabaseSettings({ ...environment, PERSISTEN
   PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE: environment.PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE.replace(/[^/]+$/, "entity_smoke_migration") }, "migration", () => certificate);
 assert.equal(valid.ok && valid.value.configuration.connectionTimeoutMs, 5000);
 assert.equal(migration.ok && migration.value.configuration.connectionTimeoutMs, 30000);
+const proof = config.entitySmokeDatabaseSettings(environment, "proof", () => certificate);
+assert.equal(proof.ok, true); assert.equal(await proof.value.credentials.authenticationToken(), "entity-smoke-disposable-fixture");
+assert.equal(proof.value.configuration.connectionTimeoutMs, 30000); assert.equal(proof.value.configuration.statementTimeoutMs, 30000);
+assert.equal(config.entitySmokeDatabaseSettings({ ...environment, PERSISTENCE_RUNTIME_DATABASE_USERNAME: "entity_smoke_migration" }, "proof", () => certificate).ok, false);
+assert.equal(config.entitySmokeDatabaseSettings({ ...environment, PLATFORM_DEPLOYMENT_EXPOSURE: "public" }, "proof", () => certificate).ok, false);
 assert.equal(valid.ok, true); assert.equal(await valid.value.credentials.authenticationToken(), "entity-smoke-disposable-fixture");
 for (const [key, value, code, detail] of [
   ["PERSISTENCE_POSTGRES_SCHEMA", "platform", "entity-smoke-target.configuration-invalid", { field: "schema", reason: "mismatch", effect: "not-started" }],
