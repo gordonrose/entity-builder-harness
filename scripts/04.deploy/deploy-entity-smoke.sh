@@ -11,25 +11,8 @@
 # Only for an existing entity-smoke stack and database, not a first install.
 set -euo pipefail
 
-export AWS_PROFILE="${AWS_PROFILE:-kanbien-dev}" AWS_REGION=eu-west-1 AWS_PAGER=""
-ACCOUNT=337159794548
-CLUSTER=kanbien-core-platform
-STACK=kanbien-core-platform-entity-smoke
-SERVICE=kanbien-core-platform-entity-smoke
-DATABASE=kanbien-core-platform-persistence
-REPOSITORY=kanbien-core-platform/entity-smoke
-LOG_GROUP=/aws/ecs/kanbien-core-platform
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-TEMPLATE="$ROOT/infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/entity-smoke.yml"
-
-say() { printf '\n== %s\n' "$*"; }
-die() { printf 'STOPPED: %s\n' "$*" >&2; exit 1; }
-
-stack_value() { # stack, Parameters|Outputs, name
-  local kind="${2%s}"
-  aws cloudformation describe-stacks --stack-name "$1" --output text \
-    --query "Stacks[0].$2[?${kind}Key=='$3'].${kind}Value | [0]"
-}
+source "$(dirname "${BASH_SOURCE[0]}")/entity-smoke-aws.sh"
+TEMPLATE="$TEMPLATES/entity-smoke.yml"
 
 # Prepare a stack update without applying it. Sets CHANGE_SET, or leaves it
 # empty when AWS says there is nothing to change.
@@ -61,8 +44,7 @@ apply_update() { # server count
   if [[ -n "$CHANGE_SET" ]]; then
     aws cloudformation execute-change-set --change-set-name "$CHANGE_SET"
     if ! aws cloudformation wait stack-update-complete --stack-name "$STACK"; then # waits up to an hour
-      aws cloudformation describe-stack-events --stack-name "$STACK" --max-items 40 --output table \
-        --query "StackEvents[?contains(ResourceStatus, 'FAILED')].[LogicalResourceId,ResourceStatusReason]" || true
+      show_stack_failures "$STACK"
       die "AWS did not complete the update"
     fi
   fi
@@ -71,32 +53,6 @@ apply_update() { # server count
   aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
   [[ "$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" \
     --query 'services[0].[desiredCount,runningCount]' --output text)" == "$1"$'\t'"$1" ]] || die "expected $1 running app server(s)"
-}
-
-# Run one of the image's own programs in AWS and require it to succeed.
-run_task() { # program, NAME=value...
-  local program="$1" name="entity-smoke-$1" output="${1^}" definition group subnets environment="" pair task code
-  shift
-  for pair in "$@"; do environment+="${environment:+,}{\"name\":\"${pair%%=*}\",\"value\":\"${pair#*=}\"}"; done
-  definition="$(stack_value "$STACK" Outputs "${output}TaskDefinitionArn")"
-  group="$(stack_value "$STACK" Outputs "${output}SecurityGroupId")"
-  subnets="$(stack_value "$STACK" Parameters PrivateSubnetIds)"
-  task="$(aws ecs run-task --cluster "$CLUSTER" --task-definition "$definition" --launch-type FARGATE \
-    --network-configuration "awsvpcConfiguration={subnets=[$subnets],securityGroups=[$group],assignPublicIp=DISABLED}" \
-    --overrides "{\"containerOverrides\":[{\"name\":\"$name\",\"environment\":[$environment]}]}" \
-    --query 'tasks[0].taskArn' --output text)"
-  [[ "$task" == arn:* ]] || die "AWS did not start the $program task"
-  echo "Started $task"
-  # Each wait lasts up to 10 minutes.
-  aws ecs wait tasks-stopped --cluster "$CLUSTER" --tasks "$task" 2>/dev/null \
-    || aws ecs wait tasks-stopped --cluster "$CLUSTER" --tasks "$task" 2>/dev/null \
-    || aws ecs wait tasks-stopped --cluster "$CLUSTER" --tasks "$task" \
-    || die "the $program task may still be running: $task"
-  code="$(aws ecs describe-tasks --cluster "$CLUSTER" --tasks "$task" --query 'tasks[0].containers[0].exitCode' --output text)"
-  aws logs get-log-events --log-group-name "$LOG_GROUP" --log-stream-name "$name/$name/${task##*/}" \
-    --query 'events[].message' --output text || echo "(no log found)"
-  [[ "$code" == 0 ]] || die "the $program task failed (exit code $code): $(aws ecs describe-tasks --cluster "$CLUSTER" \
-    --tasks "$task" --query 'tasks[0].stoppedReason' --output text)"
 }
 
 GO_BACK=false
@@ -110,18 +66,13 @@ else
 fi
 
 say "1. Check AWS is ready"
-[[ "$(aws sts get-caller-identity --query Account --output text)" == "$ACCOUNT" ]] || die "wrong AWS account"
+check_aws_ready
 TAGS="$(aws ecr describe-images --repository-name "$REPOSITORY" --image-ids "imageDigest=$IMAGE" --query 'imageDetails[0].imageTags' --output text)" \
   || die "that image has not been published"
 if ! $GO_BACK; then
   [[ "$TAGS" =~ entity-smoke-([a-f0-9]{12})-run ]] || die "cannot tell which commit the image came from (tags: $TAGS)"
   COMMIT="$(git -C "$ROOT" rev-parse --verify --quiet "${BASH_REMATCH[1]}^{commit}")" || die "commit ${BASH_REMATCH[1]} is not here; run git fetch"
 fi
-[[ "$(aws rds describe-db-instances --db-instance-identifier "$DATABASE" --query 'DBInstances[0].DBInstanceStatus' --output text)" == available ]] \
-  || die "the database $DATABASE is not running"
-for stack in kanbien-core-platform-foundation kanbien-core-platform-core-server-persistence; do
-  [[ "$(stack_value "$stack" Parameters EnableAwsEndpoints)" == true ]] || die "network connections are off: set EnableAwsEndpoints to true on $stack"
-done
 OLD_IMAGE="$(stack_value "$STACK" Parameters ImageDigest)"
 OLD_COMMIT="$(stack_value "$STACK" Parameters SourceRevision)"
 echo "Now:  $OLD_IMAGE (commit $OLD_COMMIT)"
@@ -161,8 +112,8 @@ if $GO_BACK; then
   say "4. Database left as it is"
 else
   say "4. Update the database, then the app's permissions"
-  run_task migration ENTITY_SMOKE_MIGRATION_OPERATION=apply PERSISTENCE_MIGRATION_PROFILE=scheduling
-  run_task administration ENTITY_SMOKE_ADMINISTRATION_OPERATION=grant-runtime
+  run_task "$STACK" migration ENTITY_SMOKE_MIGRATION_OPERATION=apply PERSISTENCE_MIGRATION_PROFILE=scheduling
+  run_task "$STACK" administration ENTITY_SMOKE_ADMINISTRATION_OPERATION=grant-runtime
 fi
 
 say "5. Start the app"
@@ -170,6 +121,6 @@ prepare_update 1 --use-previous-template
 apply_update 1
 
 say "6. Create, read, update and delete a test record"
-run_task verifier ENTITY_SMOKE_VERIFICATION_OPERATION=lifecycle "ENTITY_SMOKE_PROOF_LABEL=entity-smoke-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
+run_task "$STACK" verifier ENTITY_SMOKE_VERIFICATION_OPERATION=lifecycle "ENTITY_SMOKE_PROOF_LABEL=entity-smoke-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
 
 say "Done: commit $COMMIT is running and passed its test"

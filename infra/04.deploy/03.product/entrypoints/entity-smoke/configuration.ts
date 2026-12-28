@@ -28,21 +28,22 @@ import { entitySmokeSchema, entitySmokeRuntimeUsername, entitySmokeMigrationUser
 const bindings = { "database.host": "PERSISTENCE_POSTGRES_HOST", "database.port": "PERSISTENCE_POSTGRES_PORT",
   "database.name": "PERSISTENCE_POSTGRES_DATABASE", "database.schema": "PERSISTENCE_POSTGRES_SCHEMA",
   "authentication.reference": "PERSISTENCE_POSTGRES_IAM_AUTHENTICATION_REFERENCE" } as const;
-export type EntitySmokeDatabasePurpose = "runtime" | "migration";
+/** "proof" signs in as the runtime user but may wait for a slow, newly restored database. */
+export type EntitySmokeDatabasePurpose = "runtime" | "migration" | "proof";
 
 /** Fixed schema and role separation cannot be replaced by environment input. */
 export function entitySmokeDatabaseSettings(env: NodeJS.ProcessEnv, purpose: EntitySmokeDatabasePurpose,
   readAuthority: (path: string) => string = path => readFileSync(path, "utf8")) {
-  const username = purpose === "runtime" ? entitySmokeRuntimeUsername : entitySmokeMigrationUsername;
-  const usernameKey = purpose === "runtime" ? "PERSISTENCE_RUNTIME_DATABASE_USERNAME" : "PERSISTENCE_MIGRATION_DATABASE_USERNAME";
+  const username = purpose === "migration" ? entitySmokeMigrationUsername : entitySmokeRuntimeUsername;
+  const usernameKey = purpose === "migration" ? "PERSISTENCE_MIGRATION_DATABASE_USERNAME" : "PERSISTENCE_RUNTIME_DATABASE_USERNAME";
   if (env["PERSISTENCE_POSTGRES_SCHEMA"] !== entitySmokeSchema) return err(entitySmokeConfigurationError("schema", "mismatch"));
   if (env[usernameKey] !== username) return err(entitySmokeConfigurationError("identity", "mismatch"));
-  if (purpose === "runtime" && env["PLATFORM_DEPLOYMENT_EXPOSURE"] !== "private") return err(entitySmokeConfigurationError("exposure", "mismatch"));
+  if (purpose !== "migration" && env["PLATFORM_DEPLOYMENT_EXPOSURE"] !== "private") return err(entitySmokeConfigurationError("exposure", "mismatch"));
   const parsed = loadPlatformConfiguration({ requirements: postgreSqlPersistenceRequirements, bindings,
     source: recordConfigSource(env), assemble: values => assemblePostgreSqlPersistenceConfiguration(values, {
-      // The first login after the database starts can take longer than 5 seconds.
-      maximumPoolSize: purpose === "runtime" ? 4 : 1, connectionTimeoutMs: purpose === "runtime" ? 5000 : 30000, idleTimeoutMs: 10000,
-      statementTimeoutMs: purpose === "runtime" ? 5000 : 240000,
+      // The first login after the database starts or is restored can take longer than 5 seconds.
+      maximumPoolSize: purpose === "migration" ? 1 : 4, connectionTimeoutMs: purpose === "runtime" ? 5000 : 30000, idleTimeoutMs: 10000,
+      statementTimeoutMs: { runtime: 5000, proof: 30000, migration: 240000 }[purpose],
       tls: { mode: "verify-full", certificateAuthoritySource: "injected" },
     }) });
   if (!parsed.ok) {
