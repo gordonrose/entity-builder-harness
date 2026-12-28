@@ -77,14 +77,23 @@ jobs:
           digest="$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids "imageTag=$tag" --query 'imageDetails[0].imageDigest' --output text)"
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - name: Fail if the scan finds high or critical problems
-        run: python3 scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py --repository "$ECR_REPOSITORY" --image-digest "${{ steps.image.outputs.digest }}" --report "$RUNNER_TEMP/ecr-scan.json"
+      # Accepted by the project owner on 2026-12-28: high-severity problems in the base
+      # image that Debian has not fixed yet. Remove each one once a fix is out.
+      #   CVE-2026-146837 (libc6): needs an attacker who controls the LANG setting
+      #   CVE-2026-146838 (libc6): only affects a rare Yiddish text format
+      #   CVE-2026-120664 (libssl3): needs an app that accepts certificate errors
+      - name: Fail if the scan finds other high or any critical problems
+        run: |
+          python3 scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py \
+            --repository "$ECR_REPOSITORY" --image-digest "${{ steps.image.outputs.digest }}" \
+            --allow-high CVE-2026-146837 --allow-high CVE-2026-146838 --allow-high CVE-2026-120664 \
+            --report "$RUNNER_TEMP/ecr-scan.json"
       - name: Show what was published
         run: |
           {
             echo '## Entity-smoke image published'
             echo "- Commit: $GITHUB_SHA"
             echo "- Image: $ECR_URI@${{ steps.image.outputs.digest }}"
-            echo '- Security scan: no high or critical problems'
+            echo '- Security scan: no critical problems, and no high ones beyond the three accepted in the workflow'
             echo '- Deployed: no'
           } >> "$GITHUB_STEP_SUMMARY"

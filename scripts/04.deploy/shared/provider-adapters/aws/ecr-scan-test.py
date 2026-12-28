@@ -109,13 +109,42 @@ class SharedImageChecks(unittest.TestCase):
   with self.assertRaises(M.ScanFailure) as caught:M.check_image(provider,REPOSITORY,PARENT)
   self.assertIs(caught.exception,original);self.assertEqual(provider.call_count,1)
 
+ def test_only_named_high_findings_are_allowed(self):
+  def page(names,severity='HIGH',**extra):return {'imageScanFindings':{'findings':[{'name':name,'severity':severity} for name in names]},**extra}
+  A,B,C='CVE-2026-1001','CVE-2026-1002','CVE-2026-1003'
+  for counts,pages,allowed,code in [
+   ({'HIGH':2},[page([A,B])],[A,B,C],None),
+   ({'HIGH':2},[page([A],nextToken='next'),page([B])],[A,B],None),
+   ({},[],[A],None),
+   ({'HIGH':1},[],[],'ecr-scan-blocked-severity'),
+   ({'HIGH':2},[page([A,C])],[A,B],'ecr-scan-blocked-severity'),
+   ({'HIGH':2},[page([A],nextToken='next'),page([C])],[A,B],'ecr-scan-blocked-severity'),
+   ({'CRITICAL':1},[],[A],'ecr-scan-blocked-severity'),
+   ({'CRITICAL':1,'HIGH':1},[],[A],'ecr-scan-blocked-severity'),
+   ({'HIGH':2},[page([A])],[A],'ecr-scan-findings-invalid'),
+   ({'HIGH':1},[page([A],nextToken='same'),page([],nextToken='same')],[A],'ecr-scan-findings-invalid'),
+   ({'HIGH':1},[{}],[A],'ecr-scan-findings-invalid')]:
+   with self.subTest(counts=counts,pages=pages,allowed=allowed):
+    report=scan_response();report['imageScanFindings']['findingSeverityCounts']=counts
+    provider=Mock(side_effect=[report,*pages])
+    if code is None:self.assertTrue(M.scan_complete(provider,REPOSITORY,CHILD,allowed))
+    else:
+     with self.assertRaisesRegex(M.ScanFailure,'^'+code+'$'):M.scan_complete(provider,REPOSITORY,CHILD,allowed)
+    self.assertEqual(provider.call_count,1+len(pages))
+
  def test_publication_uses_same_checks_and_owns_waiting(self):
-  args=SimpleNamespace(repository=REPOSITORY,image_digest=PARENT,attempts=2,poll_seconds=3)
+  args=SimpleNamespace(repository=REPOSITORY,image_digest=PARENT,attempts=2,poll_seconds=3,allow_high=[])
   with patch.object(M,'runnable_digest',return_value=CHILD) as resolve,patch.object(M,'scan_complete',side_effect=[False,True]) as observed,patch.object(M.time,'sleep') as sleep:
    proof=M.scan(args)
   resolve.assert_called_once_with(M.aws,REPOSITORY,PARENT)
   self.assertEqual(observed.call_count,2);sleep.assert_called_once_with(3)
   self.assertEqual((proof['image_digest'],proof['scan_digest'],proof['verdict']),(PARENT,CHILD,'passed'))
+  self.assertEqual(proof['high'],0);self.assertNotIn('allowed_high',proof)
+  args.allow_high=['CVE-2026-1001']
+  with patch.object(M,'runnable_digest',return_value=CHILD),patch.object(M,'scan_complete',return_value=True) as observed:
+   proof=M.scan(args)
+  observed.assert_called_once_with(M.aws,REPOSITORY,CHILD,['CVE-2026-1001'])
+  self.assertEqual((proof['high'],proof['allowed_high']),('none-beyond-allowed',['CVE-2026-1001']))
 
 FAKE='''#!/usr/bin/env python3
 import json,os,pathlib,sys
