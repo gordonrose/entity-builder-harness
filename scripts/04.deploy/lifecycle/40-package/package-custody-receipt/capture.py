@@ -14,8 +14,8 @@
 #   portability: { class: reusable, targets: [entity-builder] }
 #   effects: [writes-files]
 #   used_by:
-#   - id: github.workflow.publish-kanbien-core-platform-core-server-persistence
-#     path: .github/workflows/publish-kanbien-core-platform-core-server-persistence.yml
+#   - id: github.workflow.publish-kanbien-core-platform-core-server
+#     path: .github/workflows/publish-kanbien-core-platform-core-server.yml
 import argparse
 from datetime import datetime,timezone
 import json

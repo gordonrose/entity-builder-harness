@@ -15,8 +15,8 @@ set -euo pipefail
 #   portability: { class: internal, targets: [] }
 #   effects: [read-only]
 #   used_by:
-#   - id: deploy.command.kanbien-core-platform.core-server-persistence-package-custody
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/script.sh
+#   - id: github.workflow.publish-kanbien-core-platform-observability-collector
+#     path: .github/workflows/publish-kanbien-core-platform-observability-collector.yml
 if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--json" ]; }; then printf '%s\n' 'DIAGNOSTIC_CODE=DELIVERY_ACCESS_ARGUMENTS_INVALID' >&2; exit 2; fi
 ROOT="$(git rev-parse --show-toplevel)"
 source "$ROOT/scripts/04.deploy/shared/safe-command-diagnostics.sh"

@@ -41,14 +41,12 @@ bash scripts/01.harness/run-governed-script.sh --approved-action scripts/04.depl
 
 It rejects missing wrappers, package subpath exports, the PostgreSQL driver,
 entrypoint exports, and compiled shim targets. It does not replace the
-container qualification command or published-digest custody evidence.
+container qualification command.
 
-The payload regression also exercises the publication workflow's actual
-qualification block and image-builder shell with controlled command boundaries.
-The builder owns declaration coverage, scope health, runnable-program validation
-and composition; publication invokes it once before container qualification and
-provider credentials. Each required check still stops progression on failure.
-These local tests do not execute CI, publish an image or establish package custody.
+The payload regression also runs the local image-builder script with stand-in
+commands, to show that a failed check stops the build. The publishing workflow
+does not use that script: it runs the same database and startup tests, then
+builds the image directly. These local tests do not publish an image.
 
 
 ## Local public-image recovery

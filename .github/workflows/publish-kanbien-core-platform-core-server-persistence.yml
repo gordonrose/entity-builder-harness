@@ -1,153 +1,83 @@
-# agentic-artifact:
-#   schema: agentic-artifact/v3
-#   id: github.workflow.publish-kanbien-core-platform-core-server-persistence
-#   version: 4
-#   status: draft
-#   created_on: "2026-10-23"
-#   updated_on: "2026-11-16"
-#   layer: 04.deploy
-#   domain: deployment.core-server-persistence
-#   disciplines: [architecture, security, sre]
-#   kind: ci-workflow
-#   purpose: Hosted Docker qualification, scanning, and immutable publication of the persistence candidate without deployment.
-#   portability: { class: internal, targets: [] }
-#   effects: [network]
-#   used_by:
-#   - id: infra.04-deploy.03-product.targets.kanbien-core-platform.scope.core-server-persistence.contract
-#     path: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/declaration-contract.yml
+# Builds, tests, uploads and scans the core server image. It does not deploy.
 name: Publish Kanbien Core Platform Core Server Persistence
-on: { workflow_dispatch: {} }
-permissions: { contents: read, id-token: write, attestations: write, artifact-metadata: write }
-concurrency: { group: kanbien-core-platform-core-server-persistence-publication, cancel-in-progress: false }
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: kanbien-core-platform-core-server-persistence-publication
+  cancel-in-progress: false
 env:
   AWS_REGION: eu-west-1
   AWS_ROLE_ARN: arn:aws:iam::337159794548:role/github-kanbien-core-platform-delivery
   ECR_REPOSITORY: kanbien-core-platform/core-server
   ECR_URI: 337159794548.dkr.ecr.eu-west-1.amazonaws.com/kanbien-core-platform/core-server
+  LOCAL_IMAGE: kanbien-core-server-persistence:candidate
 jobs:
-  qualify-and-publish:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     environment: kanbien-core-platform
     steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - name: Enforce protected main source
+      - name: Only publish from main
         run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with:
+          node-version: '22'
       - name: Install dependencies
-        run: npm ci --ignore-scripts
-      - name: Install script dependencies
-        run: python3 -m pip install PyYAML==6.0.2
-
-      - name: Qualify declarations and actual candidate payload
-        id: qualification
         run: |
-          bash scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/script.sh --json
-          bash scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/validate-delivery-access/script.sh --json
-          bash scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/script.sh --tag kanbien-core-server-persistence:qualification
-          bash scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/script.sh --tag kanbien-core-server-persistence:qualification --port 39455
-          python3 scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/capability-negative-test.py --image kanbien-core-server-persistence:qualification
-          python3 scripts/04.deploy/lifecycle/40-package/package-custody-receipt/qualification.py record --image kanbien-core-server-persistence:qualification --receipt "$RUNNER_TEMP/qualified-image.json" --input infra/04.deploy/03.product/image/core-server-persistence/image-contract.yml --input infra/04.deploy/03.product/image/core-server-persistence/Dockerfile.dockerignore --input infra/04.deploy/03.product/image/core-server-persistence/Dockerfile --input scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh --input scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/assemble.mjs --input scripts/repo/workspace-build/declarations.mjs --input scripts/repo/workspace-build/compile.mjs --input scripts/repo/workspace-build/runtime-packages.mjs --input scripts/04.deploy/lifecycle/20-build/runnable-program-contract/build-inputs.mjs --input scripts/04.deploy/lifecycle/20-build/runnable-program-contract/compile.mjs --input infra/04.deploy/03.product/entrypoints/runnable-program-index.yml --input scripts/04.deploy/lifecycle/40-package/prepare-runtime-dependencies/prepare.mjs --input scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/prepare-dependencies.mjs --input scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/script.sh --input scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/capability-negative-test.py --input scripts/04.deploy/shared/postgresql-version.py --input scripts/04.deploy/shared/provider-adapters/aws/cloudformation-template.py --configuration-input scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/core-server-persistence.yml core-server-persistence,persistence-migration,persistence-administration,private-persistence-verifier,persistence-restoration-verifier
+          npm ci --ignore-scripts
+          python3 -m pip install PyYAML==6.0.2
+
+      - name: Check the database code
+        run: npm run platform:adapter:aws:persistence:postgresql:check
+      - name: Test the database code against a temporary database
+        run: npm run platform:adapter:aws:persistence:postgresql:integration
+      - name: Test server startup, settings, monitoring and restore checks
+        run: bash scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/smoke-test.sh
+      - name: Build the image
+        run: |
+          docker build --load --platform linux/amd64 --provenance=false \
+            --file infra/04.deploy/03.product/image/core-server-persistence/Dockerfile \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --build-arg "SOURCE_COMMIT_SHA=$GITHUB_SHA" \
+            --tag "$LOCAL_IMAGE" .
+      - name: Test the image against a temporary database
+        run: |
+          tests=scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image
+          bash "$tests/script.sh" --tag "$LOCAL_IMAGE" --port 39455
+          python3 "$tests/capability-negative-test.py" --image "$LOCAL_IMAGE"
 
       - uses: aws-actions/configure-aws-credentials@v4
-        with: { role-to-assume: '${{ env.AWS_ROLE_ARN }}', aws-region: '${{ env.AWS_REGION }}' }
-      - name: Prove fixed delivery read access
-        id: access
-        run: |
-          bash scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/verify-delivery-role-access/script.sh
-          python3 scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/publication.py --operation reserve
-      - name: Retain pre-publication identity
-        uses: actions/upload-artifact@v4
         with:
-          name: kanbien-core-platform-core-server-persistence-reservation-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/core-server-persistence-publication-reservation.json
-            ${{ runner.temp }}/qualified-image.json
-          if-no-files-found: error
-          overwrite: false
-          retention-days: 30
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
       - name: Log in to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
-      - name: Publish immutable image
+      - name: Upload the image
         id: image
-        run: python3 scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/publication.py --operation publish
-      - name: Require clean ECR scan
-        id: scan
-        run: python3 scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py --repository "$ECR_REPOSITORY" --image-digest "${{ steps.image.outputs.digest }}" --report "$RUNNER_TEMP/ecr-scan.json"
-      - name: Generate SBOM
-        id: sbom
-        uses: anchore/sbom-action@v0
-        with:
-          image: ${{ env.ECR_URI }}@${{ steps.image.outputs.digest }}
-          format: spdx-json
-          output-file: ${{ runner.temp }}/core-server-persistence.sbom.spdx.json
-          upload-artifact: false
-          upload-release-assets: false
-      - name: Attest image provenance
-        id: provenance
-        uses: actions/attest@v4
-        with:
-          subject-name: ${{ env.ECR_URI }}
-          subject-digest: ${{ steps.image.outputs.digest }}
-          push-to-registry: true
-          create-storage-record: false
-      - name: Attest image SBOM
-        id: sbom-attestation
-        uses: actions/attest@v4
-        with:
-          subject-name: ${{ env.ECR_URI }}
-          subject-digest: ${{ steps.image.outputs.digest }}
-          sbom-path: ${{ runner.temp }}/core-server-persistence.sbom.spdx.json
-          push-to-registry: true
-          create-storage-record: false
-      - name: Write and validate safe package-custody receipt
-        env:
-          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
-          QUALIFICATION_OUTCOME: ${{ steps.qualification.outcome }}
-          ACCESS_OUTCOME: ${{ steps.access.outcome }}
-          PUBLICATION_OUTCOME: ${{ steps.image.outcome }}
-          SCAN_OUTCOME: ${{ steps.scan.outcome }}
-          SBOM_OUTCOME: ${{ steps.sbom.outcome }}
-          PROVENANCE_OUTCOME: ${{ steps.provenance.outcome }}
-          SBOM_ATTESTATION_OUTCOME: ${{ steps.sbom-attestation.outcome }}
         run: |
-          python3 scripts/04.deploy/lifecycle/40-package/package-custody-receipt/capture.py --target kanbien-core-platform --environment-class private-persistence-candidate --provider-region-alias aws-eu-west-1 --candidate kanbien-core-server-persistence-candidate --package-contract kanbien-core-server-persistence-image --program kanbien-core-server-persistence --scan-check ecr_scan --sbom "$RUNNER_TEMP/core-server-persistence.sbom.spdx.json" --output "$RUNNER_TEMP/package-custody-receipt.json"
-          bash scripts/04.deploy/lifecycle/40-package/package-custody-receipt/script.sh --receipt "$RUNNER_TEMP/package-custody-receipt.json" --expected-target kanbien-core-platform --expected-candidate kanbien-core-server-persistence-candidate --expected-package-contract kanbien-core-server-persistence-image --expected-program kanbien-core-server-persistence --json
-      - name: Upload safe package-custody evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: kanbien-core-platform-persistence-package-custody-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/package-custody-receipt.json
-            ${{ runner.temp }}/core-server-persistence.sbom.spdx.json
-            ${{ runner.temp }}/qualified-image.json
-            ${{ runner.temp }}/ecr-scan.json
-          if-no-files-found: error
-          overwrite: false
-          retention-days: 30
-      - name: Record package-custody summary
+          tag="persistence-${GITHUB_SHA::12}-run${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          docker tag "$LOCAL_IMAGE" "$ECR_URI:$tag"
+          docker push "$ECR_URI:$tag"
+          digest="$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids "imageTag=$tag" --query 'imageDetails[0].imageDigest' --output text)"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Fail if the scan finds high or critical problems
+        run: |
+          python3 scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py \
+            --repository "$ECR_REPOSITORY" --image-digest "${{ steps.image.outputs.digest }}" \
+            --report "$RUNNER_TEMP/ecr-scan.json"
+      - name: Show what was published
         run: |
           {
-            echo '## Kanbien core platform persistence package custody'
-            echo "- Source revision: $GITHUB_SHA"
-            echo "- Immutable image digest: ${{ steps.image.outputs.digest }}"
-            echo "- Scanned AMD64 manifest: ${{ steps.scan.outputs.scan_digest }}"
-            echo "- ECR scan: ${{ steps.scan.outputs.verdict }}"
-            echo "- Receipt: github-actions-run:$GITHUB_RUN_ID"
-            echo '- Deployment: not performed by this workflow.'
+            echo '## Core server image published'
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Image: $ECR_URI@${{ steps.image.outputs.digest }}"
+            echo '- Security scan: no high or critical problems'
+            echo '- Deployed: no'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Retain safe failed-operation evidence
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: kanbien-core-platform-core-server-persistence-failed-operation-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/core-server-persistence-publication-reservation.json
-            ${{ runner.temp }}/core-server-persistence-publication-invoked.json
-            ${{ runner.temp }}/core-server-persistence-publication-operation.json
-          if-no-files-found: ignore
-          overwrite: false
-          retention-days: 30
