@@ -1,5 +1,8 @@
 # AGENTS.md
 
+## Starting Assumption
+I am building this repo, but I don't know best practices. If I ask for something that's not best practice, assume it's ignorance on my part rather than an instruction to ignore best practice and raise it in discussion.
+
 ## What this repo is
 Kanbien: a platform layer that gives app features shared tools (persistence,
 observability, diagnostics, retention, scheduling, workers, authentication,
