@@ -53,11 +53,6 @@ Use the current paths linked here. The
 and current simplification plan (removed; see Git history)
 own new work and migration.
 
-The shared import inspector and its fixture now belong to
-`scripts/repo/module-structure/`; workspace input selection and its fixture
-belong to `scripts/repo/check-selection/`. These helper moves do not change the
-deployment-source count.
-
 ### Existing active command notes
 
 - `lifecycle/20-build/core-server-persistence-composition/`: compile-once local
@@ -98,16 +93,9 @@ deployment-source count.
 
 These are used by core-platform work.
 
-- `inventory-deploy-control/`: read-only census of deploy scripts and
-  infrastructure files, their callers, declared effects, and catalogue gaps.
-
 - `validate-container-boundaries/`: read-only Dockerfile and container image
   placement validation so deployable images stay under governed `infra/**`
   image directories.
-
-- [operational-realization-gate/](operational-realization-gate/) checks the
-  declared operation graph and supplied evidence against its contract. It does
-  not acquire fresh provider evidence or authorise cloud changes.
 
 - [shared/](shared/) owns common provider/diagnostic/PostgreSQL/package helpers.
   The [source audit](../helpers/audit.md) identifies real consumers and mixed

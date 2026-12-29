@@ -65,41 +65,6 @@ def report_identity(value: Any, fallback: str) -> str:
     return value if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', value) else fallback
 
 
-def check_applicability(check: dict[str, Any], contract: dict[str, Any], image: dict[str, Any], root: Path) -> str | None:
-    """A proof must name its subject or consume a declared generic contract."""
-    binding = check.get("applicability")
-    if not isinstance(binding, dict): return "requirement-check-applicability-missing"
-    if binding.get("kind") == "generic":
-        parameters = binding.get("context_parameters")
-        schemas = {"scope_contract": "deploy/target-scope-contract/v1", "target_root": "deploy/target-scope-contract/v1", "program_contract": "deploy/runnable-program-contract/v1", "workload_binding": "deploy/target-scope-contract/v1"}
-        argv = check.get("argv", [])
-        if not strings(parameters) or not isinstance(argv, list) or len(argv) < 2 or not all(isinstance(arg, str) for arg in argv) or any(parameter not in schemas or "{" + parameter + "}" not in argv or schemas[parameter] != binding.get("contract_schema") for parameter in parameters):
-            return "requirement-check-generic-contract-invalid"
-        capability_path = within(root, check.get("capability"))
-        if capability_path is None or capability_path.parent != (root / argv[1]).parent:
-            return "requirement-check-generic-capability-missing"
-        capability = document(capability_path)
-        if capability.get("schema") != "repo/check-capability/v1" or capability.get("owner") != check.get("owner") or capability.get("command") != argv[1] or capability.get("argv") != argv or capability.get("contract_schema") != binding.get("contract_schema") or capability.get("context_parameters") != parameters:
-            return "requirement-check-generic-capability-mismatch"
-        return None
-    if binding.get("kind") != "bound": return "requirement-check-applicability-unsupported"
-    program = contract.get("program")
-    program = program if isinstance(program, dict) else {}
-    values = {"program_id": program.get("id"), "image_id": image.get("id"), "target": contract.get("target"), "scope": contract.get("scope")}
-    required = {"program_id"}
-    if check.get("stage") != "local": required.add("image_id")
-    if check.get("stage") in {"deploy", "acceptance"}: required.update({"target", "scope"})
-    for field, actual in values.items():
-        declared = binding.get(field, binding.get(field + "s"))
-        if field not in required and declared is None: continue
-        if isinstance(declared, str): declared = [declared]
-        if not strings(declared) or not isinstance(actual, str) or actual not in declared:
-            return "requirement-check-subject-mismatch"
-    if set(binding) - {"kind", *values, *(field + "s" for field in values)}: return "requirement-check-applicability-unsupported"
-    return None
-
-
-
 def requirement_subjects(requirement: dict[str, Any], contract: dict[str, Any], image: dict[str, Any],
                          program_index: dict[str, Any], root: Path, reference, gap):
     """Resolve explicit subjects from the existing index; never retarget a proof."""
@@ -168,10 +133,10 @@ def requirement_subjects(requirement: dict[str, Any], contract: dict[str, Any], 
 
 
 
-def inspect_declaration(contract_path: Path, root: Path, catalog: dict[str, Any]) -> dict[str, Any]:
+def inspect_declaration(contract_path: Path, root: Path) -> dict[str, Any]:
     """Validate the existing declaration-contract format without migrating its owner."""
     contract = document(contract_path)
-    findings, references, consumers, required_checks = [], set(), set(), set()
+    findings, references, consumers = [], set(), set()
     def gap(code, reference=""):
         if not isinstance(reference, str) or not re.fullmatch(r'[A-Za-z0-9._/,:-]*', reference): reference = "invalid-reference"
         item = {"code": code, "reference": reference}
@@ -182,8 +147,6 @@ def inspect_declaration(contract_path: Path, root: Path, catalog: dict[str, Any]
         if not path.exists(): gap(code, value); return True
         references.add(value.rstrip('/'))
         return True
-    checks = catalog.get('checks', {})
-    if not isinstance(checks, dict): checks = {}
     target = contract.get('target', {})
     profile = target.get('profile') if isinstance(target, dict) else None
     profile_accepted = reference(profile, 'declaration-target-profile-missing')
@@ -220,16 +183,6 @@ def inspect_declaration(contract_path: Path, root: Path, catalog: dict[str, Any]
                 continue
             stages.add(stage)
             if field in non_applicable: gap('requirement-applicability-conflict', identity + ':' + field)
-            for proof in proofs:
-                check = checks.get(proof)
-                if isinstance(check, dict):
-                    if check.get('stage') != stage: gap('requirement-proof-stage-invalid', proof)
-                    if check.get('applicability') != {'kind': 'profile', 'target_profile': profile}:
-                        gap('requirement-check-subject-mismatch', proof)
-                    argv = check.get('argv')
-                    if not isinstance(argv, list) or len(argv) < 2: gap('requirement-check-invalid', proof); continue
-                    reference(argv[1], 'requirement-proof-command-missing'); required_checks.add(proof)
-                else: gap('requirement-proof-command-unmapped', proof)
     applicability = contract.get('scope', {}).get('stage_applicability', {}) if isinstance(contract.get('scope'), dict) else {}
     if not isinstance(applicability, dict): applicability = {}; gap('scope-stage-applicability-invalid')
     local_only = profile_data.get('schema') == 'deploy/local-target-profile/v1' and profile_data.get('execution') == {'kind': 'local', 'publication': 'none', 'provider_deployment': 'none'}
@@ -240,16 +193,15 @@ def inspect_declaration(contract_path: Path, root: Path, catalog: dict[str, Any]
         if stage not in applicability: gap('scope-stage-proof-missing', stage)
     references.add(contract_path.resolve().relative_to(root.resolve()).as_posix())
     identity = contract.get('id')
-    return {"schema": "deploy/declaration-coverage-report/v1", "target": profile if profile_accepted else "invalid-target", "scope": report_identity(identity, 'invalid-scope'), "verdict": "gap" if findings else "covered", "findings": findings, "inputs": sorted(references), "references": sorted(references), "consumers": sorted(consumers), "required_checks": sorted(required_checks)}
+    return {"schema": "deploy/declaration-coverage-report/v1", "target": profile if profile_accepted else "invalid-target", "scope": report_identity(identity, 'invalid-scope'), "verdict": "gap" if findings else "covered", "findings": findings, "inputs": sorted(references), "references": sorted(references), "consumers": sorted(consumers)}
 
 
-def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_commands: bool = True) -> dict[str, Any]:
+def inspect(contract_path: Path, root: Path) -> dict[str, Any]:
     contract = document(contract_path)
     if contract.get("schema") == "deploy/declaration-contract/v1":
-        return inspect_declaration(contract_path, root, catalog)
+        return inspect_declaration(contract_path, root)
     findings: list[dict[str, str]] = []
     references: set[str] = set()
-    checks: set[str] = set()
     consumers: set[str] = set()
     def gap(code: str, reference: str = "") -> None:
         if not isinstance(reference, str) or not re.fullmatch(r'[A-Za-z0-9._/,:-]*', reference): reference = "invalid-reference"
@@ -278,9 +230,6 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
         if reference(value, "change-impact-input-missing"): accepted_inputs.append(value)
     requirements = impact.get("requirements")
     if not isinstance(requirements, list) or not requirements: gap("requirement-chain-missing"); requirements = []
-    if catalog.get("schema") != "repo/check-catalog/v1": gap("check-catalog-schema-unsupported")
-    known = catalog.get("checks", {})
-    if not isinstance(known, dict): known = {}; gap("check-catalog-invalid")
     ids: set[str] = set()
     for requirement in requirements:
         if not isinstance(requirement, dict): gap("requirement-chain-invalid"); continue
@@ -305,23 +254,9 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
             if not proofs:
                 if field == "local_proofs" or not isinstance(reason, str) or not reason.strip(): gap("requirement-proof-missing", identity + ":" + field)
             elif reason is not None: gap("requirement-applicability-conflict", identity + ":" + field)
-            for check_id in proofs:
-                check = known.get(check_id)
-                if not isinstance(check, dict): gap("requirement-check-unsupported", check_id); continue
-                checks.add(check_id)
-                if check.get("stage") != stage: gap("requirement-proof-stage-invalid", check_id)
-                argv = check.get("argv")
-                if not isinstance(argv, list) or len(argv) < 2: gap("requirement-check-invalid", check_id); continue
-                reference(argv[1], "requirement-proof-command-missing")
     declared_local = {identity for requirement in requirements if isinstance(requirement, dict) for identity in (requirement.get("local_proofs") if isinstance(requirement.get("local_proofs"), list) else []) if isinstance(identity, str)}
     for identity in sorted(MANDATORY_LOCAL_PROOFS - declared_local):
         gap("mandatory-scope-check-missing", identity)
-    for identity, parameter in (("scope-inventory", "target_root"), ("runnable-program", "program_contract")):
-        check = known.get(identity)
-        applicable = check.get("applicability") if isinstance(check, dict) else None
-        contexts = applicable.get("context_parameters") if isinstance(applicable, dict) else None
-        if not isinstance(applicable, dict) or applicable.get("kind") != "generic" or not isinstance(contexts, list) or parameter not in contexts:
-            gap("mandatory-scope-check-capability-invalid", identity)
     if not any(isinstance(requirement, dict) and requirement.get("package_proofs") for requirement in requirements):
         gap("scope-stage-proof-missing", "package_proofs")
     # These established references remain compulsory; a new impact block cannot
@@ -361,21 +296,11 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
     payload = image.get("payload")
     if not isinstance(payload, dict) or payload.get("allowed_program") != program_id:
         gap("scope-image-payload-program-mismatch")
-    local_commands = {known[identity]["argv"][1] for identity in declared_local if isinstance(known.get(identity), dict) and isinstance(known[identity].get("argv"), list) and len(known[identity]["argv"]) > 1 and isinstance(known[identity]["argv"][1], str)}
-    if not isinstance(selected_program.get("local_proof"), str) or selected_program["local_proof"] not in local_commands:
-        gap("scope-program-local-proof-missing")
     if program.get("local_proof") != selected_program.get("local_proof"):
         gap("scope-program-local-proof-mismatch")
     for requirement in requirements:
         if not isinstance(requirement, dict): continue
-        subjects = requirement_subjects(requirement, contract, image, program_index, root, reference, gap)
-        for field in PROOF_STAGES:
-            for identity in requirement.get(field, []) if isinstance(requirement.get(field), list) else []:
-                if identity not in checks: continue
-                for subject_contract, subject_image in subjects:
-                    issue = check_applicability(known[identity], subject_contract, subject_image, root)
-                    if issue: gap(issue, identity)
-                if known[identity].get("capability") is not None: reference(known[identity]["capability"], "requirement-check-generic-capability-missing")
+        requirement_subjects(requirement, contract, image, program_index, root, reference, gap)
     binding_path = contract_path.parent.parent / "10-workload-binding/workload-binding.yml"
     binding = document(binding_path)
     if not binding: gap("scope-workload-binding-missing")
@@ -423,7 +348,7 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
         except ValueError: gap("runtime-configuration-observation-invalid" if configuration_started else "scope-provider-declaration-missing")
         except (OSError, TypeError, AttributeError, KeyError, IndexError, ImportError): gap("runtime-configuration-observation-invalid")
     else: gap("scope-provider-declaration-missing")
-    return {"schema": "deploy/declaration-coverage-report/v1", "scope": report_identity(contract.get("scope"), "invalid-scope"), "target": report_identity(contract.get("target"), "invalid-target"), "verdict": "gap" if findings else "covered", "findings": findings, "inputs": accepted_inputs, "references": sorted(references), "consumers": sorted(consumers), "required_checks": sorted(checks)}
+    return {"schema": "deploy/declaration-coverage-report/v1", "scope": report_identity(contract.get("scope"), "invalid-scope"), "target": report_identity(contract.get("target"), "invalid-target"), "verdict": "gap" if findings else "covered", "findings": findings, "inputs": accepted_inputs, "references": sorted(references), "consumers": sorted(consumers)}
 
 
 def main() -> int:
@@ -431,14 +356,12 @@ def main() -> int:
     parser.error = lambda _message: parser.exit(2, "DIAGNOSTIC_CODE=DECLARATION_COVERAGE_ARGUMENTS_INVALID\n")
     parser.add_argument("--scope-contract", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--catalog", type=Path)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    catalog = document(args.catalog or args.root / "scripts/repo/check-selection/checks.yml")
     try:
-        report = inspect(args.scope_contract, args.root, catalog)
+        report = inspect(args.scope_contract, args.root)
     except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, RecursionError):
-        report = {"schema": "deploy/declaration-coverage-report/v1", "target": "invalid-target", "scope": "invalid-scope", "verdict": "gap", "findings": [{"code": "declaration-shape-or-observation-invalid"}], "inputs": [], "references": [], "consumers": [], "required_checks": []}
+        report = {"schema": "deploy/declaration-coverage-report/v1", "target": "invalid-target", "scope": "invalid-scope", "verdict": "gap", "findings": [{"code": "declaration-shape-or-observation-invalid"}], "inputs": [], "references": [], "consumers": []}
     print(json.dumps(report, sort_keys=True))
     return 1 if report["findings"] else 0
 

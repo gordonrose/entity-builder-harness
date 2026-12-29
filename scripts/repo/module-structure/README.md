@@ -114,17 +114,11 @@ actual source tree and prohibited/permitted future callers are fixture-tested.
 
 ## Running it
 
-The real-source scan is retained for explicitly requested architecture review,
-not an ordinary commit or build prerequisite. With task context already prepared
-(see the [selection guide](../check-selection/README.md)), request it through:
+The real-source scan is for explicitly requested architecture review, not an
+ordinary commit or build prerequisite.
 
-```bash
-bash scripts/repo/check-selection/script.sh --checks module-index-structure --execute-local --json
-```
-
-The fixture regression proves the checker itself. It is selected when its
-checker or fixture files change, and is included in complete integration
-verification; an ordinary application or platform source change does not need
+The fixture regression proves the checker itself. Run it when its
+checker or fixture files change; an ordinary application or platform source change does not need
 to rerun it.
 
 For a narrow exploratory run:

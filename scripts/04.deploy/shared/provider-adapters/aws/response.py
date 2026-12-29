@@ -18,10 +18,6 @@
 #     path: scripts/04.deploy/shared/provider-adapters/aws/cli.py
 """AWS response semantics only; no credentials, requests, retries or persistence."""
 import re
-import subprocess
-import sys
-from functools import lru_cache
-from pathlib import Path
 
 # Absence has meaning only at an explicitly supported observation boundary.
 MISSING = {
@@ -90,16 +86,6 @@ def classify_error(service: str, operation: str, stderr: str) -> str:
     if code in {"ValidationError", "ValidationException", "InvalidParameterValue"} or stderr.startswith("Parameter validation failed:"):
         return "aws-parameter-invalid"
     return "aws-command-failed"
-
-
-@lru_cache(maxsize=8)
-def inventory_covered(root: Path) -> bool:
-    """Cheap offline repository reconciliation precedes any supported AWS call."""
-    try:
-        result=subprocess.run([sys.executable,"-B",str(root/"scripts/04.deploy/inventory-deploy-control/script.py"),"--delivery","--check"],cwd=root,capture_output=True,text=True,timeout=30)
-    except (OSError,subprocess.TimeoutExpired):
-        return False
-    return result.returncode==0
 
 
 def task_overrides_match(task: object, container_name: str, expected_environment: dict[str, str]) -> bool:

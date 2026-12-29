@@ -22,9 +22,7 @@
 # shell policy, after their own CLI/source checks. No workload selection occurs.
 candidate_image_prechecks() {
   local scope="$1" target="$2" code="$3" summary="$4" next_check="$5"
-  shift 5
   bash scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh --scope-contract "$scope" --json
-  "$@" scripts/04.deploy/inventory-deploy-control/script.py --delivery --check
   bash scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh --target-root "$target" --json
   safe_command_diagnostic "$code" package "$summary" "$next_check" -- bash scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh --contract infra/04.deploy/03.product/entrypoints/runnable-program-index.yml --json
 }

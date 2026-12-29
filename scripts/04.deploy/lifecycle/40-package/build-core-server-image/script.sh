@@ -29,7 +29,6 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 source "$ROOT/scripts/04.deploy/shared/safe-command-diagnostics.sh"
-python3 scripts/04.deploy/inventory-deploy-control/script.py --delivery --check
 TAG="entity-builder-harness/04.deploy/kanbien-core-server:local"
 ALLOW_SKIP=false
 NO_CACHE=false

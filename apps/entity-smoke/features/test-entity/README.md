@@ -153,10 +153,10 @@ exposure: deployment keeps this smoke surface private.
 
 ## Tests and present limits
 
-From the repository root, run the registered local unit:
+From the repository root, run:
 
 ```bash
-bash scripts/repo/check-selection/script.sh --checks entity-smoke-runtime --execute-local --explain
+npm run app:entity-smoke:test
 ```
 
 The [schema/service diagnostic cases](../../tests/test-entity/integration/diagnostics-runtime.test.ts),

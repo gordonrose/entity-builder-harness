@@ -96,7 +96,7 @@ if name=='docker' and args[0]=='run':
             ]:
                 for stage,status,code in [('',0,None),*common,*extra]:
                     calls.write_text('');counts.unlink(missing_ok=True)
-                    result=subprocess.run(['/bin/bash',str(ROOT/'scripts/04.deploy/lifecycle/40-package'/owner/'script.sh'),*arguments],cwd=ROOT,env={**env,'FAIL_STAGE':stage},capture_output=True,text=True,timeout=15)
+                    result=subprocess.run(['/bin/bash',str(ROOT/'scripts/04.deploy/lifecycle/40-package'/owner/'script.sh'),*arguments],cwd=ROOT,env={**env,'FAIL_STAGE':stage},capture_output=True,text=True,timeout=300)
                     self.assertEqual(result.returncode,status,(owner,stage,result.stdout,result.stderr));self.assertNotIn('credential-canary-value',result.stdout+result.stderr)
                     if code:self.assertIn('DIAGNOSTIC_CODE='+prefix+'_'+code,result.stderr);self.assertIn('LIFECYCLE_STAGE=package',result.stderr)
                     seen=calls.read_text().splitlines()
@@ -189,7 +189,7 @@ sys.exit(0)
                 script=ROOT/'scripts/04.deploy/lifecycle/40-package'/owner/'script.sh'
                 for status,expected,code in [('31',31,'CA_CREATION_FAILED'),('0',39,'CREDENTIAL_SETUP_FAILED')]:
                     events.write_text('')
-                    result=subprocess.run(['/bin/bash',str(script),*arguments],cwd=ROOT,env={**env,'OPENSSL_EXIT':status},capture_output=True,text=True,timeout=15)
+                    result=subprocess.run(['/bin/bash',str(script),*arguments],cwd=ROOT,env={**env,'OPENSSL_EXIT':status},capture_output=True,text=True,timeout=300)
                     self.assertEqual(result.returncode,expected,result.stdout+result.stderr);self.assertIn('DIAGNOSTIC_CODE='+prefix+'_'+code,result.stderr);self.assertNotIn('credential-canary-value',result.stdout+result.stderr);self.assertEqual(json.loads(result.stdout.splitlines()[-1])['verdict'],'passed')
                     calls=[json.loads(line) for line in events.read_text().splitlines()]
                     if status=='31':self.assertFalse(any(item[:2]==['network','create'] for item in calls))

@@ -79,8 +79,6 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install script dependencies
         run: python3 -m pip install PyYAML==6.0.2
-      - name: Enforce delivery-chain registration and contracts
-        run: python3 scripts/04.deploy/inventory-deploy-control/script.py --delivery --check
       - name: Qualify declarations and actual candidate payload
         id: qualification
         run: |

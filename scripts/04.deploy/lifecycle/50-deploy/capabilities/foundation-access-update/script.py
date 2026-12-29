@@ -168,7 +168,6 @@ class Provider:
                    ("iam", "list-attached-role-policies")}
         require((service, operation) in allowed, "provider-operation-unowned")
         if not self.checked:
-            require(RESPONSE.inventory_covered(ROOT), "delivery-inventory-not-covered")
             if (service, operation) != ("sts", "get-caller-identity"):
                 identity = self("sts", "get-caller-identity")
                 require(identity.get("Account") == self.selected["provider"]["account_id"], "provider-account-mismatch")
@@ -297,8 +296,7 @@ def validate_intent(intent, selected, source, store=None):
         reconstructed, _, _ = sources(selected, source["predecessor"], revision=original["revision"])
         require(original == reconstructed, "retained-intent-mismatch")
         allowed = {selected["controller"], selected["workflow"],
-                   str(Path(selected["controller"]).with_name("smoke-test.py")),
-                   "scripts/repo/diagnostic-coverage/reviews.v1.json"}
+                   str(Path(selected["controller"]).with_name("smoke-test.py"))}
         changed = git("diff", "--name-only", "--no-renames", original["revision"], source["revision"], "--").splitlines()
         require(bool(changed) and all(path in allowed or path.startswith("commitLogs/") for path in changed),
                 "retained-intent-mismatch")

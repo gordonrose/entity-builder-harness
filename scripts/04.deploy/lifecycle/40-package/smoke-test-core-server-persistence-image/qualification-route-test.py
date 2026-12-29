@@ -97,13 +97,6 @@ set -e
 command_path="$1"
 shift
 printf '%s\\n' "$command_path" >> "$QUAL_CALLS"
-if [[ "$command_path" == scripts/repo/check-selection/script.sh ]]; then
-  printf '%s\\0' "$@" > "$QUAL_PREPARATION_ARGS"
-  if [[ "$command_path" == "$QUAL_FAIL" ]]; then
-    printf '%s\\n' '{"verdict":"gap","findings":[{"code":"verification-task-context-invalid"}]}'
-    exit 23
-  fi
-fi
 if [[ "$command_path" == "$QUAL_FAIL" ]]; then exit 23; fi
 if [[ "$command_path" == "$QUAL_BUILDER" ]]; then exec /bin/bash "$command_path" "$@"; fi
 ''')
@@ -122,7 +115,6 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
     head_count, docker_args = fixture / 'head-count', fixture / 'docker-args'
     environment = {**os.environ, 'PATH': str(binaries) + os.pathsep + os.environ['PATH'], 'QUAL_ROOT': str(fixture), 'QUAL_CALLS': str(calls), 'QUAL_BUILDER': module.BUILD, 'QUAL_HEAD_COUNT': str(head_count), 'QUAL_DOCKER_ARGS': str(docker_args)}
     required = [command[1] for command in module.QUALIFICATION] + [
-        'scripts/04.deploy/inventory-deploy-control/script.py',
         'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh',
         'scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh',
         'scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh',
@@ -173,7 +165,6 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
         original_operations = operations.read_text()
         for altered in (
             original_operations.replace('  bash scripts/04.deploy/lifecycle/00-target-alignment/', '  true # bash scripts/04.deploy/lifecycle/00-target-alignment/'),
-            original_operations.replace('  "$@" scripts/04.deploy/inventory-deploy-control/script.py --delivery --check', '  if false; then\n    "$@" scripts/04.deploy/inventory-deploy-control/script.py --delivery --check\n  fi'),
             original_operations.replace('--scope-contract "$scope" --json', '--scope-contract "$scope" --json || true'),
             original_operations.replace('docker build "$@"', 'docker build'),
         ):
@@ -199,13 +190,10 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
     shutil.copyfile(ROOT / feature_path, feature)
     shared = [
         'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh',
-        'scripts/04.deploy/inventory-deploy-control/script.py',
         'scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh',
         'scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh',
     ]
-    preparation_args = fixture / 'preparation-args'
-    environment['QUAL_PREPARATION_ARGS'] = str(preparation_args)
-    feature_checks = shared + ['scripts/repo/check-selection/script.sh']
+    feature_checks = shared + ['npm:run app:entity-smoke:test', 'scripts/04.deploy/lifecycle/20-build/entity-smoke-composition/smoke-test.sh']
     for rejected in ('', *feature_checks, 'docker:info', 'docker:build'):
         calls.write_text(''); head_count.unlink(missing_ok=True); docker_args.unlink(missing_ok=True)
         result = subprocess.run(['/bin/bash', str(feature), '--tag', 'kanbien-entity-smoke:fixture'], cwd=fixture,
@@ -214,10 +202,6 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
         if not rejected:
             assert result.returncode == 0, result.stderr
             assert executed == feature_checks + ['timeout:30', 'docker:info', 'docker:build'], executed
-            assert preparation_args.read_bytes().decode().split('\0')[:-1] == [
-                '--checks', 'diagnostic-catalog-readers', 'entity-smoke-runtime', 'entity-smoke-composition', '--task-paths',
-                'infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml',
-                '--record-preparation', '--execute-local', '--json']
             assert head_count.read_text().strip() == '1'
             assert result.stdout.strip() == 'ENTITY_SMOKE_LOCAL_IMAGE_BUILT_NOT_QUALIFIED'
             assert docker_args.read_bytes().decode().split('\0')[:-1] == [
@@ -228,10 +212,6 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
         else:
             assert result.returncode != 0 and executed[-1] == rejected, (rejected, executed)
             assert not docker_args.exists() and 'BUILT_NOT_QUALIFIED' not in result.stdout
-            if rejected == 'scripts/repo/check-selection/script.sh':
-                assert result.returncode == 23
-                assert result.stdout.strip() == '{"verdict":"gap","findings":[{"code":"verification-task-context-invalid"}]}'
-                assert result.stderr == ''
             if rejected == 'docker:build':
                 assert 'DIAGNOSTIC_CODE=ENTITY_SMOKE_IMAGE_BUILD_FAILED' in result.stderr and 'build-provider-canary' not in result.stderr
     for args, extra, code in (
@@ -247,7 +227,7 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
     renamed = '''set -euo pipefail
 source scripts/04.deploy/shared/safe-command-diagnostics.sh
 source scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh
-candidate_image_prechecks fixtures/renamed/declaration.yml fixtures/renamed/scopes RENAMED_PROGRAM_INVALID 'Fixture program.' 'Inspect fixture.' python3
+candidate_image_prechecks fixtures/renamed/declaration.yml fixtures/renamed/scopes RENAMED_PROGRAM_INVALID 'Fixture program.' 'Inspect fixture.'
 candidate_image_build RENAMED_BUILD_FAILED 'Fixture build.' 'Inspect fixture.' fixtures/renamed/Dockerfile 'renamed:fixture' fixture-revision fixture-source "$QUAL_ROOT" --load
 '''
     result = subprocess.run(['/bin/bash', '-c', renamed], cwd=fixture, env={**environment, 'QUAL_FAIL': ''}, capture_output=True, text=True)

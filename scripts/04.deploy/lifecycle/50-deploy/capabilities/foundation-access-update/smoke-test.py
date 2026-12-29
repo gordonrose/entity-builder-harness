@@ -272,13 +272,10 @@ def test_original_intent_and_provider():
         wrong = copy.deepcopy(values[3]); wrong["change_set"] = "alternate-attempt"
         rejected(lambda: M.validate_intent(wrong, selected, source), "retained-operation-mismatch")
     selected, *_ = fixture()
-    with patch.object(M.RESPONSE, "inventory_covered", return_value=True), patch.object(M.CLI, "invoke_json", return_value={"Account": "999999999999"}) as invoke:
+    with patch.object(M.CLI, "invoke_json", return_value={"Account": "999999999999"}) as invoke:
         rejected(lambda: M.Provider(selected)("cloudformation", "describe-stacks", StackName=selected["stack"]), "provider-account-mismatch")
         assert invoke.call_count == 1
         assert invoke.call_args.kwargs["environment"]["AWS_MAX_ATTEMPTS"] == "1"
-    with patch.object(M.RESPONSE, "inventory_covered", return_value=False), patch.object(M.CLI, "invoke_json") as invoke:
-        rejected(lambda: M.Provider(selected)("sts", "get-caller-identity"), "delivery-inventory-not-covered")
-        invoke.assert_not_called()
     pages = iter([{"StackEvents": [{"event": 1}], "NextToken": "next"}, {"StackEvents": [{"event": 2}]}])
     assert M.rows(lambda *args, **kwargs: next(pages), "cloudformation", "describe-stack-events", "StackEvents") == [{"event": 1}, {"event": 2}]
     rejected(lambda: M.rows(lambda *args, **kwargs: {"StackEvents": [], "NextToken": "same"}, "cloudformation", "describe-stack-events", "StackEvents"), "provider-pagination-invalid")
@@ -354,7 +351,7 @@ def test_controller_correction_guards():
         original = intent["source"]
         current = {**original, "revision": "d" * 40}
         paths = [selected["controller"], selected["workflow"], str(Path(selected["controller"]).with_name("smoke-test.py")),
-                 "scripts/repo/diagnostic-coverage/reviews.v1.json", "commitLogs/session/README.md"]
+                 "commitLogs/session/README.md"]
         mode = ["100644"]
         def git(*arguments, **_kwargs):
             if arguments[:3] == ("diff", "--name-only", "--no-renames"):

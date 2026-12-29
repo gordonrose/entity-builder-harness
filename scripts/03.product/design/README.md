@@ -18,8 +18,7 @@ used_by:
 
 # Design verification commands
 
-These wrappers are registered in the [check catalogue](../../repo/check-selection/checks.yml).
-They verify shared rendering, catalogue data, product compilation and ownership.
+These wrappers verify shared rendering, catalogue data, product compilation and ownership.
 The catalogue preview and its checks are restored. Start the catalogue with
 `npm run design:dev`; build it with `npm run design:preview:build`. The brochure
 and its commands remain removed.

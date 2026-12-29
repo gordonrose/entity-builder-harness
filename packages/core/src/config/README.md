@@ -498,11 +498,6 @@ higher-level checking functions and specialised validators remain valid. It
 also does not trace arbitrary aliases or establish that every check result is
 used: caller tests and source review prove those responsibilities.
 
-The [diagnostic adoption check](../../../../scripts/repo/diagnostic-coverage/script.py)
-requires source-matched reviews and proof references for changed executable
-code. It does not establish diagnostic truth or complete validation coverage.
-Unchanged baseline files may remain documented legacy debt.
-
 The existing Core, Platform and target fixtures now include proof of checking,
 failure handling, omitted requirements and checked-result use. The actual target
 startup fixture substitutes a checker failure and a different checked port: the
@@ -1742,12 +1737,6 @@ covers precise evidence, preserved throws and read counts.
 [Core boundary tests](../../tests/test-infrastructure/static-validation/core-boundaries.test.mjs) and the
 [module-structure fixtures](../../../../scripts/repo/module-structure/smoke-test.mjs)
 cover indexes and dependency boundaries.
-
-The existing [catalogue/reader tests](../../../../scripts/repo/diagnostic-coverage/smoke-test.py)
-compare config's local definitions with its contribution to the whole-Core file.
-Their disposable package fixture checks both public exports, included JSON bytes,
-repeatable generation, stale or conflicting exports and rejected unknown/private
-report detail. They do not install packages or qualify a deployed runtime.
 
 The [actual startup fixture](../../../../scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/configuration-test.mjs)
 checks failure before pool construction and fixed startup context. The

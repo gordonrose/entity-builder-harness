@@ -43,7 +43,6 @@ def response_adapter():
 def command(args: argparse.Namespace, *items: str) -> tuple[bool, Any, str]:
     try:
         root,adapter=response_adapter()
-        if not adapter.inventory_covered(root):return False,None,"delivery-inventory-not-covered"
     except (OSError, UnicodeError, ValueError, TypeError, AttributeError, ImportError, subprocess.SubprocessError):
         return False,None,"unavailable"
     try:result = subprocess.run(["aws", *items, "--profile", args.profile, "--region", args.region, "--output", "json"], capture_output=True, text=True,timeout=30)

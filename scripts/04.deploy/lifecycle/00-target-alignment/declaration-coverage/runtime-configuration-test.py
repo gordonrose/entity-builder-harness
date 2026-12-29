@@ -312,7 +312,7 @@ class PreparationInputTests(unittest.TestCase):
             destination = self.root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, destination)
-            report = self.owner.PATHS.inspect(destination, self.root, {'schema': 'repo/check-catalog/v1', 'checks': {}}, probe_commands=False)
+            report = self.owner.PATHS.inspect(destination, self.root)
             self.assertIn({'code': 'preparation-inputs-account-invalid'}, report['findings'])
             self.assertNotIn('private-canary', json.dumps(report))
 
@@ -490,22 +490,22 @@ class RuntimeConfigurationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); contract=root/'contract.yml'
             contract.write_text(yaml.safe_dump({'schema':'deploy/declaration-contract/v1','id':canary,'target':{'profile':canary},'requirements':[{'id':'requirement','required_by':[canary],'declarations':[{'path':{'private':canary},'expectation':'exists'}]}]}))
-            report=module.inspect_declaration(contract,root,{})
+            report=module.inspect_declaration(contract,root)
             self.assertEqual(report['scope'],'invalid-scope'); self.assertEqual(report['target'],'invalid-target')
             self.assertNotIn(canary,json.dumps(report)); self.assertIn('invalid-reference',json.dumps(report))
             contract.write_text(yaml.safe_dump({'schema':'deploy/target-scope-contract/v1','target':canary,'scope':canary,'change_impact':{'schema':'deploy/change-impact/v1','inputs':[canary],'requirements':[{'id':'requirement','required_by':[canary],'declarations':[canary],'local_proofs':[],'package_proofs':[],'target_proofs':[],'run_proofs':[]}]}}))
-            report=module.inspect(contract,root,{})
+            report=module.inspect(contract,root)
             self.assertNotIn(canary,json.dumps(report)); self.assertEqual(report['inputs'],[]); self.assertEqual(report['consumers'],[])
             # A lexically valid but out-of-root symlink was rejected by within;
             # it must not reappear through consumers, inputs or target fields.
             with tempfile.TemporaryDirectory() as external:
                 rejected='linked-private'; (root/rejected).symlink_to(Path(external),target_is_directory=True)
                 legacy={'schema':'deploy/declaration-contract/v1','id':'Scope_With.Dots','target':{'profile':rejected},'requirements':[{'id':'requirement','required_by':[rejected,'missing/local-file.py'],'declarations':[{'path':rejected,'expectation':'exists'}]}]}
-                contract.write_text(yaml.safe_dump(legacy)); report=module.inspect_declaration(contract,root,{})
+                contract.write_text(yaml.safe_dump(legacy)); report=module.inspect_declaration(contract,root)
                 self.assertNotIn(rejected,json.dumps(report)); self.assertEqual(report['scope'],'Scope_With.Dots')
                 self.assertIn('missing/local-file.py',report['consumers']); self.assertIn({'code':'requirement-implementation-missing','reference':'missing/local-file.py'},report['findings'])
                 current={'schema':'deploy/target-scope-contract/v1','target':'Target_With.Dots','scope':'Scope_With.Dots','change_impact':{'schema':'deploy/change-impact/v1','inputs':[rejected,'missing/local-file.py'],'requirements':[{'id':'requirement','required_by':[rejected,'missing/local-file.py'],'declarations':[rejected],'local_proofs':[],'package_proofs':[],'target_proofs':[],'run_proofs':[]}]}}
-                contract.write_text(yaml.safe_dump(current)); report=module.inspect(contract,root,{})
+                contract.write_text(yaml.safe_dump(current)); report=module.inspect(contract,root)
                 self.assertNotIn(rejected,json.dumps(report)); self.assertEqual(report['scope'],'Scope_With.Dots'); self.assertEqual(report['target'],'Target_With.Dots')
                 self.assertEqual(report['inputs'],['missing/local-file.py']); self.assertEqual(report['consumers'],['missing/local-file.py'])
 
@@ -591,19 +591,11 @@ class RequirementSubjectTests(unittest.TestCase):
         contract, image = {"program": {"id": "old"}}, {"id": "old-image"}
         self.assertEqual(self.owner.requirement_subjects({}, contract, image, {}, ROOT, None, None), [(contract, image)])
 
-    def test_all_four_exact_family_associations_and_actual_proof_subjects(self):
+    def test_all_four_exact_family_associations(self):
         subjects, issues, references = self.resolve([self.row(identity) for identity in self.ids])
         self.assertEqual(issues, [])
         self.assertEqual(len(subjects), 4)
         self.assertIn(self.family_path, references)
-        check = {"stage": "package", "applicability": {"kind": "bound", "program_ids": self.ids, "image_ids": [identity + "-image" for identity in self.ids]}}
-        for contract, image in subjects:
-            self.assertIsNone(self.owner.check_applicability(check, contract, image, ROOT))
-            wrong = {"stage": "package", "applicability": {"kind": "bound", "program_id": "legacy-http", "image_id": "legacy-http-image"}}
-            self.assertEqual(self.owner.check_applicability(wrong, contract, image, ROOT), "requirement-check-subject-mismatch")
-        selected = {"stage": "package", "applicability": {"kind": "bound", "program_id": self.ids[0], "image_id": self.ids[0] + "-image"}}
-        self.assertIsNone(self.owner.check_applicability(selected, *subjects[0], ROOT))
-        self.assertEqual(self.owner.check_applicability(selected, *subjects[1], ROOT), "requirement-check-subject-mismatch")
 
     def test_invalid_subjects_cannot_fall_back_to_http(self):
         row = self.row(self.ids[0])

@@ -35,8 +35,9 @@ if [[ -n "$(git status --porcelain --untracked-files=all -- . ':!commitLogs')" ]
 fi
 entity_smoke_source="$(git rev-parse HEAD)"
 [[ "$entity_smoke_source" =~ ^[a-f0-9]{40}$ ]] || { printf '%s\n' 'ENTITY_SMOKE_IMAGE_SOURCE_INVALID' >&2; exit 1; }
-candidate_image_prechecks infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes ENTITY_SMOKE_IMAGE_PROGRAM_INVALID 'The isolated program contract was not confirmed.' 'Inspect the program declaration without changing accepted programs.' python3 -B
-bash scripts/repo/check-selection/script.sh --checks diagnostic-catalog-readers entity-smoke-runtime entity-smoke-composition --task-paths infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml --record-preparation --execute-local --json
+candidate_image_prechecks infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes ENTITY_SMOKE_IMAGE_PROGRAM_INVALID 'The isolated program contract was not confirmed.' 'Inspect the program declaration without changing accepted programs.'
+npm run app:entity-smoke:test
+bash scripts/04.deploy/lifecycle/20-build/entity-smoke-composition/smoke-test.sh
 if ! command -v docker >/dev/null 2>&1 || ! timeout 30 docker info >/dev/null 2>&1; then
   printf '%s\n' 'ENTITY_SMOKE_IMAGE_LOCAL_ENGINE_UNAVAILABLE' >&2; exit 1
 fi

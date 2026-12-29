@@ -65,7 +65,6 @@ def aws(service: str, *arguments: str, budget: bool = False, expect_json: bool =
     if _AWS_RESPONSE is None:
         spec=importlib.util.spec_from_file_location("aws_response",ROOT/"scripts/04.deploy/shared/provider-adapters/aws/response.py")
         _AWS_RESPONSE=importlib.util.module_from_spec(spec);spec.loader.exec_module(_AWS_RESPONSE)
-    if not _AWS_RESPONSE.inventory_covered(ROOT):return False,None,"delivery-inventory-not-covered"
     try:
         completed = subprocess.run(["aws", service, *arguments, "--profile", PROFILE, "--region", BUDGET_REGION if budget else STACK_REGION, "--output", "json", "--cli-connect-timeout", "5", "--cli-read-timeout", "20"], capture_output=True, text=True, check=False,timeout=30)
     except subprocess.TimeoutExpired:return False,None,"aws-command-timeout"

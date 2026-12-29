@@ -32,7 +32,7 @@ TARGETS = {"kanbien-core-platform", "example-target"}
 OUTCOMES = {"match", "mismatch", "missing", "unknown"}
 # Values emitted by the existing bounded AWS producer, never caller text.
 FINDINGS = {
-    "delivery-inventory-not-covered", "unavailable", "not-found", "access-denied", "invalid-response",
+    "unavailable", "not-found", "access-denied", "invalid-response",
     "arguments-invalid", "account-match", "immutable-digest-present", "foundation-ready",
     "foundation-runtime-output-missing", "accepted-release-invalid", "runtime-absent", "runtime-not-absent",
     "accepted-runtime-healthy", "restore-source-runtime-healthy", "accepted-runtime-not-healthy",
