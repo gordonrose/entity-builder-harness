@@ -140,6 +140,19 @@ async function main(): Promise<void> {
     "PLATFORM_CONTRACT_DUPLICATE_REGISTRATION",
   );
 
+  let invalidMountCalls = 0;
+  const probe = { id: appId.value, name: "Startup probe", mount() { invalidMountCalls++; } };
+  for (const invalid of [
+    { name: probe.name, mount: probe.mount },
+    { ...probe, id: false },
+    { id: probe.id, mount: probe.mount },
+    { ...probe, name: "  " },
+    { ...probe, mount: null },
+  ]) {
+    await assertMountContractError(invalid as never, "PLATFORM_CONTRACT_MALFORMED_APP");
+    equal(invalidMountCalls, 0);
+  }
+
   const namespaceMismatch = await mountPlatformAppForTest(
     definePlatformApp({
       id: appId.value,

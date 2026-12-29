@@ -144,6 +144,8 @@ export type {
 } from "./routes";
 export {
   defaultReservedPlatformRoutePaths,
+  validatePlatformAppIdentity,
+  validatePlatformAppMount,
   validatePlatformJobRegistration,
   validatePlatformPermissionDeclaration,
   validatePlatformRouteRegistration,

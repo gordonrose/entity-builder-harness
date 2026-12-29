@@ -2,9 +2,10 @@ import { withPlatformContractDiagnostic, type PlatformContractDiagnosticField, t
 import type { Permission } from "@kanbien/core/authz";
 import type { JsonValue, Result } from "@kanbien/core/shared";
 import type { Validator } from "@kanbien/core/validation";
-import type { PlatformPermissionDeclaration } from "./app";
+import type { PlatformApp, PlatformPermissionDeclaration } from "./app";
 import {
   invalidContractName,
+  malformedPlatformApp,
   malformedPlatformJob,
   malformedPlatformPermission,
   malformedPlatformRoute,
@@ -12,7 +13,7 @@ import {
   unknownPlatformPermission,
   type PlatformContractError,
 } from "./errors";
-import { isPlatformContractName } from "./identifiers";
+import { isPlatformContractName, platformAppId, type PlatformAppId } from "./identifiers";
 import type { PlatformJobRegistration } from "./jobs";
 import { isPlatformObservabilityRequirement } from "./observability-profiles";
 import type {
@@ -28,6 +29,34 @@ export const defaultReservedPlatformRoutePaths: readonly string[] = ["/", "/live
 export interface PlatformRouteValidationOptions {
   readonly declaredPermissions?: readonly Permission[];
   readonly reservedPaths?: readonly string[];
+}
+
+export function validatePlatformAppIdentity(app: PlatformApp): Result<PlatformAppId, PlatformContractError> {
+  if (!isRecord(app)) {
+    return { ok: false, error: malformedPlatformApp("declaration", "Platform app must be an object.", "object-required") };
+  }
+  const id = app.id;
+  if (typeof id !== "string") {
+    return { ok: false, error: malformedPlatformApp("id", "Platform app ID must be a string.", "string-required") };
+  }
+  const appId = platformAppId(id);
+  if (!appId.ok) return appId;
+
+  const name = app.name;
+  if (typeof name !== "string" || name.trim().length === 0) {
+    return { ok: false, error: malformedPlatformApp("name", "Platform app name must be a nonblank string.",
+      typeof name === "string" ? "invalid-format" : "string-required") };
+  }
+  return appId;
+}
+
+// Select the method once so the caller invokes the same function that passed validation.
+export function validatePlatformAppMount(app: PlatformApp): Result<PlatformApp["mount"], PlatformContractError> {
+  const mount = app.mount;
+  if (typeof mount !== "function") {
+    return { ok: false, error: malformedPlatformApp("mount", "Platform app must expose a mount function.", "function-required") };
+  }
+  return { ok: true, value: mount };
 }
 
 export function validatePlatformPermissionDeclaration(

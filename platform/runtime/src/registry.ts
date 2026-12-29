@@ -6,10 +6,11 @@ import { inspectPlatformErrorClassDeclaration, malformedPlatformObservabilityPro
 import {
   defaultReservedPlatformRoutePaths,
   duplicatePlatformRegistration,
-  platformAppId,
   platformRegistrationNamespaceMismatch,
   unknownPlatformObservabilityProfile,
   unknownPlatformPermission,
+  validatePlatformAppIdentity,
+  validatePlatformAppMount,
   validatePlatformCapabilityObservabilityProfile,
   validatePlatformJobRegistration,
   validatePlatformPermissionDeclaration,
@@ -287,7 +288,7 @@ export async function mountPlatformRuntimeApps(
     for (const app of input.apps) {
       const position = ordinal++;
       tracking = { operation: "mount", phase: "app-identity", subject: "app", boundary: "selection", effect: "step-not-invoked", ordinal: position };
-      const appId = platformAppId(String(app.id));
+      const appId = validatePlatformAppIdentity(app);
       if (!appId.ok) {
         contractErrors.push(appId.error);
         tracking = { operation: "mount", phase: "app-iteration", subject: "app", boundary: "iteration", effect: "boundary-outcome-unknown" };
@@ -302,11 +303,18 @@ export async function mountPlatformRuntimeApps(
       appIds.add(app.id);
       tracking = { operation: "mount", phase: "app-mount", subject: "app", boundary: "selection", effect: "step-not-invoked", ordinal: position };
       try {
-        let deps: PlatformMountDeps;
-        let completion: Promise<void> | void;
-        await (completion = app.mount(registry.forApp(appId.value), (
-          deps = input.deps, tracking = { ...tracking, boundary: "invocation", effect: "step-completion-unobserved" }, deps
-        )), tracking = { ...tracking, boundary: "completion" }, completion);
+        const mount = validatePlatformAppMount(app);
+        if (!mount.ok) {
+          contractErrors.push(mount.error);
+          tracking = { operation: "mount", phase: "app-iteration", subject: "app", boundary: "iteration", effect: "boundary-outcome-unknown" };
+          continue;
+        }
+        const scoped = registry.forApp(appId.value);
+        const deps = input.deps;
+        tracking = { ...tracking, boundary: "invocation", effect: "step-completion-unobserved" };
+        const completion = Reflect.apply(mount.value, app, [scoped, deps]);
+        tracking = { ...tracking, boundary: "completion" };
+        await completion;
         tracking = { ...tracking, boundary: "projection", effect: "mount-completed-result-not-returned" };
         mountedApps.push(app);
       } catch (error) {

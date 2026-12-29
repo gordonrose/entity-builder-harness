@@ -6,6 +6,7 @@ import type { JsonValue } from "@kanbien/core/shared";
 export type PlatformRegistrationKind = "app" | "route" | "permission" | "job" | "health" | "config" | "observability-profile" | "diagnostic-catalog";
 
 export type PlatformContractErrorCode =
+  | "PLATFORM_CONTRACT_MALFORMED_APP"
   | "PLATFORM_CONTRACT_MALFORMED_DIAGNOSTIC_CATALOG"
   | "PLATFORM_CONTRACT_INVALID_NAME"
   | "PLATFORM_CONTRACT_DUPLICATE_REGISTRATION"
@@ -76,6 +77,20 @@ export function platformRegistrationNamespaceMismatch(
     defaultMessage: "Platform registration name does not belong to the mounting app namespace.",
     details: { kind, appId, name },
     diagnosticRecord: platformContractDiagnosticRecord(kind, "name", "namespace-mismatch", "registration"),
+  };
+}
+
+export function malformedPlatformApp(
+  field: "declaration" | "id" | "name" | "mount",
+  reason: string,
+  condition: "object-required" | "string-required" | "invalid-format" | "function-required",
+): PlatformContractError {
+  const diagnosticField = field === "id" ? "identity" : field === "mount" ? "declaration" : field;
+  return {
+    code: "PLATFORM_CONTRACT_MALFORMED_APP",
+    defaultMessage: reason,
+    details: { field },
+    diagnosticRecord: platformContractDiagnosticRecord("app", diagnosticField, condition),
   };
 }
 

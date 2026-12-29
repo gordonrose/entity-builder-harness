@@ -12,10 +12,11 @@ import {
   defaultReservedPlatformRoutePaths,
   duplicatePlatformRegistration,
   fixedFeatureFlagReader,
-  platformAppId,
   platformRegistrationNamespaceMismatch,
   unknownPlatformObservabilityProfile,
   unknownPlatformPermission,
+  validatePlatformAppIdentity,
+  validatePlatformAppMount,
   validatePlatformCapabilityObservabilityProfile,
   validatePlatformJobRegistration,
   validatePlatformPermissionDeclaration,
@@ -375,14 +376,16 @@ export async function mountPlatformAppForTest(
 ): Promise<Result<PlatformTestMountResult, PlatformTestMountFailure>> {
   const registry = createPlatformTestRegistry(options);
   const deps = options.deps ?? createPlatformTestMountDeps();
-  const appId = platformAppId(String(app.id));
+  const appId = validatePlatformAppIdentity(app);
 
   if (!appId.ok) {
     return mountFailure([appId.error]);
   }
 
   try {
-    await app.mount(registry.forApp(appId.value), deps);
+    const mount = validatePlatformAppMount(app);
+    if (!mount.ok) return mountFailure([mount.error]);
+    await Reflect.apply(mount.value, app, [registry.forApp(appId.value), deps]);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown app mount failure.";
     const evidence = selectedConfigEvidence(error,
