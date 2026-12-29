@@ -24,7 +24,7 @@ import {
   resolvePlatformPersistenceDiagnosticOptions,
   selectPlatformPersistenceDiagnosticEvidence,
 } from "@kanbien/platform-persistence";
-import { createPlatformRuntimeRequestContext } from "@kanbien/platform-runtime";
+import { createPlatformRuntimeRequestContext, mountPlatformRuntimeApps } from "@kanbien/platform-runtime";
 import type { PlatformDiagnosticContext, PlatformDiagnosticReporter } from "@kanbien/platform-contracts";
 import { createPlatformServerShell } from "@kanbien/platform-server";
 import {
@@ -68,7 +68,7 @@ async function main(): Promise<void> {
     config: createPlatformTestConfigSource({ PLATFORM_SMOKE_APP_NAME: "Smoke Test" }),
   });
 
-  const mounted = await mountPlatformAppForTest(platformSmokeApp, { deps });
+  const mounted = await mountPlatformRuntimeApps({ apps: [platformSmokeApp], deps });
   equal(mounted.ok, true);
   if (!mounted.ok) {
     throw new Error("Expected platform-smoke app to mount.");
@@ -85,7 +85,7 @@ async function main(): Promise<void> {
   deepEqual(mounted.value.routes[0]?.observability, { kind: "profile", profile: platformSmokeEchoObservabilityProfileName });
   deepEqual(mounted.value.jobs[0]?.observability, { kind: "profile", profile: platformSmokeRebuildObservabilityProfileName });
   deepEqual(mounted.value.jobs[1]?.observability, { kind: "profile", profile: platformSmokeWorkItemDeliveryObservabilityProfileName });
-  equal(typeof mounted.value.lifecycle?.beforeStart, "function");
+  equal(typeof mounted.value.apps[0]?.lifecycle?.beforeStart, "function");
 
   const config = validatePlatformTestConfigSchemas(mounted.value.configSchemas, deps.config);
   equal(config.ok, true);
