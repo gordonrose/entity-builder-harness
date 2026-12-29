@@ -35,3 +35,7 @@ receipt. The collector pipeline mirrors one contract-pinned public ADOT image
 into the target-private repository; it does not deploy the collector. None of
 these pipelines may create, select, update, verify, restart, or roll back a
 workload. Those remain separate target-bound deploy and run controls.
+
+The core server persistence and entity-smoke workflows are simpler: they test,
+upload and scan the image, but do not attest it or write a receipt. Their
+entries in `pipeline-index.yml` still describe the older process.

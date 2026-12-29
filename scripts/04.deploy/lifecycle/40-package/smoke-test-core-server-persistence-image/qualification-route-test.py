@@ -16,67 +16,24 @@
 #   used_by:
 #   - id: deploy.test.core-server-persistence-image-payload-fixture
 #     path: scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/payload-fixture-test.sh
-import contextlib
-import copy
-import importlib.util
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-import yaml
 
 ROOT = Path(__file__).resolve().parents[5]
-VERIFIER = ROOT / 'scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/verify-workflow.py'
-spec = importlib.util.spec_from_file_location('publication_contract', VERIFIER)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-text = (ROOT / module.EXPECTED).read_text()
-workflow = yaml.safe_load(text)
-steps = workflow['jobs']['qualify-and-publish']['steps']
-step = next(item for item in steps if item.get('name') == 'Qualify declarations and actual candidate payload')
-with contextlib.chdir(ROOT):
-    assert module.qualification_route_valid(text)
-    for source in ('scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh',
-                   'scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/assemble.mjs', 'scripts/repo/workspace-build/declarations.mjs', 'scripts/repo/workspace-build/compile.mjs', 'scripts/repo/workspace-build/runtime-packages.mjs', 'scripts/04.deploy/lifecycle/20-build/runnable-program-contract/build-inputs.mjs', 'scripts/04.deploy/lifecycle/20-build/runnable-program-contract/compile.mjs', 'infra/04.deploy/03.product/entrypoints/runnable-program-index.yml',
-                   'scripts/04.deploy/lifecycle/40-package/prepare-runtime-dependencies/prepare.mjs',
-                   'scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/prepare-dependencies.mjs',
-                   'infra/04.deploy/03.product/image/core-server-persistence/Dockerfile.dockerignore',
-                   'infra/04.deploy/03.product/image/core-server-persistence/Dockerfile'):
-        selected_input = ' --input ' + source
-        assert selected_input in text
-        assert not module.qualification_route_valid(text.replace(selected_input, '')), 'omitted assembly/context input must invalidate future qualification binding'
-    for malformed in ('[]', '{jobs: []}', '{jobs: {qualify-and-publish: {steps: [null]}}}'):
-        assert not module.qualification_route_valid(malformed)
-    for change in ('missing-build', 'duplicate-build', 'ignored-failure', 'late-qualification'):
-        broken = copy.deepcopy(workflow)
-        entries = broken['jobs']['qualify-and-publish']['steps']
-        qualification = next(item for item in entries if item.get('name') == step['name'])
-        if change == 'missing-build':
-            qualification['run'] = '\n'.join(line for line in qualification['run'].splitlines() if module.BUILD not in line)
-        elif change == 'duplicate-build':
-            qualification['run'] += '\nbash ' + module.BUILD + ' --tag kanbien-core-server-persistence:qualification\n'
-        elif change == 'ignored-failure':
-            qualification['continue-on-error'] = True
-        else:
-            entries.remove(qualification)
-            entries.append(qualification)
-        assert not module.qualification_route_valid(yaml.safe_dump(broken)), change
-    for owner in ('workflow', 'job'):
-        for defaults in ({'run': {'shell': 'bash {0}'}}, {'run': {'working-directory': '/tmp'}}, None, []):
-            broken = copy.deepcopy(workflow)
-            target = broken if owner == 'workflow' else broken['jobs']['qualify-and-publish']
-            target['defaults'] = defaults
-            assert not module.qualification_route_valid(yaml.safe_dump(broken)), (owner, defaults)
+BUILD = 'scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/script.sh'
+OPERATIONS = 'scripts/04.deploy/lifecycle/40-package/build-candidate-image/operations.sh'
 
 with tempfile.TemporaryDirectory(prefix='publication qualification-') as directory:
     fixture = Path(directory)
-    builder = fixture / module.BUILD
+    builder = fixture / BUILD
     builder.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT / module.BUILD, builder)
-    operations = fixture / module.CANDIDATE_BUILD_OPERATIONS
+    shutil.copyfile(ROOT / BUILD, builder)
+    operations = fixture / OPERATIONS
     operations.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT / module.CANDIDATE_BUILD_OPERATIONS, operations)
+    shutil.copyfile(ROOT / OPERATIONS, operations)
     helper = Path('scripts/04.deploy/shared/safe-command-diagnostics.sh')
     (fixture / helper).parent.mkdir(parents=True)
     shutil.copyfile(ROOT / helper, fixture / helper)
@@ -113,8 +70,8 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
     calls = fixture / 'calls'
     boundary = fixture / 'qualification-complete'
     head_count, docker_args = fixture / 'head-count', fixture / 'docker-args'
-    environment = {**os.environ, 'PATH': str(binaries) + os.pathsep + os.environ['PATH'], 'QUAL_ROOT': str(fixture), 'QUAL_CALLS': str(calls), 'QUAL_BUILDER': module.BUILD, 'QUAL_HEAD_COUNT': str(head_count), 'QUAL_DOCKER_ARGS': str(docker_args)}
-    required = [command[1] for command in module.QUALIFICATION] + [
+    environment = {**os.environ, 'PATH': str(binaries) + os.pathsep + os.environ['PATH'], 'QUAL_ROOT': str(fixture), 'QUAL_CALLS': str(calls), 'QUAL_BUILDER': BUILD, 'QUAL_HEAD_COUNT': str(head_count), 'QUAL_DOCKER_ARGS': str(docker_args)}
+    required = [
         'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh',
         'scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh',
         'scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh',
@@ -126,7 +83,7 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
         calls.write_text('')
         head_count.unlink(missing_ok=True)
         boundary.unlink(missing_ok=True)
-        result = subprocess.run(['/bin/bash', '-e', '-c', step['run'] + '\ntouch qualification-complete\n'], cwd=fixture, env={**environment, 'QUAL_FAIL': rejected}, capture_output=True, text=True)
+        result = subprocess.run(['/bin/bash', '-e', '-c', 'bash ' + BUILD + ' --tag kanbien-core-server-persistence:qualification\ntouch qualification-complete\n'], cwd=fixture, env={**environment, 'QUAL_FAIL': rejected}, capture_output=True, text=True)
         executed = calls.read_text().splitlines()
         if not rejected:
             assert result.returncode == 0 and boundary.exists(), result.stderr
@@ -140,40 +97,7 @@ if [[ "docker:$1" == "$QUAL_FAIL" ]]; then printf 'build-provider-canary\\n' >&2
         else:
             assert result.returncode != 0 and not boundary.exists(), rejected
             assert executed.count(rejected) == 1, executed
-            if rejected not in (module.SMOKE, 'scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/capability-negative-test.py', 'scripts/04.deploy/lifecycle/40-package/package-custody-receipt/qualification.py'):
-                assert module.SMOKE not in executed and 'docker:build' not in executed, executed
-    with contextlib.chdir(fixture):
-        assert module.qualification_route_valid(text)
-        original = builder.read_text()
-        first_gate = next(line for line in module.BUILDER_PREAMBLE if line.startswith('candidate_image_prechecks '))
-        last_gate = module.BUILDER_PREAMBLE[-1]
-        for change, altered in {
-            'missing-gate': original.replace(first_gate, '# removed declaration gate'),
-            'conditional-skip': original.replace(first_gate, 'if false; then\n' + first_gate).replace(last_gate, last_gate + '\nfi'),
-            'uncalled-function': original.replace(first_gate, 'qualify() {\n' + first_gate).replace(last_gate, last_gate + '\n}'),
-            'failure-suppressed': original.replace(first_gate, first_gate + ' || true'),
-            'fail-stop-disabled': original.replace('set -euo pipefail', 'set +e'),
-            'wrong-contract': original.replace('candidate_image_prechecks infra/', 'candidate_image_prechecks other/'),
-            'late-gate': original.replace(first_gate + '\n', '').replace(module.DOCKER_BOUNDARY, module.DOCKER_BOUNDARY + '\n' + first_gate),
-            'missing-docker-boundary': original.replace(module.DOCKER_BOUNDARY, ''),
-            'second-source-read': original.replace('"$persistence_source" "$ROOT"', '"$(git rev-parse HEAD)" "$ROOT"'),
-            'unbound-source': original.replace('"$persistence_source" "$persistence_source"', 'fixture-revision fixture-source'),
-        }.items():
-            builder.write_text(altered)
-            assert not module.qualification_route_valid(text), change
-        builder.write_text(original)
-        original_operations = operations.read_text()
-        for altered in (
-            original_operations.replace('  bash scripts/04.deploy/lifecycle/00-target-alignment/', '  true # bash scripts/04.deploy/lifecycle/00-target-alignment/'),
-            original_operations.replace('--scope-contract "$scope" --json', '--scope-contract "$scope" --json || true'),
-            original_operations.replace('docker build "$@"', 'docker build'),
-        ):
-            operations.write_text(altered)
-            assert not module.qualification_route_valid(text), 'shared operation bypass must invalidate the original workflow'
-        operations.unlink()
-        assert not module.qualification_route_valid(text), 'missing common helper cannot qualify'
-        operations.write_text(original_operations)
-
+            assert 'docker:build' not in executed, executed
     for rejected in ('docker:info', 'docker:build'):
         calls.write_text(''); head_count.unlink(missing_ok=True)
         result = subprocess.run(['/bin/bash', str(builder)], cwd=fixture, env={**environment, 'QUAL_FAIL': rejected}, capture_output=True, text=True)

@@ -17,4 +17,4 @@ used_by:
 -->
 # core-server-persistence image
 
-The repository root is the build context, protected by the adjacent default-deny `Dockerfile.dockerignore`. The contract declares the runnable program, non-root user, port 3000, health routes and pinned runtime. The finished-image smoke verifies TLS database operations, enabled metric export and cleanup. Build source revision labels and publication custody receipts bind provenance.
+The repository root is the build context, protected by the adjacent default-deny `Dockerfile.dockerignore`. The contract declares the runnable program, non-root user, port 3000, health routes and pinned runtime. The finished-image smoke verifies TLS database operations, enabled metric export and cleanup. The image label `org.opencontainers.image.revision` records the commit it was built from.

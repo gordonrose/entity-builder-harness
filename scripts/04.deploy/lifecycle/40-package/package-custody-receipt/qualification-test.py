@@ -160,7 +160,7 @@ if [ "$1" = build ]; then printf "credential-canary-value\\n" >&2; exit "$BUILD_
             self.assertEqual(result.returncode,1);self.assertEqual(json.loads(result.stdout)['findings'],[{'code':'receipt-unreadable'}]);self.assertNotIn('credential-canary-value',result.stdout+result.stderr)
             result=subprocess.run(['python3','-B',str(validator),'--receipt'],capture_output=True,text=True)
             self.assertEqual(result.returncode,2);self.assertEqual(json.loads(result.stderr)['findings'],[{'code':'arguments-invalid'}])
-            for kind,filename,code in [('core-server','publish-kanbien-core-platform-core-server.yml','workflow-missing'),('core-server-persistence','publish-kanbien-core-platform-core-server-persistence.yml','workflow-missing'),('core-server-persistence-observability-collector','publish-kanbien-core-platform-observability-collector.yml','collector-custody-artifact-unreadable')]:
+            for kind,filename,code in [('core-server','publish-kanbien-core-platform-core-server.yml','workflow-missing'),('core-server-persistence-observability-collector','publish-kanbien-core-platform-observability-collector.yml','collector-custody-artifact-unreadable')]:
                 local=root/'.github/workflows'/filename;local.parent.mkdir(parents=True,exist_ok=True);local.write_bytes(b'\xffcredential-canary-value')
                 guard=ROOT/'scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform'/(kind+'-package-custody')/'verify-workflow.py'
                 argv=['python3','-B',str(guard),'--json']
@@ -214,7 +214,6 @@ sys.exit(0)
     def test_publication_guards_reject_control_and_identity_substitution(self):
         for kind, filename, job_name, qualify_name in [
             ('core-server','publish-kanbien-core-platform-core-server.yml','publish-core-server','Qualify the declared core-server candidate'),
-            ('core-server-persistence','publish-kanbien-core-platform-core-server-persistence.yml','qualify-and-publish','Qualify declarations and actual candidate payload'),
             ('core-server-persistence-observability-collector','publish-kanbien-core-platform-observability-collector.yml','build-and-qualify','Qualify exact collector startup with non-secret configuration'),
         ]:
             with self.subTest(route=kind), tempfile.TemporaryDirectory() as directory:
@@ -223,8 +222,6 @@ sys.exit(0)
                 guard=ROOT/'scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform'/(kind+'-package-custody')/'verify-workflow.py'
                 original=(ROOT/'.github/workflows'/filename).read_text();workflow=yaml.safe_load(original)
                 local=root/'.github/workflows'/filename
-                shutil.copytree(ROOT/'scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image',root/'scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image')
-                shutil.copytree(ROOT/'scripts/04.deploy/lifecycle/40-package/build-candidate-image',root/'scripts/04.deploy/lifecycle/40-package/build-candidate-image')
                 def run(text, expected):
                     local.write_text(text)
                     args=['python3','-B',str(guard),'--json']
@@ -236,16 +233,6 @@ sys.exit(0)
                     relative='scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-observability-collector-package-custody/qualify-image.sh'
                     nested=root/relative;nested.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,nested)
                 run(original,0)
-                if kind=='core-server-persistence':
-                    for stage in ['Prove fixed delivery read access','Retain pre-publication identity','Retain safe failed-operation evidence']:
-                        for change in ['omitted','suppressed','substituted','reordered']:
-                            broken=copy.deepcopy(workflow);steps=broken['jobs'][job_name]['steps'];item=next(x for x in steps if x.get('name')==stage)
-                            if change=='omitted':steps.remove(item)
-                            elif change=='suppressed':item['continue-on-error']=True
-                            elif change=='reordered':steps.remove(item);steps.insert(0,item)
-                            elif 'run' in item:item['run']=item['run'].replace('--operation reserve','--operation reconcile')
-                            else:item['with']['overwrite']=True
-                            run(yaml.safe_dump(broken,sort_keys=False),1)
                 if kind.endswith('collector'):
                     nested_original=nested.read_text()
                     proof=next(line for line in nested_original.splitlines() if line.startswith('exec python3'))
@@ -303,11 +290,7 @@ sys.exit(0)
                     else:
                         pubjob=broken['jobs']['complete-custody'] if kind.endswith('collector') else broken['jobs'][job_name]
                         publish=next(x for x in pubjob['steps'] if x.get('name','').startswith(('Publish immutable','Publish exact')))
-                        if kind=='core-server-persistence':
-                            if mutation=='publication-failstop-disabled':publish['run']+=' || true'
-                            elif mutation=='publication-identity-suppressed':publish['run']=publish['run'].replace('--operation publish','--operation reconcile')
-                            else:publish['run']=publish['run'].replace('/publication.py','/unrelated.py')
-                        elif mutation=='publication-failstop-disabled':publish['run']=publish['run'].replace('docker pull ', 'set +e\ndocker pull ')
+                        if mutation=='publication-failstop-disabled':publish['run']=publish['run'].replace('docker pull ', 'set +e\ndocker pull ')
                         elif mutation=='publication-identity-suppressed':publish['run']=publish['run'].replace('= "$qualified_image"','= "$qualified_image" || true')
                         else:publish['run']=publish['run'].replace('docker tag "$qualified_image"','docker tag unrelated:tag')
                     report=run(yaml.safe_dump(broken,sort_keys=False),1)
