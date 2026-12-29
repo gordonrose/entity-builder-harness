@@ -85,8 +85,8 @@ export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: num
     }
   }
 
-  function run(root: string, changedPaths?: string[]) {
-    return spawnSync(process.execPath, [runner], { cwd: root, encoding: "utf8", timeout: 10_000, env: {
+  function run(root: string, changedPaths?: string[], ...args: string[]) {
+    return spawnSync(process.execPath, [runner, ...args], { cwd: root, encoding: "utf8", timeout: 10_000, env: {
       ...process.env, KANBIEN_CLOUDWATCH_OTEL_RUNTIME_ROOT: join(root, outputRoot),
       ...(changedPaths === undefined ? {} : { REPO_CHECK_CHANGED_PATHS: JSON.stringify(changedPaths) }),
     } });
@@ -116,6 +116,40 @@ export function verifyRuntimeRunner(owner: string, expectedFailureExitCode?: num
     notEqual(actual.status, 0, "missing nested compilation fails the runner");
     match(actual.stderr, /Compiled (?:Core )?runtime test unavailable: .*missing-runtime\.test\.js/);
     equal(actual.stdout, "", "missing compilation is detected before other cases execute");
+  });
+
+  if (owner === "platform/runtime" || owner === "platform/health") fixture((root, source, compiled) => {
+    const runSmoke = () => run(root, undefined, "--smoke");
+    const regressionCase = "full-regression/integration/other-runtime.test.ts";
+    source("integration/smoke-runtime.test.ts", 'console.log("existing");');
+    source(regressionCase, 'console.log("regression");');
+    compiled("smoke/retired-runtime.test.js", "process.exit(92);");
+
+    const empty = runSmoke();
+    notEqual(empty.status, 0, "an empty smoke suite fails even when other tests exist");
+    match(empty.stderr, /No smoke tests found/);
+    equal(empty.stdout, "", "an empty smoke suite never falls back to running other tests");
+
+    source("smoke/integration/first-runtime.test.ts", 'console.log("first");');
+    source("smoke/unit/second-runtime.test.ts", 'console.log("second");');
+
+    const smoke = runSmoke();
+    equal(smoke.status, 0, smoke.stderr);
+    deepEqual(smoke.stdout.trim().split(/\r?\n/), ["first", "second"], "only tests under tests/smoke run");
+
+    const full = run(root);
+    equal(full.status, 0, full.stderr);
+    deepEqual(full.stdout.trim().split(/\r?\n/), ["regression", "existing", "first", "second"],
+      "the default run includes every smoke, regression and existing test exactly once");
+
+    source(regressionCase, "process.exit(9);");
+    equal(runSmoke().status, 0, "a regression-only failure leaves smoke unaffected");
+    equal(run(root).status, 9, "a regression-only failure fails the full run");
+
+    source(regressionCase, 'console.log("regression");');
+    source("smoke/unit/broken-runtime.test.ts", "process.exit(7);");
+    equal(runSmoke().status, 7, "a smoke failure fails the smoke run");
+    equal(run(root).status, 7, "a smoke failure also fails the full run");
   });
 
   if (owner === "packages/core") fixture((root, source, _compiled, implementation) => {
