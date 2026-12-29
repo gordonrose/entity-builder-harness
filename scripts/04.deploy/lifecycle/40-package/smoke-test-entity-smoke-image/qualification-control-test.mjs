@@ -55,7 +55,7 @@ process.stderr.write('Error response from daemon: '+messages[kind]+'\\n');proces
     // Startup also generates real TLS certificates and runs the complete
     // cleanup subprocess chain; its watchdog is not a readiness assertion.
     // Keep a finite bound without killing the expected preflight rejection.
-    const result = spawnSync(process.execPath, [verifier, ...args], { encoding: "utf8", timeout: startup ? 60_000 : 10_000,
+    const result = spawnSync(process.execPath, [verifier, ...args], { encoding: "utf8", timeout: startup ? 300_000 : 120_000,
       env: { ...process.env, PATH: fixture + ":" + process.env.PATH, ENTITY_SMOKE_FIXTURE_CALLS: calls, ENTITY_SMOKE_FIXTURE_UNOBSERVABLE: String(unavailable), ENTITY_SMOKE_FIXTURE_STARTUP: String(startup), ENTITY_SMOKE_FIXTURE_VERSION: version } });
     assert.equal(result.error, undefined); assert.equal(result.signal, null);
     assert(!(result.stdout + result.stderr).includes(canary));

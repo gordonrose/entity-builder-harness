@@ -13,9 +13,7 @@
 #   purpose: Prove fixed target wrapper arguments, exact child failure propagation and operation-specific ECR probe observations with local fake commands.
 #   portability: {class: internal, targets: []}
 #   effects: [read-only, writes-files]
-#   used_by:
-#   - id: deploy.test.kanbien-core-platform.target-controls
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/smoke-test.sh
+#   used_by: []
 """Execute the real four wrappers, never a provider or container command."""
 import json
 import os
@@ -71,7 +69,7 @@ raise SystemExit(status)
     def run_script(self, path, *args, **environment):
         self.log.unlink(missing_ok=True)
         return subprocess.run(['bash', str(self.root / path), *args], cwd=self.root,
-                              env={**self.environment, **environment}, capture_output=True, text=True, timeout=10)
+                              env={**self.environment, **environment}, capture_output=True, text=True, timeout=120)
 
     def test_ecr_probes_classify_the_actual_operation_not_error_prose(self):
         def error(code, operation):

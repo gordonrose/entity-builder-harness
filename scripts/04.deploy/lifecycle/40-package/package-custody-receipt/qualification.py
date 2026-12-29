@@ -16,10 +16,6 @@
 #   used_by:
 #   - id: deploy.validation.package-qualification-workflow
 #     path: scripts/04.deploy/lifecycle/40-package/package-custody-receipt/workflow_guard.py
-#   - id: deploy.capability.scheduling-control
-#     path: scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.py
-#   - id: deploy.library.kanbien-core-platform.persistence-proof-receipts
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/proof-receipts.py
 """Bind local qualification to the exact image ID and selected non-secret inputs."""
 import argparse
 import hashlib

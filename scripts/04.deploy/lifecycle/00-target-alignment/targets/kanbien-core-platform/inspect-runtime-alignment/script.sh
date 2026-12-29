@@ -13,9 +13,7 @@ set -euo pipefail
 #   kind: script
 #   purpose: Bind the core platform's qualified package and fixed AWS target to bounded read-only alignment inspection.
 #   portability: { class: internal, targets: [] }
-#   used_by:
-#   - id: deploy.command.kanbien-core-platform.prepare-candidate
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/prepare-candidate/script.sh
+#   used_by: []
 #   effects: [network]
 ROOT="$(git rev-parse --show-toplevel)"
 receipt=""

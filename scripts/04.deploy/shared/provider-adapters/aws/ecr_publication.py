@@ -14,8 +14,6 @@
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network, writes-files]
 #   used_by:
-#   - id: deploy.command.entity-smoke.immutable-publication
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/entity-smoke-package-custody/publication.py
 #   - id: deploy.command.core-server-persistence.immutable-publication
 #     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-package-custody/publication.py
 import argparse

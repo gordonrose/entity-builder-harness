@@ -122,33 +122,6 @@ assert "synthetic-only" not in json.dumps(diagnostics.classify_cloudformation_fa
 assert diagnostics.classify_cloudformation_failure({"Status": "FAILED"}, historical) == ("provider-details-unavailable", {"provider_status": "FAILED"}, "rejected")
 assert diagnostics.classify_cloudformation_failure({"Status": "PRIVATE_CF_CANARY"}, historical) == ("provider-details-unavailable", {}, "unknown")
 
-surface_spec = importlib.util.spec_from_file_location("restoration_verifier_surface", ROOT / "scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-restoration-verifier-surface/script.py")
-surface = importlib.util.module_from_spec(surface_spec)
-assert surface_spec and surface_spec.loader
-surface_spec.loader.exec_module(surface)
-digest="sha256:"+"a"*64;name=surface.change_name(digest,"image");parameters={"RestoreVerifierImageDigest":digest}
-rejected_review={"Status":"CREATE_COMPLETE","ExecutionStatus":"AVAILABLE","ChangeSetName":name,"Parameters":[{"ParameterKey":key,"ParameterValue":value} for key,value in parameters.items()],"Changes":[]}
-for failed_delete in (True,False):
- calls=[]
- def provider(*parts):
-  calls.append(parts)
-  if parts[1]=="delete-change-set":return (not failed_delete),None,"aws-command-timeout" if failed_delete else "ok"
-  return True,rejected_review,"ok"
- capture=io.StringIO()
- with patch.object(surface.time,"sleep") as pause,redirect_stdout(capture):
-  assert surface.discard_rejected_image_review(SimpleNamespace(aws=provider),name,digest,parameters)==1
- body=json.loads(capture.getvalue());assert body["verdict"]=="uncertain"
- assert body["facts"]=={"change_set":name,"restore_verifier_image_digest":digest,"mode":"image"}
- assert [parts[1] for parts in calls]==["describe-change-set","delete-change-set"]+([] if failed_delete else ["describe-change-set"]*6)
- assert pause.call_count==(0 if failed_delete else 5)
- assert all(item.args==(2,) and item.kwargs=={} for item in pause.call_args_list)
- assert body["findings"]==[{"code":"aws-command-timeout" if failed_delete else "persistence-restoration-image-review-discard-not-confirmed"}]
-calls=[]
-def restricted(*parts):calls.append(parts);return True,rejected_review,"ok"
-capture=io.StringIO()
-with redirect_stdout(capture):assert surface.discard_rejected_image_review(SimpleNamespace(aws=restricted),name,digest,{"RestoreVerifierImageDigest":"sha256:"+"b"*64})==1
-assert len(calls)==1 and json.loads(capture.getvalue())["verdict"]=="blocked"
-
 with tempfile.TemporaryDirectory() as directory:
     report_path = Path(directory) / "diagnostic.json"
     diagnostics.write_report(report_path, valid())
@@ -227,8 +200,7 @@ with tempfile.TemporaryDirectory() as directory:
   environment={**os.environ,'PATH':str(binary)+os.pathsep+os.environ['PATH'],'B10_FIXTURE_ROOT':str(fixture),'B10_FIXTURE_LOG':str(log),'B10_FIRST_STATUS':str(first),'B10_SECOND_STATUS':str(second)}
   result=subprocess.run([shutil.which('bash'),str(ROOT/'scripts/04.deploy/shared/deployment-operation-diagnostics-smoke-test.sh')],env=environment,capture_output=True,text=True,timeout=10)
   assert result.returncode==status and result.stdout==result.stderr==''
-  binding_path=fixture/'scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/deployment-diagnostics/tests/binding-test.py'
   expected=['python:-B '+str(children/'deployment-operation-diagnostics-smoke-test.py')]
-  if not first:expected+=['python:-B '+str(binding_path),'bash-suite']
+  if not first:expected+=['bash-suite']
   assert log.read_text().splitlines()==expected
 print("Shared deployment-operation diagnostics tests passed (report, CloudFormation, safe CLI and wrapper dispatch).")

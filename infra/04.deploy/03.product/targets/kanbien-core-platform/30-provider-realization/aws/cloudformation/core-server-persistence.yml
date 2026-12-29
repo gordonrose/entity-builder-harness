@@ -11,9 +11,7 @@
 #   kind: cloudformation-template
 #   purpose: Define the private PostgreSQL persistence candidate, its isolated server, verifier, ordinary-migration, and administration ECS workload identities, and its native RDS recovery controls.
 #   portability: { class: internal, targets: [] }
-#   used_by:
-#   - id: deploy.command.kanbien-core-platform.create-core-server-persistence-change-set
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/create-change-set/script.py
+#   used_by: []
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Private PostgreSQL persistence candidate for kanbien-core-platform; no public database or ingress.
 

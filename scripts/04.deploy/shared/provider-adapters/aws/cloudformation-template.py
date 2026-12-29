@@ -13,9 +13,7 @@
 #   purpose: Normalize provider CloudFormation template bodies for exact source comparison while rejecting ambiguous mappings.
 #   portability: { class: reusable, targets: [entity-builder] }
 #   effects: [read-only]
-#   used_by:
-#   - id: deploy.command.kanbien-core-platform.execute-runtime-change-set
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/deploy-candidate/deploy.py
+#   used_by: []
 """AWS syntax normalization only; deployment qualification remains target-owned."""
 import json
 import yaml

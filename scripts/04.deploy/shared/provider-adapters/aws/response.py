@@ -16,12 +16,6 @@
 #   used_by:
 #   - id: deploy.library.aws.cli-invocation
 #     path: scripts/04.deploy/shared/provider-adapters/aws/cli.py
-#   - id: deploy.library.kanbien-core-platform.persistence-ecs-task-evidence
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/ecs-task-evidence.py
-#   - id: deploy.library.entity-smoke.task-control
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/implementation/task-control.py
-#   - id: deploy.command.kanbien-core-platform.prepare-core-server-persistence-candidate
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/prepare-candidate/script.py
 """AWS response semantics only; no credentials, requests, retries or persistence."""
 import re
 import subprocess

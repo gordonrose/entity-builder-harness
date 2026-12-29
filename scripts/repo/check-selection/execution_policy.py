@@ -15,8 +15,6 @@
 #   used_by:
 #   - id: repo.compiler.check-selection
 #     path: scripts/repo/check-selection/script.py
-#   - id: deploy.command.entity-smoke.infrastructure.implementation
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/orchestration/commands/script.py
 """Consume and retain runner observations; selector/cache own execution and proof."""
 from __future__ import annotations
 

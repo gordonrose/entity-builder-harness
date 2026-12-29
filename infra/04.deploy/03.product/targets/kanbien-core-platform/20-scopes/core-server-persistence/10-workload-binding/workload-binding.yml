@@ -153,8 +153,8 @@ runtime_requirements:
   - artifacts/kanbien-core-server-persistence-administration.main.js
 - workload: persistence-restoration-verifier-task
   declaration_workload: persistence-restoration-verifier
+  # PERSISTENCE_POSTGRES_HOST is the restored database address, given when the task is started.
   required_names:
-  - PERSISTENCE_POSTGRES_HOST
   - PERSISTENCE_POSTGRES_PORT
   - PERSISTENCE_POSTGRES_DATABASE
   - PERSISTENCE_POSTGRES_SCHEMA
@@ -166,8 +166,3 @@ runtime_requirements:
   identity_required: true
   command:
   - artifacts/kanbien-core-server-persistence-restore-verifier.main.js
-  runtime_inputs:
-    PERSISTENCE_POSTGRES_HOST:
-      source: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/rehearse-isolated-database-restore/script.py
-      command: connection-diagnostic
-      proof: restore-connection-diagnostics

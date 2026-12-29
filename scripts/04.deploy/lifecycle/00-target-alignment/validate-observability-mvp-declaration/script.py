@@ -16,8 +16,6 @@
 #   used_by:
 #   - id: deploy.command.core-platform-target-declaration
 #     path: scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.sh
-#   - id: deploy.command.kanbien-core-platform.collect-persistence-acceptance-evidence
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/collect-acceptance-evidence/script.sh
 #   effects: [read-only]
 from __future__ import annotations
 
@@ -94,10 +92,8 @@ def check(root: Path) -> None:
     if set(native) != set(expected_rds) or any(item.get("source") != "rds-native" or item.get("namespace") != "AWS/RDS" or item.get("metric") != expected_rds[item_id] for item_id, item in native.items()):
         raise Failure("observability-rds-metric-catalogue-invalid")
     collector = mapping(observability.get("collector"), "observability-collector-invalid")
-    if collector.get("runtime_dependency") != "dedicated-private-otel-collector-service" or collector.get("adapter") != "@kanbien/platform-adapter-aws-observability-cloudwatch" or collector.get("endpoint") != "http://observability-collector.kanbien-core-platform.internal:4318/v1/metrics" or collector.get("configuration_delivery") != "target-owned-allowlisted-non-secret-container-environment" or collector.get("activation_control") != "scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-observability-mvp-surface/script.sh" or collector.get("deployment_status") != "governed-private-service-update-pending-live-proof" or collector.get("prohibited_topology") != "task-local-sidecar-sharing-server-task-role" or collector.get("identity_boundary") != "separate-collector-task-role-no-rds-connect" or collector.get("network_boundary") != "server-to-collector-otlp-4318-only-collector-to-private-aws-endpoints-443-only":
+    if collector.get("runtime_dependency") != "dedicated-private-otel-collector-service" or collector.get("adapter") != "@kanbien/platform-adapter-aws-observability-cloudwatch" or collector.get("endpoint") != "http://observability-collector.kanbien-core-platform.internal:4318/v1/metrics" or collector.get("configuration_delivery") != "target-owned-allowlisted-non-secret-container-environment" or collector.get("deployment_status") != "governed-private-service-update-pending-live-proof" or collector.get("prohibited_topology") != "task-local-sidecar-sharing-server-task-role" or collector.get("identity_boundary") != "separate-collector-task-role-no-rds-connect" or collector.get("network_boundary") != "server-to-collector-otlp-4318-only-collector-to-private-aws-endpoints-443-only":
         raise Failure("observability-collector-invalid")
-    if not (ROOT / collector["activation_control"]).is_file():
-        raise Failure("observability-collector-activation-control-unavailable")
     alarms = mapping(observability.get("alarms"), "observability-alarm-policy-invalid")
     if contains_recipient(alarms):
         raise Failure("observability-notification-recipient-prohibited")
@@ -107,7 +103,7 @@ def check(root: Path) -> None:
     if len(alarm_definitions) != 2 or readiness_alarm is None or storage_alarm is None or readiness_alarm.get("source") != "application" or readiness_alarm.get("treat_missing_data") != "breaching" or storage_alarm.get("source") != "rds-native" or storage_alarm.get("treat_missing_data") != "not-breaching":
         raise Failure("observability-alarm-policy-invalid")
     acceptance = mapping(observability.get("acceptance"), "observability-acceptance-invalid")
-    if acceptance.get("collector") != "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/collect-acceptance-evidence/script.sh" or acceptance.get("receipt_location") != "30-release-evidence/observability-receipts" or acceptance.get("required_receipts") != ["readiness-failure-observed", "readiness-alarm-notified", "readiness-recovery-observed"] or acceptance.get("status") != "required-before-observability-mvp-acceptance":
+    if acceptance.get("receipt_location") != "30-release-evidence/observability-receipts" or acceptance.get("required_receipts") != ["readiness-failure-observed", "readiness-alarm-notified", "readiness-recovery-observed"] or acceptance.get("status") != "required-before-observability-mvp-acceptance":
         raise Failure("observability-acceptance-invalid")
     foundation = document(root / "10-foundation" / "observability.yml", "observability-foundation-unreadable")
     if foundation.get("schema") != "deploy/observability-foundation/v1" or foundation.get("target") != TARGET or foundation.get("status") != "local-contract-validated-live-proof-required" or contains_recipient(foundation):
