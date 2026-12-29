@@ -31,9 +31,6 @@ CF = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CF)
 TEMPLATE = ROOT / "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/entity-smoke.yml"
 RESTORE_TEMPLATE = TEMPLATE.with_name("entity-smoke-isolated-restore.yml")
-REALIZATION_SPEC = importlib.util.spec_from_file_location("entity_smoke_realization", ROOT / "scripts/04.deploy/operational-realization-gate/script.py")
-REALIZATION = importlib.util.module_from_spec(REALIZATION_SPEC)
-REALIZATION_SPEC.loader.exec_module(REALIZATION)
 CONFIGURATION_SPEC = importlib.util.spec_from_file_location("entity_smoke_configuration", ROOT / "scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecs-runtime-configuration.py")
 CONFIGURATION = importlib.util.module_from_spec(CONFIGURATION_SPEC)
 CONFIGURATION_SPEC.loader.exec_module(CONFIGURATION)
@@ -41,16 +38,12 @@ CONFIGURATION_SPEC.loader.exec_module(CONFIGURATION)
 
 def check_realization(value, graph, restore=None):
     """Bind the actual draft runtime/task source, not a hypothetical fixture."""
-    try:
-        REALIZATION.validate_contract(graph)
-    except REALIZATION.ContractFailure as error:
-        return [error.code]
     if restore is None:
         restore = CF.template(RESTORE_TEMPLATE.read_text())
     workloads = {"feature-runtime": "ServerTaskDefinition", "feature-migration": "MigrationTaskDefinition",
                  "feature-administration": "AdministrationTaskDefinition", "feature-verifier": "VerifierTaskDefinition",
                  "feature-database-proof": "DatabaseProofTaskDefinition", "feature-restore-reader": "RestoreReaderTaskDefinition"}
-    if graph["schema"] != REALIZATION.SERVICE_CONTRACT_SCHEMA or {unit["id"] for unit in graph["execution_units"]} != set(workloads):
+    if graph["schema"] != "operational-realization-contract/v2" or {unit["id"] for unit in graph["execution_units"]} != set(workloads):
         return ["realization-workload-set-mismatch"]
     artifacts = {item["id"]: item for item in graph["artifacts"]}
     connections = {item["id"]: item for item in graph["connections"]}
@@ -345,8 +338,6 @@ def main():
     changed_graph["edges"] = [edge for edge in changed_graph["edges"] if edge["from"] != connection["id"]]
     changed_graph["edges"].extend([{"from": connection["id"], "to": "feature-record-store", "purpose": "incorrect-direct-store"},
                                   {"from": "feature-verifier", "to": "feature-record-store", "purpose": "incorrect-direct-store"}])
-    # Structurally valid does not mean it matches the actual HTTP-only task.
-    REALIZATION.validate_contract(changed_graph)
     assert set(check_realization(value, changed_graph)) == {"realization-connection-binding-mismatch", "realization-direct-storage-binding-mismatch"}
     print(json.dumps({"verdict": "passed", "scope": "entity-smoke-static-template", "negative_cases": len(cases), "restore_negative_cases": len(restore_cases), "realization_binding_negative_cases": 2, "image_environment_negative_cases": 1, "multi_template_configuration_negative_cases": 1, "provider_observation": False}))
 

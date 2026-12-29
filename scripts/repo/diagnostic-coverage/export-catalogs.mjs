@@ -14,8 +14,8 @@
 //   portability: { class: source-only, targets: [] }
 //   effects: [read-only, writes-files]
 //   used_by:
-//   - id: repo.diagnostics.coverage
-//     path: scripts/repo/diagnostic-coverage/script.sh
+//   - id: repo.diagnostics.readme
+//     path: scripts/repo/diagnostic-coverage/README.md
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

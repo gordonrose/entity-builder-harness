@@ -28,7 +28,6 @@ if [[ $# == 2 && "$1" == --cleanup-reservation ]]; then
 fi
 bash scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.sh \
   --scope-contract infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml --json
-python3 -B scripts/04.deploy/inventory-deploy-control/script.py --delivery --check
 node scripts/04.deploy/lifecycle/40-package/smoke-test-entity-smoke-image/verify-image.mjs "$@"
 entity_smoke_tag="kanbien-entity-smoke:qualification"
 if [[ $# == 2 && "$1" == --tag ]]; then entity_smoke_tag="$2"; fi

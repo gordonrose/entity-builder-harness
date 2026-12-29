@@ -47,7 +47,6 @@ def copy(root,relative):
 
 def fixture_root(root):
  for path in ['scripts/04.deploy/shared/provider-adapters/aws/response.py']:copy(root,path)
- inventory=root/'scripts/04.deploy/inventory-deploy-control/script.py';inventory.parent.mkdir(parents=True);inventory.write_text('print("covered synthetic fixture")\n')
 
 class RecoveryCli(unittest.TestCase):
  def _check_known_reads_exclude_unknown_or_effectful_lookalikes(self):

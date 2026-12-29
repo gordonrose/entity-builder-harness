@@ -28,19 +28,14 @@ test inputs, not evidence of durable storage.
 From the repository root:
 
 ```bash
-bash scripts/repo/check-selection/script.sh \
-  --checks entity-smoke-composition --execute-local --explain
+bash scripts/04.deploy/lifecycle/20-build/entity-smoke-composition/smoke-test.sh
 ```
 
 The suite compiles fresh output, opens loopback HTTP listeners
 and removes only its own temporary build directory. It does not launch provider
 tasks, create a database, publish an image or approve a deployment.
 
-During development, changes to the app or this composition select the check
-through [the existing catalogue](../../../../repo/check-selection/checks.yml).
-The app's own type and use-case tests remain a separate `entity-smoke-runtime`
-unit. Expected runtime is an estimate, not a changed timeout or permission to
-skip slower proof.
+The app's own type and use-case tests are separate: `npm run app:entity-smoke:check`.
 
 ## Files and execution
 

@@ -140,15 +140,10 @@ report = json.loads(result.stdout)
 assert 'change-impact-declaration-missing' in {item['code'] for item in report['findings']}, report
 assert not marker.exists(), 'Docker must not be called after a declaration gap'
 print('Persistence package stage regression passed (declaration gap blocks before Docker).')
-# Isolate the next required stage with the real generic inventory/health checks.
+# Isolate the next required stage with the real generic health checks.
 # Coverage itself was exercised above; this stub lets us prove corrupt health
 # cannot reach composition or Docker even when the requirement chain is covered.
 (fixture / coverage / 'script.sh').write_text('#!/usr/bin/env bash\nprintf \'%s\\n\' \'{"verdict":"covered"}\'\n')
-# Delivery inventory has its own CLI regression suite; isolate the later health
-# gate here so malformed health is rejected by its owning implementation.
-inventory = fixture / 'scripts/04.deploy/inventory-deploy-control/script.py'
-inventory.parent.mkdir(parents=True)
-inventory.write_text('print(\'{"verdict":"covered"}\')\n')
 capabilities = (
     'scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery',
     'scripts/04.deploy/lifecycle/60-run/validate-health-failure-and-recovery-declaration',
