@@ -51,6 +51,25 @@ jobs:
           tests=scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image
           bash "$tests/script.sh" --tag "$LOCAL_IMAGE" --port 39455
           python3 "$tests/capability-negative-test.py" --image "$LOCAL_IMAGE"
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.70.0
+          cache: true
+      # The AWS scan after the upload finds nothing at all in Debian 13 distroless images,
+      # even where Trivy lists dozens of problems. This is the scan that counts.
+      # CVE-2026-146838 (libc6): Debian 13 has no fix yet, so the Dockerfile disables the two
+      # faulty text formats. Trivy only sees the version number and still reports it, so it is
+      # skipped here, but only after checking that both files really are disabled.
+      - name: Fail if the image has high or critical security problems
+        run: |
+          docker run --rm --entrypoint /nodejs/bin/node "$LOCAL_IMAGE" -e '
+            for (const name of ["CP1255", "CP1258"]) {
+              const file = `/usr/lib/x86_64-linux-gnu/gconv/${name}.so`;
+              if (require("fs").statSync(file).size !== 0) throw new Error(`${name} is not disabled`);
+            }'
+          echo CVE-2026-146838 > "$RUNNER_TEMP/skipped-problems.txt"
+          trivy image --image-src docker --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
+            --ignorefile "$RUNNER_TEMP/skipped-problems.txt" "$LOCAL_IMAGE"
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -78,6 +97,6 @@ jobs:
             echo '## Core server image published'
             echo "- Commit: $GITHUB_SHA"
             echo "- Image: $ECR_URI@${{ steps.image.outputs.digest }}"
-            echo '- Security scan: no high or critical problems'
+            echo '- Security scan (Trivy): no high or critical problems, except CVE-2026-146838, which is disabled in the image'
             echo '- Deployed: no'
           } >> "$GITHUB_STEP_SUMMARY"

@@ -66,11 +66,16 @@ RUN npm ci --ignore-scripts \
  && node scripts/04.deploy/lifecycle/20-build/runnable-program-contract/compile.mjs --program kanbien-core-server-persistence --outDir /payload/artifacts --incremental false \
  && node scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/prepare-runtime.mjs --compiled-root /payload/artifacts \
  && node scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/prepare-dependencies.mjs /app /payload/node_modules \
- && NODE_PATH=/payload/node_modules node scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/verify-runtime.mjs --compiled-root /payload/artifacts
+ && NODE_PATH=/payload/node_modules node scripts/04.deploy/lifecycle/40-package/build-core-server-persistence-image/verify-runtime.mjs --compiled-root /payload/artifacts \
+ && touch /payload/disabled
 FROM ${RUNTIME_NODE_IMAGE}
 ARG SOURCE_COMMIT_SHA=unknown
 LABEL org.opencontainers.image.title="kanbien-core-server-persistence"
 WORKDIR /app
+# CVE-2026-146838: Debian 13 has no fix yet for a bug in converting text to CP1255 and
+# CP1258. Empty files here disable both formats. Remove once the base has fixed libc6.
+COPY --from=build /payload/disabled /usr/lib/x86_64-linux-gnu/gconv/CP1255.so
+COPY --from=build /payload/disabled /usr/lib/x86_64-linux-gnu/gconv/CP1258.so
 COPY --chown=nonroot:nonroot --from=build /payload/artifacts/ ./artifacts/
 COPY --chown=nonroot:nonroot --from=build /payload/node_modules/ ./artifacts/node_modules/
 COPY --chown=nonroot:nonroot platform/adapters/aws/persistence/postgresql/assets/rds-eu-west-1-bundle.crt ./assets/rds-eu-west-1-bundle.crt
