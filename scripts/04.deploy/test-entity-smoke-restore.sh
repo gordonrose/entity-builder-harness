@@ -8,7 +8,9 @@
 # record from there. It never restores over the live database.
 # Needs the app running: deploy it first. It removes only what it created.
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/entity-smoke-aws.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/aws-helpers.sh"
+STACK=kanbien-core-platform-entity-smoke
+SERVICE=kanbien-core-platform-entity-smoke
 [[ $# == 0 ]] || die "this test takes no options"
 
 ID="$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
