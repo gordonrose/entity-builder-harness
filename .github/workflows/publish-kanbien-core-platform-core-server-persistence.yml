@@ -51,6 +51,15 @@ jobs:
           tests=scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image
           bash "$tests/script.sh" --tag "$LOCAL_IMAGE" --port 39455
           python3 "$tests/capability-negative-test.py" --image "$LOCAL_IMAGE"
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.70.0
+          cache: true
+      # The AWS scan after the upload finds nothing at all in Debian 13 distroless images,
+      # even where Trivy lists dozens of problems. This is the scan that counts.
+      - name: Fail if the image has high or critical security problems
+        run: |
+          trivy image --image-src docker --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$LOCAL_IMAGE"
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -78,6 +87,6 @@ jobs:
             echo '## Core server image published'
             echo "- Commit: $GITHUB_SHA"
             echo "- Image: $ECR_URI@${{ steps.image.outputs.digest }}"
-            echo '- Security scan: no high or critical problems'
+            echo '- Security scan (Trivy): no high or critical problems'
             echo '- Deployed: no'
           } >> "$GITHUB_STEP_SUMMARY"

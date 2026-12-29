@@ -62,6 +62,19 @@ jobs:
         run: |
           node scripts/04.deploy/lifecycle/40-package/smoke-test-entity-smoke-image/verify-image.mjs --tag "$LOCAL_IMAGE"
           python3 scripts/04.deploy/lifecycle/40-package/smoke-test-entity-smoke-image/capability-negative-test.py --image "$LOCAL_IMAGE"
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.70.0
+          cache: true
+      # The AWS scan after the upload finds nothing at all in Debian 13 distroless images,
+      # even where Trivy lists dozens of problems. This is the scan that counts.
+      # Accepted for this image by the project owner on 2026-12-28. Remove once Debian has a fix.
+      #   CVE-2026-146838 (libc6): only affects a rare Yiddish text format
+      - name: Fail if the image has high or critical security problems
+        run: |
+          echo CVE-2026-146838 > "$RUNNER_TEMP/accepted-problems.txt"
+          trivy image --image-src docker --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
+            --ignorefile "$RUNNER_TEMP/accepted-problems.txt" "$LOCAL_IMAGE"
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -94,6 +107,6 @@ jobs:
             echo '## Entity-smoke image published'
             echo "- Commit: $GITHUB_SHA"
             echo "- Image: $ECR_URI@${{ steps.image.outputs.digest }}"
-            echo '- Security scan: no critical problems, and no high ones beyond the three accepted in the workflow'
+            echo '- Security scan (Trivy): no critical problems, and no high ones beyond the one accepted in the workflow'
             echo '- Deployed: no'
           } >> "$GITHUB_STEP_SUMMARY"
