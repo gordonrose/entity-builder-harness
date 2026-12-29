@@ -40,6 +40,8 @@ Parameters:
   # target-owned topic and awaits the recipient's normal SNS confirmation.
   ObservabilityAlertEmail: { Type: String, NoEcho: true, Default: '', AllowedPattern: '^$|^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$' }
   SourceRevision: { Type: String, AllowedPattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$' }
+  # 0 stops the server and its monitoring collector; 1 runs one of each.
+  ServerDesiredCount: { Type: Number, Default: 0, AllowedValues: [0, 1] }
   EnableAwsEndpoints:
     Type: String
     Description: "'false' removes the private AWS service endpoints (~$32/month) while no tasks run. Set 'true' before starting any service."
@@ -621,7 +623,7 @@ Resources:
     Properties:
       ServiceName: kanbien-core-platform-core-server-persistence
       Cluster: !Ref ClusterArn
-      DesiredCount: 1
+      DesiredCount: !Ref ServerDesiredCount
       LaunchType: FARGATE
       PlatformVersion: '1.4.0'
       EnableExecuteCommand: false
@@ -706,7 +708,7 @@ Resources:
     Properties:
       ServiceName: kanbien-core-platform-observability-collector
       Cluster: !Ref ClusterArn
-      DesiredCount: 1
+      DesiredCount: !Ref ServerDesiredCount
       LaunchType: FARGATE
       PlatformVersion: '1.4.0'
       EnableExecuteCommand: false

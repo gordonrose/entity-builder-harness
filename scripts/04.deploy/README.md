@@ -40,10 +40,9 @@ homes.
 | Compile and qualify source locally | [20-build](lifecycle/20-build/) | Runnable-program contracts, composition tests and shared qualification; no cloud work. |
 | Assemble, qualify and publish a package | [40-package](lifecycle/40-package/) | Image/payload construction and immutable package custody; publication keeps its own authority. |
 | Deploy Entity Smoke to AWS | [deploy-entity-smoke.sh](deploy-entity-smoke.sh) | Shows the AWS changes, asks for a yes, deploys the image and checks it. `--go-back` returns to an earlier image. |
+| Deploy the core server to AWS | [deploy-core-server.sh](deploy-core-server.sh) | Works the same way, and stops if AWS would remove or replace the database or its passwords. |
 | Prove the database can be restored | [test-entity-smoke-restore.sh](test-entity-smoke-restore.sh) | Restores a snapshot into a temporary database, reads a test record and removes what it made. |
 | Change the shared AWS foundation | [50-deploy core target](lifecycle/50-deploy/targets/kanbien-core-platform/) | Foundation budget and access changes. |
-
-The core server has no deploy script at the moment.
 
 An Entity Smoke source change begins at
 [its local composition checks](lifecycle/20-build/entity-smoke-composition/).
