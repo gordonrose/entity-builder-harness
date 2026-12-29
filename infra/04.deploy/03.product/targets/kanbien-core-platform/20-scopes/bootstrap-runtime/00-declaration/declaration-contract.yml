@@ -25,8 +25,6 @@ target: kanbien-core-platform
 scope: bootstrap-runtime
 status: healthy-runtime-accepted
 owner: platform-runtime
-acceptance:
-  route: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/00-declaration/acceptance-route-contract.yml
 program:
   id: kanbien-core-server
   contract: infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
@@ -187,19 +185,13 @@ change_impact:
   - infra/04.deploy/03.product/entrypoints/kanbien-core-server.tsconfig.json
   - infra/04.deploy/03.product/image/core-server
   - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime
-  - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/bootstrap-runtime
   requirements:
   - id: runtime-implementation-and-release-proof
     purpose: Keep the declared runtime, dependent contracts, package and deployment
       consumers connected to their existing checks.
     owner: platform-runtime
     required_by:
-    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/bootstrap-runtime/restore-accepted-release/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/create-change-set/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/deploy-candidate/script.sh
     - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/release-contract/script.sh
-    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/bootstrap-runtime/rehearse-accepted-workload-replacement/script.sh
-    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/bootstrap-runtime/rehearse-private-verifier-fault/script.sh
     - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/foundation/provision-target-budget/script.sh
     - scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecr-read-access/script.sh
     - infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/10-workload-binding/workload-binding.yml
@@ -214,12 +206,10 @@ change_impact:
     - scope-inventory
     - runnable-program
     - core-dependency-boundary
-    - acceptance-route
-    - acceptance-route-regression
-    - bootstrap-acceptance-regression
     package_proofs:
     - bootstrap-container
-    target_proofs:
-    - bootstrap-target-alignment
-    run_proofs:
-    - bootstrap-acceptance
+    target_proofs: []
+    run_proofs: []
+    not_applicable:
+      target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+      run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.

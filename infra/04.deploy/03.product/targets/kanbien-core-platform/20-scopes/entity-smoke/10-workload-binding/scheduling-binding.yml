@@ -11,9 +11,7 @@
 #   kind: workload-binding
 #   purpose: Bind independent immutable dispatcher and worker packages to the scoped scheduler without changing the HTTP workload.
 #   portability: {class: internal, targets: [kanbien-core-platform]}
-#   used_by:
-#   - id: deploy.capability.scheduling-control
-#     path: scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.py
+#   used_by: []
 schema: deploy/scheduling-control-binding/v1
 target: kanbien-core-platform
 scope: entity-smoke
@@ -28,11 +26,8 @@ programs:
   worker: kanbien-entity-smoke-scheduling-worker
 program_contract: infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
 image_contract: infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
-realization_contract: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/scheduling-realization-contract.yml
 template: infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling.yml
 network_template: infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling-network.yml
-controller: scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.sh
-local_proof: scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/smoke-test.py
 runtime: aws-lambda-container-image-published-version
 initial_state: tick-disabled-worker-disabled
 controls: independent-tick-and-worker

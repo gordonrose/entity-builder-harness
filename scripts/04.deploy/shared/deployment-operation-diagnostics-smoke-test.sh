@@ -19,5 +19,4 @@ set -euo pipefail
 #     path: scripts/repo/check-selection/checks.yml
 ROOT="$(git rev-parse --show-toplevel)"
 python3 -B "$ROOT/scripts/04.deploy/shared/deployment-operation-diagnostics-smoke-test.py"
-python3 -B "$ROOT/scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/deployment-diagnostics/tests/binding-test.py"
 exec bash "$ROOT/scripts/04.deploy/shared/safe-command-diagnostics-smoke-test.sh"

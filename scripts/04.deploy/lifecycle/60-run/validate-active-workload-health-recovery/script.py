@@ -92,46 +92,6 @@ def binding_workload_ids(binding: dict[str, Any]) -> list[str] | None:
     return ids if len(ids) == len(set(ids)) else None
 
 
-def acceptance_codes(contract: dict, contract_path: Path, rehearsal_root: Path | None = None) -> list[str]:
-    """Existing health-only contracts remain supported; advertised acceptance is mandatory."""
-    if 'acceptance' not in contract: return []
-    root = Path(__file__).resolve().parents[5]
-    path = root / 'scripts/04.deploy/lifecycle/60-run/validate-acceptance-route/script.py'
-    try:
-        if not path.is_file(): return ['scope-lifecycle-acceptance-route-helper-unavailable']
-        spec = importlib.util.spec_from_file_location('lifecycle_acceptance_route', path)
-        if spec is None or spec.loader is None: return ['scope-lifecycle-acceptance-route-helper-unavailable']
-        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-        route, _ = module.load_route(contract_path, rehearsal_root or root)
-    except (OSError, ImportError, SyntaxError, AttributeError, TypeError, ValueError):
-        return ['scope-lifecycle-acceptance-route-helper-unavailable']
-    if not isinstance(route, dict) or route.get('target') != contract.get('target') or route.get('scope') != contract.get('scope'): return ['scope-lifecycle-acceptance-route-invalid']
-    record = route.get('accepted_record')
-    commands = route.get('commands')
-    if not isinstance(record, dict) or not isinstance(commands, dict) or not isinstance(record.get('validator'), str): return ['scope-lifecycle-acceptance-route-invalid']
-    command = commands.get(record['validator'])
-    if not isinstance(command, dict): return ['scope-lifecycle-acceptance-route-invalid']
-    record_path = module.reference(contract_path.parent.parent, record.get('path'))
-    if record_path is None: return ['scope-lifecycle-accepted-release-invalid']
-    accepted = module.document(record_path)
-    if any(accepted.get(key) != value for key, value in [('target', contract.get('target')), ('scope', contract.get('scope')), ('schema', record.get('schema'))]): return ['scope-lifecycle-accepted-release-identity-invalid']
-    argv = module.resolve(command.get('argv'), {'accepted_record': str(record_path), 'scope_contract': str(contract_path)})
-    if argv is None or argv[0] != 'bash': return ['scope-lifecycle-acceptance-validator-invalid']
-    script = module.reference(root, argv[1])
-    metadata = module.command_metadata(script) if script else {}
-    if metadata.get('id') != command.get('owner') or metadata.get('effects') != ['read-only'] or command.get('effects') != ['read-only']: return ['scope-lifecycle-acceptance-validator-invalid']
-    # Relative retained receipt references resolve in the owning repository. For
-    # copied target fixtures the scope-local accepted record remains the input.
-    args = ['bash', str(script), *argv[2:]]
-    if rehearsal_root is not None: args += ['--rehearsal-root', str(rehearsal_root)]
-    elif contract_path.is_relative_to(root): args += ['--root', str(root)]
-    try:
-        checked = subprocess.run(args, capture_output=True, text=True, check=False, timeout=30)
-        report = json.loads(checked.stdout)
-    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError): return ['scope-lifecycle-accepted-release-invalid']
-    return [] if checked.returncode == 0 and isinstance(report, dict) and report.get('verdict') == 'validated' else ['scope-lifecycle-accepted-release-invalid']
-
-
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--target-root", type=Path)
@@ -194,8 +154,6 @@ def inspect(target_root: Path, rehearsal_root: Path | None = None, index_overrid
                     codes.append("scope-lifecycle-target-mismatch")
                 if contract_document.get("scope") != scope_id or binding_document.get("scope") != scope_id:
                     codes.append("scope-lifecycle-identity-mismatch")
-                if lifecycle in {"active", "accepted-historical"}:
-                    codes.extend(acceptance_codes(contract_document, contract, rehearsal_root))
                 declared_ownership = text_list(item.get("workload_ownership"))
                 bound_workloads = binding_workload_ids(binding_document)
                 if declared_ownership is None or bound_workloads is None or set(declared_ownership) != set(bound_workloads):

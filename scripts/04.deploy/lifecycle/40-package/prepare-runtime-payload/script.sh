@@ -23,5 +23,4 @@ node --test "$ROOT/scripts/repo/workspace-build/declarations-test.mjs" \
   "$ROOT/scripts/repo/workspace-build/script-test.mjs" \
   "$ROOT/scripts/repo/workspace-build/project-selection-test.mjs" \
   "$ROOT/scripts/repo/workspace-build/runtime-packages-test.mjs"
-node --test "$ROOT/scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/assemble-test.mjs"
-exec python3 -B "$ROOT/scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/connected-workload-test.py"
+exec node --test "$ROOT/scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/assemble-test.mjs"

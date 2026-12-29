@@ -13,13 +13,7 @@
 #   purpose: Share reserved CloudFormation submissions without owning workload approval or rollback policy.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network, writes-files]
-#   used_by:
-#   - id: deploy.library.entity-smoke.deployment-control
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/controls-and-readiness/implementation/deployment-control.py
-#   - id: deploy.library.core-persistence.change-set-operations
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/change-set-operations.py
-#   - id: deploy.command.kanbien-core-platform.transition-qualified-persistence-release.impl
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/transition-qualified-release/script.py
+#   used_by: []
 """Single-submission change-set protocol; callbacks retain workload proof rules.
 
 The provider must already be gated by its owning command. Retained reservations

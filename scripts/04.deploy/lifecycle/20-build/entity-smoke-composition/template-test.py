@@ -274,35 +274,9 @@ def check_image_environment(source, contract):
     return []
 
 
-OPERATIONAL_WRAPPERS = (
-    "task-execution/commands/task-plan.sh", "task-execution/commands/task-execute.sh",
-    "failure-handling/commands/failure-plan.sh", "failure-handling/commands/failure-stop.sh",
-    "recovery-and-replacement/replacement/replacement.sh", "recovery-and-replacement/restart/restart.sh",
-    "recovery-and-replacement/snapshot/snapshot.sh", "recovery-and-replacement/restore/restore.sh",
-    "recovery-and-replacement/restore/restore-reader.sh",
-)
-
-
-def missing_scope_commands(scope):
-    """Directory impact alone does not bind an executable to its owning scope."""
-    requirements = scope["change_impact"]["requirements"]
-    bound = {path for item in requirements for path in item["required_by"]}
-    prefix = "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/"
-    return [prefix + name for name in OPERATIONAL_WRAPPERS if prefix + name not in bound]
-
-
 def main():
     if not __debug__:
         raise SystemExit("ENTITY_SMOKE_TEMPLATE_ASSERTIONS_DISABLED")
-    scope = yaml.safe_load((ROOT / "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml").read_text())
-    assert missing_scope_commands(scope) == [], "operational commands must be explicitly owned by the feature scope"
-    for name in OPERATIONAL_WRAPPERS:
-        changed = copy.deepcopy(scope)
-        path = "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/" + name
-        assert (ROOT / path).is_file(), "declared operational wrapper must exist"
-        for requirement in changed["change_impact"]["requirements"]:
-            requirement["required_by"] = [item for item in requirement["required_by"] if item != path]
-        assert missing_scope_commands(changed) == [path], "directory impact cannot replace explicit command ownership"
     value = CF.template(TEMPLATE.read_text())
     assert check(value) == [], check(value)
     assert check_parameter_patterns(value) == []

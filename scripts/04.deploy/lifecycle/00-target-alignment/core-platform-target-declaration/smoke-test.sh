@@ -165,10 +165,7 @@ value = yaml.safe_load(path.read_text(encoding="utf-8"))
 value["acceptance"].pop("last_rehearsal")
 path.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
 PY
-# Active-scope inventory is deliberately invoked before the bootstrap-specific
-# accepted-release reader, so this malformed historical proof fails through
-# the governing inventory route.
-expect_failure "active-workload-health-recovery-inventory-invalid" "$missing_rehearsal"
+expect_failure "accepted-release-rehearsal-missing" "$missing_rehearsal"
 
 missing_restoration_rehearsal="$(copy_fixture missing-restoration-rehearsal)"
 python3 - "$missing_restoration_rehearsal/20-scopes/bootstrap-runtime/30-release-evidence/accepted-release.yml" <<'PY'
@@ -181,7 +178,7 @@ value = yaml.safe_load(path.read_text(encoding="utf-8"))
 value["acceptance"].pop("last_restoration_rehearsal")
 path.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
 PY
-expect_failure "active-workload-health-recovery-inventory-invalid" "$missing_restoration_rehearsal"
+expect_failure "accepted-release-restoration-rehearsal-missing" "$missing_restoration_rehearsal"
 
 mismatched_verifier_evidence="$(copy_fixture mismatched-verifier-evidence)"
 python3 - "$mismatched_verifier_evidence/20-scopes/bootstrap-runtime/00-declaration/declaration-contract.yml" <<'PY'

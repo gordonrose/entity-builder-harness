@@ -13,11 +13,7 @@
 #   purpose: Execute one caller-approved AWS CLI invocation and classify its response without granting authority or retrying.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network]
-#   used_by:
-#   - id: deploy.command.entity-smoke.infrastructure.implementation
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/orchestration/commands/script.py
-#   - id: deploy.command.entity-smoke.target-alignment.implementation
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/entity-smoke/script.py
+#   used_by: []
 """Private invocation mechanics; callers own arguments, admission and retry policy."""
 import importlib.util
 import json

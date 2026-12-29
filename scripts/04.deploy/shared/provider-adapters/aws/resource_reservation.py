@@ -13,9 +13,7 @@
 #   purpose: Retain immutable resource-operation intent before a single submission while workload bindings own request validation and file identity.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [writes-files]
-#   used_by:
-#   - id: deploy.library.entity-smoke.resource-control
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/controls-and-readiness/implementation/resource-control.py
+#   used_by: []
 """Extracted resource reservation mechanics, not approval or completion evidence.
 
 Bindings supply a closed request/path validator, timestamp reader and historical

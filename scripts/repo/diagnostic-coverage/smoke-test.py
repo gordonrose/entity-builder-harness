@@ -43,7 +43,6 @@ def load(name: str, path: Path):
 coverage = load("adoption", ROOT / "scripts/repo/diagnostic-coverage/script.py")
 reader = load("runtime_contract", ROOT / "scripts/repo/diagnostic-coverage/runtime_contract.py")
 deployment = load("deployment", ROOT / "scripts/04.deploy/shared/deployment-operation-diagnostics.py")
-persistence_diagnostics = load("persistence_diagnostics", ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/deployment-diagnostics/binding.py")
 
 class DiscoveryTests(unittest.TestCase):
     def verification_fixture(self, relative, arguments, *, fail=0, output=False):
@@ -1142,28 +1141,6 @@ process.stdout.write(JSON.stringify([
                                 cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(result.stdout), [True, False, True, False])
 
-    def test_migration_and_administration_collect_only_validated_detail(self):
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        migration = load("diagnostic_migration", folder / "run-migration/script.py")
-        administration = load("diagnostic_administration", folder / "run-administration/script.py")
-        diagnostic = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.configuration-invalid", "definitionVersion": 1,
-                      "detail": {"issues": [{"setting": "database.port", "reason": "out-of-range"}]}}
-        task = {"taskArn": "fixture/task-1"}
-        value = {"verdict": "rejected", "code": "PERSISTENCE_MIGRATION_CONFIGURATION_INVALID", "diagnostic": diagnostic}
-        with patch.object(migration, "aws", return_value=(True, {"events": [{"message": json.dumps(value)}]}, "ok")):
-            retained, state = migration.migration_log_rejection(task)
-        self.assertEqual(state, "ok")
-        self.assertEqual(retained["diagnostic"], diagnostic)
-        bad = copy.deepcopy(value)
-        bad["diagnostic"]["detail"]["issues"][0]["value"] = "synthetic-sensitive-canary"
-        with patch.object(migration, "aws", return_value=(True, {"events": [{"message": json.dumps(bad)}]}, "ok")):
-            self.assertIsNone(migration.migration_log_rejection(task)[0])
-        value["code"] = "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID"
-        output = io.StringIO()
-        with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=(True, {"events": [{"message": json.dumps(value)}]}, "ok")), contextlib.redirect_stdout(output):
-            self.assertEqual(administration.accept(task, 10, "bootstrap-identities"), 1)
-        self.assertEqual(json.loads(output.getvalue())["facts"]["diagnostic"], diagnostic)
-
     def test_http_configuration_observations_match_closed_server_catalog(self):
         catalog = ROOT / 'platform/server/contracts/diagnostics.v1.json'
         samples = [
@@ -1193,114 +1170,6 @@ process.stdout.write(JSON.stringify([
         # Existing operation-specific readers must not accept startup selection as a failed task.
         with self.assertRaises(reader.DiagnosticContractError):
             reader.validate_configuration_record(records[0])
-
-    def test_iam_diagnostics_survive_existing_task_readers(self):
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        migration = load("iam_diagnostic_migration", folder / "run-migration/script.py")
-        administration = load("iam_diagnostic_administration", folder / "run-administration/script.py")
-        diagnostic = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.iam-configuration-invalid", "definitionVersion": 1,
-                      "detail": {"issues": [{"setting": "authentication.username", "reason": "missing"}, {"setting": "authentication.region", "reason": "invalid-format"}]}}
-        task = {"taskArn": "fixture/task-1"}
-        value = {"verdict": "rejected", "code": "PERSISTENCE_MIGRATION_CONFIGURATION_INVALID", "diagnostic": diagnostic}
-        with patch.object(migration, "aws", return_value=(True, {"events": [{"message": json.dumps(value)}]}, "ok")):
-            retained, state = migration.migration_log_rejection(task)
-        self.assertEqual(state, "ok")
-        self.assertEqual(retained["diagnostic"], diagnostic)
-        restored = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": diagnostic}
-        self.assertEqual(persistence_diagnostics.validate_verifier_result(restored)["diagnostic"], diagnostic)
-        for operation, code, detail, expected in [
-            ("prove-effective-privilege", "PERSISTENCE_RUNTIME_IAM_ACCESS_NOT_CONFIRMED", diagnostic, True),
-            ("prove-effective-privilege", "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID", diagnostic, True),
-            ("bootstrap-identities", "PERSISTENCE_RUNTIME_IAM_ACCESS_NOT_CONFIRMED", diagnostic, False),
-            ("prove-effective-privilege", "PERSISTENCE_RUNTIME_IAM_ACCESS_NOT_CONFIRMED", {**diagnostic, "code": "kanbien-core-server.configuration-invalid", "detail": {"issues": [{"setting": "database.port", "reason": "missing"}]}}, False),
-            ("prove-effective-privilege", "PERSISTENCE_RUNTIME_IAM_ACCESS_NOT_CONFIRMED", {**diagnostic, "detail": {"issues": [{"setting": "authentication.region", "reason": "missing", "value": "synthetic-sensitive-canary"}]}}, False),
-        ]:
-            with self.subTest(operation=operation, code=code, expected=expected):
-                output = io.StringIO()
-                envelope = {"verdict": "rejected", "code": code, "diagnostic": detail}
-                with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=(True, {"events": [{"message": json.dumps(envelope)}]}, "ok")), contextlib.redirect_stdout(output):
-                    self.assertEqual(administration.accept(task, 10, operation), 1)
-                report = json.loads(output.getvalue())
-                if expected:
-                    self.assertEqual(report["facts"]["diagnostic"], diagnostic)
-                    self.assertEqual(report["facts"]["safe_result_code"], code)
-                else:
-                    self.assertNotIn("diagnostic", report.get("facts", {}))
-                self.assertNotIn("synthetic-sensitive-canary", output.getvalue())
-
-    def test_administrator_credentials_survive_reader_without_disclosure(self):
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        administration = load("credential_diagnostic_administration", folder / "run-administration/script.py")
-        task = {"taskArn": "fixture/task-1"}
-        diagnostic = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.administrator-credentials-invalid", "definitionVersion": 1,
-                      "detail": {"issues": [{"setting": "administrator.username", "reason": "missing"}, {"setting": "administrator.password", "reason": "forbidden-character"}]}}
-        self.assertEqual(reader.validate_record(diagnostic), diagnostic)
-        for operation in ["bootstrap-identities", "grant-runtime-application-access", "confirm-runtime-iam-access", "revoke-runtime", "restore-runtime", "prove-effective-privilege", "observe-migration-state"]:
-            with self.subTest(operation=operation):
-                output = io.StringIO()
-                envelope = {"verdict": "rejected", "code": "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID", "diagnostic": diagnostic}
-                with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=(True, {"events": [{"message": json.dumps(envelope)}]}, "ok")), contextlib.redirect_stdout(output):
-                    self.assertEqual(administration.accept(task, 10, operation), 1)
-                self.assertEqual(json.loads(output.getvalue())["facts"]["diagnostic"], diagnostic)
-        cases = [diagnostic, {**diagnostic, "detail": {"issues": [{"setting": "administrator.credentials", "reason": "invalid-json"}]}}]
-        for extra in ["value", "password", "rawJson", "length", "parserMessage"]:
-            bad = copy.deepcopy(diagnostic)
-            bad["detail"]["issues"][1][extra] = "synthetic-sensitive-canary"
-            with self.assertRaises(reader.DiagnosticContractError):
-                reader.validate_record(bad)
-            cases.append(bad)
-        javascript = "const fs=require('node:fs'),path=require('node:path'); const root=path.resolve('.cache/diagnostic-catalog-export');const {parseDiagnosticRecord}=require(path.join(root,'packages/core/src/diagnostics/index.js'));const {persistenceAdministratorCredentialDiagnostic}=require(path.join(root,'infra/04.deploy/03.product/entrypoints/shared/persistence/configuration.js'));process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(value=>parseDiagnosticRecord(persistenceAdministratorCredentialDiagnostic,value).ok)));"
-        result = subprocess.run(["node", "-e", javascript], input=json.dumps(cases), capture_output=True, text=True, check=True, cwd=ROOT)
-        self.assertEqual(json.loads(result.stdout), [True, True] + [False] * 5)
-
-    def test_administration_relationship_records_survive_strict_readers(self):
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        administration = load("relationship_diagnostic_administration", folder / "run-administration/script.py")
-        prefix = "kanbien-core-server.administration-configuration-invalid."
-        field = {"setting": "migration.username", "reason": "missing"}
-        relationship = {"relationship": "administrator-runtime-separation", "rule": "must-differ"}
-        records = [{"schema": "core/diagnostic-record/v1", "code": prefix + suffix, "definitionVersion": 1, "detail": detail}
-                   for suffix, detail in [("fields", {"issues": [field]}),
-                                          ("relationships", {"relationshipIssues": [relationship]}),
-                                          ("fields-and-relationships", {"issues": [field], "relationshipIssues": [relationship]})]]
-        task = {"taskArn": "fixture/task-1"}
-        operations = ["bootstrap-identities", "grant-runtime-application-access", "confirm-runtime-iam-access", "revoke-runtime", "restore-runtime", "prove-effective-privilege", "observe-migration-state"]
-        for record in records:
-            self.assertEqual(reader.validate_record(record), record)
-            for operation in operations:
-                output = io.StringIO()
-                envelope = {"verdict": "rejected", "code": "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID", "diagnostic": record}
-                with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=(True, {"events": [{"message": json.dumps(envelope)}]}, "ok")), contextlib.redirect_stdout(output):
-                    self.assertEqual(administration.accept(task, 10, operation), 1)
-                self.assertEqual(json.loads(output.getvalue())["facts"]["diagnostic"], record)
-        malformed = []
-        for record in records:
-            malformed.extend([{**record, "detail": {}},
-                              {**record, "detail": {key: [] for key in record["detail"]}},
-                              {**record, "detail": {**record["detail"], "value": "synthetic-sensitive-canary"}},
-                              {**record, "definitionVersion": 2}])
-        for suffix, detail in [("fields", {"relationshipIssues": [relationship]}),
-                              ("relationships", {"issues": [field]}),
-                              ("fields-and-relationships", {"issues": [field]}),
-                              ("fields-and-relationships", {"relationshipIssues": [relationship]}),
-                              ("relationships", {"relationshipIssues": [{**relationship, "relationship": "synthetic-sensitive-canary"}]}),
-                              ("relationships", {"relationshipIssues": [{**relationship, "rule": "must-match"}]}),
-                              ("relationships", {"relationshipIssues": [{**relationship, "left": "synthetic-sensitive-canary"}]}),
-                              ("fields", {"issues": [{**field, "value": "synthetic-sensitive-canary"}]}),
-                              ("relationships", {"relationshipIssues": [relationship] * 33})]:
-            malformed.append({**records[0], "code": prefix + suffix, "detail": detail})
-        for record in malformed:
-            with self.assertRaises(reader.DiagnosticContractError):
-                reader.validate_record(record)
-            output = io.StringIO()
-            envelope = {"verdict": "rejected", "code": "PERSISTENCE_ADMINISTRATION_CONFIGURATION_INVALID", "diagnostic": record}
-            with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=(True, {"events": [{"message": json.dumps(envelope)}]}, "ok")), contextlib.redirect_stdout(output):
-                self.assertEqual(administration.accept(task, 10, "bootstrap-identities"), 1)
-            self.assertNotIn("diagnostic", json.loads(output.getvalue()).get("facts", {}))
-            self.assertNotIn("synthetic-sensitive-canary", output.getvalue())
-        javascript = "const fs=require('node:fs'),path=require('node:path');const root=path.resolve('.cache/diagnostic-catalog-export');const {parseDiagnosticRecord}=require(path.join(root,'packages/core/src/diagnostics/index.js'));const {persistenceConfigurationDiagnosticCatalog:catalog}=require(path.join(root,'infra/04.deploy/03.product/entrypoints/shared/persistence/configuration.js'));process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(value=>{const definition=catalog.definitions.find(item=>item.code===value.code);return !!definition&&parseDiagnosticRecord(definition,value).ok})));"
-        result = subprocess.run(["node", "-e", javascript], input=json.dumps(records + malformed), capture_output=True, text=True, check=True, cwd=ROOT)
-        self.assertEqual(json.loads(result.stdout), [True] * len(records) + [False] * len(malformed))
 
     def test_observability_catalog_parity_and_strict_selection(self):
         failure = {"schema": "core/diagnostic-record/v1", "code": "observability.configuration-invalid", "definitionVersion": 1,
@@ -1477,62 +1346,6 @@ process.stdout.write(JSON.stringify([
         self.assertEqual(json.loads(result.stdout), expected)
         self.assertEqual(expected, [True, True] + [False] * (len(cases) - 2))
 
-    def test_certificate_and_related_tls_readers_are_bound_and_bounded(self):
-        source = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.certificate-source-invalid", "definitionVersion": 1,
-                  "detail": {"source": "database.tls.authority-source", "reason": "missing", "phase": "configuration-source-validation", "effect": "not-started"}}
-        content = {"schema": "core/diagnostic-record/v1", "code": "security.certificate-block-invalid", "definitionVersion": 1,
-                   "detail": {"reason": "malformed-certificate-block", "blockNumber": 2, "phase": "certificate-content-parsing", "effect": "not-assessed"}}
-        security = {"schema": "core/diagnostic-record/v1", "code": "security.peer-identity-verification-failed", "definitionVersion": 1,
-                    "detail": {"phase": "peer-identity-verification", "reason": "hostname-mismatch", "effect": "not-assessed"}}
-        primary = {"schema": "core/diagnostic-record/v1", "code": "persistence.trust-validation-failed", "definitionVersion": 2,
-                   "detail": {"phase": "tls_probe", "classification": "tls_trust_invalid", "codeStatus": "recognized", "operation": "restore_verification", "effect": "not-assessed"}}
-        configuration = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": source}
-        execution = {"classification": "tls_trust_invalid", "phase": "tls_probe", "code_status": "recognized", "elapsed_ms": 1}
-        envelope = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "diagnostic-failed", "code": "KANBIEN_CORE_PERSISTENCE_RESTORE_TLS_TRUST_INVALID", "execution": execution, "diagnostic": primary, "related_diagnostics": [security]}
-        persistence_diagnostics.validate_verifier_result(configuration)
-        persistence_diagnostics.validate_verifier_result({**configuration, "diagnostic": content})
-        self.assertEqual(persistence_diagnostics.validate_verifier_result(envelope), envelope)
-        limit = json.loads(reader.TARGET_CATALOG.read_text())["delivery"]["maxRelatedRecords"]
-        for bad in [
-            {**configuration, "diagnostic": security}, {**configuration, "diagnostic": primary},
-            {**envelope, "diagnostic": content}, {**envelope, "diagnostic": source},
-            {**envelope, "diagnostic": {**primary, "detail": {**primary["detail"], "operation": "migration"}}},
-            {**envelope, "related_diagnostics": [security] * (limit + 1)},
-            {**envelope, "related_diagnostics": [content]},
-            {**envelope, "related_diagnostics": [{**security, "detail": {**security["detail"], "certificate": "synthetic-secret-canary"}}]},
-            {key: value for key, value in envelope.items() if key != "diagnostic"},
-            {**envelope, "execution": {**execution, "phase": "pool_connect"}},
-        ]:
-            with self.subTest(bad=bad):
-                with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        migration = load("tls_migration", folder / "run-migration/script.py")
-        administration = load("tls_administration", folder / "run-administration/script.py")
-        for operation in ["migration", "administration"]:
-            record = {**primary, "detail": {**primary["detail"], "operation": operation, "effect": "unknown", "phase": "pool_query"}}
-            value = {"verdict": "rejected", "code": "PERSISTENCE_MIGRATION_NOT_CONFIRMED" if operation == "migration" else "PERSISTENCE_ADMINISTRATION_NOT_CONFIRMED", "diagnostic": record, "related_diagnostics": [security]}
-            if operation == "migration": value["stage"] = "migration"
-            for valid in [True, False]:
-                test_value = copy.deepcopy(value)
-                if not valid: test_value["diagnostic"]["detail"]["operation"] = "readiness"
-                logs = (True, {"events": [{"message": json.dumps(test_value)}]}, "ok")
-                if operation == "migration":
-                    with patch.object(migration, "aws", return_value=logs):
-                        result, _ = migration.migration_log_rejection({"taskArn": "fixture/task-1"})
-                else:
-                    output = io.StringIO()
-                    with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=logs), contextlib.redirect_stdout(output):
-                        administration.accept({"taskArn": "fixture/task-1"}, 10, "observe-migration-state")
-                    result = json.loads(output.getvalue()).get("facts")
-                if valid:
-                    self.assertEqual(result["related_diagnostics"], [security])
-                elif operation == "administration":
-                    # The intentionally synthetic task identity is unavailable
-                    # to the new bounded collector. Preserve that independent
-                    # fact, without accepting the wrong-operation TLS record.
-                    self.assertEqual(result, {"task_log_observation": "unavailable"})
-                else:
-                    self.assertIsNone(result)
     def test_persistence_source_companions_match_typescript_without_widening_tls_policy(self):
         record = lambda code, detail, version=1: {"schema": "core/diagnostic-record/v1", "code": code, "definitionVersion": version, "detail": detail}
         local = record("persistence.local-rejected", {"operation": "migration", "field": "checksum", "condition": "checksum-mismatch", "phase": "after-statements", "effect": "unknown", "ordinal": 0})
@@ -1565,36 +1378,6 @@ process.stdout.write(JSON.stringify([
         with self.assertRaises(reader.DiagnosticContractError): reader.validate_operation_record(sources[0], "migration")
         self.assertEqual(reader.validate_operation_record(sources[0], "migration", allow_core_source=True), sources[0], "Only the task envelope explicitly selects source-helper evidence")
         with self.assertRaises(reader.DiagnosticContractError): reader.validate_operation_record(sources[0], "synthetic-unknown-operation", allow_core_source=True)
-        restore = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "KANBIEN_CORE_PERSISTENCE_RESTORE_AUTHENTICATION_REJECTED",
-                   "execution": {"classification": "authentication_rejected", "phase": "pool_query", "code_status": "recognized", "elapsed_ms": 1},
-                   "diagnostic": sources[0], "related_diagnostics": sources[1:]}
-        self.assertEqual(persistence_diagnostics.validate_verifier_result(restore), restore)
-        boundary = {"schema": "core/diagnostic-record/v1", "code": "persistence.boundary-observed", "definitionVersion": 1,
-                    "detail": {"operation": "restore_verification", "phase": "invocation", "boundary": "body", "condition": "threw", "effect": "not-assessed"}}
-        self.assertEqual(persistence_diagnostics.validate_verifier_result({**restore, "diagnostic": boundary}), {**restore, "diagnostic": boundary},
-                         "Body boundary phase is not a newly invented native execution phase")
-        for bad in [{**restore, "verdict": "accepted"}, {**restore, "execution": {**restore["execution"], "phase": "synthetic-secret-canary"}},
-                    {**restore, "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID"}, {**restore, "diagnostic": content}]:
-            with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
-        folder = ROOT / "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence"
-        migration = load("b04_source_migration", folder / "run-migration/script.py")
-        administration = load("b04_source_administration", folder / "run-administration/script.py")
-        for operation in ["migration", "administration"]:
-            for source in [sources[0], {**local, "detail": {**local["detail"], "operation": operation}}]:
-                value = {"verdict": "rejected", "code": "PERSISTENCE_MIGRATION_NOT_CONFIRMED" if operation == "migration" else "PERSISTENCE_ADMINISTRATION_NOT_CONFIRMED",
-                         "diagnostic": source, "related_diagnostics": sources[1:]}
-                if operation == "migration": value["stage"] = "migration"
-                logs = (True, {"events": [{"message": json.dumps(value)}]}, "ok")
-                if operation == "migration":
-                    with patch.object(migration, "aws", return_value=logs):
-                        result, _ = migration.migration_log_rejection({"taskArn": "fixture/task-1"})
-                else:
-                    output = io.StringIO()
-                    with patch.object(administration.MIGRATION, "duration", return_value=1), patch.object(administration.MIGRATION, "task_exit", return_value=False), patch.object(administration.MIGRATION, "aws", return_value=logs), contextlib.redirect_stdout(output):
-                        administration.accept({"taskArn": "fixture/task-1"}, 10, "observe-migration-state")
-                    result = json.loads(output.getvalue()).get("facts")
-                self.assertEqual(result["diagnostic"], source)
-                self.assertEqual(result["related_diagnostics"], sources[1:])
 
     def test_b04_additive_records_have_strict_cross_language_parity(self):
         record = lambda code, detail, version=1: {"schema": "core/diagnostic-record/v1", "code": code, "definitionVersion": version, "detail": detail}
@@ -1626,17 +1409,6 @@ process.stdout.write(JSON.stringify([
         javascript = "const fs=require('node:fs'),path=require('node:path');const root=path.resolve('.cache/diagnostic-catalog-export');const {selectDiagnosticEvidence}=require(path.join(root,'packages/core/src/diagnostics/index.js'));const {coreDiagnosticCatalog}=require(path.join(root,'packages/core/src/diagnostic-catalog.js'));const {platformPersistenceDiagnosticCatalog}=require(path.join(root,'platform/persistence/src/diagnostics.js'));const defs=[...coreDiagnosticCatalog.definitions,...platformPersistenceDiagnosticCatalog.definitions];process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(diagnosticRecord=>selectDiagnosticEvidence(defs,{diagnosticRecord}).diagnosticRecord!==undefined)));"
         result = subprocess.run(["node", "-e", javascript], input=json.dumps(cases), capture_output=True, text=True, check=True, cwd=ROOT, env={**os.environ, "NODE_PATH": str(ROOT / "node_modules")})
         self.assertEqual(json.loads(result.stdout), expected)
-
-    def test_historical_envelope_and_new_detail_are_both_readable(self):
-        persistence_diagnostics.validate_verifier_result({"verdict": "rejected", "code": "SAFE_REJECTED"})
-        record = {"schema": "core/diagnostic-record/v1", "code": "kanbien-core-server.configuration-invalid", "definitionVersion": 1,
-                  "detail": {"issues": [{"setting": "database.host", "reason": "blank"}]}}
-        value = {"schema": "deploy/persistence-restore-verifier-result/v2", "verdict": "rejected", "code": "PERSISTENCE_RESTORE_VERIFICATION_CONFIGURATION_INVALID", "diagnostic": record}
-        self.assertEqual(persistence_diagnostics.validate_verifier_result(value)["diagnostic"], record)
-        bad = copy.deepcopy(value)
-        bad["diagnostic"]["detail"]["issues"][0]["value"] = "synthetic-sensitive-canary"
-        with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result(bad)
-        with self.assertRaises(persistence_diagnostics.DiagnosticFailure): persistence_diagnostics.validate_verifier_result({**value, "verdict": "accepted"})
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

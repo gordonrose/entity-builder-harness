@@ -20,8 +20,6 @@ target: kanbien-core-platform
 scope: core-server-persistence
 status: healthy-runtime-accepted
 owner: persistence-platform
-acceptance:
-  route: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/acceptance-route-contract.yml
 program:
   id: kanbien-core-server-persistence
   contract: infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
@@ -160,19 +158,6 @@ persistence_diagnostics:
       mappings: *task_mappings
     - id: persistence-restoration-verifier
       mappings: *task_mappings
-  connection_investigation:
-    command: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/rehearse-isolated-database-restore/script.sh
-    operation: diagnose-connection
-    mode_environment: {PERSISTENCE_RESTORE_DIAGNOSTIC_MODE: connection}
-    target: positively-bound-disposable-restored-database
-    proof_binding: retained-record-receipt-and-snapshot-source-incarnation-tags
-    effects: [ecs-task-launch, temporary-restored-instance-iam-access, owned-task-deadline-stop, temporary-access-removal, writes-diagnostic-evidence]
-    maximum_attempts_per_database_incarnation: 1
-    maximum_log_reads_per_stream_per_invocation: 3
-    deadline_seconds: 120
-    unknown_launch: retain-exclusive-reservation-and-reconcile-only
-    cleanup: require-terminal-diagnostic-and-recovery-tasks-before-temporary-access-removal-or-existing-disposable-database-cleanup
-    recovery_acceptance_evidence: false
 observability_mvp:
   declaration_schema: deploy/readiness-observability-mvp/v1
   status: dedicated-collector-composed-live-proof-pending
@@ -211,7 +196,6 @@ observability_mvp:
     adapter: '@kanbien/platform-adapter-aws-observability-cloudwatch'
     endpoint: http://observability-collector.kanbien-core-platform.internal:4318/v1/metrics
     configuration_delivery: target-owned-allowlisted-non-secret-container-environment
-    activation_control: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-observability-mvp-surface/script.sh
     package_proof: immutable-collector-image-and-runtime-payload-required-before-live-deployment
     failure_behaviour: bounded-best-effort-application-work-continues-stale-signal-alarm-detects-missing-delivery
     deployment_status: governed-private-service-update-pending-live-proof
@@ -235,7 +219,6 @@ observability_mvp:
         treat_missing_data: not-breaching
         meaning: database-storage-pressure-native-signal
   acceptance:
-    collector: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/collect-acceptance-evidence/script.sh
     receipt_location: 30-release-evidence/observability-receipts
     required_receipts: [readiness-failure-observed, readiness-alarm-notified, readiness-recovery-observed]
     current_state_checks: [service-healthy, deployed-image-current, database-posture-current, alert-recovery-current]
@@ -340,8 +323,6 @@ change_impact:
   - infra/04.deploy/03.product/entrypoints/kanbien-core-server-persistence.main.ts
   - infra/04.deploy/03.product/entrypoints/kanbien-core-server-persistence.tsconfig.json
   - infra/04.deploy/03.product/image/core-server-persistence
-  - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence
-  - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence
   - platform/persistence
   - platform/adapters/aws/persistence/postgresql
   - scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition
@@ -354,16 +335,7 @@ change_impact:
       consumers connected to their existing checks.
     owner: persistence-platform
     required_by:
-    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/rehearse-isolated-database-restore/script.sh
-    - scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/run-migration/script.sh
     - scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/qualify-local-public-images.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/create-change-set/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/deploy-candidate/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/retire-failed-candidate/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-database-permission-surface/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-private-verifier-route-update/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/apply-restoration-verifier-surface/script.sh
-    - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/reconcile-rds-log-export-surface/script.sh
     - scripts/04.deploy/lifecycle/40-package/qualify-retained-persistence-rollback-image/script.sh
     - scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/foundation/provision-target-budget/script.sh
     - scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/ecr-read-access/script.sh
@@ -379,17 +351,14 @@ change_impact:
     - scope-inventory
     - runnable-program
     - persistence-composition
-    - persistence-provider-regression
-    - restore-connection-diagnostics
     - persistence-payload-regression
-    - acceptance-route
-    - acceptance-route-regression
     package_proofs:
     - persistence-container
-    target_proofs:
-    - persistence-target-alignment
-    run_proofs:
-    - persistence-acceptance
+    target_proofs: []
+    run_proofs: []
+    not_applicable:
+      target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+      run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
   - id: scheduling-dispatch-runtime-provider-proof
     purpose: Bind the independent dispatch image to its exact program and reusable scheduler provider control.
     owner: scheduling-platform
@@ -398,7 +367,6 @@ change_impact:
       image_id: kanbien-core-server-persistence-scheduling-dispatch-image
       image_contract: infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
     required_by:
-    - scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.sh
     - infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/10-workload-binding/scheduling-binding.yml
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling.yml
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling-network.yml
@@ -409,10 +377,13 @@ change_impact:
     - infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
     - infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
     expectation: Local control and actual provider wiring observations do not establish end-to-end scheduled business execution; M7 acceptance remains required and incomplete.
-    local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts, scheduling-provider-controls]
+    local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts]
     package_proofs: [scheduling-core-dispatch-image]
-    target_proofs: [scheduling-core-target]
-    run_proofs: [scheduling-core-acceptance]
+    target_proofs: []
+    run_proofs: []
+    not_applicable:
+      target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+      run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
   - id: scheduling-worker-runtime-provider-proof
     purpose: Bind the independent worker image to its exact program and reusable scheduler provider control.
     owner: scheduling-platform
@@ -421,7 +392,6 @@ change_impact:
       image_id: kanbien-core-server-persistence-scheduling-worker-image
       image_contract: infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
     required_by:
-    - scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.sh
     - infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/10-workload-binding/scheduling-binding.yml
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling.yml
     - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling-network.yml
@@ -432,7 +402,10 @@ change_impact:
     - infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
     - infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
     expectation: Local control and actual provider wiring observations do not establish end-to-end scheduled business execution; M7 acceptance remains required and incomplete.
-    local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts, scheduling-provider-controls, scheduling-composition]
+    local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts, scheduling-composition]
     package_proofs: [scheduling-core-worker-image]
-    target_proofs: [scheduling-core-target]
-    run_proofs: [scheduling-core-acceptance]
+    target_proofs: []
+    run_proofs: []
+    not_applicable:
+      target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+      run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.

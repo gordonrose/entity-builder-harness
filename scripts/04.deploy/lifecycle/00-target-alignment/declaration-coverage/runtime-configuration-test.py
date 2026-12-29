@@ -99,10 +99,7 @@ class PreparationInputTests(unittest.TestCase):
     target = 'kanbien-core-platform'
     base = 'infra/04.deploy/03.product/targets/' + target
     owner_path = 'scripts/04.deploy/lifecycle/00-target-alignment/provider-adapters/aws/preparation-inputs.py'
-    callers = {
-        'core-server-persistence': 'scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/prepare-candidate/script.py',
-        'entity-smoke': 'scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/entity-smoke/script.py',
-    }
+    scopes = ('core-server-persistence', 'entity-smoke')
 
     @staticmethod
     def imported(path):
@@ -116,10 +113,10 @@ class PreparationInputTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        paths = {self.owner_path, *self.callers.values(),
+        paths = {self.owner_path,
                  'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py',
                  *('scripts/04.deploy/shared/provider-adapters/aws/' + name for name in ('cloudformation-template.py', 'cli.py', 'response.py', 'ecr-scan.py', 'foundation-checks.py', 'change_sets.py'))}
-        for scope in self.callers:
+        for scope in self.scopes:
             paths.update(self.owner.load(ROOT, self.target, scope)['references'])
         for name in paths:
             destination = self.root / name
@@ -134,6 +131,11 @@ class PreparationInputTests(unittest.TestCase):
 
     def resolve(self, scope='entity-smoke'):
         return self.owner.load(self.root, self.target, scope)
+
+    def assert_rejected(self, reason, scope='entity-smoke'):
+        with self.assertRaises(self.owner.InputFailure) as failure: self.resolve(scope)
+        self.assertEqual(failure.exception.code, 'preparation-inputs-' + reason)
+        self.assertNotIn('private-canary', str(failure.exception))
 
 
     def test_declared_postgresql_major_reaches_both_preparation_routes(self):
@@ -154,11 +156,7 @@ class PreparationInputTests(unittest.TestCase):
         with self.assertRaisesRegex(self.owner.InputFailure, 'postgresql-version-declaration-invalid'):
             self.resolve()
 
-    def test_real_callers_consume_selected_values_and_optional_profile(self):
-        for scope in self.callers:
-            actual = self.imported(ROOT / self.callers[scope])
-            self.assertIsNone(actual.INPUT_ERROR)
-            self.assertEqual(actual.INPUTS, self.owner.load(ROOT, self.target, scope))
+    def test_selected_values_and_optional_profile(self):
         self.edit(self.base + '/00-target/target-profile.yml', lambda d: d['provider'].update(account_id='123456789012', region='eu-west-2'))
         self.edit(self.base + '/00-target/target-profile.yml', lambda d: d['provider'].pop('profile'))
         self.edit(self.base + '/30-provider-realization/aws/cloudformation/foundation.yml',
@@ -167,27 +165,14 @@ class PreparationInputTests(unittest.TestCase):
                              d['Resources']['Namespace']['Properties'].update(Name='different.internal')))
         self.edit(self.base + '/40-package-custody/github-actions/pipeline-index.yml',
                   lambda d: [p.update(provider_region_alias='aws-eu-west-2', package_destination='another/product') for p in d['pipelines']])
-        for scope, path in self.callers.items():
-            caller = self.imported(self.root / path)
-            self.assertIsNone(caller.INPUT_ERROR)
-            self.assertEqual(caller.INPUTS['foundation_expected'], {'cluster_arn':'arn:aws:ecs:eu-west-2:123456789012:cluster/different-cluster','log_group':'/different/logs','namespace':'different.internal'})
-            self.assertEqual((caller.ACCOUNT, caller.REGION, caller.PROFILE, caller.REPOSITORY), ('123456789012', 'eu-west-2', None, 'another/product'))
-            if scope == 'entity-smoke':
-                with patch.object(caller.CLI, 'invoke_json', return_value={}) as invoke:
-                    caller.aws('sts', 'get-caller-identity')
-            else:
-                with patch.object(caller.aws_response(), 'inventory_covered', return_value=True), patch.object(caller.aws_cli(), 'invoke_json', return_value={}) as invoke:
-                    self.assertTrue(caller.aws('sts', 'get-caller-identity')[0])
-                parameters = caller.candidate_parameters({}, {}, {'image_digest': 'digest', 'source_revision': 'source'})
-                self.assertEqual(parameters['ImageRepositoryUri'], '123456789012.dkr.ecr.eu-west-2.amazonaws.com/another/product')
-            argv = invoke.call_args.args[0]
-            self.assertNotIn('--profile', argv)
-            self.assertEqual(argv[argv.index('--region') + 1], 'eu-west-2')
+        for scope in self.scopes:
+            inputs = self.resolve(scope)
+            self.assertEqual(inputs['foundation_expected'], {'cluster_arn':'arn:aws:ecs:eu-west-2:123456789012:cluster/different-cluster','log_group':'/different/logs','namespace':'different.internal'})
+            self.assertEqual((inputs['account'], inputs['region'], inputs['profile'], inputs['repository']), ('123456789012', 'eu-west-2', None, 'another/product'))
         # Recovery's supported imported identifier also follows its existing template owner.
         self.edit(self.base + '/30-provider-realization/aws/cloudformation/core-server-persistence.yml',
                   lambda d: d['Resources']['PersistenceDatabase']['Properties'].update(DBInstanceIdentifier='different-database'))
-        feature = self.imported(self.root / self.callers['entity-smoke'])
-        self.assertEqual(feature.DATABASE, 'different-database')
+        self.assertEqual(self.resolve()['dependencies']['database']['identifier'], 'different-database')
 
     def test_foundation_selection_follows_output_references_not_resource_names(self):
         expected = self.resolve()['foundation_expected']
@@ -202,7 +187,7 @@ class PreparationInputTests(unittest.TestCase):
         self.edit(self.base + '/30-provider-realization/aws/cloudformation/foundation.yml', rename)
         self.assertEqual(self.resolve()['foundation_expected'], expected)
 
-    def test_endpoint_policy_declarations_reach_actual_caller(self):
+    def test_endpoint_policy_declarations(self):
         source = self.base + '/30-provider-realization/aws/cloudformation/foundation.yml'
         def change(document):
             resources = document['Resources']
@@ -212,10 +197,7 @@ class PreparationInputTests(unittest.TestCase):
                     for row in entry['Properties']['PolicyDocument']['Statement']:
                         if isinstance(row['Resource'], list): row['Resource'].extend(['arn:aws:ecr:eu-west-1:337159794548:repository/new/one', 'arn:aws:ecr:eu-west-1:337159794548:repository/new/two'])
         self.edit(source, change)
-        caller = self.imported(self.root / self.callers['entity-smoke'])
-        self.assertIsNone(caller.INPUT_ERROR)
-        policies = caller.INPUTS['foundation_endpoint_policies']
-        self.assertEqual(policies, self.resolve()['foundation_endpoint_policies'])
+        policies = self.resolve()['foundation_endpoint_policies']
         for policy in policies.values():
             row = next(row for row in policy['Statement'] if isinstance(row['Action'], list))
             self.assertEqual(len(row['Resource']), 4)
@@ -228,28 +210,16 @@ class PreparationInputTests(unittest.TestCase):
         ]:
             try:
                 self.edit(source, mutation)
-                rejected = self.imported(self.root / self.callers['entity-smoke'])
-                self.assertEqual(rejected.INPUT_ERROR, 'preparation-inputs-' + reason)
-                with self.assertRaises(rejected.AlignmentFailure): rejected.inspect(lambda *a, **kw: self.fail('provider invoked'), {}, 'unused')
+                self.assert_rejected(reason)
             finally: (self.root / source).write_bytes(before)
 
-    def test_budget_declarations_reach_all_callers_without_package_inputs_for_provisioning(self):
+    def test_budget_declarations_reach_provisioning_without_package_inputs(self):
         source = self.base + '/10-foundation/budget-control.yml'
         template = self.base + '/30-provider-realization/aws/cloudformation/foundation.yml'
         self.edit(source, lambda d: d['expected_provider_configuration'].update(budget_name='another-monthly', amount=250, unit='EUR', target_filter='user:Target$another'))
         self.edit(template, lambda d: d['Resources']['Budget']['Properties']['Budget'].update(BudgetName='another-monthly', BudgetLimit={'Amount':'250.00','Unit':'EUR'}, CostFilters={'TagKeyValue':['user:Target$another']}))
         expected = self.resolve()['budget']
-        for scope, path in self.callers.items():
-            caller = self.imported(self.root / path)
-            self.assertIsNone(caller.INPUT_ERROR)
-            self.assertEqual(caller.INPUTS['budget'], expected)
-            if scope == 'core-server-persistence':
-                with patch.object(caller, 'aws', return_value=(True, {'Budget':expected}, 'ok')) as provider, patch.object(caller.FOUNDATION_CHECKS, 'budget', wraps=caller.FOUNDATION_CHECKS.budget) as shared:
-                    self.assertEqual(caller.live_budget(), (True, 'ok'))
-                    self.assertEqual(provider.call_args.args[-1], 'another-monthly')
-                    shared.assert_called_once_with(expected, expected)
-                with patch.object(caller, 'aws', return_value=(False, None, 'aws-access-denied')):
-                    self.assertEqual(caller.live_budget(), (False, 'aws-access-denied'))
+        self.assertEqual(self.resolve('core-server-persistence')['budget'], expected)
         provision = 'scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/foundation/provision-target-budget/script.py'
         destination = self.root / provision; destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / provision, destination)
@@ -281,13 +251,7 @@ class PreparationInputTests(unittest.TestCase):
             (lambda d: d['expected_provider_configuration'].update(amount=101), 'budget-template-mismatch'),
         ]:
             self.edit(source, change)
-            for scope, path in self.callers.items():
-                caller = self.imported(self.root / path)
-                self.assertEqual(caller.INPUT_ERROR, 'preparation-inputs-' + reason)
-                if scope == 'entity-smoke':
-                    with self.assertRaises(caller.AlignmentFailure): caller.inspect(lambda *a, **kw:self.fail('provider invoked'), {}, 'unused')
-                else:
-                    with patch.object(caller,'aws',side_effect=AssertionError('provider invoked')): self.assertEqual(caller.live_budget(), (False, caller.INPUT_ERROR))
+            for scope in self.scopes: self.assert_rejected(reason, scope)
             (self.root / source).write_bytes(original)
 
         template = self.base + '/30-provider-realization/aws/cloudformation/foundation.yml'
@@ -315,26 +279,9 @@ class PreparationInputTests(unittest.TestCase):
                 document['Outputs'][output]['Value'] = {'Ref':'RenamedAdministratorSecret'}
             document['Resources']['SecretsManagerEndpoint']['Properties']['PolicyDocument']['Statement'][0]['Resource'] = [{'Ref':'RenamedAdministratorSecret'}]
         self.edit(source, change)
-        caller = self.imported(self.root / self.callers['entity-smoke'])
-        self.assertIsNone(caller.INPUT_ERROR)
-        expected = caller.DATABASE_BINDING
+        expected = self.resolve()['dependencies']['database']
         self.assertEqual((expected['database_name'], expected['engine'], expected['administrator_secret_name']),
                          ('another_database', 'postgres', 'another/admin.secret+name'))
-        database = {'DBInstanceIdentifier':caller.DATABASE, 'DBInstanceStatus':'available', 'Engine':'postgres', 'EngineVersion':'18.3',
-                    'StorageEncrypted':True, 'PubliclyAccessible':False, 'IAMDatabaseAuthenticationEnabled':True,
-                    'DbiResourceId':'db-ABC123', 'DBName':'another_database',
-                    'VpcSecurityGroups':[{'Status':'active', 'VpcSecurityGroupId':'sg-fixture'}],
-                    'DBSubnetGroup':{'SubnetGroupStatus':'Complete', 'DBSubnetGroupName':'fixture'},
-                    'DBParameterGroups':[{'ParameterApplyStatus':'in-sync'}], 'Endpoint':{'Address':'fixture.internal', 'Port':5432}}
-        secret = 'arn:aws:secretsmanager:' + caller.REGION + ':' + caller.ACCOUNT + ':secret:another/admin.secret+name-aBc123'
-        self.assertEqual(caller.database_facts(database, secret)['DatabaseName'], 'another_database')
-        for field, value, code in [('DBName','kanbienpersistence','alignment-dependency-name-not-confirmed'),
-                                   ('Engine','mysql','alignment-engine-not-confirmed')]:
-            with self.assertRaises(caller.AlignmentFailure) as failure: caller.database_facts({**database, field:value}, secret)
-            self.assertEqual(failure.exception.code, code)
-        with self.assertRaises(caller.AlignmentFailure) as failure:
-            caller.database_facts(database, secret.replace('admin.secret+name', 'adminXsecrettname'))
-        self.assertEqual(failure.exception.code, 'alignment-administrative-reference-not-confirmed')
 
     def test_invalid_database_declarations_stop_before_provider_work(self):
         source = self.base + '/30-provider-realization/aws/cloudformation/core-server-persistence.yml'
@@ -343,11 +290,7 @@ class PreparationInputTests(unittest.TestCase):
             for value in (None, '', [], {'Ref':'Unknown'}, 'private-canary!'):
                 with self.subTest(field=field, value=value):
                     self.edit(source, lambda d: d['Resources']['PersistenceDatabase']['Properties'].update({field:value}))
-                    caller = self.imported(self.root / self.callers['entity-smoke'])
-                    self.assertEqual(caller.INPUT_ERROR, 'preparation-inputs-dependency-' + reason + '-unsupported')
-                    with self.assertRaises(caller.AlignmentFailure) as failure:
-                        caller.inspect(lambda *a, **kw: self.fail('provider invoked'), {}, 'unused')
-                    self.assertEqual(failure.exception.code, caller.INPUT_ERROR)
+                    self.assert_rejected('dependency-' + reason + '-unsupported')
                     (self.root / source).write_bytes(original)
         cases = [
             (lambda d: d['Outputs'].pop('AdministratorCredentialsSecretArn'), 'administrator-output'),
@@ -359,16 +302,12 @@ class PreparationInputTests(unittest.TestCase):
         for mutation, reason in cases:
             with self.subTest(reason=reason):
                 self.edit(source, mutation)
-                caller = self.imported(self.root / self.callers['entity-smoke'])
-                self.assertEqual(caller.INPUT_ERROR, 'preparation-inputs-dependency-' + reason + '-unsupported')
-                with self.assertRaises(caller.AlignmentFailure) as failure:
-                    caller.inspect(lambda *a, **kw: self.fail('provider invoked'), {}, 'unused')
-                self.assertNotIn('private-canary', str(failure.exception))
+                self.assert_rejected('dependency-' + reason + '-unsupported')
                 (self.root / source).write_bytes(original)
 
-    def test_invalid_input_reaches_both_callers_before_provider_work(self):
+    def test_invalid_input_is_reported_without_its_value(self):
         self.edit(self.base + '/00-target/target-profile.yml', lambda d: d['provider'].update(account_id='private-canary-never-report'))
-        for scope in self.callers:
+        for scope in self.scopes:
             relative = self.base + '/20-scopes/' + scope + '/00-declaration/declaration-contract.yml'
             destination = self.root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -376,29 +315,13 @@ class PreparationInputTests(unittest.TestCase):
             report = self.owner.PATHS.inspect(destination, self.root, {'schema': 'repo/check-catalog/v1', 'checks': {}}, probe_commands=False)
             self.assertIn({'code': 'preparation-inputs-account-invalid'}, report['findings'])
             self.assertNotIn('private-canary', json.dumps(report))
-        for scope, path in self.callers.items():
-            caller = self.imported(self.root / path)
-            self.assertEqual(caller.INPUT_ERROR, 'preparation-inputs-account-invalid')
-            with patch.object(subprocess, 'run', side_effect=AssertionError('provider must not run')):
-                if scope == 'entity-smoke':
-                    with self.assertRaises(caller.AlignmentFailure) as failure:
-                        caller.read_receipt(self.root / 'unused')
-                    self.assertEqual(str(failure.exception), 'preparation-inputs-account-invalid')
-                    with self.assertRaises(caller.AlignmentFailure):
-                        caller.inspect(lambda *a, **kw: self.fail('provider invoked'), {}, 'unused')
-                else:
-                    with patch('sys.argv', ['prepare', '--receipt', str(self.root / 'unused')]), contextlib.redirect_stdout(io.StringIO()) as output:
-                        self.assertEqual(caller.main(), 1)
-                    self.assertEqual(json.loads(output.getvalue())['findings'], [{'code': 'preparation-inputs-account-invalid'}])
-                    self.assertNotIn('private-canary', output.getvalue())
-                    self.assertEqual(caller.aws('sts', 'get-caller-identity'), (False, None, 'preparation-inputs-account-invalid'))
 
     def test_differently_named_target_and_scope_need_no_resolver_changes(self):
         replacement = 'another-target'
         scope = 'another-feature'
         self.edit(self.base + '/00-target/target-profile.yml', lambda d: d.update(id=replacement))
         self.edit(self.base + '/10-foundation/budget-control.yml', lambda d: d.update(target=replacement))
-        for selected in self.callers:
+        for selected in self.scopes:
             self.edit(self.base + '/20-scopes/' + selected + '/10-workload-binding/workload-binding.yml',
                       lambda d: d.update(target=replacement, scope=scope if d['scope'] == 'entity-smoke' else d['scope']))
         self.edit(self.base + '/40-package-custody/github-actions/pipeline-index.yml',
@@ -586,43 +509,6 @@ class RuntimeConfigurationTests(unittest.TestCase):
                 self.assertNotIn(rejected,json.dumps(report)); self.assertEqual(report['scope'],'Scope_With.Dots'); self.assertEqual(report['target'],'Target_With.Dots')
                 self.assertEqual(report['inputs'],['missing/local-file.py']); self.assertEqual(report['consumers'],['missing/local-file.py'])
 
-    def test_command_alias_requires_its_own_runtime_input_contract(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            copy_repository(root)
-            scope = root / 'infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence'
-            contract = scope / '00-declaration/declaration-contract.yml'
-            route_path = scope / '00-declaration/acceptance-route-contract.yml'
-            binding_path = scope / '10-workload-binding/workload-binding.yml'
-            route = yaml.safe_load(route_path.read_text())
-            binding = yaml.safe_load(binding_path.read_text())
-            alias = 'zz-extra-producer'
-            route['commands'][alias] = copy.deepcopy(route['commands']['isolated-restore'])
-            workload = next(item for item in binding['runtime_requirements'] if item['workload'] == 'persistence-restoration-verifier-task')
-            # An alias delivering the same observed input remains valid.
-            workload['runtime_inputs']['PERSISTENCE_POSTGRES_HOST']['command'] = alias
-            for conflicting in [False, True]:
-                with self.subTest(conflicting=conflicting):
-                    if conflicting:
-                        route['commands'][alias]['runtime_input_contract']['names'] = ['NEVER_DELIVERED']
-                        workload['runtime_inputs']['PERSISTENCE_POSTGRES_HOST']['command'] = 'isolated-restore'
-                        workload['required_names'].append('NEVER_DELIVERED')
-                        workload['runtime_inputs']['NEVER_DELIVERED'] = {
-                            **workload['runtime_inputs']['PERSISTENCE_POSTGRES_HOST'], 'command': alias,
-                        }
-                    self.assertEqual(route['commands'][alias]['argv'], route['commands']['isolated-restore']['argv'])
-                    route_path.write_text(yaml.safe_dump(route, sort_keys=False))
-                    binding_path.write_text(yaml.safe_dump(binding, sort_keys=False))
-                    result = subprocess.run(['python3', '-B', str(COMMAND), '--root', str(root), '--scope-contract', str(contract), '--json'], capture_output=True, text=True)
-                    report = json.loads(result.stdout)
-                    if conflicting:
-                        self.assertNotEqual(result.returncode, 0, report)
-                        self.assertEqual(report['findings'], [{'code': 'acceptance-route-runtime-input-command-mismatch', 'reference': alias}])
-                    else:
-                        self.assertEqual(result.returncode, 0, report)
-                        self.assertEqual(report['findings'], [])
-
-
     def test_actual_cli_and_selected_workload_alternatives(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
@@ -664,14 +550,6 @@ class RuntimeConfigurationTests(unittest.TestCase):
                     template.write_text(original.replace('Command: [artifacts/kanbien-core-server-persistence-migration.main.js]', 'Command: [artifacts/unrelated.main.js]'))
                     run('runtime-workload-command-required' if mutation in {'omitted-command','invalid-command'} else 'runtime-requirement-invalid')
             binding_path.write_text(yaml.safe_dump(binding, sort_keys=False)); template.write_text(original); run()
-            route_path = scope / '00-declaration/acceptance-route-contract.yml'
-            route_source = route_path.read_text()
-            route = yaml.safe_load(route_source)
-            argv = route['commands']['isolated-restore']['argv']
-            argv[argv.index('--operation') + 1] = 'cleanup'
-            route_path.write_text(yaml.safe_dump(route, sort_keys=False))
-            run('acceptance-route-runtime-input-command-mismatch')
-            route_path.write_text(route_source); run()
 
 
 class RequirementSubjectTests(unittest.TestCase):
@@ -763,45 +641,5 @@ class RequirementSubjectTests(unittest.TestCase):
     def test_legacy_absence_preserves_original_subject_identity(self):
         contract, image = {"program": {"id": "old"}}, {"id": "old-image"}
         self.assertEqual(self.owner.requirement_subjects({}, contract, image, {}, ROOT, None, None), [(contract, image)])
-
-    def test_acceptance_check_uses_exact_collector_for_its_declared_profile(self):
-        catalog = self.owner.document(ROOT / "scripts/repo/check-selection/checks.yml")
-        reader = self.owner.document
-        identity = "fixture-scheduling-acceptance"
-        profile = "scheduling-a2-v1"
-        for scope in ("core-server-persistence", "entity-smoke"):
-            contract_path = ROOT / "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes" / scope / "00-declaration/declaration-contract.yml"
-            contract = reader(contract_path)
-            route_path = ROOT / contract["acceptance"]["route"]
-            route = reader(route_path)
-            requirement_ids = set(route["qualification_profiles"][profile]["requirements"].values())
-            for requirement in contract["change_impact"]["requirements"]:
-                if requirement["id"] in requirement_ids:
-                    requirement["run_proofs"] = [identity]
-            base_argv = route["commands"][route["collector"]]["argv"]
-            selected = [*base_argv, "--require-qualification-profile", profile]
-            check = {"stage": "acceptance", "argv": selected, "acceptance_route": contract["acceptance"]["route"]}
-            def observe(selected_contract=contract, selected_route=route, selected_check=check):
-                def document(path):
-                    if path == contract_path: return selected_contract
-                    if path == route_path: return selected_route
-                    return reader(path)
-                with patch.object(self.owner, "document", side_effect=document):
-                    report = self.owner.inspect(contract_path, ROOT, {**catalog, "checks": {**catalog["checks"], identity: selected_check}}, probe_commands=False)
-                return [finding for finding in report["findings"] if finding["code"] == "acceptance-check-route-mismatch"]
-            with self.subTest(scope=scope, case="selected-and-legacy-collectors"):
-                self.assertEqual(observe(), [])
-            for argv in (base_argv, [*selected[:-1], "other"], ["python3", "unrelated.py", *selected[2:]], [*selected, "--extra"]):
-                with self.subTest(scope=scope, case="noncanonical-command"):
-                    self.assertEqual(observe(selected_check={**check, "argv": argv}), [{"code": "acceptance-check-route-mismatch", "reference": identity}])
-            ambiguous = copy.deepcopy(contract)
-            next(item for item in ambiguous["change_impact"]["requirements"] if item["id"] not in requirement_ids)["run_proofs"].append(identity)
-            with self.subTest(scope=scope, case="mixed-baseline-and-selected-profile"):
-                self.assertEqual(observe(selected_contract=ambiguous), [{"code": "acceptance-check-route-mismatch", "reference": identity}])
-            duplicated = copy.deepcopy(route)
-            duplicated["qualification_profiles"]["ambiguous"] = copy.deepcopy(duplicated["qualification_profiles"][profile])
-            with self.subTest(scope=scope, case="ambiguous-declared-profile"):
-                self.assertEqual(observe(selected_route=duplicated), [{"code": "acceptance-check-route-mismatch", "reference": identity}])
-
 
 if __name__=='__main__':unittest.main(verbosity=2)

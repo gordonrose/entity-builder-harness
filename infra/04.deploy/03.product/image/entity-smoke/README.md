@@ -65,4 +65,5 @@ After building, use the existing
 It exercises the packaged programs against disposable TLS PostgreSQL, including
 the feature lifecycle, denied permissions, replacement and recovery. Local
 qualification does not establish AWS IAM access or RDS snapshot restoration;
-those remain with the [target proof controls](../../../../../scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/README.md).
+those are checked on AWS by [deploy-entity-smoke.sh](../../../../../scripts/04.deploy/deploy-entity-smoke.sh)
+and [test-entity-smoke-restore.sh](../../../../../scripts/04.deploy/test-entity-smoke-restore.sh).

@@ -13,9 +13,7 @@
 #   purpose: Submit one reserved ECS task or observe its original operation without replaying uncertain mutations.
 #   portability: {class: reusable, targets: [entity-builder]}
 #   effects: [network]
-#   used_by:
-#   - id: deploy.library.entity-smoke.task-control
-#     path: scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/implementation/task-control.py
+#   used_by: []
 """Private task mechanics. Callers own durable reservations, gates and proof.
 
 No function grants provider authority, retries a mutation or decides whether a

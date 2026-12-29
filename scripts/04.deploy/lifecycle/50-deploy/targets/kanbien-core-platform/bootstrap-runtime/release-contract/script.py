@@ -12,9 +12,7 @@
 #   kind: script
 #   purpose: Check the connected local image, workload, verifier, configuration, private-network, and startup-access contract before a runtime change set is created.
 #   portability: { class: internal, targets: [] }
-#   used_by:
-#   - id: deploy.command.kanbien-core-platform.create-runtime-change-set
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/create-change-set/script.py
+#   used_by: []
 #   effects: [read-only]
 """Fail closed when the container and fixed private workload contracts diverge."""
 from __future__ import annotations

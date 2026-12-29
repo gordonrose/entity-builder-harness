@@ -322,9 +322,8 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
         contexts = applicable.get("context_parameters") if isinstance(applicable, dict) else None
         if not isinstance(applicable, dict) or applicable.get("kind") != "generic" or not isinstance(contexts, list) or parameter not in contexts:
             gap("mandatory-scope-check-capability-invalid", identity)
-    for field in ("package_proofs", "target_proofs", "run_proofs"):
-        if not any(isinstance(requirement, dict) and requirement.get(field) for requirement in requirements):
-            gap("scope-stage-proof-missing", field)
+    if not any(isinstance(requirement, dict) and requirement.get("package_proofs") for requirement in requirements):
+        gap("scope-stage-proof-missing", "package_proofs")
     # These established references remain compulsory; a new impact block cannot
     # erase a missing implementation already named by the actual scope contract.
     program = contract.get("program", {})
@@ -377,58 +376,6 @@ def inspect(contract_path: Path, root: Path, catalog: dict[str, Any], *, probe_c
                     issue = check_applicability(known[identity], subject_contract, subject_image, root)
                     if issue: gap(issue, identity)
                 if known[identity].get("capability") is not None: reference(known[identity]["capability"], "requirement-check-generic-capability-missing")
-    acceptance = contract.get("acceptance")
-    for identity in checks:
-        check = known[identity]
-        if check.get("stage") == "acceptance" and check.get("acceptance_route") is not None and (not isinstance(acceptance, dict) or acceptance.get("route") != check["acceptance_route"]):
-            gap("acceptance-check-route-mismatch", identity)
-    if acceptance is not None:
-        if not isinstance(acceptance, dict) or not safe_path(acceptance.get("route")):
-            gap("acceptance-route-reference-invalid")
-        else:
-            reference(acceptance["route"], "acceptance-route-missing")
-            helper = root / "scripts/04.deploy/lifecycle/60-run/validate-acceptance-route/script.py"
-            qualification_route = None
-            if not helper.is_file(): gap("acceptance-route-validator-missing")
-            else:
-                try:
-                    loader = importlib.util.spec_from_file_location("acceptance_route_preflight", helper)
-                    assert loader and loader.loader
-                    module = importlib.util.module_from_spec(loader)
-                    loader.loader.exec_module(module)
-                    result = module.inspect(contract_path, root, probe_commands=probe_commands)
-                    qualification_route = module.qualification_route
-                    findings.extend(item for item in result.get("findings", []) if item not in findings)
-                    for value in result.get("references", []): reference(value, "acceptance-route-reference-missing")
-                    references.add(helper.relative_to(root).as_posix())
-                except (OSError, ValueError, TypeError, ImportError, AttributeError, SyntaxError):
-                    gap("acceptance-route-validator-invalid")
-            route = referenced_document(acceptance["route"])
-            for identity in checks:
-                check = known[identity]
-                if check.get("stage") != "acceptance": continue
-                try:
-                    profiles = route.get("qualification_profiles", {})
-                    if not isinstance(profiles, dict): raise ValueError("profile-invalid")
-                    choices = set()
-                    for requirement in requirements:
-                        if not isinstance(requirement, dict) or identity not in requirement.get("run_proofs", []): continue
-                        matches = [name for name, selected in profiles.items() if isinstance(selected, dict)
-                                   and isinstance(selected.get("requirements"), dict)
-                                   and requirement.get("id") in selected["requirements"].values()]
-                        if len(matches) > 1: raise ValueError("profile-ambiguous")
-                        choices.add(matches[0] if matches else None)
-                    if len(choices) != 1: raise ValueError("profile-ambiguous")
-                    selected_profile = choices.pop()
-                    if selected_profile is not None and qualification_route is None: raise ValueError("profile-owner-unavailable")
-                    selected_route = qualification_route(route, selected_profile) if selected_profile is not None else route
-                    collector = selected_route.get("collector")
-                    commands = selected_route.get("commands")
-                    collector_command = commands.get(collector) if isinstance(commands, dict) and isinstance(collector, str) else collector
-                    if not isinstance(collector_command, dict) or check.get("acceptance_route") != acceptance["route"] or check.get("argv") != collector_command.get("argv"):
-                        raise ValueError("collector-mismatch")
-                except (ValueError, TypeError, AttributeError, ImportError, OSError):
-                    gap("acceptance-check-route-mismatch", identity)
     binding_path = contract_path.parent.parent / "10-workload-binding/workload-binding.yml"
     binding = document(binding_path)
     if not binding: gap("scope-workload-binding-missing")

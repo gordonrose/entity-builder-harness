@@ -495,30 +495,6 @@ async function proveSchedulingComposition() {
   equal(runtimeLogs.filter(row => row.fields?.scheduling_runtime?.kind === "delivery-completed").length, 2,
     "failed and terminal work is never logged as successful delivery");
   equal(JSON.stringify(runtimeLogs).includes(canary), false);
-  // Feed actual target-composition log projections through the provider proof
-  // reader, rather than keeping a second hand-written DTO fixture in Python.
-  // Only AWS transport/system messages are controlled in this handoff test.
-  const runtimeObservations = runtimeLogs.map(row => row.fields?.scheduling_runtime).filter(Boolean);
-  const readback = execFileSync("python3", ["-B", "-c", `
-import importlib.util,json,sys
-from datetime import datetime,timedelta
-spec=importlib.util.spec_from_file_location("runtime_proof","scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/proof.py")
-owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
-rows=json.load(sys.stdin)
-for body in rows:
- at=datetime.fromisoformat(body["observed_at"].replace("Z","+00:00")); stamp=int(at.timestamp()*1000)
- messages=[{"type":"platform.start","record":{"requestId":body["request_id"],"version":body["function_arn"].rsplit(":",1)[1]}},
-  {"level":"info","message":"Scheduling runtime observation.","fields":{"scheduling_runtime":body}},
-  {"type":"platform.report","record":{"requestId":body["request_id"],"status":"success","metrics":{"billedDurationMs":1000,"memorySizeMB":512}}}]
- function,version=body["function_arn"].rsplit(":",2)[1:]
- stream=f"{at:%Y/%m/%d}/{function}[{version}][controlled-runtime-handoff]"
- events=[{"eventId":str(i),"logStreamName":stream,"timestamp":stamp+i-1,"message":json.dumps(value)} for i,value in enumerate(messages)]
- expected={"purpose":body["purpose"],"source_revision":body["source_revision"],"version_arn":body["function_arn"],"image_uri":"controlled","log_group":"controlled"}
- result=owner.runtime_records(events,expected=expected,started_at=(at-timedelta(seconds=1)).isoformat().replace("+00:00","Z"),ended_at=(at+timedelta(seconds=1)).isoformat().replace("+00:00","Z"))
- assert result[0]["observation"]==body
-print(len(rows))
-`], { input: JSON.stringify(runtimeObservations), encoding: "utf8", timeout: 10_000 });
-  equal(Number(readback.trim()), runtimeObservations.length);
   function required(result) { if (!result.ok) throw result.error; return result.value; }
 }
 

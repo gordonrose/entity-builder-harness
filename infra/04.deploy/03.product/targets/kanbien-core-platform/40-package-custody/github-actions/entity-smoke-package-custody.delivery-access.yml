@@ -11,9 +11,7 @@
 #   kind: delivery-access-contract
 #   purpose: Bind feature publication to its own repository-limited role without extending accepted delivery identities.
 #   portability: {class: internal, targets: [kanbien-core-platform]}
-#   used_by:
-#   - id: deploy.command.entity-smoke.package-workflow
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/entity-smoke-package-custody/script.sh
+#   used_by: []
 schema: deploy/delivery-access-contract/v1
 pipeline: entity-smoke-package-custody
 actor: github-kanbien-core-platform-entity-smoke-publisher

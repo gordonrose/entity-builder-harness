@@ -39,14 +39,14 @@ homes.
 | Check the target declaration and alignment | [00-target-alignment](lifecycle/00-target-alignment/) | Declared requirements and explicitly authorised provider observations; not an automatic deployment. |
 | Compile and qualify source locally | [20-build](lifecycle/20-build/) | Runnable-program contracts, composition tests and shared qualification; no cloud work. |
 | Assemble, qualify and publish a package | [40-package](lifecycle/40-package/) | Image/payload construction and immutable package custody; publication keeps its own authority. |
-| Review and apply an approved target change | [50-deploy core target](lifecycle/50-deploy/targets/kanbien-core-platform/) | Foundation, bootstrap and persistence change preparation/execution. Entity orchestration currently remains in its existing runtime owner, not a second deploy engine. |
-| Verify, accept or recover a runtime | [60-run core target](lifecycle/60-run/targets/kanbien-core-platform/) | Bootstrap, persistence and Entity Smoke runtime operations; local source tests remain distinct from live proof. |
+| Deploy Entity Smoke to AWS | [deploy-entity-smoke.sh](deploy-entity-smoke.sh) | Shows the AWS changes, asks for a yes, deploys the image and checks it. `--go-back` returns to an earlier image. |
+| Prove the database can be restored | [test-entity-smoke-restore.sh](test-entity-smoke-restore.sh) | Restores a snapshot into a temporary database, reads a test record and removes what it made. |
+| Change the shared AWS foundation | [50-deploy core target](lifecycle/50-deploy/targets/kanbien-core-platform/) | Foundation budget and access changes. |
 
-For example, an Entity Smoke source change begins at
-[its local composition owner](lifecycle/20-build/entity-smoke-composition/).
-Its [runtime owner](lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/)
-consumes qualified evidence for a separately authorised operation; it does not
-need to repeat the whole local suite merely because it is about to use it.
+The core server has no deploy script at the moment.
+
+An Entity Smoke source change begins at
+[its local composition checks](lifecycle/20-build/entity-smoke-composition/).
 
 Use the current paths linked here. The
 [lifecycle placement standard](../../.agentic/04.deploy/standards/lifecycle-stage-ownership.md)

@@ -20,8 +20,6 @@ target: "kanbien-core-platform"
 scope: "entity-smoke"
 status: "candidate-not-live"
 owner: "feature-platform"
-acceptance:
-  route: "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/acceptance-route-contract.yml"
 program:
   id: "kanbien-entity-smoke"
   contract: "infra/04.deploy/03.product/entrypoints/runnable-program-index.yml"
@@ -694,21 +692,6 @@ persistence_diagnostics:
           retryability: "stop-and-escalate"
           safe_summary: "PERSISTENCE_DIAGNOSTIC_OBSERVED:persistence.unclassified-failure"
           next_check: "collect-governed-provider-observation"
-  connection_investigation:
-    command: "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/core-server-persistence/rehearse-isolated-database-restore/script.sh"
-    operation: "diagnose-connection"
-    mode_environment:
-      PERSISTENCE_RESTORE_DIAGNOSTIC_MODE: "connection"
-    target: "positively-bound-disposable-restored-database"
-    proof_binding: "retained-record-receipt-and-snapshot-source-incarnation-tags"
-    effects:
-      ["ecs-task-launch","temporary-restored-instance-iam-access","owned-task-deadline-stop","temporary-access-removal","writes-diagnostic-evidence"]
-    maximum_attempts_per_database_incarnation: 1
-    maximum_log_reads_per_stream_per_invocation: 3
-    deadline_seconds: 120
-    unknown_launch: "retain-exclusive-reservation-and-reconcile-only"
-    cleanup: "require-terminal-diagnostic-and-recovery-tasks-before-temporary-access-removal-or-existing-disposable-database-cleanup"
-    recovery_acceptance_evidence: false
 health_recovery:
   declaration_schema: "deploy/health-failure-and-recovery-declaration/v2"
   workloads:
@@ -1074,13 +1057,10 @@ change_impact:
     - "scripts/04.deploy/lifecycle/20-build/entity-smoke-composition"
     - "scripts/04.deploy/lifecycle/40-package/build-entity-smoke-image"
     - "scripts/04.deploy/lifecycle/40-package/smoke-test-entity-smoke-image"
-    - "scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/entity-smoke-package-custody"
-    - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke"
     - ".github/workflows/publish-kanbien-core-platform-entity-smoke.yml"
     - "packages/core"
     - "platform/persistence"
     - "platform/adapters/aws/persistence/postgresql"
-    - "scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/entity-smoke"
   requirements:
     -
       id: "feature-runtime-package-and-acceptance"
@@ -1092,37 +1072,23 @@ change_impact:
         - "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/entity-smoke-isolated-restore.yml"
         - "scripts/04.deploy/lifecycle/40-package/build-entity-smoke-image/script.sh"
         - "scripts/04.deploy/lifecycle/40-package/smoke-test-entity-smoke-image/script.sh"
-        - "scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/entity-smoke/script.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/orchestration/commands/script.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/orchestration/commands/plan.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/commands/task-plan.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/task-execution/commands/task-execute.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/failure-handling/commands/failure-plan.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/failure-handling/commands/failure-stop.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/recovery-and-replacement/replacement/replacement.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/recovery-and-replacement/restart/restart.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/recovery-and-replacement/snapshot/snapshot.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/recovery-and-replacement/restore/restore.sh"
-        - "scripts/04.deploy/lifecycle/60-run/targets/kanbien-core-platform/entity-smoke/recovery-and-replacement/restore/restore-reader.sh"
       declarations:
         - "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/declaration-contract.yml"
         - "infra/04.deploy/03.product/entrypoints/runnable-program-index.yml"
         - "infra/04.deploy/03.product/image/entity-smoke/image-contract.yml"
-        - "infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/00-declaration/infrastructure-realization-contract.v2.yml"
       expectation: "Every proof is owned and executable; passing source checks never substitutes for container qualification or real AWS acceptance."
       local_proofs:
         - "scope-inventory"
         - "runnable-program"
         - "entity-smoke-composition"
-        - "entity-smoke-acceptance-controls"
         - "entity-smoke-runtime"
-        - "entity-smoke-publication-contract"
       package_proofs:
         - "entity-smoke-container"
-      target_proofs:
-        - "entity-smoke-target-alignment"
-      run_proofs:
-        - "entity-smoke-acceptance"
+      target_proofs: []
+      run_proofs: []
+      not_applicable:
+        target_proofs: Checked on AWS by deploy-entity-smoke.sh and test-entity-smoke-restore.sh in scripts/04.deploy.
+        run_proofs: Checked on AWS by deploy-entity-smoke.sh and test-entity-smoke-restore.sh in scripts/04.deploy.
     - id: scheduling-dispatch-runtime-provider-proof
       purpose: Bind the independent dispatch image to its exact program and reusable scheduler provider control.
       owner: scheduling-platform
@@ -1131,7 +1097,6 @@ change_impact:
         image_id: kanbien-entity-smoke-scheduling-dispatch-image
         image_contract: infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
       required_by:
-      - scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.sh
       - infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/10-workload-binding/scheduling-binding.yml
       - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling.yml
       - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling-network.yml
@@ -1142,10 +1107,13 @@ change_impact:
       - infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
       - infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
       expectation: Local control and actual provider wiring observations do not establish end-to-end scheduled business execution; M7 acceptance remains required and incomplete.
-      local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts, scheduling-provider-controls]
+      local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts]
       package_proofs: [scheduling-entity-dispatch-image]
-      target_proofs: [scheduling-entity-target]
-      run_proofs: [scheduling-entity-acceptance]
+      target_proofs: []
+      run_proofs: []
+      not_applicable:
+        target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+        run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
     - id: scheduling-worker-runtime-provider-proof
       purpose: Bind the independent worker image to its exact program and reusable scheduler provider control.
       owner: scheduling-platform
@@ -1154,7 +1122,6 @@ change_impact:
         image_id: kanbien-entity-smoke-scheduling-worker-image
         image_contract: infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
       required_by:
-      - scripts/04.deploy/lifecycle/50-deploy/capabilities/scheduling-control/script.sh
       - infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/10-workload-binding/scheduling-binding.yml
       - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling.yml
       - infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/scheduling-network.yml
@@ -1165,8 +1132,10 @@ change_impact:
       - infra/04.deploy/03.product/entrypoints/runnable-program-index.yml
       - infra/04.deploy/03.product/image/scheduling-lambda/image-contract.yml
       expectation: Local control and actual provider wiring observations do not establish end-to-end scheduled business execution; M7 acceptance remains required and incomplete.
-      local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts, scheduling-provider-controls]
+      local_proofs: [runnable-program, managed-handler-payload, managed-handler-image-contracts]
       package_proofs: [scheduling-entity-worker-image]
-      target_proofs: [scheduling-entity-target]
-      run_proofs: [scheduling-entity-acceptance]
-
+      target_proofs: []
+      run_proofs: []
+      not_applicable:
+        target_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.
+        run_proofs: No deploy script exists for this workload yet, so nothing here proves it on AWS.

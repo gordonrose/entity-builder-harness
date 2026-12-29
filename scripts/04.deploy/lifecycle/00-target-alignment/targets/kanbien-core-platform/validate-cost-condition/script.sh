@@ -19,11 +19,7 @@ set -euo pipefail
 #     targets: []
 #   effects:
 #   - read-only
-#   used_by:
-#   - id: deploy.command.kanbien-core-platform.create-runtime-change-set
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/create-change-set/script.py
-#   - id: deploy.command.kanbien-core-platform.execute-runtime-change-set
-#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/bootstrap-runtime/deploy-candidate/deploy.py
+#   used_by: []
 
 ROOT="$(git rev-parse --show-toplevel)"
 bash "$ROOT/scripts/04.deploy/lifecycle/00-target-alignment/validate-provider-condition-evidence/script.sh" \
