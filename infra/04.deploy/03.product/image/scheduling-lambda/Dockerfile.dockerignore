@@ -85,9 +85,13 @@
 **/.venv
 **/vendor
 **/__pycache__
+**/runtime-cache
+**/local-runtime
 **/.codex
 **/.agents
 **/.vscode
 **/.idea
+**/.npmrc
+**/.pypirc
 **/tests
 **/*.test.ts
