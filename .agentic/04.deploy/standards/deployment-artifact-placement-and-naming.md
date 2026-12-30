@@ -111,7 +111,6 @@ targets/<target>/
     00-declaration/                  # what the workload needs
     10-workload-binding/             # selected workload shape
     20-alignment/                    # fresh facts required before mutation
-    30-release-evidence/             # accepted release and rehearsals
   30-provider-realization/<provider>/ # provider templates and bindings
   40-package-custody/<pipeline>/     # trusted package publication route
 ```

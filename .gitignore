@@ -16,8 +16,6 @@ apps/colour-preview/test-results/
 apps/colour-preview/playwright-report/
 
 
-infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/entity-smoke/30-release-evidence/.release-succession.lock
-
 apps/design-system-authoring/frontend/dist/
 apps/design-system-authoring/frontend/test-results/
 apps/design-system-authoring/frontend/playwright-report/
