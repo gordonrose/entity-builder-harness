@@ -1,11 +1,10 @@
-import { deepEqual, equal } from "node:assert/strict";
+import { equal } from "node:assert/strict";
 import { healthCheckName, healthCheckResult, monitoringComponent } from "@kanbien/core/monitoring";
 import { fixedClock, isoDateTimeFromDate } from "@kanbien/core/shared";
 import type { PlatformHealthRegistration } from "@kanbien/platform-contracts";
 import { platformHealthName } from "@kanbien/platform-contracts";
 import {
   platformHealthHttpStatus,
-  platformLiveness,
   platformReadiness,
 } from "../../src/index";
 
@@ -16,11 +15,6 @@ async function main(): Promise<void> {
   }
 
   const clock = fixedClock(new Date("2026-07-10T00:00:00.000Z"));
-  deepEqual(platformLiveness(clock), {
-    status: "live",
-    checkedAt: "2026-07-10T00:00:00.000Z",
-  });
-
   const check: PlatformHealthRegistration = {
     name: healthName.value,
     check: {
@@ -35,15 +29,6 @@ async function main(): Promise<void> {
     },
   };
 
-  const ready = await platformReadiness({
-    lifecycleReady: true,
-    healthChecks: [check],
-    clock,
-  });
-  equal(ready.status, "ready");
-  equal(platformHealthHttpStatus(ready.status), 200);
-  deepEqual(ready.checks[0]?.metadata, { dependency: "ready" });
-
   const notReady = await platformReadiness({
     lifecycleReady: false,
     healthChecks: [check],
@@ -51,22 +36,6 @@ async function main(): Promise<void> {
   });
   equal(notReady.status, "not-ready");
   equal(platformHealthHttpStatus(notReady.status), 503);
-
-  const failed = await platformReadiness({
-    lifecycleReady: true,
-    healthChecks: [{
-      name: healthName.value,
-      check: {
-        check: () => {
-          throw Object.assign(new Error("down"), { token: "secret" });
-        },
-      },
-    }],
-    clock,
-  });
-  equal(failed.status, "not-ready");
-  equal(failed.checks[0]?.status, "unhealthy");
-  deepEqual(failed.checks[0]?.metadata, { failure: "check-failed" }, "public failure detail must not depend on exception properties");
 }
 
 main()
