@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-25"
-#   updated_on: "2026-10-31"
+#   updated_on: "2026-12-30"
 #   layer: 01.harness
 #   domain: metadata
 #   disciplines:
@@ -430,7 +430,6 @@ def selected_for_batch(path: Path) -> bool:
         return s.startswith(("scripts/00.chat/git/", "scripts/00.chat/local-merge/", "scripts/00.chat/main-refresh/", "scripts/00.chat/recovery/"))
     if batch == 9:
         return s.startswith((
-            "scripts/00.chat/bootstrap/",
             "scripts/00.chat/closeout/",
             "scripts/00.chat/command/",
             "scripts/00.chat/metrics/",
@@ -438,7 +437,6 @@ def selected_for_batch(path: Path) -> bool:
             "scripts/00.chat/reporting/",
             "scripts/00.chat/support/",
             "scripts/00.chat/transcript/",
-            "scripts/00.chat/upstream/",
         ))
     if batch == 10:
         return s.startswith((".agentic/aws/", ".agentic/03.product/"))

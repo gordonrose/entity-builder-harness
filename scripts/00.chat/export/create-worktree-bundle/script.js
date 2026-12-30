@@ -5,7 +5,7 @@
 //   version: 1
 //   status: active
 //   created_on: "2026-07-03"
-//   updated_on: "2026-10-31"
+//   updated_on: "2026-12-30"
 //   layer: 00.chat
 //   domain: export
 //   disciplines:
@@ -21,8 +21,6 @@
 //       path: scripts/00.chat/export/worktree/script.sh
 //     - id: chat.script.export.worktree-diff
 //       path: scripts/00.chat/export/worktree-diff/script.sh
-//     - id: chat.script.export.smoke-test
-//       path: scripts/00.chat/export/smoke-test.sh
 //   effects:
 //     - writes-files
 

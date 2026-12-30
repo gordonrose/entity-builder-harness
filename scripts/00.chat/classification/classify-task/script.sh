@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-15"
-#   updated_on: "2026-10-26"
+#   updated_on: "2026-12-30"
 #   layer: 00.chat
 #   domain: classification
 #   disciplines:
@@ -118,16 +118,6 @@ case "$TASK" in
     echo "Layer: chat"
     echo "Mode: ${MODE}"
     echo "Workflow: .agentic/00.chat/workflows/chat-reporting.md"
-    ;;
-  *bootstrap*llm-workbench*|*bootstrap*chat\ workbench*|*seed*upstream*workbench*|*empty\ workbench\ repo*)
-    echo "Layer: chat"
-    echo "Mode: ${MODE}"
-    echo "Workflow: .agentic/00.chat/workflows/bootstrap-chat-workbench-repo.md"
-    ;;
-  *upstream\ reusable\ lesson*|*reusable\ lesson\ workflow*|*llm-workbench*|*workbench\ repo*)
-    echo "Layer: chat"
-    echo "Mode: ${MODE}"
-    echo "Workflow: .agentic/00.chat/workflows/chat-upstream-reusable-lesson.md"
     ;;
   *00.chat*|*chat\ lifecycle*)
     echo "Layer: chat"

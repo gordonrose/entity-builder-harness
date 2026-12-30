@@ -6,7 +6,7 @@ set -euo pipefail
 #   version: 1
 #   status: active
 #   created_on: "2026-11-05"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-12-30"
 #   layer: 00.chat
 #   domain: validation
 #   disciplines: [agentic, security]
@@ -15,8 +15,8 @@ set -euo pipefail
 #   portability: { class: source-only, targets: [] }
 #   effects: [writes-files]
 #   used_by:
-#   - id: repo.test.check-selection.wrapper
-#     path: scripts/repo/check-selection/smoke-test.sh
+#   - id: chat.script.migration.audit-chat-layer-migration
+#     path: scripts/00.chat/migration/audit-chat-layer-migration/script.sh
 
 ROOT="$(git rev-parse --show-toplevel)"
 SCRIPT="$ROOT/scripts/00.chat/migration/audit-chat-layer-migration/script.sh"
@@ -26,7 +26,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 mkdir -p "$TMP_ROOT/repo/"{.agentic,scripts,docs} "$TMP_ROOT/bin"
 mkdir -p "$TMP_ROOT/repo/.agentic/00.chat/"{workflows,checklists,skills}
 touch "$TMP_ROOT/repo/package.json" "$TMP_ROOT/repo/.agentic/00.chat/README.md" "$TMP_ROOT/repo/.agentic/00.chat/migration-plan.md"
-for name in README chat-start chat-commit chat-refresh-from-main chat-promote-to-main chat-cleanup chat-reporting chat-upstream-reusable-lesson bootstrap-chat-workbench-repo; do
+for name in README chat-start chat-commit chat-refresh-from-main chat-promote-to-main chat-cleanup chat-reporting; do
   touch "$TMP_ROOT/repo/.agentic/00.chat/workflows/$name.md"
 done
 touch "$TMP_ROOT/repo/.agentic/00.chat/checklists/before-commit.md" "$TMP_ROOT/repo/.agentic/00.chat/skills/session-summary.md"

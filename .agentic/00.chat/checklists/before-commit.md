@@ -4,7 +4,7 @@
   version: 4
   status: active
   created_on: "2026-06-15"
-  updated_on: "2026-11-26"
+  updated_on: "2026-12-30"
   layer: 00.chat
   domain: git
   disciplines:
@@ -119,16 +119,6 @@ This chat checklist does not know which repository-specific, harness-specific,
 or layer-specific checks exist. The repository extension hook owns that
 selection. The base llm-workbench install does not require a repository
 extension hook.
-
-## llm-workbench Public-Beta Contract
-
-If the change touches public export, install/uninstall, chat startup, assistant
-adapters, transcript metrics, cost metrics, public templates, or portability
-validation, complete:
-
-```bash
-.agentic/00.chat/checklists/llm-workbench-public-beta.md
-```
 
 ## Commit Log Deletions
 

@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 1
 #   status: active
 #   created_on: "2026-06-16"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-12-30"
 #   layer: 00.chat
 #   domain: startup
 #   disciplines:
@@ -21,8 +21,6 @@ set -euo pipefail
 #   used_by:
 #   - id: chat.workflows.chat-start
 #     path: .agentic/00.chat/workflows/chat-start.md
-#   - id: chat.workflows.bootstrap-chat-workbench-repo
-#     path: .agentic/00.chat/workflows/bootstrap-chat-workbench-repo.md
 #   - id: chat.script.startup.start-chat-session.readme
 #     path: scripts/00.chat/startup/start-chat-session/README.md
 #   effects:
