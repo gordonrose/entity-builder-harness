@@ -141,9 +141,9 @@ success proved its workload; we had not established repeatability across workloa
 
 Evidence:
 
-- [Earlier PostgreSQL accepted proof set](../../../infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/30-release-evidence/accepted-release.yml),
+- Earlier PostgreSQL accepted proof set (removed; see Git history),
   including the `provider_observation.proofs` entries. This is historical proof, not a new live observation.
-- [Current baseline release reference](../../../infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/30-release-evidence/current-accepted-release.yml).
+- Current baseline release reference (removed; see Git history).
 - [Fixed workload selection in preparation](../../../scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/prepare-candidate/script.py),
   especially `STACK`, `REPOSITORY`, `EXPECTED` and scope-specific contract paths.
 - [Feature plan](../../../.agentic/04.deploy/plans/implementation/entity-smoke-core-platform.md),
