@@ -104,8 +104,8 @@ before implementation; none is silently applied because it appears here.
 
 Stage 1's read-only inspection passed. It did not create, update, read, or
 reuse a database credential, endpoint, record, or legacy resource. The target
-selection is recorded in the [staging deployment plan](../../../../docs/aws/kanbien-staging-postgresql-relational-reference-v1-deployment-plan.md)
-and its [threat-model decision](../../../../docs/aws/kanbien-staging-postgresql-relational-reference-v1-threat-model.md).
+selection is recorded in the staging deployment plan (removed; see Git history)
+and its threat-model decision (removed; see Git history).
 
 The selected v1 reference is:
 

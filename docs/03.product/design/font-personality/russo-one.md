@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/russo-one-pass-1.png), SHA-256 ee5f1a0555cd6d2a64c146ab73ad3d72d0270b7a8482901f6f10fb508bd62fb5.
-- [Changed-copy capture](evidence/russo-one-pass-2.png), SHA-256 e9868626c26ebfc83097da4efe3eb13710974b3452f2703fe4c8adbc9cbef536.
+- Baseline capture, SHA-256 ee5f1a0555cd6d2a64c146ab73ad3d72d0270b7a8482901f6f10fb508bd62fb5.
+- Changed-copy capture, SHA-256 e9868626c26ebfc83097da4efe3eb13710974b3452f2703fe4c8adbc9cbef536.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 8a6b754cd3bc5ad2bf0d0308bbd9c1b7f6b4ecdd915982ffedf50ed18fed4a46. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/russo-one-pass-1.png) and
-[changed neutral copy](evidence/russo-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

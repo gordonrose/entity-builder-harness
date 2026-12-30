@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/caudex-pass-1.png), SHA-256 326fc5ea6b6b577b46eac986a5c70b58ce3aad0d1a47e50135153efa08378446.
-- [Changed-copy capture](evidence/caudex-pass-2.png), SHA-256 3d72f4463214932bbcd2a66143eb638bf4a6fc4cc27e709628c8d33a1a9cdda7.
+- Baseline capture, SHA-256 326fc5ea6b6b577b46eac986a5c70b58ce3aad0d1a47e50135153efa08378446.
+- Changed-copy capture, SHA-256 3d72f4463214932bbcd2a66143eb638bf4a6fc4cc27e709628c8d33a1a9cdda7.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 147510446b87525abce664ef6e4c28252380db6b0785c6b830ec11e4bb119b5c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/caudex-pass-1.png) and
-[changed neutral copy](evidence/caudex-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/rammetto-one-pass-1.png), SHA-256 893487c5daf7cc4158f3925098e592c673998c8798611ac48eeee325750b5b7a.
-- [Changed-copy capture](evidence/rammetto-one-pass-2.png), SHA-256 9071a7f87c9f6afa8fd3f57c99f3ae9687a299d6ed4e22209c3d140fa3ed8244.
+- Baseline capture, SHA-256 893487c5daf7cc4158f3925098e592c673998c8798611ac48eeee325750b5b7a.
+- Changed-copy capture, SHA-256 9071a7f87c9f6afa8fd3f57c99f3ae9687a299d6ed4e22209c3d140fa3ed8244.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 2834f4c0a7ee3b2ce6da1c93463b8c720fbddddc444bd21881c1ada3c66966d9. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/rammetto-one-pass-1.png) and
-[changed neutral copy](evidence/rammetto-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

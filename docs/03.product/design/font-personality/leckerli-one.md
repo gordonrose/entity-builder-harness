@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/leckerli-one-pass-1.png), SHA-256 42cf4db372d56e9ca69b486f6905a2d811eba46b6f82c03797261174a3dbb922.
-- [Changed-copy capture](evidence/leckerli-one-pass-2.png), SHA-256 f29b74f07ba1aaae3e4026e1d6d367878c705089ce3b2a4d3bf063113f59e4d2.
+- Baseline capture, SHA-256 42cf4db372d56e9ca69b486f6905a2d811eba46b6f82c03797261174a3dbb922.
+- Changed-copy capture, SHA-256 f29b74f07ba1aaae3e4026e1d6d367878c705089ce3b2a4d3bf063113f59e4d2.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 0106b8a6838105ec65dcd42bc3a7e9314659c6920ebfc8485a8bcf8cd48d9182. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/leckerli-one-pass-1.png) and
-[changed neutral copy](evidence/leckerli-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

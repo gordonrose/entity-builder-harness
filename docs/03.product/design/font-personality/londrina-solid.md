@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/londrina-solid-pass-1.png), SHA-256 039a4302a1d71ed7e646f8df3e991c2ebd1c718d1c8d8bb2e766ee14b84f1a01.
-- [Changed-copy capture](evidence/londrina-solid-pass-2.png), SHA-256 8b3e18ff152878497fc3b940d397fe01ca5a521b9b479db6e628fd792f85fdab.
+- Baseline capture, SHA-256 039a4302a1d71ed7e646f8df3e991c2ebd1c718d1c8d8bb2e766ee14b84f1a01.
+- Changed-copy capture, SHA-256 8b3e18ff152878497fc3b940d397fe01ca5a521b9b479db6e628fd792f85fdab.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 7ad0db37df9a924eb0fb15f3814f8e9fdf0273fac6cd78292b00582bafa0c634. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/londrina-solid-pass-1.png) and
-[changed neutral copy](evidence/londrina-solid-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

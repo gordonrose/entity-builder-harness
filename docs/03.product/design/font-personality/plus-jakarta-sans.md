@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/plus-jakarta-sans-pass-1.png), SHA-256 b43852ae249e2a459c2ea07599a9925861fa486561cf57f90b89caf24298c192.
-- [Changed-copy capture](evidence/plus-jakarta-sans-pass-2.png), SHA-256 f84fe6b9e5886c026c8645a790b620d0031289f588d6b78e073198c7961b4145.
+- Baseline capture, SHA-256 b43852ae249e2a459c2ea07599a9925861fa486561cf57f90b89caf24298c192.
+- Changed-copy capture, SHA-256 f84fe6b9e5886c026c8645a790b620d0031289f588d6b78e073198c7961b4145.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/plus-jakarta-sans-pass-1.png) and
-[changed neutral copy](evidence/plus-jakarta-sans-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

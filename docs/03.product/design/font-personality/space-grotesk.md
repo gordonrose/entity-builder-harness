@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/space-grotesk-pass-1.png), SHA-256 ad0c305697fc31c229965796c204484c73becaa32ea4ad6f1a94bacf55c43b51.
-- [Changed-copy capture](evidence/space-grotesk-pass-2.png), SHA-256 dd17401181c16d2e5091e6471a99edd6fc3ce4375d2b867c8dbc5203f8322691.
+- Baseline capture, SHA-256 ad0c305697fc31c229965796c204484c73becaa32ea4ad6f1a94bacf55c43b51.
+- Changed-copy capture, SHA-256 dd17401181c16d2e5091e6471a99edd6fc3ce4375d2b867c8dbc5203f8322691.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/space-grotesk-pass-1.png) and
-[changed neutral copy](evidence/space-grotesk-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

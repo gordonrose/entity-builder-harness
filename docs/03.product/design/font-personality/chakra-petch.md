@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/chakra-petch-pass-1.png), SHA-256 d8ed1f27c400fbb6b07ac7e56c85a4bdc901a979cddccf409f31da2e0361cff0.
-- [Changed-copy capture](evidence/chakra-petch-pass-2.png), SHA-256 e77ff2c67662291f6f3da0bd9a59eff9cef4b82a460f951b434ab2f0b702d2c6.
+- Baseline capture, SHA-256 d8ed1f27c400fbb6b07ac7e56c85a4bdc901a979cddccf409f31da2e0361cff0.
+- Changed-copy capture, SHA-256 e77ff2c67662291f6f3da0bd9a59eff9cef4b82a460f951b434ab2f0b702d2c6.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 7d75be85dd1627e27ec151e9a3701e661bc4f8c2a93611bdd92f3a05d6bbd942. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/chakra-petch-pass-1.png) and
-[changed neutral copy](evidence/chakra-petch-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

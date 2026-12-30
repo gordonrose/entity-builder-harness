@@ -11,9 +11,7 @@ disciplines: [security, sre]
 kind: workflow
 purpose: Route scope health, safe-failure, and recovery declaration validation before live release verification or acceptance.
 portability: { class: reusable, targets: [entity-builder] }
-used_by:
-- id: deploy.workflow.verify-accept-or-restore-release
-  path: .agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md
+used_by: []
 -->
 # Verify Health, Failure, and Recovery
 

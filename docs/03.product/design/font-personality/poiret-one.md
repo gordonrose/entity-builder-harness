@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×592.1875px;
 pass 2 specimen 1216×592.1875px.
 
-- [Baseline capture](evidence/poiret-one-pass-1.png), SHA-256 3b7579ac560fa33f5fa42448810df92496165388b13a200a43c3dcc9f8894d32.
-- [Changed-copy capture](evidence/poiret-one-pass-2.png), SHA-256 92554b829488d412ee78126dbb3873175aefca66518a552113b8bfd8a2961d6e.
+- Baseline capture, SHA-256 3b7579ac560fa33f5fa42448810df92496165388b13a200a43c3dcc9f8894d32.
+- Changed-copy capture, SHA-256 92554b829488d412ee78126dbb3873175aefca66518a552113b8bfd8a2961d6e.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 a6361b9b4bd84cd02407a4674e0158642a51d5f968f0366adf8a19302bec6c0c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/poiret-one-pass-1.png) and
-[changed neutral copy](evidence/poiret-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

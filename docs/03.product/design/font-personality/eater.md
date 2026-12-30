@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×664.1875px;
 pass 2 specimen 1216×664.1875px.
 
-- [Baseline capture](evidence/eater-pass-1.png), SHA-256 d6c550f67007a9cbf8f1e129c9417aedc83b4804be81ce645fe1aae2a15d0ba6.
-- [Changed-copy capture](evidence/eater-pass-2.png), SHA-256 21d9747d25cd6a1a0f42351eb06668a98073be83a5aa7f7b39226c55e2d25ed9.
+- Baseline capture, SHA-256 d6c550f67007a9cbf8f1e129c9417aedc83b4804be81ce645fe1aae2a15d0ba6.
+- Changed-copy capture, SHA-256 21d9747d25cd6a1a0f42351eb06668a98073be83a5aa7f7b39226c55e2d25ed9.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 5abca7691eeab50a51b39f318f8048f89e7100302c3389d7425c5a2c0c141556. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/eater-pass-1.png) and
-[changed neutral copy](evidence/eater-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

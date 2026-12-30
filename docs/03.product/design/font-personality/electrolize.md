@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/electrolize-pass-1.png), SHA-256 4b1fc2c8b79b9f88b37a8075bae74bca4ef4fe5c86d69dfce2b460bf81134c04.
-- [Changed-copy capture](evidence/electrolize-pass-2.png), SHA-256 b801e467ccf9b47b2460d537fde50a9657d6295453c2fd8da7c10e56def2c8a8.
+- Baseline capture, SHA-256 4b1fc2c8b79b9f88b37a8075bae74bca4ef4fe5c86d69dfce2b460bf81134c04.
+- Changed-copy capture, SHA-256 b801e467ccf9b47b2460d537fde50a9657d6295453c2fd8da7c10e56def2c8a8.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 821b2ac55948ff3d568ec4b472b2c241cc41fa52df6a9484076f30ad92a09636. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/electrolize-pass-1.png) and
-[changed neutral copy](evidence/electrolize-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

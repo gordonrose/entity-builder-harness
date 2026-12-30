@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/im-fell-english-sc-pass-1.png), SHA-256 776455a32a50f355ab63e824c2dd1474746d256e24d02ae371edcc495e95771d.
-- [Changed-copy capture](evidence/im-fell-english-sc-pass-2.png), SHA-256 a2eee1bbed88a19164fc114af18e52d4e959feb832835d9ef896f9c1a34f6865.
+- Baseline capture, SHA-256 776455a32a50f355ab63e824c2dd1474746d256e24d02ae371edcc495e95771d.
+- Changed-copy capture, SHA-256 a2eee1bbed88a19164fc114af18e52d4e959feb832835d9ef896f9c1a34f6865.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 f0f85c4edd2c3dc659db649e9fd0258951445d2fa0735eb43b44a1052ed3d2f5. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/im-fell-english-sc-pass-1.png) and
-[changed neutral copy](evidence/im-fell-english-sc-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

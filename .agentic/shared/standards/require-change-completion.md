@@ -14,8 +14,6 @@ portability: { class: reusable, targets: [entity-builder] }
 used_by:
 - id: repo.agents
   path: AGENTS.md
-- id: shared.workflows.change-shared-process
-  path: .agentic/shared/workflows/change-shared-process.md
 -->
 # Require Change Completion
 

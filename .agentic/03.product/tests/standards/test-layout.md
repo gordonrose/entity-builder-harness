@@ -75,9 +75,8 @@ Platform test helpers out of their existing `platform/testing` owner.
 
 ## Migration and discovery safeguards
 
-Follow the [path migration workflow](../../../01.harness/workflows/migrate-artifact-paths.md)
-for existing cases. Inventory assertions, table inputs, negative type checks,
-fixtures, imports and active references before moving them. Record retained
+Before moving existing cases, inventory assertions, table inputs, negative type checks,
+fixtures, imports and active references. Record retained
 legacy groups and compatibility decisions; do not duplicate cases via wrappers.
 
 Update both compilation and execution discovery. Prove nested cases run once,

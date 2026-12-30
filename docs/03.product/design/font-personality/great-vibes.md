@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/great-vibes-pass-1.png), SHA-256 9621b696ecd79641deea076a77d60ee09b6a4609278782f9d70ad78f699679c6.
-- [Changed-copy capture](evidence/great-vibes-pass-2.png), SHA-256 241df7554c8435bca55e3222116097b821da0ba9b36842c05b83c5546f25fb18.
+- Baseline capture, SHA-256 9621b696ecd79641deea076a77d60ee09b6a4609278782f9d70ad78f699679c6.
+- Changed-copy capture, SHA-256 241df7554c8435bca55e3222116097b821da0ba9b36842c05b83c5546f25fb18.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/great-vibes-pass-1.png) and
-[changed neutral copy](evidence/great-vibes-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -16,7 +16,7 @@
 #     path: scripts/04.deploy/operational-realization-gate/script.py
 schema: operational-realization-contract-schema/v2
 contract_schema: operational-realization-contract/v2
-base_schema: .agentic/01.harness/templates/operational-realization-contract.v1.schema.yml
+base_schema: .agentic/04.deploy/schemas/operational-realization-contract.v1.schema.yml
 companion_guide: .agentic/04.deploy/schemas/operational-realization-contract.v2.guide.md
 compatibility:
   selection: explicit-schema-discriminator

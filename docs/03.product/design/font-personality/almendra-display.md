@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/almendra-display-pass-1.png), SHA-256 5d9de5ba8cf66fe2d596478ea01adb03629d7adf42895a1cae505df7546698a4.
-- [Changed-copy capture](evidence/almendra-display-pass-2.png), SHA-256 eedc5be67ac615c3b88a4f8c2d7c48c91fbde5ac2fcf7552f36f06e59e9c5c8c.
+- Baseline capture, SHA-256 5d9de5ba8cf66fe2d596478ea01adb03629d7adf42895a1cae505df7546698a4.
+- Changed-copy capture, SHA-256 eedc5be67ac615c3b88a4f8c2d7c48c91fbde5ac2fcf7552f36f06e59e9c5c8c.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 bbe10a584491c34a96c4703d89c9ceb097a68487ad9f995e4647cdd2886f83b6. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/almendra-display-pass-1.png) and
-[changed neutral copy](evidence/almendra-display-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

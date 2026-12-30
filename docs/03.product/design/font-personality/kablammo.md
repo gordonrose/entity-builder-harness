@@ -179,8 +179,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/kablammo-pass-1.png), SHA-256 587395093baf7fa4bfe3b6dcf0a72db97ea7f5bc0eafaeb30ba00540a457f6c7.
-- [Changed-copy capture](evidence/kablammo-pass-2.png), SHA-256 8dfa1a403114ac56f7cd1ce9ab1bfe26e64bfc6d4aa27e362e3b2d3ed0df1237.
+- Baseline capture, SHA-256 587395093baf7fa4bfe3b6dcf0a72db97ea7f5bc0eafaeb30ba00540a457f6c7.
+- Changed-copy capture, SHA-256 8dfa1a403114ac56f7cd1ce9ab1bfe26e64bfc6d4aa27e362e3b2d3ed0df1237.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -244,8 +244,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 63672a05390a721d70c6fe7923467c06ce3b83e1897babe343e6d8d4b5f62674. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/kablammo-pass-1.png) and
-[changed neutral copy](evidence/kablammo-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

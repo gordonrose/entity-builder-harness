@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/petrona-pass-1.png), SHA-256 c1115245024ddcdabbefaa5f6c6eed012e2622866932bb6bba255132094ace44.
-- [Changed-copy capture](evidence/petrona-pass-2.png), SHA-256 e90ff5071f60dbe7c06cf7574220f12058933b942ab16894cdae51fd7d24c9d5.
+- Baseline capture, SHA-256 c1115245024ddcdabbefaa5f6c6eed012e2622866932bb6bba255132094ace44.
+- Changed-copy capture, SHA-256 e90ff5071f60dbe7c06cf7574220f12058933b942ab16894cdae51fd7d24c9d5.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 16ffbbb1cc89702991e58dce6a0a0b09e3ae6ddd7b71947ebfde9148996c4874. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/petrona-pass-1.png) and
-[changed neutral copy](evidence/petrona-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

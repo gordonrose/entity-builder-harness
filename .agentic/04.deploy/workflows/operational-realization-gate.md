@@ -20,8 +20,6 @@
   used_by:
   - id: deploy.standard.operational-realization-gate
     path: .agentic/04.deploy/standards/operational-realization-gate.md
-  - id: harness.standards.delegated-execution-state
-    path: .agentic/01.harness/standards/delegated-execution-state.md
 -->
 # Operational Realization Workflow
 
@@ -76,8 +74,7 @@ provider exceptions or grant mutation authority.
    mutation is proposed.
 5. Obtain the separate target-specific authorization required to execute the
    reviewed mutation. This generic workflow never grants cloud authority.
-6. If execution is delegated, bind the worker to a packet whose reports follow
-   [delegated-execution-state](../../01.harness/standards/delegated-execution-state.md). A non-complete state must name the current
+6. If execution is delegated, require status reports. A non-complete state must name the current
    gate, completed gates, evidence reference, next permitted action, and any
    blocker. An asynchronous provider wait is `waiting-on-external-system`,
    never `complete`.

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/bagel-fat-one-pass-1.png), SHA-256 a8ae3aa7f24488e253d027d7c1c67eb2506c5b6aa25e8b2ca7e7b132824e33cc.
-- [Changed-copy capture](evidence/bagel-fat-one-pass-2.png), SHA-256 23c918fb0cbcc1ffd52bef57a0ba8569dffda1c3f5b97b6d9b6821a7709b7851.
+- Baseline capture, SHA-256 a8ae3aa7f24488e253d027d7c1c67eb2506c5b6aa25e8b2ca7e7b132824e33cc.
+- Changed-copy capture, SHA-256 23c918fb0cbcc1ffd52bef57a0ba8569dffda1c3f5b97b6d9b6821a7709b7851.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 115ac5b80f2bd487ab5d5af59dd374261b6e81d00eda8361dd70e671d5aa35e4. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/bagel-fat-one-pass-1.png) and
-[changed neutral copy](evidence/bagel-fat-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

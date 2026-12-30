@@ -18,8 +18,6 @@ portability:
   targets:
   - kanbien/staging
 used_by:
-- id: aws.plan.kanbien-staging-postgresql-relational-reference-v1
-  path: docs/aws/kanbien-staging-postgresql-relational-reference-v1-deployment-plan.md
 - id: product.plan.postgresql-relational-persistence-reference-v1
   path: .agentic/03.product/plans/implementation/postgresql-relational-persistence-reference-v1.md
 -->

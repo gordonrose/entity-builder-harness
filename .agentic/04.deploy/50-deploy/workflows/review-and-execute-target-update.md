@@ -14,8 +14,6 @@ portability: { class: reusable, targets: [entity-builder] }
 used_by:
 - id: deploy.standards.accepted-release-and-recovery
   path: .agentic/04.deploy/60-run/standards/retain-accepted-release-for-restoration.md
-- id: deploy.workflow.verify-accept-or-restore-release
-  path: .agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md
 -->
 # Review and Execute Target Update
 
@@ -67,9 +65,9 @@ independent local work when an external prerequisite blocks mutation.
 5. Under explicit execution authority, execute that exact reviewed change set
    and wait for completion. A started task or successful submission does not
    prove a healthy release.
-6. Pass the receipt, deployment result, reviewed change identity and retained
-   baseline to
-   `.agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md`.
+6. Verify the release. For the core server and entity-smoke, the
+   [deploy scripts](../../../../scripts/04.deploy/README.md) do this and print
+   the command for going back.
 
 For a scope declaring `ordinary_delivery`, the connected invocation documented
 in that Run workflow performs this hand-off and subsequent acceptance through

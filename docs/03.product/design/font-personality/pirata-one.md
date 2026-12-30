@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/pirata-one-pass-1.png), SHA-256 f210356508485f53b22c659b3ffec0d84b72a4428ddfb433ad6e784fa6fc5788.
-- [Changed-copy capture](evidence/pirata-one-pass-2.png), SHA-256 e85c8464f72a7f2b3fff074babc749834e9d31a95033b7e7888b0b966bf41fd6.
+- Baseline capture, SHA-256 f210356508485f53b22c659b3ffec0d84b72a4428ddfb433ad6e784fa6fc5788.
+- Changed-copy capture, SHA-256 e85c8464f72a7f2b3fff074babc749834e9d31a95033b7e7888b0b966bf41fd6.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 44b3b2295b8458efd2772a35dad4060f7bd6c434b6c39b31181ca9dff2175576. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/pirata-one-pass-1.png) and
-[changed neutral copy](evidence/pirata-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

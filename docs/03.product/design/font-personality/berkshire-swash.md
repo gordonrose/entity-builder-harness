@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/berkshire-swash-pass-1.png), SHA-256 1c47892a6090c442c29ecdc26ffb30837534a0c2647fcf147da6c5039fce6b85.
-- [Changed-copy capture](evidence/berkshire-swash-pass-2.png), SHA-256 4ed5b7437e0af15559fb481b2034f8d76fa4195750c763bd1dd85615a8cd3355.
+- Baseline capture, SHA-256 1c47892a6090c442c29ecdc26ffb30837534a0c2647fcf147da6c5039fce6b85.
+- Changed-copy capture, SHA-256 4ed5b7437e0af15559fb481b2034f8d76fa4195750c763bd1dd85615a8cd3355.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 51831d748cc8e6dccff84ea6cdbcf6018224f017dd336a9e71627abc78717c0a. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/berkshire-swash-pass-1.png) and
-[changed neutral copy](evidence/berkshire-swash-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

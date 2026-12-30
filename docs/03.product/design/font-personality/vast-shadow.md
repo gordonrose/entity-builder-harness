@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×736.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/vast-shadow-pass-1.png), SHA-256 7522a041b91db7b1fe1eccf53c1b02c6663b145ba9e1a0ca245acb5287b2dc6c.
-- [Changed-copy capture](evidence/vast-shadow-pass-2.png), SHA-256 63c2b9d2578217d173e28a35a5c165e6a103ebb63f2ab07f0061e55787d86d61.
+- Baseline capture, SHA-256 7522a041b91db7b1fe1eccf53c1b02c6663b145ba9e1a0ca245acb5287b2dc6c.
+- Changed-copy capture, SHA-256 63c2b9d2578217d173e28a35a5c165e6a103ebb63f2ab07f0061e55787d86d61.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 bae1dbfab505d72d9688862505e839638b4169021305679a52855867489d339f. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/vast-shadow-pass-1.png) and
-[changed neutral copy](evidence/vast-shadow-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

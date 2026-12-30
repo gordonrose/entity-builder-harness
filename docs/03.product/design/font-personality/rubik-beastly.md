@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/rubik-beastly-pass-1.png), SHA-256 d9e74125fa7e8856657258ec2f6e9884e9c3a55d77b7f5203f1abee85c06cf75.
-- [Changed-copy capture](evidence/rubik-beastly-pass-2.png), SHA-256 8bafe559bdc0a85e205a81e0f43a65347cd98dad7b3eaf0cfb0b0ef3074d7cdd.
+- Baseline capture, SHA-256 d9e74125fa7e8856657258ec2f6e9884e9c3a55d77b7f5203f1abee85c06cf75.
+- Changed-copy capture, SHA-256 8bafe559bdc0a85e205a81e0f43a65347cd98dad7b3eaf0cfb0b0ef3074d7cdd.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 97e30e29aac1a43684dff4cd1e19e6c1aa32bbb40797c0983845fbf9ba036b2f. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/rubik-beastly-pass-1.png) and
-[changed neutral copy](evidence/rubik-beastly-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

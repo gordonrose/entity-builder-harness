@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/libre-caslon-display-pass-1.png), SHA-256 0d8383a93a1413feace3f038aacb088da705e811429efc175c67374bfda38c9b.
-- [Changed-copy capture](evidence/libre-caslon-display-pass-2.png), SHA-256 5371c55d4d8c0538314641e842000ddf4083cd76a5158dce727e5b4b4cb14236.
+- Baseline capture, SHA-256 0d8383a93a1413feace3f038aacb088da705e811429efc175c67374bfda38c9b.
+- Changed-copy capture, SHA-256 5371c55d4d8c0538314641e842000ddf4083cd76a5158dce727e5b4b4cb14236.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 84267e937417f10dff37df818c5ef7f1e9f2e6a703e03c2dd286d3320af53269. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/libre-caslon-display-pass-1.png) and
-[changed neutral copy](evidence/libre-caslon-display-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

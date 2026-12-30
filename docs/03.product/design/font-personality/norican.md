@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/norican-pass-1.png), SHA-256 ba249e6f62abbd19e3eff6a8a572ad7f15255fb28bf2a5004bf61d92dd035b23.
-- [Changed-copy capture](evidence/norican-pass-2.png), SHA-256 dc6178ffd53b4e528e37b55807ca0e8541c3dc4b0d73ee5c2ff7671d6096c332.
+- Baseline capture, SHA-256 ba249e6f62abbd19e3eff6a8a572ad7f15255fb28bf2a5004bf61d92dd035b23.
+- Changed-copy capture, SHA-256 dc6178ffd53b4e528e37b55807ca0e8541c3dc4b0d73ee5c2ff7671d6096c332.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 eb52cc3c4aefeb44ca2acef74e10080b1d71c80ae81f2ecece9c2638f634fcda. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/norican-pass-1.png) and
-[changed neutral copy](evidence/norican-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

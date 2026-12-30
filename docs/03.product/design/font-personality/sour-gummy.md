@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/sour-gummy-pass-1.png), SHA-256 e396420b5ffb81d9263c5cf78940bd7b1321cdcea3a0cb6274771bd5f347003c.
-- [Changed-copy capture](evidence/sour-gummy-pass-2.png), SHA-256 3b0ee83e32e8e8925afa702b4370b94e9c37e90e61d8ffa503833fd045c2e722.
+- Baseline capture, SHA-256 e396420b5ffb81d9263c5cf78940bd7b1321cdcea3a0cb6274771bd5f347003c.
+- Changed-copy capture, SHA-256 3b0ee83e32e8e8925afa702b4370b94e9c37e90e61d8ffa503833fd045c2e722.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 406efe1d773a9bba5aaf9f124298581a5ae818a526ca9aa801a97cc70e6a8f7a. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/sour-gummy-pass-1.png) and
-[changed neutral copy](evidence/sour-gummy-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

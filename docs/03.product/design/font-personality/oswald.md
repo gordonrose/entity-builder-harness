@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/oswald-pass-1.png), SHA-256 7fc6a680ecc899c71e87c3253347ff0c313d02c20947dbeeb711f68b581e185d.
-- [Changed-copy capture](evidence/oswald-pass-2.png), SHA-256 7bb512509c28015fcb2dfdc84bfcb721258165bd9beced569475e0f72e0f5fee.
+- Baseline capture, SHA-256 7fc6a680ecc899c71e87c3253347ff0c313d02c20947dbeeb711f68b581e185d.
+- Changed-copy capture, SHA-256 7bb512509c28015fcb2dfdc84bfcb721258165bd9beced569475e0f72e0f5fee.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/oswald-pass-1.png) and
-[changed neutral copy](evidence/oswald-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

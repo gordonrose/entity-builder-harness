@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/jolly-lodger-pass-1.png), SHA-256 ce15fe74f0921a534781ece1c727acbd18a0e3dd65925b0acd977c31ae800596.
-- [Changed-copy capture](evidence/jolly-lodger-pass-2.png), SHA-256 a6fa9d91c970783255fc4cbcfceedc9b294333f2b9bea86d386e3d5d6a7ccb29.
+- Baseline capture, SHA-256 ce15fe74f0921a534781ece1c727acbd18a0e3dd65925b0acd977c31ae800596.
+- Changed-copy capture, SHA-256 a6fa9d91c970783255fc4cbcfceedc9b294333f2b9bea86d386e3d5d6a7ccb29.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 05ef2ba685cf9ca242623122c5dc2bde0ef178aad4deb5db31a05532edc9d545. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/jolly-lodger-pass-1.png) and
-[changed neutral copy](evidence/jolly-lodger-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -233,15 +233,15 @@ authorized by this backlog entry.
   requirements under `.agentic/03.product/`, so I can find the rules in the
   harness rather than treating explanatory documentation as policy. Migrate
   `docs/03.product/rules/platform/concerns/config-runtime-settings.yml` through
-  `.agentic/01.harness/workflows/migrate-artifact-paths.md`. Choose and record
+  `.agentic/01.harness/workflows/migrate-artifact-paths.md` (removed; see Git history). Choose and record
   its precise canonical destination during implementation. Owner: product
   governance, with harness governance owning the migration procedure.
 - As a harness maintainer, I need
-  `.agentic/01.harness/standards/document-artifact-placement.md` to distinguish
+  `.agentic/01.harness/standards/document-artifact-placement.md` (removed; see Git history) to distinguish
   authoritative requirements from explanatory material consistently, and
-  `.agentic/01.harness/manifest.yml` plus
+  `.agentic/01.harness/manifest.yml` (removed; see Git history) plus
   `scripts/repo/check-selection/checks.yml` to reference the canonical owner.
-  Inspect the known references in `.agentic/01.harness/state/` and distinguish
+  Inspect the known references in `.agentic/01.harness/state/` (removed; see Git history) and distinguish
   active consumers from historical records before changing them. This prevents
   an agent from following the old placement instruction again.
 - As a maintainer reading module READMEs or human guides, I need explanations
@@ -1266,7 +1266,7 @@ automatically. Recording this task does not authorise deleting either file.
   by actual callers/contracts and given an explicit retain-or-retire decision
   in the existing plan. Apply the owning
   [module structure standard](../../../03.product/standards/public-module-structure.md)
-  and [path migration workflow](../../../01.harness/workflows/migrate-artifact-paths.md),
+  and path migration workflow (removed; see Git history),
   updating only affected review records in
   `scripts/repo/diagnostic-coverage/reviews.v1.json`. A wrapper should not become
   permanent solely because no one revisited its purpose.

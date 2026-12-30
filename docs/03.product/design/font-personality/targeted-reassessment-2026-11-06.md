@@ -206,12 +206,12 @@ lettering. It does not establish any Art Deco provenance for Megrim.
 
 | Capture | SHA-256 |
 | --- | --- |
-| [reassessment-r2-quantico-alternate.png](evidence/reassessment-r2-quantico-alternate.png) | d3561e5fd092db179b3fc1d8ec99750fc3fc30576b6486532a0554669a5117c3 |
-| [reassessment-r2-megrim-alternate.png](evidence/reassessment-r2-megrim-alternate.png) | 872490134c1714dcac6953497133f699f7a519cd23a545ab9db2e4c75af3fa8c |
-| [reassessment-r2-era-baseline.png](evidence/reassessment-r2-era-baseline.png) | 4eb5a08423dbe665c4d8f4075834e9c1090271db436e4aed2c7baf5ef3827d98 |
-| [reassessment-r2-era-alternate.png](evidence/reassessment-r2-era-alternate.png) | 587efdf6dd12f23f389d720a448f0e6b38d35dbca92d9e07c1c5b564a68fe6cc |
-| [reassessment-r2-tone-baseline.png](evidence/reassessment-r2-tone-baseline.png) | fcd60668af8835634c8c817652a101a0e93dcbbf58c64ac0c800289a97b1dcb2 |
-| [reassessment-r2-tone-alternate.png](evidence/reassessment-r2-tone-alternate.png) | 4cb3121f758d54a756b1189ff7a97a705b4087ed3679faef58187336a98879bb |
+| reassessment-r2-quantico-alternate.png | d3561e5fd092db179b3fc1d8ec99750fc3fc30576b6486532a0554669a5117c3 |
+| reassessment-r2-megrim-alternate.png | 872490134c1714dcac6953497133f699f7a519cd23a545ab9db2e4c75af3fa8c |
+| reassessment-r2-era-baseline.png | 4eb5a08423dbe665c4d8f4075834e9c1090271db436e4aed2c7baf5ef3827d98 |
+| reassessment-r2-era-alternate.png | 587efdf6dd12f23f389d720a448f0e6b38d35dbca92d9e07c1c5b564a68fe6cc |
+| reassessment-r2-tone-baseline.png | fcd60668af8835634c8c817652a101a0e93dcbbf58c64ac0c800289a97b1dcb2 |
+| reassessment-r2-tone-alternate.png | 4cb3121f758d54a756b1189ff7a97a705b4087ed3679faef58187336a98879bb |
 
 The original eighteen pass-1/pass-2 PNGs and their collection hashes are retained.
 The existing schema still binds exactly those two original captures per reviewed

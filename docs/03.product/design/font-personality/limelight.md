@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/limelight-pass-1.png), SHA-256 c95f1af57be9926e4b8a48f85b1a1440281e9de9272b4b359e893d9a0fb2079f.
-- [Changed-copy capture](evidence/limelight-pass-2.png), SHA-256 d6aa92129b66b29cf123b008e53ab3a7be8054706aa5a5a44e604cb7549a4a81.
+- Baseline capture, SHA-256 c95f1af57be9926e4b8a48f85b1a1440281e9de9272b4b359e893d9a0fb2079f.
+- Changed-copy capture, SHA-256 d6aa92129b66b29cf123b008e53ab3a7be8054706aa5a5a44e604cb7549a4a81.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 ba3e86ecc0e1ce145784f4eb7fb593af683e88568336ea2ae9c26a486ffe0dfc. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/limelight-pass-1.png) and
-[changed neutral copy](evidence/limelight-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

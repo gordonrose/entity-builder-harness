@@ -46,7 +46,7 @@ automatic zero-fit judgments on endpoints that have not yet been assessed.
 
 ### Fantasy — manuscript and inscriptional routes
 
-![Uncial Antiqua, actual normal-400 five-role specimen](evidence/uncial-antiqua-pass-1.png)
+!Uncial Antiqua, actual normal-400 five-role specimen
 
 Visible cue: bowed uncial forms and distinctive capitals make Uncial Antiqua's
 words resemble manuscript lore. MedievalSharp has narrower angular strokes and
@@ -67,17 +67,17 @@ their manuscript/European inscriptional vocabulary. This does not define every
 fantasy world as medieval or historical. Existing short/large display and
 reading/interface limits remain; no new companion pairing is approved.
 
-Compare [MedievalSharp baseline](evidence/medievalsharp-pass-1.png),
-[Uncial Antiqua changed copy](evidence/uncial-antiqua-pass-2.png),
-[MedievalSharp changed copy](evidence/medievalsharp-pass-2.png),
-[Cinzel baseline](evidence/cinzel-pass-1.png) and
-[Cinzel changed copy](evidence/cinzel-pass-2.png).
+Compare MedievalSharp baseline,
+Uncial Antiqua changed copy,
+MedievalSharp changed copy,
+Cinzel baseline and
+Cinzel changed copy.
 Live inspection: [Uncial Antiqua](http://localhost:5185/typography?view=fonts&font=uncial-antiqua)
 or [MedievalSharp](http://localhost:5185/typography?view=fonts&font=medievalsharp).
 
 ### Sci-fi — squared systems and tubular machines
 
-![Orbitron, actual normal-400 five-role specimen](evidence/orbitron-pass-1.png)
+!Orbitron, actual normal-400 five-role specimen
 
 Visible cue: Orbitron's squared bowls, clipped joins and constructed crossbars
 suggest a deliberately engineered alphabet. Bruno Ace is wider and rounder,
@@ -97,17 +97,17 @@ Decision: retain both, with Orbitron the more explicit narrative reference.
 Distinguish retrofuturist forms from a font's actual release date. No copied
 Futuristic score, approval of long technical prose, or control-face recommendation.
 
-Compare [Bruno Ace baseline](evidence/bruno-ace-pass-1.png),
-[Orbitron changed copy](evidence/orbitron-pass-2.png),
-[Bruno Ace changed copy](evidence/bruno-ace-pass-2.png),
-[Inter baseline](evidence/inter-pass-1.png) and
-[Inter changed copy](evidence/inter-pass-2.png).
+Compare Bruno Ace baseline,
+Orbitron changed copy,
+Bruno Ace changed copy,
+Inter baseline and
+Inter changed copy.
 Live inspection: [Orbitron](http://localhost:5185/typography?view=fonts&font=orbitron)
 or [Bruno Ace](http://localhost:5185/typography?view=fonts&font=bruno-ace).
 
 ### Horror — dripping menace and cartoon fear
 
-![Nosifer, actual normal-400 five-role specimen](evidence/nosifer-pass-1.png)
+!Nosifer, actual normal-400 five-role specimen
 
 Visible cue: Nosifer's pointed heavy capitals and long hanging drips turn the
 same friendly neutral words into threatening poster shapes. Creepster is narrower,
@@ -127,17 +127,17 @@ be playful. Neither establishes the whole range of subtle psychological horror.
 Keep them out of product reading and compact controls; a strong genre contribution
 does not make an error message more useful or excuse intrusive drips.
 
-Compare [Creepster baseline](evidence/creepster-pass-1.png),
-[Nosifer changed copy](evidence/nosifer-pass-2.png),
-[Creepster changed copy](evidence/creepster-pass-2.png),
-[Kablammo baseline](evidence/kablammo-pass-1.png) and
-[Kablammo changed copy](evidence/kablammo-pass-2.png).
+Compare Creepster baseline,
+Nosifer changed copy,
+Creepster changed copy,
+Kablammo baseline and
+Kablammo changed copy.
 Live inspection: [Nosifer](http://localhost:5185/typography?view=fonts&font=nosifer)
 or [Creepster](http://localhost:5185/typography?view=fonts&font=creepster).
 
 ### Romantic — ceremonial and conversational lyricism
 
-![Pinyon Script, actual normal-400 five-role specimen](evidence/pinyon-script-pass-1.png)
+!Pinyon Script, actual normal-400 five-role specimen
 
 Visible cue: Pinyon's steep flowing connections, fine contrast and sweeping loops
 make an invitation-like lyrical line. Parisienne is looser, rounder and more
@@ -157,17 +157,17 @@ softer alternate. Both remain short/large-only candidates; fine connected text
 is unsuitable for our product paragraphs and compact labels. Neither refinement,
 femininity nor a wedding association is a necessary definition of romance.
 
-Compare [Parisienne baseline](evidence/parisienne-pass-1.png),
-[Pinyon changed copy](evidence/pinyon-script-pass-2.png),
-[Parisienne changed copy](evidence/parisienne-pass-2.png),
-[Caveat baseline](evidence/caveat-pass-1.png) and
-[Caveat changed copy](evidence/caveat-pass-2.png).
+Compare Parisienne baseline,
+Pinyon changed copy,
+Parisienne changed copy,
+Caveat baseline and
+Caveat changed copy.
 Live inspection: [Pinyon Script](http://localhost:5185/typography?view=fonts&font=pinyon-script)
 or [Parisienne](http://localhost:5185/typography?view=fonts&font=parisienne).
 
 ### Rural — a named country reference, with a real limitation
 
-![Rye, actual normal-400 five-role specimen](evidence/rye-pass-1.png)
+!Rye, actual normal-400 five-role specimen
 
 Visible cue: Rye's divided ornamental serifs, narrow shaped counters and
 wood-poster stance suggest country/Western display in this context. Sancreek has
@@ -190,17 +190,17 @@ part of this definition slice. Roughness, historical age or wood-type ancestry
 alone cannot separate countryside from city. Intricate small forms still exclude
 product paragraphs and controls under the existing reviews.
 
-Compare [Sancreek baseline](evidence/sancreek-pass-1.png),
-[Rye changed copy](evidence/rye-pass-2.png),
-[Sancreek changed copy](evidence/sancreek-pass-2.png),
-[Courier Prime baseline](evidence/courier-prime-pass-1.png) and
-[Courier Prime changed copy](evidence/courier-prime-pass-2.png).
+Compare Sancreek baseline,
+Rye changed copy,
+Sancreek changed copy,
+Courier Prime baseline and
+Courier Prime changed copy.
 Live inspection: [Rye](http://localhost:5185/typography?view=fonts&font=rye)
 or [Sancreek](http://localhost:5185/typography?view=fonts&font=sancreek).
 
 ### Urban — monumental signs and handmade streets
 
-![Bungee, actual normal-400 five-role specimen](evidence/bungee-pass-1.png)
+!Bungee, actual normal-400 five-role specimen
 
 Visible cue: Bungee's compact heavy capitals and rounded rectangular counters
 resemble commercial sign objects. Londrina Solid is narrower, softer and visibly
@@ -220,11 +220,11 @@ typography. Horizontal normal-400 Latin specimens only. Preserve short/large
 display limits; neither the compact capitals nor the crowded informal bowls
 become a body/control recommendation because their setting fit is attractive.
 
-Compare [Londrina Solid baseline](evidence/londrina-solid-pass-1.png),
-[Bungee changed copy](evidence/bungee-pass-2.png),
-[Londrina Solid changed copy](evidence/londrina-solid-pass-2.png),
-[Urbanist baseline](evidence/urbanist-pass-1.png) and
-[Urbanist changed copy](evidence/urbanist-pass-2.png).
+Compare Londrina Solid baseline,
+Bungee changed copy,
+Londrina Solid changed copy,
+Urbanist baseline and
+Urbanist changed copy.
 Live inspection: [Bungee](http://localhost:5185/typography?view=fonts&font=bungee)
 or [Londrina Solid](http://localhost:5185/typography?view=fonts&font=londrina-solid).
 

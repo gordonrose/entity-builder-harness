@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/recursive-pass-1.png), SHA-256 0441e8fc4a7ec745182f440ccdd8829bbbb40618747b737b4760fac23a728c00.
-- [Changed-copy capture](evidence/recursive-pass-2.png), SHA-256 ca7e5d026009c34e7e8a06419187bb2d0aff7c64100c45c84213f62cae3d20cc.
+- Baseline capture, SHA-256 0441e8fc4a7ec745182f440ccdd8829bbbb40618747b737b4760fac23a728c00.
+- Changed-copy capture, SHA-256 ca7e5d026009c34e7e8a06419187bb2d0aff7c64100c45c84213f62cae3d20cc.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 91bd1462a6351f893fe240c2c2579e0e68689c2e010311862ce04e6df9332153. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/recursive-pass-1.png) and
-[changed neutral copy](evidence/recursive-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

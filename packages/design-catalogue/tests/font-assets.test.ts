@@ -175,10 +175,9 @@ test("missing dependencies and assets cannot partially rewrite generated output"
     const deps=resolve(temp,"packages/design-system");dependencies(deps);
     // Real reviewed evidence belongs to the isolated repository root.
     for(const font of fontPersonality.fonts) if(font.assessment) {
-      for(const file of [font.assessment.evidence.report,...font.assessment.evidence.captures.map(capture=>capture.path)]) {
-        mkdirSync(dirname(resolve(temp,file)),{recursive:true});
-        cpSync(resolve(root,"../..",file),resolve(temp,file));
-      }
+      const file=font.assessment.evidence.report;
+      mkdirSync(dirname(resolve(temp,file)),{recursive:true});
+      cpSync(resolve(root,"../..",file),resolve(temp,file));
     }
     cpSync(resolve(root,"01.tokens"),resolve(temp,"01.tokens"),{recursive:true});
     const outputs=Object.keys(generatedArtifacts(temp,deps));

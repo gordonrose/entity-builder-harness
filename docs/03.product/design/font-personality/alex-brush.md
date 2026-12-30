@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/alex-brush-pass-1.png), SHA-256 7be8b36e56e1b7e304c94a8357dbe9a58ee3beb81f3fea9a13bf636eb82b77dc.
-- [Changed-copy capture](evidence/alex-brush-pass-2.png), SHA-256 d4f66a6823f8e59e1441b7a0ec7b36cf490bff9ba6a6f0e701d684217219f9cc.
+- Baseline capture, SHA-256 7be8b36e56e1b7e304c94a8357dbe9a58ee3beb81f3fea9a13bf636eb82b77dc.
+- Changed-copy capture, SHA-256 d4f66a6823f8e59e1441b7a0ec7b36cf490bff9ba6a6f0e701d684217219f9cc.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 461b4c649c372f274cbea95758990e3a6e98524fe7fcbab22dcd9809a1715c49. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/alex-brush-pass-1.png) and
-[changed neutral copy](evidence/alex-brush-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -72,10 +72,9 @@ change stored scores or generate mixed-profile pairings.
   explains fields, validation, evidence checks, generation and public consumption.
 - Per-family .md reports hold source facts, observations and dated decisions.
   See the full linked inventories in the two collection reviews.
-- evidence/ holds 480 current baseline/changed-copy PNGs, six preserved
-  supplementary targeted-review images and eighteen new paired-composition
-  captures, plus the candidate-breadth slice's new paired inspection captures.
-  These are real captures, not accepted visual regression baselines.
+- The 542 screenshots behind these reviews are no longer kept in the repo. The
+  font data and manifests still record each one's path and SHA-256. To see one,
+  use `git show 931ec8e0:docs/03.product/design/font-personality/evidence/<file>`.
 - Earlier collection, brief, recipe and report snapshots, plus the original
   eighteen captures, are retained in Git history instead of a duplicate archive
   in this folder. Use `git log -- docs/03.product/design/font-personality` to

@@ -17,9 +17,7 @@
     - llm-workbench
     - entity-builder
     - design-system-builder
-  used_by:
-  - id: harness.workflows.change-harness
-    path: .agentic/01.harness/workflows/change-harness.md
+  used_by: []
 -->
 # Kanbien TypeScript Architecture Guide
 

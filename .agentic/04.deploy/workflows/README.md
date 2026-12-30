@@ -33,5 +33,4 @@ Current workflows:
 - [Publish immutable package with custody](../40-package/workflows/publish-immutable-package-with-custody.md): governs package evidence without deployment authority.
 - [Compare declared requirements with live target](../00-target-alignment/workflows/compare-declared-requirements-with-live-target.md): governs fresh local-to-target comparison.
 - [Review and execute target update](../50-deploy/workflows/review-and-execute-target-update.md): deploys a reviewed candidate and hands its evidence to Run.
-- [Verify, accept or restore release](../60-run/workflows/verify-accept-or-restore-release.md): owns live proof, accepted-baseline recording and bounded recovery.
 - [Operational realization gate](operational-realization-gate.md): orders deployment proof and resolves provider-owned applicability before a live operation.

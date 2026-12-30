@@ -24,7 +24,7 @@ the server's database credential or connection. Its real graph is:
 
 Select `schema: operational-realization-contract/v2` to describe this graph.
 The [v2 schema](operational-realization-contract.v2.schema.yml) extends the
-retained [v1 field families and evidence format](../../01.harness/templates/operational-realization-contract.v1.guide.md).
+retained [v1 field families and evidence format](operational-realization-contract.v1.guide.md).
 Existing v1 contracts keep their previous admission rules and are not migrated
 automatically. The numeric `version` is the document's own revision, not the
 format discriminator.

@@ -123,9 +123,9 @@ direction, but no design implementation workflow currently exists.
 
 Use the existing sources rather than duplicate or move their rules:
 
-- [Harness changes](../../../../01.harness/workflows/change-harness.md) govern
+- Harness changes (removed; see Git history) govern
   creation of the design workflow and standards in M1.
-- [Artifact placement](../../../../01.harness/standards/document-artifact-placement.md)
+- Artifact placement (removed; see Git history)
   governs the design namespace and this plan's product ownership.
 - [Design-system rules](../../../../../docs/03.product/rules/design-system/layers/design-system.yml)
   govern tokens, generated artifacts, reusable React UI and application boundaries.

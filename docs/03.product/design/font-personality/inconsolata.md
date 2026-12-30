@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×664.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/inconsolata-pass-1.png), SHA-256 384fe07f2a6982e8c1d6220648fff516736b03e9bc10331d00d8a4987b57cf53.
-- [Changed-copy capture](evidence/inconsolata-pass-2.png), SHA-256 4928d3baf5478182fbaf38727b3771ac1c7fdfbc1d6bb7c8adf27df1e32b52ff.
+- Baseline capture, SHA-256 384fe07f2a6982e8c1d6220648fff516736b03e9bc10331d00d8a4987b57cf53.
+- Changed-copy capture, SHA-256 4928d3baf5478182fbaf38727b3771ac1c7fdfbc1d6bb7c8adf27df1e32b52ff.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 4914e68b98699a8f3d5d552fe60fd7a1c2cb631a0f66f0a148392f161d3155ab. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/inconsolata-pass-1.png) and
-[changed neutral copy](evidence/inconsolata-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

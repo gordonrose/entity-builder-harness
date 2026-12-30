@@ -51,19 +51,16 @@ that declaration with safe target facts.
 
 ## Current Core-Server Route
 
+To deploy, use the [deploy scripts](../../../scripts/04.deploy/README.md). The
+guides below explain the wider rules behind each phase.
+
 | Phase | Authoritative instruction |
 | --- | --- |
 | `00-target-alignment` | [Declaration coverage](../workflows/declaration-coverage.md), then [compare declared requirements with live target](../00-target-alignment/workflows/compare-declared-requirements-with-live-target.md) |
 | `20-build` | [Prove runnable program builds](../20-build/workflows/prove-runnable-program-builds.md) |
 | `40-package` | [Publish immutable package with custody](../40-package/workflows/publish-immutable-package-with-custody.md) |
 | `50-deploy` | [Review and execute target update](../50-deploy/workflows/review-and-execute-target-update.md) |
-| `60-run` | [Verify health, failure, and recovery](../60-run/workflows/verify-health-failure-and-recovery.md), then [verify, accept or restore release](../60-run/workflows/verify-accept-or-restore-release.md), retain immutable release history, and advance only the governed current-release reference. |
-
-The [fixed AWS bootstrap-runtime procedure](../../aws/50-deploy/workflows/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/review-and-execute-ecs-runtime-update.md)
-binds these instructions to existing commands. It covers an already-established
-foundation and accepted runtime. The recorded initial creation and A-to-B-to-A
-rehearsal are evidence; they are not standing permission to recreate resources
-or expand the dependency-free bootstrap boundary.
+| `60-run` | [Verify health, failure, and recovery](../60-run/workflows/verify-health-failure-and-recovery.md) |
 
 The implementation programme (removed; see Git history)
 tracks further scope work. `core-server-persistence` has an accepted historical

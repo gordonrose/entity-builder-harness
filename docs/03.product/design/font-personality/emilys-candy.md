@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/emilys-candy-pass-1.png), SHA-256 e353a4f489ba5d86951f8cd9be27a878ae52a26b272270e82e62795699dd09e2.
-- [Changed-copy capture](evidence/emilys-candy-pass-2.png), SHA-256 8e2ae17065e9b793206bcca37d7e7d4165472e547f3361e3c46e8f6a2193fbae.
+- Baseline capture, SHA-256 e353a4f489ba5d86951f8cd9be27a878ae52a26b272270e82e62795699dd09e2.
+- Changed-copy capture, SHA-256 8e2ae17065e9b793206bcca37d7e7d4165472e547f3361e3c46e8f6a2193fbae.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 2c255dab9758ba6028ad5cf4d5a85b0f55e8f9f64f394906caf4b8e1bdf83e19. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/emilys-candy-pass-1.png) and
-[changed neutral copy](evidence/emilys-candy-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

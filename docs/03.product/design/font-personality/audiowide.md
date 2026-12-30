@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/audiowide-pass-1.png), SHA-256 0dfbd166022c7782dfeaa1f122787fac8936847ac1a1d5b83bab521924b3b8f0.
-- [Changed-copy capture](evidence/audiowide-pass-2.png), SHA-256 0cb1d75e7281f0f1d95d3fb4d215be4051dfe60a48fd88a271395d802bbffeb9.
+- Baseline capture, SHA-256 0dfbd166022c7782dfeaa1f122787fac8936847ac1a1d5b83bab521924b3b8f0.
+- Changed-copy capture, SHA-256 0cb1d75e7281f0f1d95d3fb4d215be4051dfe60a48fd88a271395d802bbffeb9.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 e21fd195dd9dcdafc5a0f162a8fc252703f3683179861afb057cd58f9d27dbe5. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/audiowide-pass-1.png) and
-[changed neutral copy](evidence/audiowide-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

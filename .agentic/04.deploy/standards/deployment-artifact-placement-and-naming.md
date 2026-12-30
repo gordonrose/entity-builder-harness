@@ -18,8 +18,6 @@ portability:
   targets:
   - entity-builder
 used_by:
-- id: harness.workflows.change-harness
-  path: .agentic/01.harness/workflows/change-harness.md
 - id: deploy.standards.lifecycle-stage-ownership
   path: .agentic/04.deploy/standards/lifecycle-stage-ownership.md
 - id: deploy.plan.migration.ordered-deployment-harness-and-target-layout

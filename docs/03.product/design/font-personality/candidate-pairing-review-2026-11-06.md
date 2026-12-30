@@ -132,22 +132,22 @@ proof are bound in the manifest above; these are not accepted visual baselines.
 
 | Direction | Additional route A | Additional route B |
 | --- | --- | --- |
-| neutral | [Humanist text baseline](evidence/candidate-neutral--text-baseline.png) | [Quiet editorial baseline](evidence/candidate-neutral--editorial-baseline.png) |
-| conventional | [Familiar humanist product](evidence/candidate-conventional--humanist-product.png) | [Established editorial grammar](evidence/candidate-conventional--established-editorial.png) |
-| disruptive | [Fractured machine poster](evidence/candidate-disruptive--fractured-machine.png) | [Counterculture poster](evidence/candidate-disruptive--counterculture-poster.png) |
-| rational | [Technical editorial system](evidence/candidate-rational--technical-editorial.png) | [Evidence-led editorial reading](evidence/candidate-rational--evidence-led-reading.png) |
-| emotional | [Ornamental warmth](evidence/candidate-emotional--ornamental-warmth.png) | [Personal flourish](evidence/candidate-emotional--personal-flourish.png) |
-| minimalist | [Compressed reduction](evidence/candidate-minimalist--compressed-reduction.png) | [Inscriptional restraint](evidence/candidate-minimalist--inscriptional-restraint.png) |
-| maximalist | [Illuminated poster](evidence/candidate-maximalist--illuminated-poster.png) | [Outlined sculpture](evidence/candidate-maximalist--outlined-sculpture.png) |
-| authoritative | [Editorial stature](evidence/candidate-authoritative--editorial-stature.png) | [Inscribed literary voice](evidence/candidate-authoritative--inscribed-literary.png) |
-| approachable | [Handwritten welcome](evidence/candidate-approachable--handwritten-welcome.png) | [Rounded conversation](evidence/candidate-approachable--rounded-conversation.png) |
-| historical | [Deco editorial](evidence/candidate-historical--deco-editorial.png) | [Dimensional poster](evidence/candidate-historical--dimensional-poster.png) |
-| futuristic | [Extended systems](evidence/candidate-futuristic--extended-systems.png) | [Corrupted terminal](evidence/candidate-futuristic--corrupted-terminal.png) |
-| serious | [Stencilled purpose](evidence/candidate-serious--stencilled-purpose.png) | [Composed literature](evidence/candidate-serious--composed-literature.png) |
-| playful | [Storybook confection](evidence/candidate-playful--storybook-confection.png) | [Pixel game](evidence/candidate-playful--pixel-game.png) |
-| fantasy | [Dark manuscript](evidence/candidate-fantasy--dark-manuscript.png) | [Enchanted illustration](evidence/candidate-fantasy--enchanted-illustration.png) |
-| sci-fi | [Orbital architecture](evidence/candidate-sci-fi--orbital-architecture.png) | [Flight control](evidence/candidate-sci-fi--flight-control.png) |
-| horror | [Shredded poster](evidence/candidate-horror--shredded-poster.png) | [Witching paint](evidence/candidate-horror--witching-paint.png) |
-| romantic | [Brushed invitation](evidence/candidate-romantic--brushed-invitation.png) | [Lyrical serif](evidence/candidate-romantic--lyrical-serif.png) |
-| rural | [Country slab and book text](evidence/candidate-rural--country-slab.png) | [Workshop letter](evidence/candidate-rural--workshop-letter.png) |
-| urban | [Layered city sign](evidence/candidate-urban--layered-city-sign.png) | [Drawn street print](evidence/candidate-urban--drawn-street-print.png) |
+| neutral | Humanist text baseline | Quiet editorial baseline |
+| conventional | Familiar humanist product | Established editorial grammar |
+| disruptive | Fractured machine poster | Counterculture poster |
+| rational | Technical editorial system | Evidence-led editorial reading |
+| emotional | Ornamental warmth | Personal flourish |
+| minimalist | Compressed reduction | Inscriptional restraint |
+| maximalist | Illuminated poster | Outlined sculpture |
+| authoritative | Editorial stature | Inscribed literary voice |
+| approachable | Handwritten welcome | Rounded conversation |
+| historical | Deco editorial | Dimensional poster |
+| futuristic | Extended systems | Corrupted terminal |
+| serious | Stencilled purpose | Composed literature |
+| playful | Storybook confection | Pixel game |
+| fantasy | Dark manuscript | Enchanted illustration |
+| sci-fi | Orbital architecture | Flight control |
+| horror | Shredded poster | Witching paint |
+| romantic | Brushed invitation | Lyrical serif |
+| rural | Country slab and book text | Workshop letter |
+| urban | Layered city sign | Drawn street print |

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/rubik-glitch-pass-1.png), SHA-256 de244d38b27dfa71f3580c37ded49a57fdade57f88ee2d690b7124c04470473b.
-- [Changed-copy capture](evidence/rubik-glitch-pass-2.png), SHA-256 cc783f8403ad0ef65b6b4b3717595f539714754b6d4bb3db449d3c05b8e4fc01.
+- Baseline capture, SHA-256 de244d38b27dfa71f3580c37ded49a57fdade57f88ee2d690b7124c04470473b.
+- Changed-copy capture, SHA-256 cc783f8403ad0ef65b6b4b3717595f539714754b6d4bb3db449d3c05b8e4fc01.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 ce7442b4b24dec89c46dee8926494d916d16c42ad038b9a14dceb96293773a5c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/rubik-glitch-pass-1.png) and
-[changed neutral copy](evidence/rubik-glitch-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

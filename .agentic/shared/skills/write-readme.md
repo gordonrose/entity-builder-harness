@@ -14,8 +14,6 @@ portability: {class: source-only, targets: []}
 used_by:
 - id: shared.standard.require-change-completion
   path: .agentic/shared/standards/require-change-completion.md
-- id: harness.readme
-  path: .agentic/01.harness/README.md
 -->
 # Write a README
 

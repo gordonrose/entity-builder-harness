@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/chivo-pass-1.png), SHA-256 078e4fac949f54f8e5ca0af3c0e406e037b1c0a2a0d35f107a627be4a2138fa4.
-- [Changed-copy capture](evidence/chivo-pass-2.png), SHA-256 cbe6a2d4154c019eb227f1bbac7092357f6d9eb8ba1464c370ba3ae9cb97bbe6.
+- Baseline capture, SHA-256 078e4fac949f54f8e5ca0af3c0e406e037b1c0a2a0d35f107a627be4a2138fa4.
+- Changed-copy capture, SHA-256 cbe6a2d4154c019eb227f1bbac7092357f6d9eb8ba1464c370ba3ae9cb97bbe6.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/chivo-pass-1.png) and
-[changed neutral copy](evidence/chivo-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

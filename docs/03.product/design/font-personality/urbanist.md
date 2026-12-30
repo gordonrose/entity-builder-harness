@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/urbanist-pass-1.png), SHA-256 ff8630b9657278bb0a8265fbb812e8d9dbd441a20906f7743e4231a67b0df879.
-- [Changed-copy capture](evidence/urbanist-pass-2.png), SHA-256 3ccccc86891b840cc2fea3676dc491cc9460a5e8b49d950dfc55128291b2ac57.
+- Baseline capture, SHA-256 ff8630b9657278bb0a8265fbb812e8d9dbd441a20906f7743e4231a67b0df879.
+- Changed-copy capture, SHA-256 3ccccc86891b840cc2fea3676dc491cc9460a5e8b49d950dfc55128291b2ac57.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 7981ef90c246352c7c217081b8d9337b9c95e9d17ae126bf56b0d3753d1e5ffb. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/urbanist-pass-1.png) and
-[changed neutral copy](evidence/urbanist-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

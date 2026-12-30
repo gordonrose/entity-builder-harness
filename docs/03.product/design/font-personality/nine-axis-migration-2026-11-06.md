@@ -123,12 +123,12 @@ reading defaults. This review is agent judgment, not required owner expertise.
 
 | Direction | Original capture | Alternate capture | Contrast capture |
 | --- | --- | --- | --- |
-| Fantasy | [Uncial](evidence/nine-axis-fantasy.png) | [Cut stone](evidence/nine-axis-fantasy--alternate.png) | [Enchanted book](evidence/nine-axis-fantasy--contrast.png) |
-| Sci-fi | [Instruments](evidence/nine-axis-sci-fi.png) | [Machine identity](evidence/nine-axis-sci-fi--alternate.png) | [Tubular systems](evidence/nine-axis-sci-fi--contrast.png) |
-| Horror | [Drips](evidence/nine-axis-horror.png) | [Creature](evidence/nine-axis-horror--alternate.png) | [Bitten forms](evidence/nine-axis-horror--contrast.png) |
-| Romantic | [Roundhand](evidence/nine-axis-romantic.png) | [Personal lyric](evidence/nine-axis-romantic--alternate.png) | [Invitation](evidence/nine-axis-romantic--contrast.png) |
-| Rural | [Country poster](evidence/nine-axis-rural.png) | [Ornate sign](evidence/nine-axis-rural--alternate.png) | [Craft and country](evidence/nine-axis-rural--contrast.png) |
-| Urban | [Built signs](evidence/nine-axis-urban.png) | [Street signs](evidence/nine-axis-urban--alternate.png) | [Brush and street](evidence/nine-axis-urban--contrast.png) |
+| Fantasy | Uncial | Cut stone | Enchanted book |
+| Sci-fi | Instruments | Machine identity | Tubular systems |
+| Horror | Drips | Creature | Bitten forms |
+| Romantic | Roundhand | Personal lyric | Invitation |
+| Rural | Country poster | Ornate sign | Craft and country |
+| Urban | Built signs | Street signs | Brush and street |
 
 The [capture manifest](nine-axis-pairing-captures-2026-11-06.json) retains actual
 computed metrics, PNG hashes and observed response hashes. Full-page/narrow

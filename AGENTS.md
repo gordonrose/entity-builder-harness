@@ -51,10 +51,11 @@ No match → read nothing extra.
 - No bookkeeping commits (session logs, checkpoints).
 - Never push, force-push, rewrite history, delete branches or discard work without explicit approval.
 
-## The old harness
-`.agentic/` and most of `scripts/` are a previous process harness
-being retired. Do not follow its workflows, add to it, or use it to decide how
-to work, unless asked.
+## Older guides
+The old chat and process harness has been removed. What is left in `.agentic/`
+is guides for design, entities, features, testing and deployment. Read one only
+when a task type above, a skill or a README points to it. Its deployment guides
+are partly out of date: to deploy, use `scripts/04.deploy/README.md`.
 
 # Educate While Execute
 

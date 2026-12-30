@@ -6080,7 +6080,7 @@ it, or that an operator can detect and recover from failure.
 
 ### Evidence record
 
-The fresh [AWS target inspection](../../../docs/aws/inventory/kanbien-staging-platform-shell-target-inspection.md)
+The fresh AWS target inspection (removed; see Git history)
 and the [staging readiness manifest](../../../infra/04.deploy/03.product/targets/kanbien/staging/deploy-readiness.yml)
 now reflect these verified facts.
 

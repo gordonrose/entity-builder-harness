@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/dynapuff-pass-1.png), SHA-256 5f797b67a974a0f5fba54c3ef3806b7f23bec16610a9f3541960f8cdc62f5fd9.
-- [Changed-copy capture](evidence/dynapuff-pass-2.png), SHA-256 be1b93a7aeca87ecf860902c223f1245cc30ec2e8eca625b4b2aa6d68683bb6d.
+- Baseline capture, SHA-256 5f797b67a974a0f5fba54c3ef3806b7f23bec16610a9f3541960f8cdc62f5fd9.
+- Changed-copy capture, SHA-256 be1b93a7aeca87ecf860902c223f1245cc30ec2e8eca625b4b2aa6d68683bb6d.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 ba9361061ef09e970a6e38c1a00518081deb4892d2ea5caa064ceaefb97d5569. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/dynapuff-pass-1.png) and
-[changed neutral copy](evidence/dynapuff-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

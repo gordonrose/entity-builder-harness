@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×712.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/geostar-pass-1.png), SHA-256 39a71b18fe1b58067d53b36d7275cd5d1e0eb4bd2ebb4878ac3f1cb24aba1662.
-- [Changed-copy capture](evidence/geostar-pass-2.png), SHA-256 232dbe4515a969c019ddf9a0ec89679c62e8ed42d89ef5c36fb4967044fec81e.
+- Baseline capture, SHA-256 39a71b18fe1b58067d53b36d7275cd5d1e0eb4bd2ebb4878ac3f1cb24aba1662.
+- Changed-copy capture, SHA-256 232dbe4515a969c019ddf9a0ec89679c62e8ed42d89ef5c36fb4967044fec81e.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 7ecce04035128c39286060b038be161082c106f99b959315c1e49be5dad27e77. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/geostar-pass-1.png) and
-[changed neutral copy](evidence/geostar-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

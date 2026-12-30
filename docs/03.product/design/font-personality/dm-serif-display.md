@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/dm-serif-display-pass-1.png), SHA-256 233475bc0e46ddd3b959f16b4f997284e458ec6c112df2aff1ec94ad8bfc33fb.
-- [Changed-copy capture](evidence/dm-serif-display-pass-2.png), SHA-256 e448315d7bd64f1f396e818ad6f72b2c2e17f98ea0493fceda2982dafc597256.
+- Baseline capture, SHA-256 233475bc0e46ddd3b959f16b4f997284e458ec6c112df2aff1ec94ad8bfc33fb.
+- Changed-copy capture, SHA-256 e448315d7bd64f1f396e818ad6f72b2c2e17f98ea0493fceda2982dafc597256.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/dm-serif-display-pass-1.png) and
-[changed neutral copy](evidence/dm-serif-display-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×736.1875px;
 pass 2 specimen 1216×736.1875px.
 
-- [Baseline capture](evidence/nosifer-pass-1.png), SHA-256 0ddfc5d717735aeac21506728d1c367a25f86cbd25f84663e4db87ba4dc7b285.
-- [Changed-copy capture](evidence/nosifer-pass-2.png), SHA-256 5c560bd52567141caf33531435a888d89217929e8a4799fe0207f4d8a7b58929.
+- Baseline capture, SHA-256 0ddfc5d717735aeac21506728d1c367a25f86cbd25f84663e4db87ba4dc7b285.
+- Changed-copy capture, SHA-256 5c560bd52567141caf33531435a888d89217929e8a4799fe0207f4d8a7b58929.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 096a29714e250d9e4ebe693882a519fbad3f6a219b47e47442b29fc1c69a440a. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/nosifer-pass-1.png) and
-[changed neutral copy](evidence/nosifer-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

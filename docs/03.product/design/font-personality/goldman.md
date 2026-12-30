@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/goldman-pass-1.png), SHA-256 2dc666d83b7fbe6d72a2b41fe6198f29cca14b1596f9c3aac8e6ca3b11e2606c.
-- [Changed-copy capture](evidence/goldman-pass-2.png), SHA-256 93839719ca443245d170516a42f69933fa98fa7da2c538860fe01cd5d2a0f520.
+- Baseline capture, SHA-256 2dc666d83b7fbe6d72a2b41fe6198f29cca14b1596f9c3aac8e6ca3b11e2606c.
+- Changed-copy capture, SHA-256 93839719ca443245d170516a42f69933fa98fa7da2c538860fe01cd5d2a0f520.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 47db53f64d844538346de9daa4200026033bebc71ea7024c9b57c6879adc5299. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/goldman-pass-1.png) and
-[changed neutral copy](evidence/goldman-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

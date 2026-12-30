@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/cormorant-infant-pass-1.png), SHA-256 01d7280123f53cbfaa4a97c493e48bb46a88b8db7073a31179bdb99e1fcae02e.
-- [Changed-copy capture](evidence/cormorant-infant-pass-2.png), SHA-256 3eb33792f5d06a3ec479c7fd82fa4a9b55ae9237c933fbccf56ff4833289dde0.
+- Baseline capture, SHA-256 01d7280123f53cbfaa4a97c493e48bb46a88b8db7073a31179bdb99e1fcae02e.
+- Changed-copy capture, SHA-256 3eb33792f5d06a3ec479c7fd82fa4a9b55ae9237c933fbccf56ff4833289dde0.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 d28047768addeacb934bb9a238cd8a1e9415f0b8f711900d575dc2042e34d988. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/cormorant-infant-pass-1.png) and
-[changed neutral copy](evidence/cormorant-infant-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

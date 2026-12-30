@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/vollkorn-pass-1.png), SHA-256 9280fd5abe82b6fbc9cab96f3a741d26c05ef2d385955798fddea48bf2f1aa2c.
-- [Changed-copy capture](evidence/vollkorn-pass-2.png), SHA-256 e713116a31c73e8596e5bd6950f06da35cad526b6602602ced831f63d587e250.
+- Baseline capture, SHA-256 9280fd5abe82b6fbc9cab96f3a741d26c05ef2d385955798fddea48bf2f1aa2c.
+- Changed-copy capture, SHA-256 e713116a31c73e8596e5bd6950f06da35cad526b6602602ced831f63d587e250.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 3d9ff812bd542e52bb7f0c204f3a21152e22aead4572ff09722c1b38f30d7567. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/vollkorn-pass-1.png) and
-[changed neutral copy](evidence/vollkorn-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

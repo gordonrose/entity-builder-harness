@@ -45,7 +45,7 @@ and independent candidate ownership are valid and no current, historical or
 legacy accepted custody exists. Orphaned history or malformed records block
 selection instead of being mistaken for an initial release.
 
-The [verify/accept/restore workflow](../../../../../../../../.agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md)
+The verify/accept/restore workflow (removed; see Git history)
 requires fresh selection at execution. The bounded controller uses the existing
 `.release-succession.lock` to serialize with normal promotion; that generated
 coordination file is ignored only at this exact scope location. Evidence is not

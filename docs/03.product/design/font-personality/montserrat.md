@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/montserrat-pass-1.png), SHA-256 38c165ae6eb3cb27ad140cfa35e56da93612828fa1f77997ff0a6850105340db.
-- [Changed-copy capture](evidence/montserrat-pass-2.png), SHA-256 8e1b838f085abfb016b3357601c8d9983c36d695a034b906ae823ef83e82373d.
+- Baseline capture, SHA-256 38c165ae6eb3cb27ad140cfa35e56da93612828fa1f77997ff0a6850105340db.
+- Changed-copy capture, SHA-256 8e1b838f085abfb016b3357601c8d9983c36d695a034b906ae823ef83e82373d.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/montserrat-pass-1.png) and
-[changed neutral copy](evidence/montserrat-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

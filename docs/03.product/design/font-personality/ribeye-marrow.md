@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/ribeye-marrow-pass-1.png), SHA-256 d52d125298f88d96ffa319f62886aa2c40b1873da07be8c98f8cf987ba425485.
-- [Changed-copy capture](evidence/ribeye-marrow-pass-2.png), SHA-256 fe9cbdcf3d1616fda554787412c049d755055a9056a4aefe3ca3bf731fcf6459.
+- Baseline capture, SHA-256 d52d125298f88d96ffa319f62886aa2c40b1873da07be8c98f8cf987ba425485.
+- Changed-copy capture, SHA-256 fe9cbdcf3d1616fda554787412c049d755055a9056a4aefe3ca3bf731fcf6459.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 613e38a1fbd025162fc64e65385f23857e4ed4cedf7cd6949a6da6b20e7744e6. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/ribeye-marrow-pass-1.png) and
-[changed neutral copy](evidence/ribeye-marrow-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

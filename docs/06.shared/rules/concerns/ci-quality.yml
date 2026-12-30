@@ -18,9 +18,7 @@
 #     - llm-workbench
 #     - entity-builder
 #     - design-system-builder
-#   used_by:
-#   - id: harness.workflows.change-harness
-#     path: .agentic/01.harness/workflows/change-harness.md
+#   used_by: []
 id: concern.ci-quality
 title: CI quality rules
 version: 2
@@ -137,13 +135,12 @@ layer_test_taxonomy_scope:
     - .agentic/03.product/tests/app/standards/test-requirements.yml
     - .agentic/03.product/tests/core/standards/test-requirements.yml
     - .agentic/03.product/tests/platform/standards/test-requirements.yml
-    - docs/01.harness/rules/layers/scripts-command-surface.yml
     - docs/04.deploy/rules/layers/infra.yml
     - docs/03.product/rules/design-system/layers/design-system.yml
     - docs/03.product/rules/frontend-kit/layers/frontend-kit.yml
   excluded_paths:
     - path: "harness/**"
-      reason: "Harness process work is governed by .agentic/01.harness workflows, standards, and scripts rather than an architecture layer matrix."
+      reason: "The old process harness has been removed."
 
 category_evidence_requirements:
   - id: validation

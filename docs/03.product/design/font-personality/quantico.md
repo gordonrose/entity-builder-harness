@@ -179,8 +179,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/quantico-pass-1.png), SHA-256 a0d169f945d7e1bd5f019c22aa61721b1c81858b4521f83c14e6df5e2696476f.
-- [Changed-copy capture](evidence/quantico-pass-2.png), SHA-256 32a23f30a2c00bc32768dad9f2d53a0f803c38111f9e8dbf801f31dc6217bc51.
+- Baseline capture, SHA-256 a0d169f945d7e1bd5f019c22aa61721b1c81858b4521f83c14e6df5e2696476f.
+- Changed-copy capture, SHA-256 32a23f30a2c00bc32768dad9f2d53a0f803c38111f9e8dbf801f31dc6217bc51.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -244,8 +244,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 93e051a858871edb3ae5f429957710e1fd61737f138600b5f7bef481b06f8cf6. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/quantico-pass-1.png) and
-[changed neutral copy](evidence/quantico-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

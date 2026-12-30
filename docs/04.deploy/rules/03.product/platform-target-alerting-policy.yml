@@ -62,7 +62,6 @@ applies_to:
     - "infra/04.deploy/03.product/targets/**/cloudformation/**"
     - "scripts/04.deploy/**"
     - ".github/workflows/**"
-    - "docs/aws/runbooks/**"
     - "docs/04.deploy/source-material/03.product/**"
     - "docs/04.deploy/rules/03.product/**"
 

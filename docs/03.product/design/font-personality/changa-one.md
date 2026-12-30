@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/changa-one-pass-1.png), SHA-256 33a2ad4a91f18350f28b666a28445ee69a8283f5afc4b60128c1ca87002e01e8.
-- [Changed-copy capture](evidence/changa-one-pass-2.png), SHA-256 aac9398a6e311332ac7c2e0bf835a9c7d7a08436e1ef2b6bc1610afc3e2fd5a4.
+- Baseline capture, SHA-256 33a2ad4a91f18350f28b666a28445ee69a8283f5afc4b60128c1ca87002e01e8.
+- Changed-copy capture, SHA-256 aac9398a6e311332ac7c2e0bf835a9c7d7a08436e1ef2b6bc1610afc3e2fd5a4.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 fbd0536d5b92c0dbe6ad2637800ae8da10c20755b564a3575bd12bba57f73b18. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/changa-one-pass-1.png) and
-[changed neutral copy](evidence/changa-one-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).
