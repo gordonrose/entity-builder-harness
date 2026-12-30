@@ -12,8 +12,8 @@
 #   purpose: Bind the bootstrap runtime's accepted-baseline update and restoration assertions to safe AWS evidence.
 #   portability: { class: internal, targets: [] }
 #   used_by:
-#   - id: deploy.command.kanbien-core-platform.inspect-runtime-alignment
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/targets/kanbien-core-platform/inspect-runtime-alignment/script.sh
+#   - id: infra.bootstrap-runtime.declaration.readme
+#     path: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/00-declaration/README.md
 schema: deploy/target-alignment-contract/v1
 target: kanbien-core-platform
 scope: bootstrap-runtime

@@ -26,8 +26,6 @@ set -euo pipefail
 #   used_by:
 #   - id: deploy.script.validate-container-boundaries.readme
 #     path: scripts/04.deploy/validate-container-boundaries/README.md
-#   - id: deploy.script.validate-container-boundaries.smoke-test
-#     path: scripts/04.deploy/validate-container-boundaries/smoke-test.sh
 
 ROOT=""
 JSON=false

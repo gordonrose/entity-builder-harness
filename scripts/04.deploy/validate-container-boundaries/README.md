@@ -21,8 +21,6 @@ portability:
 used_by:
 - id: deploy.script.validate-container-boundaries
   path: scripts/04.deploy/validate-container-boundaries/script.sh
-- id: deploy.script.validate-container-boundaries.smoke-test
-  path: scripts/04.deploy/validate-container-boundaries/smoke-test.sh
 -->
 # Validate Container Boundaries
 

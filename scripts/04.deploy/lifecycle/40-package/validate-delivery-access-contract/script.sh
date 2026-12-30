@@ -20,8 +20,6 @@ set -euo pipefail
 #   effects:
 #   - read-only
 #   used_by:
-#   - id: deploy.test.validate-delivery-access-contract
-#     path: scripts/04.deploy/lifecycle/40-package/validate-delivery-access-contract/smoke-test.sh
 #   - id: deploy.command.validate-delivery-access-contract
 #     path: scripts/04.deploy/lifecycle/40-package/validate-delivery-access-contract/script.py
 

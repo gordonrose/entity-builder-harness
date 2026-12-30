@@ -22,8 +22,6 @@
 #   used_by:
 #   - id: deploy.command.smoke-test-core-server-image
 #     path: scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-image/script.sh
-#   - id: deploy.test.safe-command-diagnostics
-#     path: scripts/04.deploy/shared/safe-command-diagnostics-smoke-test.sh
 
 safe_command_diagnostic() {
   local code="$1"
