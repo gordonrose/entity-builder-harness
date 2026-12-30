@@ -175,9 +175,8 @@ database responses; only a real PostgreSQL test can establish database durabilit
 
 The [feature boundary](../../../../.agentic/03.product/feature/standards/feature-boundary.md)
 and [pilot plan](../../../../.agentic/03.product/feature/plans/implementation/first-persistence-feature-pilot.md)
-own creation requirements; the
-[isolated deployment plan](../../../../.agentic/04.deploy/plans/implementation/entity-smoke-core-platform.md)
-owns the remaining package/target/live proof. Diagnostic-processing faults and
+own creation requirements. To deploy, use the
+[deployment guide](../../../../scripts/04.deploy/README.md). Diagnostic-processing faults and
 some not-found/visibility errors still have explicit partial-adoption debt in
 the existing review ledger. This guide corrects the persistence/mount overview;
 it is not a complete export-by-export schema or service walkthrough.

@@ -35,11 +35,11 @@ rule and permits cross-phase standards.
 
 [Shared change completion](../../../.agentic/shared/standards/require-change-completion.md)
 owns connected implementation, consumer impact, proportionate verification,
-continuation and completion evidence. The [deployment realization standard](../../../.agentic/04.deploy/standards/operational-realization-gate.md)
-and [workflow](../../../.agentic/04.deploy/workflows/operational-realization-gate.md)
+continuation and completion evidence. The deployment realization standard (removed; see Git history)
+and workflow (removed; see Git history)
 own generic deployment proof, ordered gates and realization semantics.
 Lifecycle standards specialize the evidence at their stages. The existing
-[AWS applicability standard](../../../.agentic/aws/standards/operational-realization-applicability.md)
+AWS applicability standard (removed; see Git history)
 owns the bounded PostgreSQL procedure without changing its scope or approvals.
 
 Keep old harness standard/workflow paths as thin compatibility pointers.

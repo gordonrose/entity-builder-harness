@@ -34,7 +34,6 @@
 This is a **review-only AWS change plan**. It authorises no implementation,
 GitHub action, image publication, target creation, AWS mutation, secret read,
 or deployment. It prepares the bounded approval packet required by
-`.agentic/aws/workflows/plan-aws-change.md` and
 `.agentic/aws/workflows/execute-approved-aws-change.md`.
 
 The generic rules for how an agent creates and checks runnable programs,

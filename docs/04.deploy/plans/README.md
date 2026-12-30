@@ -23,10 +23,6 @@ used_by:
 -->
 # Deployment Implementation Plans
 
-For Kanbien/staging PostgreSQL Stage 6 only, the [bounded applicability clause](../../../.agentic/aws/standards/operational-realization-applicability.md#bounded-postgresql-stage-6-applicability)
-is effective only after explicit adoption and approval of its concrete
-execution plan. Until then the current requirements remain effective.
-The generic programme prerequisites below remain the default for other work.
 No plan index entry grants provider execution authority.
 
 This folder holds deploy-owned programmes that turn an architectural decision

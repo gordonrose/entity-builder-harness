@@ -54,7 +54,7 @@ provisioning, credential access, cloud mutation, publication or deployment.
   records implemented opt-in contracts and enforcement. Extend and test those
   seams; do not replace them or mistake context propagation for complete data
   isolation.
-- The [secret dependency standard](../../../04.deploy/00-target-alignment/standards/require-secret-dependency-declaration.md)
+- The secret dependency standard (removed; see Git history)
   owns secret and workload-identity declarations, access classes, lifecycle and
   safe evidence. Provider bindings and effective-access proof remain separate.
 - Existing `platform/security` and the Cognito adapter supply bearer/JWT

@@ -593,8 +593,8 @@ same bounded scope, then state its exact operational limits.
 Stage 6 remains paused until current source/target facts and the concrete
 operation plan are reviewed and separately approved. The bounded PostgreSQL
 restart plan (removed; see Git history)
-may govern this slice only after explicit adoption of the [bounded applicability
-clause](../../../aws/standards/operational-realization-applicability.md#bounded-postgresql-stage-6-applicability)
+may govern this slice only after explicit adoption of the bounded applicability
+clause (removed; see Git history)
 and approval of that execution plan. Otherwise the original full-route
 realization contract, normalized-adapter and compiler prerequisites remain.
 
@@ -765,6 +765,5 @@ This plan is complete only when all of the following are true:
   — enduring ownership boundaries and target-composition rules.
 - `docs/03.product/rules/platform/concerns/persistence-files-storage.yml` —
   persistence/files/storage ownership rules.
-- `.agentic/aws/workflows/plan-aws-change.md` and
-  `.agentic/aws/workflows/execute-approved-aws-change.md` — later AWS planning
-  and execution governance.
+- `.agentic/aws/workflows/execute-approved-aws-change.md` — later AWS execution
+  governance.

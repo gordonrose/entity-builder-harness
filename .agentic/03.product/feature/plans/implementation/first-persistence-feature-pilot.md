@@ -100,7 +100,7 @@ image, PostgreSQL migration/permissions and live-proof chain. Preserve the
 bootstrap/persistence programs' narrower approved dependencies and accepted
 release records. Their existing image or acceptance receipts cannot qualify
 the new feature. Implementation is governed by the
-[isolated-scope plan](../../../../04.deploy/plans/implementation/entity-smoke-core-platform.md).
+isolated-scope plan (removed; see Git history).
 Exact AWS changes still require target-specific approval under the owning
 deployment workflow; the scope decision is not approval to execute them.
 

@@ -564,6 +564,5 @@ complete target and its inherited data services are not operationally proven.
   evidence boundary between policy and implementation.
 - `infra/04.deploy/03.product/targets/<client>/<environment>/` owns each
   concrete target profile and readiness manifest.
-- `.agentic/aws/workflows/plan-aws-change.md` governs later AWS resource
-  planning; `.agentic/aws/workflows/execute-approved-aws-change.md` governs
-  approved mutation.
+- `.agentic/aws/workflows/execute-approved-aws-change.md` governs approved AWS
+  mutation.

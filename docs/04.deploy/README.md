@@ -26,17 +26,9 @@ used_by:
 -->
 # 04.deploy Corpus
 
-For Kanbien/staging PostgreSQL Stage 6 only, the [bounded applicability clause](../../.agentic/aws/standards/operational-realization-applicability.md#bounded-postgresql-stage-6-applicability)
-is effective only after explicit adoption and approval of its concrete
-execution plan. Until then the current requirements remain effective.
-Use its operation evidence for that slice; all other target-provider work
-retains the normal realization prerequisite described below.
-
 This directory is the RAG-readable deploy corpus package for `corpus.04.deploy`.
 
-Target-provider workflows for deploy work live under `.agentic/aws/`; the
-provider-neutral [Operational Realization Gate](../../.agentic/04.deploy/workflows/operational-realization-gate.md)
-lives in the harness because it applies before a target-provider workflow. This
+To deploy, use the [deployment guide](../../scripts/04.deploy/README.md). This
 directory contains source material, deployment ADRs, and structured rules that
 the RAG/rulebook service can index, chunk, cite, and evaluate.
 

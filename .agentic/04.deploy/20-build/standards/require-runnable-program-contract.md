@@ -19,8 +19,6 @@ portability:
   targets:
   - entity-builder
 used_by:
-- id: deploy.workflow.runnable-program-candidates
-  path: .agentic/04.deploy/20-build/workflows/prove-runnable-program-builds.md
 - id: deploy.schema.runnable-program-contract.v1
   path: .agentic/04.deploy/20-build/schemas/runnable-program-contract.v1.schema.yml
 -->
