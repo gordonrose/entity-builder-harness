@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/merriweather-pass-1.png), SHA-256 be52acec2f7b0afa0b92bf84327025a9147410673e0ba24b4871902a54f2d901.
-- [Changed-copy capture](evidence/merriweather-pass-2.png), SHA-256 56cdfa73e9eb53f6c3a9ac36ca64f094bd4f0195f5fab11a19d8c399fd78ef46.
+- Baseline capture, SHA-256 be52acec2f7b0afa0b92bf84327025a9147410673e0ba24b4871902a54f2d901.
+- Changed-copy capture, SHA-256 56cdfa73e9eb53f6c3a9ac36ca64f094bd4f0195f5fab11a19d8c399fd78ef46.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 4fbe8dd9c23b1fd62a988bb8a69b8e692d810f773d9ef6ebca2ba2760c7b11ee. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/merriweather-pass-1.png) and
-[changed neutral copy](evidence/merriweather-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -110,7 +110,7 @@ evidence of agent compliance or permission to bypass a controller.
 Every capability that can mutate a live target, perform a migration, execute a
 background job, or require a recovery action must have a versioned realization
 contract before execution. The existing
-[v1 template and schema](../../01.harness/templates/operational-realization-contract.v1.guide.md)
+[v1 template and schema](../schemas/operational-realization-contract.v1.guide.md)
 retain their compatible paths and admission behaviour. Select
 [v2](../schemas/operational-realization-contract.v2.guide.md) for explicit
 synchronous unit-to-unit connections or workloads without direct storage.

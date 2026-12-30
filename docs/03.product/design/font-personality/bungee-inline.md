@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/bungee-inline-pass-1.png), SHA-256 1de8ae8ba474d47129424f7fbc35a280aefa41a00324d1da4492aff4a683105b.
-- [Changed-copy capture](evidence/bungee-inline-pass-2.png), SHA-256 674f8c83e563315ffe6cddfd0269672626b9d9cc7feae8403457a025ff16b07f.
+- Baseline capture, SHA-256 1de8ae8ba474d47129424f7fbc35a280aefa41a00324d1da4492aff4a683105b.
+- Changed-copy capture, SHA-256 674f8c83e563315ffe6cddfd0269672626b9d9cc7feae8403457a025ff16b07f.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 a81c6c1edfd956186d361c78330e5984cd2a8e0e9a8bcd77b137e6bc36839a73. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/bungee-inline-pass-1.png) and
-[changed neutral copy](evidence/bungee-inline-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

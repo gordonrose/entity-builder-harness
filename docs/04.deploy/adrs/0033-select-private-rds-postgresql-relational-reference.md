@@ -20,8 +20,6 @@ portability:
 used_by:
 - id: product.plan.postgresql-relational-persistence-reference-v1
   path: .agentic/03.product/plans/implementation/postgresql-relational-persistence-reference-v1.md
-- id: aws.plan.kanbien-staging-postgresql-relational-reference-v1
-  path: docs/aws/kanbien-staging-postgresql-relational-reference-v1-deployment-plan.md
 -->
 # ADR 0033: Select a Private RDS PostgreSQL Relational Reference
 

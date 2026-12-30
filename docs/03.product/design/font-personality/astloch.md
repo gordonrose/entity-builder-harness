@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/astloch-pass-1.png), SHA-256 3cbcf15de82e13b6940b407dd799e345e54c612859c9606afbc2ff8cbdc28c7f.
-- [Changed-copy capture](evidence/astloch-pass-2.png), SHA-256 7ddbefaa4e6ac2ab61a387310c7a71d0680f560f8e9112c72dd4b819005e36c3.
+- Baseline capture, SHA-256 3cbcf15de82e13b6940b407dd799e345e54c612859c9606afbc2ff8cbdc28c7f.
+- Changed-copy capture, SHA-256 7ddbefaa4e6ac2ab61a387310c7a71d0680f560f8e9112c72dd4b819005e36c3.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 8ce9b50228c80e083face55bbd2b07269316e9b9037062fe94ad7ae3c54751c5. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/astloch-pass-1.png) and
-[changed neutral copy](evidence/astloch-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

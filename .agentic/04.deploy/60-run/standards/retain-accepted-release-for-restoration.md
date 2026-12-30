@@ -14,8 +14,6 @@ portability: { class: reusable, targets: [entity-builder] }
 used_by:
 - id: deploy.workflow.release-update-and-recovery
   path: .agentic/04.deploy/50-deploy/workflows/review-and-execute-target-update.md
-- id: deploy.workflow.verify-accept-or-restore-release
-  path: .agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md
 - id: deploy.command.release-succession
   path: scripts/04.deploy/lifecycle/60-run/release-succession/script.sh
 -->

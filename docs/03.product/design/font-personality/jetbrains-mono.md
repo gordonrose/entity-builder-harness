@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×664.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/jetbrains-mono-pass-1.png), SHA-256 b3ee9e7f82653fc2a2a68fc37cf4f155cb253b2057c6738caa2acfcc5975039e.
-- [Changed-copy capture](evidence/jetbrains-mono-pass-2.png), SHA-256 010fc7d2549dfd3fd882cd9f11b115a4bb53893c683bcf20f0101038505958b5.
+- Baseline capture, SHA-256 b3ee9e7f82653fc2a2a68fc37cf4f155cb253b2057c6738caa2acfcc5975039e.
+- Changed-copy capture, SHA-256 010fc7d2549dfd3fd882cd9f11b115a4bb53893c683bcf20f0101038505958b5.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/jetbrains-mono-pass-1.png) and
-[changed neutral copy](evidence/jetbrains-mono-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

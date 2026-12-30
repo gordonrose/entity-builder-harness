@@ -25,8 +25,7 @@ assessment-based suggestions. Read the [rubric](../standards/font-personality-as
 [practical method](../standards/font-personality-calibration.v1.md),
 [axis/role contract](../standards/brand-art-direction.v1.md) and current
 [tracker](../plans/implementation/brand-art-direction-v1.md).
-Use [design implementation](implement-design-system.md) for code/assets and
-[change-harness](../../../01.harness/workflows/change-harness.md) for these rules.
+Use [design implementation](implement-design-system.md) for code/assets.
 
 The task is an informed design recommendation, not scientific measurement of
 personality. The agent does the assessment; the owner supplies brand preferences,
@@ -60,7 +59,8 @@ owns the implemented fields/checks. Do not invent a second live score table.
    copy and comparable geometry. Include short display, heading, paragraph and
    compact interface/numeral specimens where relevant. Record actual size,
    weight/style and loading/capture evidence. Never assess a fallback as the
-   intended family. Do not manufacture screenshots or observations.
+   intended family. Do not manufacture screenshots or observations. Record each
+   screenshot's path and SHA-256, but do not commit the image.
 4. Describe recognizable features, then judge all eighteen extremes independently
    against the rubric and named contrasting families. Explain positive and weak
    contributions, conflicting cues and contextual assumptions. Use 0/25/50/75/100
@@ -100,9 +100,8 @@ Primary source facts and the unsuccessful model run remain archived research;
 do not restore their logic as recommendation gates.
 
 Stop an affected assessment for an unidentified/unloaded face, unavailable actual
-evidence or unresolved capability/context conflict. Use the existing
-[missing-governance procedure](../../../01.harness/standards/missing-governance-stop-condition.md)
-for an actual process gap. Do not stop ordinary design recommendations merely
+evidence or unresolved capability/context conflict, and ask the owner how to
+proceed. Do not stop ordinary design recommendations merely
 because independent audience research is absent.
 
 ## Current boundary

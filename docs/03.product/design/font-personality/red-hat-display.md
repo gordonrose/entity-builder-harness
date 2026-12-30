@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/red-hat-display-pass-1.png), SHA-256 990bb383446ec1647ba218e5032530eb87ecfbfe12e3f980d9bdc454e6b7b8b2.
-- [Changed-copy capture](evidence/red-hat-display-pass-2.png), SHA-256 1382d91c2c0d2294e0cb19f3850b68c1243b21b8a66def8628e0c6d2d165eb27.
+- Baseline capture, SHA-256 990bb383446ec1647ba218e5032530eb87ecfbfe12e3f980d9bdc454e6b7b8b2.
+- Changed-copy capture, SHA-256 1382d91c2c0d2294e0cb19f3850b68c1243b21b8a66def8628e0c6d2d165eb27.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 f7a7830b81e351f89b91f0201de71c8d937e25df5a3e31ecca9b4ee877abedb7. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/red-hat-display-pass-1.png) and
-[changed neutral copy](evidence/red-hat-display-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

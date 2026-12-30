@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/new-rocker-pass-1.png), SHA-256 9023ed572a32705d7dadf8556452c4f8d7ad5b6c71fad3f200788dbcb7031926.
-- [Changed-copy capture](evidence/new-rocker-pass-2.png), SHA-256 9b4974c2ad5cc4b25acb739f54f976da444ec32ea2f87af3c65af2c698985780.
+- Baseline capture, SHA-256 9023ed572a32705d7dadf8556452c4f8d7ad5b6c71fad3f200788dbcb7031926.
+- Changed-copy capture, SHA-256 9b4974c2ad5cc4b25acb739f54f976da444ec32ea2f87af3c65af2c698985780.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 69700006fdbc25867540159d57402b5778561e0e1c9e619d35c81dfb668e6a2e. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/new-rocker-pass-1.png) and
-[changed neutral copy](evidence/new-rocker-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

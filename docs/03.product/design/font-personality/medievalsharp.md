@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/medievalsharp-pass-1.png), SHA-256 845f0c15421b53c5d71f0823a8db61f34fa72351ec2215050a8cf8b3053fbbe8.
-- [Changed-copy capture](evidence/medievalsharp-pass-2.png), SHA-256 224e0f1165d72eaaa02f4f07bc02010573072b004efcc3d77b443362cae72474.
+- Baseline capture, SHA-256 845f0c15421b53c5d71f0823a8db61f34fa72351ec2215050a8cf8b3053fbbe8.
+- Changed-copy capture, SHA-256 224e0f1165d72eaaa02f4f07bc02010573072b004efcc3d77b443362cae72474.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 5cc53d21f70901c28f8e749b9180d6f25c8395cabac398d5a030ecef3c35393c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/medievalsharp-pass-1.png) and
-[changed neutral copy](evidence/medievalsharp-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -170,8 +170,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/zen-dots-pass-1.png), SHA-256 701ddb470abebaafb3c6a1b3e4415fcf03b7d6ab9ccab83597b17afe1f0fdcb1.
-- [Changed-copy capture](evidence/zen-dots-pass-2.png), SHA-256 a8416e98fbbfd590b8223b96efbde41d93375f2ae56ce71644bde63d84608138.
+- Baseline capture, SHA-256 701ddb470abebaafb3c6a1b3e4415fcf03b7d6ab9ccab83597b17afe1f0fdcb1.
+- Changed-copy capture, SHA-256 a8416e98fbbfd590b8223b96efbde41d93375f2ae56ce71644bde63d84608138.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -235,8 +235,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/zen-dots-pass-1.png) and
-[changed neutral copy](evidence/zen-dots-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

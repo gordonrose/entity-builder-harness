@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/marck-script-pass-1.png), SHA-256 bbc62a60733e13c59d7c218b6916eac10495681401097387a0d01e6bd3629d22.
-- [Changed-copy capture](evidence/marck-script-pass-2.png), SHA-256 38a782c9cc4c5c0e73f55317f9688b6b5d074e55cc757a48f28c3a82a253dffb.
+- Baseline capture, SHA-256 bbc62a60733e13c59d7c218b6916eac10495681401097387a0d01e6bd3629d22.
+- Changed-copy capture, SHA-256 38a782c9cc4c5c0e73f55317f9688b6b5d074e55cc757a48f28c3a82a253dffb.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 b32acf77642711e18c14d57aabeefa02ee25664a7f40929ee5f72396557b6e76. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/marck-script-pass-1.png) and
-[changed neutral copy](evidence/marck-script-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

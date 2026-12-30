@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/cormorant-garamond-pass-1.png), SHA-256 e3c7a5437345b2265986179c4ca48892b6e428758947a12c5301e5846ef4bbaa.
-- [Changed-copy capture](evidence/cormorant-garamond-pass-2.png), SHA-256 eb99501dabd105716d66f679ba63812fe4ce4e7f165aaa1a6fccff37a205efdb.
+- Baseline capture, SHA-256 e3c7a5437345b2265986179c4ca48892b6e428758947a12c5301e5846ef4bbaa.
+- Changed-copy capture, SHA-256 eb99501dabd105716d66f679ba63812fe4ce4e7f165aaa1a6fccff37a205efdb.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/cormorant-garamond-pass-1.png) and
-[changed neutral copy](evidence/cormorant-garamond-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

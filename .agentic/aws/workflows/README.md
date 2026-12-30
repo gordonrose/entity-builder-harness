@@ -29,5 +29,3 @@
   record the result.
 - `deploy-rag-rulebook-service.md` - govern hosted staging retirement and
   preservation of local retrieval; the former staging deployment is retired.
-- [Review and execute ECS runtime update](../50-deploy/workflows/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/review-and-execute-ecs-runtime-update.md) - govern fixed-target
-  UPDATE, verification, accepted-release recording, and restoration.

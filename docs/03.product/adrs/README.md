@@ -18,8 +18,6 @@ portability:
   - entity-builder
   - design-system-builder
 used_by:
-- id: harness.adr.0032-use-owner-aligned-adr-roots
-  path: docs/01.harness/adrs/0032-use-owner-aligned-adr-roots.md
 - id: rag-rulebook.migration-plan.prototype-corpus-domain-split
   path: .agentic/02.rag-rulebook/plans/migration/prototype-corpus-domain-split.md
 -->

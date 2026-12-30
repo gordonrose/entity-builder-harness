@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/playfair-display-pass-1.png), SHA-256 9fb3d688a49c0f407c8b5ad53bf14d1c02e0c135a3501643551a9bee152fa286.
-- [Changed-copy capture](evidence/playfair-display-pass-2.png), SHA-256 0eb6d061f0491530a9bf719281177d4fa78b12bc68e986381b79cb0094943ee0.
+- Baseline capture, SHA-256 9fb3d688a49c0f407c8b5ad53bf14d1c02e0c135a3501643551a9bee152fa286.
+- Changed-copy capture, SHA-256 0eb6d061f0491530a9bf719281177d4fa78b12bc68e986381b79cb0094943ee0.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/playfair-display-pass-1.png) and
-[changed neutral copy](evidence/playfair-display-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -33,7 +33,7 @@
   vocabulary; no coding knowledge required
 - Source material:
   - June 2026 session log (removed; see Git history)
-  - `docs/00.chat/adrs/0001-record-harness-session-decisions-before-commit.md`
+  - `docs/00.chat/adrs/0001-record-harness-session-decisions-before-commit.md` (removed; see Git history)
 - Profiles used:
   - `.agentic/education/profiles/voice-profile.md`
 
@@ -247,7 +247,7 @@ Added a better session record and a check before finishing the work.
 
 Explanation status:
 Explanation needed: yes.
-Path: docs/00.chat/adrs/0001-record-harness-session-decisions-before-commit.md
+Path: docs/00.chat/adrs/0001-record-harness-session-decisions-before-commit.md (removed; see Git history)
 ```
 
 ### Worksheet

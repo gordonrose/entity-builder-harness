@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/modak-pass-1.png), SHA-256 ec0f9f2686e35bdbec26ec4f125510ab94e37d44f024f827934c52862e251f2f.
-- [Changed-copy capture](evidence/modak-pass-2.png), SHA-256 15a7fa24ea02c3cf10baac6f0dd7a407b702434cdac07773453afd9c695fff1f.
+- Baseline capture, SHA-256 ec0f9f2686e35bdbec26ec4f125510ab94e37d44f024f827934c52862e251f2f.
+- Changed-copy capture, SHA-256 15a7fa24ea02c3cf10baac6f0dd7a407b702434cdac07773453afd9c695fff1f.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 044310f45a5f75b5c510d535acdb78b42734c88cf31696b05c58be67e7c2219d. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/modak-pass-1.png) and
-[changed neutral copy](evidence/modak-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

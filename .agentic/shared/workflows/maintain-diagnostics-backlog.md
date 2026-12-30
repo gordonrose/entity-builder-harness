@@ -33,11 +33,8 @@ second active predicate inventory, runtime catalog or diagnostic review ledger.
 
 Use the user's requested task or update, or a confirmed finding from the agreed
 review, its discovery evidence, and the current backlog. Inspect repo paths before
-claiming which files need work. Read the current session record and follow
-[shared-process governance](change-shared-process.md); verify the recorded chat
-worktree with `scripts/00.chat/worktree/check-write-location/script.sh` before
-writing. Preserve existing changes and obtain task write authority as required
-by the chat workflow.
+claiming which files need work. Preserve existing changes and get approval
+before writing.
 
 Do not import historic gaps or unrelated deferred migrations, invent tasks or
 guessed defects, start fixes, create a goal or reopen a completed goal.

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×712.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/michroma-pass-1.png), SHA-256 4b02e7d52154b06aeab38a0ff873900b7bcfda0d780f746db3563cd134448870.
-- [Changed-copy capture](evidence/michroma-pass-2.png), SHA-256 30a14c4866d754e37f78db49829830232179a97e886ec04fccd0fbb7e153995a.
+- Baseline capture, SHA-256 4b02e7d52154b06aeab38a0ff873900b7bcfda0d780f746db3563cd134448870.
+- Changed-copy capture, SHA-256 30a14c4866d754e37f78db49829830232179a97e886ec04fccd0fbb7e153995a.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 754fdb31c9906e82cf9c0ecb1d0b528073818fc2c418a39932c83a34cca027b6. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/michroma-pass-1.png) and
-[changed neutral copy](evidence/michroma-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/marcellus-pass-1.png), SHA-256 3e6cee888a08a3528153b8465b1ce231c95e75c420644e6a17229b848cacaa3a.
-- [Changed-copy capture](evidence/marcellus-pass-2.png), SHA-256 1e3fa0620c3e536f4a38ab00e388860c9e25e733ad7fe6250f59af309291a37f.
+- Baseline capture, SHA-256 3e6cee888a08a3528153b8465b1ce231c95e75c420644e6a17229b848cacaa3a.
+- Changed-copy capture, SHA-256 1e3fa0620c3e536f4a38ab00e388860c9e25e733ad7fe6250f59af309291a37f.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 8a539799d12e3a144273288055490f57e1eee84da7a9145f085bc522e80719c3. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/marcellus-pass-1.png) and
-[changed neutral copy](evidence/marcellus-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

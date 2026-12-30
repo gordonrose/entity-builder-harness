@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/gloria-hallelujah-pass-1.png), SHA-256 936cd8172147e999fb8cf615e3d6c4417a91bd5db02245e5c4e30f5016c04e5d.
-- [Changed-copy capture](evidence/gloria-hallelujah-pass-2.png), SHA-256 781072e8a94d8693a1573ba317db9e175cee749fc8e36751d7a89a9c07a3ceaa.
+- Baseline capture, SHA-256 936cd8172147e999fb8cf615e3d6c4417a91bd5db02245e5c4e30f5016c04e5d.
+- Changed-copy capture, SHA-256 781072e8a94d8693a1573ba317db9e175cee749fc8e36751d7a89a9c07a3ceaa.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 90b0ef8d2ed6d4b46b4e010e7b335b182c45c330a15bac3ca76497dbae544700. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/gloria-hallelujah-pass-1.png) and
-[changed neutral copy](evidence/gloria-hallelujah-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

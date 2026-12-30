@@ -14,8 +14,6 @@ portability: { class: reusable, targets: [entity-builder] }
 used_by:
 - id: deploy.workflow.verify-health-failure-and-recovery
   path: .agentic/04.deploy/60-run/workflows/verify-health-failure-and-recovery.md
-- id: deploy.workflow.verify-accept-or-restore-release
-  path: .agentic/04.deploy/60-run/workflows/verify-accept-or-restore-release.md
 -->
 # Require Health, Failure, and Recovery Declaration
 

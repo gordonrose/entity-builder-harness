@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/vidaloka-pass-1.png), SHA-256 8561a56c39e0d58f0c9a529be335eaa486bc4104b0b86e231bada59542f29963.
-- [Changed-copy capture](evidence/vidaloka-pass-2.png), SHA-256 49e1b14ad4dcfc8cebfef09c4fa5779a03d95d1d6bde6c20649bd437a9040e8d.
+- Baseline capture, SHA-256 8561a56c39e0d58f0c9a529be335eaa486bc4104b0b86e231bada59542f29963.
+- Changed-copy capture, SHA-256 49e1b14ad4dcfc8cebfef09c4fa5779a03d95d1d6bde6c20649bd437a9040e8d.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 badcc76355b07ebbff9595e517143263c360137f7e50f5192d106b67b32c6454. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/vidaloka-pass-1.png) and
-[changed neutral copy](evidence/vidaloka-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/kaushan-script-pass-1.png), SHA-256 879dac7356342f8deb85eb7f74b0b57d1263e003c34f35817b5c5590b45784e4.
-- [Changed-copy capture](evidence/kaushan-script-pass-2.png), SHA-256 2940a17328fda11a750e5554502fc3f94f34d17b4d239f0d29fa8067b878bfc4.
+- Baseline capture, SHA-256 879dac7356342f8deb85eb7f74b0b57d1263e003c34f35817b5c5590b45784e4.
+- Changed-copy capture, SHA-256 2940a17328fda11a750e5554502fc3f94f34d17b4d239f0d29fa8067b878bfc4.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 addcc80ddcc170ff8c97140ab37ac380ac4e6d0b8fd14e5d107b4cb87ffd778f. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/kaushan-script-pass-1.png) and
-[changed neutral copy](evidence/kaushan-script-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

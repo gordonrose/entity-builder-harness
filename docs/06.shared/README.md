@@ -19,8 +19,6 @@ portability:
   - entity-builder
   - design-system-builder
 used_by:
-- id: harness.standards.document-artifact-placement
-  path: .agentic/01.harness/standards/document-artifact-placement.md
 - id: rag-rulebook.standard.domain-corpus-package
   path: .agentic/02.rag-rulebook/standards/domain-corpus-package.md
 - id: rag-rulebook.migration-plan.prototype-corpus-domain-split

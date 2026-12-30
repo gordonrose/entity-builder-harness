@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/bubblegum-sans-pass-1.png), SHA-256 8e09ceb497e1c7f6e3fe537cd22299f759a414bc7450ae1ab71b757981f45849.
-- [Changed-copy capture](evidence/bubblegum-sans-pass-2.png), SHA-256 802512976622fdb1e0fd649ac3575bc18d70c5237d4181c1124228e738e0687d.
+- Baseline capture, SHA-256 8e09ceb497e1c7f6e3fe537cd22299f759a414bc7450ae1ab71b757981f45849.
+- Changed-copy capture, SHA-256 802512976622fdb1e0fd649ac3575bc18d70c5237d4181c1124228e738e0687d.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 eb8731f38a9a42823804fa2f0feb96eece36750e313edf31ea7203dcc8292b47. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/bubblegum-sans-pass-1.png) and
-[changed neutral copy](evidence/bubblegum-sans-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

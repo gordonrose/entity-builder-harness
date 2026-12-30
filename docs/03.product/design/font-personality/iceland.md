@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/iceland-pass-1.png), SHA-256 508239b18de15dd3aba0e811920ac80db890441b70d56875d56a4f6a0b9f868e.
-- [Changed-copy capture](evidence/iceland-pass-2.png), SHA-256 957fdb004033bebdb56162512cd0b0d3536654b04e2634817d4baab9d1d1e188.
+- Baseline capture, SHA-256 508239b18de15dd3aba0e811920ac80db890441b70d56875d56a4f6a0b9f868e.
+- Changed-copy capture, SHA-256 957fdb004033bebdb56162512cd0b0d3536654b04e2634817d4baab9d1d1e188.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 5f9a0ee88db50924e353778d529298880b8b8968a4fbcd2f5cde4aafcc301f1c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/iceland-pass-1.png) and
-[changed neutral copy](evidence/iceland-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

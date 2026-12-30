@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/henny-penny-pass-1.png), SHA-256 72e7e9005d8bce51917f4495888486ddf041e312051460396c6c3842491bd063.
-- [Changed-copy capture](evidence/henny-penny-pass-2.png), SHA-256 053acd4e75c4f0cb1b52e2df3e553cf0400ceecea3176cc9b3a17c2d9c889816.
+- Baseline capture, SHA-256 72e7e9005d8bce51917f4495888486ddf041e312051460396c6c3842491bd063.
+- Changed-copy capture, SHA-256 053acd4e75c4f0cb1b52e2df3e553cf0400ceecea3176cc9b3a17c2d9c889816.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 2a18c0a4554fd35b393b609bb3fd60be72e773d57600baeb2be1252e30919e26. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/henny-penny-pass-1.png) and
-[changed neutral copy](evidence/henny-penny-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

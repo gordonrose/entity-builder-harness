@@ -14,9 +14,7 @@ purpose: List workflows for product and platform runtime work.
 portability:
   class: source-only
   targets: []
-used_by:
-- id: artifact.agentic.routing-policy
-  path: .agentic/routing-policy.yaml
+used_by: []
 -->
 # 03.product Workflows
 

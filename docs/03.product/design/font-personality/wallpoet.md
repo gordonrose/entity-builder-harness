@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/wallpoet-pass-1.png), SHA-256 d29efae40c8458251bd8050823640899ef39b9b92b5aa98f473cfa2233ce3cbc.
-- [Changed-copy capture](evidence/wallpoet-pass-2.png), SHA-256 f7388b7e284ea3154f16c9a5bbd459fff05714f5774a5315f1ab7fdd8d40010c.
+- Baseline capture, SHA-256 d29efae40c8458251bd8050823640899ef39b9b92b5aa98f473cfa2233ce3cbc.
+- Changed-copy capture, SHA-256 f7388b7e284ea3154f16c9a5bbd459fff05714f5774a5315f1ab7fdd8d40010c.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 aa66e36ba9357f72549de4e06c9a4d506cfdeb86c2c9737e981c3c0d1b5f9107. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/wallpoet-pass-1.png) and
-[changed neutral copy](evidence/wallpoet-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

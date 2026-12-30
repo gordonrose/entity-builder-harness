@@ -86,8 +86,8 @@ It does not choose a pairing, rewrite tokens or save approval.
 | assessment.review / humanApproval | Named same-assistant agent decision; humanApproval remains null in this slice. No UI writes review state. |
 | assessment.state | Draft/reviewed/rejected/stale. Reviewed requires eighteen numeric judgments, two captures, observations and review; explicit stale retains old evidence but is labelled unusable. |
 
-Reviewed PNGs must exist, have the PNG signature, fit the 2MiB bound and match
-their hashes. The exact report path must exist and identify the family/agent
+Screenshots are recorded by path and hash only; the images are not kept in the
+repo, so the build does not open them. The exact report path must exist and identify the family/agent
 review. These checks protect evidence identity, not the truth of prose or visual
 quality. A semantic rubric change requires a version bump/reassessment; do not
 change the rubric's meaning while retaining revision 1.
@@ -115,7 +115,7 @@ query suffixes reject; there is no new network checker in token generation.
 83, a string "75", missing endpoint keys, null in a reviewed record, null with
 high confidence, duplicate
 families and unsafe prose reject. Unsupported face requests reject separately
-from stale asset/context hashes. Missing/tampered reviewed captures reject
+from stale asset/context hashes. Missing reports reject
 before any generated file is written. Generic object/key errors may use the
 existing tokens.shape/tokens.key codes; owned failures use personality.shape,
 coverage, reference, capability, stale or evidence at a fixed font-personality
@@ -127,7 +127,7 @@ Rejected payloads and native exceptions are not echoed.
 All 240 bundled families have two-pass same-assistant review records: normal 400
 except the native normal 700 UnifrakturCook. No bold/italic/custom-axis extension or independent human/perceptual study is
 claimed. The [reports](../../../../docs/03.product/design/font-personality/README.md)
-contain dated snapshots, 480 current captures and the preserved earlier nine decisions/captures.
+contain dated snapshots and the preserved earlier nine decisions/captures.
 
 [Unit/type proof](../../tests/font-personality.test.ts) covers source coverage,
 anchored/null scores, independent ends, capabilities/freshness, safe rejection,

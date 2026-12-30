@@ -18,9 +18,7 @@
 #     - llm-workbench
 #     - entity-builder
 #     - design-system-builder
-#   used_by:
-#   - id: harness.workflows.change-harness
-#     path: .agentic/01.harness/workflows/change-harness.md
+#   used_by: []
 id: concern.platform-infra-capability-layering
 title: Platform and infra capability layering rules
 version: 2

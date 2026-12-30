@@ -55,8 +55,8 @@ normal 700. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/unifrakturcook-pass-1.png), SHA-256 bcab4ca99ef0961f65ca87704dc59ec80bcec8bfcb7473f9d8c394051edd79ba.
-- [Changed-copy capture](evidence/unifrakturcook-pass-2.png), SHA-256 3357228dcf4f3e12838ba2d3f88a9ff1c874665d87c8d1a8350848fa3b20b2f4.
+- Baseline capture, SHA-256 bcab4ca99ef0961f65ca87704dc59ec80bcec8bfcb7473f9d8c394051edd79ba.
+- Changed-copy capture, SHA-256 3357228dcf4f3e12838ba2d3f88a9ff1c874665d87c8d1a8350848fa3b20b2f4.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 700 normal, package 5.3.0,
 asset SHA-256 3304757748716ececd1b87999cb92d61ff5332aefbe8331d5155bbb68218e588. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/unifrakturcook-pass-1.png) and
-[changed neutral copy](evidence/unifrakturcook-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

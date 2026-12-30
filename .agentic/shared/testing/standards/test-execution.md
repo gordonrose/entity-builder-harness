@@ -37,8 +37,7 @@ the remaining check IDs and blocking stage. This does not mean fully verified,
 release-ready or accepted. Before integration, complete the required selection.
 Package and live proof remain with their existing deployment owners.
 
-Local-main promotion is a distinct, explicitly approved handoff governed by
-[its workflow](../../../00.chat/workflows/chat-promote-to-main.md): it may use
+Local-main promotion is a distinct, explicitly approved handoff: it may use
 named focused checks and matching private receipts rather than execute the full
 branch matrix locally. Record the selection and unverified scope. This permits
 a local Git merge, not a complete-integration claim; CI and remote promotion

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/kalam-pass-1.png), SHA-256 42f66f3faae6781116e648d48b1b9ab73cfc4321e3f0da03cc7a15260648f429.
-- [Changed-copy capture](evidence/kalam-pass-2.png), SHA-256 32d5983c59aefe40f5cacc844ee29d103ca4dcb0ba5e0e675e67654ef0631609.
+- Baseline capture, SHA-256 42f66f3faae6781116e648d48b1b9ab73cfc4321e3f0da03cc7a15260648f429.
+- Changed-copy capture, SHA-256 32d5983c59aefe40f5cacc844ee29d103ca4dcb0ba5e0e675e67654ef0631609.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/kalam-pass-1.png) and
-[changed neutral copy](evidence/kalam-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

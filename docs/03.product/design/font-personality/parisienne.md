@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×592.1875px.
 
-- [Baseline capture](evidence/parisienne-pass-1.png), SHA-256 99ed4589c1d3ab36c75ae2f76350883153732b09122d21a1e52c6b80bf20f9b3.
-- [Changed-copy capture](evidence/parisienne-pass-2.png), SHA-256 36db495973fd10e9da89fe0fb83f879804cfc91182e3c6684c6d49c4ee16b33e.
+- Baseline capture, SHA-256 99ed4589c1d3ab36c75ae2f76350883153732b09122d21a1e52c6b80bf20f9b3.
+- Changed-copy capture, SHA-256 36db495973fd10e9da89fe0fb83f879804cfc91182e3c6684c6d49c4ee16b33e.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 cf3c285d1ec1ee935746c475ca71e20d9f1fc3b5d62166e2523acdd0737e239c. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/parisienne-pass-1.png) and
-[changed neutral copy](evidence/parisienne-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

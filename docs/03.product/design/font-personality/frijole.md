@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×736.1875px;
 pass 2 specimen 1216×736.1875px.
 
-- [Baseline capture](evidence/frijole-pass-1.png), SHA-256 ae45af68e38207da4df3cae1cb4190b7c6d8b2c63cebfc3e8358e3939203d4f9.
-- [Changed-copy capture](evidence/frijole-pass-2.png), SHA-256 593313de6b7b5fc04bbb0a94eb09f75b9090dcfce6951fa7f3b52d826efd114c.
+- Baseline capture, SHA-256 ae45af68e38207da4df3cae1cb4190b7c6d8b2c63cebfc3e8358e3939203d4f9.
+- Changed-copy capture, SHA-256 593313de6b7b5fc04bbb0a94eb09f75b9090dcfce6951fa7f3b52d826efd114c.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 a2212e8b68ebb3ecb1155a5e9be525a77c6a5b8d7424aa3e3190bade4636ead1. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/frijole-pass-1.png) and
-[changed neutral copy](evidence/frijole-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

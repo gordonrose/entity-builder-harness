@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×688.1875px;
 pass 2 specimen 1216×664.1875px.
 
-- [Baseline capture](evidence/zen-tokyo-zoo-pass-1.png), SHA-256 d64606436240ca6453933ec6e707daf64f7874666e6e49a19f1dda87bb12f496.
-- [Changed-copy capture](evidence/zen-tokyo-zoo-pass-2.png), SHA-256 d6ee025e6092b8323c02ae8b87d7a874469b9ff45b0ad4382e5d9fd2db61bf2e.
+- Baseline capture, SHA-256 d64606436240ca6453933ec6e707daf64f7874666e6e49a19f1dda87bb12f496.
+- Changed-copy capture, SHA-256 d6ee025e6092b8323c02ae8b87d7a874469b9ff45b0ad4382e5d9fd2db61bf2e.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 acee350b1c5f0c2b49fccfcd974b374e92eb50202b8cb55b2727531d713ea3b8. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/zen-tokyo-zoo-pass-1.png) and
-[changed neutral copy](evidence/zen-tokyo-zoo-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

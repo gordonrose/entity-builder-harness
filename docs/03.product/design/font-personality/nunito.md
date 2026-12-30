@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/nunito-pass-1.png), SHA-256 fb4c1d1d8daf33b9d0a76ee4b25864839c7163f8aea3ee89e1a04868e2d8981e.
-- [Changed-copy capture](evidence/nunito-pass-2.png), SHA-256 a5a74497dbf8180eaa3689ddfea58ac67724f70ab364887f55524762dae041ae.
+- Baseline capture, SHA-256 fb4c1d1d8daf33b9d0a76ee4b25864839c7163f8aea3ee89e1a04868e2d8981e.
+- Changed-copy capture, SHA-256 a5a74497dbf8180eaa3689ddfea58ac67724f70ab364887f55524762dae041ae.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/nunito-pass-1.png) and
-[changed neutral copy](evidence/nunito-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

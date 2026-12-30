@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/bruno-ace-sc-pass-1.png), SHA-256 f1b5fe8e19518f1c004c95baa64d91961b27e7d188dc86ae7894998e3ea9b0e5.
-- [Changed-copy capture](evidence/bruno-ace-sc-pass-2.png), SHA-256 8fd4b85fe778ef1d522a546b9f157d7b094e5a8c1aa9cb3ba1a9691c43d66cc0.
+- Baseline capture, SHA-256 f1b5fe8e19518f1c004c95baa64d91961b27e7d188dc86ae7894998e3ea9b0e5.
+- Changed-copy capture, SHA-256 8fd4b85fe778ef1d522a546b9f157d7b094e5a8c1aa9cb3ba1a9691c43d66cc0.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 e34c9f11ac7a4ab3405a421a3d9c68a2ec632674861740fa9427a416d94841e9. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/bruno-ace-sc-pass-1.png) and
-[changed neutral copy](evidence/bruno-ace-sc-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

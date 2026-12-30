@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/orbitron-pass-1.png), SHA-256 921fb09407828306cdd0df1f6dd02d4f8e1b917ca795465bd851e8889ea1bd94.
-- [Changed-copy capture](evidence/orbitron-pass-2.png), SHA-256 6dfe3b803736eea6485ef9d054da2b70f2cb2f7ee96f4d69ca1731186c686f1b.
+- Baseline capture, SHA-256 921fb09407828306cdd0df1f6dd02d4f8e1b917ca795465bd851e8889ea1bd94.
+- Changed-copy capture, SHA-256 6dfe3b803736eea6485ef9d054da2b70f2cb2f7ee96f4d69ca1731186c686f1b.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 c25a9f9da5d9f3db1bf2a01474722dc9b377675b7bbab6d0dfda6902794fd1ed. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/orbitron-pass-1.png) and
-[changed neutral copy](evidence/orbitron-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

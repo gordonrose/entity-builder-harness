@@ -42,11 +42,8 @@ task -> layer -> mode -> workflow -> gates
 
 Layer identifies the ownership area affected by the request.
 
-Use the operating layers in AGENTS.md and the registered IDs in
-[the metadata taxonomy](../../01.harness/artifact-metadata/taxonomy.yml).
-Resolve affected owners for this request; do not assign the whole chat a layer.
-Follow chat-start's routing restrictions and use an active context router only
-when one is supplied.
+Use the folders listed in AGENTS.md. Resolve affected owners for this request;
+do not assign the whole chat a layer.
 
 ### Mode
 
@@ -106,19 +103,7 @@ Workflow selection must respect both dimensions:
 - Layer determines ownership.
 - Mode determines posture and permissions.
 
-Examples:
-
-```text
-Layer: 01.harness
-Mode: planning
-Workflow: .agentic/01.harness/workflows/change-harness.md
-```
-
-```text
-Layer: 00.chat
-Mode: implementation
-Workflow: .agentic/00.chat/workflows/chat-refresh-from-main.md
-```
+Example:
 
 ```text
 Layer: 03.product

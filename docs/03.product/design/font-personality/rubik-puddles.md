@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/rubik-puddles-pass-1.png), SHA-256 b81b42d37af1a6d66283bbfc1243d0ca525a9aa3b1be63e5b73e0e1489807fc2.
-- [Changed-copy capture](evidence/rubik-puddles-pass-2.png), SHA-256 9638b76e3b40c584ef8c9813b8dea6bafe4967150ede0724d69f048f8c44a119.
+- Baseline capture, SHA-256 b81b42d37af1a6d66283bbfc1243d0ca525a9aa3b1be63e5b73e0e1489807fc2.
+- Changed-copy capture, SHA-256 9638b76e3b40c584ef8c9813b8dea6bafe4967150ede0724d69f048f8c44a119.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 f5d9ffa2410b9fcd6587f0dd6e7ced36bcd49618314c7ec46e54bf159e564622. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/rubik-puddles-pass-1.png) and
-[changed neutral copy](evidence/rubik-puddles-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

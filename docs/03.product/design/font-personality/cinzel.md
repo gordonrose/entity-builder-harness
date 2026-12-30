@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/cinzel-pass-1.png), SHA-256 6e7c82ea2ab872ec4efec71250f67638d5cc5c45f00f6f957cbbb146c82fb217.
-- [Changed-copy capture](evidence/cinzel-pass-2.png), SHA-256 fd176845a59e7d9b1c57f74cda4c7a8ac085b64e43989520d822731b036df6ee.
+- Baseline capture, SHA-256 6e7c82ea2ab872ec4efec71250f67638d5cc5c45f00f6f957cbbb146c82fb217.
+- Changed-copy capture, SHA-256 fd176845a59e7d9b1c57f74cda4c7a8ac085b64e43989520d822731b036df6ee.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 09941fb1c169c38fd414536b37690057fc01b3117a5c63dd6571186540c8f370. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/cinzel-pass-1.png) and
-[changed neutral copy](evidence/cinzel-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

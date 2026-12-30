@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/unifrakturmaguntia-pass-1.png), SHA-256 784dbd46333d2339a402c29df320d7f45fa97abb2cb40c473ced02d26a4b8693.
-- [Changed-copy capture](evidence/unifrakturmaguntia-pass-2.png), SHA-256 7f506fcf66e2d029516fbdac2aaa7acfe7392be7bee0c0fdf95f318d71cb67fd.
+- Baseline capture, SHA-256 784dbd46333d2339a402c29df320d7f45fa97abb2cb40c473ced02d26a4b8693.
+- Changed-copy capture, SHA-256 7f506fcf66e2d029516fbdac2aaa7acfe7392be7bee0c0fdf95f318d71cb67fd.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 a467466874b50cd9ffbe10e5caccd9b261f2bc2252bcfa7d160c744ed9da6f15. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/unifrakturmaguntia-pass-1.png) and
-[changed neutral copy](evidence/unifrakturmaguntia-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

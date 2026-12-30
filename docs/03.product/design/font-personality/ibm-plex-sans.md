@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×640.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/ibm-plex-sans-pass-1.png), SHA-256 ae97312d6b397c26caef723eb645db498ca20a9765264e23f327998a85beb810.
-- [Changed-copy capture](evidence/ibm-plex-sans-pass-2.png), SHA-256 be3bc7e4b2c1228a9a1ccc25a6958bc189858a2c509dd0ca4d58cf985adb9b14.
+- Baseline capture, SHA-256 ae97312d6b397c26caef723eb645db498ca20a9765264e23f327998a85beb810.
+- Changed-copy capture, SHA-256 be3bc7e4b2c1228a9a1ccc25a6958bc189858a2c509dd0ca4d58cf985adb9b14.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/ibm-plex-sans-pass-1.png) and
-[changed neutral copy](evidence/ibm-plex-sans-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

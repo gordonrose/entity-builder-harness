@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×664.1875px;
 pass 2 specimen 1216×640.1875px.
 
-- [Baseline capture](evidence/nothing-you-could-do-pass-1.png), SHA-256 be3e579ba323493566a22437dbf4333c830cd1e059337dd8c2f84d0ba48e5674.
-- [Changed-copy capture](evidence/nothing-you-could-do-pass-2.png), SHA-256 74af81310af512b64e3ab3443adbd218cebf1f254cf64e6372cb24c015e05e01.
+- Baseline capture, SHA-256 be3e579ba323493566a22437dbf4333c830cd1e059337dd8c2f84d0ba48e5674.
+- Changed-copy capture, SHA-256 74af81310af512b64e3ab3443adbd218cebf1f254cf64e6372cb24c015e05e01.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 84e79a16406aaa9d2bc81583fa7e9f692ed0ad1612967a7deb5ef47f8c1fc6c5. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/nothing-you-could-do-pass-1.png) and
-[changed neutral copy](evidence/nothing-you-could-do-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/tangerine-pass-1.png), SHA-256 0601303ad4573cca7cdc7d82c7098d22d3df83a2b661e3656cca4ffefcea19c9.
-- [Changed-copy capture](evidence/tangerine-pass-2.png), SHA-256 d7d65442271ca4a6edd79daf0de16bd6033430e3c473c77ecf76904b70ebea8d.
+- Baseline capture, SHA-256 0601303ad4573cca7cdc7d82c7098d22d3df83a2b661e3656cca4ffefcea19c9.
+- Changed-copy capture, SHA-256 d7d65442271ca4a6edd79daf0de16bd6033430e3c473c77ecf76904b70ebea8d.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 cb4e7c0a159ec0cc2bdab8e3cd4b5541cf77748e1f07d4719eb5835c3afcabce. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/tangerine-pass-1.png) and
-[changed neutral copy](evidence/tangerine-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

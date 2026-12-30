@@ -55,8 +55,8 @@ normal 400. All five computed font requests reported ready; page errors: none.
 Pass 1 specimen 1216×616.1875px;
 pass 2 specimen 1216×616.1875px.
 
-- [Baseline capture](evidence/dancing-script-pass-1.png), SHA-256 07bd58d5c80d66095853871145be93b501ef89507f34419da220bd16c120d4b8.
-- [Changed-copy capture](evidence/dancing-script-pass-2.png), SHA-256 467cb55bdc849883f43fefccacc58f98301889e0a1a4e4a8d7e0307f4c42a5d9.
+- Baseline capture, SHA-256 07bd58d5c80d66095853871145be93b501ef89507f34419da220bd16c120d4b8.
+- Changed-copy capture, SHA-256 467cb55bdc849883f43fefccacc58f98301889e0a1a4e4a8d7e0307f4c42a5d9.
 
 Baseline copy is the unchanged font-personality-v1 specimen in the collection.
 Changed brand: “Quiet Signals”; banner: “Build a brighter tomorrow.”;
@@ -120,8 +120,8 @@ Earlier tables above describe their dated v1/brief2 assessment, not missing new 
 Actual instance remains 400 normal, package 5.3.0,
 asset SHA-256 51acdc0e009e1d84cca6b654c4218275d8ee33dd243f3df25f7412a824a78d99. New basis SHA-256 cc97e92c7d1f189b0c0bfbfdd888906c704304fc5c8e73ca04b88c5f2ded7016.
 The audience, category, specimen copy, five role sizes and actual face are unchanged.
-Both [baseline](evidence/dancing-script-pass-1.png) and
-[changed neutral copy](evidence/dancing-script-pass-2.png) were reinspected.
+Both baseline and
+changed neutral copy were reinspected.
 Capture identities and original report text are preserved in the
 pre-migration collection (available in Git history) and
 report archive (available in Git history).

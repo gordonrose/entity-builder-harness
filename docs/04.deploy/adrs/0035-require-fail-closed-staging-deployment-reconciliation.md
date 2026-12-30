@@ -20,8 +20,6 @@ portability:
 used_by:
 - id: deploy.script.reconcile-platform-shell-staging
   path: scripts/04.deploy/legacy/kanbien-staging/reconcile-platform-shell-staging/script.py
-- id: aws.plan.kanbien-staging-postgresql-relational-reference-v1
-  path: docs/aws/kanbien-staging-postgresql-relational-reference-v1-deployment-plan.md
 -->
 # ADR 0035: Require Fail-Closed Staging Deployment Reconciliation
 
