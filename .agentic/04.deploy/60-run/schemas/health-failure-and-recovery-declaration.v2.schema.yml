@@ -11,9 +11,7 @@
 #   kind: schema
 #   purpose: Describe individual workload-type-aware health, completion, recovery, and proof declarations embedded in a scope contract.
 #   portability: { class: reusable, targets: [entity-builder] }
-#   used_by:
-#   - id: deploy.command.validate-health-failure-and-recovery-declaration
-#     path: scripts/04.deploy/lifecycle/60-run/validate-health-failure-and-recovery-declaration/script.py
+#   used_by: []
 schema: deploy/health-failure-and-recovery-declaration-schema/v2
 embedded_in: deploy/target-scope-contract/v1#health_recovery
 required_fields:

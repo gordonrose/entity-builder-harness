@@ -20,8 +20,8 @@
 #   effects:
 #   - read-only
 #   used_by:
-#   - id: deploy.command.kanbien-core-platform.core-server-package-custody.validate-delivery-access
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-package-custody/validate-delivery-access/script.sh
+#   - id: github.workflow.publish-kanbien-core-platform-scheduling
+#     path: .github/workflows/publish-kanbien-core-platform-scheduling.yml
 
 from __future__ import annotations
 

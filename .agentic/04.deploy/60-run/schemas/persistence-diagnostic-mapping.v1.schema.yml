@@ -11,9 +11,7 @@
 #   kind: schema
 #   purpose: Describe provider-neutral persistence diagnostic mappings embedded in a target scope contract.
 #   portability: { class: reusable, targets: [entity-builder] }
-#   used_by:
-#   - id: deploy.command.validate-persistence-diagnostic-mapping
-#     path: scripts/04.deploy/lifecycle/60-run/validate-persistence-diagnostic-mapping/script.sh
+#   used_by: []
 schema: deploy/persistence-diagnostic-mapping-schema/v1
 embedded_in: deploy/target-scope-contract/v1#persistence_diagnostics
 field_guide:

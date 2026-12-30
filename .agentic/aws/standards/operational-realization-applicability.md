@@ -35,7 +35,7 @@ policy `publish-core-image`, on the existing `ExistingRepositoryArn` only, for
 publisher needs this read to prove current immutable tags and scan-on-push;
 source settings or a successful image lookup do not replace that observation.
 
-The [owning workflow](../50-deploy/workflows/targets/kanbien-core-platform/10-foundation/update-delivery-observation-access.md)
+The owning workflow (removed after use; see Git history)
 and its declared controller provide this permission-only proof path. Exact
 committed predecessor/successor source comparison, actual foundation/role reads,
 local connected proof, immutable intent, reviewed change set and original-token

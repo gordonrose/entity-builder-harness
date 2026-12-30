@@ -23,12 +23,6 @@ used_by:
 
 This deploy track contains product-layer deployment implementation artifacts.
 
-`image/core-server/` is a deliberately narrow local package boundary
-for the declared `kanbien-core-server` bootstrap program. Its Dockerfile,
-image contract, and package-stage scripts compile and qualify only that
-program's reviewed dependency closure. It has no registry, target, credential,
-or deployment authority.
-
 `entrypoints/kanbien-platform-persistence.ts` is the first target-specific
 persistence composition root. It selects the DynamoDB persistence adapter and
 defines the harmless platform-smoke work-item row without making the smoke app

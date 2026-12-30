@@ -11,9 +11,7 @@ disciplines: [agentic, security, sre]
 kind: workflow
 purpose: Govern addition, succession, activation, reversion, and retirement of target scopes without conflating index edits with provider mutation.
 portability: { class: reusable, targets: [entity-builder] }
-used_by:
-- id: deploy.command.validate-active-workload-health-recovery
-  path: scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh
+used_by: []
 -->
 # Govern Scope Lifecycle
 

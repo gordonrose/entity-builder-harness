@@ -37,9 +37,3 @@ target profile.
 
 The reusable definition standard is
 [Platform Target Alerting Policy](../../../../docs/04.deploy/source-material/03.product/platform-target-alerting-policy.md).
-
-The planned core-platform target is intentionally not a live-policy or
-readiness claim. Its declaration records unresolved E0 decisions separately
-and must pass the report-only
-`lifecycle/00-target-alignment/core-platform-target-declaration/` check before
-an AWS inspection can be proposed.

@@ -14,8 +14,8 @@
 #   portability: { class: reusable, targets: [entity-builder] }
 #   effects: [read-only]
 #   used_by:
-#   - id: deploy.command.kanbien-core-platform.core-server-package-custody.validation
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-package-custody/verify-workflow.py
+#   - id: deploy.command.kanbien-core-platform.core-server-persistence-observability-collector-package-custody.verify
+#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-observability-collector-package-custody/verify-workflow.py
 """Fail-closed primitives for the existing publication workflow owners."""
 import shlex
 import yaml

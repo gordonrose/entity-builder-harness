@@ -35,7 +35,6 @@ description for the code it actually executes. Sharing an image does not mean
 two workloads execute the same program: an ECS service may use a compiled
 entrypoint while a one-shot verifier uses an inline task-definition command.
 
-<!-- deterministic-check: allow reason="validate-health-failure-and-recovery-declaration enforces applicable operations and nested requirements; this standard explains the portable safety intent." -->
 The declaration must contain the operations applicable to its workload type. It
 must say which declared dependencies readiness considers, how invalid startup
 configuration and unavailable dependencies behave, and which safe diagnostic

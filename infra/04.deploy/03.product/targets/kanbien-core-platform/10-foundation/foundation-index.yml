@@ -16,9 +16,7 @@
 #   portability:
 #     class: internal
 #     targets: []
-#   used_by:
-#   - id: deploy.command.core-platform-target-declaration
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.sh
+#   used_by: []
 schema: deploy/target-foundation-index/v1
 target: kanbien-core-platform
 status: foundation-established-runtime-accepted

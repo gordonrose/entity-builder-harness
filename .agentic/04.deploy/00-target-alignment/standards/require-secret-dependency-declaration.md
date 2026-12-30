@@ -14,8 +14,6 @@ portability: { class: reusable, targets: [entity-builder] }
 used_by:
 - id: deploy.workflow.declare-secret-dependency
   path: .agentic/04.deploy/00-target-alignment/workflows/declare-secret-dependency.md
-- id: deploy.command.validate-secret-dependency-declaration
-  path: scripts/04.deploy/lifecycle/00-target-alignment/validate-secret-dependency-declaration/script.sh
 -->
 # Require a Secret Dependency Declaration
 

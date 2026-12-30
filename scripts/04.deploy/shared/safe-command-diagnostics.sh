@@ -20,8 +20,8 @@
 #   effects:
 #   - writes-files
 #   used_by:
-#   - id: deploy.command.smoke-test-core-server-image
-#     path: scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-image/script.sh
+#   - id: deploy.command.build-managed-handler-image
+#     path: scripts/04.deploy/lifecycle/40-package/build-managed-handler-image/script.sh
 
 safe_command_diagnostic() {
   local code="$1"

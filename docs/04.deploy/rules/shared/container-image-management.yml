@@ -22,8 +22,6 @@
 #   used_by:
 #   - id: deploy.source-material.shared.container-image-management
 #     path: docs/04.deploy/source-material/shared/container-image-management.md
-#   - id: deploy.script.validate-container-boundaries
-#     path: scripts/04.deploy/validate-container-boundaries/script.sh
 id: concern.container-image-management
 title: Shared container image management rules
 version: 1
@@ -80,7 +78,6 @@ rules:
       - "Do not create multiple competing Dockerfiles for the same deploy track without a reviewed exception."
       - "Do not treat a documentation-only Docker snippet as deployable infrastructure."
     required_checks:
-      - "Run scripts/04.deploy/validate-container-boundaries/script.sh."
       - "Verify every Dockerfile path is under infra/<deploy-layer>/<deploy-track>/image/[<capability>/]Dockerfile."
       - "Verify every Dockerfile has sibling README.md and an effective ignore file."
     agent_guidance: >
