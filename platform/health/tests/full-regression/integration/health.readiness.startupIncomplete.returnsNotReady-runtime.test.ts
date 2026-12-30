@@ -3,10 +3,7 @@ import { healthCheckName, healthCheckResult, monitoringComponent } from "@kanbie
 import { fixedClock, isoDateTimeFromDate } from "@kanbien/core/shared";
 import type { PlatformHealthRegistration } from "@kanbien/platform-contracts";
 import { platformHealthName } from "@kanbien/platform-contracts";
-import {
-  platformHealthHttpStatus,
-  platformReadiness,
-} from "../../src/index";
+import { platformHealthHttpStatus, platformReadiness } from "../../../src/index";
 
 async function main(): Promise<void> {
   const healthName = platformHealthName("smoke.readiness");
@@ -36,13 +33,10 @@ async function main(): Promise<void> {
   });
   equal(notReady.status, "not-ready");
   equal(platformHealthHttpStatus(notReady.status), 503);
+  console.log("health.readiness.startupIncomplete.returnsNotReady passed.");
 }
 
-main()
-  .then(() => {
-    console.log("platform/health runtime test passed.");
-  })
-  .catch((error: unknown) => {
-    console.error(error);
-    process.exitCode = 1;
-  });
+void main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});
