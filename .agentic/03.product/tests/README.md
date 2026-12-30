@@ -99,18 +99,6 @@ records the exact source sections, retained legacy pointers and compatibility
 choices. The original layer files continue to own their other architecture
 rules; the extracted testing bodies live only here.
 
-The existing [taxonomy checker](../../../scripts/01.harness/check-rule-test-taxonomy.sh)
-reads its seven configured owners from the shared CI file. Its three product
-entries now point here. An explicit maintenance check is:
-
-```bash
-bash scripts/01.harness/check-rule-test-taxonomy.sh --self-test
-```
-
-This checks taxonomy structure, vocabulary, evidence wording and its rejection
-fixtures. It does not execute product tests or prove assertion quality. The
-checker remains dormant in ordinary verification, as recorded in the
-diagnostics closeout (removed; see Git history).
 That requirement extraction changed no npm command or runner. The subsequent
 layout migrations update test locations, compiler discovery, runner discovery
 and their existing command/reference consumers; command identities remain.

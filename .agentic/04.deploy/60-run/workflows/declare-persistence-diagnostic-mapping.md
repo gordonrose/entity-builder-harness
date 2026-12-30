@@ -47,8 +47,7 @@ retrieve a credential, read target state, or perform a live rehearsal.
 ## Required command
 
 ```bash
-bash scripts/01.harness/run-governed-script.sh --approved-action \
-  scripts/04.deploy/lifecycle/60-run/validate-persistence-diagnostic-mapping/script.sh \
+bash scripts/04.deploy/lifecycle/60-run/validate-persistence-diagnostic-mapping/script.sh \
   --scope-contract infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/00-declaration/declaration-contract.yml \
   --workload-binding infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/10-workload-binding/workload-binding.yml \
   --json

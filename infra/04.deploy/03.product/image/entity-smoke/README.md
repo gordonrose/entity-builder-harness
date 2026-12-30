@@ -36,8 +36,7 @@ Run from the repository root, after source preparation, required checks and a
 committed checkpoint:
 
 ```bash
-bash scripts/01.harness/run-governed-script.sh --approved-action \
-  scripts/04.deploy/lifecycle/40-package/build-entity-smoke-image/script.sh
+bash scripts/04.deploy/lifecycle/40-package/build-entity-smoke-image/script.sh
 ```
 
 The build command checks declarations and payload wiring before Docker. The

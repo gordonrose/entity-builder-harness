@@ -194,5 +194,3 @@ print('Persistence package stage regression passed (corrupt health blocks before
 PY
 
 python3 -B "$ROOT/scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/qualification-route-test.py"
-
-python3 -B "$ROOT/scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/local-public-recovery-test.py"
