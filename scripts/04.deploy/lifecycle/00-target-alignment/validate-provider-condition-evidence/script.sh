@@ -21,8 +21,8 @@ set -euo pipefail
 #   effects:
 #   - read-only
 #   used_by:
-#   - id: deploy.test.validate-provider-condition-evidence
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/validate-provider-condition-evidence/smoke-test.sh
+#   - id: deploy.command.provision-target-budget
+#     path: scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/foundation/provision-target-budget/script.py
 
 ROOT="$(git rev-parse --show-toplevel)"
 exec python3 "$ROOT/scripts/04.deploy/lifecycle/00-target-alignment/validate-provider-condition-evidence/script.py" "$@"

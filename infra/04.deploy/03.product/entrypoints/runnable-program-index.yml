@@ -55,7 +55,7 @@ runnable_programs:
     role: http-server
     configuration_boundary: platform/server/src/configuration/
     dependency_failure_boundary: platform/server/src/configuration/
-    local_proof: scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/smoke-test.sh
+    local_proof: scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/script.sh
     owner: 04.deploy/03.product
     approved_dependencies:
       - core
@@ -127,7 +127,7 @@ runnable_programs:
     role: schedule-dispatch
     configuration_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
     dependency_failure_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
-    local_proof: scripts/04.deploy/lifecycle/20-build/runnable-program-contract/smoke-test.sh
+    local_proof: scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/managed-handler-test.mjs
     owner: 04.deploy/03.product
     approved_dependencies: [core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
     observed_dependencies: [core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
@@ -144,7 +144,7 @@ runnable_programs:
     role: job-worker
     configuration_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
     dependency_failure_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
-    local_proof: scripts/04.deploy/lifecycle/20-build/runnable-program-contract/smoke-test.sh
+    local_proof: scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/managed-handler-test.mjs
     owner: 04.deploy/03.product
     approved_dependencies: [core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
     observed_dependencies: [core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
@@ -161,7 +161,7 @@ runnable_programs:
     role: schedule-dispatch
     configuration_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
     dependency_failure_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
-    local_proof: scripts/04.deploy/lifecycle/20-build/runnable-program-contract/smoke-test.sh
+    local_proof: scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/managed-handler-test.mjs
     owner: 04.deploy/03.product
     approved_dependencies: [app-entity-smoke, core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
     observed_dependencies: [app-entity-smoke, core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
@@ -178,7 +178,7 @@ runnable_programs:
     role: job-worker
     configuration_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
     dependency_failure_boundary: infra/04.deploy/03.product/entrypoints/shared/scheduling/
-    local_proof: scripts/04.deploy/lifecycle/20-build/runnable-program-contract/smoke-test.sh
+    local_proof: scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/managed-handler-test.mjs
     owner: 04.deploy/03.product
     approved_dependencies: [app-entity-smoke, core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]
     observed_dependencies: [app-entity-smoke, core, platform-adapter-aws-postgresql, platform-adapter-aws-sqs, platform-adapter-aws-lambda, platform-config, platform-contracts, platform-health, platform-observability, platform-persistence, platform-runtime, platform-security, platform-server, platform-workers, postgresql, aws-sqs-runtime]

@@ -20,7 +20,7 @@ used_by:
 Run this read-only command against a scope declaration contract:
 
 ```bash
-bash scripts/04.deploy/lifecycle/60-run/validate-health-failure-and-recovery-declaration/script.sh \
+python3 scripts/04.deploy/lifecycle/60-run/validate-health-failure-and-recovery-declaration/script.py \
   --scope-contract infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/00-declaration/declaration-contract.yml \
   --workload-binding infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/10-workload-binding/workload-binding.yml
 ```

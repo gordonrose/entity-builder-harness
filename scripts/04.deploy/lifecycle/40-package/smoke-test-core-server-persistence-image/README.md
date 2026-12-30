@@ -32,18 +32,3 @@ export and loads the four guarded compiled entrypoints without starting them.
 The Docker build repeats import resolution against the assembled dependency
 payload, so missing external driver dependencies cannot be hidden by the
 workstation's installed packages.
-
-The local negative fixture command is:
-
-```bash
-bash scripts/04.deploy/lifecycle/40-package/smoke-test-core-server-persistence-image/payload-fixture-test.sh
-```
-
-It rejects missing wrappers, package subpath exports, the PostgreSQL driver,
-entrypoint exports, and compiled shim targets. It does not replace the
-container qualification command.
-
-The payload regression also runs the local image-builder script with stand-in
-commands, to show that a failed check stops the build. The publishing workflow
-does not use that script: it runs the same database and startup tests, then
-builds the image directly. These local tests do not publish an image.

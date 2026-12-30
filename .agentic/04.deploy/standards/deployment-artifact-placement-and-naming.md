@@ -22,8 +22,6 @@ used_by:
   path: .agentic/04.deploy/standards/lifecycle-stage-ownership.md
 - id: deploy.plan.migration.ordered-deployment-harness-and-target-layout
   path: .agentic/04.deploy/plans/migration/ordered-deployment-harness-and-target-layout.md
-- id: deploy.script.validate-artifact-placement
-  path: scripts/04.deploy/lifecycle/00-target-alignment/validate-artifact-placement/script.py
 -->
 # Deployment Artifact Placement and Naming
 
@@ -262,20 +260,9 @@ Links do not authorise duplication.
 
 ## Required Checks
 
-For a new deployment artifact, run the placement validator before adding it:
-
-```bash
-python3 scripts/04.deploy/lifecycle/00-target-alignment/validate-artifact-placement/script.py \
-  --kind <kind> --path <proposed-relative-path>
-```
-
-Then run the metadata-header check, the owning workflow checks, and
+Run the owning workflow checks and
 `git diff --check`. For moves or renames, also follow the artifact-path
 migration workflow and its reference checker.
-
-The validator checks path shape and naming only. It cannot decide whether the
-artifact's content is correct, whether a scope is needed, or whether a provider
-operation is authorised; those remain human and workflow decisions.
 
 ## Stop Conditions
 

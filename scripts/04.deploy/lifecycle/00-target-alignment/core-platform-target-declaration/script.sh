@@ -23,8 +23,8 @@ set -euo pipefail
 #   - read-only
 #   argument_validation: {flag: --validate-arguments, effects: [read-only]}
 #   used_by:
-#   - id: deploy.test.core-platform-target-declaration
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/smoke-test.sh
+#   - id: deploy.command.core-platform-target-declaration.readme
+#     path: scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/README.md
 
 ROOT="$(git rev-parse --show-toplevel)"
 exec python3 "$ROOT/scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.py" "$@"

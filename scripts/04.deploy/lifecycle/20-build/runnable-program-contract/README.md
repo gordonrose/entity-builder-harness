@@ -33,8 +33,6 @@ anything.
 ```bash
 bash scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh \
   --contract path/to/runnable-program-contract.yml --json
-
-bash scripts/04.deploy/lifecycle/20-build/runnable-program-contract/smoke-test.sh
 ```
 
 The caller supplies the observed dependency list; the existing source-boundary

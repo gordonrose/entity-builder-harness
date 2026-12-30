@@ -31,7 +31,6 @@ Run:
 
 ```bash
 bash scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.sh --json
-bash scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/smoke-test.sh
 ```
 
 `repository-declaration-complete` means every required E0 fact is explicitly

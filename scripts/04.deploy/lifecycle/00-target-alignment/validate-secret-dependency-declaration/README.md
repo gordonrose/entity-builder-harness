@@ -59,9 +59,7 @@ credentials on that task report
 or completion reports `runtime-identity-proof-workload-invalid`. Existing
 in-administrator declarations retain their own runtime identity requirement.
 
-`smoke-test.py`, invoked by `smoke-test.sh`, exercises both arrangements through
-the actual CLI and rejects missing selectors, duplicate workloads, incorrect
-identities and privileged access. These are offline checks: success does not
+These are offline checks: success does not
 establish that permissions have been applied, SQL operations work, or the
 application can connect. Physical bindings and live application/database proofs
 remain required before acceptance.

@@ -13,8 +13,8 @@ set -euo pipefail
 #   portability: { class: internal, targets: [] }
 #   effects: [read-only]
 #   used_by:
-#   - id: deploy.test.kanbien-core-platform.core-server-package-custody
-#     path: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-package-custody/smoke-test.sh
+#   - id: github.workflow.publish-kanbien-core-platform-core-server
+#     path: .github/workflows/publish-kanbien-core-platform-core-server.yml
 #   created_on: "2026-10-20"
 #   updated_on: "2026-10-21"
 ROOT="$(git rev-parse --show-toplevel)"

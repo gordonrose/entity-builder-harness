@@ -13,8 +13,8 @@
 //   portability: {class: source-only, targets: []}
 //   effects: [read-only, writes-files]
 //   used_by:
-//   - id: deploy.test.runtime-dependency-preparation
-//     path: scripts/04.deploy/lifecycle/40-package/prepare-runtime-dependencies/prepare-test.mjs
+//   - id: deploy.test.managed-handler-payload
+//     path: scripts/04.deploy/lifecycle/40-package/prepare-runtime-payload/managed-handler-test.mjs
 
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";

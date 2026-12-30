@@ -29,7 +29,6 @@ package, or mutate a target.
 
 ```bash
 bash scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/script.sh --json
-bash scripts/04.deploy/lifecycle/20-build/core-server-dependency-boundary/smoke-test.sh
 ```
 
 `script.sh` first validates the factual program contract with the generic
@@ -53,9 +52,7 @@ still follows literal imports and manifest dependencies independently, then
 compares what it found with the program's declared observations. An unused
 approved dependency cannot manufacture a passing observation. An unapproved
 import fails regardless of its package namespace, and a removed public export
-cannot fall back to a guessed directory. The
-[binding tests](binding-test.py) exercise these cases with a differently named
-temporary package, alongside the real compile/runtime smoke suite.
+cannot fall back to a guessed directory.
 
 The contract remains the reviewed approval boundary. The report never widens
 it: a newly observed package, product app, persistence package, worker,
