@@ -78,8 +78,7 @@ a provider permission.
 ## Required Command
 
 ```bash
-bash scripts/01.harness/run-governed-script.sh --approved-action \
-  scripts/04.deploy/lifecycle/00-target-alignment/validate-secret-dependency-declaration/script.sh \
+bash scripts/04.deploy/lifecycle/00-target-alignment/validate-secret-dependency-declaration/script.sh \
   --scope-contract infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/00-declaration/declaration-contract.yml \
   --json
 ```
