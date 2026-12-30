@@ -146,7 +146,7 @@ Evidence:
 - Current baseline release reference (removed; see Git history).
 - [Fixed workload selection in preparation](../../../scripts/04.deploy/lifecycle/50-deploy/targets/kanbien-core-platform/core-server-persistence/prepare-candidate/script.py),
   especially `STACK`, `REPOSITORY`, `EXPECTED` and scope-specific contract paths.
-- [Feature plan](../../../.agentic/04.deploy/plans/implementation/entity-smoke-core-platform.md),
+- Feature plan (removed; see Git history),
   especially Authority and boundaries, Implementation and consumer inventory,
   and Required feature proof.
 

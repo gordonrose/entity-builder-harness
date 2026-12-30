@@ -47,7 +47,7 @@ role, or replace target-specific deployment authority.
 
 ## PostgreSQL relational-reference migration
 
-For Kanbien/staging PostgreSQL Stage 6 only, the [bounded applicability clause](../../../.agentic/aws/standards/operational-realization-applicability.md#bounded-postgresql-stage-6-applicability)
+For Kanbien/staging PostgreSQL Stage 6 only, the bounded applicability clause (removed; see Git history)
 is effective only after explicit adoption and approval of its concrete
 execution plan. Until then the current requirements remain effective.
 Once effective, that route replaces the mandatory Stage 4 migration below

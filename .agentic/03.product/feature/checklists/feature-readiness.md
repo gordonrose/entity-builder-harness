@@ -44,6 +44,6 @@ used_by:
 - [ ] Focused feature and composition checks cover accepted and rejected paths.
 - [ ] Check-selector output for changed paths is recorded.
 - [ ] Package, target, and live-AWS claims name their declaration and proof receipts; absent stages are reported as absent.
-- [ ] Applicable proof distinguishes capability qualification from workload delivery under the [realization standard](../../../04.deploy/standards/operational-realization-gate.md#proof-applicability-by-change); retained proof is input-matched, and unimplemented selective reuse remains a gap.
+- [ ] Applicable proof distinguishes capability qualification from workload delivery; retained proof is input-matched, and unimplemented selective reuse remains a gap.
 - [ ] Any delivery-time claim follows [budget accounting](../../../shared/testing/standards/test-execution.md#delivery-budget-accounting); absent end-to-end timing is reported as not established, not a pass.
-- [ ] Cloud mutation occurred only under the owning 04.deploy/AWS workflow and explicit authority.
+- [ ] Cloud mutation occurred only with explicit approval.

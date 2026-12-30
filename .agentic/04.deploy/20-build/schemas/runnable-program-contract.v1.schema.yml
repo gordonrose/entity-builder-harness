@@ -25,7 +25,6 @@
 #     path: scripts/04.deploy/lifecycle/20-build/runnable-program-contract/script.sh
 schema: deploy/runnable-program-contract-schema/v1
 contract_schema: deploy/runnable-program-contract/v1
-companion_guide: .agentic/04.deploy/20-build/schemas/runnable-program-contract.v1.guide.md
 required_top_level:
   - schema
   - id

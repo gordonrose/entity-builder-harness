@@ -45,10 +45,7 @@ homes.
 An Entity Smoke source change begins at
 [its local composition checks](lifecycle/20-build/entity-smoke-composition/).
 
-Use the current paths linked here. The
-[lifecycle placement standard](../../.agentic/04.deploy/standards/lifecycle-stage-ownership.md)
-and current simplification plan (removed; see Git history)
-own new work and migration.
+Use the current paths linked here.
 
 ### Existing active command notes
 

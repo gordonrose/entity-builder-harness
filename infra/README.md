@@ -29,7 +29,7 @@ deployment workflow templates.
 
 This directory is not the deploy corpus. Human-readable deployment knowledge
 belongs in `docs/04.deploy/`; executable checks belong in `scripts/04.deploy/`;
-AWS operating workflows belong in `.agentic/aws/`.
+AWS change rules belong in `.agentic/aws/`.
 
 Use `infra/**` for concrete deployable definitions such as:
 

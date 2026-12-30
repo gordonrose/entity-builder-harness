@@ -318,9 +318,7 @@ work in a backlog does not satisfy this completion requirement.
 
 ## Authoritative specialization
 
-This standard owns cross-layer completion principles only. Deployment
-[realization proof](../../04.deploy/standards/operational-realization-gate.md)
-owns deployment proof levels, gates and evidence semantics. Product owners own
+This standard owns cross-layer completion principles only. Product owners own
 runtime contracts. Provider owners own concrete inspection, mutation,
 permission, reconciliation and recovery procedures. Their workflows reference
 these owners rather than copy or redefine them. Session lifecycle, goal

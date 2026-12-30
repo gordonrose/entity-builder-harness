@@ -25,7 +25,6 @@ field_guide:
     what: Generated persistence capability definitions.
     does: Supplies phase, code-status and classification values to compatible Python readers.
     validation: Runtime source owns values; generated snapshots must be current and committed identities remain readable.
-companion_guide: .agentic/04.deploy/schemas/deployment-operation-diagnostic.v1.guide.md
 required_fields:
   - schema
   - target

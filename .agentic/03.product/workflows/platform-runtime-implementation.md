@@ -188,8 +188,7 @@ Minimum expected checks by surface:
 - Deployment-facing target profiles/manifests/config: schema or static
   validation, target profile validation, and local runtime smoke that consumes
   the metadata. A new or changed runnable scope must also update and validate
-  its embedded health, failure, and recovery declaration under
-  `.agentic/04.deploy/60-run/`.
+  its embedded health, failure, and recovery declaration.
 
 If the required check does not exist yet, add the smallest governed check or
 record an explicit gap before treating the slice as complete.

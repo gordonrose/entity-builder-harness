@@ -53,7 +53,6 @@ related_rulesets:
   - docs/04.deploy/rules/03.product/platform-shell-runtime-family.yml
   - docs/04.deploy/rules/02.rag-rulebook/deployment-readiness-checks.yml
   - docs/03.product/rules/core/layers/packages-core.yml
-  - .agentic/aws/workflows/plan-aws-change.md
   - .agentic/aws/workflows/execute-approved-aws-change.md
 
 applies_to:

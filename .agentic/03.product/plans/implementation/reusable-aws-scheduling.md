@@ -218,7 +218,7 @@ the two approved scopes, accepted backup retention or numerical spending limits.
 #### Six review decisions
 
 1. **Cleanup authority must become nonfinancial, not disappear.** The current
-   [recovery rule](../../../aws/standards/operational-realization-applicability.md#scheduler-proof-only-recovery-resources)
+   recovery rule (removed; see Git history)
    explicitly requires an original scheduling cost reservation. Proposed
    replacement: the existing approved concrete cleanup plan must bind the exact
    native creation operation ID/request digest, authorized proof interval and
@@ -556,7 +556,7 @@ configured reservations (one dispatcher plus two workers per scope, six total)
 cannot fit. The user subsequently approved proceeding with the quota request:
 1,000 Lambda concurrent executions in account `337159794548`, `eu-west-1`,
 quota `L-B99A9384`, using profile `kanbien-dev`. The existing
-[AWS execution workflow](../../../aws/workflows/execute-approved-aws-change.md#bounded-operator-quota-request)
+AWS execution workflow (removed; see Git history)
 now owns the bounded operator submission, original-intent retention and effective
 capacity readback. The single request was submitted successfully on 2026-11-28:
 `0d3c0b9f5a274cf3ab9e48b8fe347c4felyfOLFC`, desired value 1,000, observed

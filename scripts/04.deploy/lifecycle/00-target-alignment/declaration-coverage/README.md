@@ -33,7 +33,7 @@ expectations, proof lists, valid explicit non-applicability and existing
 program/workload execution sources. It emits `covered` or `gap`. It does not
 look up or run the named proofs, so `covered` does not mean any test passed.
 
-The [schema and guide](../../../../../.agentic/04.deploy/schemas/change-impact.v1.guide.md)
-bridge the existing Declaration Coverage Standard to target scope declarations.
+The [schema](../../../../../.agentic/04.deploy/schemas/change-impact.v1.schema.yml)
+describes the fields.
 Existing generic health/secret/persistence validators own scope semantics.
 No provider calls, secret reads or target mutations occur here.
