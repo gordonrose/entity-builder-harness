@@ -17,8 +17,8 @@ portability:
   class: internal
   targets: []
 used_by:
-- id: infra.04-deploy.03-product.targets.kanbien-core-platform.scope.bootstrap-runtime.contract
-  path: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/bootstrap-runtime/00-declaration/declaration-contract.yml
+- id: infra.04-deploy.03-product.targets.kanbien-core-platform.scope-lifecycle-inventory
+  path: infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/scope-index.yml
 -->
 # Target Scopes
 
@@ -26,6 +26,4 @@ A scope groups one deployable workload with the configuration names,
 permissions, dependencies, verification operation, recovery evidence, and
 exclusions that belong to it. Foundation facilities remain outside the scope.
 
-The only current scope is `bootstrap-runtime`. It proves the smallest private
-server release and explicitly excludes persistence, application identity,
-queues, product capabilities, public ingress, and full observability delivery.
+The current scopes are `core-server-persistence` and `entity-smoke`.

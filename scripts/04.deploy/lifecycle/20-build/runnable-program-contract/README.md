@@ -52,7 +52,7 @@ compiler and independent import observers:
 
 ```bash
 node scripts/04.deploy/lifecycle/20-build/runnable-program-contract/build-inputs.mjs \
-  --program kanbien-core-server
+  --program kanbien-core-server-persistence
 ```
 
 This returns repository-relative compiler/export mappings and the approved

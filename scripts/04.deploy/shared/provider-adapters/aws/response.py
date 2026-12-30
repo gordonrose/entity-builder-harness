@@ -14,8 +14,8 @@
 #   portability: { class: reusable, targets: [entity-builder] }
 #   effects: [read-only]
 #   used_by:
-#   - id: deploy.library.aws.cli-invocation
-#     path: scripts/04.deploy/shared/provider-adapters/aws/cli.py
+#   - id: deploy.library.aws.ecr-scan
+#     path: scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py
 """AWS response semantics only; no credentials, requests, retries or persistence."""
 import re
 

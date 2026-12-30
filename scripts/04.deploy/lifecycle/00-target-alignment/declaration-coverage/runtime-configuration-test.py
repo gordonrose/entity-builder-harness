@@ -115,7 +115,7 @@ class PreparationInputTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         paths = {self.owner_path,
                  'scripts/04.deploy/lifecycle/00-target-alignment/declaration-coverage/script.py',
-                 *('scripts/04.deploy/shared/provider-adapters/aws/' + name for name in ('cloudformation-template.py', 'cli.py', 'response.py', 'ecr-scan.py', 'foundation-checks.py', 'change_sets.py'))}
+                 *('scripts/04.deploy/shared/provider-adapters/aws/' + name for name in ('cloudformation-template.py', 'response.py', 'ecr-scan.py', 'foundation-checks.py'))}
         for scope in self.scopes:
             paths.update(self.owner.load(ROOT, self.target, scope)['references'])
         for name in paths:

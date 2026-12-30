@@ -39,16 +39,6 @@ retrieve a credential, read target state, or perform a live rehearsal.
 4. Declare whether each persistence workload performs writes. For migrations,
    map timeout and uncertain completion to release block plus
    fresh state observation. Do not allow automatic replay.
-5. Run the diagnostic-mapping validator and active-scope inventory. Treat a
-   failure as a declaration-coverage gap. Before acceptance, separately prove
+5. Review the mapping against the schema. Treat a mismatch as a declaration-coverage gap. Before acceptance, separately prove
    the actual adapter mapping, target implementation, and applicable live
    failure behaviour.
-
-## Required command
-
-```bash
-bash scripts/04.deploy/lifecycle/60-run/validate-persistence-diagnostic-mapping/script.sh \
-  --scope-contract infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/00-declaration/declaration-contract.yml \
-  --workload-binding infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/10-workload-binding/workload-binding.yml \
-  --json
-```

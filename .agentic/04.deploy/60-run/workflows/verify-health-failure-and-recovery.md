@@ -19,9 +19,8 @@ used_by: []
 
 Use when a scope becomes runnable, changes its liveness/readiness/dependency
 behaviour, or is about to accept or restore a release. Follow
-`require-health-failure-and-recovery-declaration.md` and validate the scope
-contract with `validate-health-failure-and-recovery-declaration` before calling
-provider or target commands.
+`require-health-failure-and-recovery-declaration.md` and review the scope
+contract against its schema before calling provider or target commands.
 
 ## Required sequence
 

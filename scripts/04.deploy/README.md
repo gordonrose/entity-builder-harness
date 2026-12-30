@@ -18,9 +18,7 @@ portability:
   - llm-workbench
   - entity-builder
   - design-system-builder
-used_by:
-- id: deploy.script.validate-container-boundaries
-  path: scripts/04.deploy/validate-container-boundaries/script.sh
+used_by: []
 -->
 # Deploy Scripts
 
@@ -42,7 +40,7 @@ homes.
 | Deploy Entity Smoke to AWS | [deploy-entity-smoke.sh](deploy-entity-smoke.sh) | Shows the AWS changes, asks for a yes, deploys the image and checks it. `--go-back` returns to an earlier image. |
 | Deploy the core server to AWS | [deploy-core-server.sh](deploy-core-server.sh) | Works the same way, and stops if AWS would remove or replace the database or its passwords. |
 | Prove the database can be restored | [test-entity-smoke-restore.sh](test-entity-smoke-restore.sh) | Restores a snapshot into a temporary database, reads a test record and removes what it made. |
-| Change the shared AWS foundation | [50-deploy core target](lifecycle/50-deploy/targets/kanbien-core-platform/) | Foundation budget and access changes. |
+| Change the shared AWS foundation | [50-deploy core target](lifecycle/50-deploy/targets/kanbien-core-platform/) | Foundation budget changes. |
 
 An Entity Smoke source change begins at
 [its local composition checks](lifecycle/20-build/entity-smoke-composition/).
@@ -58,18 +56,6 @@ own new work and migration.
   fixtures use independent copied payloads; fast isolation tests cover ordering,
   repetition and failure cleanup without repeating unrelated TLS proofs.
 
-- `lifecycle/00-target-alignment/core-platform-target-declaration/`:
-  report-only static coverage check for the planned `kanbien-core-platform`
-  target. It proves repository-declaration completeness only and rejects a
-  missing, replaced, unowned, or falsely live-ready E0 fact; it does not read
-  AWS, GitHub, Docker, credentials, or secrets.
-
-- `lifecycle/20-build/core-server-dependency-boundary/`: local-only report of
-  the declared Kanbien core-server compile graph, derived from TypeScript
-  imports, workspace manifests, lockfile records, and temporary build output;
-  it rejects product, persistence, worker, relay, PostgreSQL, staging-server,
-  and AWS-adapter dependencies before packaging.
-
 - `lifecycle/20-build/platform-server-runtime/`: compiles and tests the full
   product server (`kanbien-platform-server.main.ts`) with its worker, relay and
   database programs. Run it with `npm run platform:server:image-runtime-check`
@@ -79,22 +65,9 @@ own new work and migration.
   provider-neutral runnable-program, image-command, dependency-boundary, and
   safe-evidence declaration before package construction.
 
-- `lifecycle/40-package/build-core-server-image/`: reuses the declared
-  core-server program proof, inspects the compiled payload, then builds a
-  local-only dedicated candidate image when Docker is available.
-
-- `lifecycle/40-package/smoke-test-core-server-image/`: proves a forbidden
-  payload injection fails closed and, with Docker available, checks the local
-  core-server image's liveness, readiness, and safe release-verification
-  response.
-
 ## Shared controls and helpers
 
 These are used by core-platform work.
-
-- `validate-container-boundaries/`: read-only Dockerfile and container image
-  placement validation so deployable images stay under governed `infra/**`
-  image directories.
 
 - [shared/](shared/) owns common provider/diagnostic/PostgreSQL/package helpers.
   The [source audit](../helpers/audit.md) identifies real consumers and mixed

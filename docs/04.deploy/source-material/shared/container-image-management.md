@@ -22,8 +22,6 @@ portability:
 used_by:
 - id: deploy.rules.shared.container-image-management
   path: docs/04.deploy/rules/shared/container-image-management.yml
-- id: deploy.script.validate-container-boundaries
-  path: scripts/04.deploy/validate-container-boundaries/script.sh
 -->
 # Container Image Management Source Material
 

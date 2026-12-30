@@ -27,7 +27,7 @@ fits the controlled delivery model. The executable definition is the fixed
 workflow in `.github/workflows/`; this record does not duplicate its steps or
 create deployment authority.
 
-`core-server-package-custody`, `core-server-persistence-package-custody`, and
+`core-server-persistence-package-custody` and
 `core-server-persistence-observability-collector-package-custody` are manual-dispatch only, require
 the protected `kanbien-core-platform` GitHub Environment, accept only `main`,
 and may qualify, scan, attest, publish one immutable image, and retain a safe

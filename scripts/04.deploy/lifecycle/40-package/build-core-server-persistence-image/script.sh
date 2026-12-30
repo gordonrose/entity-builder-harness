@@ -24,7 +24,7 @@ source "$ROOT/scripts/04.deploy/lifecycle/40-package/build-candidate-image/opera
 TAG="entity-builder-harness/04.deploy/kanbien-core-server-persistence:local"
 if [[ $# -eq 2 && "$1" == "--tag" && -n "$2" ]]; then TAG="$2"; elif [[ $# -ne 0 ]]; then printf '%s\n' 'Usage: script.sh [--tag <tag>]' >&2; exit 2; fi
 persistence_source="$(git rev-parse HEAD)"
-candidate_image_prechecks infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/declaration-contract.yml infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes PERSISTENCE_IMAGE_PROGRAM_CONTRACT_FAILED 'Runnable program validation failed.' 'Inspect the runnable program contract fixture.'
+candidate_image_prechecks infra/04.deploy/03.product/targets/kanbien-core-platform/20-scopes/core-server-persistence/00-declaration/declaration-contract.yml PERSISTENCE_IMAGE_PROGRAM_CONTRACT_FAILED 'Runnable program validation failed.' 'Inspect the runnable program contract fixture.'
 bash scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/postgresql-diagnostics-check.sh
 bash scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/postgresql-integration-check.sh
 bash scripts/04.deploy/lifecycle/20-build/core-server-persistence-composition/smoke-test.sh

@@ -14,8 +14,8 @@
 #   purpose: Check the closed readiness-observation event, bounded metric catalogue, collector dependency, and two alarm policies before a target mutation.
 #   portability: { class: internal, targets: [] }
 #   used_by:
-#   - id: deploy.command.core-platform-target-declaration
-#     path: scripts/04.deploy/lifecycle/00-target-alignment/core-platform-target-declaration/script.sh
+#   - id: github.workflow.publish-kanbien-core-platform-observability-collector
+#     path: .github/workflows/publish-kanbien-core-platform-observability-collector.yml
 #   effects: [read-only]
 from __future__ import annotations
 

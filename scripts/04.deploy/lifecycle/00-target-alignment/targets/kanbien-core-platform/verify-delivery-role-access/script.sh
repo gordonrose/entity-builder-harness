@@ -20,8 +20,8 @@ set -euo pipefail
 #   effects:
 #   - network
 #   used_by:
-#   - id: github.workflow.publish-kanbien-core-platform-core-server
-#     path: .github/workflows/publish-kanbien-core-platform-core-server.yml
+#   - id: github.workflow.publish-kanbien-core-platform-observability-collector
+#     path: .github/workflows/publish-kanbien-core-platform-observability-collector.yml
 
 [ "$#" -eq 0 ] || { printf '%s\n' 'DIAGNOSTIC_CODE=DELIVERY_ACCESS_ARGUMENTS_INVALID' >&2; exit 2; }
 ROOT="$(git rev-parse --show-toplevel)"

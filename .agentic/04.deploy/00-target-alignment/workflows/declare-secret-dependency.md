@@ -68,17 +68,9 @@ a provider permission.
    require a healthy server restart. Existing sessions and urgent revocation
    have separate controls. A successful IAM login is not proof of renewal,
    revocation, or incident remediation.
-5. Run the secret-dependency validator and the active-scope inventory. Treat
-   any failure as a declaration-coverage gap.
+5. Review the declaration against the schema. Treat any mismatch as a
+   declaration-coverage gap.
 6. Before a provider mutation, use target alignment to prove the declared
    reference and authorised access safely. Before acceptance, perform the
    provider-specific permitted/prohibited operation and session-termination
    evidence required by the selected dependency. Do not read or record values.
-
-## Required Command
-
-```bash
-bash scripts/04.deploy/lifecycle/00-target-alignment/validate-secret-dependency-declaration/script.sh \
-  --scope-contract infra/04.deploy/03.product/targets/<target>/20-scopes/<scope>/00-declaration/declaration-contract.yml \
-  --json
-```

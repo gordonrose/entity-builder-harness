@@ -11,9 +11,7 @@
 #   kind: scope-index
 #   purpose: Inventory new-framework scope lifecycle and exclusive active workload ownership for health, failure, and recovery validation.
 #   portability: { class: internal, targets: [] }
-#   used_by:
-#   - id: deploy.command.validate-active-workload-health-recovery
-#     path: scripts/04.deploy/lifecycle/60-run/validate-active-workload-health-recovery/script.sh
+#   used_by: []
 schema: deploy/scope-lifecycle-inventory/v1
 target: kanbien-core-platform
 scopes:
@@ -28,17 +26,8 @@ scopes:
   - entity-smoke-verifier-task
   - entity-smoke-database-proof-task
   - entity-smoke-restore-reader-task
-- id: bootstrap-runtime
-  lifecycle: accepted-historical
-  successor: core-server-persistence
-  declaration: bootstrap-runtime/00-declaration/declaration-contract.yml
-  workload_binding: bootstrap-runtime/10-workload-binding/workload-binding.yml
-  workload_ownership:
-  - core-server-service
-  - private-release-verifier-task
 - id: core-server-persistence
   lifecycle: active
-  predecessor: bootstrap-runtime
   declaration: core-server-persistence/00-declaration/declaration-contract.yml
   workload_binding: core-server-persistence/10-workload-binding/workload-binding.yml
   workload_ownership:

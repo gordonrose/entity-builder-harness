@@ -53,7 +53,6 @@ export async function verifyTargetProcessDiagnostics(runtimeRoot) {
   const cases = [
     ["kanbien-platform-server", "runKanbienPlatformServerMain", "kanbien-platform.server.start_failed", "PLATFORM_SERVER_START_FAILED", {}],
     ["kanbien-platform-worker", "runKanbienPlatformWorkerMain", "kanbien-platform.worker.start_failed", "PLATFORM_WORKER_NOT_READY", { PLATFORM_WORKER_QUEUE_PROVIDER: "sqs", PLATFORM_WORKER_SQS_QUEUE_URL: "https://queue.invalid/fixture", PLATFORM_WORKER_SQS_REGION: "fixture", PLATFORM_WORKER_SQS_WAIT_TIME_SECONDS: "0", PLATFORM_WORKER_SQS_VISIBILITY_TIMEOUT_SECONDS: "120", PLATFORM_WORKER_POLL_FAILURE_BACKOFF_MS: "1" }],
-    ["kanbien-core-server", "runKanbienCoreServerMain", "kanbien-core-server.start_failed", "PLATFORM_SERVER_START_FAILED", {}],
   ];
   try {
     for (const [file, method, summary, code, values] of cases) {
@@ -68,7 +67,7 @@ export async function verifyTargetProcessDiagnostics(runtimeRoot) {
         assert.deepEqual(observed.filter((value) => value.code === selectedState.code), [selectedState], "selected upstream evidence is delivered once by the inner producer");
         assert.equal(observed.filter((value) => value.code === (file.includes("worker") ? "platform-worker.delivery-failed" : "platform-server.operation-failed")).length, 0, "retaining already-delivered upstream evidence does not manufacture another failure record");
         assert.deepEqual(sink.output.find((value) => value.message === summary)?.error, { code, message: file.includes("worker") ? "Platform worker lifecycle failed to start." : "Platform server lifecycle failed to start." });
-        assert.equal(shutdowns - beforeShutdowns, file === "kanbien-core-server" ? 0 : 1, "target cleanup remains once, after failed startup");
+        assert.equal(shutdowns - beforeShutdowns, 1, "target cleanup remains once, after failed startup");
         assert(!JSON.stringify(sink.output).includes(canary));
       } finally { sink.restore(); }
     }

@@ -11,9 +11,7 @@
 #   kind: schema
 #   purpose: Describe the provider-neutral health, safe-failure, recovery, and proof declaration embedded in a scope contract.
 #   portability: { class: reusable, targets: [entity-builder] }
-#   used_by:
-#   - id: deploy.command.validate-health-failure-and-recovery-declaration
-#     path: scripts/04.deploy/lifecycle/60-run/validate-health-failure-and-recovery-declaration/script.py
+#   used_by: []
 schema: deploy/health-failure-and-recovery-declaration-schema/v1
 embedded_in: deploy/target-scope-contract/v1#health_recovery
 required_fields:

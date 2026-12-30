@@ -76,8 +76,7 @@ authorize changing an account-wide quota.
    request or failed observation requires a decision before submission.
 2. Before the one submission, retain the exact approved request, account,
    region, source revision and approval reference in the worktree's private
-   Git directory using the existing
-   [exclusive evidence writer](../../../scripts/04.deploy/shared/provider-adapters/aws/resource_reservation.py).
+   Git directory, in a new file.
    An existing intent selects observation only. Never overwrite or delete it
    to obtain another attempt. Retain the actual request ID/status separately.
 3. Invoke `service-quotas request-service-quota-increase` once with those exact

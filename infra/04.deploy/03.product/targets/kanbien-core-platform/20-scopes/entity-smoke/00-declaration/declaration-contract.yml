@@ -1033,7 +1033,6 @@ change_impact:
     - "scripts/04.deploy/shared/provider-adapters/aws/ecr-scan.py"
     - "scripts/04.deploy/shared/postgresql-version.py"
     - "scripts/04.deploy/shared/provider-adapters/aws/foundation-checks.py"
-    - "scripts/04.deploy/shared/provider-adapters/aws/change_sets.py"
     - "infra/04.deploy/03.product/targets/kanbien-core-platform/00-target/target-profile.yml"
     - "infra/04.deploy/03.product/targets/kanbien-core-platform/40-package-custody/github-actions/pipeline-index.yml"
     - "infra/04.deploy/03.product/targets/kanbien-core-platform/30-provider-realization/aws/cloudformation/foundation.yml"
