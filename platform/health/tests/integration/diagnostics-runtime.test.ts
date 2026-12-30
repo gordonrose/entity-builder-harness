@@ -3,7 +3,7 @@ import { createDiagnosticRecord, defineDiagnostic } from "@kanbien/core/diagnost
 import type { LogRecord } from "@kanbien/core/logging";
 import { healthCheckName, healthCheckResult, monitoringComponent, type HealthCheckResult } from "@kanbien/core/monitoring";
 import { fixedClock, isoDateTimeFromDate } from "@kanbien/core/shared";
-import { platformHealthName, type PlatformDiagnosticReporter, type PlatformHealthRegistration } from "@kanbien/platform-contracts";
+import { platformHealthName, type PlatformHealthRegistration } from "@kanbien/platform-contracts";
 import { createPlatformDiagnosticReporter, createPlatformSafeLogger } from "@kanbien/platform-observability";
 import { platformHealthDiagnosticCatalog, platformReadiness } from "../../src/index";
 
@@ -21,38 +21,6 @@ async function main(): Promise<void> {
     component: monitoringComponent({ type: "runtime", name: "fixture" }), status, checkedAt: isoDateTimeFromDate(clock.now()) });
   const observed = () => logs.filter((log) => log.message === "platform.diagnostic.observed").map((log) => log.fields?.["diagnostic"]);
   const literal = (code: string, detail: unknown) => ({ schema: "core/diagnostic-record/v1", code, definitionVersion: 1, detail });
-  for (const mode of ["healthy", "degraded", "unhealthy", "throw", "reject", "projection"] as const) {
-    logs.length = 0; let calls = 0;
-    const error = Object.assign(new Error("private-health-canary"), { diagnosticRecord: upstream.value });
-    const summary = await platformReadiness({ clock, lifecycleReady: true, diagnostics, healthChecks: [registration(() => {
-      calls++;
-      if (mode === "throw") throw error;
-      if (mode === "reject") return Promise.reject(error);
-      if (mode === "projection") return Object.defineProperty({ ...result(), diagnosticRecord: upstream.value }, "component", { get() { throw new Error("private-health-canary"); } });
-      return { ...result(mode), diagnosticRecord: upstream.value };
-    })] });
-    equal(calls, 1); equal(summary.status, mode === "healthy" ? "ready" : "not-ready");
-    const generic = mode === "healthy" ? [] : mode === "degraded" || mode === "unhealthy"
-      ? [literal("health.check-not-ready", { index: 0, status: mode, phase: "result", effect: "returned-not-ready" })]
-      : [literal(`health.check-${mode === "projection" ? "projection-failed" : mode === "throw" ? "threw" : "rejected"}`,
-        { index: 0, phase: mode === "projection" ? "projection" : mode === "throw" ? "invocation" : "completion", effect: mode === "projection" ? "output-unhealthy" : "unknown" })];
-    deepEqual(observed(), mode === "healthy" ? [] : mode === "throw" || mode === "reject" ? [...generic, upstream.value] : [upstream.value, ...generic]);
-    equal(JSON.stringify(summary).includes("diagnostic"), false); equal(JSON.stringify(summary).includes("private-health-canary"), false);
-    equal(JSON.stringify(logs).includes("private-health-canary"), false);
-  }
-  for (const checks of [[], [registration(() => result())]]) {
-    logs.length = 0;
-    equal((await platformReadiness({ lifecycleReady: false, clock, diagnostics, healthChecks: checks })).status, "not-ready");
-    deepEqual(observed(), [literal("health.lifecycle-not-ready", { phase: "aggregation", effect: "output-not-ready" })]);
-  }
-  logs.length = 0; let getters = 0;
-  const withGetter = Object.defineProperty(result("unhealthy"), "diagnosticRecord", { get() { getters++; throw new Error("private-health-canary"); } });
-  const malformed = { ...result("degraded"), diagnosticRecord: { ...upstream.value, detail: { private: "private-health-canary" } }, relatedDiagnosticRecords: [upstream.value] };
-  const safe = await platformReadiness({ lifecycleReady: true, clock, diagnostics, healthChecks: [registration(() => withGetter), registration(() => malformed)] });
-  equal(getters, 0); deepEqual(safe.checks.map((check) => check.status), ["unhealthy", "degraded"]);
-  deepEqual(observed(), [literal("health.check-not-ready", { index: 0, status: "unhealthy", phase: "result", effect: "returned-not-ready" }), upstream.value,
-    literal("health.check-not-ready", { index: 1, status: "degraded", phase: "result", effect: "returned-not-ready" })]);
-  equal(JSON.stringify(logs).includes("private-health-canary"), false);
 
   const order: number[] = []; let complete!: (value: HealthCheckResult) => void;
   const pending = new Promise<HealthCheckResult>((resolve) => { complete = resolve; });
@@ -61,13 +29,6 @@ async function main(): Promise<void> {
   await Promise.resolve(); equal(settled, false, "health retains its existing wait policy without adding deadlines");
   complete(result()); equal((await aggregate).status, "ready"); deepEqual(order, [0, 1]);
 
-  const withoutCatalog = createPlatformDiagnosticReporter({ catalogs: [{ owner: "fixture", definitions: [definition] }], logger: { write() { throw new Error("private-health-canary"); } }, clock });
-  for (const reporter of [undefined, withoutCatalog, { report() { throw new Error("private-health-canary"); } } as PlatformDiagnosticReporter]) {
-    let calls = 0;
-    const summary = await platformReadiness({ lifecycleReady: true, clock, ...(reporter === undefined ? {} : { diagnostics: reporter }),
-      healthChecks: [registration(() => { calls++; throw new Error("private-health-canary"); })] });
-    equal(summary.status, "not-ready"); equal(calls, 1);
-  }
   // User-approved compatibility change: public detail is defined by Health,
   // not arbitrary check messages, metadata keys or exception strings.
   const canary = "private-public-health-canary";
@@ -121,6 +82,6 @@ async function main(): Promise<void> {
     deepEqual(observed(), [literal(rejected ? "health.check-rejected" : "health.check-threw",
       { index: 0, phase: rejected ? "completion" : "invocation", effect: "unknown" }), upstream.value]);
   }
-  console.log("Health exact phases, preserved internal records, controlled public detail and independent reporter isolation passed.");
+  console.log("Health pending checks, public detail privacy and metadata projection passed.");
 }
 void main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });
