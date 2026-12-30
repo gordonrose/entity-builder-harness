@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 3
 #   status: active
 #   created_on: "2026-06-20"
-#   updated_on: "2026-11-26"
+#   updated_on: "2026-12-30"
 #   layer: 01.harness
 #   domain: migration
 #   disciplines:
@@ -90,7 +90,7 @@ bucket_for_path() {
     .agentic/*)
       printf '%s\n' "workflow"
       ;;
-    docs/00.chat/*|scripts/00.chat/bootstrap/*|scripts/00.chat/upstream/*)
+    docs/00.chat/*)
       printf '%s\n' "bootstrap"
       ;;
     scripts/*)

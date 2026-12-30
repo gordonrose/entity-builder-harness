@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 2
 #   status: active
 #   created_on: "2026-06-17"
-#   updated_on: "2026-11-05"
+#   updated_on: "2026-12-30"
 #   layer: 00.chat
 #   domain: migration
 #   disciplines:
@@ -35,8 +35,6 @@ required_paths=(
   ".agentic/00.chat/workflows/chat-promote-to-main.md"
   ".agentic/00.chat/workflows/chat-cleanup.md"
   ".agentic/00.chat/workflows/chat-reporting.md"
-  ".agentic/00.chat/workflows/chat-upstream-reusable-lesson.md"
-  ".agentic/00.chat/workflows/bootstrap-chat-workbench-repo.md"
   ".agentic/00.chat/checklists/before-commit.md"
   ".agentic/00.chat/skills/session-summary.md"
 )

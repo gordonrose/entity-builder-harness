@@ -4,7 +4,7 @@
   version: 1
   status: active
   created_on: "2026-06-20"
-  updated_on: "2026-10-20"
+  updated_on: "2026-12-30"
   layer: 00.chat
   domain: command
   disciplines:
@@ -18,8 +18,6 @@
   used_by:
   - id: chat.script.command.package-scripts.smoke-test
     path: scripts/00.chat/command/package-scripts/smoke-test.sh
-  - id: chat.workflows.bootstrap-chat-workbench-repo
-    path: .agentic/00.chat/workflows/bootstrap-chat-workbench-repo.md
 -->
 # Package Scripts
 

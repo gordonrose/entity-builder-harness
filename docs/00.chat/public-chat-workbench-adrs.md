@@ -4,7 +4,7 @@
   version: 1
   status: deprecated
   created_on: "2026-06-20"
-  updated_on: "2026-10-20"
+  updated_on: "2026-12-30"
   layer: 00.chat
   domain: bootstrap
   disciplines:
@@ -17,8 +17,8 @@
     targets:
     - llm-workbench
   used_by:
-  - id: chat.docs.llm-workbench-acceptance-matrix
-    path: docs/00.chat/llm-workbench-acceptance-matrix.md
+  - id: harness.adr.0019-use-chat-docs-namespace
+    path: docs/00.chat/adrs/0019-use-chat-docs-namespace.md
   deprecated_on: "2026-07-03"
 -->
 # Retired Public Chat Workbench ADR Manifest

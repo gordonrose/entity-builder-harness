@@ -7,7 +7,7 @@ set -euo pipefail
 #   version: 1
 #   status: active
 #   created_on: "2026-06-19"
-#   updated_on: "2026-10-20"
+#   updated_on: "2026-12-30"
 #   layer: 00.chat
 #   domain: validation
 #   disciplines:
@@ -19,10 +19,8 @@ set -euo pipefail
 #     targets:
 #     - llm-workbench
 #   used_by:
-#   - id: chat.workflows.bootstrap-chat-workbench-repo
-#     path: .agentic/00.chat/workflows/bootstrap-chat-workbench-repo.md
-#   - id: chat.script.bootstrap.audit-chat-bootstrap-file-set
-#     path: scripts/00.chat/bootstrap/audit-chat-bootstrap-file-set/script.sh
+#   - id: chat.script.command.package-scripts.readme
+#     path: scripts/00.chat/command/package-scripts/README.md
 #   effects:
 #   - writes-files
 

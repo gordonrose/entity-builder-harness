@@ -4,7 +4,7 @@ id: harness.standards.governed-script-permissions
 version: 2
 status: active
 created_on: "2026-06-19"
-updated_on: "2026-11-26"
+updated_on: "2026-12-30"
 layer: 01.harness
 domain: governance
 disciplines:
@@ -127,11 +127,7 @@ instructions to an agent.
 
 For repository bootstrap actions that would otherwise require broad persistent
 approval such as `git clone`, prefer a narrowly scoped governed helper and route
-it through the runner. For the reusable lesson upstream workbench, use:
-
-```bash
-bash scripts/01.harness/run-governed-script.sh --approved-action scripts/00.chat/upstream/ensure-llm-workbench-repo/script.sh
-```
+it through the runner.
 
 ### Never Persistent-Auto-Approved
 

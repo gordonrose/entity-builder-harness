@@ -4,7 +4,7 @@ id: harness.readme
 version: 3
 status: active
 created_on: "2026-06-15"
-updated_on: "2026-11-29"
+updated_on: "2026-12-30"
 layer: 01.harness
 domain: governance
 disciplines:
@@ -110,13 +110,8 @@ workflow.
 
 ## Chat Workbench Docs
 
-- `docs/00.chat/` - indexes chat-owned docs for portable chat harness and public workbench bootstrap behavior.
-- `docs/00.chat/chat-workbench-public-repo-readiness.md` - defines the current export boundary for bootstrapping a standalone public chat workbench repo.
+- `docs/00.chat/` - indexes chat-owned docs.
 - `docs/00.chat/script-layout.md` - explains the numbered `scripts/` layer command-surface convention after the chat harness script migration.
-
-## Bootstrap Templates
-
-- `docs/00.chat/bootstrap/llm-workbench-template/` - starter public repo shell files for the first `llm-workbench` bootstrap.
 
 ## Scripts
 
