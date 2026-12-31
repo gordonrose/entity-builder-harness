@@ -10,8 +10,8 @@ authorization, i18n/l10n, generated frontends, repeatable deployment) so that
 entities can be built reliably. AWS first, Azure later.
 
 Where things live:
-- `apps/` – app features (design-system authoring, smoke apps)
-- `products/kanbien-platform/` – which apps make up the product; web frontend
+- `apps/` – app features (smoke apps)
+- `products/kanbien-platform/` – which apps make up the product
 - `packages/core/` – shared types and rules, no runtime dependencies
 - `packages/design-system/`, `packages/design-catalogue/` – UI components and design values
 - `platform/` – server, workers, persistence, security, observability, config
@@ -43,7 +43,6 @@ No match → read nothing extra.
   `npm run core:check`, `npm run platform:contracts:check`, `npm run design:check`.
   Run the checks for the areas you changed.
 - Design values: `npm run design:tokens:check`.
-- Run the design authoring app locally: `npm run design:dev`.
 - Do not deploy or run AWS commands unless asked.
 
 ## Git

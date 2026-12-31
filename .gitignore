@@ -16,10 +16,5 @@ apps/colour-preview/test-results/
 apps/colour-preview/playwright-report/
 
 
-apps/design-system-authoring/frontend/dist/
-apps/design-system-authoring/frontend/test-results/
-apps/design-system-authoring/frontend/playwright-report/
-products/design-system-catalogue/frontend/dist/
-products/kanbien-platform/frontend/dist/
 # Retain generated results from before the frontend move without treating them as source.
 apps/design-system-preview/test-results/

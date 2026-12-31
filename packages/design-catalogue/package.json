@@ -72,8 +72,7 @@
   "devDependencies": {
     "@kanbien/platform-contracts": "0.0.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@kanbien/product-design-system-catalogue": "0.0.0"
+    "react-dom": "19.3.1"
   },
   "dependencies": {
     "@kanbien/design-system": "0.0.0",
