@@ -4,17 +4,10 @@ node_modules/
 .DS_Store
 .cache/
 __pycache__/
-packages/design-system/dist/
-packages/design-catalogue/dist/
 
-packages/colour-catalogue/dist/
 
-apps/colour-preview/dist/
 
-apps/colour-preview/test-results/
 
-apps/colour-preview/playwright-report/
 
 
 # Retain generated results from before the frontend move without treating them as source.
-apps/design-system-preview/test-results/

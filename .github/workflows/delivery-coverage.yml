@@ -15,12 +15,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: Compile design-system dependency
-        run: npm run build --workspace @kanbien/design-system
-      - name: Compile design-catalogue dependency
-        run: npm run build --workspace @kanbien/design-catalogue
-      - name: Install browser for frontend tests
-        run: npx --no-install playwright install --with-deps chromium
       - name: Run product checks
         run: |
           failed=()
@@ -48,28 +42,7 @@ jobs:
             app:platform-smoke:check \
             app:entity-smoke:check \
             product:kanbien-platform:check \
-            frontend:performance:check \
-            design:check \
-            design:contracts:check \
-            design:tokens:check \
-            design:styles:check \
-            design:layout:tokens:check \
-            design:layout:check \
-            design:layout:primitives:check \
-            design:shell:tokens:check \
-            design:shell:check \
-            design:region:tokens:check \
-            design:region:check \
-            design:colour:tokens:check \
-            design:colour:check \
-            design:colourway:tokens:check \
-            design:colourway:check \
-            design:named-colours:tokens:check \
-            design:named-colours:check \
-            design:palettes:check \
-            design:surfaces:check \
-            design:bundles:check \
-            design:product:tokens:check
+            frontend:performance:check
           do
             echo "::group::$check"
             npm run -s "$check" || failed+=("$check")

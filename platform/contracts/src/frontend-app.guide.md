@@ -42,6 +42,4 @@ The contract remains available for future product browser entry points, which
 import public app modules and supply configuration. Server manifests remain
 separate and do not import browser metadata.
 Registration alone does not mount a DOM root, inject CSS, declare a deployed
-route or establish hosting. Public-export/file existence and dependency direction
-are checked by npm run design:ownership; contract rejection cases run through
-npm run design:contracts:test. No server runtime is started by those checks.
+route or establish hosting. Nothing in this repo registers a frontend app.

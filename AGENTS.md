@@ -13,7 +13,6 @@ Where things live:
 - `apps/` – app features (smoke apps)
 - `products/kanbien-platform/` – which apps make up the product
 - `packages/core/` – shared types and rules, no runtime dependencies
-- `packages/design-system/`, `packages/design-catalogue/` – UI components and design values
 - `platform/` – server, workers, persistence, security, observability, config
 - `platform/adapters/aws/` – everything AWS-specific
 - `infra/04.deploy/` – Dockerfiles and CloudFormation templates
@@ -34,15 +33,14 @@ that was asked.
 - Report what is proved and what is not. Never claim a check passed that you did not run.
 
 ## Task types – read only what matches
-- Design-system work (components, layout, colour, surfaces, typography) → start with `.agentic/03.product/design/workflows/implement-design-system.md`; it says which few files to read.
+- Frontend or design-system work → not in this repo; it lives in the private `ebh-vertical` repo.
 
 No match → read nothing extra.
 
 ## Checking your work
 - Each package has `npm run <name>:check` (typecheck, build, tests), e.g.
-  `npm run core:check`, `npm run platform:contracts:check`, `npm run design:check`.
+  `npm run core:check`, `npm run platform:contracts:check`.
   Run the checks for the areas you changed.
-- Design values: `npm run design:tokens:check`.
 - Do not deploy or run AWS commands unless asked.
 
 ## Git
