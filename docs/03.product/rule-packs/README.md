@@ -32,7 +32,6 @@ Use owner topic subdirectories for product task packs:
 
 - `apps/` for entity-builder and app/product composition tasks.
 - `core/` for packages/core contract and primitive tasks.
-- `design-system/` for design-system component tasks.
 - `platform/` for platform adapter and runtime composition tasks.
 
 Rule packs should reference the structured rules that govern the same task and

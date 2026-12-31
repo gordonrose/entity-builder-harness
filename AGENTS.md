@@ -50,7 +50,7 @@ No match → read nothing extra.
 
 ## Older guides
 The old chat and process harness has been removed. What is left in `.agentic/`
-is guides for design, entities, features, testing and deployment. Read one only
+is guides for entities, features, testing and deployment. Read one only
 when a task type above, a skill or a README points to it. Its deployment guides
 are partly out of date: to deploy, use `scripts/04.deploy/README.md`.
 

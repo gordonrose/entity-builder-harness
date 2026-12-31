@@ -11,9 +11,7 @@ disciplines: [frontend, architecture]
 kind: adr
 purpose: Record authored recipe expansion and factored prebuilt typography for five-position brand spectra.
 portability: {class: source-only, targets: []}
-used_by:
-- id: product.design.standard.brand-profiles-v2
-  path: .agentic/03.product/design/standards/brand-profiles.v2.md
+used_by: []
 -->
 
 # ADR 0033: Factor brand typography at build time
@@ -63,4 +61,4 @@ their intended extremes; tests cannot certify that judgment.
 Continuous interpolation, inference from arbitrary natural language, custom
 font axes, colours, preference storage and deployment remain outside this change.
 The implementation is governed by the
-[five-position contract](../../../.agentic/03.product/design/standards/brand-profiles.v2.md).
+five-position contract (in the `ebh-vertical` repo).

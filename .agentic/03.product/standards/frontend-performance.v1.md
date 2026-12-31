@@ -12,10 +12,6 @@ kind: standard
 purpose: Govern frontend response budgets, efficient implementation and honest performance evidence.
 portability: {class: source-only, targets: []}
 used_by:
-- id: product.design.workflow.implementation
-  path: .agentic/03.product/design/workflows/implement-design-system.md
-- id: product.design.workflow.product-design-composition
-  path: .agentic/03.product/design/workflows/implement-product-designs.md
 - id: harness.architecture.rules.layers.apps
   path: docs/03.product/rules/apps/layers/apps.yml
 - id: harness.architecture.rule-packs.create-entity
@@ -79,7 +75,7 @@ and unsupported measurement distinct from successful completion.
   own completion and failure boundary. Performance changes must preserve data,
   focus, accessibility and the action's actual behavior.
 - Let CSS and the shared layout primitives express arrangement and responsive
-  sizing. Follow [layout ownership](../design/standards/layout-foundations.v1.md)
+  sizing. Follow layout ownership (in the `ebh-vertical` repo)
   when measurement is necessary. Group layout reads before writes where possible;
   avoid repeatedly reading geometry after each style change or letting a child
   mutate its ancestors to force a layout.

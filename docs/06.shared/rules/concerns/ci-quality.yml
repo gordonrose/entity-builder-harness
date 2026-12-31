@@ -136,8 +136,6 @@ layer_test_taxonomy_scope:
     - .agentic/03.product/tests/core/standards/test-requirements.yml
     - .agentic/03.product/tests/platform/standards/test-requirements.yml
     - docs/04.deploy/rules/layers/infra.yml
-    - docs/03.product/rules/design-system/layers/design-system.yml
-    - docs/03.product/rules/frontend-kit/layers/frontend-kit.yml
   excluded_paths:
     - path: "harness/**"
       reason: "The old process harness has been removed."

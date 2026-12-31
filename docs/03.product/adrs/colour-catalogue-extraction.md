@@ -11,9 +11,7 @@ disciplines: [frontend, architecture]
 kind: adr
 purpose: Separate independent colour tools from design configuration and preview ownership.
 portability: {class: source-only, targets: []}
-used_by:
-- id: product.design.plan.product-design-catalogue
-  path: .agentic/03.product/design/plans/migration/product-design-catalogue.md
+used_by: []
 -->
 # Independent colour catalogue and preview
 
@@ -48,5 +46,5 @@ Cold design-catalogue builds first build their new workspace dependency.
 No rating/algorithm change, data reassessment, font migration, backend or hosting
 deployment is part of this decision. Palette-index provenance is regenerated
 because its fingerprint includes source paths; actual colour data must stay equal.
-The [migration tracker](../../../.agentic/03.product/design/plans/migration/product-design-catalogue.md)
+The migration tracker (in the `ebh-vertical` repo)
 records inventory, compatibility and proof; the ownership guard enforces imports.

@@ -36,7 +36,7 @@ directory contains product source material and structured rulebook content that
 the RAG/rulebook service can index, chunk, cite, and evaluate.
 
 Use this corpus for product architecture guides, product source material,
-apps rules, packages/core rules, design-system rules, frontend-kit rules,
+apps rules, packages/core rules,
 platform/runtime rules, product task rule packs, and product-owned ADRs.
 
 Product ADRs live under `adrs/`. Product guides and source material live under
@@ -44,7 +44,7 @@ Product ADRs live under `adrs/`. Product guides and source material live under
 rule packs live under `rule-packs/`.
 
 Product corpus material may be subdivided by owner topic, including `apps`,
-`core`, `design-system`, `frontend-kit`, and `platform`.
+`core` and `platform`.
 
 Do not store deployment operations, infrastructure runbooks, or RAG/rulebook
 service machinery here unless the material is product-facing source evidence

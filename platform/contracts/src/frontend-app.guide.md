@@ -11,9 +11,7 @@ disciplines: [frontend, architecture]
 kind: readme
 purpose: Explain metadata-only browser app registration separately from server app mounts.
 portability: {class: source-only, targets: []}
-used_by:
-- id: product.design.standard.product-owned-designs-v1
-  path: .agentic/03.product/design/standards/product-owned-designs.v1.md
+used_by: []
 -->
 
 # Browser frontend registration
