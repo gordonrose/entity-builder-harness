@@ -1,1 +1,0 @@
-export {typographyRoles,typographyFields,typographyLiteral,typographyMap,validateTypography,isTypographyAlias,typographyFieldGuide,type TypographyType,type TypographyToken,type TypographyMap} from "@kanbien/design-system/compiler";

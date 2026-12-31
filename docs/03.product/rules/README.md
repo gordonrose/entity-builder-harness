@@ -27,14 +27,12 @@ used_by:
 # Product Rules
 
 This directory contains structured product rules for apps, packages/core,
-design-system, frontend-kit, platform, and product-wide concerns.
+platform, and product-wide concerns.
 
 Use owner topic subdirectories for topic-specific rules:
 
 - `apps/` for app and product composition rules.
 - `core/` for packages/core contract rules.
-- `design-system/` for design-system and design-label rules.
-- `frontend-kit/` for reusable frontend-kit rules.
 - `platform/` for platform runtime, adapters, and product platform concerns.
 - `concerns/` for product-wide concerns that intentionally span product
   subcorpora.

@@ -259,11 +259,6 @@ source_refs:
       - "infra/"
       - "Linting"
 
-  - doc: "kanbien-frontend-design-system-guide.md"
-    sections:
-      - "How the layers depend on each other"
-      - "Recommended dependency rules"
-
 success_criteria:
   - "The file exists at docs/06.shared/rules/concerns/dependency-direction.yml."
   - "It defines repo-wide dependency direction rules."

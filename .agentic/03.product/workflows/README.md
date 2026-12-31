@@ -18,13 +18,6 @@ used_by: []
 -->
 # 03.product Workflows
 
-- [Product-owned designs and frontends](../design/workflows/implement-product-designs.md) —
-  catalogue extraction, product registry compilation and browser app composition;
-  separate from server-runtime bootstrap and deployment.
-
-- [Design-system implementation](../design/workflows/implement-design-system.md) -
-  shared UI, selectable configurations and browser specimens; runtime work retains
-  the diagnostic-coverage prerequisites recorded in the design tracker.
 - `default.md` - placeholder workflow used by legacy task classification tests;
   do not use for real implementation work.
 - `platform-runtime-implementation.md` - govern platform runtime shell

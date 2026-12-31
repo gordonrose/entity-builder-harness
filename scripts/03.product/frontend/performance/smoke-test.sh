@@ -22,5 +22,4 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
 exec node --import tsx --test --test-concurrency=1 \
  scripts/03.product/frontend/performance/command.test.mjs platform/observability/tests/node/frontend-performance-http.test.mjs \
- apps/design-system-authoring/frontend/unit/frontend-performance.test.tsx apps/design-system-authoring/frontend/unit/specimen-context.test.tsx \
- platform/frontend/browser/observability/tests/transport.test.ts products/kanbien-platform/frontend/frontend-performance-plugin.test.ts
+ platform/frontend/browser/observability/tests/transport.test.ts

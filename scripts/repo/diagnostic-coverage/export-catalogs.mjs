@@ -40,8 +40,6 @@ writeRuntimePackages(runtimePlan, {}, { deferJsonAssets: true });
 const require = createRequire(join(compiled, "diagnostic-export.cjs"));
 const { diagnosticRelatedRecordLimit, validDiagnosticDefinition } = require(join(compiled, "packages/core/src/diagnostics/index.js"));
 const selections = [
-  ["apps/design-system-authoring", "apps/design-system-authoring/src/index.js", "designAuthoringDiagnosticCatalog", "diagnostics.v1.json", undefined, "features/design-authoring/contract"],
-  ["platform/designs", "platform/designs/src/index.js", "platformDesignDiagnosticCatalog", "diagnostics.v1.json", undefined, "src/contract"],
   ["platform/persistence/src/leasing", "platform/persistence/src/leasing/index.js", "persistenceLeasingDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["platform/workers/src/configuration", "platform/workers/src/configuration/index.js", "workerRetryConfigurationDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["packages/core", "packages/core/src/diagnostic-catalog.js", "coreDiagnosticCatalog"],

@@ -38,9 +38,6 @@ planning and AWS mutation remain governed by `04.deploy`.
 - [Frontend performance implementation](standards/frontend-performance-measurements.md):
   staged recording and comparison work; shared contracts and guidance are present,
   while measurement qualification and an accepted baseline remain pending.
-- Design governance: [workflow, layout and configuration contracts](design/README.md)
-- Design layout foundations plan (implementation not yet started):
-  [24-track layout and selectable designs](design/plans/implementation/layout-foundations-v1.md)
 - Product standards: `.agentic/03.product/standards/`
 - [Frontend performance](standards/frontend-performance.v1.md): shared response
   budgets, efficient frontend work and the limits of provisional measurements.
