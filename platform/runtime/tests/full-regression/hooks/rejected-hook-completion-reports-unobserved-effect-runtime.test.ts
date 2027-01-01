@@ -1,9 +1,10 @@
 import { deepEqual, equal } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
+const cause = new Error(secret);
 const id = platformAppId("fixture"); if (!id.ok) throw new Error("Fixture invalid");
 const app = (lifecycle: PlatformApp["lifecycle"] = {}): PlatformApp => ({ id: id.value, name: secret, mount() {}, lifecycle });
 function failed(result: { readonly ok: boolean; readonly error?: PlatformRuntimeError }): PlatformRuntimeError {
@@ -19,11 +20,11 @@ const base = { operation: "start", phase: "app.beforeStart", subject: "app", bou
 async function main(): Promise<void> {
   let error: PlatformRuntimeError;
   let controller: ReturnType<typeof createPlatformRuntimeLifecycle>;
-  const invalidDateSeen: DiagnosticRecord[] = [];
-  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() {} })], clock: { now: () => new Date(NaN) }, onDiagnostic(r) { invalidDateSeen.push(r); } });
+  let effects = 0;
+  // A rejected completion is not evidence that the effect did not happen.
+  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() { effects++; return Promise.reject(cause); } })] });
   error = failed(await controller.start());
-  equal(error.diagnosticRecord?.code, "core.shared.date-normalization-threw");
-  detail(invalidDateSeen[0], { ...base, boundary: "event-normalization", effect: "step-completed-event-unrecorded" });
-  equal(invalidDateSeen.length, 2);
+  detail(error.diagnosticRecord, { ...base, boundary: "completion" });
+  equal(effects, 1);
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

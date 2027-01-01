@@ -1,7 +1,7 @@
 import { deepEqual, equal } from "node:assert/strict";
-import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
+import { createDiagnosticRecord, defineDiagnostic, type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);
@@ -20,10 +20,13 @@ const base = { operation: "start", phase: "app.beforeStart", subject: "app", bou
 async function main(): Promise<void> {
   let error: PlatformRuntimeError;
   let controller: ReturnType<typeof createPlatformRuntimeLifecycle>;
-  let hookReads = 0;
-  controller = createPlatformRuntimeLifecycle({ apps: [app({ get beforeStart() { return ++hookReads === 1 ? () => undefined : undefined; } } as never)] });
-  error = failed(await controller.start());
-  equal((error.cause as Error).message, "step is not a function");
-  detail(error.diagnosticRecord, base);
+  const upstream = defineDiagnostic({ code: "fixture.failure", version: 1,
+    classification: { failureKind: "unknown", failureSource: "unknown", severity: "error", recovery: "manual_investigation" }, detail: { type: "object", properties: {} } });
+  const checked = createDiagnosticRecord(upstream, {}); if (!checked.ok) throw new Error("Fixture record invalid");
+  const source = { diagnosticRecord: checked.value, relatedDiagnosticRecords: Array.from({ length: 8 }, () => checked.value) };
+  const all: DiagnosticRecord[] = [];
+  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() { throw source; } })], diagnosticDefinitions: [upstream], onDiagnostic(r) { all.push(r); throw cause; } });
+  error = failed(await controller.start()); equal(error.cause, source); equal(error.diagnosticRecord?.code, "fixture.failure"); equal(error.relatedDiagnosticRecords?.length, 8); equal(all.length, 10);
+  detail(all[0], base);
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

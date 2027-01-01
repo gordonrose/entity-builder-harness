@@ -1,7 +1,7 @@
 import { deepEqual, equal } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);
@@ -18,11 +18,12 @@ function detail(record: DiagnosticRecord | undefined, expected: Record<string, u
 const base = { operation: "start", phase: "app.beforeStart", subject: "app", boundary: "invocation", effect: "step-completion-unobserved", ordinal: 0 };
 
 async function main(): Promise<void> {
+  let error: PlatformRuntimeError;
   let controller: ReturnType<typeof createPlatformRuntimeLifecycle>;
-  // A separate invalid-state call cannot overwrite an in-flight invocation's location.
-  let release!: () => void;
-  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart: () => new Promise<void>((resolve) => { release = resolve; }) })], clock: { now() { throw cause; } } });
-  const pending = controller.start(); equal(failed(await controller.shutdown()).code, "PLATFORM_RUNTIME_INVALID_STATE"); release();
-  detail(failed(await pending).diagnosticRecord, { ...base, boundary: "event-clock", effect: "step-completed-event-unrecorded" });
+  let hookReads = 0;
+  controller = createPlatformRuntimeLifecycle({ apps: [app({ get beforeStart() { return ++hookReads === 1 ? () => undefined : undefined; } } as never)] });
+  error = failed(await controller.start());
+  equal((error.cause as Error).message, "step is not a function");
+  detail(error.diagnosticRecord, base);
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

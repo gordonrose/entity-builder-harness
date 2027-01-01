@@ -1,7 +1,7 @@
 import { deepEqual, equal, throws } from "node:assert/strict";
 import { createDiagnosticRecord, defineDiagnostic, type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);
@@ -18,7 +18,7 @@ async function main(): Promise<void> {
   const source = { diagnosticRecord: checked.value, relatedDiagnosticRecords: Array.from({ length: 8 }, () => checked.value) };
   // A failure in diagnostic construction cannot replace the lifecycle cause or
   // hide independently valid source evidence. The call still runs exactly once.
-  const builderModule = require("../../../../packages/core/src/diagnostics/record") as { createDiagnosticRecord: typeof createDiagnosticRecord };
+  const builderModule = require("../../../../../packages/core/src/diagnostics/record") as { createDiagnosticRecord: typeof createDiagnosticRecord };
   const originalBuilder = builderModule.createDiagnosticRecord;
   for (const mode of ["throws", "rejected", "malformed"] as const) {
     const reports: DiagnosticRecord[] = [];

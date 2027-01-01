@@ -1,5 +1,5 @@
 import { equal } from "node:assert/strict";
-import { createPlatformRuntimeLifecycle } from "../../src/index";
+import { createPlatformRuntimeLifecycle } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);

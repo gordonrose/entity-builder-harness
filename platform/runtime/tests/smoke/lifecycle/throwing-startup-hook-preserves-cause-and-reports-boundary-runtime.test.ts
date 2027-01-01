@@ -1,7 +1,7 @@
 import { deepEqual, equal } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);
@@ -20,22 +20,11 @@ const base = { operation: "start", phase: "app.beforeStart", subject: "app", bou
 async function main(): Promise<void> {
   let error: PlatformRuntimeError;
   let controller: ReturnType<typeof createPlatformRuntimeLifecycle>;
-  let clockCalls = 0;
-  // Resolving events.push still precedes timestamp evaluation, even for non-callable push.
-  for (const throwingGetter of [false, true]) {
-    controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() {} })], clock: { now() { clockCalls++; return new Date("2026-01-01T00:00:00Z"); } } });
-    const push = Object.getOwnPropertyDescriptor(Array.prototype, "push")!;
-    let target: unknown, accesses = 0; clockCalls = 0;
-    Object.defineProperty(Array.prototype, "push", { configurable: true, get(this: unknown) {
-      if (target === undefined) target = this;
-      if (this === target) { accesses++; if (throwingGetter) throw cause; return 42; }
-      return push.value;
-    } });
-    try { error = failed(await controller.start()); }
-    finally { Object.defineProperty(Array.prototype, "push", push); }
-    equal(accesses, 1); equal(clockCalls, throwingGetter ? 0 : 1);
-    equal(throwingGetter ? error.cause : (error.cause as Error).message, throwingGetter ? cause : "events.push is not a function");
-    detail(error.diagnosticRecord, { ...base, boundary: throwingGetter ? "event-selection" : "event-append", effect: throwingGetter ? "step-completed-event-unrecorded" : "step-completed-event-outcome-unknown" });
-  }
+  const seen: DiagnosticRecord[] = [];
+  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() { throw cause; } })], onDiagnostic(record) { seen.push(record); } });
+  error = failed(await controller.start());
+  equal(error.code, "PLATFORM_RUNTIME_LIFECYCLE_FAILED"); equal(error.defaultMessage, "Runtime startup lifecycle failed.");
+  deepEqual(error.details, { state: "starting" }); equal(error.cause, cause); equal(controller.state(), "failed");
+  detail(error.diagnosticRecord, base); equal(seen.length, 1);
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

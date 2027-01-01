@@ -1,6 +1,6 @@
 import { deepEqual, equal, rejects, throws } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError, type PlatformRuntimeLifecycleController } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError, type PlatformRuntimeLifecycleController } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);

@@ -1,7 +1,7 @@
 import { deepEqual, equal } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../src/index";
+import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const cause = new Error(secret);
@@ -18,13 +18,11 @@ function detail(record: DiagnosticRecord | undefined, expected: Record<string, u
 const base = { operation: "start", phase: "app.beforeStart", subject: "app", boundary: "invocation", effect: "step-completion-unobserved", ordinal: 0 };
 
 async function main(): Promise<void> {
-  let error: PlatformRuntimeError;
   let controller: ReturnType<typeof createPlatformRuntimeLifecycle>;
-  const seen: DiagnosticRecord[] = [];
-  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() { throw cause; } })], onDiagnostic(record) { seen.push(record); } });
-  error = failed(await controller.start());
-  equal(error.code, "PLATFORM_RUNTIME_LIFECYCLE_FAILED"); equal(error.defaultMessage, "Runtime startup lifecycle failed.");
-  deepEqual(error.details, { state: "starting" }); equal(error.cause, cause); equal(controller.state(), "failed");
-  detail(error.diagnosticRecord, base); equal(seen.length, 1);
+  // A separate invalid-state call cannot overwrite an in-flight invocation's location.
+  let release!: () => void;
+  controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart: () => new Promise<void>((resolve) => { release = resolve; }) })], clock: { now() { throw cause; } } });
+  const pending = controller.start(); equal(failed(await controller.shutdown()).code, "PLATFORM_RUNTIME_INVALID_STATE"); release();
+  detail(failed(await pending).diagnosticRecord, { ...base, boundary: "event-clock", effect: "step-completed-event-unrecorded" });
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

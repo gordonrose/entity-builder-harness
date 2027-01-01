@@ -1,5 +1,5 @@
 import { deepEqual, equal } from "node:assert/strict";
-import { platformRuntimeBoundaryDiagnostic, platformRuntimeDiagnosticCatalog, platformRuntimeStateDiagnostic } from "../../src/index";
+import { platformRuntimeBoundaryDiagnostic, platformRuntimeDiagnosticCatalog, platformRuntimeStateDiagnostic } from "../../../src/index";
 
 
 async function main(): Promise<void> {

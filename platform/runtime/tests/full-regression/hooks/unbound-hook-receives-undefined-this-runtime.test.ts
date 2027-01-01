@@ -1,6 +1,6 @@
 import { equal } from "node:assert/strict";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle } from "../../src/index";
+import { createPlatformRuntimeLifecycle } from "../../../src/index";
 
 const secret = "private-runtime-canary@example.invalid";
 const id = platformAppId("fixture"); if (!id.ok) throw new Error("Fixture invalid");
