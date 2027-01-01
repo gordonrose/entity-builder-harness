@@ -2,7 +2,7 @@ import { deepEqual, equal } from "node:assert/strict";
 import { principal, principalId } from "@kanbien/core/authn";
 import { type CorrelationId } from "@kanbien/core/shared";
 import { tenantContext, tenantId } from "@kanbien/core/tenancy";
-import { createPlatformRuntimeRequestContext } from "../../src/index";
+import { createPlatformRuntimeRequestContext } from "../../../src/index";
 
 async function main(): Promise<void> {
   const requestPrincipal = principal({

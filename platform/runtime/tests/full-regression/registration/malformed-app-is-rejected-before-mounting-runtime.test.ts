@@ -1,7 +1,7 @@
 import { equal } from "node:assert/strict";
 import { platformAppId } from "@kanbien/platform-contracts";
 import { createPlatformTestMountDeps } from "@kanbien/platform-testing";
-import { mountPlatformRuntimeApps } from "../../src/index";
+import { mountPlatformRuntimeApps } from "../../../src/index";
 
 async function main(): Promise<void> {
   const appId = platformAppId("smoke");

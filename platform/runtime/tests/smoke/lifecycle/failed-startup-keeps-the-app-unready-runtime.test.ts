@@ -1,9 +1,9 @@
-import { deepEqual, equal } from "node:assert/strict";
+import { equal } from "node:assert/strict";
 import { type ConfigSchema } from "@kanbien/core/config";
 import { healthCheckName, healthCheckResult, monitoringComponent } from "@kanbien/core/monitoring";
 import type { QueueMessageType } from "@kanbien/core/queues";
 import { definePlatformApp, platformAppId, platformCapabilityName, platformHealthName, platformJobName, platformObservabilityProfileName, platformRouteName } from "@kanbien/platform-contracts";
-import { createPlatformRuntimeLifecycle } from "../../src/index";
+import { createPlatformRuntimeLifecycle } from "../../../src/index";
 
 async function main(): Promise<void> {
   const appId = platformAppId("smoke");
@@ -82,85 +82,29 @@ async function main(): Promise<void> {
     },
   });
 
-  const resourceOrder: string[] = [];
-  const lifecycle = createPlatformRuntimeLifecycle({
+  const failedLifecycle = createPlatformRuntimeLifecycle({
     apps: [app],
     resources: [
       {
-        name: "primary",
+        name: "broken",
         start: () => {
-          resourceOrder.push("primary.start");
-        },
-        drain: () => {
-          resourceOrder.push("primary.drain");
-        },
-        close: () => {
-          resourceOrder.push("primary.close");
-        },
-      },
-      {
-        name: "secondary",
-        start: () => {
-          resourceOrder.push("secondary.start");
-        },
-        drain: () => {
-          resourceOrder.push("secondary.drain");
-        },
-        close: () => {
-          resourceOrder.push("secondary.close");
-        },
-      },
-    ],
-    telemetry: [
-      {
-        name: "metrics",
-        flush: () => {
-          resourceOrder.push("telemetry.flush");
+          throw new Error("nope");
         },
       },
     ],
   });
-  equal(lifecycle.isReady(), false);
-  equal((await lifecycle.start()).ok, true);
-  equal(lifecycle.isReady(), true);
-  equal(lifecycle.beginDrain().ok, true);
-  equal(lifecycle.isReady(), false);
-  equal(lifecycle.state(), "stopping");
-  const stopped = await lifecycle.shutdown();
-  equal(stopped.ok, true);
-  equal(lifecycle.isReady(), false);
-  equal(lifecycle.state(), "stopped");
-  deepEqual(lifecycleOrder, ["app.beforeStart", "app.afterStart", "app.beforeStop", "app.afterStop"]);
-  deepEqual(resourceOrder, [
-    "primary.start",
-    "secondary.start",
-    "primary.drain",
-    "secondary.drain",
-    "secondary.close",
-    "primary.close",
-    "telemetry.flush",
-  ]);
-  if (!stopped.ok) {
-    throw new Error("Expected shutdown to pass.");
+  const failedStart = await failedLifecycle.start();
+  equal(failedStart.ok, false);
+  if (failedStart.ok) {
+    throw new Error("Expected failed lifecycle start.");
   }
-  deepEqual(stopped.value.map((event) => event.phase), [
-    "app.beforeStart",
-    "resource.start",
-    "resource.start",
-    "app.afterStart",
-    "app.beforeStop",
-    "resource.drain",
-    "resource.drain",
-    "resource.close",
-    "resource.close",
-    "telemetry.flush",
-    "app.afterStop",
-  ]);
+  equal(failedStart.error.code, "PLATFORM_RUNTIME_LIFECYCLE_FAILED");
+  equal(failedLifecycle.isReady(), false);
 }
 
 main()
   .then(() => {
-    console.log("runtime.lifecycle.successfulShutdown.transitionsReadinessAndOrdersPhases passed.");
+    console.log("runtime.lifecycle.startFailure.remainsNotReady passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

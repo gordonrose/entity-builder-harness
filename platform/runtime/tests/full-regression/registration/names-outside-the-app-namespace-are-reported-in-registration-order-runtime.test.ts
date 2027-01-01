@@ -2,7 +2,7 @@ import { deepEqual, equal } from "node:assert/strict";
 import type { QueueMessageType } from "@kanbien/core/queues";
 import { definePlatformApp, platformAppId, platformHealthName, platformJobName, platformRouteName } from "@kanbien/platform-contracts";
 import { createPlatformTestMountDeps } from "@kanbien/platform-testing";
-import { mountPlatformRuntimeApps } from "../../src/index";
+import { mountPlatformRuntimeApps } from "../../../src/index";
 
 async function main(): Promise<void> {
   const appId = platformAppId("smoke");

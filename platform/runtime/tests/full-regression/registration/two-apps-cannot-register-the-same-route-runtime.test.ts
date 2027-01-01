@@ -1,7 +1,7 @@
 import { equal } from "node:assert/strict";
 import { definePlatformApp, platformAppId, platformRouteName } from "@kanbien/platform-contracts";
 import { createPlatformTestMountDeps } from "@kanbien/platform-testing";
-import { mountPlatformRuntimeApps } from "../../src/index";
+import { mountPlatformRuntimeApps } from "../../../src/index";
 
 async function main(): Promise<void> {
   const testObservability = { kind: "opt_out", reason: "non_user_workload_path", justification: "Runtime registry fixture only." } as const;

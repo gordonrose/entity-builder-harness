@@ -3,7 +3,7 @@ import type { QueueMessageType } from "@kanbien/core/queues";
 import { causationId, type CorrelationId } from "@kanbien/core/shared";
 import { platformJobName } from "@kanbien/platform-contracts";
 import { createPlatformTestQueueMessage } from "@kanbien/platform-testing";
-import { createPlatformRuntimeJobContext } from "../../src/index";
+import { createPlatformRuntimeJobContext } from "../../../src/index";
 
 async function main(): Promise<void> {
   const jobName = platformJobName("smoke.rebuild");
