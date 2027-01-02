@@ -45,7 +45,6 @@ const selections = [
   ["packages/core", "packages/core/src/diagnostic-catalog.js", "coreDiagnosticCatalog"],
   ["packages/core/src/config", "packages/core/src/config/index.js", "coreConfigDiagnosticCatalog", "diagnostics.v1.json", undefined, "contract/reporting"],
   ["platform/contracts", "platform/contracts/src/registration-diagnostics.js", "platformContractDiagnosticCatalog"],
-  ["platform/contracts/src/frontend-performance", "platform/contracts/src/frontend-performance/diagnostics.js", "frontendPerformanceDiagnosticCatalog", "diagnostics.v1.json", undefined, "."],
   ["platform/config", "platform/config/src/diagnostics.js", "platformConfigDiagnosticCatalog"],
   ["platform/observability", "platform/observability/src/configuration.js", "platformObservabilityDiagnosticCatalog"],
   ["platform/health", "platform/health/src/diagnostics.js", "platformHealthDiagnosticCatalog"],
