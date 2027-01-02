@@ -16,12 +16,12 @@
 #   - id: deploy.pipeline.kanbien-core-platform.observability-collector-package-custody
 #     path: .github/workflows/publish-kanbien-core-platform-observability-collector.yml
 
-# Go 1.26.10 contains the security fixes missing from the prior vendor image.
+# Go 1.26.12 contains the security fixes missing from the prior vendor image.
 # The digest pins the reviewed multi-platform official builder source; the
 # target requires Linux/AMD64 during package qualification.
-FROM docker.io/library/golang@sha256:27f2d3b83cfc5803c8078f8e730af0f7c431bf067afaec8f60a36fb763187cba AS build
+FROM docker.io/library/golang@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 
-ARG OTELCOL_VERSION=0.163.0
+ARG OTELCOL_VERSION=0.167.0
 ENV CGO_ENABLED=0
 WORKDIR /src
 # Go may resolve a module version through its upstream VCS metadata.  Git is
