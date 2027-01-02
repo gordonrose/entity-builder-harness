@@ -31,7 +31,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.duplicateApp.rejectsRegistration passed.");
+    console.log("Registering the same app twice fails passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

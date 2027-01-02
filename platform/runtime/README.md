@@ -26,13 +26,115 @@ private source files.
 | `src/contexts.ts` | Provider-neutral request/job context and shared runtime-dependency factories. | `npm run platform:runtime:check` |
 | `src/lifecycle.ts` | Ordered startup, readiness, graceful shutdown, resource, and telemetry coordination. | `npm run platform:runtime:check` |
 | `src/index.ts` | Deliberate public package exports only. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-types.test.ts` | Public TypeScript contract proof. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-runtime.test.ts` | Runtime registration, namespace, duplicate, context, and lifecycle proof. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-boundaries.test.mjs` | Import-boundary proof. | `npm run platform:runtime:check` |
+| `tests/smoke/<theme>/*-runtime.test.ts` | Critical executable behaviour cases. | `npm run platform:runtime:test -- --smoke` |
+| `tests/full-regression/<theme>/*-runtime.test.ts` | Additional executable regression cases; the default run also includes smoke. | `npm run platform:runtime:test` |
+| `tests/type-level/<theme>/*.test.ts` | Positive and negative public TypeScript contract proofs; never executed. | `npm run platform:runtime:typecheck` |
+| `tests/test-infrastructure/unit/runtime-runner-runtime.test.ts` | Discovery, selection and child-process failure protections. | `npm run platform:runtime:test` |
+| `tests/test-infrastructure/static-validation/platform-runtime-boundaries.test.mjs` | Package and source import-boundary proof. | `npm run platform:runtime:boundary` |
 
 The [source map](src/README.md) explains why those runtime responsibilities
 are separate. External callers continue to use the single public package
 import; topic files are not public subpath APIs.
+
+## Choosing verification
+
+Use the existing commands from the repository root; there is no separate smoke
+compiler, regression runner, or test manifest to maintain.
+
+| Need | Command | Scope |
+| --- | --- | --- |
+| Fast feedback on critical executable behaviour | `npm run platform:runtime:test -- --smoke` | Runs only source-backed cases below `tests/smoke/`. |
+| Every executable regression, including smoke | `npm run platform:runtime:test` | Runs source-backed cases below both behaviour suites and the runner infrastructure unit test, each once. |
+| Complete package verification before merging | `npm run platform:runtime:check` | Typecheck, declaration build, full executable regression, then static boundary validation. |
+
+Smoke is an **execution** subset, not a smaller compilation project. Both test
+commands compile the runtime test project and its workspace dependencies and
+prepare the runtime package payload before selecting child processes. Thus a
+regression-only TypeScript error can block smoke compilation, even though a
+regression-only runtime failure is not executed by smoke. On a small package the
+shared compilation/preparation cost can dominate; fewer executed files do not
+promise a proportional wall-clock improvement. The runner stops at the first
+failed child, so an unsuccessful full run is not evidence that every case ran.
+The static boundary check and type-only cases are not runtime child processes.
+
+### Critical smoke policy
+
+The eight smoke files cover these process-admission and availability essentials:
+
+| Theme | Plain-English cases (filename without `-runtime.test.ts`) |
+| --- | --- |
+| Registration | `mounting-a-valid-app-keeps-all-registrations`; `unknown-permission-prevents-app-registration` |
+| Mounting | `failed-app-mount-preserves-cause-receiver-and-failure-boundary` |
+| Contexts | `request-context-keeps-correlation-id-tenant-and-time`; `job-context-keeps-message-payload-cause-and-time` |
+| Lifecycle | `starting-draining-and-stopping-update-readiness`; `failed-startup-keeps-the-runtime-unready`; `shutdown-runs-app-resource-and-telemetry-cleanup-in-order` |
+
+These check successful admission, rejected admission, caller context, readiness,
+failed-start unavailability and ordered cleanup. Detailed diagnostic admission,
+helper parity, invalid-state reports, accessor/iterator faults, explicit-time
+precedence, and catalog deduplication belong in full regression, not smoke.
+Moving a file between the two suites changes smoke selection; do not copy it.
+
+### Coverage reconciliation
+
+The reference is revision `8a8d48c7e4532e94ab2b515776abf96598b4f400`.
+Its 36 executable behaviour files (7 smoke, 25 full-regression, 3 integration,
+1 unit) have been reconciled by assertions and failure policies, not just file
+counts. They are now 85 focused behaviour files (8 smoke, 77 additional
+full-regression). The infrastructure unit test remains separate, making 86
+source-backed executable files in the default selection. The two former type
+files are now eight themed type-only files. No behaviour files remain in the
+old `integration/` or `unit/` directories.
+
+Paths below are relative to `tests/`; executable filenames end in
+`-runtime.test.ts`.
+
+| Reference protections | Current home and reconciliation |
+| --- | --- |
+| Valid mount, all contribution kinds, unknown permission | `smoke/registration/`; successful mounting still checks permissions, routes, jobs, profiles, health and config, with no unrelated lifecycle fixture. |
+| Malformed app, namespace ordering, duplicate app, cross-app route collision, duplicate/unknown observability profile | `full-regression/registration/`; retained. Duplicate app uses a minimal app and proves exactly one mount and only the app-identity error, rather than passing on an unrelated duplicate contribution. |
+| `integration/registration-diagnostics`: permission, route and job duplicates and name-first precedence | `full-regression/registration/duplicate-*`; name-only, route-key/message-type-only and both-identities-match have separate files and fresh registries. The extra path-read short circuit is a separate case. Both production and test registries retain diagnostic shape, privacy and single-registration assertions. |
+| Remaining registration diagnostics | `full-regression/registration/`: all app-scoped namespace kinds, ordered deferred permission/profile resolution without stored mutations, null config append, stored error identity, production-only resource-authorization resolution and mount/helper error identity are separate protections. Namespace-kind and implementation variants do not share mutated registries. |
+| `integration/diagnostics`: catalog registration, scoped owner, malformed owner/extra fields, definition accessors and returned snapshots | `full-regression/diagnostics/diagnostic-catalog*` and `returned-diagnostic-catalogs-*`; distinct files retain deduplication, non-evaluation and snapshot isolation. Owner type and extra fields are independently removable. |
+| Profile error-class snapshot protections from the same integration file | `full-regression/observability/`; frozen copied arrays without array property reads, changing invalid/oversized/throwing snapshots, disappearing snapshots and absent properties are retained. The last two have independent fixtures/files. |
+| Request/job payload, identity, causation and fixed time | `smoke/contexts/`; moved from reference full regression rather than copied. |
+| `unit/context-diagnostics`: clock faults, invalid dates, explicit time, dependency getters, projection, tenant, flags, reporters and defaults | `full-regression/contexts/`; invocation, timestamp normalization and time selection are separate files. Request/job variants get fresh counters/observers. Dependency short circuit and throwing reporter selection are independent. Path projection, two tenant reads, unevaluated supplied flags, original source evidence despite a throwing reporter, and the fixed default clock are retained. |
+| `integration/mount-boundary-diagnostics`: synchronous invocation, rejected completion, mount/identity/dependency selection, catch projection, iterator and registry construction | Synchronous invocation stays in `smoke/mounting/`; `full-regression/mounting/` contains the independently removable completion and selection/projection/iteration cases. Original cause identity, receiver and read order remain protected. |
+| Remaining mount diagnostics: selected source primary plus eight companions, catalog snapshots, success isolation, unadmitted evidence and rejected asynchronous reporter | `full-regression/mounting/`; selected evidence and catalog context stay together as one reporting contract. Invalid, unselected and inaccessible evidence have separate cases; inaccessible evidence still emits processing failure. Success proves no definition reads or reporter calls. |
+| Startup failure, readiness, cleanup order | `smoke/lifecycle/`; minimal failed resource fixture, readiness transitions, and app/resource/telemetry ordering are independently removable. Event phase ordering remains in the cleanup case. |
+| State rejection, startup-hook cause/boundary, failed close stopping later cleanup | `full-regression/lifecycle/`; retained outside the critical smoke subset. The state-rejection case establishes failure as setup without duplicating startup-error assertions. |
+| Construction snapshots/read order and hook phase/getter/receiver/completion policies | `full-regression/construction/` and `full-regression/hooks/`; retained. Phase tables are variants of the same location-reporting policy, not shared scenario state. |
+| Lifecycle diagnostic catalog, concurrent in-flight location, reporter isolation, builder failure and successful-start isolation | `full-regression/diagnostics/`; retained. Invalid-state builder failure is separate from failed-start builder failure and restores the patched builder in `finally`. Success now also asserts zero diagnostic reads/calls. |
+| Valid ISO date, event-clock/normalization failure and unavailable push | `full-regression/events/`; ISO normalization is also exercised through an actual recorded lifecycle event. Throwing push selection and non-callable append are separate files retaining clock evaluation order and distinct known effects. |
+| `throwing-event-projection-preserves-escape-and-cleanup-policies` | `full-regression/events/throwing-*-snapshot-*`; synchronous `events()`, created-state shutdown rejection, stopped-state shutdown rejection and final post-cleanup returned failure are separate fixtures/files. Original throw identity, state and completed-effect policies are preserved. |
+| Public types and legacy optional diagnostics | `type-level/{contexts,registration,lifecycle,diagnostics}/`; all positive contracts and three `@ts-expect-error` protections (HTTP method, named resources, diagnostic callback record) remain, without executable discovery suffixes. |
+| Runner, build, typecheck and source/package boundaries | Existing runner, shared selection/fixture helpers, infrastructure tests, compiler configurations and package scripts are unchanged. Complete verification still runs all four layers. |
+
+### Independence and discovery guarantees
+
+A behaviour file owns one protection, its setup and assertions. Delete that file
+to retire the protection; no other behaviour test imports it or relies on its
+side effects. Related implementation/input variants may share a local table,
+but each receives fresh mutable state. Assertions about a single returned
+contract (for example cause, boundary, receiver and read order on a failed mount)
+remain together. Each file runs in its own Node process; prototype/builder fault
+injection is also restored in `finally`. Type-only proofs stay outside executable
+suites, and runner fixtures stay under `test-infrastructure/`.
+
+The unchanged runner discovers sorted **TypeScript source** paths, then requires
+their compiled counterparts. It does not scan emitted JavaScript for tests:
+retired integration/unit or renamed case output cannot re-enter selection.
+Smoke traverses only the `smoke/` subtree. Default selection traverses the whole
+test tree, includes every smoke file exactly once, and additionally runs the
+infrastructure unit test. Type-only files have no `-runtime.test.ts` suffix.
+
+The infrastructure fixture exercises nested deterministic discovery, duplicate
+basenames, smoke-only selection, default inclusion exactly once, retired output
+and type-only exclusion, missing compiled files, empty suites, symlink rejection,
+child exit propagation and stop-on-first-failure. It also proves a regression-only
+runtime failure leaves smoke unaffected while a smoke failure fails both modes.
+Those runner protections supplement, rather than replace, the behaviour cases.
+This reconciliation does not claim exhaustive input coverage, provider/host
+integration coverage, or isolation from compilation errors in unselected files.
 
 ## App-scoped registrations
 

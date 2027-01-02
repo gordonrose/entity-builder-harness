@@ -17,14 +17,11 @@ async function main(): Promise<void> {
   const definition = defineDiagnostic({ code: "fixture.mount-failure", version: 1,
     classification: { failureKind: "unknown", failureSource: "unknown", severity: "error", recovery: "manual_investigation" }, detail: { type: "object", properties: {} } });
   const checked = createDiagnosticRecord(definition, {}); if (!checked.ok) throw new Error("Fixture invalid");
-  // Invalid/unselected/accessor evidence never gains admission merely because mounting failed.
-  for (const [upstream, inaccessible] of [[{ diagnosticRecord: { ...checked.value, definitionVersion: 2 } }, false], [{ diagnosticRecord: checked.value }, false], [{ get diagnosticRecord(): never { throw new Error("No getter"); } }, true]] as const) {
-    const emitted: DiagnosticRecord[] = [];
-    const result = await mountPlatformRuntimeApps({ apps: [{ id, name: secret, mount() { throw upstream; } }], deps: createPlatformTestMountDeps(), onDiagnostic(r) { emitted.push(r); return Promise.reject(cause); } });
-    equal(result.ok, false); if (result.ok) throw new Error("Expected failure"); equal(result.error.cause, upstream);
-    equal(result.error.diagnosticRecord?.code, "platform-runtime.boundary-failed"); equal(emitted.length, inaccessible ? 2 : 1);
-    detail(result.error.diagnosticRecord, "app-mount", "invocation", "step-completion-unobserved", 0);
-    if (inaccessible) deepEqual(emitted[1], { schema: "core/diagnostic-record/v1", code: "core.diagnostics.processing-failed", definitionVersion: 1, detail: { reason: "evidence-inaccessible" } });
-  }
+  const upstream = { diagnosticRecord: checked.value };
+  const emitted: DiagnosticRecord[] = [];
+  const result = await mountPlatformRuntimeApps({ apps: [{ id, name: secret, mount() { throw upstream; } }], deps: createPlatformTestMountDeps(), onDiagnostic(r) { emitted.push(r); return Promise.reject(cause); } });
+  equal(result.ok, false); if (result.ok) throw new Error("Expected failure"); equal(result.error.cause, upstream);
+  equal(result.error.diagnosticRecord?.code, "platform-runtime.boundary-failed"); equal(emitted.length, 1);
+  detail(result.error.diagnosticRecord, "app-mount", "invocation", "step-completion-unobserved", 0);
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

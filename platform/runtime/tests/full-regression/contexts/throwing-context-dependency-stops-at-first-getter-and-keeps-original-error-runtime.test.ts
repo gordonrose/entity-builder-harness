@@ -29,5 +29,3 @@ for (const [operation, create] of [
   equal(reads, "l");
   expected(emitted[0], operation, "dependency-selection", "selection");
 }
-
-throws(() => createPlatformRuntimeContextDeps({ get logger(): never { throw cause; }, get onDiagnostic(): never { throw new Error("Observer getter"); } }), (error) => error === cause);

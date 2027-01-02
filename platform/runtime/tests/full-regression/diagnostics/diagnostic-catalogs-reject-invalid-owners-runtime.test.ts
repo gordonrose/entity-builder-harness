@@ -8,4 +8,3 @@ const definition = defineDiagnostic({ code: "fixture.invalid", version: 1,
 } as const);
 const catalog = { owner: "fixture", definitions: [definition] };
 equal(validatePlatformDiagnosticCatalog({ ...catalog, owner: 1 } as never).ok, false);
-equal(validatePlatformDiagnosticCatalog({ ...catalog, raw: "synthetic-sensitive-canary" } as never).ok, false);

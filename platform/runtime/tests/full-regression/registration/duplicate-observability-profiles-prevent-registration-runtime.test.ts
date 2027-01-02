@@ -43,7 +43,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.duplicateObservabilityProfile.rejectsRegistration passed.");
+    console.log("Duplicate observability profiles prevent registration passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

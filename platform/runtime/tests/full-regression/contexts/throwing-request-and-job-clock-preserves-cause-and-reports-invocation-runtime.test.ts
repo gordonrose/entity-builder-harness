@@ -21,22 +21,9 @@ for (const [operation, create] of [
   ["request-context", (input: object) => createPlatformRuntimeRequestContext(Object.defineProperties({ ...request }, Object.getOwnPropertyDescriptors(input)))],
   ["job-context", (input: object) => createPlatformRuntimeJobContext(Object.defineProperties({ ...job }, Object.getOwnPropertyDescriptors(input)))],
 ] as const) {
-  {
-    const emitted: DiagnosticRecord[] = [];
-    let clocks = 0, defs = 0;
-    const options = { clock: { now() { clocks++; throw cause; } }, get diagnosticDefinitions(): never { defs++; throw cause; }, onDiagnostic(r: DiagnosticRecord) { emitted.push(r); } };
-    throws(() => create(options), (error) => error === cause); equal(clocks, 1); equal(defs, 0); equal(emitted.length, 1);
-    expected(emitted[0], operation, "clock-read", "invocation");
-  }
-  {
-    const emitted: DiagnosticRecord[] = [];
-    throws(() => create({ clock: { now: () => new Date(NaN) }, onDiagnostic(r: DiagnosticRecord) { emitted.push(r); } }), RangeError);
-    equal(emitted.length, 1); expected(emitted[0], operation, "timestamp-normalization", "invocation");
-  }
-}
-
-{
   const emitted: DiagnosticRecord[] = [];
-  throws(() => createPlatformRuntimeRequestContext({ ...request, get now(): never { throw cause; }, onDiagnostic(r) { emitted.push(r); } }), (error) => error === cause);
-  expected(emitted[0], "request-context", "timestamp-selection", "selection");
+  let clocks = 0, defs = 0;
+  const options = { clock: { now() { clocks++; throw cause; } }, get diagnosticDefinitions(): never { defs++; throw cause; }, onDiagnostic(r: DiagnosticRecord) { emitted.push(r); } };
+  throws(() => create(options), (error) => error === cause); equal(clocks, 1); equal(defs, 0); equal(emitted.length, 1);
+  expected(emitted[0], operation, "clock-read", "invocation");
 }

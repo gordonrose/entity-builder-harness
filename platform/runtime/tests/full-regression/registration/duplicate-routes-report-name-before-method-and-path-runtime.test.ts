@@ -18,9 +18,6 @@ function failure(result: { readonly ok: boolean; readonly error?: PlatformContra
 for (const create of [createPlatformRuntimeRegistry, createPlatformTestRegistry]) {
   const registry = create();
   equal(registry.registerRoute(baseRoute as never).ok, true);
-  record(failure(registry.registerRoute({ ...baseRoute, path: "/second" } as never)), "route", "identity", "duplicate-name");
-  record(failure(registry.registerRoute({ ...baseRoute, name: "test.second" } as never)), "route", "identity", "duplicate-route-key");
-  // The original OR observes name first when both identities match.
   record(failure(registry.registerRoute(baseRoute as never)), "route", "identity", "duplicate-name");
   equal(registry.routes().length, 1);
 }

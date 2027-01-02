@@ -35,7 +35,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.malformedApp.rejectsBeforeMount passed.");
+    console.log("Malformed app is rejected before mounting passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

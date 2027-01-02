@@ -42,7 +42,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.unknownPermission.rejectsRegistration passed.");
+    console.log("Unknown permission prevents app registration passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

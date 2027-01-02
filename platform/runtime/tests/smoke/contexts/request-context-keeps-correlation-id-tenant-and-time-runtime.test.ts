@@ -27,7 +27,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.requestContext.suppliedIdentity.preservesIdentityAndFixedTime passed.");
+    console.log("Request context keeps correlation id tenant and time passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

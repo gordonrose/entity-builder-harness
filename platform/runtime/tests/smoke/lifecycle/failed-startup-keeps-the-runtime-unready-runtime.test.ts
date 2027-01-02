@@ -24,7 +24,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.lifecycle.startFailure.remainsNotReady passed.");
+    console.log("Failed startup keeps the runtime unready passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

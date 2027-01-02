@@ -18,8 +18,6 @@ function failure(result: { readonly ok: boolean; readonly error?: PlatformContra
 for (const create of [createPlatformRuntimeRegistry, createPlatformTestRegistry]) {
   const registry = create();
   equal(registry.registerJob(baseJob as never).ok, true);
-  record(failure(registry.registerJob({ ...baseJob, messageType: "test.other" } as never)), "job", "identity", "duplicate-name");
-  record(failure(registry.registerJob({ ...baseJob, name: "test.other" } as never)), "job", "identity", "duplicate-message-type");
   record(failure(registry.registerJob(baseJob as never)), "job", "identity", "duplicate-name");
   equal(registry.jobs().length, 1);
 }

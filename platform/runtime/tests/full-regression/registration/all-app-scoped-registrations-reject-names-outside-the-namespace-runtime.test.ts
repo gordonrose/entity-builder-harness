@@ -18,13 +18,12 @@ function failure(result: { readonly ok: boolean; readonly error?: PlatformContra
 }
 for (const create of [createPlatformRuntimeRegistry, createPlatformTestRegistry]) {
   const app = platformAppId("test"); if (!app.ok) throw new Error("Fixture invalid");
-  const scoped = create().forApp(app.value);
   for (const [kind, register] of [
-    ["route", () => scoped.registerRoute({ ...baseRoute, name: canary } as never)],
-    ["job", () => scoped.registerJob({ ...baseJob, name: canary } as never)],
-    ["permission", () => scoped.registerPermission({ permission: canary } as never)],
-    ["health", () => scoped.registerHealthCheck({ name: canary } as never)],
-    ["observability-profile", () => scoped.registerObservabilityProfile({ name: canary } as never)],
-    ["diagnostic-catalog", () => scoped.registerDiagnosticCatalog(platformContractDiagnosticCatalog)],
+    ["route", () => create().forApp(app.value).registerRoute({ ...baseRoute, name: canary } as never)],
+    ["job", () => create().forApp(app.value).registerJob({ ...baseJob, name: canary } as never)],
+    ["permission", () => create().forApp(app.value).registerPermission({ permission: canary } as never)],
+    ["health", () => create().forApp(app.value).registerHealthCheck({ name: canary } as never)],
+    ["observability-profile", () => create().forApp(app.value).registerObservabilityProfile({ name: canary } as never)],
+    ["diagnostic-catalog", () => create().forApp(app.value).registerDiagnosticCatalog(platformContractDiagnosticCatalog)],
   ] as const) record(failure(register()), kind, "name", "namespace-mismatch");
 }

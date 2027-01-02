@@ -60,7 +60,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.foreignNamespaces.rejectsInRegistrationOrder passed.");
+    console.log("Names outside the app namespace are reported in registration order passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

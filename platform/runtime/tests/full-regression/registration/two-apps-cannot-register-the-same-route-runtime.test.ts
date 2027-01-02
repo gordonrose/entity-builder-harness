@@ -55,7 +55,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.crossAppDuplicateRoute.rejectsRegistration passed.");
+    console.log("Two apps cannot register the same route passed.");
   })
   .catch((error: unknown) => {
     console.error(error);

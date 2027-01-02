@@ -23,6 +23,10 @@ async function main(): Promise<void> {
   const result = await mountPlatformRuntimeApps({ apps: [{ id, name: secret, mount(registry) { equal(registry.registerDiagnosticCatalog(catalog).ok, true); throw source; } }], deps: createPlatformTestMountDeps(),
     get diagnosticDefinitions() { selectedReads++; return []; }, onDiagnostic(r, context, catalogs) { equal(context.stage, "startup"); snapshots = catalogs; emitted.push(r); } });
   equal(result.ok, false); if (result.ok) throw new Error("Expected failure");
+  equal(result.error.cause, source);
+  deepEqual(result.error.diagnosticRecord, source.diagnosticRecord);
+  deepEqual(result.error.relatedDiagnosticRecords, source.relatedDiagnosticRecords);
+  deepEqual(emitted.slice(1), [source.diagnosticRecord, ...source.relatedDiagnosticRecords]);
   equal(result.error.diagnosticRecord?.code, definition.code); equal(result.error.relatedDiagnosticRecords?.length, 8); equal(emitted.length, 10); equal(selectedReads, 1);
   equal(snapshots?.length, 1); equal(snapshots?.[0]?.owner, "fixture");
   detail(emitted[0], "app-mount", "invocation", "step-completion-unobserved", 0);

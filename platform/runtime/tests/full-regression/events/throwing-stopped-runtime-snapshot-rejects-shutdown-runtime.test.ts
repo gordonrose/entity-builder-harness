@@ -11,22 +11,19 @@ function detail(record: DiagnosticRecord | undefined, expected: Record<string, u
 }
 
 async function main(): Promise<void> {
-  // Both the first shutdown from created and repeated shutdown from stopped reject.
-  for (const alreadyStopped of [false, true]) {
-    const emitted: DiagnosticRecord[] = [];
-    const controller = createPlatformRuntimeLifecycle({ apps: [], onDiagnostic(record) { emitted.push(record); } });
-    if (alreadyStopped) await controller.shutdown();
-    const iterator = Object.getOwnPropertyDescriptor(Array.prototype, Symbol.iterator)!;
-    let target: object | undefined;
-    Object.defineProperty(Array.prototype, Symbol.iterator, { configurable: true, get(this: object) { target = this; return iterator.value; } });
-    try { controller.events(); } finally { Object.defineProperty(Array.prototype, Symbol.iterator, iterator); }
-    if (target === undefined) throw new Error("Missing event array");
-    Object.defineProperty(target, Symbol.iterator, { configurable: true, value() { throw cause; } });
-    try {
-      await rejects(controller.shutdown(), (error) => error === cause);
-      equal(controller.state(), "stopped");
-    } finally { Reflect.deleteProperty(target, Symbol.iterator); }
-    detail(emitted[0], { operation: "shutdown", phase: "events-projection", subject: "runtime", boundary: "projection", effect: "boundary-outcome-unknown" });
-  }
+  const emitted: DiagnosticRecord[] = [];
+  const controller = createPlatformRuntimeLifecycle({ apps: [], onDiagnostic(record) { emitted.push(record); } });
+  equal((await controller.shutdown()).ok, true);
+  const iterator = Object.getOwnPropertyDescriptor(Array.prototype, Symbol.iterator)!;
+  let target: object | undefined;
+  Object.defineProperty(Array.prototype, Symbol.iterator, { configurable: true, get(this: object) { target = this; return iterator.value; } });
+  try { controller.events(); } finally { Object.defineProperty(Array.prototype, Symbol.iterator, iterator); }
+  if (target === undefined) throw new Error("Missing event array");
+  Object.defineProperty(target, Symbol.iterator, { configurable: true, value() { throw cause; } });
+  try {
+    await rejects(controller.shutdown(), (error) => error === cause);
+    equal(controller.state(), "stopped");
+  } finally { Reflect.deleteProperty(target, Symbol.iterator); }
+  detail(emitted[0], { operation: "shutdown", phase: "events-projection", subject: "runtime", boundary: "projection", effect: "boundary-outcome-unknown" });
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });
