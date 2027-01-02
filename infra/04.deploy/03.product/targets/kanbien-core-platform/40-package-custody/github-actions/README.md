@@ -31,8 +31,5 @@ The workflows are started by hand, need the protected `kanbien-core-platform`
 GitHub Environment and accept only `main`. None of them may create, select,
 update, verify, restart or roll back a workload; deployment is separate.
 
-The core server, entity-smoke and log collector workflows test and scan an
-image, upload it and show its digest in the run summary. The scheduling
-workflow still follows the older process: it also attests its images and
-writes a receipt. The entity-smoke entry in `pipeline-index.yml` still
-describes that older process.
+Each workflow tests and scans its image, uploads it and shows its digest in
+the run summary.

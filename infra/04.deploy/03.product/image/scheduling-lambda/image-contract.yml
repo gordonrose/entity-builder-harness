@@ -29,7 +29,7 @@ runtime_base:
   reference: public.ecr.aws/lambda/nodejs@sha256:468c53b1f8cdc6678e5377ccb87c73cf00005b0bad0ba1d03de8d89589b591f7
   vulnerability_policy:
     blocked_severities: [CRITICAL, HIGH]
-    required_evidence: published-ecr-scan
+    required_evidence: scan-before-upload-and-published-ecr-scan
     exception: explicit-approved-package-exception-only
 qualification:
   interface: aws-lambda-runtime-api

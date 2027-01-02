@@ -110,12 +110,5 @@ capability smoke tests remain useful earlier checks but cannot satisfy this
 proof. Preserve an optional-disabled positive case alongside enabled behaviour
 and an intended-failure regression.
 
-Publication workflows bind successful qualification to the local immutable
-image ID and hashes of relevant configuration and proof inputs with
-`package-custody-receipt/qualification.py`. The publication owner verifies that
-binding before tagging and compares the pulled published digest's image ID with
-the qualified ID.
-Cross-job transport additionally checks the archive hash before loading it.
-The receipt is local qualification evidence, not a live acceptance receipt.
-Existing workflow owners reject missing, conditional, reordered and substituted
-qualification boundaries; reusable step rules live with the custody validator.
+Publication workflows build, test, scan and upload the same image in one job,
+so nothing is uploaded unless its test and scan passed.

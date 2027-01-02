@@ -75,7 +75,7 @@ def read_contract(path=CONTRACT):
     require(value.get("runtime") == {"family": "aws-lambda-nodejs22", "architecture": "x86_64", "user": "10001:10001", "writable_path": "/tmp", "timeout_seconds": 60}, "managed-image-contract-invalid")
     base = value.get("runtime_base", {})
     require(isinstance(base, dict) and re.fullmatch(r"public\.ecr\.aws/lambda/nodejs@sha256:[a-f0-9]{64}", str(base.get("reference", ""))), "managed-image-contract-invalid")
-    require(base.get("vulnerability_policy") == {"blocked_severities": ["CRITICAL", "HIGH"], "required_evidence": "published-ecr-scan", "exception": "explicit-approved-package-exception-only"}, "managed-image-contract-invalid")
+    require(base.get("vulnerability_policy") == {"blocked_severities": ["CRITICAL", "HIGH"], "required_evidence": "scan-before-upload-and-published-ecr-scan", "exception": "explicit-approved-package-exception-only"}, "managed-image-contract-invalid")
     require(value.get("qualification") == {"interface": "aws-lambda-runtime-api", "network": "none", "filesystem": "read-only-with-tmpfs", "command": "scripts/04.deploy/lifecycle/40-package/build-managed-handler-image/qualification.py", "required": ["initialization", "configuration-rejection", "warm-invocation", "deadline-preservation", "native-batch-settlement", "safe-errors", "cleanup"]}, "managed-image-contract-invalid")
     return value
 
