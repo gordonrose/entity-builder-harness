@@ -40,7 +40,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.unknownObservabilityProfile.rejectsRegistration passed.");
+    console.log("PASS  Unknown observability profile prevents registration.");
   })
   .catch((error: unknown) => {
     console.error(error);

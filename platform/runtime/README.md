@@ -26,13 +26,41 @@ private source files.
 | `src/contexts.ts` | Provider-neutral request/job context and shared runtime-dependency factories. | `npm run platform:runtime:check` |
 | `src/lifecycle.ts` | Ordered startup, readiness, graceful shutdown, resource, and telemetry coordination. | `npm run platform:runtime:check` |
 | `src/index.ts` | Deliberate public package exports only. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-types.test.ts` | Public TypeScript contract proof. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-runtime.test.ts` | Runtime registration, namespace, duplicate, context, and lifecycle proof. | `npm run platform:runtime:check` |
-| `tests/platform-runtime-boundaries.test.mjs` | Import-boundary proof. | `npm run platform:runtime:check` |
+| `tests/smoke/<theme>/*-runtime.test.ts` | Critical executable behaviour cases. | `npm run platform:runtime:test -- --smoke` |
+| `tests/full-regression/<theme>/*-runtime.test.ts` | Additional executable regression cases; the default run also includes smoke. | `npm run platform:runtime:test` |
+| `tests/type-level/<theme>/*.test.ts` | Positive and negative public TypeScript contract proofs; never executed. | `npm run platform:runtime:typecheck` |
+| `tests/test-infrastructure/unit/runtime-runner-runtime.test.ts` | Discovery, selection and child-process failure protections. | `npm run platform:runtime:test` |
+| `tests/test-infrastructure/static-validation/platform-runtime-boundaries.test.mjs` | Package and source import-boundary proof. | `npm run platform:runtime:boundary` |
 
 The [source map](src/README.md) explains why those runtime responsibilities
 are separate. External callers continue to use the single public package
 import; topic files are not public subpath APIs.
+
+## Running the tests
+
+Run these commands from the repository root.
+
+| When | Command | What runs |
+| --- | --- | --- |
+| Check critical behaviour quickly | `npm run platform:runtime:test -- --smoke` | Registration, mounting, request and job contexts, readiness, startup failure and shutdown. |
+| Run all executable tests | `npm run platform:runtime:test` | Every smoke and full-regression case once, plus the test runner checks. |
+| Verify the whole package | `npm run platform:runtime:check` | Type checking, declaration build, all executable tests and the import boundary check. |
+
+Both test commands compile the whole Runtime test project before selecting
+files. A TypeScript error in a regression test can therefore block a smoke
+run. The runner stops at the first failed file.
+
+Group executable tests by theme under `tests/smoke/` or
+`tests/full-regression/`. Use smoke for critical paths and full regression
+for detailed variations and unusual failures. Move a case when its
+classification changes so the full run exercises it once.
+
+Name each file for the behaviour it protects and end it in
+`-runtime.test.ts`. Each runs in a separate Node process. Keep its setup
+independent so removing it leaves unrelated checks intact. Discovery starts
+from source files, so leftover compiled output from a retired test is ignored.
+Keep compile-only contracts under `tests/type-level/` and checks of the
+test machinery under `tests/test-infrastructure/`.
 
 ## App-scoped registrations
 
