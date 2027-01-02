@@ -41,8 +41,7 @@ jobs:
             platform:adapter:aws:persistence:postgresql:integration \
             app:platform-smoke:check \
             app:entity-smoke:check \
-            product:kanbien-platform:check \
-            frontend:performance:check
+            product:kanbien-platform:check
           do
             echo "::group::$check"
             npm run -s "$check" || failed+=("$check")

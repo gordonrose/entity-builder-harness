@@ -128,7 +128,6 @@ rules:
     agent_guidance: >
       Apps answer product questions. Platform answers runtime questions.
       Infrastructure answers deployment-resource questions.
-      For frontend work, apply .agentic/03.product/standards/frontend-performance.v1.md.
 
   - id: apps.publish-explicit-mounts-and-manifests
     title: App mounts and manifests are explicit

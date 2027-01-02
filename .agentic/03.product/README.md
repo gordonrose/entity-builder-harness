@@ -35,12 +35,7 @@ planning and AWS mutation remain governed by `04.deploy`.
 - Product workflows: `.agentic/03.product/workflows/`
 - Product migration plans: `.agentic/03.product/plans/migration/`
 - Product implementation plans: `.agentic/03.product/plans/implementation/`
-- [Frontend performance implementation](standards/frontend-performance-measurements.md):
-  staged recording and comparison work; shared contracts and guidance are present,
-  while measurement qualification and an accepted baseline remain pending.
 - Product standards: `.agentic/03.product/standards/`
-- [Frontend performance](standards/frontend-performance.v1.md): shared response
-  budgets, efficient frontend work and the limits of provisional measurements.
 - [Feature governance](feature/README.md): the canonical standards, workflow,
   readiness checklist, pilot plan, and skill for real app features.
 - [Entity governance](entity/README.md): the specialization for durable entities
