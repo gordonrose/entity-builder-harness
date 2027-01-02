@@ -1,7 +1,6 @@
 import { deepEqual, equal } from "node:assert/strict";
 import { type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId } from "@kanbien/platform-contracts";
-import { createPlatformTestMountDeps } from "@kanbien/platform-testing";
 import { mountPlatformRuntimeApps } from "../../../src/index";
 
 const secret = "private-mount-canary@example.invalid";

@@ -24,7 +24,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Failed startup keeps the runtime unready passed.");
+    console.log("PASS  Failed startup keeps the runtime unready.");
   })
   .catch((error: unknown) => {
     console.error(error);

@@ -99,7 +99,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Shutdown runs app resource and telemetry cleanup in order passed.");
+    console.log("PASS  Shutdown cleans up apps, resources and telemetry in order.");
   })
   .catch((error: unknown) => {
     console.error(error);

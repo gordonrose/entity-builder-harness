@@ -29,7 +29,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Job context keeps message payload cause and time passed.");
+    console.log("PASS  Job context keeps the message payload, cause and time.");
   })
   .catch((error: unknown) => {
     console.error(error);

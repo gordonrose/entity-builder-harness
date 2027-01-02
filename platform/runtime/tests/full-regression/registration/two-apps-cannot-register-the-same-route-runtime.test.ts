@@ -55,7 +55,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Two apps cannot register the same route passed.");
+    console.log("PASS  Two apps cannot register the same route.");
   })
   .catch((error: unknown) => {
     console.error(error);

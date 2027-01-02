@@ -60,7 +60,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Names outside the app namespace are reported in registration order passed.");
+    console.log("PASS  Names outside the app namespace are reported in registration order.");
   })
   .catch((error: unknown) => {
     console.error(error);

@@ -87,7 +87,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Mounting a valid app keeps all registrations passed.");
+    console.log("PASS  Mounting a valid app keeps all registrations.");
   })
   .catch((error: unknown) => {
     console.error(error);

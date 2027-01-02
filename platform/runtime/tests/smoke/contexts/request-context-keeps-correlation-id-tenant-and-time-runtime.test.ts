@@ -27,7 +27,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Request context keeps correlation id tenant and time passed.");
+    console.log("PASS  Request context keeps the correlation ID, tenant and time.");
   })
   .catch((error: unknown) => {
     console.error(error);

@@ -43,7 +43,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Duplicate observability profiles prevent registration passed.");
+    console.log("PASS  Duplicate observability profiles prevent registration.");
   })
   .catch((error: unknown) => {
     console.error(error);

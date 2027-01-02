@@ -31,7 +31,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Registering the same app twice fails passed.");
+    console.log("PASS  Registering the same app twice fails.");
   })
   .catch((error: unknown) => {
     console.error(error);

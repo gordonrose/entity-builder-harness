@@ -42,7 +42,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("Unknown permission prevents app registration passed.");
+    console.log("PASS  Unknown permission prevents app registration.");
   })
   .catch((error: unknown) => {
     console.error(error);
