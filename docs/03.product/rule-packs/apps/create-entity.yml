@@ -70,13 +70,6 @@ agent_steps:
       Follow the generated-code concern ruleset. Change generator inputs or
       generator code instead of hand-editing generated files.
 
-  - id: apply-selected-frontend-guidance
-    instruction: >
-      Only when frontend/UI implementation is separately selected, apply
-      .agentic/03.product/standards/frontend-performance.v1.md. This reference
-      does not require UI for backend entities or establish UI generation;
-      .agentic/03.product/entity/workflows/create-entity.md owns the supported entity workflow.
-
   - id: check-boundaries
     instruction: >
       Follow the dependency-direction concern ruleset. Production code may

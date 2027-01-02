@@ -6,13 +6,9 @@
     "products/*",
     "packages/*",
     "platform/*",
-    "platform/adapters/*/*/*",
-    "platform/*/browser"
+    "platform/adapters/*/*/*"
   ],
   "scripts": {
-    "frontend:performance": "bash scripts/03.product/frontend/performance/script.sh",
-    "frontend:performance:check": "bash scripts/03.product/frontend/performance/smoke-test.sh",
-    "frontend:performance:output": "bash scripts/03.product/frontend/performance/script.sh output",
     "app:platform-smoke:boundary": "node apps/platform-smoke/tests/test-infrastructure/static-validation/platform-smoke-boundaries.test.mjs",
     "app:platform-smoke:build": "tsc -p apps/platform-smoke/tsconfig.json",
     "app:platform-smoke:check": "npm run app:platform-smoke:typecheck && npm run app:platform-smoke:build && npm run app:platform-smoke:test && npm run app:platform-smoke:boundary",
