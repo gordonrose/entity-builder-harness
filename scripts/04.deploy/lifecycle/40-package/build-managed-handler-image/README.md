@@ -36,11 +36,6 @@ deploy functions, change database permissions, or activate a worker.
   over a loopback Lambda Runtime API. It starts the image's official
   `/lambda-entrypoint.sh`; it does not import a substitute handler. The finished
   production handler receives the events through AWS's runtime client.
-- [publication.py](publication.py) supplies the four reviewed program bindings
-  to the existing immutable publisher. `binding(program)` chooses the existing
-  scope's role and repository; an unknown program is rejected. The shared
-  publisher still owns main-only source checks, reservation and uncertain-push
-  reconciliation.
 - [qualification-test.py](qualification-test.py) checks these boundaries with
   controlled Docker responses. Passing it is **not** evidence that an image ran.
 
@@ -96,18 +91,13 @@ runnable declaration -> selected compile -> shared payload -> Lambda image
                                                           |
                                                actual runtime invocation
                                                           |
-protected-main workflow -> existing publisher -> immutable image + custody
+main-only workflow -> security scan -> upload -> AWS scan
 ```
 
 The [hosted workflow](../../../../../.github/workflows/publish-kanbien-core-platform-scheduling.yml)
 uses the same recipe for independent core proof and Entity Smoke dispatch/worker
-images. It records qualification before publication, uses each scope's existing
-publisher role, requires the ECR vulnerability scan, and retains provenance and
-package-custody evidence. The
-[Lambda configuration projection](../../00-target-alignment/provider-adapters/aws/lambda-runtime-configuration.py)
-binds that evidence to the selected scope/purpose and the complete declarative
-template, including transitive permission and network configuration. Editing
-any of that template invalidates its earlier configuration fingerprint.
+images. It tests and scans each image before signing in to AWS, uploads it with
+that scope's existing publisher role, and then requires a clean AWS scan.
 
 Local checks:
 
