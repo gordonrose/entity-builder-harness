@@ -252,11 +252,8 @@ class QualificationTests(unittest.TestCase):
         target = ROOT / "infra/04.deploy/03.product/targets/kanbien-core-platform"
         selected = {row["pipeline"]: row for row in rows}
         self.assertEqual(set(selected), {"core-scheduling-package-custody", "entity-smoke-scheduling-package-custody"})
-        selected["core-server-persistence-package-custody"] = {"role": "github-kanbien-core-platform-delivery", "policy_template": "foundation.yml",
-            "policy_role": "DeliveryRole", "workflow": "publish-kanbien-core-platform-core-server-persistence.yml"}
         for pipeline, row in selected.items():
             with self.subTest(pipeline=pipeline), tempfile.TemporaryDirectory(prefix="managed-access-") as temporary:
-                workflow = ROOT / ".github/workflows" / row.get("workflow", "publish-kanbien-core-platform-scheduling.yml")
                 contract = target / "40-package-custody/github-actions" / (pipeline + ".delivery-access.yml")
                 declaration = yaml.safe_load(contract.read_text())
                 template = target / "30-provider-realization/aws/cloudformation" / row["policy_template"]

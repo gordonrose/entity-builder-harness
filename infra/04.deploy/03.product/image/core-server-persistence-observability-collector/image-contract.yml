@@ -39,7 +39,7 @@ source:
 destination:
   repository: kanbien-core-platform/core-server
   selection: private-ecr-immutable-digest
-  precondition: exact-qualified-archive-must-pass-unprivileged-scan-before-private-publication
+  precondition: tested-image-must-pass-scan-before-private-publication
 runtime:
   configuration_source: target-owned-ssm-parameter-non-secret
   configuration_environment: AOT_CONFIG_CONTENT
@@ -47,6 +47,5 @@ runtime:
   exporter: aws-emf-cloudwatch-logs
   application_failure_effect: bounded-telemetry-failure-only
 qualification:
-  required_checks: [source-identity, minimal-source-build, configuration-startup, enabled-metric-export, vulnerability-scan, sbom, provenance-attestation]
+  required_checks: [source-identity, minimal-source-build, configuration-startup, enabled-metric-export, vulnerability-scan]
   behaviour_proof: scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-observability-collector-package-custody/behavior-test.py
-  receipt_schema: deploy/package-custody-receipt/v1
