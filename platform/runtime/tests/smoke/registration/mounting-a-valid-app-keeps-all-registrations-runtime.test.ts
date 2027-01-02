@@ -31,24 +31,9 @@ async function main(): Promise<void> {
   const configSchema: ConfigSchema<{ readonly enabled: boolean }> = {
     parse: () => ({ ok: true, value: { enabled: true } }),
   };
-  const lifecycleOrder: string[] = [];
   const app = definePlatformApp({
     id: appId.value,
     name: "Smoke",
-    lifecycle: {
-      beforeStart: () => {
-        lifecycleOrder.push("app.beforeStart");
-      },
-      afterStart: () => {
-        lifecycleOrder.push("app.afterStart");
-      },
-      beforeStop: () => {
-        lifecycleOrder.push("app.beforeStop");
-      },
-      afterStop: () => {
-        lifecycleOrder.push("app.afterStop");
-      },
-    },
     mount(registry) {
       registry.registerPermission({ permission });
       registry.registerObservabilityProfile(observabilityProfile);
@@ -91,6 +76,7 @@ async function main(): Promise<void> {
   if (!mounted.ok) {
     throw new Error("Expected runtime app mount to pass.");
   }
+  equal(mounted.value.permissions.length, 1);
   equal(mounted.value.routes.length, 1);
   equal(mounted.value.jobs.length, 1);
   equal(mounted.value.observabilityProfiles.length, 1);
@@ -101,7 +87,7 @@ async function main(): Promise<void> {
 
 main()
   .then(() => {
-    console.log("runtime.mount.validApp.retainsRegistrations passed.");
+    console.log("PASS  Mounting a valid app keeps all registrations.");
   })
   .catch((error: unknown) => {
     console.error(error);
