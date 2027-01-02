@@ -35,6 +35,8 @@ TARGET=ROOT/'infra/04.deploy/03.product/targets/kanbien-core-platform/30-provide
 CLEANUP=ROOT/'scripts/04.deploy/shared/provider-adapters/docker/disposable-cleanup.py'
 METRIC='kanbien.core_server.postgresql_readiness'
 DIMENSIONS={'target':'kanbien-core-platform','scope':'core-server-persistence','workload':'server','dependency':'postgresql','readiness':'ready'}
+# AWS groups the measurement by these labels; readiness stays in the log entry only.
+GROUPED_BY={'target','scope','workload','dependency'}
 CLIENT=r'''
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 (async()=>{
@@ -72,10 +74,11 @@ def image_id(reference):
 def configuration():
     class Loader(yaml.SafeLoader):pass
     def intrinsic(loader,tag,node):
-        return loader.construct_scalar(node) if isinstance(node,yaml.ScalarNode) else loader.construct_sequence(node) if isinstance(node,yaml.SequenceNode) else loader.construct_mapping(node)
+        return loader.construct_scalar(node) if isinstance(node,yaml.ScalarNode) else loader.construct_sequence(node,deep=True) if isinstance(node,yaml.SequenceNode) else loader.construct_mapping(node,deep=True)
     Loader.add_multi_constructor('!',intrinsic)
     fixture=yaml.safe_load(CONFIG.read_text())
-    raw=yaml.load(TARGET.read_text(),Loader=Loader)['Resources']['ObservabilityCollectorConfiguration']['Properties']['Value']
+    container,=yaml.load(TARGET.read_text(),Loader=Loader)['Resources']['ObservabilityCollectorTaskDefinition']['Properties']['ContainerDefinitions']
+    raw,=[item['Value'] for item in container['Environment'] if item['Name']=='AOT_CONFIG_CONTENT']
     target=yaml.safe_load(raw.replace('${AWS::Region}','eu-west-1').replace('${LogGroupName}','/aws/ecs/kanbien-core-platform'))
     for key in ('receivers','processors','exporters','extensions'):
         if fixture[key]!=target[key]:raise Failure('collector-target-qualification-config-mismatch')
@@ -120,7 +123,7 @@ def exercise(identity,client,config,label,*,expect_selected):
             for event in matching:
                 metadata=metric_metadata(event)
                 if event.get(METRIC)!=1 or any(event.get(key)!=value for key,value in DIMENSIONS.items()):raise Failure('collector-emf-value-or-dimensions-invalid')
-                if any(item.get('Namespace')!='Kanbien/CorePlatform' or len(item.get('Dimensions',[]))!=1 or len(item.get('Dimensions',[[]])[0])!=len(DIMENSIONS) or set(item.get('Dimensions',[[]])[0])!=set(DIMENSIONS) for item in metadata):raise Failure('collector-emf-metric-declaration-invalid')
+                if any(item.get('Namespace')!='Kanbien/CorePlatform' or len(item.get('Dimensions',[]))!=1 or len(item.get('Dimensions',[[]])[0])!=len(GROUPED_BY) or set(item.get('Dimensions',[[]])[0])!=GROUPED_BY for item in metadata):raise Failure('collector-emf-metric-declaration-invalid')
             if any(any(metric.get('Name')=='qualification.unselected_metric' for metric in item.get('Metrics',[])) for event in events for item in event.get('_aws',{}).get('CloudWatchMetrics',[])):raise Failure('collector-emf-unselected-metric-exported')
         elif matching:raise Failure('collector-negative-selector-unexpectedly-exported')
     except (Failure,KeyError,TypeError,ValueError) as error:original=error

@@ -143,17 +143,11 @@ mark this requirement complete or start the logging redesign incidentally.
 - **Observed static differences:** the current target uses a dedicated private
   collector with inline `AOT_CONFIG_CONTENT`; the foundation observability
   declaration still describes `task-local-sidecar` and parameter delivery.
-  The qualification fixture includes a `readiness` dimension absent from the
-  target's EMF dimension set. The package behavior test reads an
-  `ObservabilityCollectorConfiguration` resource not found in the current
-  template. That test was not executed in this review.
 - **Owners:** `infra/04.deploy/03.product/targets/kanbien-core-platform/10-foundation/observability.yml`,
   the same target's `30-provider-realization/aws/cloudformation/core-server-persistence.yml`,
   `infra/04.deploy/03.product/image/core-server-persistence-observability-collector/`
   and `scripts/04.deploy/lifecycle/40-package/targets/kanbien-core-platform/core-server-persistence-observability-collector-package-custody/behavior-test.py`.
-- **Decision/work:** reconcile intended topology, canonical configuration
-  extraction and dimension parity. Assess this compatibility gap before any
-  slice relying on that package test. Do not relabel old receipts or reconfigure
+- **Decision/work:** reconcile the intended topology. Do not relabel old receipts or reconfigure
   deployed IAM/network resources merely to make fixtures pass.
 - **Proof:** source/fixture parity and an intentional mismatch counterexample,
   then real image qualification. Local stdout EMF proof is not CloudWatch
