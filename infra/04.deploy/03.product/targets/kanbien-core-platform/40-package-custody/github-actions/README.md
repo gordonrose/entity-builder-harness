@@ -27,15 +27,12 @@ fits the controlled delivery model. The executable definition is the fixed
 workflow in `.github/workflows/`; this record does not duplicate its steps or
 create deployment authority.
 
-`core-server-persistence-package-custody` and
-`core-server-persistence-observability-collector-package-custody` are manual-dispatch only, require
-the protected `kanbien-core-platform` GitHub Environment, accept only `main`,
-and may qualify, scan, attest, publish one immutable image, and retain a safe
-receipt. The collector pipeline mirrors one contract-pinned public ADOT image
-into the target-private repository; it does not deploy the collector. None of
-these pipelines may create, select, update, verify, restart, or roll back a
-workload. Those remain separate target-bound deploy and run controls.
+The workflows are started by hand, need the protected `kanbien-core-platform`
+GitHub Environment and accept only `main`. None of them may create, select,
+update, verify, restart or roll back a workload; deployment is separate.
 
-The core server persistence and entity-smoke workflows are simpler: they test,
-upload and scan the image, but do not attest it or write a receipt. Their
-entries in `pipeline-index.yml` still describe the older process.
+The core server, entity-smoke and log collector workflows test and scan an
+image, upload it and show its digest in the run summary. The scheduling
+workflow still follows the older process: it also attests its images and
+writes a receipt. The entity-smoke entry in `pipeline-index.yml` still
+describes that older process.

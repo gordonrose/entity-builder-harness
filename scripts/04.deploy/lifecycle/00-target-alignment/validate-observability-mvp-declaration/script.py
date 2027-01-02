@@ -130,7 +130,7 @@ def check(root: Path) -> None:
         or collector_source.get("selected_components") != ["otlp-http-receiver", "memory-limiter", "batch", "aws-emf-exporter", "health-check"]
         or collector_source.get("identity_proof") != "reviewed-upstream-release-manifest-and-pinned-builder-image"
         or mapping(collector_contract.get("destination"), "observability-collector-package-contract-invalid").get("selection") != "private-ecr-immutable-digest"
-        or mapping(collector_contract.get("destination"), "observability-collector-package-contract-invalid").get("precondition") != "exact-qualified-archive-must-pass-unprivileged-scan-before-private-publication"
+        or mapping(collector_contract.get("destination"), "observability-collector-package-contract-invalid").get("precondition") != "tested-image-must-pass-scan-before-private-publication"
         or mapping(collector_contract.get("runtime"), "observability-collector-package-contract-invalid").get("exporter") != "aws-emf-cloudwatch-logs"
         or mapping(collector_contract.get("runtime"), "observability-collector-package-contract-invalid").get("receiver") != "otlp-http-private-service-4318"
     ):
