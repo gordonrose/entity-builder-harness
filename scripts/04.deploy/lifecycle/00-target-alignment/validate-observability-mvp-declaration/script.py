@@ -124,8 +124,8 @@ def check(root: Path) -> None:
         or collector_contract.get("package_contract_id") != "core-server-persistence-observability-collector-image"
         or collector_contract.get("program_id") != "kanbien-observability-collector"
         or collector_source.get("kind") != "minimal-custom-collector-build"
-        or collector_upstream != {"repository": "open-telemetry/opentelemetry-collector-releases", "version": "v0.163.0", "contrib_manifest_sha256": "0bd72a020e0b8414c85df56fd5dcc1ebd05f160a8bbe03f8fb2c53a1248218e8"}
-        or collector_builder != {"reference": "docker.io/library/golang@sha256:27f2d3b83cfc5803c8078f8e730af0f7c431bf067afaec8f60a36fb763187cba", "go_version": "1.26.10"}
+        or collector_upstream != {"repository": "open-telemetry/opentelemetry-collector-releases", "version": "v0.167.0", "contrib_manifest_sha256": "e11c0b84d8685473d5b4717bcba2753df4d8a43394a6beb55540eaf8e18083c4"}
+        or collector_builder != {"reference": "docker.io/library/golang@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe", "go_version": "1.26.12"}
         or collector_files != {"dockerfile": "infra/04.deploy/03.product/image/core-server-persistence-observability-collector/Dockerfile", "component_manifest": "infra/04.deploy/03.product/image/core-server-persistence-observability-collector/builder-config.yaml"}
         or collector_source.get("selected_components") != ["otlp-http-receiver", "memory-limiter", "batch", "aws-emf-exporter", "health-check"]
         or collector_source.get("identity_proof") != "reviewed-upstream-release-manifest-and-pinned-builder-image"
