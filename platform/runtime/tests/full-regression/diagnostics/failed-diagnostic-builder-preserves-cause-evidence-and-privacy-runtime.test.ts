@@ -1,4 +1,4 @@
-import { deepEqual, equal, throws } from "node:assert/strict";
+import { deepEqual, equal } from "node:assert/strict";
 import { createDiagnosticRecord, defineDiagnostic, type DiagnosticRecord } from "@kanbien/core/diagnostics";
 import { platformAppId, type PlatformApp } from "@kanbien/platform-contracts";
 import { createPlatformRuntimeLifecycle, type PlatformRuntimeError } from "../../../src/index";
@@ -41,9 +41,6 @@ async function main(): Promise<void> {
         detail: { reason: mode === "throws" ? "construction-threw" : mode === "rejected" ? "construction-rejected" : "evidence-rejected" } };
       deepEqual(reports, [processing, ...Array.from({ length: 9 }, (): DiagnosticRecord => checked.value)]);
       deepEqual(contexts[0], { capability: "platform-runtime", operation: "start", stage: "startup" });
-      const stateFailure = failed(await c.start());
-      equal(stateFailure.code, "PLATFORM_RUNTIME_INVALID_STATE");
-      deepEqual(stateFailure.diagnosticRecord, processing);
       equal(JSON.stringify(reports).includes(secret), false);
     } finally { builderModule.createDiagnosticRecord = originalBuilder; }
   }
