@@ -11,7 +11,7 @@ function failed(result: { readonly ok: boolean; readonly error?: PlatformRuntime
 }
 async function main(): Promise<void> {
   const controller = createPlatformRuntimeLifecycle({ apps: [app({ beforeStart() { throw cause; } })] });
-  // Establish the failed state; startup failure assertions live in the hookThrows test.
+  // Establish the failed state; startup failure assertions live in throwing-startup-hook-preserves-cause-and-reports-boundary.
   await controller.start();
   const stateError = failed(await controller.start());
   equal(stateError.diagnosticRecord?.code, "platform-runtime.state-rejected"); equal(stateError.diagnosticRecord?.definitionVersion, 1);
